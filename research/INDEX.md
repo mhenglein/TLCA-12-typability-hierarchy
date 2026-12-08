@@ -36,6 +36,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Integration chat
   - Next: Check both endpoints and the claim after instantiation.
 
+- [C005: A fixed free order-two constructor can be erased from a full same-term derivation](../research/claims/C005.md) (supported)
+  - Owner: Integration chat
+  - Next: Check the source fragment independently and test a shared quantified declaration.
+
 ## Experiments
 
 No records yet.
@@ -81,3 +85,7 @@ No records yet.
 - [Q011: Can F₁ replay unrestricted conversion between its well-kinded endpoints?](../research/questions/Q011.md) (resolved)
   - Owner: Integration chat
   - Next: Use canonical component substitution in finite specialization.
+
+- [Q012: Can a fixed free order-two constructor be erased throughout a derivation?](../research/questions/Q012.md) (resolved)
+  - Owner: Integration chat
+  - Next: Check the source fragment independently and test a shared quantified declaration.

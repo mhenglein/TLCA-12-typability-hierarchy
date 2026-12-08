@@ -175,6 +175,31 @@
       "name": "FrontierResearch.Lowering.ConversionReflection.instantiate_key",
       "module": "FrontierResearch.Lowering.ConversionReflection",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Rigid.Shape.source",
+      "module": "FrontierResearch.Lowering.Rigid",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Rigid.Deriv.source",
+      "module": "FrontierResearch.Lowering.Rigid",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Rigid.same_term",
+      "module": "FrontierResearch.Lowering.Rigid",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Rigid.final_high_instance",
+      "module": "FrontierResearch.Lowering.Rigid",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Rigid.open_argument_numerals",
+      "module": "FrontierResearch.Lowering.Rigid",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

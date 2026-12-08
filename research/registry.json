@@ -244,6 +244,37 @@
         "formal/FrontierResearch/Lowering/ConversionReflection.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "Q012",
+      "title": "Can a fixed free order-two constructor be erased throughout a derivation?",
+      "status": "resolved",
+      "path": "research/questions/Q012.md",
+      "owner": "Integration chat",
+      "next_step": "Check the source fragment independently and test a shared quantified declaration.",
+      "depends_on": [
+        "Q004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Rigid.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C005",
+      "title": "A fixed free order-two constructor can be erased from a full same-term derivation",
+      "status": "supported",
+      "path": "research/claims/C005.md",
+      "owner": "Integration chat",
+      "next_step": "Check the source fragment independently and test a shared quantified declaration.",
+      "depends_on": [
+        "Q012",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Rigid.lean"
+      ],
+      "reviews": []
     }
   ]
 }

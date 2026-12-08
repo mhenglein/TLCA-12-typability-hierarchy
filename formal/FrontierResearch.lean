@@ -2,7 +2,7 @@ import FrontierResearch.Problem5.F1
 import FrontierResearch.Problem5.F1.Q010
 import FrontierResearch.Problem5.F1.Embedding
 import FrontierResearch.Problem5.F1.Boundary
-import FrontierResearch.Lowering.ConversionReflection
+import FrontierResearch.Lowering.Rigid
 
 /-!
 # TLCA Problem 12 formal lane

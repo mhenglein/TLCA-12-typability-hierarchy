@@ -36,3 +36,8 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ConversionReflection.instantiate_congr
 #print axioms FrontierResearch.Lowering.ConversionReflection.key_in_f1
 #print axioms FrontierResearch.Lowering.ConversionReflection.instantiate_key
+#print axioms FrontierResearch.Lowering.Rigid.Shape.source
+#print axioms FrontierResearch.Lowering.Rigid.Deriv.source
+#print axioms FrontierResearch.Lowering.Rigid.same_term
+#print axioms FrontierResearch.Lowering.Rigid.final_high_instance
+#print axioms FrontierResearch.Lowering.Rigid.open_argument_numerals
