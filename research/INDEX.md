@@ -14,6 +14,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Recover the missing primary texts for the prior-proof audit and restricted lowering theorem.
 
+- [A003: Lower the finitely observed uses of one order-two constructor](../research/approaches/A003.md) (active)
+  - Owner: Formal worker and integrator
+  - Next: Verify slot coherence and an actual higher-order instantiation.
+
 ## Claims
 
 - [C001: Every pair of Church numerals applied to K has an F₁ typing](../research/claims/C001.md) (established)
@@ -39,7 +43,7 @@ No records yet.
   - Next: Use the positive family when testing candidate F₁ obstructions.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
-  - Owner: unassigned
+  - Owner: Formal worker and integrator
   - Next: Define a precise linear or closed-use fragment and test substitution.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
@@ -55,9 +59,13 @@ No records yet.
   - Next: Compare the best positive and negative routes after the numeral control.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
-  - Owner: unassigned
+  - Owner: Source researcher and integrator
   - Next: Recover the exact restrictions and compare the resulting class with Q004.
 
 - [Q009: Can the saturated and curried rules be related on the same pure term?](../research/questions/Q009.md) (open)
   - Owner: unassigned
   - Next: Encode a saturated connective application and prove that its substitution is a well-kinded conversion.
+
+- [Q010: When can rigid applications share first-order representatives?](../research/questions/Q010.md) (open)
+  - Owner: Integration chat
+  - Next: Test constructor beta-conversion against the slot map.
