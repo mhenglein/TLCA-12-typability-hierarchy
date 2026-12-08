@@ -113,3 +113,7 @@ No records yet.
 - [Q015: Which Fω components have convertible F₁ representatives?](../research/questions/Q015.md) (resolved)
   - Owner: Integration chat
   - Next: Apply the finite test to high instances and study same-term retyping when it fails.
+
+- [Q016: Can a quantified declaration be passed whole and instantiated in the same term?](../research/questions/Q016.md) (open)
+  - Owner: unassigned
+  - Next: Derive both uses in λp c x. c p (p x) and identify a compositional rule.

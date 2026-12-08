@@ -20,6 +20,7 @@
 | Issue | Independent next question |
 |---|---|
 | [#4 · Specialization](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | How far do the fixed-head and shared-declaration theorems extend? [Exact checked cases](research/questions/Q004.md) |
+| [#16 · First-class schemes](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/16) | Can a single quantified declaration be passed as a value and also used at an instance? |
 | [#5 · Separation](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/5) | Can shared uses of one declaration force order two under *every* choice of typing? The numeral family provides a control. |
 | [#6 · Prior proof](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/6) | Which step in Małecki's 1997 argument fails? The editorial warning gives no lemma or counterexample. |
 | [#7 · General conjecture](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/7) | Can every Fω-typable pure term be typed in F₁? |

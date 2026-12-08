@@ -379,6 +379,19 @@
         "formal/FrontierResearch/Lowering/Representability.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "Q016",
+      "title": "Can a quantified declaration be passed whole and instantiated in the same term?",
+      "status": "open",
+      "path": "research/questions/Q016.md",
+      "owner": "",
+      "next_step": "Derive both uses in λp c x. c p (p x) and identify a compositional rule.",
+      "depends_on": [
+        "C006"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
