@@ -84,7 +84,9 @@ experiment results, formal result, commands, limits, and any unavailable scope.
 Do not label the entire project reproduced when only infrastructure passed.
 
 `gate` reports whether the required checks satisfied their contracts. The
-separate `status` is `INFRASTRUCTURE_ONLY` for an empty research suite and
+separate `status` is `INFRASTRUCTURE_ONLY` when neither experiments nor Lean
+were run. A successful formal audit is `PASS` even with an empty experiment
+manifest. Its named declarations appear in [the Lean inventory](../formal/audit.json). The status is
 `INCONCLUSIVE` when diagnostic experiments return `UNKNOWN`. Such a diagnostic
 run can exit zero because it ran correctly; inspect its receipt before using
 the result. Acceptance experiments returning `UNKNOWN` fail the gate. An

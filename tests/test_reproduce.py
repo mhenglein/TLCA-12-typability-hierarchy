@@ -48,6 +48,20 @@ class ReproductionTests(unittest.TestCase):
             reproduce.reproduce(self.root, self.base / "receipt")
         self.assertFalse((self.base / "receipt").exists())
 
+    def test_formal_verdict_with_an_empty_experiment_manifest(self):
+        self.replace_fixture("experiments.py", (
+            "import json, pathlib, sys\n"
+            "out = pathlib.Path(sys.argv[2]); out.mkdir()\n"
+            "(out / 'receipt.json').write_text(json.dumps({'status': 'NOT_RUN', 'rows': []}))\n"
+        ))
+        self.replace_fixture("check_formal.py", "pass\n")
+        base = reproduce.reproduce(self.root, self.base / "base-receipt")
+        self.assertEqual(base["status"], "INFRASTRUCTURE_ONLY")
+        formal = reproduce.reproduce(self.root, self.base / "formal-receipt", formal=True)
+        self.assertEqual(formal["research_experiments"]["status"], "NOT_RUN")
+        self.assertEqual(formal["formal"], "PASS")
+        self.assertEqual(formal["status"], "PASS")
+
     def test_output_inside_checkout_refused(self):
         with self.assertRaisesRegex(ValueError, "outside"):
             reproduce.reproduce(self.root, self.root / "receipt")

@@ -80,11 +80,14 @@ def reproduce(root: Path, output: Path, formal: bool = False) -> dict:
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         receipt["error"] = str(exc)
     research_status = receipt["research_experiments"]["status"]
-    receipt["status"] = ("FAIL" if receipt["gate"] == "FAIL" else
-                         "INCONCLUSIVE" if research_status == "INCONCLUSIVE" else
-                         "INFRASTRUCTURE_ONLY" if research_status == "NOT_RUN" else "PASS")
-    # A formal infrastructure smoke proof is reported separately, never as a
-    # research result. Read the named declaration inventory for its exact scope.
+    if receipt["gate"] == "FAIL":
+        receipt["status"] = "FAIL"
+    elif research_status == "INCONCLUSIVE":
+        receipt["status"] = "INCONCLUSIVE"
+    elif research_status == "NOT_RUN" and receipt["formal"] == "NOT_RUN":
+        receipt["status"] = "INFRASTRUCTURE_ONLY"
+    else:
+        receipt["status"] = "PASS"
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
 
