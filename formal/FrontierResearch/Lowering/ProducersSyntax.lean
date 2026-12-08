@@ -66,7 +66,7 @@ structure Binder where
   count : Nat
   atColumn : Fin count → Observation kind
 
-def scalar : Binder := ⟨.star, 1, fun _ => .done⟩
+abbrev scalar : Binder := ⟨.star, 1, fun _ => .done⟩
 
 inductive Side where | source | target
 
