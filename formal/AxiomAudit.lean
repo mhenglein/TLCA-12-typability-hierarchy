@@ -41,3 +41,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.Rigid.same_term
 #print axioms FrontierResearch.Lowering.Rigid.final_high_instance
 #print axioms FrontierResearch.Lowering.Rigid.open_argument_numerals
+#print axioms FrontierResearch.Lowering.Shared.Client.both
+#print axioms FrontierResearch.Lowering.Shared.close_shared
+#print axioms FrontierResearch.Lowering.Shared.two_calls
+#print axioms FrontierResearch.Lowering.Shared.two_values_distinct

@@ -200,6 +200,26 @@
       "name": "FrontierResearch.Lowering.Rigid.open_argument_numerals",
       "module": "FrontierResearch.Lowering.Rigid",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Shared.Client.both",
+      "module": "FrontierResearch.Lowering.Shared",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Shared.close_shared",
+      "module": "FrontierResearch.Lowering.Shared",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Shared.two_calls",
+      "module": "FrontierResearch.Lowering.Shared",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Shared.two_values_distinct",
+      "module": "FrontierResearch.Lowering.Shared",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

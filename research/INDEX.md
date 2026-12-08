@@ -40,6 +40,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Integration chat
   - Next: Check the source fragment independently and test a shared quantified declaration.
 
+- [C006: One shared high declaration supports independent instances at a fixed observation](../research/claims/C006.md) (supported)
+  - Owner: Integration chat
+  - Next: Extend the common declaration to a finite table of observed arguments.
+
 ## Experiments
 
 No records yet.
@@ -89,3 +93,7 @@ No records yet.
 - [Q012: Can a fixed free order-two constructor be erased throughout a derivation?](../research/questions/Q012.md) (resolved)
   - Owner: Integration chat
   - Next: Check the source fragment independently and test a shared quantified declaration.
+
+- [Q013: Can one shared high declaration support independent internal instances?](../research/questions/Q013.md) (resolved)
+  - Owner: Integration chat
+  - Next: Extend the common declaration to a finite table of observed arguments.

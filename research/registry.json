@@ -275,6 +275,37 @@
         "formal/FrontierResearch/Lowering/Rigid.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "Q013",
+      "title": "Can one shared high declaration support independent internal instances?",
+      "status": "resolved",
+      "path": "research/questions/Q013.md",
+      "owner": "Integration chat",
+      "next_step": "Extend the common declaration to a finite table of observed arguments.",
+      "depends_on": [
+        "Q004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Shared.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C006",
+      "title": "One shared high declaration supports independent instances at a fixed observation",
+      "status": "supported",
+      "path": "research/claims/C006.md",
+      "owner": "Integration chat",
+      "next_step": "Extend the common declaration to a finite table of observed arguments.",
+      "depends_on": [
+        "Q013",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Shared.lean"
+      ],
+      "reviews": []
     }
   ]
 }
