@@ -17,3 +17,8 @@ import FrontierResearch
 #print axioms FrontierResearch.Problem5.F1.Embedding.conv_embed
 #print axioms FrontierResearch.Problem5.F1.Embedding.typable_embed
 #print axioms FrontierResearch.Problem5.F1.Embedding.numeralPairKTyping_embed
+#print axioms FrontierResearch.Problem5.F1.Boundary.firstKind_iff_order_le_one
+#print axioms FrontierResearch.Problem5.F1.Boundary.kind_subst
+#print axioms FrontierResearch.Problem5.F1.Boundary.kind_instantiate
+#print axioms FrontierResearch.Problem5.F1.Boundary.typing_is_proper
+#print axioms FrontierResearch.Problem5.F1.Boundary.numeral_family_typable

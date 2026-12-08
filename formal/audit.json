@@ -80,6 +80,31 @@
       "name": "FrontierResearch.Problem5.F1.Embedding.numeralPairKTyping_embed",
       "module": "FrontierResearch.Problem5.F1.Embedding",
       "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Boundary.firstKind_iff_order_le_one",
+      "module": "FrontierResearch.Problem5.F1.Boundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Boundary.kind_subst",
+      "module": "FrontierResearch.Problem5.F1.Boundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Boundary.kind_instantiate",
+      "module": "FrontierResearch.Problem5.F1.Boundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Boundary.typing_is_proper",
+      "module": "FrontierResearch.Problem5.F1.Boundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Boundary.numeral_family_typable",
+      "module": "FrontierResearch.Problem5.F1.Boundary",
+      "allowed_axioms": ["propext"]
     }
   ]
 }

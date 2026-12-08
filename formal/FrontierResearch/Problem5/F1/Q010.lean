@@ -199,7 +199,7 @@ private theorem prependConv {d : List Kind} (n : Nat)
       (by simpa [prepend, domain, Ty.rename, upRen, instantiate, Ty.subst, liftSub,
         iterTy, arrows] using beta)
 
-/-- Every literal pair of Church numerals applied to K has this Fω typing. -/
+/-- Every literal pair of Church numerals applied to K has this first-order typing. -/
 theorem numeralPairKTyping (m n : Nat) :
     HasType [] [] (.app (.app (numeral m) (numeral n)) Term.kestrel)
       (.all .star (.arr (.var 0) (arrows (.var 0) (n^m)))) := by

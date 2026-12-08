@@ -1,6 +1,7 @@
 import FrontierResearch.Problem5.F1
 import FrontierResearch.Problem5.F1.Q010
 import FrontierResearch.Problem5.F1.Embedding
+import FrontierResearch.Problem5.F1.Boundary
 
 /-!
 # TLCA Problem 12 formal lane

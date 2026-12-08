@@ -1,42 +1,34 @@
-# TLCA Problem 12 Lean lane
+# F₁ in Lean
 
-The Problem5 namespace preserves the raw term and type syntax used by the
-TLCA #5 development. Problem5.F1 defines a Curry-style order-one fragment.
-Its first-order kinds are * and curried arrows with * domains, so
-* -> * -> * is admitted while (* -> *) -> * is rejected. Generalization,
-instantiation, and conversion use this restricted kinding. The family proof
-from #5 is replayed in Problem5.F1.Q010 for every m,n, including zero.
+The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term variables and type variables have separate de Bruijn indices. Every typing judgment records the original pure term. Lean 4.33.1 and its standard library suffice; the package has no third-party Lean dependencies. [Source revision](https://github.com/mhenglein/TLCA-5-positive-recursive-types/tree/512e7fe7ff105e71fcb361ee328d7f988ece6deb/formal/Problem5)
 
-The conversion relation is context-and-kind indexed. Its reflexivity, beta,
-symmetry, transitivity, and congruence constructors preserve a fixed `d` and
-`k`; beta checks the body, argument, and reduct. The theorem
-`Problem5.F1.conv_wellKinded` gives endpoint kinding, and the Q010 replay
-constructs those witnesses at every conversion site.
+## Proof map
 
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+| Question | Declarations | Source |
+|---|---|---|
+| Which constructor kinds does F₁ admit? | `FirstKind`, `HasKind`, `FirstContext`, `HasType` and `Typable` | [Restricted rules](FrontierResearch/Problem5/F1.lean) |
+| Can a conversion go outside the fragment? | `Conv d k a b` stays in context `d` at kind `k`. `conv_wellKinded` proves both endpoints have that kind. `no_unchecked_high_order_beta` excludes an ill-kinded intermediate expression. | [Conversion and negative test](FrontierResearch/Problem5/F1.lean) |
+| Does the syntax enforce the numerical bound? | `firstKind_iff_order_le_one`, `kind_instantiate` and `typing_is_proper` | [Order, substitution and boundary tests](FrontierResearch/Problem5/F1/Boundary.lean) |
+| Do these rules preserve Fω typability? | `hasKind_embed`, `conv_embed`, `hasType_embed` and `typable_embed` | [Inclusion into Fω](FrontierResearch/Problem5/F1/Embedding.lean) |
+
+## Numeral family
+
+The theorem `FrontierResearch.Problem5.F1.Q010.numeralPairKTyping` takes two natural numbers and no hypotheses. Its subject is `(Nₘ Nₙ) K` in empty contexts. Its result is `∀a. a → A_{n^m}(a)`, where `A₀(a) = a` and `A_{j+1}(a) = P → Aⱼ(a)` for `P = ∀X. X → X`. [Lean proof](FrontierResearch/Problem5/F1/Q010.lean) · [Ordinary proof](../research/claims/C001.md)
+
+| Step | Lean declaration |
+|---|---|
+| Type the inner numeral | `numeralStep` |
+| Use a unary power to iterate the outer numeral | `powerBeta`, `iterPowerConv`, `liftPowerConv`, `numeralAtConstructors` |
+| Substitute the unary arrow constructor, then apply to K | `prependConv`, `numeralPairKTyping` |
+| Recover the historical 22K term | `twoTwoKTyping` |
+| Obtain an existential F₁ typing; check both zero cases | [`numeral_family_typable` and the examples that follow](FrontierResearch/Problem5/F1/Boundary.lean) |
+
+## Check it
+
+Use an installation of Lean and Lake with the pinned [toolchain](lean-toolchain). From the repository root, run:
 
 ```sh
 python3 scripts/check_formal.py
 ```
 
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
-
-When adding a reviewed formal claim:
-
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
-
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result. The embedding theorems in
-Problem5.Embedding show that every F1 derivation reuses the same subject and
-is an Fω derivation. They do not prove the universal Fω-to-F1 collapse.
+This builds the modules, checks the exact axiom list for every [audited declaration](audit.json), and compiles [the audit](AxiomAudit.lean). One `leanchecker --fresh AxiomAudit` pass replays those declarations and all their imports in a fresh kernel. Adding a theorem to the audit requires an entry in both files. [Fresh-clone instructions](../docs/reproduction.md)
