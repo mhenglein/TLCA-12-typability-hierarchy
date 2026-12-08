@@ -503,6 +503,59 @@ theorem twoUseSameTerm :
   simpa using
     (close_shared finite_twoObservations twoUseClient)
 
+theorem twoUse_first_output_conv :
+    Omega.Conv firstClientOutput clientUnit := by
+  change Omega.Conv (Ty.app observationOne clientUnit) clientUnit
+  have h₁ : Omega.Conv
+      (Ty.app observationOne clientUnit)
+      (Ty.app observationZero clientUnit) := by
+    simpa [observationOne, instantiate, Ty.subst, liftSub,
+      observationZero_closed] using
+      (Omega.Conv.beta (k := .star)
+        (b := Ty.app observationZero (.var 0)) (a := clientUnit))
+  have h₂ : Omega.Conv
+      (Ty.app observationZero clientUnit) clientUnit := by
+    simpa [observationZero, instantiate, Ty.subst, liftSub] using
+      (Omega.Conv.beta (k := .star)
+        (b := .var 0) (a := clientUnit))
+  exact h₁.trans h₂
+
+theorem twoUse_second_output_conv :
+    Omega.Conv secondClientOutput (.arr clientUnit clientUnit) := by
+  change Omega.Conv
+    (.arr (Ty.app observationOne clientUnit)
+      (Ty.app observationOne clientUnit))
+    (.arr clientUnit clientUnit)
+  have h₁ : Omega.Conv
+      (Ty.app observationOne clientUnit)
+      (Ty.app observationZero clientUnit) := by
+    simpa [observationOne, instantiate, Ty.subst, liftSub,
+      observationZero_closed] using
+      (Omega.Conv.beta (k := .star)
+        (b := Ty.app observationZero (.var 0)) (a := clientUnit))
+  have h₂ : Omega.Conv
+      (Ty.app observationZero clientUnit) clientUnit := by
+    simpa [observationZero, instantiate, Ty.subst, liftSub] using
+      (Omega.Conv.beta (k := .star)
+        (b := .var 0) (a := clientUnit))
+  exact .arr (h₁.trans h₂) (h₁.trans h₂)
+
+theorem twoUse_outputs_distinct :
+    ¬ Omega.Conv firstClientOutput secondClientOutput := by
+  have hLeft := twoUse_first_output_conv
+  have hRight := twoUse_second_output_conv
+  have hUnit : ConversionNormal.BetaNormal clientUnit :=
+    .all (.arr .var .var)
+  have hArrow : ConversionNormal.BetaNormal (.arr clientUnit clientUnit) :=
+    .arr hUnit hUnit
+  intro eq
+  have h : Omega.Conv clientUnit (.arr clientUnit clientUnit) :=
+    hLeft.sym.trans (eq.trans hRight)
+  obtain ⟨w, hw₁, hw₂⟩ := convJoin h
+  have e₁ := ConversionNormal.normalStarEq hUnit hw₁
+  have e₂ := ConversionNormal.normalStarEq hArrow hw₂
+  cases e₁.symm.trans e₂
+
 end FiniteClients
 end Lowering
 end FrontierResearch
