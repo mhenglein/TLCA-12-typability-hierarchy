@@ -107,6 +107,17 @@
       "reviews": []
     },
     {
+      "id": "Q009",
+      "title": "Can the saturated and curried rules be related on the same pure term?",
+      "status": "open",
+      "path": "research/questions/Q009.md",
+      "owner": "",
+      "next_step": "Encode a saturated connective application and prove that its substitution is a well-kinded conversion.",
+      "depends_on": ["Q001"],
+      "evidence": [],
+      "reviews": []
+    },
+    {
       "id": "C001",
       "title": "Every pair of Church numerals applied to K has an F₁ typing",
       "status": "supported",

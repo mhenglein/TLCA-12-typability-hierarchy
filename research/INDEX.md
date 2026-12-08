@@ -53,3 +53,7 @@ No records yet.
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
   - Next: Recover the exact restrictions and compare the resulting class with Q004.
+
+- [Q009: Can the saturated and curried rules be related on the same pure term?](../research/questions/Q009.md) (open)
+  - Owner: unassigned
+  - Next: Encode a saturated connective application and prove that its substitution is a well-kinded conversion.
