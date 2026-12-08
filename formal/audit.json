@@ -255,6 +255,36 @@
       "name": "FrontierResearch.Lowering.Finite.of_closed_kinding",
       "module": "FrontierResearch.Lowering.Finite",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Representability.infer_iff",
+      "module": "FrontierResearch.Lowering.Representability",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Representability.canRepresent_iff",
+      "module": "FrontierResearch.Lowering.Representability",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Representability.table_iff",
+      "module": "FrontierResearch.Lowering.Representability",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Representability.no_component_representative",
+      "module": "FrontierResearch.Lowering.Representability",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Representability.identity_retyped",
+      "module": "FrontierResearch.Lowering.Representability",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Representability.higher_order_input_can_pass",
+      "module": "FrontierResearch.Lowering.Representability",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

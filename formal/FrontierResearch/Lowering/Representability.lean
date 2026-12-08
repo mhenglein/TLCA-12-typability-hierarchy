@@ -110,6 +110,25 @@ theorem canRepresent_iff (hk : HasKind d t k) :
     have same := (ConversionKeys.key_eq_iff hk (F1.Embedding.hasKind_embed hs)).mpr eq
     exact same ▸ (F1.conv_wellKinded (ConversionReflection.key_in_f1 hs)).2
 
+/-- Check every observation in a finite table. This is a common choice of
+representatives for one complete instantiation, obtained without choice. -/
+def tableOK {ts : Fin n → Ty} (hk : ∀ i, HasKind d (ts i) k) : Bool :=
+  (List.ofFn (fun i => canRepresent (hk i))).all id
+
+theorem table_iff {ts : Fin n → Ty} (hk : ∀ i, HasKind d (ts i) k) :
+    tableOK hk = true ↔ ∃ out : Fin n → Ty,
+      ∀ i, F1.HasKind d (out i) k ∧ Conv (ts i) (out i) := by
+  have each : tableOK hk = true ↔ ∀ i, canRepresent (hk i) = true := by
+    simp [tableOK, List.all_eq_true, List.mem_ofFn]
+  rw [each]
+  constructor
+  · intro h
+    refine ⟨fun i => (ConversionKeys.key (hk i)).val, fun i => ⟨?_, (ConversionKeys.key (hk i)).property.2⟩⟩
+    have hi := h i
+    simpa only [canRepresent, decide_eq_true_eq, infer_iff] using hi
+  · rintro ⟨out, valid⟩ i
+    exact (canRepresent_iff (hk i)).mpr ⟨out i, valid i⟩
+
 def quantified : Ty := .all Rigid.high (.arr
   (.app (.var 0) Conversion.identity) (.app (.var 0) Conversion.identity))
 

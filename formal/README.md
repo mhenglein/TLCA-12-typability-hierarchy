@@ -38,3 +38,5 @@ This builds the modules, checks the exact axiom list for every [audited declarat
 [Finite representatives](FrontierResearch/Lowering/ConversionKeys.lean) gives an executable normalizer and proves that its finite slots preserve and reflect conversion between observed uses of a free H. [Conversion after substitution](FrontierResearch/Lowering/ConversionReflection.lean) proves that an F₁ body can use the normal form of its argument under any of its binders. [Ordinary proof of the finite result](../research/claims/C003.md) · [Conversion proof](../research/claims/C004.md)
 
 [Whole-derivation lowering](FrontierResearch/Lowering/Rigid.lean) retypes every `Rigid.Deriv` judgment at the same raw subject. [Source fragment and proof](../research/claims/C005.md)
+
+[Shared declaration](FrontierResearch/Lowering/Shared.lean) checks two incompatible component choices in one client. [Finite introduction](FrontierResearch/Lowering/Finite.lean) gives a public entry for exact finite annotations. [Component test](FrontierResearch/Lowering/Representability.lean) decides whether each unrestricted component has a convertible F₁ type and checks a typed negative example.

@@ -52,3 +52,9 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.Finite.applySameTerm
 #print axioms FrontierResearch.Lowering.Finite.identityOmegaComponent
 #print axioms FrontierResearch.Lowering.Finite.of_closed_kinding
+#print axioms FrontierResearch.Lowering.Representability.infer_iff
+#print axioms FrontierResearch.Lowering.Representability.canRepresent_iff
+#print axioms FrontierResearch.Lowering.Representability.table_iff
+#print axioms FrontierResearch.Lowering.Representability.no_component_representative
+#print axioms FrontierResearch.Lowering.Representability.identity_retyped
+#print axioms FrontierResearch.Lowering.Representability.higher_order_input_can_pass
