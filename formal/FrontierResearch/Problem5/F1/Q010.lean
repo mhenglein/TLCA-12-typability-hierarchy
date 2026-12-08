@@ -5,6 +5,12 @@ open Omega
 
 abbrev unary := Kind.arr .star .star
 
+private theorem shiftVarKind {q : Kind} {d : List Kind} {i : Nat} {k : Kind}
+    (h : HasKind d (.var i) k) :
+    HasKind (q :: d) (.var (i+1)) k := by
+  cases h with
+  | var h => exact .var (by simpa using h)
+
 /-- Apply the constructor f to x exactly n times. -/
 def iterTy (f x : Ty) : Nat → Ty
   | 0 => x
@@ -86,26 +92,45 @@ private theorem iterAdd (f x : Ty) (m n : Nat) :
   | zero => rfl
   | succ _ ih => simp [iterTy, ih]
 
-private theorem powerBeta (i n : Nat) (x : Ty) :
-    Conv (.app (powerAt i n) x) (iterTy (.var i) x n) := by
-  have beta := Conv.beta (j := .star)
-    (b := iterTy (.var (i+1)) (.var 0) n) (a := x)
+private theorem powerBeta {d : List Kind} (i n : Nat) (x : Ty)
+    (hi : HasKind d (.var i) unary)
+    (hx : HasKind d x .star) :
+    Conv d .star (.app (powerAt i n) x) (iterTy (.var i) x n) := by
+  have body : HasKind (.star :: d)
+      (iterTy (.var (i+1)) (.var 0) n) .star :=
+    iterKind (d := .star :: d) (f := .var (i+1)) (x := .var 0)
+      (shiftVarKind (q := .star) hi) (.var rfl) n
+  have reduct : HasKind d (iterTy (.var i) x n) .star :=
+    iterKind (d := d) (f := .var i) (x := x) hi hx n
+  have reduct' : HasKind d
+      (instantiate (iterTy (.var (i+1)) (.var 0) n) x) .star := by
+    simpa [instantiate, iterSubst, Ty.subst, liftSub, upRen] using reduct
+  have beta := Conv.beta (d := d) (j := .star) body hx reduct'
   simpa [powerAt, instantiate, Ty.subst] using beta
 
-private theorem iterPowerConv (i r n : Nat) (x : Ty) :
-    Conv (iterTy (powerAt i r) x n) (iterTy (.var i) x (n*r)) := by
+private theorem iterPowerConv {d : List Kind} (i r n : Nat) (x : Ty)
+    (hi : HasKind d (.var i) unary) (hx : HasKind d x .star) :
+    Conv d .star (iterTy (powerAt i r) x n) (iterTy (.var i) x (n*r)) := by
   induction n with
-  | zero => simp [iterTy, Conv.refl]
+  | zero => simpa [iterTy] using (Conv.refl hx)
   | succ n ih =>
-    have red := Conv.trans (Conv.app (Conv.refl (a := powerAt i r)) ih)
-      (powerBeta i r (iterTy (.var i) x (n*r)))
+    have powerKind : HasKind d (powerAt i r) unary :=
+      .abs (iterKind (d := .star :: d) (f := .var (i+1)) (x := .var 0)
+        (shiftVarKind (q := .star) hi) (.var rfl) r)
+    have iterKind' : HasKind d (iterTy (.var i) x (n*r)) .star :=
+      iterKind (d := d) (f := .var i) (x := x) hi hx (n*r)
+    have red := Conv.trans (Conv.app (Conv.refl powerKind) ih)
+      (powerBeta (d := d) i r (iterTy (.var i) x (n*r)) hi iterKind')
     simpa [iterTy, Nat.succ_mul, iterAdd] using red
 
-private theorem liftPowerConv (r n : Nat) :
-    Conv (liftAt (powerAt 0 r) n) (liftAt (.var 0) (n*r)) := by
+private theorem liftPowerConv {d : List Kind} (r n : Nat)
+    (hf : HasKind d (.var 0) unary) :
+    Conv d .star (liftAt (powerAt 0 r) n) (liftAt (.var 0) (n*r)) := by
   apply Conv.all
-  apply Conv.arr .refl
-  have reduced := iterPowerConv 1 r n (.var 0)
+  apply Conv.arr
+  · exact Conv.refl (.var rfl)
+  have reduced := iterPowerConv (d := .star :: d) 1 r n (.var 0)
+    (shiftVarKind (q := .star) hf) (.var rfl)
   simpa [powerAt, Ty.rename, upRen] using reduced
 
 /-- Iterating at constructor kind multiplies the current exponent by n each time. -/
@@ -123,9 +148,12 @@ theorem numeralAtConstructors (m n : Nat) :
   | succ j ih =>
     let e := n^j
     have point : HasKind [unary] (powerAt 0 e) unary := .abs (iterKind (.var rfl) (.var rfl) e)
-    have cast : Conv (.arr (liftAt (powerAt 0 e) 1) (liftAt (powerAt 0 e) n))
+    have cast : Conv [unary] .star
+        (.arr (liftAt (powerAt 0 e) 1) (liftAt (powerAt 0 e) n))
         (.arr (liftAt (.var 0) e) (liftAt (.var 0) (n^(j+1)))) := by
-      simpa [e, Nat.pow_succ, Nat.mul_comm] using Conv.arr (liftPowerConv e 1) (liftPowerConv e n)
+      simpa [e, Nat.pow_succ, Nat.mul_comm] using
+        Conv.arr (liftPowerConv (d := [unary]) e 1 (.var rfl))
+          (liftPowerConv (d := [unary]) e n (.var rfl))
     have step := HasType.conv (instStage g point) cast (.arr (varLiftKind e) (varLiftKind (n^(j+1))))
     exact .app step ih
 
@@ -139,19 +167,37 @@ def arrows (x : Ty) : Nat → Ty
   | 0 => x
   | n+1 => .arr domain (arrows x n)
 
-private theorem prependConv (n : Nat) :
-    Conv (iterTy (prepend.rename Nat.succ) (.var 0) n) (arrows (.var 0) n) := by
-  induction n with
-  | zero => exact .refl
-  | succ n ih =>
-    exact .trans (.app .refl ih)
-      (show Conv _ (.arr domain (arrows (.var 0) n)) from
-        Conv.beta (j := .star))
+private theorem prependKind {d : List Kind} :
+    HasKind d (prepend.rename Nat.succ) unary := by
+  simpa [prepend, domain, Ty.rename, upRen] using
+    (HasKind.abs (d := d) (j := .star)
+      (HasKind.arr (domainKind (d := .star :: d)) (.var rfl)))
 
 private theorem arrowKind (hx : HasKind d x .star) (n : Nat) : HasKind d (arrows x n) .star := by
   induction n with
   | zero => exact hx
   | succ _ ih => exact .arr domainKind ih
+
+private theorem prependConv {d : List Kind} (n : Nat)
+    (hx : HasKind d (.var 0) .star) :
+    Conv d .star (iterTy (prepend.rename Nat.succ) (.var 0) n) (arrows (.var 0) n) := by
+  induction n with
+  | zero => exact Conv.refl hx
+  | succ n ih =>
+    have argument : HasKind d (arrows (.var 0) n) .star := arrowKind hx n
+    have reduct : HasKind d (.arr domain (arrows (.var 0) n)) .star :=
+      .arr (domainKind (d := d)) (arrowKind hx n)
+    have reduct' : HasKind d
+        (instantiate (.arr domain (.var 0))
+          (arrows (.var 0) n)) .star := by
+      simpa [domain, instantiate, Ty.subst, liftSub, upRen] using reduct
+    have beta := Conv.beta (d := d) (j := .star)
+      (b := .arr domain (.var 0))
+      (a := arrows (.var 0) n)
+      (HasKind.arr (domainKind (d := .star :: d)) (.var rfl)) argument reduct'
+    exact .trans (.app (Conv.refl (prependKind (d := d))) ih)
+      (by simpa [prepend, domain, Ty.rename, upRen, instantiate, Ty.subst, liftSub,
+        iterTy, arrows] using beta)
 
 /-- Every literal pair of Church numerals applied to K has this Fω typing. -/
 theorem numeralPairKTyping (m n : Nat) :
@@ -164,9 +210,11 @@ theorem numeralPairKTyping (m n : Nat) :
     apply HasType.lam (.var rfl)
     apply HasType.conv (a := .arr domain (.var 0))
     · exact .lam domainKind (.var rfl (.var rfl))
-    · exact .sym (prependConv 1)
+    · exact .sym (prependConv (d := [Kind.star]) 1 (.var rfl))
     · exact .app (.abs (.arr domainKind (.var rfl))) (.var rfl)
-  exact .conv (.app use k) (.all (.arr .refl (prependConv (n^m))))
+  exact .conv (.app use k)
+      (.all (.arr (Conv.refl (.var rfl))
+        (prependConv (d := [Kind.star]) (n^m) (.var rfl))))
     (.all (.arr (.var rfl) (arrowKind (.var rfl) (n^m))))
 
 

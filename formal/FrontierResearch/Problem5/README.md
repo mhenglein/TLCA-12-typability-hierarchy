@@ -17,6 +17,18 @@ file formal/Problem5/Work/Q010.lean. It keeps the same iterTy, liftAt, stage,
 numeral, conversion, and application structure. The proof is quantified over
 m,n : Nat, so m=0 and n=0 are included. The twoTwoK theorem specializes m=n=2.
 
+Conversion is indexed by one constructor context and one kind:
+`Conv d k a b` never changes `d` or `k` across symmetry, transitivity, or a
+congruence step. Reflexivity requires `HasKind d a k`. A beta step requires a
+well-kinded body, argument, and reduct at that same context and result kind.
+`conv_wellKinded` proves both endpoints remain kindable. Q010 supplies these
+witnesses explicitly; its only beta steps are the unary constructor calls
+`λa. fᵉ a` and `λa. domain → a`. Thus the family replay does not rely on an
+unrestricted conversion escape or on an unkindable intermediate. The negative
+control `no_unchecked_high_order_beta` rejects the old bad redex with
+`higherOrderArgument`, so symmetry and transitivity cannot hide it.
+
 Embedding.lean maps each F1 kinding, conversion, and subject typing derivation
-to the unrestricted Fω judgment. It establishes inclusion of derivations, not
-the open Fω-to-F1 collapse conjecture.
+to the unrestricted Fω judgment. `typable_embed` lifts the complete Curry-style
+typability predicate. It establishes inclusion of derivations, not the open
+Fω-to-F1 collapse conjecture.

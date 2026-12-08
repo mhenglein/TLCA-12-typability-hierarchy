@@ -17,12 +17,13 @@ theorem hasKind_embed {d : List Kind} {t : Ty} {k : Kind}
   | app hf ha ihf iha => exact .app ihf iha
 
 /-- Every restricted conversion is an Fω conversion. -/
-theorem conv_embed {a b : Ty} (h : Conv a b) : Omega.Conv a b := by
+theorem conv_embed {d : List Kind} {k : Kind} {a b : Ty}
+    (h : Conv d k a b) : Omega.Conv a b := by
   induction h with
-  | refl => exact .refl
+  | refl _ => exact .refl
   | sym h ih => exact .sym ih
   | trans h₁ h₂ ih₁ ih₂ => exact .trans ih₁ ih₂
-  | beta => exact .beta
+  | beta _ _ _ => exact .beta
   | arr h₁ h₂ ih₁ ih₂ => exact .arr ih₁ ih₂
   | all h ih => exact .all ih
   | abs h ih => exact .abs ih
@@ -39,6 +40,12 @@ theorem hasType_embed {d : List Kind} {g : List Ty} {m : Term} {a : Ty}
   | inst hm ha ihm => exact .inst ihm (hasKind_embed ha)
   | conv hm hc hb ihm =>
       exact .conv ihm (conv_embed hc) (hasKind_embed hb)
+
+theorem typable_embed {m : Term} : Typable m → Omega.Typable m := by
+  rintro ⟨d, g, a, hctx, hterms, hm⟩
+  refine ⟨d, g, a, ?_, hasType_embed hm⟩
+  intro t ht
+  exact hasKind_embed (hterms t ht)
 
 /-- The complete numeral-family certificate embeds in the unrestricted calculus. -/
 theorem numeralPairKTyping_embed (m n : Nat) :

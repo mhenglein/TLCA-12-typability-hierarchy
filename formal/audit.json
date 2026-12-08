@@ -32,6 +32,21 @@
       "allowed_axioms": ["propext"]
     },
     {
+      "name": "FrontierResearch.Problem5.F1.conv_wellKinded",
+      "module": "FrontierResearch.Problem5.F1",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.no_high_order_argument",
+      "module": "FrontierResearch.Problem5.F1",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.no_unchecked_high_order_beta",
+      "module": "FrontierResearch.Problem5.F1",
+      "allowed_axioms": ["propext"]
+    },
+    {
       "name": "FrontierResearch.Problem5.F1.Q010.numeralPairKTyping",
       "module": "FrontierResearch.Problem5.F1.Q010",
       "allowed_axioms": ["propext"]
@@ -48,6 +63,16 @@
     },
     {
       "name": "FrontierResearch.Problem5.F1.Embedding.hasType_embed",
+      "module": "FrontierResearch.Problem5.F1.Embedding",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Embedding.conv_embed",
+      "module": "FrontierResearch.Problem5.F1.Embedding",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Embedding.typable_embed",
       "module": "FrontierResearch.Problem5.F1.Embedding",
       "allowed_axioms": ["propext"]
     },

@@ -26,12 +26,6 @@ theorem firstKind_unary : FirstKind (.arr .star .star) := inferInstance
 def curriedBinary : Ty :=
   .abs .star (.abs .star (.arr (.var 1) (.arr (.var 0) (.var 1))))
 
-theorem curriedBinary_kind :
-    HasKind [] curriedBinary (.arr .star (.arr .star .star)) := by
-  apply HasKind.abs
-  apply HasKind.abs
-  exact .arr (.var rfl) (.arr (.var rfl) (.var rfl))
-
 theorem not_firstKind_order_two :
     ¬ FirstKind (.arr (.arr .star .star) .star) := by
   intro h
@@ -47,20 +41,45 @@ inductive HasKind : List Kind → Ty → Kind → Prop where
   | app : [FirstKind j] →
       HasKind d f (.arr .star j) → HasKind d a .star → HasKind d (.app f a) j
 
+theorem curriedBinary_kind :
+    HasKind [] curriedBinary (.arr .star (.arr .star .star)) := by
+  apply HasKind.abs
+  apply HasKind.abs
+  exact .arr (.var rfl) (.arr (.var rfl) (.var rfl))
+
 /-- Constructor conversion with no higher-order beta step.
 All beta redexes have a star domain and first-order codomain. The
 all/abs/app/arr constructors preserve the same first-order syntax, so a
 transitive conversion cannot introduce a higher-order redex in the middle. -/
-inductive Conv : Ty → Ty → Prop where
-  | refl : Conv a a
-  | sym : Conv a b → Conv b a
-  | trans : Conv a b → Conv b c → Conv a c
+inductive Conv : List Kind → Kind → Ty → Ty → Prop where
+  | refl : HasKind d a k → Conv d k a a
+  | sym : Conv d k a b → Conv d k b a
+  | trans : Conv d k a b → Conv d k b c → Conv d k a c
   | beta : [FirstKind j] →
-      Conv (.app (.abs .star b) a) (instantiate b a)
-  | arr : Conv a c → Conv b d → Conv (.arr a b) (.arr c d)
-  | all : [FirstKind k] → Conv a b → Conv (.all k a) (.all k b)
-  | abs : Conv a b → Conv (.abs .star a) (.abs .star b)
-  | app : Conv f g → Conv a b → Conv (.app f a) (.app g b)
+      HasKind (.star :: d) b j →
+      HasKind d a .star →
+      HasKind d (instantiate b a) j →
+      Conv d j (.app (.abs .star b) a) (instantiate b a)
+  | arr : Conv d .star a c → Conv d .star b e →
+      Conv d .star (.arr a b) (.arr c e)
+  | all : [FirstKind q] → Conv (q :: d) .star a b →
+      Conv d .star (.all q a) (.all q b)
+  | abs : [FirstKind j] → Conv (.star :: d) j a b →
+      Conv d (.arr .star j) (.abs .star a) (.abs .star b)
+  | app : [FirstKind j] → Conv d (.arr .star j) f g →
+      Conv d .star a b → Conv d j (.app f a) (.app g b)
+
+theorem conv_wellKinded {d : List Kind} {k : Kind} {a b : Ty}
+    (h : Conv d k a b) : HasKind d a k ∧ HasKind d b k := by
+  induction h with
+  | refl h => exact ⟨h, h⟩
+  | sym _ ih => exact ⟨ih.2, ih.1⟩
+  | trans _ _ ih₁ ih₂ => exact ⟨ih₁.1, ih₂.2⟩
+  | beta hb ha hr => exact ⟨.app (.abs hb) ha, hr⟩
+  | arr _ _ ih₁ ih₂ => exact ⟨.arr ih₁.1 ih₂.1, .arr ih₁.2 ih₂.2⟩
+  | all _ ih => exact ⟨.all ih.1, .all ih.2⟩
+  | abs _ ih => exact ⟨.abs ih.1, .abs ih.2⟩
+  | app _ _ ih₁ ih₂ => exact ⟨.app ih₁.1 ih₂.1, .app ih₁.2 ih₂.2⟩
 
 /-- Curry-style F1 subject typing. Terms and type syntax are exactly #5's. -/
 inductive HasType : List Kind → List Ty → Term → Ty → Prop where
@@ -72,7 +91,7 @@ inductive HasType : List Kind → List Ty → Term → Ty → Prop where
       HasType d g m (.all k b)
   | inst : HasType d g m (.all k b) → HasKind d a k →
       HasType d g m (instantiate b a)
-  | conv : HasType d g m a → Conv a b → HasKind d b .star →
+  | conv : HasType d g m a → Conv d .star a b → HasKind d b .star →
       HasType d g m b
 
 def FirstContext : List Kind → Prop
@@ -100,5 +119,29 @@ theorem no_high_context :
     ¬ FirstContext [(.arr (.arr .star .star) .star)] := by
   intro h
   exact not_firstKind_order_two h.1
+
+/-- The higher-order argument used by the unindexed-beta counterexample is not
+well-kinded in F1, even in a context containing a star. -/
+def higherOrderArgument : Ty := .abs (.arr .star .star) (.var 0)
+
+theorem no_high_order_argument :
+    ¬ HasKind [.star] higherOrderArgument .star := by
+  intro h
+  change HasKind [.star] (.abs (.arr .star .star) (.var 0)) .star at h
+  cases h
+
+def badBeta : Ty :=
+  .app (.abs .star (.var 1)) higherOrderArgument
+
+theorem no_unchecked_high_order_beta :
+    ¬ Conv [.star] .star badBeta (.var 0) := by
+  intro h
+  have source := (conv_wellKinded h).1
+  change HasKind [.star]
+    (.app (.abs .star (.var 1)) higherOrderArgument) .star at source
+  have argument : HasKind [.star] higherOrderArgument .star := by
+    cases source with
+    | app _ ha => exact ha
+  exact no_high_order_argument argument
 
 end FrontierResearch.Problem5.F1

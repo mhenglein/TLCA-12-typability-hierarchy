@@ -7,6 +7,12 @@ Its first-order kinds are * and curried arrows with * domains, so
 instantiation, and conversion use this restricted kinding. The family proof
 from #5 is replayed in Problem5.F1.Q010 for every m,n, including zero.
 
+The conversion relation is context-and-kind indexed. Its reflexivity, beta,
+symmetry, transitivity, and congruence constructors preserve a fixed `d` and
+`k`; beta checks the body, argument, and reduct. The theorem
+`Problem5.F1.conv_wellKinded` gives endpoint kinding, and the Q010 replay
+constructs those witnesses at every conversion site.
+
 The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
 
 ```sh
