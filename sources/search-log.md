@@ -38,3 +38,7 @@ are retrieval-time metadata; the `cites:` query was used for comparable counts,
 not as a claim of complete coverage. No open full text of GHR93 was located in
 the publisher or publication-list routes checked. These boundaries are
 retained as open obligations in literature.md.
+
+## GHR93 original-source search, 8 December 2026
+
+The [standalone source audit](ghr93.md) records the 2021 IOS publisher page, the 2006 Torino group bibliography, open-text indexes and a verified print holding. The group’s 2006 Wayback entry was located from its author index and read in full. An exact-title search alone missed its older BibTeX identifier.

@@ -30,7 +30,7 @@ For proof work, start with the [literature guide](literature.md). Its sections m
 | --- | --- | --- |
 | URZ97 | [Urzyczyn, Type reconstruction in Fomega](https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/type-reconstruction-in-f/09801F71EA74861186A4952410A2AE3F) | Cambridge abstract, DOI metadata, and page range. The article PDF was not available in the inspected session. |
 | MAL97 | [Malecki, Proofs in system Fomega can be done in system Fomega-one](https://doi.org/10.1007/3-540-63172-0_46) | DOI metadata and abstract mirrors. The Springer chapter was not inspected in full. |
-| GHR93 | [Giannini, Honsell, and Ronchi Della Rocca, Type inference](https://doi.org/10.3233/FI-1993-191-205) | Abstract and bibliographic record. It is relevant to syntax-directed Fomega inference, not a resolution of the collapse conjecture. |
+| GHR93 | [Giannini, Honsell, and Ronchi Della Rocca, Type inference](https://doi.org/10.3233/FI-1993-191-205) | The author’s announcement gives the conditional result. [Source recovery and comparison with issue 4](ghr93.md). |
 | URZ93 | [Urzyczyn, Type reconstruction in Fω is undecidable](https://doi.org/10.1007/BFb0037122) | Conference version, pp. 418–432. |
 | GRR88 | [Giannini and Ronchi Della Rocca, Characterization of typings in polymorphic type discipline](https://doi.org/10.1109/LICS.1988.5101) | Urzyczyn's 1991 letter points to this earlier System F example. |
 

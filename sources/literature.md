@@ -226,3 +226,5 @@ search result with stated limits, not a proof that no later paper exists.
 4. Inspect the OpenAlex forward-citation sets for URZ97, MAL97, and GHR93
    beyond their titles, and check Crossref, Semantic Scholar, DBLP, and Google
    Scholar for records missed by OpenAlex.
+
+The [1993 source audit](ghr93.md) gives the exact quantifiers available from the author, the status of the occurrence restriction, and the comparison with issue 4.

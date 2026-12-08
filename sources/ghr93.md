@@ -1,0 +1,42 @@
+# The 1993 lowering theorem
+
+Giannini, Honsell and Ronchi Della Rocca published *Type Inference: Some Results, Some Problems* in *Fundamenta Informaticae* 19(1–2), pp. 87–125. The 1993 author announcement states the conclusion. The published abstract and the bibliographies we could read omit the technical hypothesis. We have not verified the theorem number, its page, the exact predicate, or the correspondence of its rules with this formalization. [Journal DOI](https://doi.org/10.3233/FI-1993-191-205) · [Author’s announcement, 10 February 1993](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00026.html) · [Publisher’s issue abstract](https://journals.sagepub.com/doi/pdf/10.3233/FI-1993-193-401#page=1)
+
+## What the author actually claimed
+
+| Feature | Verified from the announcement |
+|---|---|
+| Input | A derivation D of A ⊢ M : a in Fₙ, with n > 3 in the exchange’s numbering. |
+| Hypothesis | A condition on occurrences of type variables of order greater than 3 *in the derivation D*. The message sends the reader to the paper for its specification. |
+| Output | An effective transformation produces a derivation of A′ ⊢ M : a′ in F₃. The pure subject M is identical. The basis A′ and result a′ may change. |
+| Scope | The author labels collapse for all terms a conjecture and says the proof of the partial result cannot be applied to all derivations. |
+| Index | Kucan identifies F₂ as ordinary System F. The target F₃ is one level above System F, the level TLCA calls F₁. The numbering alone does not identify the derivation rules. |
+
+[Original question from Kucan](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00021.html) · [Ronchi Della Rocca’s reply](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00026.html) · [TLCA statement](https://tlca.di.unito.it/opltlca/opltlcasu19.html)
+
+## Does it cover #4?
+
+**Unknown.** Issue #4 fixes one constructor H of kind (★→★)→★ and starts with fully applied occurrences at closed, monomorphic unary arguments. A finite proof has finitely many observed occurrences; that fact supplies no information about the paper’s extra condition. In particular, we cannot infer that it permits repeated use, quantification over H, substituting a different constructor for H, or conversion between equivalent arguments. An abstract describing a restriction of *higher-order semi-unification* concerns the inference reduction; it does not state the hypothesis on D in the lowering theorem. [Issue 4](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) · [Restricted lowering audit](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/8)
+
+| Test to apply to the original proof | Why it matters here |
+|---|---|
+| Is the restriction imposed on the initial syntax, a normalized derivation, or type schemes? | H can appear or disappear when a constructor redex contracts. |
+| Which occurrences count under abstractions, instantiations and changes of basis? | A single quantified declaration can be instantiated at different bodies. |
+| Is the predicate invariant under constructor β-conversion? | Our closed arguments λx.x and λx.(λy.y)x have different syntax and the same normal form. |
+| May multiple instantiations of one declaration choose independently? | The #4 typing route must use one compatible declaration at each shared occurrence. |
+
+These are tests for the missing source. Our checked [finite conversion result](../research/claims/C003.md) and [substitution result](../research/claims/C004.md) are independent of the historical theorem.
+
+## Where the search reached
+
+Checked on 8 December 2026.
+
+| Source inspected | What it supplied |
+|---|---|
+| [Archived IOS Press article](https://web.archive.org/web/20210515212425/https://content.iospress.com/articles/fundamenta-informaticae/fi19-1-2-05) | The publisher’s original article record, bibliographic metadata, abstract and a login or purchase prompt. The current publisher and the archived record’s PDF link did not supply the article pages in this session. |
+| [Torino research group’s own bibliographic record](https://web.archive.org/web/20060623133858/http://www.di.unito.it/~lambda/biblio/entry-Giannini-Honsell-Ronchi-FI-92.html) | The title, three authors, issue and page range. Its BibTeX key ends in FI-92 but the entry says 1993. It has no manuscript attachment. |
+| [University of Turin](https://iris.unito.it/handle/2318/110309) and [zbMATH Open, Zbl 0797.68026](https://zbmath.org/0797.68026) | Turin explicitly lists no associated file. The zbMATH summary restates the published abstract. |
+| [OpenAlex record W82985438](https://api.openalex.org/works/W82985438), [Semantic Scholar](https://api.semanticscholar.org/graph/v1/paper/DOI:10.3233/FI-1993-191-205?fields=title,openAccessPdf) and [Unpaywall DOI lookup](https://unpaywall.org/products/api) | OpenAlex lists neither a PDF nor full-text XML. Semantic Scholar lists no open PDF URL. Unpaywall returned no open location. These are findings about these indexes. |
+| [Paris ENS mathematics library, paper holdings](https://cfp.mathdoc.fr/library/19/etat/?electronique=&pcmath=true&positionne=True) | The row for print ISSN 0169-2968 lists volumes 16 (1992) through 74 (2006), covering volume 19. The row records no gap in that sequence. This is a verified source for a library scan. |
+
+The volume contents PDF has a **different DOI** from the paper. It contains the article abstract; it cannot supply theorem numbers. A scan request can identify the article by *Fundamenta Informaticae*, vol. 19, combined issue 1–2, 1993, pp. 87–125, print ISSN 0169-2968, DOI 10.3233/FI-1993-191-205. Once the pages are accessible, record the theorem’s printed page and every definition it invokes, then try the four tests above. [Issue 8](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/8)
