@@ -131,8 +131,7 @@ nontrivial Fomega level, with constructors of rank 1, and that no example
 separating the levels was known to him at that time:
 https://www.seas.upenn.edu/~sweirich/types/archive/1991/msg00054.html
 
-This is stronger evidence for the specific 22K fact than the TLCA #5 summary,
-but it is still a mailing-list message rather than a theorem proof.
+The message dates the 22K observation. The [checked family proof](../research/claims/C001.md) supplies a derivation for this instance and both arbitrary indices.
 
 Ronchi Della Rocca's 10 February 1993 message records a partial result from
 Giannini, Honsell, and Ronchi Della Rocca. Under technical constraints on
@@ -223,8 +222,7 @@ search result with stated limits, not a proof that no later paper exists.
 2. Compare Girard's decorated F1 presentation with the F1
    presentation used by the formalization, then formalize abstraction-connective
    substitution and the raw-term erasure lemma. [Presentation comparison](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/9)
-3. Check whether Q010's numeral family really stays inside F1 after every
-   constructor substitution, conversion, and zero case.
+3. Use the [checked numeral family](../research/claims/C001.md) as a control for proposed order-two obstructions. It fits F₁ at every constructor substitution and conversion, including the zero cases.
 4. Inspect the OpenAlex forward-citation sets for URZ97, MAL97, and GHR93
    beyond their titles, and check Crossref, Semantic Scholar, DBLP, and Google
    Scholar for records missed by OpenAlex.

@@ -4,13 +4,18 @@
     {
       "id": "A001",
       "title": "Check the order bound throughout the numeral family",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A001.md",
-      "owner": "Formal lane",
-      "next_step": "Rebuild the #5 numeral proof in the restricted rules.",
+      "owner": "",
+      "next_step": "Use the checked family to reject proposed separator examples.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch/Problem5/F1.lean",
+        "formal/FrontierResearch/Problem5/F1/Q010.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-08-first-order.md"
+      ]
     },
     {
       "id": "A002",
@@ -20,32 +25,47 @@
       "owner": "",
       "next_step": "Recover the missing primary texts for the prior-proof audit and restricted lowering theorem.",
       "depends_on": [],
-      "evidence": ["sources/literature.md", "sources/references.bib", "sources/search-log.md"],
+      "evidence": [
+        "sources/literature.md",
+        "sources/references.bib",
+        "sources/search-log.md"
+      ],
       "reviews": []
     },
     {
       "id": "Q001",
       "title": "Does the restricted rule system embed into Curry-style Fω?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q001.md",
-      "owner": "Formal lane",
-      "next_step": "Validate the kind and conversion boundaries and prove rule preservation.",
+      "owner": "",
+      "next_step": "Use the same-term embedding and pursue the independent presentation comparison.",
       "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch/Problem5/F1.lean",
+        "formal/FrontierResearch/Problem5/F1/Embedding.lean",
+        "formal/FrontierResearch/Problem5/F1/Boundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-08-first-order.md"
+      ]
     },
     {
       "id": "Q002",
       "title": "Does the whole numeral-pair derivation fit F₁?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q002.md",
-      "owner": "Formal lane",
-      "next_step": "Verify both numeral inductions, all instantiations and every conversion in the #5 numeral proof.",
+      "owner": "",
+      "next_step": "Use the positive family when testing candidate F₁ obstructions.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch/Problem5/F1/Q010.lean",
+        "formal/FrontierResearch/Problem5/F1/Boundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-08-first-order.md"
+      ]
     },
     {
       "id": "Q004",
@@ -113,24 +133,47 @@
       "path": "research/questions/Q009.md",
       "owner": "",
       "next_step": "Encode a saturated connective application and prove that its substitution is a well-kinded conversion.",
-      "depends_on": ["Q001"],
+      "depends_on": [
+        "Q001"
+      ],
       "evidence": [],
       "reviews": []
     },
     {
       "id": "C001",
       "title": "Every pair of Church numerals applied to K has an F₁ typing",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C001.md",
-      "owner": "Integration chat",
-      "next_step": "Check the general Lean derivation and its conversion boundaries.",
+      "owner": "",
+      "next_step": "Use the family as a positive control for the separation search.",
       "depends_on": [
         "Q001"
       ],
       "evidence": [
+        "formal/FrontierResearch/Problem5/F1/Q010.lean",
+        "formal/FrontierResearch/Problem5/F1/Boundary.lean",
         "research/claims/C001.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-first-order.md"
+      ]
+    },
+    {
+      "id": "C002",
+      "title": "Every first-order typing embeds into Fω with the same term and type",
+      "status": "established",
+      "path": "research/claims/C002.md",
+      "owner": "",
+      "next_step": "Use this inclusion to check proposed fragment translations.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Problem5/F1/Embedding.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-08-first-order.md"
+      ]
     }
   ]
 }

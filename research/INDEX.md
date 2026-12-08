@@ -6,9 +6,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-- [A001: Check the order bound throughout the numeral family](../research/approaches/A001.md) (active)
-  - Owner: Formal lane
-  - Next: Rebuild the #5 numeral proof in the restricted rules.
+- [A001: Check the order bound throughout the numeral family](../research/approaches/A001.md) (completed)
+  - Owner: unassigned
+  - Next: Use the checked family to reject proposed separator examples.
 
 - [A002: Locate the original statements, later results and correction evidence](../research/approaches/A002.md) (completed)
   - Owner: unassigned
@@ -16,9 +16,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Claims
 
-- [C001: Every pair of Church numerals applied to K has an F₁ typing](../research/claims/C001.md) (supported)
-  - Owner: Integration chat
-  - Next: Check the general Lean derivation and its conversion boundaries.
+- [C001: Every pair of Church numerals applied to K has an F₁ typing](../research/claims/C001.md) (established)
+  - Owner: unassigned
+  - Next: Use the family as a positive control for the separation search.
+
+- [C002: Every first-order typing embeds into Fω with the same term and type](../research/claims/C002.md) (established)
+  - Owner: unassigned
+  - Next: Use this inclusion to check proposed fragment translations.
 
 ## Experiments
 
@@ -26,13 +30,13 @@ No records yet.
 
 ## Questions
 
-- [Q001: Does the restricted rule system embed into Curry-style Fω?](../research/questions/Q001.md) (open)
-  - Owner: Formal lane
-  - Next: Validate the kind and conversion boundaries and prove rule preservation.
+- [Q001: Does the restricted rule system embed into Curry-style Fω?](../research/questions/Q001.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the same-term embedding and pursue the independent presentation comparison.
 
-- [Q002: Does the whole numeral-pair derivation fit F₁?](../research/questions/Q002.md) (open)
-  - Owner: Formal lane
-  - Next: Verify both numeral inductions, all instantiations and every conversion in the #5 numeral proof.
+- [Q002: Does the whole numeral-pair derivation fit F₁?](../research/questions/Q002.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the positive family when testing candidate F₁ obstructions.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
