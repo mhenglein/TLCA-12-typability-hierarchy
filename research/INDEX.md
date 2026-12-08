@@ -10,9 +10,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Formal lane
   - Next: Rebuild the #5 numeral proof in the restricted rules.
 
-- [A002: Locate the original statements, later results and correction evidence](../research/approaches/A002.md) (active)
-  - Owner: Literature lane
-  - Next: Trace the core papers and record primary evidence and access limits.
+- [A002: Locate the original statements, later results and correction evidence](../research/approaches/A002.md) (completed)
+  - Owner: unassigned
+  - Next: Recover the missing primary texts for the prior-proof audit and restricted lowering theorem.
 
 ## Claims
 

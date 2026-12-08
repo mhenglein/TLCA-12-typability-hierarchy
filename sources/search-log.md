@@ -27,6 +27,8 @@ hit is recorded as not found in this pass, not as proof of nonexistence.
 
 ## Search limits
 
+The Types archive's 1993 chronological index links Kucan's original question [KUC93] to the terminology quoted in the reply [RDR93]. Kucan explicitly identifies F₂ with ordinary System F. Rémy's course bibliography (printed p. 228) also cites Małecki. It supplies a concrete example of material outside the single indexed OpenAlex citation. [Kucan's message](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00021.html) · [Rémy's notes](https://pauillac.inria.fr/~remy/mpri/cours-fomega.pdf)
+
 Cambridge's article page exposed only the abstract without institutional
 access. Springer exposed bibliographic metadata and the abstract via secondary
 mirrors. DBLP's direct export request was blocked by an anti-bot challenge, so

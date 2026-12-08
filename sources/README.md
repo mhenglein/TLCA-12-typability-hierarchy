@@ -1,9 +1,6 @@
 # Sources
 
-This directory records the evidence used for TLCA Problem 12. The project
-separates full text that was actually inspected from metadata and status pages.
-The latter are leads or bibliographic evidence, not substitutes for a theorem
-proof.
+For proof work, start with the [literature guide](literature.md). Its sections map the published rules, known examples, and earlier collapse attempts to the open questions. Use the same citation keys in notes and papers. [BibTeX library](references.bib) · [Search log](search-log.md) · [PDF checksums](checksums.md)
 
 ## Primary sources inspected
 
@@ -24,7 +21,8 @@ proof.
 ## Historical correspondence inspected
 
 - [Urzyczyn, Typability in F-omega, 29 September 1991](https://www.seas.upenn.edu/~sweirich/types/archive/1991/msg00054.html) records the rank-1 typing of 22K and says that no level-separating example was known then.
-- [Ronchi Della Rocca, Typing Power of F-omega, 10 February 1993](https://www.cis.upenn.edu/~bcpierce/types/archives/1993/msg00026.html) records a constrained effective lowering from Fn to F3 and explicitly says that it does not generalize to all derivations.
+- KUC93 gives the index convention used in the 1993 correspondence. Kucan calls ordinary System F “F₂” and asks about separation above F₃. [Kucan, 5 February 1993](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00021.html)
+- RDR93 reports a procedure that lowers some derivations to F₃ while preserving the raw term. The letter omits the occurrence restrictions. [Ronchi Della Rocca, 10 February 1993](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00026.html)
 
 ## Metadata or abstract only
 
@@ -33,7 +31,8 @@ proof.
 | URZ97 | [Urzyczyn, Type reconstruction in Fomega](https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/type-reconstruction-in-f/09801F71EA74861186A4952410A2AE3F) | Cambridge abstract, DOI metadata, and page range. The article PDF was not available in the inspected session. |
 | MAL97 | [Malecki, Proofs in system Fomega can be done in system Fomega-one](https://doi.org/10.1007/3-540-63172-0_46) | DOI metadata and abstract mirrors. The Springer chapter was not inspected in full. |
 | GHR93 | [Giannini, Honsell, and Ronchi Della Rocca, Type inference](https://doi.org/10.3233/FI-1993-191-205) | Abstract and bibliographic record. It is relevant to syntax-directed Fomega inference, not a resolution of the collapse conjecture. |
-| BAKEL97-ABS | [Journal record for BAKEL97](https://doi.org/10.1016/S0168-0072(96)00036-X) | Abstract confirms the type-assignment cube, strong normalization, and the typed/type-assignment distinction. |
+| URZ93 | [Urzyczyn, Type reconstruction in Fω is undecidable](https://doi.org/10.1007/BFb0037122) | Conference version, pp. 418–432. |
+| GRR88 | [Giannini and Ronchi Della Rocca, Characterization of typings in polymorphic type discipline](https://doi.org/10.1109/LICS.1988.5101) | Urzyczyn's 1991 letter points to this earlier System F example. |
 
 ## Status and discovery pages
 

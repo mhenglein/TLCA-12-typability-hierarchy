@@ -142,9 +142,11 @@ that the constraints are technical and the proof cannot be generalized to all
 derivations:
 https://www.cis.upenn.edu/~bcpierce/types/archives/1993/msg00026.html
 
-The message uses a different numbering convention from TLCA12's F0/F1
-notation. It is evidence for a restricted lowering theorem, not evidence that
-Fomega collapses at TLCA12's F1.
+Jakov Kucan's original question [KUC93] calls ordinary System F “F₂”.
+In that exchange F₃ is the first extension above System F, the level TLCA
+calls F₁. This identifies the intended level. The exact paper rules and
+the omitted occurrence conditions still matter for reusing the theorem.
+[Kucan's question](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00021.html) · [Restricted lowering issue](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/8)
 
 The #5 repository contains a checked positive control for this project:
 Q010's numeral-family derivation:
@@ -178,7 +180,7 @@ higher-order semi-unification, and proves conditional inference undecidable.
 It is the natural source for algorithmic obligations in a future collapse proof.
 It does not prove the collapse conjecture. The exact technical conditions in its
 restricted lowering result remain an explicit follow-up in issue #8; no open
-full text was located in the source routes recorded in [search-log.md].
+full text was located in the source routes recorded in the [search log](search-log.md).
 
 Giannini and Ronchi Della Rocca's 1988 characterization-of-typings paper is an
 earlier source for polymorphic type assignment. Its metadata was checked, but
@@ -218,9 +220,9 @@ search result with stated limits, not a proof that no later paper exists.
 
 1. Obtain and inspect complete URZ97 and MAL97 texts or author-authorized
    copies, then locate exact theorem and counterexample pages.
-2. [Issue #9] Compare Girard's decorated F1 presentation with the F1
+2. Compare Girard's decorated F1 presentation with the F1
    presentation used by the formalization, then formalize abstraction-connective
-   substitution and the raw-term erasure lemma rule-by-rule against #5.
+   substitution and the raw-term erasure lemma. [Presentation comparison](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/9)
 3. Check whether Q010's numeral family really stays inside F1 after every
    constructor substitution, conversion, and zero case.
 4. Inspect the OpenAlex forward-citation sets for URZ97, MAL97, and GHR93

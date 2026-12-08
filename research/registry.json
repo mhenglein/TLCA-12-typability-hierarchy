@@ -15,12 +15,12 @@
     {
       "id": "A002",
       "title": "Locate the original statements, later results and correction evidence",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A002.md",
-      "owner": "Literature lane",
-      "next_step": "Trace the core papers and record primary evidence and access limits.",
+      "owner": "",
+      "next_step": "Recover the missing primary texts for the prior-proof audit and restricted lowering theorem.",
       "depends_on": [],
-      "evidence": [],
+      "evidence": ["sources/literature.md", "sources/references.bib", "sources/search-log.md"],
       "reviews": []
     },
     {
