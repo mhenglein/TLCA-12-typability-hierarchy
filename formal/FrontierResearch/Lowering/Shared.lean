@@ -66,25 +66,45 @@ def highScheme (g : Ty) (p : Pattern) : Ty :=
 
 def lowScheme (p : Pattern) : Ty := .all .star (p.fill (.var 0))
 
-private theorem high_kind (hg : F1.HasKind [] g Rigid.unary) (p : Pattern) :
-    HasKind [] (highScheme g p) .star :=
-  .all (p.omegaKind (.app (.var rfl) (F1.Embedding.hasKind_embed (closed_kind hg))))
+/-- The observation is written in the surrounding context. Shift it under H
+so that subsequent instantiation removes only H and keeps its free variables. -/
+def highAt (g : Ty) (p : Pattern) : Ty := highScheme (g.rename Nat.succ) p
 
-private theorem low_kind (p : Pattern) : F1.HasKind [] (lowScheme p) .star :=
+theorem highAt_kind (hg : F1.HasKind d g Rigid.unary) (p : Pattern) :
+    HasKind d (highAt g p) .star := by
+  have shifted : F1.HasKind (Rigid.high :: d) (g.rename Nat.succ) Rigid.unary := by
+    rw [← ConversionNormal.substVarRename]
+    exact F1.Boundary.kind_subst hg (fun {_ _} hi _ => .var hi)
+  exact .all (p.omegaKind (.app (.var rfl) (F1.Embedding.hasKind_embed shifted)))
+
+theorem low_kind (p : Pattern) : F1.HasKind d (lowScheme p) .star :=
   .all (p.kind (.var rfl))
+
+theorem highAt_use (hg : F1.HasKind d g Rigid.unary)
+    (hb : F1.HasKind (Rigid.unary :: d) b .star) (h : HasType d ctx m (highAt g p)) :
+    HasType d ctx m (p.fill (instantiate b g)) := by
+  have applied := HasType.inst h (HasKind.abs (F1.Embedding.hasKind_embed hb))
+  simp only [instantiate, Pattern.sub, Ty.subst, tySR, tyIdentity] at applied
+  exact .conv applied (p.congr .beta)
+    (F1.Embedding.hasKind_embed (p.kind (F1.Boundary.kind_instantiate hb hg)))
+
+theorem low_use (p : Pattern) (hg : F1.HasKind d g Rigid.unary)
+    (hb : F1.HasKind (Rigid.unary :: d) b .star) (h : F1.HasType d ctx m (lowScheme p)) :
+    F1.HasType d ctx m (p.fill (instantiate b g)) := by
+  simpa only [lowScheme, instantiate, Pattern.sub, Ty.subst] using
+    F1.HasType.inst h (F1.Boundary.kind_instantiate hb hg)
+
+private theorem highAt_closed (hg : F1.HasKind [] g Rigid.unary) :
+    highAt g p = highScheme g p := by
+  unfold highAt
+  rw [← ConversionNormal.substVarRename, closed_sub hg]
+
+private theorem high_kind (hg : F1.HasKind [] g Rigid.unary) (p : Pattern) :
+    HasKind [] (highScheme g p) .star := highAt_closed hg ▸ highAt_kind hg p
 
 private theorem high_use (hg : F1.HasKind [] g Rigid.unary)
     (hb : F1.HasKind [Rigid.unary] b .star) (h : HasType [] ctx m (highScheme g p)) :
-    HasType [] ctx m (p.fill (instantiate b g)) := by
-  have applied := HasType.inst h (HasKind.abs (F1.Embedding.hasKind_embed hb))
-  simp only [instantiate, Pattern.sub, Ty.subst, closed_sub hg] at applied
-  exact .conv applied (p.congr .beta) (F1.Embedding.hasKind_embed (p.kind (F1.Boundary.kind_instantiate hb hg)))
-
-private theorem low_use (p : Pattern) (hg : F1.HasKind [] g Rigid.unary)
-    (hb : F1.HasKind [Rigid.unary] b .star) (h : F1.HasType [] ctx m (lowScheme p)) :
-    F1.HasType [] ctx m (p.fill (instantiate b g)) := by
-  simpa only [lowScheme, instantiate, Pattern.sub, Ty.subst] using
-    F1.HasType.inst h (F1.Boundary.kind_instantiate hb hg)
+    HasType [] ctx m (p.fill (instantiate b g)) := highAt_use hg hb ((highAt_closed hg).symm ▸ h)
 
 /-- A none entry is one shared scheme. At a use, the client supplies an F₁
 body B under g : ★→★, which the source abstracts to the high constructor λg.B.
