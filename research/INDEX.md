@@ -16,7 +16,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Claims
 
-No records yet.
+- [C001: Every pair of Church numerals applied to K has an F₁ typing](../research/claims/C001.md) (supported)
+  - Owner: Integration chat
+  - Next: Check the general Lean derivation and its conversion boundaries.
 
 ## Experiments
 
@@ -47,3 +49,7 @@ No records yet.
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
   - Next: Compare the best positive and negative routes after the numeral control.
+
+- [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
+  - Owner: unassigned
+  - Next: Recover the exact restrictions and compare the resulting class with Q004.

@@ -92,6 +92,34 @@
       "depends_on": [],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "Q008",
+      "title": "Which derivations does the 1993 lowering theorem already cover?",
+      "status": "open",
+      "path": "research/questions/Q008.md",
+      "owner": "",
+      "next_step": "Recover the exact restrictions and compare the resulting class with Q004.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "Every pair of Church numerals applied to K has an F₁ typing",
+      "status": "supported",
+      "path": "research/claims/C001.md",
+      "owner": "Integration chat",
+      "next_step": "Check the general Lean derivation and its conversion boundaries.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [
+        "research/claims/C001.md"
+      ],
+      "reviews": []
     }
   ]
 }
