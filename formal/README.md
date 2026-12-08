@@ -1,8 +1,17 @@
-# Optional Lean lane
+# TLCA Problem 12 Lean lane
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
+The Problem5 namespace preserves the raw term and type syntax used by the
+TLCA #5 development. Problem5.F1 defines a Curry-style order-one fragment.
+Its first-order kinds are * and curried arrows with * domains, so
+* -> * -> * is admitted while (* -> *) -> * is rejected. Generalization,
+instantiation, and conversion use this restricted kinding. The family proof
+from #5 is replayed in Problem5.F1.Q010 for every m,n, including zero.
+
+The conversion relation is context-and-kind indexed. Its reflexivity, beta,
+symmetry, transitivity, and congruence constructors preserve a fixed `d` and
+`k`; beta checks the body, argument, and reduct. The theorem
+`Problem5.F1.conv_wellKinded` gives endpoint kinding, and the Q010 replay
+constructs those witnesses at every conversion site.
 
 The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
 
@@ -28,4 +37,6 @@ When adding a reviewed formal claim:
 The audit inventory is intentionally explicit. A declaration is not covered by
 the formal check until it appears in both the Lean audit module and the JSON
 inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+established research result. The embedding theorems in
+Problem5.Embedding show that every F1 derivation reuses the same subject and
+is an Fω derivation. They do not prove the universal Fω-to-F1 collapse.

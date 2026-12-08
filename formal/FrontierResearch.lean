@@ -1,9 +1,12 @@
-/-!
-# Optional formal lane
+import FrontierResearch.Problem5.F1
+import FrontierResearch.Problem5.F1.Q010
+import FrontierResearch.Problem5.F1.Embedding
 
-This file contains an infrastructure smoke theorem only. It is not a result
-about the research problem that a new project will study. Replace it with
-small, named claims once their definitions and hypotheses have been reviewed.
+/-!
+# TLCA Problem 12 formal lane
+
+The Problem5 namespace preserves the raw term and type syntax used by the
+TLCA #5 repository. Problem5.F1 adds the order-one restriction.
 -/
 
 namespace FrontierResearch
