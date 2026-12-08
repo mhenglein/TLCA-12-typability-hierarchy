@@ -231,22 +231,22 @@ theorem closeSlots_inst {n : Nat} {d : List Kind} {g : List Ty}
       cases xs with
       | nil =>
           simpa [closeSlots, prefixSub, tyIdentity] using h
-      | cons x xs => simp at hn
+      | cons x xs => cases hn
   | succ n ih =>
       cases xs with
-      | nil => simp at hn
+      | nil => cases hn
       | cons x xs =>
-          have hn' : xs.length = n := by simpa using hn
+          have hn' : xs.length = n := Nat.succ.inj hn
           have hx' : ∀ y ∈ xs, F1.HasKind d y .star := by
             intro y hy
-            exact hx y (by simp [hy])
+            exact hx y (.tail x hy)
           have h' : F1.HasType d g m
               (closeSlots n (.all .star t)) := by
             simpa [closeSlots] using h
           have htail := ih h' xs hn' hx'
           change F1.HasType d g m
             (.all .star (t.subst (liftSub (prefixSub xs)))) at htail
-          have hinst := F1.HasType.inst htail (hx x (by simp))
+          have hinst := F1.HasType.inst htail (hx x (.head xs))
           change F1.HasType d g m
             (instantiate (t.subst (liftSub (prefixSub xs))) x) at hinst
           rw [instantiate_prefix] at hinst
