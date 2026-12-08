@@ -48,7 +48,9 @@ inductive HasKind : List Kind → Ty → Kind → Prop where
       HasKind d f (.arr .star j) → HasKind d a .star → HasKind d (.app f a) j
 
 /-- Constructor conversion with no higher-order beta step.
-All beta redexes carry first-order domain and codomain kinds. -/
+All beta redexes have a star domain and first-order codomain. The
+all/abs/app/arr constructors preserve the same first-order syntax, so a
+transitive conversion cannot introduce a higher-order redex in the middle. -/
 inductive Conv : Ty → Ty → Prop where
   | refl : Conv a a
   | sym : Conv a b → Conv b a
