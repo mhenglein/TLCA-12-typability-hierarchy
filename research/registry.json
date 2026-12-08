@@ -188,13 +188,15 @@
       "title": "When can rigid applications share first-order representatives?",
       "status": "resolved",
       "path": "research/questions/Q010.md",
-      "owner": "Integration chat",
+      "owner": "",
       "next_step": "Use exact canonical slots when conversion joins observed arguments.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "A003",
@@ -214,7 +216,7 @@
       "title": "Can F₁ replay unrestricted conversion between its well-kinded endpoints?",
       "status": "resolved",
       "path": "research/questions/Q011.md",
-      "owner": "Integration chat",
+      "owner": "",
       "next_step": "Use canonical component substitution in finite specialization.",
       "depends_on": [
         "Q001"
@@ -222,15 +224,17 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/ConversionReflection.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "C003",
       "title": "Finite observations of a free constructor have exact computable representatives",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C003.md",
-      "owner": "Integration chat",
-      "next_step": "Independently check the executable slots and the scope of the equivalence.",
+      "owner": "",
+      "next_step": "Retain canonical slots across more complex source annotations.",
       "depends_on": [
         "Q010"
       ],
@@ -238,29 +242,33 @@
         "formal/FrontierResearch/Lowering/Conversion.lean",
         "formal/FrontierResearch/Lowering/ConversionKeys.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "C004",
       "title": "F₁ replays Fω conversion between its well-kinded endpoints",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C004.md",
-      "owner": "Integration chat",
-      "next_step": "Check both endpoints and the claim after instantiation.",
+      "owner": "",
+      "next_step": "Use reflection to align translated constructor components.",
       "depends_on": [
         "Q011"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/ConversionReflection.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "Q012",
       "title": "Can a fixed free order-two constructor be erased throughout a derivation?",
       "status": "resolved",
       "path": "research/questions/Q012.md",
-      "owner": "Integration chat",
+      "owner": "",
       "next_step": "Check the source fragment independently and test a shared quantified declaration.",
       "depends_on": [
         "Q004"
@@ -268,15 +276,17 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/Rigid.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "C005",
       "title": "A fixed free order-two constructor can be erased from a full same-term derivation",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C005.md",
-      "owner": "Integration chat",
-      "next_step": "Check the source fragment independently and test a shared quantified declaration.",
+      "owner": "",
+      "next_step": "Test internally quantified declarations beyond fixed free H.",
       "depends_on": [
         "Q012",
         "C004"
@@ -284,14 +294,16 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/Rigid.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "Q013",
       "title": "Can one shared high declaration support independent internal instances?",
       "status": "resolved",
       "path": "research/questions/Q013.md",
-      "owner": "Integration chat",
+      "owner": "",
       "next_step": "Extend the common declaration to a finite table of observed arguments.",
       "depends_on": [
         "Q004"
@@ -299,15 +311,17 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/Shared.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "C006",
       "title": "One shared high declaration supports independent instances at a fixed observation",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C006.md",
-      "owner": "Integration chat",
-      "next_step": "Extend the common declaration to a finite table of observed arguments.",
+      "owner": "",
+      "next_step": "Generalize from one observed input to an arbitrary finite list.",
       "depends_on": [
         "Q013",
         "C004"
@@ -315,15 +329,17 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/Shared.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "C007",
       "title": "Finite annotated typings can close one high binder with ordinary quantifiers",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C007.md",
-      "owner": "Integration chat",
-      "next_step": "Check internal instantiation of the resulting finite scheme.",
+      "owner": "",
+      "next_step": "Apply the finite outer scheme at independently chosen internal uses.",
       "depends_on": [
         "Q004"
       ],
@@ -332,7 +348,9 @@
         "formal/FrontierResearch/Lowering/FiniteExamples.lean",
         "formal/FrontierResearch/Lowering/Finite.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "Q014",

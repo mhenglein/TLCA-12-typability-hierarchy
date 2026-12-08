@@ -28,25 +28,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use this inclusion to check proposed fragment translations.
 
-- [C003: Finite observations of a free constructor have exact computable representatives](../research/claims/C003.md) (supported)
-  - Owner: Integration chat
-  - Next: Independently check the executable slots and the scope of the equivalence.
+- [C003: Finite observations of a free constructor have exact computable representatives](../research/claims/C003.md) (established)
+  - Owner: unassigned
+  - Next: Retain canonical slots across more complex source annotations.
 
-- [C004: F₁ replays Fω conversion between its well-kinded endpoints](../research/claims/C004.md) (supported)
-  - Owner: Integration chat
-  - Next: Check both endpoints and the claim after instantiation.
+- [C004: F₁ replays Fω conversion between its well-kinded endpoints](../research/claims/C004.md) (established)
+  - Owner: unassigned
+  - Next: Use reflection to align translated constructor components.
 
-- [C005: A fixed free order-two constructor can be erased from a full same-term derivation](../research/claims/C005.md) (supported)
-  - Owner: Integration chat
-  - Next: Check the source fragment independently and test a shared quantified declaration.
+- [C005: A fixed free order-two constructor can be erased from a full same-term derivation](../research/claims/C005.md) (established)
+  - Owner: unassigned
+  - Next: Test internally quantified declarations beyond fixed free H.
 
-- [C006: One shared high declaration supports independent instances at a fixed observation](../research/claims/C006.md) (supported)
-  - Owner: Integration chat
-  - Next: Extend the common declaration to a finite table of observed arguments.
+- [C006: One shared high declaration supports independent instances at a fixed observation](../research/claims/C006.md) (established)
+  - Owner: unassigned
+  - Next: Generalize from one observed input to an arbitrary finite list.
 
-- [C007: Finite annotated typings can close one high binder with ordinary quantifiers](../research/claims/C007.md) (supported)
-  - Owner: Integration chat
-  - Next: Check internal instantiation of the resulting finite scheme.
+- [C007: Finite annotated typings can close one high binder with ordinary quantifiers](../research/claims/C007.md) (established)
+  - Owner: unassigned
+  - Next: Apply the finite outer scheme at independently chosen internal uses.
 
 - [C009: A component has a convertible F₁ representative exactly when its normal form kind-checks](../research/claims/C009.md) (supported)
   - Owner: Integration chat
@@ -91,19 +91,19 @@ No records yet.
   - Next: Encode a saturated connective application and prove that its substitution is a well-kinded conversion.
 
 - [Q010: When can rigid applications share first-order representatives?](../research/questions/Q010.md) (resolved)
-  - Owner: Integration chat
+  - Owner: unassigned
   - Next: Use exact canonical slots when conversion joins observed arguments.
 
 - [Q011: Can F₁ replay unrestricted conversion between its well-kinded endpoints?](../research/questions/Q011.md) (resolved)
-  - Owner: Integration chat
+  - Owner: unassigned
   - Next: Use canonical component substitution in finite specialization.
 
 - [Q012: Can a fixed free order-two constructor be erased throughout a derivation?](../research/questions/Q012.md) (resolved)
-  - Owner: Integration chat
+  - Owner: unassigned
   - Next: Check the source fragment independently and test a shared quantified declaration.
 
 - [Q013: Can one shared high declaration support independent internal instances?](../research/questions/Q013.md) (resolved)
-  - Owner: Integration chat
+  - Owner: unassigned
   - Next: Extend the common declaration to a finite table of observed arguments.
 
 - [Q014: Can a shared high declaration support several observed arguments?](../research/questions/Q014.md) (open)
