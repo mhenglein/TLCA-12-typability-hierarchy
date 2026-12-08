@@ -150,4 +150,15 @@ theorem control_typings :
 #guard Representability.tableOK (componentKind erase_kind input_kind)
 #guard result identityBody erase_kind input_kind == .arr Rigid.unitTy Rigid.unitTy
 
+/-- The two-column witness abstracts over a parameter of type ∀Y X. X → Y.
+Producing a closed argument at that translated type would allow its application
+to the identity to inhabit any closed proper type. -/
+theorem target_scheme_obligation (ht : F1.HasKind [] t .star)
+    (hm : F1.HasType [] [] m (lowScheme twoObservations twoObservationExpr)) :
+    F1.HasType [] [] (.app m Term.identity) t := by
+  change F1.HasType [] [] m (.all .star (.all .star (.arr (.var 0) (.var 1)))) at hm
+  have h := F1.HasType.inst (F1.HasType.inst hm ht) unit_kind
+  simp only [instantiate, Ty.subst, liftSub, ConversionCore.tySR, ConversionCore.tyIdentity] at h
+  exact .app h F1.polymorphicIdentity
+
 end FrontierResearch.Lowering.FiniteInstances

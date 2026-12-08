@@ -385,6 +385,11 @@
       "name": "FrontierResearch.Lowering.FiniteInstances.control_typings",
       "module": "FrontierResearch.Lowering.FiniteInstances",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteInstances.target_scheme_obligation",
+      "module": "FrontierResearch.Lowering.FiniteInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

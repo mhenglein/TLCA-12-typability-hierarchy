@@ -78,3 +78,4 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FiniteInstances.input_has_no_representative
 #print axioms FrontierResearch.Lowering.FiniteInstances.accepted_control
 #print axioms FrontierResearch.Lowering.FiniteInstances.control_typings
+#print axioms FrontierResearch.Lowering.FiniteInstances.target_scheme_obligation
