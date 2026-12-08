@@ -1,0 +1,228 @@
+# TLCA 12 literature guide
+
+Research date: 2026-12-08. The status of the problem is recorded separately
+from the historical claims of individual papers. The bracketed source keys in
+this guide are the exact keys in [`references.bib`](references.bib); access
+levels and stable links are indexed in [`README.md`](README.md).
+
+## Exact question and notation
+
+The TLCA page asks whether the typability hierarchy of Girard's Curry-style
+system Fomega collapses at F1. Its convention is F0 = F, and Fn admits
+constructors of order n. A type has order zero, a constructor of order one is a
+function acting on types, and an order n+1 constructor has arguments of order
+n. The conjecture is
+
+    M typable in Fomega  implies  M typable in F1
+
+for every pure lambda term M. See the TLCA12 problem entry's statement
+paragraph under “Does the typability hierarchy of F-omega collapse on F1?”
+(HTML page, accessed 2026-12-08):
+https://tlca.di.unito.it/opltlca/opltlcasu19.html
+
+The same page says that Malecki's 1997 proof was incorrect. This is a
+historical status statement from the TLCA editorial page. It does not identify
+the failed lemma. The full Malecki chapter and a post-publication correction
+remain explicit research obligations.
+
+## Convention crosswalk
+
+The same symbols do not always denote the same level. The convention used by
+TLCA12 is `F0 = F`; `Fn` permits constructors of order `n`, so the first
+nontrivial constructor level is `F1`. Girard's Appendix A.1 uses the same
+finite-arity idea: `F1` adds variables for `p`-ary connectives and abstracts
+over them by a `p`-ary type-level lambda.
+
+Rémy's later lecture notes [REMY25] use a different index origin. On printed
+page 133, §7.4.1, the base kind `*` has rank 1, `F¹` is System F, and the
+first extension above System F is `F²`. Thus Rémy's `F²` is the level called
+`F1` in TLCA12. The notes explicitly warn that some authors shift the ranks by
+one. [PISTONE15, chapter 2, §2.4.1, pages 51–54] is useful background on the
+three object levels of Fomega and cites [URZ97] and [MAL97], but does not claim
+to solve TLCA12.
+
+## Girard's definition of F1
+
+Appendix A.1 of GIR86 (printed pages 185–186) is the source definition used for
+the first formal model:
+
+1. For each arity p, add variables Omega_p, Omega'_p, and so on for p-ary
+   connectives.
+2. If Omega_p is a connective variable and tau_1 through tau_p are types, form
+   Omega_p(tau_1,...,tau_p).
+3. If sigma is a type, form Lambda Omega_p.sigma.
+4. Quantifier introduction requires that Omega_p does not occur freely in the
+   type of a variable occurring freely in the term.
+5. Quantifier elimination substitutes an abstraction connective
+   T = lambda alpha_1 ... lambda alpha_p.tau, with pairwise distinct type
+   variables, and then performs the formal application reductions.
+6. The additional conversion is
+   `(ΛΩ_p.t){T} → t[T/Ω_p]` (Girard writes this as conversion `=/`).
+
+Girard's presentation decorates proof terms with connective abstraction and
+instantiation. In the raw-term erasure used by TLCA12, these decorations are
+erased by `|ΛΩ_p.t| = |t|` and `|t{T}| = |t|`. Therefore both sides of the
+additional conversion erase to the same pure lambda term: the substitution
+changes the type/connective decoration, not the underlying term. This is the
+reason the Q010 family can target the same raw term while its F1 derivation is
+reconstructed. The erasure/substitution commuting lemma still has to be proved
+in Lean; it must not be assumed for a different Church-style calculus.
+
+This matters for Lean. A first-order fragment must preserve p-ary connective
+variables and their legal abstraction/application substitutions. It must not
+silently replace this Curry assignment system by a Church-style calculus or by
+the typed F1 vertex of a different cube.
+
+Girard also states termination of conversion for these systems and identifies
+the functions representable in Fn with the provably total functions of
+arithmetic of order n+2, PAn+2. That result is background about strength, not
+a collapse theorem about arbitrary raw lambda terms. In particular, a
+representability hierarchy does not provide a lower bound on the kind needed
+by a particular derivation.
+
+## Type-assignment versus typed-system conventions
+
+BAKEL97, pages 267–303, defines a type-assignment cube using judgements
+Gamma |- M : phi for untyped lambda terms. It explicitly distinguishes this
+Curry view from Church-style decorated terms. In its dependency-free cube:
+
+- F1 = Base-Rules;
+- F2 = F1 union Polymorphism;
+- F-prime = F1 union Higher-Order;
+- Fomega = F1 union Higher-Order union Polymorphism.
+
+The paper says that F1 corresponds to the Curry type-assignment system, F2 to
+the second-order lambda calculus, and Fomega to the higher-order
+type-assignment system. This is useful for checking the formal embedding, but
+its cube notation must be mapped carefully to Girard's finite-connective
+notation before reusing theorem names.
+
+The same paper proves subject reduction and strong normalization for the
+type-assignment cube. It also shows that typed/type-assignment erasure behaves
+well in the dependency-free systems but fails to preserve all judgements in the
+presence of polymorphism and dependencies. Therefore a proof about raw pure
+terms cannot infer a result about Church-style derivations by erasure alone.
+
+## Urzyczyn's results
+
+The abstract of URZ97 states three results:
+
+- a strongly normalizable pure term untypable in Fomega;
+- nonuniform representation of every partial recursive function in Fomega,
+  even when quantification is restricted to constructor variables of level one;
+- undecidability of type reconstruction and failure of recursive separation
+  from normalization.
+
+These claims do not settle TLCA 12. “Quantification restricted to constructor
+variables of level one” concerns the level of quantified variables in the
+construction used there. It is not by itself a proof that every term has an
+F1 typing, nor does it identify whether a derivation contains higher-order
+constructor applications elsewhere.
+
+The earlier TLCA paper URZ93 has the closely related undecidability result and
+is useful for separating the reconstruction question from the universal
+collapse question.
+
+## Early correspondence and the positive control
+
+Urzyczyn's 29 September 1991 message to the types mailing list gives a
+historical positive control. It says that 22K is typable at the lowest
+nontrivial Fomega level, with constructors of rank 1, and that no example
+separating the levels was known to him at that time:
+https://www.seas.upenn.edu/~sweirich/types/archive/1991/msg00054.html
+
+This is stronger evidence for the specific 22K fact than the TLCA #5 summary,
+but it is still a mailing-list message rather than a theorem proof.
+
+Ronchi Della Rocca's 10 February 1993 message records a partial result from
+Giannini, Honsell, and Ronchi Della Rocca. Under technical constraints on
+occurrences of type variables of order greater than 3, a derivation in Fn can
+be effectively transformed to a derivation in F3. The message explicitly says
+that the constraints are technical and the proof cannot be generalized to all
+derivations:
+https://www.cis.upenn.edu/~bcpierce/types/archives/1993/msg00026.html
+
+The message uses a different numbering convention from TLCA12's F0/F1
+notation. It is evidence for a restricted lowering theorem, not evidence that
+Fomega collapses at TLCA12's F1.
+
+The #5 repository contains a checked positive control for this project:
+Q010's numeral-family derivation:
+https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/512e7fe7ff105e71fcb361ee328d7f988ece6deb/formal/Problem5/Work/Q010.lean
+
+That derivation types the unreduced term (m-bar n-bar) K for all natural m,n.
+Its displayed Fomega proof quantifies over constructor variables of kinds star
+and star -> star. This is a useful candidate for an F1 formalization. It
+extends the historically cited 22K positive control, but it does not establish
+the universal collapse.
+
+## Malecki's attempted collapse
+
+MAL97 is the paper named by the TLCA editor. Its abstract says that it
+associates equations between kinded constructors to a term, calls the resulting
+syntactic restriction the elementary calculus, and uses principal typed terms
+to prove collapse of the higher-order typability hierarchy at the second
+level. Secondary metadata sometimes renders this as Fomega-one, which must not
+be conflated with the TLCA page's F1 notation.
+
+No source inspected here gives the failed step. The repository should not
+repeat a claim that Malecki's elementary-calculus argument is sound or unsound
+until the chapter is read and checked against the exact Curry rules. The TLCA
+page's warning is the only direct correction located in this pass.
+
+## Related inference and hierarchy work
+
+GHR93 gives a syntax-directed presentation of Fomega type inference, introduces
+schemes and principal type schemes, reduces inference to a restriction of
+higher-order semi-unification, and proves conditional inference undecidable.
+It is the natural source for algorithmic obligations in a future collapse proof.
+It does not prove the collapse conjecture. The exact technical conditions in its
+restricted lowering result remain an explicit follow-up in issue #8; no open
+full text was located in the source routes recorded in [search-log.md].
+
+Giannini and Ronchi Della Rocca's 1988 characterization-of-typings paper is an
+earlier source for polymorphic type assignment. Its metadata was checked, but
+the article was not read in full.
+
+BAKEL97 provides a full author-hosted comparison of typed and type-assignment
+cubes. It is especially relevant to the formal project because it gives a
+rule-level definition of the Curry systems and states subject-reduction and
+strong-normalization results. It is not a solution to TLCA 12.
+
+## Dated forward-citation audit
+
+On 8 December 2026, an OpenAlex query with `filter=cites:<work-id>` returned
+one indexed citing work for [MAL97] (OpenAlex work `W43098297`): [PISTONE15].
+The corresponding queries returned 24 works for [GHR93] (`W82985438`) and 31
+for [URZ97] (`W2010240397`). The count for [MAL97] is especially useful: the
+only indexed forward citation found in that query is an open thesis whose
+relevant page treats [URZ97] and [MAL97] as background for Fomega and does not
+present a correction or collapse proof. We title-triaged the GHR93 and URZ97
+results; this was not a full-text audit of all 55 citing works. OpenAlex counts
+are live metadata and may change.
+
+The exact queries and search limits are recorded in
+[`search-log.md`](search-log.md). No open full text of [GHR93] was found in the
+publisher, Turin, or author-publication routes inspected; its DOI record and
+abstract remain the authoritative evidence used here.
+
+## Current status
+
+The original TLCA page presents the question as an open problem and flags the
+Malecki proof as incorrect. OpenTCS labels the entry Unverified and explicitly
+dates its background to the 2014 TLCA snapshot. In the bounded searches logged
+below, no newer primary resolution was found as of 8 December 2026. This is a
+search result with stated limits, not a proof that no later paper exists.
+
+## Open obligations
+
+1. Obtain and inspect complete URZ97 and MAL97 texts or author-authorized
+   copies, then locate exact theorem and counterexample pages.
+2. [Issue #9] Compare Girard's decorated F1 presentation with the F1
+   presentation used by the formalization, then formalize abstraction-connective
+   substitution and the raw-term erasure lemma rule-by-rule against #5.
+3. Check whether Q010's numeral family really stays inside F1 after every
+   constructor substitution, conversion, and zero case.
+4. Inspect the OpenAlex forward-citation sets for URZ97, MAL97, and GHR93
+   beyond their titles, and check Crossref, Semantic Scholar, DBLP, and Google
+   Scholar for records missed by OpenAlex.
