@@ -72,8 +72,8 @@
       "title": "Can finite specialization eliminate one order-two constructor?",
       "status": "open",
       "path": "research/questions/Q004.md",
-      "owner": "Formal worker and integrator",
-      "next_step": "Check several observed arguments in one internally shared declaration, then test overlapping scopes.",
+      "owner": "",
+      "next_step": "Test producer and consumer together under live term assumptions in Q017.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -355,10 +355,10 @@
     {
       "id": "Q014",
       "title": "Can a shared high declaration support several observed arguments?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q014.md",
-      "owner": "Integration review",
-      "next_step": "Check both dimensions of the two-input witness and the resulting scope.",
+      "owner": "",
+      "next_step": "Continue with scheme production under live assumptions in Q017.",
       "depends_on": [
         "C006",
         "C007"
@@ -366,7 +366,9 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/FiniteClients.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "Q015",
@@ -444,10 +446,10 @@
     {
       "id": "C008",
       "title": "One shared finite declaration supports independently chosen internal instances",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C008.md",
-      "owner": "Integration review",
-      "next_step": "Complete the independent readback and clean combined replay.",
+      "owner": "",
+      "next_step": "Construct a fresh shared scheme under live assumptions in Q017.",
       "depends_on": [
         "Q014",
         "C006",
@@ -456,15 +458,17 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/FiniteClients.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "C011",
       "title": "An arbitrary high function can instantiate a finite scheme whenever its outputs have first-order representatives",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C011.md",
-      "owner": "Integration review",
-      "next_step": "Complete the independent readback and clean combined replay.",
+      "owner": "",
+      "next_step": "Use the finite elimination rule when tracking new producers in Q017.",
       "depends_on": [
         "C008",
         "C009"
@@ -472,7 +476,9 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/FiniteInstances.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "Q017",

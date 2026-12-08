@@ -48,9 +48,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use C008 for finite elimination and Q017 for introduction under a live context.
 
-- [C008: One shared finite declaration supports independently chosen internal instances](../research/claims/C008.md) (supported)
-  - Owner: Integration review
-  - Next: Complete the independent readback and clean combined replay.
+- [C008: One shared finite declaration supports independently chosen internal instances](../research/claims/C008.md) (established)
+  - Owner: unassigned
+  - Next: Construct a fresh shared scheme under live assumptions in Q017.
 
 - [C009: A component has a convertible F₁ representative exactly when its normal form kind-checks](../research/claims/C009.md) (established)
   - Owner: unassigned
@@ -60,9 +60,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Track the introduction of new schemes under live assumptions in Q017.
 
-- [C011: An arbitrary high function can instantiate a finite scheme whenever its outputs have first-order representatives](../research/claims/C011.md) (supported)
-  - Owner: Integration review
-  - Next: Complete the independent readback and clean combined replay.
+- [C011: An arbitrary high function can instantiate a finite scheme whenever its outputs have first-order representatives](../research/claims/C011.md) (established)
+  - Owner: unassigned
+  - Next: Use the finite elimination rule when tracking new producers in Q017.
 
 ## Experiments
 
@@ -79,8 +79,8 @@ No records yet.
   - Next: Use the positive family when testing candidate F₁ obstructions.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
-  - Owner: Formal worker and integrator
-  - Next: Check several observed arguments in one internally shared declaration, then test overlapping scopes.
+  - Owner: unassigned
+  - Next: Test producer and consumer together under live term assumptions in Q017.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -118,9 +118,9 @@ No records yet.
   - Owner: unassigned
   - Next: Extend the common declaration to a finite table of observed arguments.
 
-- [Q014: Can a shared high declaration support several observed arguments?](../research/questions/Q014.md) (open)
-  - Owner: Integration review
-  - Next: Check both dimensions of the two-input witness and the resulting scope.
+- [Q014: Can a shared high declaration support several observed arguments?](../research/questions/Q014.md) (resolved)
+  - Owner: unassigned
+  - Next: Continue with scheme production under live assumptions in Q017.
 
 - [Q015: Which Fω components have convertible F₁ representatives?](../research/questions/Q015.md) (resolved)
   - Owner: unassigned
