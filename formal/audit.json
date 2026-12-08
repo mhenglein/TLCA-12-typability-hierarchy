@@ -5,6 +5,56 @@
       "name": "FrontierResearch.infrastructure_smoke",
       "module": "FrontierResearch",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.not_firstKind_order_two",
+      "module": "FrontierResearch.Problem5.F1",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.curriedBinary_kind",
+      "module": "FrontierResearch.Problem5.F1",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.hasKind_first",
+      "module": "FrontierResearch.Problem5.F1",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.no_order_two_constructor",
+      "module": "FrontierResearch.Problem5.F1",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.no_high_context",
+      "module": "FrontierResearch.Problem5.F1",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Q010.numeralPairKTyping",
+      "module": "FrontierResearch.Problem5.F1.Q010",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Q010.twoTwoKTyping",
+      "module": "FrontierResearch.Problem5.F1.Q010",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Embedding.hasKind_embed",
+      "module": "FrontierResearch.Problem5.F1.Embedding",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Embedding.hasType_embed",
+      "module": "FrontierResearch.Problem5.F1.Embedding",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Problem5.F1.Embedding.numeralPairKTyping_embed",
+      "module": "FrontierResearch.Problem5.F1.Embedding",
+      "allowed_axioms": ["propext"]
     }
   ]
 }
