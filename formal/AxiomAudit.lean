@@ -45,3 +45,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.Shared.close_shared
 #print axioms FrontierResearch.Lowering.Shared.two_calls
 #print axioms FrontierResearch.Lowering.Shared.two_values_distinct
+#print axioms FrontierResearch.Lowering.Finite.omega_slotTyping
+#print axioms FrontierResearch.Lowering.Finite.first_slotTyping
+#print axioms FrontierResearch.Lowering.Finite.sameTermFiniteSpecialization
+#print axioms FrontierResearch.Lowering.Finite.omega_identity_high_component
+#print axioms FrontierResearch.Lowering.Finite.applySameTerm
+#print axioms FrontierResearch.Lowering.Finite.identityOmegaComponent
+#print axioms FrontierResearch.Lowering.Finite.of_closed_kinding

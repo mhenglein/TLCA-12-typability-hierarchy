@@ -1,5 +1,7 @@
 # TLCA 12 · The Fω typability hierarchy
 
+**TLCA #12 remains open.** Lean now lowers an entire class of derivations with a fixed higher-order constructor. It also types a client that uses one higher-order declaration twice at genuinely different instances. [Fixed-head theorem](research/claims/C005.md) · [Shared-declaration theorem](research/claims/C006.md) · [What is still open](research/questions/Q004.md)
+
 **Every Church numeral pair from TLCA #5 fits F₁.** Lean checks the same unreduced term `(Nₘ Nₙ) K` for all natural numbers `m,n`, including zero. Its result has exactly `n^m` extra arguments of one fixed type. [Read the proof](research/claims/C001.md) · [Open the Lean theorem](formal/FrontierResearch/Problem5/F1/Q010.lean) · [Read the independent review](reviews/2026-12-08-first-order.md)
 
 TLCA #12 asks whether **every** pure lambda term typable in Fω is also typable in F₁. F₁ lets type constructors take types as arguments. Fω also lets them take other constructors. The numeral proof works because each step needs only a unary constructor: even `λa. fⁿ(a)` takes an ordinary type as its input. The question for all terms remains open. [Original problem](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Precise statement](research/problem.md)

@@ -44,6 +44,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Integration chat
   - Next: Extend the common declaration to a finite table of observed arguments.
 
+- [C007: Finite annotated typings can close one high binder with ordinary quantifiers](../research/claims/C007.md) (supported)
+  - Owner: Integration chat
+  - Next: Check internal instantiation of the resulting finite scheme.
+
 ## Experiments
 
 No records yet.
@@ -60,7 +64,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: Formal worker and integrator
-  - Next: Define a precise linear or closed-use fragment and test substitution.
+  - Next: Check several observed arguments in one internally shared declaration, then test overlapping scopes.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -75,16 +79,16 @@ No records yet.
   - Next: Compare the best positive and negative routes after the numeral control.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
-  - Owner: Source researcher and integrator
-  - Next: Recover the exact restrictions and compare the resulting class with Q004.
+  - Owner: unassigned
+  - Next: Obtain the theorem pages from the verified print holdings or an author copy and compare the four stated tests.
 
 - [Q009: Can the saturated and curried rules be related on the same pure term?](../research/questions/Q009.md) (open)
   - Owner: unassigned
   - Next: Encode a saturated connective application and prove that its substitution is a well-kinded conversion.
 
-- [Q010: When can rigid applications share first-order representatives?](../research/questions/Q010.md) (open)
+- [Q010: When can rigid applications share first-order representatives?](../research/questions/Q010.md) (resolved)
   - Owner: Integration chat
-  - Next: Test constructor beta-conversion against the slot map.
+  - Next: Use exact canonical slots when conversion joins observed arguments.
 
 - [Q011: Can F₁ replay unrestricted conversion between its well-kinded endpoints?](../research/questions/Q011.md) (resolved)
   - Owner: Integration chat
@@ -97,3 +101,7 @@ No records yet.
 - [Q013: Can one shared high declaration support independent internal instances?](../research/questions/Q013.md) (resolved)
   - Owner: Integration chat
   - Next: Extend the common declaration to a finite table of observed arguments.
+
+- [Q014: Can a shared high declaration support several observed arguments?](../research/questions/Q014.md) (open)
+  - Owner: Finite clients worker
+  - Next: Prove the finite elimination rule at fixed component types.

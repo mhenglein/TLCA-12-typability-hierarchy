@@ -97,9 +97,8 @@ def closeSlots : Nat → Ty → Ty
   | 0, t => t
   | n + 1, t => closeSlots n (.all .star t)
 
-/-- A closed monomorphic unary slot is recorded context-independently.  This is
-only a source/target kind certificate for the supplied constructor, not a
-predicate that assumes the theorem being proved. -/
+/-- An observed unary constructor carries a kind certificate valid in every context.
+Quantifier-free arguments are examples. This predicate also allows quantified types. -/
 def OmegaClosedUnary (g : Ty) : Prop :=
   ∀ d : List Kind, Omega.HasKind d g unaryKind
 
@@ -166,7 +165,7 @@ theorem first_slot_lookup (slots : List Ty) (depth : Nat)
     (i : Fin slots.length) :
     ((List.replicate depth (.star : Kind) ++
       List.replicate slots.length (.star : Kind))[depth + i.val]?) = some .star := by
-  simp [Nat.add_comm, Nat.add_left_comm, Nat.add_assoc, i.isLt]
+  simp [i.isLt]
 
 theorem omega_slot_kind (slots : List Ty) (hSlots : OmegaSlotFamily slots)
     (depth : Nat) (i : Fin slots.length) :
@@ -196,7 +195,7 @@ theorem omega_kind (slots : List Ty) (hSlots : OmegaSlotFamily slots)
       simpa [SlotExpr.omega, Nat.add_comm, Nat.add_left_comm, Nat.add_assoc] using
         (Omega.HasKind.all (ih (depth + 1)))
 
-theorem first_kind (slots : List Ty) (hSlots : FirstSlotFamily slots)
+theorem first_kind (slots : List Ty) (_hSlots : FirstSlotFamily slots)
     (depth : Nat) (e : SlotExpr slots) :
     F1.HasKind (List.replicate depth (.star : Kind) ++ List.replicate slots.length .star)
       (e.first slots depth) .star := by

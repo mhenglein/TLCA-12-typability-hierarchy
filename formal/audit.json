@@ -220,6 +220,41 @@
       "name": "FrontierResearch.Lowering.Shared.two_values_distinct",
       "module": "FrontierResearch.Lowering.Shared",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Finite.omega_slotTyping",
+      "module": "FrontierResearch.Lowering.Finite",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Finite.first_slotTyping",
+      "module": "FrontierResearch.Lowering.Finite",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Finite.sameTermFiniteSpecialization",
+      "module": "FrontierResearch.Lowering.Finite",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Finite.omega_identity_high_component",
+      "module": "FrontierResearch.Lowering.Finite",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Finite.applySameTerm",
+      "module": "FrontierResearch.Lowering.Finite",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Finite.identityOmegaComponent",
+      "module": "FrontierResearch.Lowering.Finite",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Finite.of_closed_kinding",
+      "module": "FrontierResearch.Lowering.Finite",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

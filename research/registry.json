@@ -73,9 +73,15 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "Formal worker and integrator",
-      "next_step": "Define a precise linear or closed-use fragment and test substitution.",
+      "next_step": "Check several observed arguments in one internally shared declaration, then test overlapping scopes.",
       "depends_on": [],
-      "evidence": [],
+      "evidence": [
+        "research/claims/C003.md",
+        "research/claims/C004.md",
+        "research/claims/C005.md",
+        "research/claims/C006.md",
+        "research/claims/C007.md"
+      ],
       "reviews": []
     },
     {
@@ -118,12 +124,14 @@
       "title": "Which derivations does the 1993 lowering theorem already cover?",
       "status": "open",
       "path": "research/questions/Q008.md",
-      "owner": "Source researcher and integrator",
-      "next_step": "Recover the exact restrictions and compare the resulting class with Q004.",
+      "owner": "",
+      "next_step": "Obtain the theorem pages from the verified print holdings or an author copy and compare the four stated tests.",
       "depends_on": [
         "A002"
       ],
-      "evidence": [],
+      "evidence": [
+        "sources/ghr93.md"
+      ],
       "reviews": []
     },
     {
@@ -178,12 +186,14 @@
     {
       "id": "Q010",
       "title": "When can rigid applications share first-order representatives?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q010.md",
       "owner": "Integration chat",
-      "next_step": "Test constructor beta-conversion against the slot map.",
+      "next_step": "Use exact canonical slots when conversion joins observed arguments.",
       "depends_on": [],
-      "evidence": [],
+      "evidence": [
+        "research/claims/C003.md"
+      ],
       "reviews": []
     },
     {
@@ -305,6 +315,37 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/Shared.lean"
       ],
+      "reviews": []
+    },
+    {
+      "id": "C007",
+      "title": "Finite annotated typings can close one high binder with ordinary quantifiers",
+      "status": "supported",
+      "path": "research/claims/C007.md",
+      "owner": "Integration chat",
+      "next_step": "Check internal instantiation of the resulting finite scheme.",
+      "depends_on": [
+        "Q004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteCore.lean",
+        "formal/FrontierResearch/Lowering/FiniteExamples.lean",
+        "formal/FrontierResearch/Lowering/Finite.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q014",
+      "title": "Can a shared high declaration support several observed arguments?",
+      "status": "open",
+      "path": "research/questions/Q014.md",
+      "owner": "Finite clients worker",
+      "next_step": "Prove the finite elimination rule at fixed component types.",
+      "depends_on": [
+        "C006",
+        "C007"
+      ],
+      "evidence": [],
       "reviews": []
     }
   ]
