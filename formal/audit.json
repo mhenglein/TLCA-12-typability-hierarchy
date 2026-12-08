@@ -315,6 +315,76 @@
       "name": "FrontierResearch.Lowering.Interfaces.locally_bound_observation",
       "module": "FrontierResearch.Lowering.Interfaces",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.closeSlots_inst",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.source_fill_conv_at",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.Client.both",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.close_shared",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.twoUseSameTerm",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.twoObservations_distinct",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.twoUse_normalized_table",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.twoUse_first_input_output_distinct",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteClients.twoUse_outputs_distinct",
+      "module": "FrontierResearch.Lowering.FiniteClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteInstances.table_iff",
+      "module": "FrontierResearch.Lowering.FiniteInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteInstances.instantiate_same_term",
+      "module": "FrontierResearch.Lowering.FiniteInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteInstances.input_has_no_representative",
+      "module": "FrontierResearch.Lowering.FiniteInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteInstances.accepted_control",
+      "module": "FrontierResearch.Lowering.FiniteInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteInstances.control_typings",
+      "module": "FrontierResearch.Lowering.FiniteInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

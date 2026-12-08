@@ -64,3 +64,17 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.Interfaces.pass_and_use
 #print axioms FrontierResearch.Lowering.Interfaces.return_and_use
 #print axioms FrontierResearch.Lowering.Interfaces.locally_bound_observation
+#print axioms FrontierResearch.Lowering.FiniteClients.closeSlots_inst
+#print axioms FrontierResearch.Lowering.FiniteClients.source_fill_conv_at
+#print axioms FrontierResearch.Lowering.FiniteClients.Client.both
+#print axioms FrontierResearch.Lowering.FiniteClients.close_shared
+#print axioms FrontierResearch.Lowering.FiniteClients.twoUseSameTerm
+#print axioms FrontierResearch.Lowering.FiniteClients.twoObservations_distinct
+#print axioms FrontierResearch.Lowering.FiniteClients.twoUse_normalized_table
+#print axioms FrontierResearch.Lowering.FiniteClients.twoUse_first_input_output_distinct
+#print axioms FrontierResearch.Lowering.FiniteClients.twoUse_outputs_distinct
+#print axioms FrontierResearch.Lowering.FiniteInstances.table_iff
+#print axioms FrontierResearch.Lowering.FiniteInstances.instantiate_same_term
+#print axioms FrontierResearch.Lowering.FiniteInstances.input_has_no_representative
+#print axioms FrontierResearch.Lowering.FiniteInstances.accepted_control
+#print axioms FrontierResearch.Lowering.FiniteInstances.control_typings
