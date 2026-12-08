@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this template, cite the repository and the exact commit used. Cite original scientific sources separately."
-title: "Frontier research template"
+message: "Cite the repository and exact commit used. Cite original mathematical sources separately."
+title: "TLCA 12: The Fω typability hierarchy"
 type: software
 authors:
   - family-names: Henglein
     given-names: Marcus
-repository-code: "https://github.com/mhenglein/frontier-research-template"
+repository-code: "https://github.com/mhenglein/TLCA-12-typability-hierarchy"
 license: MIT

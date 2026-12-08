@@ -1,4 +1,97 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Check the order bound throughout the numeral family",
+      "status": "active",
+      "path": "research/approaches/A001.md",
+      "owner": "Formal lane",
+      "next_step": "Rebuild the #5 numeral proof in the restricted rules.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Locate the original statements, later results and correction evidence",
+      "status": "active",
+      "path": "research/approaches/A002.md",
+      "owner": "Literature lane",
+      "next_step": "Trace the core papers and record primary evidence and access limits.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q001",
+      "title": "Does the restricted rule system embed into Curry-style Fω?",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "Formal lane",
+      "next_step": "Validate the kind and conversion boundaries and prove rule preservation.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q002",
+      "title": "Does the whole numeral-pair derivation fit F₁?",
+      "status": "open",
+      "path": "research/questions/Q002.md",
+      "owner": "Formal lane",
+      "next_step": "Verify both numeral inductions, all instantiations and every conversion in the #5 numeral proof.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q004",
+      "title": "Can finite specialization eliminate one order-two constructor?",
+      "status": "open",
+      "path": "research/questions/Q004.md",
+      "owner": "",
+      "next_step": "Define a precise linear or closed-use fragment and test substitution.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q005",
+      "title": "Can shared uses force an order-two constructor in every typing?",
+      "status": "open",
+      "path": "research/questions/Q005.md",
+      "owner": "",
+      "next_step": "Construct an Fω typing and vary the candidate F₁ declarations.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q006",
+      "title": "Which step of the published collapse argument fails?",
+      "status": "open",
+      "path": "research/questions/Q006.md",
+      "owner": "",
+      "next_step": "Read the cited argument and obtain direct evidence for the disputed step.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q007",
+      "title": "Does Fω typability collapse to F₁ on all pure terms?",
+      "status": "open",
+      "path": "research/questions/Q007.md",
+      "owner": "",
+      "next_step": "Compare the best positive and negative routes after the numeral control.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    }
+  ]
 }

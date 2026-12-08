@@ -1,40 +1,19 @@
-# The research problem
+# TLCA Problem 12
 
-Replace this placeholder before starting substantive work. Keep definitions and
-scope precise enough that two researchers can test the same statement.
+Does every pure lambda term with some Curry-style Fω typing also have some F₁ typing? Paweł Urzyczyn submitted the problem in 1993. The TLCA list identifies System F with F₀ and asks about collapse at F₁. [Original statement](https://tlca.di.unito.it/opltlca/opltlcasu19.html)
 
-## Exact question
+## Terms and quantifiers
 
-What must be proved, refuted, decided, constructed, or measured?
+A subject term is a finite, unannotated variable, application, or lambda abstraction. Use the **identical raw term** on both sides. Typability means existence of a well-formed kind context, term context, and result type with a typing derivation. For open terms these declarations may be chosen again in F₁. A proof concerning closed terms alone needs a separate argument to cover open terms.
 
-## Input and semantics
+For every such term `M`, the target is `TypableFω M → TypableF₁ M`. The F₁ derivation may give the term a different type. The converse inclusion follows by interpreting each restricted rule in Fω. Term β-reduction may change which terms admit typings, so typing a reduct alone cannot certify a witness.
 
-Define the input objects, constructors, notation, domains, and boundary cases.
-State the quantifiers. If values can be finite, regular, infinite, partial, or
-unbounded, say which cases are included.
+## Constructor order
 
-## Intended conclusion
+A proper type has kind `★`. For constructor kinds use `ord(★) = 0` and `ord(κ → λ) = max(ord(κ) + 1, ord(λ))`. Thus `★ → ★ → ★` has order one, while `(★ → ★) → ★` has order two. A *kind* describes the arguments and result of a type constructor. The arrow inside a term’s **type** does not determine the order of the **constructor**. The restricted calculus must account for constructor formation, quantification, instantiation and conversion, including intermediate types. The literature track records how these conventions correspond to the published systems.
 
-State the strongest desired result and the weakest useful result. Explain what a
-restricted theorem, counterexample, lower bound, or negative result would add to
-the general problem.
+## What would settle it
 
-## Existing knowledge
+A positive answer requires an F₁ derivation for every Fω-typable term. A counterexample requires an Fω typing and a proof that the same term has no F₁ typing under any choices. A particular Fω proof using order two establishes only how that proof works.
 
-Link prior results, exact theorem identifiers, and source files. Map imported
-hypotheses to the objects in this problem. Leave any unproved transfer as an
-explicit obligation.
-
-## Candidate routes
-
-For each route, name its approach ID after creation, core construction, main
-assumption, likely failure mode, and the observation that would change the
-route. Keep decidability, hardness, undecidability, and structural routes live
-until evidence narrows them.
-
-## First investigation
-
-Choose the smallest discriminating question. Give the input family or proof
-obligation, bounds, independent checker, acceptable outcomes, and the next move
-for each outcome. A bounded negative result is `UNKNOWN` unless completeness is
-proved.
+The first milestone asks a narrower question about an infinite family. For all natural `m,n`, does the published derivation of the unreduced term `(bar m bar n) K` fit F₁? Here `bar n = λs.λx.sⁿ x` and `K = λx.λy.x`. [Pinned #5 derivation](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/512e7fe7ff105e71fcb361ee328d7f988ece6deb/formal/Problem5/Work/Q010.lean) · [Family issue](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/2)

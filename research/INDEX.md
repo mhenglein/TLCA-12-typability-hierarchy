@@ -6,7 +6,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Check the order bound throughout the numeral family](../research/approaches/A001.md) (active)
+  - Owner: Formal lane
+  - Next: Rebuild the #5 numeral proof in the restricted rules.
+
+- [A002: Locate the original statements, later results and correction evidence](../research/approaches/A002.md) (active)
+  - Owner: Literature lane
+  - Next: Trace the core papers and record primary evidence and access limits.
 
 ## Claims
 
@@ -18,4 +24,26 @@ No records yet.
 
 ## Questions
 
-No records yet.
+- [Q001: Does the restricted rule system embed into Curry-style Fω?](../research/questions/Q001.md) (open)
+  - Owner: Formal lane
+  - Next: Validate the kind and conversion boundaries and prove rule preservation.
+
+- [Q002: Does the whole numeral-pair derivation fit F₁?](../research/questions/Q002.md) (open)
+  - Owner: Formal lane
+  - Next: Verify both numeral inductions, all instantiations and every conversion in the #5 numeral proof.
+
+- [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
+  - Owner: unassigned
+  - Next: Define a precise linear or closed-use fragment and test substitution.
+
+- [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
+  - Owner: unassigned
+  - Next: Construct an Fω typing and vary the candidate F₁ declarations.
+
+- [Q006: Which step of the published collapse argument fails?](../research/questions/Q006.md) (open)
+  - Owner: unassigned
+  - Next: Read the cited argument and obtain direct evidence for the disputed step.
+
+- [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
+  - Owner: unassigned
+  - Next: Compare the best positive and negative routes after the numeral control.
