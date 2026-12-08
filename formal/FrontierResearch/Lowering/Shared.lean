@@ -53,9 +53,12 @@ private theorem scoped_sub (h : HasKind d t k) {r s : Nat → Ty}
   | abs _ ib => simp only [Ty.subst, ib (lift agree)]
   | app _ _ iF ia => simp only [Ty.subst, iF agree, ia agree]
 
-/-- A constructor kinded in the empty context is fixed by any substitution. -/
+/-- A constructor kinded in the empty source context is fixed by any substitution. -/
+theorem closed_omega_sub (h : HasKind [] t k) (s : Nat → Ty) : t.subst s = t :=
+  (scoped_sub h (r := s) (s := Ty.var) (by simp)).trans (tyIdentity t)
+
 theorem closed_sub (h : F1.HasKind [] t k) (s : Nat → Ty) : t.subst s = t :=
-  (scoped_sub (F1.Embedding.hasKind_embed h) (r := s) (s := Ty.var) (by simp)).trans (tyIdentity t)
+  closed_omega_sub (F1.Embedding.hasKind_embed h) s
 
 /-- A closed first-order constructor has the same kind in any kind context. -/
 theorem closed_kind (h : F1.HasKind [] t k) : F1.HasKind d t k := by
