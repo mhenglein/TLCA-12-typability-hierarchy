@@ -286,7 +286,7 @@
       "status": "established",
       "path": "research/claims/C005.md",
       "owner": "",
-      "next_step": "Test internally quantified declarations beyond fixed free H.",
+      "next_step": "Combine first-class and finite client rules with fresh scheme introduction in Q017.",
       "depends_on": [
         "Q012",
         "C004"
@@ -321,7 +321,7 @@
       "status": "established",
       "path": "research/claims/C006.md",
       "owner": "",
-      "next_step": "Generalize from one observed input to an arbitrary finite list.",
+      "next_step": "Use the finite extension C008 and track fresh introduction in Q017.",
       "depends_on": [
         "Q013",
         "C004"
@@ -339,7 +339,7 @@
       "status": "established",
       "path": "research/claims/C007.md",
       "owner": "",
-      "next_step": "Apply the finite outer scheme at independently chosen internal uses.",
+      "next_step": "Use C008 for finite elimination and Q017 for introduction under a live context.",
       "depends_on": [
         "Q004"
       ],
@@ -357,13 +357,15 @@
       "title": "Can a shared high declaration support several observed arguments?",
       "status": "open",
       "path": "research/questions/Q014.md",
-      "owner": "Finite clients worker",
-      "next_step": "Prove the finite elimination rule at fixed component types.",
+      "owner": "Integration review",
+      "next_step": "Check both dimensions of the two-input witness and the resulting scope.",
       "depends_on": [
         "C006",
         "C007"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteClients.lean"
+      ],
       "reviews": []
     },
     {
@@ -405,25 +407,27 @@
     {
       "id": "Q016",
       "title": "Can a quantified declaration be passed whole and instantiated in the same term?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q016.md",
-      "owner": "Integration review",
-      "next_step": "Review the two raw term witnesses and the binding of the local observation.",
+      "owner": "",
+      "next_step": "Extend first-class use to a producer under live assumptions in Q017.",
       "depends_on": [
         "C006"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/Interfaces.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "C010",
       "title": "Shared schemes can be passed, returned and instantiated at a locally bound observation",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C010.md",
-      "owner": "Integration review",
-      "next_step": "Check the client grammar and examples independently.",
+      "owner": "",
+      "next_step": "Track the introduction of new schemes under live assumptions in Q017.",
       "depends_on": [
         "Q016",
         "C006",
@@ -433,6 +437,56 @@
         "formal/FrontierResearch/Lowering/Interfaces.lean",
         "formal/FrontierResearch/Lowering/Shared.lean"
       ],
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "One shared finite declaration supports independently chosen internal instances",
+      "status": "supported",
+      "path": "research/claims/C008.md",
+      "owner": "Integration review",
+      "next_step": "Complete the independent readback and clean combined replay.",
+      "depends_on": [
+        "Q014",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteClients.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C011",
+      "title": "An arbitrary high function can instantiate a finite scheme whenever its outputs have first-order representatives",
+      "status": "supported",
+      "path": "research/claims/C011.md",
+      "owner": "Integration review",
+      "next_step": "Complete the independent readback and clean combined replay.",
+      "depends_on": [
+        "C008",
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteInstances.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q017",
+      "title": "Can a client create a fresh high scheme under live assumptions and then use it?",
+      "status": "open",
+      "path": "research/questions/Q017.md",
+      "owner": "",
+      "next_step": "Test a producer that depends on a live assumption before it generalizes.",
+      "depends_on": [
+        "C008",
+        "C010",
+        "C011"
+      ],
+      "evidence": [],
       "reviews": []
     }
   ]

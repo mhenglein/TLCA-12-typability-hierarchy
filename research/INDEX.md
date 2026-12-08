@@ -38,23 +38,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C005: A fixed free order-two constructor can be erased from a full same-term derivation](../research/claims/C005.md) (established)
   - Owner: unassigned
-  - Next: Test internally quantified declarations beyond fixed free H.
+  - Next: Combine first-class and finite client rules with fresh scheme introduction in Q017.
 
 - [C006: One shared high declaration supports independent instances at a fixed observation](../research/claims/C006.md) (established)
   - Owner: unassigned
-  - Next: Generalize from one observed input to an arbitrary finite list.
+  - Next: Use the finite extension C008 and track fresh introduction in Q017.
 
 - [C007: Finite annotated typings can close one high binder with ordinary quantifiers](../research/claims/C007.md) (established)
   - Owner: unassigned
-  - Next: Apply the finite outer scheme at independently chosen internal uses.
+  - Next: Use C008 for finite elimination and Q017 for introduction under a live context.
+
+- [C008: One shared finite declaration supports independently chosen internal instances](../research/claims/C008.md) (supported)
+  - Owner: Integration review
+  - Next: Complete the independent readback and clean combined replay.
 
 - [C009: A component has a convertible F₁ representative exactly when its normal form kind-checks](../research/claims/C009.md) (established)
   - Owner: unassigned
   - Next: Apply the finite test to high instances and study same-term retyping when it fails.
 
-- [C010: Shared schemes can be passed, returned and instantiated at a locally bound observation](../research/claims/C010.md) (supported)
+- [C010: Shared schemes can be passed, returned and instantiated at a locally bound observation](../research/claims/C010.md) (established)
+  - Owner: unassigned
+  - Next: Track the introduction of new schemes under live assumptions in Q017.
+
+- [C011: An arbitrary high function can instantiate a finite scheme whenever its outputs have first-order representatives](../research/claims/C011.md) (supported)
   - Owner: Integration review
-  - Next: Check the client grammar and examples independently.
+  - Next: Complete the independent readback and clean combined replay.
 
 ## Experiments
 
@@ -111,13 +119,17 @@ No records yet.
   - Next: Extend the common declaration to a finite table of observed arguments.
 
 - [Q014: Can a shared high declaration support several observed arguments?](../research/questions/Q014.md) (open)
-  - Owner: Finite clients worker
-  - Next: Prove the finite elimination rule at fixed component types.
+  - Owner: Integration review
+  - Next: Check both dimensions of the two-input witness and the resulting scope.
 
 - [Q015: Which Fω components have convertible F₁ representatives?](../research/questions/Q015.md) (resolved)
   - Owner: unassigned
   - Next: Apply the finite test to high instances and study same-term retyping when it fails.
 
-- [Q016: Can a quantified declaration be passed whole and instantiated in the same term?](../research/questions/Q016.md) (open)
-  - Owner: Integration review
-  - Next: Review the two raw term witnesses and the binding of the local observation.
+- [Q016: Can a quantified declaration be passed whole and instantiated in the same term?](../research/questions/Q016.md) (resolved)
+  - Owner: unassigned
+  - Next: Extend first-class use to a producer under live assumptions in Q017.
+
+- [Q017: Can a client create a fresh high scheme under live assumptions and then use it?](../research/questions/Q017.md) (open)
+  - Owner: unassigned
+  - Next: Test a producer that depends on a live assumption before it generalizes.

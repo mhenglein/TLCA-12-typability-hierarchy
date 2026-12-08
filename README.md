@@ -1,6 +1,6 @@
 # TLCA 12 · The Fω typability hierarchy
 
-**TLCA #12 remains open.** Lean now lowers an entire class of derivations with a fixed higher-order constructor. It also types a client that uses one higher-order declaration twice at genuinely different instances. [Fixed-head theorem](research/claims/C005.md) · [Shared-declaration theorem](research/claims/C006.md) · [What is still open](research/questions/Q004.md)
+**TLCA #12 remains open.** Lean checks that a shared higher-order declaration can serve any finite list of fixed observations in the client grammar. Each use supplies its own ordinary types. Even an input constructor that has no F₁ equivalent can work when the observed outputs do. A separate theorem lets a client pass and return a whole scheme. [Two observations and two uses](research/claims/C008.md) · [Exact output test](research/claims/C011.md) · [Passing a scheme](research/claims/C010.md) · [Remaining gap](research/questions/Q017.md)
 
 **Every Church numeral pair from TLCA #5 fits F₁.** Lean checks the same unreduced term `(Nₘ Nₙ) K` for all natural numbers `m,n`, including zero. Its result has exactly `n^m` extra arguments of one fixed type. [Read the proof](research/claims/C001.md) · [Open the Lean theorem](formal/FrontierResearch/Problem5/F1/Q010.lean) · [Read the independent review](reviews/2026-12-08-first-order.md)
 
