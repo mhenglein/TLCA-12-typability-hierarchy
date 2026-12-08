@@ -32,3 +32,7 @@ python3 scripts/check_formal.py
 ```
 
 This builds the modules, checks the exact axiom list for every [audited declaration](audit.json), and compiles [the audit](AxiomAudit.lean). One `leanchecker --fresh AxiomAudit` pass replays those declarations and all their imports in a fresh kernel. Adding a theorem to the audit requires an entry in both files. [Fresh-clone instructions](../docs/reproduction.md)
+
+## Lowering one higher-order constructor
+
+[Finite representatives](FrontierResearch/Lowering/ConversionKeys.lean) gives an executable normalizer and proves that its finite slots preserve and reflect conversion between observed uses of a free H. [Conversion after substitution](FrontierResearch/Lowering/ConversionReflection.lean) proves that an F₁ body can use the normal form of its argument under any of its binders. [Ordinary proof of the finite result](../research/claims/C003.md) · [Conversion proof](../research/claims/C004.md)

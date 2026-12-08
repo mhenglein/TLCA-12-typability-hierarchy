@@ -166,4 +166,19 @@ theorem slots_exact {args : Fin n → Ty} (hk : ∀ i, HasKind d (args i) k)
   · intro h
     exact Conversion.rigid_iff.mpr (eqs.mp (Fin.ext (Conversion.target_var_injective h)))
 
+private def sample : Fin 3 → Ty
+  | ⟨0, _⟩ => Conversion.identity
+  | ⟨1, _⟩ => Conversion.expanded
+  | _ => .abs .star (.arr (.var 0) (.var 0))
+
+private theorem sample_kind (i : Fin 3) : HasKind [] (sample i) Conversion.unary := by
+  match i with
+  | ⟨0, _⟩ => exact F1.Embedding.hasKind_embed Conversion.identity_kind
+  | ⟨1, _⟩ => exact F1.Embedding.hasKind_embed Conversion.expanded_kind
+  | ⟨_+2, _⟩ => exact .abs (.arr (.var rfl) (.var rfl))
+
+-- Run the actual slot computation on a duplicate class and a different class.
+#guard List.ofFn (fun i => (slots sample_kind i).val) == [0, 0, 2]
+#guard List.ofFn (firstSlot (n := 0) (fun _ => Conversion.identity)) == []
+
 end FrontierResearch.Lowering.ConversionKeys

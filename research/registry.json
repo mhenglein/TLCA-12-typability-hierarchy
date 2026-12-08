@@ -198,6 +198,52 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "Q011",
+      "title": "Can F₁ replay unrestricted conversion between its well-kinded endpoints?",
+      "status": "resolved",
+      "path": "research/questions/Q011.md",
+      "owner": "Integration chat",
+      "next_step": "Use canonical component substitution in finite specialization.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ConversionReflection.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "Finite observations of a free constructor have exact computable representatives",
+      "status": "supported",
+      "path": "research/claims/C003.md",
+      "owner": "Integration chat",
+      "next_step": "Independently check the executable slots and the scope of the equivalence.",
+      "depends_on": [
+        "Q010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Conversion.lean",
+        "formal/FrontierResearch/Lowering/ConversionKeys.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "F₁ replays Fω conversion between its well-kinded endpoints",
+      "status": "supported",
+      "path": "research/claims/C004.md",
+      "owner": "Integration chat",
+      "next_step": "Check both endpoints and the claim after instantiation.",
+      "depends_on": [
+        "Q011"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ConversionReflection.lean"
+      ],
+      "reviews": []
     }
   ]
 }

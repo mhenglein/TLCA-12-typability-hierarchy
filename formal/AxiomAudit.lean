@@ -22,3 +22,17 @@ import FrontierResearch
 #print axioms FrontierResearch.Problem5.F1.Boundary.kind_instantiate
 #print axioms FrontierResearch.Problem5.F1.Boundary.typing_is_proper
 #print axioms FrontierResearch.Problem5.F1.Boundary.numeral_family_typable
+#print axioms FrontierResearch.Lowering.Conversion.rigid_iff
+#print axioms FrontierResearch.Lowering.Conversion.target_var_injective
+#print axioms FrontierResearch.Lowering.Conversion.slot_criterion
+#print axioms FrontierResearch.Lowering.Conversion.different_spellings
+#print axioms FrontierResearch.Lowering.Conversion.convertible_arguments
+#print axioms FrontierResearch.Lowering.Conversion.source_counterexample
+#print axioms FrontierResearch.Lowering.Conversion.separate_fresh_slots_fail
+#print axioms FrontierResearch.Lowering.ConversionKeys.eventually_normal
+#print axioms FrontierResearch.Lowering.ConversionKeys.key_eq_iff
+#print axioms FrontierResearch.Lowering.ConversionKeys.slots_exact
+#print axioms FrontierResearch.Lowering.ConversionReflection.conv_iff
+#print axioms FrontierResearch.Lowering.ConversionReflection.instantiate_congr
+#print axioms FrontierResearch.Lowering.ConversionReflection.key_in_f1
+#print axioms FrontierResearch.Lowering.ConversionReflection.instantiate_key

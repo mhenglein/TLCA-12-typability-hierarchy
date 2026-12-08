@@ -105,6 +105,76 @@
       "name": "FrontierResearch.Problem5.F1.Boundary.numeral_family_typable",
       "module": "FrontierResearch.Problem5.F1.Boundary",
       "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Conversion.rigid_iff",
+      "module": "FrontierResearch.Lowering.Conversion",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Conversion.target_var_injective",
+      "module": "FrontierResearch.Lowering.Conversion",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Conversion.slot_criterion",
+      "module": "FrontierResearch.Lowering.Conversion",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Conversion.different_spellings",
+      "module": "FrontierResearch.Lowering.Conversion",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.Conversion.convertible_arguments",
+      "module": "FrontierResearch.Lowering.Conversion",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Conversion.source_counterexample",
+      "module": "FrontierResearch.Lowering.Conversion",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Conversion.separate_fresh_slots_fail",
+      "module": "FrontierResearch.Lowering.Conversion",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConversionKeys.eventually_normal",
+      "module": "FrontierResearch.Lowering.ConversionKeys",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConversionKeys.key_eq_iff",
+      "module": "FrontierResearch.Lowering.ConversionKeys",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConversionKeys.slots_exact",
+      "module": "FrontierResearch.Lowering.ConversionKeys",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConversionReflection.conv_iff",
+      "module": "FrontierResearch.Lowering.ConversionReflection",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConversionReflection.instantiate_congr",
+      "module": "FrontierResearch.Lowering.ConversionReflection",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConversionReflection.key_in_f1",
+      "module": "FrontierResearch.Lowering.ConversionReflection",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConversionReflection.instantiate_key",
+      "module": "FrontierResearch.Lowering.ConversionReflection",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

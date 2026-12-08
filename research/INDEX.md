@@ -28,6 +28,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use this inclusion to check proposed fragment translations.
 
+- [C003: Finite observations of a free constructor have exact computable representatives](../research/claims/C003.md) (supported)
+  - Owner: Integration chat
+  - Next: Independently check the executable slots and the scope of the equivalence.
+
+- [C004: F₁ replays Fω conversion between its well-kinded endpoints](../research/claims/C004.md) (supported)
+  - Owner: Integration chat
+  - Next: Check both endpoints and the claim after instantiation.
+
 ## Experiments
 
 No records yet.
@@ -69,3 +77,7 @@ No records yet.
 - [Q010: When can rigid applications share first-order representatives?](../research/questions/Q010.md) (open)
   - Owner: Integration chat
   - Next: Test constructor beta-conversion against the slot map.
+
+- [Q011: Can F₁ replay unrestricted conversion between its well-kinded endpoints?](../research/questions/Q011.md) (resolved)
+  - Owner: Integration chat
+  - Next: Use canonical component substitution in finite specialization.
