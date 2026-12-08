@@ -96,7 +96,10 @@ def main() -> int:
     for module in sorted(modules):
         run(["lake", "build", f"+{module}"], cwd=FORMAL)
 
-    audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
+    # Compile the file that imports and names every audited declaration. Its
+    # import closure lets one fresh kernel replay cover all of their proofs.
+    audit = run(["lake", "env", "lean", "-o", ".lake/build/lib/lean/AxiomAudit.olean",
+                 "AxiomAudit.lean"], cwd=FORMAL)
     for entry in declarations:
         name = entry["name"]
         allowed = set(entry["allowed_axioms"])
@@ -116,9 +119,7 @@ def main() -> int:
                 f"found {sorted(actual) if actual is not None else 'unreported'}"
             )
 
-    # Replay the compiled proof and its imports in a fresh kernel environment.
-    for module in sorted(modules):
-        run(["lake", "env", "leanchecker", "--fresh", module], cwd=FORMAL)
+    run(["lake", "env", "leanchecker", "--fresh", "AxiomAudit"], cwd=FORMAL)
     print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
     return 0
 
