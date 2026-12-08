@@ -48,8 +48,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Apply the finite outer scheme at independently chosen internal uses.
 
-- [C009: A component has a convertible F₁ representative exactly when its normal form kind-checks](../research/claims/C009.md) (supported)
-  - Owner: Integration chat
+- [C009: A component has a convertible F₁ representative exactly when its normal form kind-checks](../research/claims/C009.md) (established)
+  - Owner: unassigned
   - Next: Apply the finite test to high instances and study same-term retyping when it fails.
 
 ## Experiments
@@ -111,7 +111,7 @@ No records yet.
   - Next: Prove the finite elimination rule at fixed component types.
 
 - [Q015: Which Fω components have convertible F₁ representatives?](../research/questions/Q015.md) (resolved)
-  - Owner: Integration chat
+  - Owner: unassigned
   - Next: Apply the finite test to high instances and study same-term retyping when it fails.
 
 - [Q016: Can a quantified declaration be passed whole and instantiated in the same term?](../research/questions/Q016.md) (open)

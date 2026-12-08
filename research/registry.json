@@ -371,7 +371,7 @@
       "title": "Which Fω components have convertible F₁ representatives?",
       "status": "resolved",
       "path": "research/questions/Q015.md",
-      "owner": "Integration chat",
+      "owner": "",
       "next_step": "Apply the finite test to high instances and study same-term retyping when it fails.",
       "depends_on": [
         "Q004"
@@ -379,14 +379,16 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/Representability.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "C009",
       "title": "A component has a convertible F₁ representative exactly when its normal form kind-checks",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C009.md",
-      "owner": "Integration chat",
+      "owner": "",
       "next_step": "Apply the finite test to high instances and study same-term retyping when it fails.",
       "depends_on": [
         "Q015",
@@ -396,7 +398,9 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/Representability.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-08-lowering.md"
+      ]
     },
     {
       "id": "Q016",
