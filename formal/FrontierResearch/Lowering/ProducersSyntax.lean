@@ -55,7 +55,7 @@ theorem Observation.kinding (o : Observation k) (hf : HasKind d f k) :
   | done => exact hf
   | arg a ha rest ih => exact ih (.app hf (omega_closed ha))
 
-private theorem Observation.sub (o : Observation k) (f : Ty) (s : Nat → Ty) :
+theorem Observation.apply_subst (o : Observation k) (f : Ty) (s : Nat → Ty) :
     (o.apply f).subst s = o.apply (f.subst s) := by
   induction o generalizing f with
   | done => rfl
@@ -195,7 +195,7 @@ private theorem here_lift (s : Side) (b : Binder) (i : Fin b.count) (r : Nat →
     ((Column.here (w := w) i).realize s).subst (liftSubN (b.width s) r) =
       (Column.here (w := v) i).realize s := by
   cases s with
-  | source => exact (b.atColumn i).sub _ _
+  | source => exact (b.atColumn i).apply_subst _ _
   | target => exact lift_local r i.isLt
 
 private theorem realize_rename (a : Code u) (s : Side) (f : Column u → Column v)
