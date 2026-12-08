@@ -1,0 +1,38 @@
+# Literature search log
+
+Search date: 2026-12-08. Queries were run through the public web search tool,
+Crossref's works API, DBLP pages, Cambridge Core, Springer and DOI landing
+pages, and open author or repository copies. The search was bounded to the
+exact problem, its cited papers, and forward-citation/title searches. A missing
+hit is recorded as not found in this pass, not as proof of nonexistence.
+
+| Query or route | Source consulted | Result |
+| --- | --- | --- |
+| TLCA Problem 12 Fomega F1 | TLCA HTML and printable PDF | Original statement, finite-constructor convention, and warning about Malecki's incorrect proof. |
+| DOI 10.1016/0304-3975(86)90044-7 | ScienceDirect open PDF, DBLP, Crossref | Full Girard paper inspected. Appendix A.1 gives the p-ary connective-variable definition of F1, pages 185–186. |
+| DOI 10.1017/S0960129597002302 | Cambridge Core abstract, DBLP, Crossref | URZ97 metadata and abstract verified. Full text not available in this pass. |
+| DOI 10.1007/3-540-63172-0_46 | Springer DOI metadata, ResearchGate abstract mirror, Pascal-Francis record, Małecki bibliography in INRIA notes | Title, pages, abstract, elementary calculus, and claimed second-level collapse verified. Full chapter and failed step not verified. |
+| Giannini Honsell Ronchi Della Rocca Fomega inference | Fundamenta Informaticae/SAGE abstract, University of Turin IRIS, Crossref, DBLP | Syntax-directed Fomega inference, principal schemes, higher-order semi-unification reduction, and conditional undecidability verified at abstract level. |
+| Comparing Cubes Typed Type Assignment Systems | Author-hosted Imperial PDF, ScienceDirect abstract, Crossref | Full 1997 paper inspected. Rule-level Curry/Church distinction and F1,F2,F-prime,Fomega cube recovered. |
+| Rémy Type systems for programming languages Fomega | Open INRIA PDF, version dated 2025-12-17 | Open course PDF downloaded and printed page 133, §7.4.1 inspected: base rank 1, F¹ = System F, and alternate indices may shift the first extension to F². |
+| Pistone On Proofs and Types in Second Order Logic | Open thesis PDF and repository record | Open 2015 thesis downloaded. Chapter 2, §2.4.1, pages 51–54 and bibliography inspected; Urzyczyn 1997 and Małecki 1997 are background references, not a resolution of TLCA12. |
+| Urzyczyn 1991 Typability in Fomega | Types mailing-list archive | Direct historical statement that 22K is typable at rank 1. |
+| Ronchi Della Rocca 1993 Typing Power of Fomega | Types mailing-list archive | Direct historical statement of a constrained effective lowering from Fn to F3, with an explicit warning that it does not generalize to all derivations. |
+| Urzyczyn Fomega F1 collapse; Malecki proof correction; Fomega typability hierarchy | OpenTCS, StackExchange, broad title searches | No newer primary resolution found. OpenTCS explicitly marks its status Unverified and dates its background to the 2014 TLCA snapshot. StackExchange is treated only as an informal lead. |
+| OpenAlex forward query `filter=cites:W43098297` | OpenAlex works API, retrieved 2026-12-08 | `meta.count = 1`; the sole indexed citing work is Pistone 2015. Its open PDF was inspected at printed page 54 and contains background citations only. |
+| OpenAlex forward query `filter=cites:W82985438` | OpenAlex works API, retrieved 2026-12-08 | `meta.count = 24`; title/metadata triage only, not a full-text review of all citing works. |
+| OpenAlex forward query `filter=cites:W2010240397` | OpenAlex works API, retrieved 2026-12-08 | `meta.count = 31`; title/metadata triage only, not a full-text review of all citing works. |
+| Exact-title forward searches | Crossref, Semantic Scholar, DBLP, and public web search, retrieved 2026-12-08 | Queries included `Proofs in system F-omega can be done in system F-omega-one`, `Type reconstruction in F-omega`, `Type inference: some results, some problems`, and `TLCA Problem 12 F-omega F1 collapse`. These searches supplied metadata and leads; no direct resolution was identified and no count was inferred from result pages. |
+| Forward title and author searches | DBLP, Crossref, Semantic Scholar result pages | Found related cube and inference work above. No later paper directly resolving TLCA 12 was identified in this bounded pass. Counts are live and can change. |
+
+## Search limits
+
+Cambridge's article page exposed only the abstract without institutional
+access. Springer exposed bibliographic metadata and the abstract via secondary
+mirrors. DBLP's direct export request was blocked by an anti-bot challenge, so
+its public record page was used instead. The search did not inspect private
+author copies, paywalled full text, or unindexed proceedings. OpenAlex counts
+are retrieval-time metadata; the `cites:` query was used for comparable counts,
+not as a claim of complete coverage. No open full text of GHR93 was located in
+the publisher or publication-list routes checked. These boundaries are
+retained as open obligations in literature.md.
