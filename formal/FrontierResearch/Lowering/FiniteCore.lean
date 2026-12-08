@@ -1,5 +1,28 @@
 import FrontierResearch.Problem5.F1
 
+/-!
+# Finite-specialisation route
+
+This module fixes a deliberately explicit fragment for issue #4.  `SlotExpr`
+contains only proper arrows, ordinary `∀★`, and exact applications `H Gᵢ` to a
+finite list of supplied unary constructors.  `SlotTyping` is an independent
+`var`/`lam`/`app` subject skeleton; it does not mention F₁ or assume a target
+typing.  `omega_slotTyping_high_gen` replays that skeleton below one genuine
+order-two `gen`, while `first_slotTyping_closed` replaces each observed slot
+by an ordinary `star` variable and closes those variables with F₁ `gen` rules.
+`sameTermFiniteSpecialization` packages both derivations for the identical raw
+subject.  `omega_identity_high_component` separately exercises source
+`gen`/`inst`/β-conversion for a high constructor `λg. g A`.
+
+The slot contract records kindability in both systems and substitution
+stability (`ClosedSlotFamily`).  Exact syntax is intentional: two arguments
+that are merely constructor-convertible are not identified by this map, since
+assigning them unrelated representatives would require a target conversion
+between those representatives.  Conversion-quotient coherence is therefore a
+separate obligation, not silently assumed here.  This is a checked fragment,
+not a claim about all Fω typings or about the historical 1993 result.
+-/
+
 namespace FrontierResearch
 namespace Lowering
 namespace Finite
