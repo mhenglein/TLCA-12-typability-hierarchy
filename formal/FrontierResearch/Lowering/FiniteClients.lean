@@ -376,7 +376,7 @@ theorem close_shared {slots : List Ty} {e : SlotExpr slots}
 def observationZero : Ty := .abs .star (.var 0)
 
 def observationOne : Ty :=
-  .abs .star (.app observationZero (.var 0))
+  .abs .star (.arr (.var 0) (.var 0))
 
 theorem observationZero_kind (d : List Kind) :
     F1.HasKind d observationZero unaryKind := by
@@ -386,7 +386,7 @@ theorem observationZero_kind (d : List Kind) :
 theorem observationOne_kind (d : List Kind) :
     F1.HasKind d observationOne unaryKind := by
   apply F1.HasKind.abs
-  exact F1.HasKind.app (.abs (.var rfl)) (.var rfl)
+  exact F1.HasKind.arr (.var rfl) (.var rfl)
 
 theorem observationZero_closed (s : Nat → Ty) :
     observationZero.subst s = observationZero := by
@@ -503,42 +503,83 @@ theorem twoUseSameTerm :
   simpa using
     (close_shared finite_twoObservations twoUseClient)
 
+theorem twoObservations_distinct :
+    ¬ Omega.Conv observationZero observationOne := by
+  have hZero : ConversionNormal.BetaNormal observationZero := .abs .var
+  have hOne : ConversionNormal.BetaNormal observationOne :=
+    .abs (.arr .var .var)
+  intro eq
+  obtain ⟨w, hwZero, hwOne⟩ := convJoin eq
+  have eZero := ConversionNormal.normalStarEq hZero hwZero
+  have eOne := ConversionNormal.normalStarEq hOne hwOne
+  cases eZero.symm.trans eOne
+
+theorem twoUse_first_input_conv :
+    Omega.Conv firstClientInput clientUnit := by
+  change Omega.Conv (Ty.app observationZero clientUnit) clientUnit
+  simpa [observationZero, instantiate, Ty.subst, liftSub] using
+    (Omega.Conv.beta (k := .star) (b := .var 0) (a := clientUnit))
+
 theorem twoUse_first_output_conv :
-    Omega.Conv firstClientOutput clientUnit := by
-  change Omega.Conv (Ty.app observationOne clientUnit) clientUnit
-  have h₁ : Omega.Conv
-      (Ty.app observationOne clientUnit)
-      (Ty.app observationZero clientUnit) := by
-    simpa [observationOne, instantiate, Ty.subst, liftSub,
-      observationZero_closed] using
-      (Omega.Conv.beta (k := .star)
-        (b := Ty.app observationZero (.var 0)) (a := clientUnit))
-  have h₂ : Omega.Conv
-      (Ty.app observationZero clientUnit) clientUnit := by
-    simpa [observationZero, instantiate, Ty.subst, liftSub] using
-      (Omega.Conv.beta (k := .star)
-        (b := .var 0) (a := clientUnit))
-  exact h₁.trans h₂
+    Omega.Conv firstClientOutput (.arr clientUnit clientUnit) := by
+  change Omega.Conv (Ty.app observationOne clientUnit)
+    (.arr clientUnit clientUnit)
+  simpa [observationOne, instantiate, Ty.subst, liftSub] using
+    (Omega.Conv.beta (k := .star)
+      (b := .arr (.var 0) (.var 0)) (a := clientUnit))
+
+theorem twoUse_second_input_conv :
+    Omega.Conv secondClientInput (.arr clientUnit clientUnit) := by
+  change Omega.Conv
+    (.arr (Ty.app observationZero clientUnit)
+      (Ty.app observationZero clientUnit))
+    (.arr clientUnit clientUnit)
+  have h := twoUse_first_input_conv
+  exact .arr h h
 
 theorem twoUse_second_output_conv :
-    Omega.Conv secondClientOutput (.arr clientUnit clientUnit) := by
+    Omega.Conv secondClientOutput
+      (.arr (.arr clientUnit clientUnit)
+        (.arr clientUnit clientUnit)) := by
   change Omega.Conv
     (.arr (Ty.app observationOne clientUnit)
       (Ty.app observationOne clientUnit))
-    (.arr clientUnit clientUnit)
-  have h₁ : Omega.Conv
-      (Ty.app observationOne clientUnit)
-      (Ty.app observationZero clientUnit) := by
-    simpa [observationOne, instantiate, Ty.subst, liftSub,
-      observationZero_closed] using
-      (Omega.Conv.beta (k := .star)
-        (b := Ty.app observationZero (.var 0)) (a := clientUnit))
-  have h₂ : Omega.Conv
-      (Ty.app observationZero clientUnit) clientUnit := by
-    simpa [observationZero, instantiate, Ty.subst, liftSub] using
-      (Omega.Conv.beta (k := .star)
-        (b := .var 0) (a := clientUnit))
-  exact .arr (h₁.trans h₂) (h₁.trans h₂)
+    (.arr (.arr clientUnit clientUnit)
+      (.arr clientUnit clientUnit))
+  have h : Omega.Conv (Ty.app observationOne clientUnit)
+      (.arr clientUnit clientUnit) := twoUse_first_output_conv
+  exact .arr h h
+
+/- The normalized component table is:
+
+       `G₀ = λz.z`       `G₁ = λz.z→z`
+ `B₁`       U                 U→U
+ `B₂`       U→U               (U→U)→(U→U)
+-/
+theorem twoUse_normalized_table :
+    Omega.Conv firstClientInput clientUnit ∧
+    Omega.Conv firstClientOutput (.arr clientUnit clientUnit) ∧
+    Omega.Conv secondClientInput (.arr clientUnit clientUnit) ∧
+    Omega.Conv secondClientOutput
+      (.arr (.arr clientUnit clientUnit)
+        (.arr clientUnit clientUnit)) :=
+  ⟨twoUse_first_input_conv, twoUse_first_output_conv,
+    twoUse_second_input_conv, twoUse_second_output_conv⟩
+
+theorem twoUse_first_input_output_distinct :
+    ¬ Omega.Conv firstClientInput firstClientOutput := by
+  intro eq
+  have h : Omega.Conv clientUnit (.arr clientUnit clientUnit) :=
+    twoUse_first_input_conv.sym.trans
+      (eq.trans twoUse_first_output_conv)
+  have hUnit : ConversionNormal.BetaNormal clientUnit :=
+    .all (.arr .var .var)
+  have hArrow : ConversionNormal.BetaNormal (.arr clientUnit clientUnit) :=
+    .arr hUnit hUnit
+  obtain ⟨w, hwUnit, hwArrow⟩ := convJoin h
+  have eUnit := ConversionNormal.normalStarEq hUnit hwUnit
+  have eArrow := ConversionNormal.normalStarEq hArrow hwArrow
+  cases eUnit.symm.trans eArrow
 
 theorem twoUse_outputs_distinct :
     ¬ Omega.Conv firstClientOutput secondClientOutput := by
@@ -548,12 +589,18 @@ theorem twoUse_outputs_distinct :
     .all (.arr .var .var)
   have hArrow : ConversionNormal.BetaNormal (.arr clientUnit clientUnit) :=
     .arr hUnit hUnit
+  have hArrowArrow : ConversionNormal.BetaNormal
+      (.arr (.arr clientUnit clientUnit)
+        (.arr clientUnit clientUnit)) :=
+    .arr hArrow hArrow
   intro eq
-  have h : Omega.Conv clientUnit (.arr clientUnit clientUnit) :=
+  have h : Omega.Conv (.arr clientUnit clientUnit)
+      (.arr (.arr clientUnit clientUnit)
+        (.arr clientUnit clientUnit)) :=
     hLeft.sym.trans (eq.trans hRight)
   obtain ⟨w, hw₁, hw₂⟩ := convJoin h
-  have e₁ := ConversionNormal.normalStarEq hUnit hw₁
-  have e₂ := ConversionNormal.normalStarEq hArrow hw₂
+  have e₁ := ConversionNormal.normalStarEq hArrow hw₁
+  have e₂ := ConversionNormal.normalStarEq hArrowArrow hw₂
   cases e₁.symm.trans e₂
 
 end FiniteClients
