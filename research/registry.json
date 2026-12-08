@@ -407,12 +407,32 @@
       "title": "Can a quantified declaration be passed whole and instantiated in the same term?",
       "status": "open",
       "path": "research/questions/Q016.md",
-      "owner": "",
-      "next_step": "Derive both uses in λp c x. c p (p x) and identify a compositional rule.",
+      "owner": "Integration review",
+      "next_step": "Review the two raw term witnesses and the binding of the local observation.",
       "depends_on": [
         "C006"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Interfaces.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C010",
+      "title": "Shared schemes can be passed, returned and instantiated at a locally bound observation",
+      "status": "supported",
+      "path": "research/claims/C010.md",
+      "owner": "Integration review",
+      "next_step": "Check the client grammar and examples independently.",
+      "depends_on": [
+        "Q016",
+        "C006",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Interfaces.lean",
+        "formal/FrontierResearch/Lowering/Shared.lean"
+      ],
       "reviews": []
     }
   ]

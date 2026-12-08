@@ -52,6 +52,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Apply the finite test to high instances and study same-term retyping when it fails.
 
+- [C010: Shared schemes can be passed, returned and instantiated at a locally bound observation](../research/claims/C010.md) (supported)
+  - Owner: Integration review
+  - Next: Check the client grammar and examples independently.
+
 ## Experiments
 
 No records yet.
@@ -115,5 +119,5 @@ No records yet.
   - Next: Apply the finite test to high instances and study same-term retyping when it fails.
 
 - [Q016: Can a quantified declaration be passed whole and instantiated in the same term?](../research/questions/Q016.md) (open)
-  - Owner: unassigned
-  - Next: Derive both uses in λp c x. c p (p x) and identify a compositional rule.
+  - Owner: Integration review
+  - Next: Review the two raw term witnesses and the binding of the local observation.

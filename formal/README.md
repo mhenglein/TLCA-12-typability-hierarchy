@@ -40,3 +40,5 @@ This builds the modules, checks the exact axiom list for every [audited declarat
 [Whole-derivation lowering](FrontierResearch/Lowering/Rigid.lean) retypes every `Rigid.Deriv` judgment at the same raw subject. [Source fragment and proof](../research/claims/C005.md)
 
 [Shared declaration](FrontierResearch/Lowering/Shared.lean) checks two incompatible component choices in one client. [Finite introduction](FrontierResearch/Lowering/Finite.lean) gives a public entry for exact finite annotations. [Component test](FrontierResearch/Lowering/Representability.lean) decides whether each unrestricted component has a convertible F₁ type and checks a typed negative example.
+
+[First-class schemes](FrontierResearch/Lowering/Interfaces.lean) checks passing a scheme intact, returning it from a function, and instantiating the returned value. The last example closes a locally bound unary observation in both calculi. [Proof and scope](../research/claims/C010.md)

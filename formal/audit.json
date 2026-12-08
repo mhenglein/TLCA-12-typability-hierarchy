@@ -285,6 +285,36 @@
       "name": "FrontierResearch.Lowering.Representability.higher_order_input_can_pass",
       "module": "FrontierResearch.Lowering.Representability",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Interfaces.Client.both",
+      "module": "FrontierResearch.Lowering.Interfaces",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Interfaces.same_term",
+      "module": "FrontierResearch.Lowering.Interfaces",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Interfaces.generalize_closed",
+      "module": "FrontierResearch.Lowering.Interfaces",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Interfaces.pass_and_use",
+      "module": "FrontierResearch.Lowering.Interfaces",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Interfaces.return_and_use",
+      "module": "FrontierResearch.Lowering.Interfaces",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Interfaces.locally_bound_observation",
+      "module": "FrontierResearch.Lowering.Interfaces",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

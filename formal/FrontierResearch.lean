@@ -3,6 +3,7 @@ import FrontierResearch.Problem5.F1.Q010
 import FrontierResearch.Problem5.F1.Embedding
 import FrontierResearch.Problem5.F1.Boundary
 import FrontierResearch.Lowering.Finite
+import FrontierResearch.Lowering.Interfaces
 import FrontierResearch.Lowering.Representability
 
 /-!

@@ -58,3 +58,9 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.Representability.no_component_representative
 #print axioms FrontierResearch.Lowering.Representability.identity_retyped
 #print axioms FrontierResearch.Lowering.Representability.higher_order_input_can_pass
+#print axioms FrontierResearch.Lowering.Interfaces.Client.both
+#print axioms FrontierResearch.Lowering.Interfaces.same_term
+#print axioms FrontierResearch.Lowering.Interfaces.generalize_closed
+#print axioms FrontierResearch.Lowering.Interfaces.pass_and_use
+#print axioms FrontierResearch.Lowering.Interfaces.return_and_use
+#print axioms FrontierResearch.Lowering.Interfaces.locally_bound_observation
