@@ -256,6 +256,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: At least one compound trailing operand is needed in a remaining Q056 counterexample.
 
+- [C060: A beta contraction with a once-used parameter is reversible at the exact simple type](../research/claims/C060.md) (established)
+  - Owner: unassigned
+  - Next: Use this in C061. Duplication already invalidates the three-rule conclusion in C059.
+
+- [C061: Linearly bound terms retain their exact ordinary result for arbitrary compound arguments](../research/claims/C061.md) (established)
+  - Owner: unassigned
+  - Next: Q056 still allows the same bound term variable to occur several times.
+
+- [C062: Exact retyping at one atom for non-erasing programs reduces to one identity operand](../research/claims/C062.md) (established)
+  - Owner: unassigned
+  - Next: Investigate the repeated uses of the shared declaration at the identity operand.
+
+- [C063: At U→U one head argument is rigid and two suffice to test full collapse](../research/claims/C063.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether every closed source payload retains the prescribed two-argument typing.
+
 ## Experiments
 
 No records yet.
@@ -284,7 +300,7 @@ No records yet.
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Use C053 to test exact F₁ retyping on canonical normal operators at W→W. Q052 starts with one use of the input.
+  - Next: Retype the two-argument U→U family of C063 at its prescribed type, or rule out that typing for a source-typed payload.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -480,16 +496,24 @@ No records yet.
 
 - [Q056: Does a non-erasing selected redex keep its exact atomic result?](../research/questions/Q056.md) (open)
   - Owner: unassigned
-  - Next: Q058 tests a parameter used once. The compound self-application in C059 requires a polymorphic declaration.
+  - Next: Use C062 to focus on one identity operand. C061 treats once-used parameters; C059 requires polymorphism after duplication.
 
 - [Q057: Can exact retyping be proved for every list of trailing atomic variables?](../research/questions/Q057.md) (resolved)
   - Owner: unassigned
   - Next: C059 constructs the simply typed derivation, which lifts back to the outer operator.
 
-- [Q058: Can a single-use beta contraction be reversed at the same simple type?](../research/questions/Q058.md) (open)
+- [Q058: Can a single-use beta contraction be reversed at the same simple type?](../research/questions/Q058.md) (resolved)
   - Owner: unassigned
-  - Next: Recover the declaration from the one occurrence, including under a lambda; extend to finite paths.
+  - Next: C060 recovers the same type under every finite path of once-used contractions.
 
-- [Q059: Do linearly bound terms lower at their exact ordinary result?](../research/questions/Q059.md) (open)
+- [Q059: Do linearly bound terms lower at their exact ordinary result?](../research/questions/Q059.md) (resolved)
   - Owner: unassigned
-  - Next: Construct the finite single-use reduction and apply Q058 backwards.
+  - Next: C061 gives the exact simple judgment directly from the original source term.
+
+- [Q060: Does one fixed identity operand suffice to test all non-erasing computations at A?](../research/questions/Q060.md) (resolved)
+  - Owner: unassigned
+  - Next: C062 reduces the universal question in Q056 to a single fixed identity operand.
+
+- [Q061: Where do head applications at U→U become sufficient to encode full collapse?](../research/questions/Q061.md) (resolved)
+  - Owner: unassigned
+  - Next: C063 proves the one-argument case and the two-argument equivalence.

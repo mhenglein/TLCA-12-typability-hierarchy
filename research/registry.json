@@ -122,7 +122,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Use C053 to test exact F\u2081 retyping on canonical normal operators at W\u2192W. Q052 starts with one use of the input.",
+      "next_step": "Retype the two-argument U\u2192U family of C063 at its prescribed type, or rule out that typing for a source-typed payload.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -2176,7 +2176,7 @@
       "status": "open",
       "path": "research/questions/Q056.md",
       "owner": "",
-      "next_step": "Q058 tests a parameter used once. The compound self-application in C059 requires a polymorphic declaration.",
+      "next_step": "Use C062 to focus on one identity operand. C061 treats once-used parameters; C059 requires polymorphism after duplication.",
       "depends_on": [
         "Q052",
         "C056",
@@ -2247,35 +2247,160 @@
     {
       "id": "Q058",
       "title": "Can a single-use beta contraction be reversed at the same simple type?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q058.md",
       "owner": "",
-      "next_step": "Recover the declaration from the one occurrence, including under a lambda; extend to finite paths.",
+      "next_step": "C060 recovers the same type under every finite path of once-used contractions.",
       "depends_on": [
         "Q056",
         "C059"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/VariableSpine.lean"
+        "formal/FrontierResearch/Lowering/LinearExpansion.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-identity-and-linear.md"
+      ]
     },
     {
       "id": "Q059",
       "title": "Do linearly bound terms lower at their exact ordinary result?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q059.md",
       "owner": "",
-      "next_step": "Construct the finite single-use reduction and apply Q058 backwards.",
+      "next_step": "C061 gives the exact simple judgment directly from the original source term.",
       "depends_on": [
         "Q058",
         "C052",
         "C058"
       ],
       "evidence": [
+        "formal/FrontierResearch/Lowering/LinearNormal.lean",
+        "formal/FrontierResearch/Lowering/LinearExpansion.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-identity-and-linear.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "A beta contraction with a once-used parameter is reversible at the exact simple type",
+      "status": "established",
+      "path": "research/claims/C060.md",
+      "owner": "",
+      "next_step": "Use this in C061. Duplication already invalidates the three-rule conclusion in C059.",
+      "depends_on": [
+        "Q058",
+        "C059"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LinearExpansion.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-identity-and-linear.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "Linearly bound terms retain their exact ordinary result for arbitrary compound arguments",
+      "status": "established",
+      "path": "research/claims/C061.md",
+      "owner": "",
+      "next_step": "Q056 still allows the same bound term variable to occur several times.",
+      "depends_on": [
+        "Q059",
+        "C060",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LinearNormal.lean",
+        "formal/FrontierResearch/Lowering/LinearExpansion.lean",
         "formal/FrontierResearch/Lowering/NormalProducer.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-identity-and-linear.md"
+      ]
+    },
+    {
+      "id": "Q060",
+      "title": "Does one fixed identity operand suffice to test all non-erasing computations at A?",
+      "status": "resolved",
+      "path": "research/questions/Q060.md",
+      "owner": "",
+      "next_step": "C062 reduces the universal question in Q056 to a single fixed identity operand.",
+      "depends_on": [
+        "Q056",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/RelevantIdentity.lean",
+        "formal/FrontierResearch/Lowering/SingleRedex.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-identity-and-linear.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "Exact retyping at one atom for non-erasing programs reduces to one identity operand",
+      "status": "established",
+      "path": "research/claims/C062.md",
+      "owner": "",
+      "next_step": "Investigate the repeated uses of the shared declaration at the identity operand.",
+      "depends_on": [
+        "Q060",
+        "C056",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/RelevantIdentity.lean",
+        "formal/FrontierResearch/Lowering/SingleRedex.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-identity-and-linear.md"
+      ]
+    },
+    {
+      "id": "Q061",
+      "title": "Where do head applications at U\u2192U become sufficient to encode full collapse?",
+      "status": "resolved",
+      "path": "research/questions/Q061.md",
+      "owner": "",
+      "next_step": "C063 proves the one-argument case and the two-argument equivalence.",
+      "depends_on": [
+        "C053",
+        "C057",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentityOperator.lean",
+        "formal/FrontierResearch/Lowering/NormalProducer.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-identity-and-linear.md"
+      ]
+    },
+    {
+      "id": "C063",
+      "title": "At U\u2192U one head argument is rigid and two suffice to test full collapse",
+      "status": "established",
+      "path": "research/claims/C063.md",
+      "owner": "",
+      "next_step": "Determine whether every closed source payload retains the prescribed two-argument typing.",
+      "depends_on": [
+        "Q061",
+        "C053",
+        "C051",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentityOperator.lean",
+        "formal/FrontierResearch/Lowering/NormalProducer.lean",
+        "formal/FrontierResearch/Lowering/ProjectionGuard.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-identity-and-linear.md"
+      ]
     }
   ]
 }

@@ -15,3 +15,9 @@ One candidate for making the problem easier was to permit just one unused binder
 ## Next question
 
 Can the original redex keep its F₁ typing when all its binders are used and a trailing argument is a compound term? When a reduction to normal form is given, exactly one component can contain the free x, used once. All other components are closed. Duplication of such closed terms can still require polymorphism. [Q056](../research/questions/Q056.md) · [One occurrence under substitution](../research/questions/Q058.md)
+
+## What the next tests established
+
+Once-used parameters allow reverse substitution at the exact simple type. If every bound variable occurs once, each reduction removes exactly two lambda or application nodes. The resulting normalization proof covers compound operands and gives the type back to the original program. With duplication, the repeated uses may still need polymorphism. At the fixed identity type U, one independent normal head argument is forced to be I. A family with two head arguments already encodes the unrestricted typability question. [Single-use expansion](../research/claims/C060.md) · [Ordinary-type lowering](../research/claims/C061.md) · [Two-argument test](../research/claims/C063.md)
+
+In the two-atom context for Q056, fixing the sole operand to I retains the full non-erasing subquestion. A fresh guard in the normal head can represent every original non-erasing computation at A. The stronger claim that this also cures an unused binder fails even for (λz.x) I. [Construction and control](../research/claims/C062.md) · [Review](../reviews/2026-12-09-identity-and-linear.md)

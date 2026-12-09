@@ -133,3 +133,11 @@ For any finite family of closed monomorphic unary inputs, [`FiniteProducer.close
 The exact [F₁ retyping of normal producers](FrontierResearch/Lowering/NormalProducer.lean) includes an open simply typed result, both directions at a prenex scheme, a high-kind control and uniqueness of the normal inhabitant of W. The [projection-guard proof](FrontierResearch/Lowering/ProjectionGuard.lean) confines all syntactic erasure to K. The [fixed-operator proof](FrontierResearch/Lowering/FixedOperator.lean) reduces collapse to the single exact type W→W on canonical closed normal operators. [Worked derivations and quantifiers](../research/claims/C053.md)
 
 The [one-use theorem and arity family](FrontierResearch/Lowering/OneUseSpine.lean) locate the polymorphic input at the head. Its sole occurrence can take arbitrarily many term arguments. [Ordinary proof](../research/claims/C054.md)
+
+## Exact retyping at U→U and W→W
+
+Let I = λv.v and U = ∀T.T→T. For a normal argument s independent of r, an Fω typing of λr.r s at U→U forces s to be I. With two arguments, an exact F₁ typing of the closed normal test λr.r p K is equivalent to F₁ typability of the program encoded by p. `one_arg_rigid`, `first_iff`, and `collapse_iff` give the one-argument result, the pointwise test and the equivalence for open inputs. [Lean](FrontierResearch/Lowering/IdentityOperator.lean) · [Derivation](../research/claims/C063.md)
+
+For an ordinary result in an ordinary context, a term in which each lambda binds one occurrence keeps its exact simple type. `LinearNormal.ordinary` constructs the normalizing path and uses `LinearExpansion.simple_linear_steps` to return to the original term. [Ordinary-type lowering](FrontierResearch/Lowering/LinearNormal.lean) · [Exact expansion](FrontierResearch/Lowering/LinearExpansion.lean)
+
+In Γ = [y:B,x:A], exact retyping of every non-erasing computation at A is equivalent to exact retyping for normal non-erasing heads applied to the single operand I. `identityTest_first_iff` recovers the original open judgment. `identityOperator_first_iff` expresses the same test inside a closed normal operator at W→W. [Lean](FrontierResearch/Lowering/RelevantIdentity.lean) · [Three equivalent statements](../research/claims/C062.md)
