@@ -244,16 +244,24 @@ private theorem state_order (n : Nat) (k : Kind) :
     simp [F1.Boundary.kindOrder]
     omega
 
-/-- The final observer stays at order four for every family size. The
-target system of the proof remains Fω. -/
+/-- Translating a source kind adds exactly two to its order, independently
+of the number and depth of the inputs. -/
+theorem lift_order (n : Nat) (leaf : Fin n) (op : Fin n → Fin n → Fin n) (k : Kind) :
+    F1.Boundary.kindOrder (lift (table n leaf op) k) = F1.Boundary.kindOrder k + 2 := by
+  induction k with
+  | star =>
+    have bound : F1.Boundary.kindOrder (stateKind n) ≤ 1 := by
+      rw [stateKind, state_order]
+      split <;> decide
+    change max 2 (F1.Boundary.kindOrder (stateKind n)) = 2
+    omega
+  | arr a b ha hb =>
+    simp only [lift, F1.Boundary.kindOrder, ha, hb]
+    omega
+
+/-- The final observer stays at order four for every family size. -/
 theorem reader_order (n : Nat) (leaf : Fin n) (op : Fin n → Fin n → Fin n) :
-    F1.Boundary.kindOrder (lift (table n leaf op) Finite.highKind) = 4 := by
-  have bound : F1.Boundary.kindOrder (stateKind n) ≤ 1 := by
-    rw [stateKind, state_order]
-    split <;> decide
-  change max (max ((max (1+1) (F1.Boundary.kindOrder (stateKind n)))+1)
-    (max (1+1) (F1.Boundary.kindOrder (stateKind n))) + 1)
-    (max (1+1) (F1.Boundary.kindOrder (stateKind n))) = 4
-  omega
+    F1.Boundary.kindOrder (lift (table n leaf op) Finite.highKind) = 4 :=
+  lift_order n leaf op Finite.highKind
 
 end FrontierResearch.Lowering.FlagReader
