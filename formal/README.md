@@ -44,3 +44,14 @@ This builds the modules, checks the exact axiom list for every [audited declarat
 [First-class schemes](FrontierResearch/Lowering/Interfaces.lean) checks passing a scheme intact, returning it from a function, and instantiating the returned value. The last example closes a locally bound unary observation in both calculi. [Proof and scope](../research/claims/C010.md)
 
 [Finite clients](FrontierResearch/Lowering/FiniteClients.lean) proves `Client.both` and checks the four normalized types for two uses of one declaration. [Finite instances](FrontierResearch/Lowering/FiniteInstances.lean) proves `instantiate_same_term` for any high function whose observed outputs pass the first-order test. [Two-use example](../research/claims/C008.md) · [Component condition](../research/claims/C011.md)
+
+## Building a new quantified value under live assumptions
+
+| Question | Lean | Evidence |
+|---|---|---|
+| Can a term create a scheme while it uses an outer variable? | `Deriv.both`, `same_term`, `live_two_columns` | [Term rules](FrontierResearch/Lowering/Producers.lean) · [Zero, one and two observations](FrontierResearch/Lowering/ProducersExamples.lean) |
+| Why can the source bind one variable and the target bind many? | `realize_weaken`, `realize_substitute` | [Binder and substitution proofs](FrontierResearch/Lowering/ProducersSyntax.lean) |
+| Can a program actually use an output with no convertible F₁ representative? | `structural_component`, `interacting_typings` | [Closed producer and consumer](FrontierResearch/Lowering/ProducersExamples.lean) |
+| Can the source type supply its own output annotation? | `recover_conv`, `synthesize_iff`, `automatic_step`, `recovers_nested_output`, `open_input_deferred` | [Algorithm, guarantees and boundary](FrontierResearch/Lowering/ProducersReadback.lean) |
+
+The [F₁ soundness proof](FrontierResearch/Lowering/Inhabitation.lean) covers every F₁ typing rule under well-formed assumptions. `no_closed_bottom` and `no_closed_independent` rule out all closed producers of the two indicated types. `splitting_aliases_fails` in [the source recovery module](FrontierResearch/Lowering/ProducersReadback.lean) then handles β-equivalent observations of *any* argument kind. [Ordinary argument](../research/claims/C014.md)

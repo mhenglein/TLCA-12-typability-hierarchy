@@ -1,6 +1,8 @@
 # TLCA 12 · The Fω typability hierarchy
 
-**TLCA #12 remains open.** Lean checks that a shared higher-order declaration can serve any finite list of fixed observations in the client grammar. Each use supplies its own ordinary types. Even an input constructor that has no F₁ equivalent can work when the observed outputs do. A separate theorem lets a client pass and return a whole scheme. [Two observations and two uses](research/claims/C008.md) · [Exact output test](research/claims/C011.md) · [Passing a scheme](research/claims/C010.md) · [Remaining gap](research/questions/Q017.md)
+**TLCA #12 remains open.** Lean proves a finite-observation case. A lambda term can build a shared higher-order declaration using an outer variable, pass it to a function, and use the returned value. One example works even though its higher-order result has no β-equivalent F₁ type. Lean gives the identical program a different F₁ type. [Worked example](research/claims/C013.md) · [General theorem for annotated derivations](research/claims/C012.md)
+
+The proof also rules out one tempting shortcut. Giving two equivalent observations separate type variables can demand a declaration that no closed term can produce. A checked procedure combines the two. The open step is choosing compatible declarations throughout an arbitrary source proof. [Impossibility proof](research/claims/C014.md) · [Source type recovery](research/claims/C015.md) · [Remaining question](research/questions/Q021.md)
 
 **Every Church numeral pair from TLCA #5 fits F₁.** Lean checks the same unreduced term `(Nₘ Nₙ) K` for all natural numbers `m,n`, including zero. Its result has exactly `n^m` extra arguments of one fixed type. [Read the proof](research/claims/C001.md) · [Open the Lean theorem](formal/FrontierResearch/Problem5/F1/Q010.lean) · [Read the independent review](reviews/2026-12-08-first-order.md)
 

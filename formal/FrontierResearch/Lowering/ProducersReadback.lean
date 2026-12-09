@@ -1,4 +1,5 @@
 import FrontierResearch.Lowering.ProducersExamples
+import FrontierResearch.Lowering.Inhabitation
 
 /-! Recover an annotated result type from its Fω normal form. At a quantifier,
 collect the complete spines at which its new variable is used, then share
@@ -122,17 +123,23 @@ def recover (w : List Binder) (ht : HasKind (kinds .source w) t .star) :
   let key := ConversionKeys.key ht
   (describe w key.val).map (fun a => ⟨a.val, key.property.2.trans a.property⟩)
 
+/-- The returned code at a specified normal input. Its use in a proof is
+justified by giving the normality and conversion proofs in recover_from_normal. -/
+def readNormal (w : List Binder) (nf : Ty) : Option (Code w) :=
+  (describe w nf).map Subtype.val
+
+private theorem recovered_code (w : List Binder) (h : HasKind (kinds .source w) t .star) :
+    (recover w h).map Subtype.val = readNormal w (ConversionKeys.key h).val := by
+  simp [recover, readNormal, Option.map_map, Function.comp_def]
+
 /-- Convertible source types give exactly the same optional code in one
 world. This includes agreement on failure and on every binder's slot order. -/
 theorem recover_conv (w : List Binder)
     (ha : HasKind (kinds .source w) a .star) (hb : HasKind (kinds .source w) b .star)
     (eq : Conv a b) :
     (recover w ha).map Subtype.val = (recover w hb).map Subtype.val := by
-  let readCode := fun nf : Ty => (describe w nf).map Subtype.val
-  have at_key {t} (h : HasKind (kinds .source w) t .star) :
-      (recover w h).map Subtype.val = readCode (ConversionKeys.key h).val := by
-    simp [recover, readCode, Option.map_map, Function.comp_def]
-  exact (at_key ha).trans ((congrArg readCode ((ConversionKeys.key_eq_iff ha hb).mpr eq)).trans (at_key hb).symm)
+  exact (recovered_code w ha).trans ((congrArg (readNormal w)
+    ((ConversionKeys.key_eq_iff ha hb).mpr eq)).trans (recovered_code w hb).symm)
 
 private def readTarget (w : List Binder) (nf : Ty) : Option Ty :=
   (describe w nf).map (fun a => a.val.realize .target)
@@ -198,6 +205,13 @@ private theorem normal_eq (h : HasKind d t k) (hn : ConversionNormal.BetaNormal 
   exact (ConversionNormal.normalStarEq (ConversionKeys.key h).property.1 left).symm.trans
     (ConversionNormal.normalStarEq hn right)
 
+/-- A normal form certificate lets callers compute the exact annotation
+by kernel reduction, including its binder structure and output type. -/
+theorem recover_from_normal (w : List Binder) (ht : HasKind (kinds .source w) t .star)
+    (hn : ConversionNormal.BetaNormal n) (eq : Conv t n) :
+    (recover w ht).map Subtype.val = readNormal w n :=
+  (recovered_code w ht).trans (congrArg (readNormal w) (normal_eq ht hn eq))
+
 private theorem quantified_normal : ConversionNormal.BetaNormal Representability.quantified := by
   have leaf : ConversionNormal.BetaNormal (.app (.var 0) Conversion.identity) :=
     .app .var (.abs .var) (by intro k b h; cases h)
@@ -231,6 +245,19 @@ theorem recovers_aliases :
     _ = _ := recovered_target [] aliases_kind
     _ = readTarget [] Representability.quantified := congrArg (readTarget []) exactNF
     _ = _ := rfl
+
+/-- At any argument kind, two convertible closed inputs allow a common
+source declaration for identity. Splitting its result into two independent
+ordinary variables gives a type with no closed inhabitant in F₁. -/
+theorem splitting_aliases_fails (ha : HasKind [] a k) (hb : HasKind [] b k) (eq : Conv a b) :
+    HasType [] [] Term.identity (.all (.arr k .star)
+      (.arr (.app (.var 0) a) (.app (.var 0) b))) ∧
+    (∀ m, ¬ F1.HasType [] [] m Inhabitation.independentType) ∧
+    F1.HasType [] [] Term.identity Rigid.unitTy := by
+  have left : HasKind [.arr k .star] (.app (.var 0) a) .star := .app (.var rfl) (omega_closed ha)
+  have right : HasKind [.arr k .star] (.app (.var 0) b) .star := .app (.var rfl) (omega_closed hb)
+  exact ⟨.gen (.lam left (.conv (.var rfl left) (.app .refl eq) right)),
+    Inhabitation.no_closed_independent, Inhabitation.positive_identity⟩
 
 /-- Here the g passed to H is locally bound below H. It is not a closed
 observation and remains visible in the normal form. -/
