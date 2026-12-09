@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Determine how all admissible tuples for several observed inputs can be carried by a first-order declaration.",
+      "next_step": "Determine which jointly realizable rows one unchanged or retyped term declaration can support.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -86,7 +86,8 @@
         "research/claims/C015.md",
         "formal/FrontierResearch/Lowering/SingleObservation.lean",
         "formal/FrontierResearch/Lowering/MonomorphicObserver.lean",
-        "formal/FrontierResearch/Lowering/ObserverPairs.lean"
+        "formal/FrontierResearch/Lowering/ObserverPairs.lean",
+        "formal/FrontierResearch/Lowering/ObserverFamily.lean"
       ],
       "reviews": []
     },
@@ -1561,7 +1562,7 @@
       "status": "resolved",
       "path": "research/questions/Q041.md",
       "owner": "",
-      "next_step": "Generalize the criterion to every nonempty finite monomorphic family in Q042.",
+      "next_step": "Use C044 for arbitrary finite input families and Q043 for a raw-variable test.",
       "depends_on": [
         "Q004",
         "C042"
@@ -1594,17 +1595,55 @@
     {
       "id": "Q042",
       "title": "Which ordinary output tuples can one observer produce on any finite monomorphic family?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q042.md",
       "owner": "",
-      "next_step": "Check both directions of the grammar on finite tuples and separate identity-only coordinates from growing coordinates.",
+      "next_step": "Use the exact possible rows in a fixed raw-term test of a shared declaration.",
       "depends_on": [
         "Q004",
         "C037",
         "C043"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/ObserverPairs.lean"
+        "formal/FrontierResearch/Lowering/ObserverFamily.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "An executable grammar decides all ordinary outputs of any finite closed monomorphic input family",
+      "status": "established",
+      "path": "research/claims/C044.md",
+      "owner": "",
+      "next_step": "Apply joint realizability to raw variable occurrences and to a common F\u2081 function declaration.",
+      "depends_on": [
+        "Q042",
+        "C037",
+        "C043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ObserverFamily.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "Q043",
+      "title": "Can a raw variable exchange a two-input source scheme for independent quantifiers in a fixed context?",
+      "status": "open",
+      "path": "research/questions/Q043.md",
+      "owner": "",
+      "next_step": "Invert every implicit typing of the same variable and verify both declarations have a common closed inhabitant.",
+      "depends_on": [
+        "Q034",
+        "C041",
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ObserverFamily.lean"
       ],
       "reviews": []
     }

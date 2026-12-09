@@ -2985,6 +2985,86 @@
       "name": "FrontierResearch.Lowering.GenericInterfaceSelectors.generalize_selectors",
       "module": "FrontierResearch.Lowering.GenericInterfaceSelectors",
       "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverPairs.normal",
+      "module": "FrontierResearch.Lowering.ObserverPairs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverPairs.same_normal",
+      "module": "FrontierResearch.Lowering.ObserverPairs",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverPairs.arrow_parts",
+      "module": "FrontierResearch.Lowering.ObserverPairs",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverPairs.all_disjoint",
+      "module": "FrontierResearch.Lowering.ObserverPairs",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.Row",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.Generated",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.normal_family_iff",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.inputTree",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.input_spec",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.realizable_iff",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.empty_family",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.accepts",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.accepts_iff",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.accepts_iff_observer",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.equal_coordinates",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverFamily.controls",
+      "module": "FrontierResearch.Lowering.ObserverFamily",
+      "allowed_axioms": ["propext"]
     }
   ]
 }

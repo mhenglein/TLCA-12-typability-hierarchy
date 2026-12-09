@@ -17,3 +17,20 @@ The independent reader also built `ObserverPairs` from a separate archive of `dc
 ## Source and target for a complete term
 
 At `9b6d995`, the implementation of each of the two functions is checked at its jointly recovered source input and result patterns. At the first call the constructors merge; at the second they stay distinct. Each branch passes its computed result directly to the other function. Reading the checker statement shows that its only typing premises are the source kindings. The raw term and successful checker equations supply the other data. [Source reader](../formal/FrontierResearch/Lowering/PointwiseSource.lean) · [Selector proof](../formal/FrontierResearch/Lowering/PointwiseCarrier.lean) · [Complete program](../formal/FrontierResearch/Lowering/PointwiseCalls.lean)
+
+A fresh archive at [9b6d995](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/9b6d995) passed the independent targeted Lean build (62 jobs), the then-current library build (86 jobs), and the Python 3.12 infrastructure checks. The reader verified the two calls to `lower`, the differing producer checks, the result-only slot and the closed source and target judgments. They also constructed a different one-slot body λa.p (p a), inferred and typed it, and composed it with itself at two calls. They tested generalization at width zero. The selected theorems used only `propext` and `Quot.sound`.
+
+The integrated source, target and two-input results at [c1affb8](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/c1affb8) passed the clean-clone reproduction with Lean 4.33.1. The fresh kernel replayed 597 audited declarations and the infrastructure passed 36 tests. There were no registered experiments.
+
+## Finite input families
+
+At [6898afc](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/6898afc), the fixed-point test below cross-checked the production Lean decision procedure. Take all 22 ordinary trees on two variables with at most two arrows. For each three-input family, start from its two constant variable rows. Repeatedly add componentwise arrows and applications of the formal input, retaining rows within the bound, until the set stops growing. Every componentwise arrow and every monomorphic tree application retains its input as a subtree, so this finite enumeration covers all derivable rows within the bound. Compare this set with the answers returned by `ObserverFamily.accepts` on all 22³ tuples. The identifier T here denotes λX.X→(X→X).
+
+| Input family | Tuples checked | Accepted by both methods |
+|---|---:|---:|
+| I, D, T | 10,648 | 24 |
+| I, I, D | 10,648 | 32 |
+| I, I, I | 10,648 | 22 |
+| D, D, I | 10,648 | 32 |
+
+The bounded cross-check agreed on all 42,592 tuples. The general claim follows separately from `ObserverFamily.accepts_iff_observer`. The clean-code controls also cover the empty family and convertible coordinates. [Formal theorem and controls](../formal/FrontierResearch/Lowering/ObserverFamily.lean)

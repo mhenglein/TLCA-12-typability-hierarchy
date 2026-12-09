@@ -192,6 +192,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use this case to track which source demands must survive in a first-order function declaration.
 
+- [C044: An executable grammar decides all ordinary outputs of any finite closed monomorphic input family](../research/claims/C044.md) (established)
+  - Owner: unassigned
+  - Next: Apply joint realizability to raw variable occurrences and to a common F₁ function declaration.
+
 ## Experiments
 
 No records yet.
@@ -208,7 +212,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Determine how all admissible tuples for several observed inputs can be carried by a first-order declaration.
+  - Next: Determine which jointly realizable rows one unchanged or retyped term declaration can support.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -356,8 +360,12 @@ No records yet.
 
 - [Q041: Which pairs of arrow types can one observer produce at the identity and diagonal inputs?](../research/questions/Q041.md) (resolved)
   - Owner: unassigned
-  - Next: Generalize the criterion to every nonempty finite monomorphic family in Q042.
+  - Next: Use C044 for arbitrary finite input families and Q043 for a raw-variable test.
 
-- [Q042: Which ordinary output tuples can one observer produce on any finite monomorphic family?](../research/questions/Q042.md) (open)
+- [Q042: Which ordinary output tuples can one observer produce on any finite monomorphic family?](../research/questions/Q042.md) (resolved)
   - Owner: unassigned
-  - Next: Check both directions of the grammar on finite tuples and separate identity-only coordinates from growing coordinates.
+  - Next: Use the exact possible rows in a fixed raw-term test of a shared declaration.
+
+- [Q043: Can a raw variable exchange a two-input source scheme for independent quantifiers in a fixed context?](../research/questions/Q043.md) (open)
+  - Owner: unassigned
+  - Next: Invert every implicit typing of the same variable and verify both declarations have a common closed inhabitant.

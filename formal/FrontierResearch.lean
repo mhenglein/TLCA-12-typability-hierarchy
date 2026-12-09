@@ -30,7 +30,7 @@ import FrontierResearch.Lowering.ClosedObservationDecoder
 import FrontierResearch.Lowering.FiniteObservationDecoder
 import FrontierResearch.Lowering.PointwiseCalls
 import FrontierResearch.Lowering.PointwiseBoundary
-import FrontierResearch.Lowering.ObserverPairs
+import FrontierResearch.Lowering.ObserverFamily
 
 /-!
 # TLCA Problem 12 formal lane
