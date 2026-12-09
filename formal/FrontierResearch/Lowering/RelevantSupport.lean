@@ -212,4 +212,12 @@ theorem reaches_var (h : Steps m (.var i)) (ne : nonErasing m = true) :
   have pos : occurrences i m ≠ 0 := fun z => Nat.one_ne_zero (zero.mp z)
   refine ⟨by omega,fun j other => (all j).2.mpr (by simp [occurrences, other])⟩
 
+/-- In particular, replacing the erasing K in the one-use construction
+with a non-erasing term that reduces to K is impossible. -/
+theorem no_projection_reduct (ne : nonErasing m = true) :
+    ¬ Steps m Term.kestrel := by
+  intro path
+  have bad := (support_steps path ne).1
+  contradiction
+
 end FrontierResearch.Lowering.RelevantSupport
