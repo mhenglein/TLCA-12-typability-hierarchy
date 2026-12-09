@@ -597,6 +597,19 @@ theorem two_call_closed :
   · simpa [sharedSelectorClient] using sourceClientTyping
   · simpa [sharedSelectorClient] using targetClientTyping
 
+/-- Apply the shared client to its actual function and outer continuation. -/
+def finished : Term :=
+  .app (.app sharedSelectorClient sourceFunction) Term.kestrel
+
+theorem finished_at_U :
+    HasType [] [] finished Rigid.unitTy ∧ F1.HasType [] [] finished Rigid.unitTy := by
+  have sourceK : HasType [] [] Term.kestrel outerKType :=
+    .lam uKind (.lam uKind (.var rfl uKind))
+  have targetK : F1.HasType [] [] Term.kestrel outerKType :=
+    .lam uKindF (.lam uKindF (.var rfl uKindF))
+  exact ⟨.app (.app two_call_closed.1 sourceFunctionTyping) sourceK,
+    .app (.app two_call_closed.2 targetFunctionTyping) targetK⟩
+
 end GenericInterfaceSelectorCalls
 end Lowering
 end FrontierResearch
