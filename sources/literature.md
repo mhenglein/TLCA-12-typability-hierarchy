@@ -248,3 +248,7 @@ Wells reduces type checking to typability in Curry-style System F and studies te
 Finite completeness for the simply typed lambda calculus gives models separating inequivalent terms. For Q047 the extra requirement is to express the finite classifier by constructors and transport a Curry typing with its exact subject. [Statman and Dowek](https://arxiv.org/abs/2309.03602) · [Finite-family hypothesis](../research/questions/Q047.md)
 
 For GHR93, Liquori’s 1996 thesis and the 1997 cube paper explicitly identify Theorem 2.2.1 as dependency erasure. The source audit gives the exact pages and distinguishes the separate conditional lowering announcement. [Thesis and article locators](ghr93.md#theorem-221-can-be-identified)
+
+### Finite selectors and the limits of the cube comparison
+
+Kamareddine and Wells use a declaration that limits a variable to a finite list of selectors. It types an example outside Fω in their extended cube. For #47 the finite table must instead be constructed from the ordinary Fω rules. The flag that reads the table and the operation that builds a tree node are both closed type constructors. The proof permits an arbitrary source derivation. [KW24, Definitions 8–9 and §4.2](https://arxiv.org/abs/2405.00440) · [Flag construction](../formal/FrontierResearch/Lowering/FlagReader.lean) · [Historical scope](ghr93.md#the-cube-comparison-and-a-second-archive)

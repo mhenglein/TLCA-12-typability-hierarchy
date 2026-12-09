@@ -11,5 +11,7 @@ future fetch may differ if the host replaces a file.
 | PISTONE15 | [Author PDF](https://perso.ens-lyon.fr/paolo.pistone/thesis.pdf) | 2026157 | `0edb60c37105d1530cb93b226fbdff2e2d03e53bad22da7cbb0fa3db07a3e43d` | Chapter 2, §2.4.1, printed pages 51–54; bibliography entries for URZ97 and MAL97. |
 | REMY25 | [INRIA course PDF](https://pauillac.inria.fr/~remy/mpri/cours-fomega.pdf) | 387794 | `dc1cdec2c2ee499a9e96b3f4ba01fa45db0da2044c15386c6d7ed9868cfd787d` | Chapter 7, §7.4.1, printed page 133. |
 | LIQ96 | [HAL thesis PDF, version 1](https://inria.hal.science/tel-01157160v1/document) | 74001870 | `d2b9890974b8cdeedd9d20809cf40bcb99f03b597d5e076c523f0022f21eb9ca` | Proof of Theorem 3.5.7, printed p. 69, PDF p. 71. |
+| KW24 | [Author copy](https://www.macs.hw.ac.uk/~fairouz/forest/papers/conference-publications/intersections-defs.pdf) | 257501 | `fc2c4f4c5aac052bef8f4f75512090ef36f2a0a6490469ba11f00960e90bf514` | §4.2, PDF p. 11, and erasure on PDF p. 7. |
+| PLO94 | [Edinburgh archival version](https://era.ed.ac.uk/server/api/core/bitstreams/118bf69d-79f0-43e0-937e-f1ceb29e6296/content) | 268821 | `e75f4b2f69fc7e1c2d1c8f581cc317bd5d29998f5ec4c824b069891050e3f1b7` | PDF pp. 4, 19 and 39, reference 15. |
 
 Girard's appendix was read in the indexed publisher copy. The page locators were checked there. The hashes above cover the files retrieved directly. [Source index](README.md)
