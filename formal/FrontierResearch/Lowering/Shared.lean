@@ -14,7 +14,7 @@ def Pattern.fill : Pattern → Ty → Ty
   | .hole, t => t
   | .arr a b, t => .arr (a.fill t) (b.fill t)
 
-private theorem Pattern.kind (p : Pattern) (h : F1.HasKind d t .star) :
+theorem Pattern.kind (p : Pattern) (h : F1.HasKind d t .star) :
     F1.HasKind d (p.fill t) .star := by
   induction p with
   | hole => exact h
@@ -26,13 +26,13 @@ private theorem Pattern.omegaKind (p : Pattern) (h : HasKind d t .star) :
   | hole => exact h
   | arr _ _ ia ib => exact .arr ia ib
 
-private theorem Pattern.congr (p : Pattern) (h : Conv s t) :
+theorem Pattern.congr (p : Pattern) (h : Conv s t) :
     Conv (p.fill s) (p.fill t) := by
   induction p with
   | hole => exact h
   | arr _ _ ia ib => exact .arr ia ib
 
-private theorem Pattern.sub (p : Pattern) (a : Ty) (s : Nat → Ty) :
+theorem Pattern.sub (p : Pattern) (a : Ty) (s : Nat → Ty) :
     (p.fill a).subst s = p.fill (a.subst s) := by
   induction p with
   | hole => rfl
