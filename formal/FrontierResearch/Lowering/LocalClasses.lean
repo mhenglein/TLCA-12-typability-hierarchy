@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.LocalTrace
+import FrontierResearch.Lowering.LocalOrdinary
 
 /-! Two sufficient conditions read from each source elimination. Ordinary
 eliminations always work. At a high binder, any arrow pattern can repeat a
@@ -31,16 +31,9 @@ theorem project_first (h : F1.HasKind d t k) :
     project (F1.Embedding.hasKind_embed h) = (key (F1.Embedding.hasKind_embed h)).val :=
   raw_first (F1.conv_wellKinded (ConversionReflection.key_in_f1 h)).2
 
-theorem inst_congr {b b' a a' : Ty} (cb : Conv b b') (ca : Conv a a') :
-    Conv (instantiate b a) (instantiate b' a') :=
-  (Conv.beta (k := .star)).sym.trans ((Conv.app (.abs cb) ca).trans .beta)
-
 theorem ordinary_step (hb : F1.HasKind (q :: d) b .star) (ha : F1.HasKind d a q) :
-    stepOK (F1.Embedding.hasKind_embed hb) (F1.Embedding.hasKind_embed ha) = true := by
-  apply (stepOK_iff _ _).mpr
-  right
-  rw [project_first hb, project_first ha, project_first (F1.Boundary.kind_instantiate hb ha)]
-  exact (inst_congr (key _).property.2.sym (key _).property.2.sym).trans (key _).property.2
+    stepOK (F1.Embedding.hasKind_embed hb) (F1.Embedding.hasKind_embed ha) = true :=
+  LocalOrdinary.first_kind_step (F1.hasKind_first ha) _ _
 
 theorem project_pattern (p : Pattern) (h : HasKind d t .star) :
     project (p.omegaKind h) = p.fill (project h) := by
@@ -86,8 +79,7 @@ theorem step_body_conv (hb : HasKind (q :: d) b .star) (hc : HasKind (q :: d) c 
 /-- This class mentions only the kind grammar, input syntax and β-conversion.
 It places no bound on the term, nesting depth, or number of eliminations. -/
 inductive InstanceClass (d : List Kind) : Kind → Ty → Ty → Prop where
-  | ordinary (body : Representability.inferKind (q :: d) b = some .star)
-      (argument : Representability.inferKind d a = some q) : InstanceClass d q b a
+  | ordinary (kind : F1.firstKind q = true) : InstanceClass d q b a
   | uniform (p : Pattern) (hg : HasKind (Rigid.high :: d) g Rigid.unary)
       (eq : Conv b (p.fill (.app (.var 0) g))) : InstanceClass d Rigid.high b a
 
@@ -110,7 +102,7 @@ theorem covered_accepts (t : Trace d g m a) (h : covered t) : accepts t = true :
     apply Bool.and_eq_true_iff.mpr
     refine ⟨ih h.1, ?_⟩
     cases h.2 with
-    | ordinary b a => exact ordinary_step (Representability.infer_iff.mp b) (Representability.infer_iff.mp a)
+    | ordinary ok => exact LocalOrdinary.first_kind_step ⟨ok⟩ _ _
     | uniform p hg eq =>
       rw [step_body_conv (unAll (proper v.typing)) (p.omegaKind (head_kind hg)) ha eq]
       exact uniform_step p hg ha

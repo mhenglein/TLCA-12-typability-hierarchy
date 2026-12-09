@@ -33,6 +33,10 @@ theorem kind_inst (hb : HasKind (q :: d) b k) (ha : HasKind d a q) :
   | zero => exact (Option.some.inj hi : q = j) ▸ ha
   | succ i => exact .var hi
 
+theorem inst_congr {b b' a a' : Ty} (cb : Conv b b') (ca : Conv a a') :
+    Conv (instantiate b a) (instantiate b' a') :=
+  (Conv.beta (k := .star)).sym.trans ((Conv.app (.abs cb) ca).trans .beta)
+
 theorem proper (h : HasType d g m a) : HasKind d a .star := by
   induction h with
   | var _ hk => exact hk
