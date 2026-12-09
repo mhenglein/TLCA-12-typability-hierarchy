@@ -54,7 +54,9 @@ private theorem CtxRel.gen {g out : List Ty} (h : CtxRel g out) (_q : Kind) :
 
 /-! `Admissible` records exactly where the unrestricted Fω instantiation rule
 is used.  A marked node may contain any trace below its variable; the whole
-subderivation is discarded and replayed from the corresponding `U` lookup. -/
+subderivation is discarded and replayed from the corresponding `U` lookup.
+The index `out` occurs in the constructors, not in the source trace. -/
+set_option linter.unusedVariables false in
 inductive Admissible :
     {d : List Kind} → {g out : List Ty} → {m : Term} → {a : Ty} →
     (Trace d g m a) → Prop where
@@ -137,6 +139,33 @@ theorem typable
     (wf : ∀ x ∈ out, HasKind d x .star) : F1.Typable m := by
   obtain ⟨tr, good⟩ := replay_trace t ok env
   exact (LocalReduction.typable_iff_ordinary_proof m).mpr ⟨d, out, a, wf, tr, good⟩
+
+/-- Restore the outer application to I after replacing its binder's declaration.
+The body may use the binder any number of times. Other marked assumptions
+can also change under the ambient context relation. -/
+theorem identity_beta_trace (cert : Anchor p) (env : CtxRel g out)
+    (src : Trace d (p :: g) body a) (ok : Admissible (out := U :: out) src) :
+    ∃ target : Trace d out (.app (.lam body) Term.identity) a, firstOnly target = true := by
+  have rel : CtxRel (p :: g) (U :: out) := by
+    intro i old look
+    cases i with
+    | zero => cases look; exact ⟨U, rfl, Or.inr ⟨rfl, cert⟩⟩
+    | succ i =>
+      obtain ⟨new, here, h⟩ := env (show g[i]? = some old from look)
+      exact ⟨new, here, h⟩
+  obtain ⟨b, good⟩ := replay_trace src ok rel
+  have ku : HasKind d U .star := .all (.arr (.var rfl) (.var rfl))
+  let id : Trace d out Term.identity U := .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+  exact ⟨.app (.lam ku b) id, by simpa [firstOnly, id] using good⟩
+
+/-- An executable check on the old binder's type and the source-trace
+condition suffice for F₁ typability of the original, unreduced application. -/
+theorem identity_beta (kp : HasKind d p .star) (accepted : accepts kp = true)
+    (env : CtxRel g out) (wf : ∀ x ∈ out, HasKind d x .star)
+    (src : Trace d (p :: g) body a) (ok : Admissible (out := U :: out) src) :
+    F1.Typable (.app (.lam body) Term.identity) := by
+  obtain ⟨tr, good⟩ := identity_beta_trace ((accepts_iff_anchor kp).mp accepted) env src ok
+  exact (typable_iff_ordinary_proof _).mpr ⟨d, out, a, wf, tr, good⟩
 
 /-! A concrete high-order consumer.  `p` is the type
 `∀H:(★→★)→★. H I → H I`, so the identity declaration has a genuine
@@ -253,15 +282,11 @@ private def fullSource : Trace [] [] fullTerm U := by
 
 private theorem fullTarget_exists :
     ∃ tr : Trace [] [] fullTerm U, firstOnly tr = true := by
-  obtain ⟨body, good⟩ := replay_trace duplicatedTrace duplicatedOK p_to_U_context
-  let lam : Trace [] [] (.lam duplicatedBody) (.arr U U) := .lam (unit_kind []) body
-  let id : Trace [] [] Term.identity U := .gen (.lam (.var rfl) (.var rfl (.var rfl)))
-  have hlam : firstOnly lam = true := by simpa [lam, firstOnly] using good
-  have hid : firstOnly id = true := by rfl
-  exact ⟨.app lam id, by simp [firstOnly, hlam, hid]⟩
+  exact identity_beta_trace p_anchor (fun look => by simp at look) duplicatedTrace duplicatedOK
 
 theorem duplicated_closed_control :
-    Omega.Typable fullTerm ∧ F1.Typable fullTerm := by
+    Omega.Typable (.app (.lam duplicatedBody) Term.identity) ∧
+    F1.Typable (.app (.lam duplicatedBody) Term.identity) := by
   refine ⟨⟨[], [], U, by simp, fullSource.typing⟩, ?_⟩
   obtain ⟨target, good⟩ := fullTarget_exists
   apply (LocalReduction.typable_iff_ordinary_proof fullTerm).mpr
@@ -312,5 +337,10 @@ theorem badHigh_not_admissible :
   intro h
   have safe := admissible_siteSafe h
   simp [SiteSafe, badHighTrace, badHigh, F1.firstKind] at safe
+
+/-- Although the selected trace fails, its raw term I I has the exact F₁ type U. -/
+theorem badHigh_first : F1.HasType [] [] badHigh U := by
+  have ku : F1.HasKind [] U .star := .all (.arr (.var rfl) (.var rfl))
+  exact .app (.inst F1.polymorphicIdentity ku) F1.polymorphicIdentity
 
 end FrontierResearch.Lowering.AnchoredConsumer

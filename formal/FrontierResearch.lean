@@ -1,3 +1,5 @@
+import FrontierResearch.Lowering.AnchoredConsumer
+import FrontierResearch.Lowering.ProducerExpansion
 import FrontierResearch.Lowering.RelevantIdentity
 import FrontierResearch.Lowering.LinearNormal
 import FrontierResearch.Lowering.IdentityOperator
