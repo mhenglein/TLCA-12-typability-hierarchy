@@ -1,162 +1,212 @@
-import FrontierResearch.Lowering.Interfaces
 import FrontierResearch.Lowering.OmegaTrace
+import FrontierResearch.Lowering.LocalClasses
 
-/-! A source-side fragment where one higher-order scheme may be carried through
-an application before it is instantiated.  The declaration is represented by
-an `Interfaces.Scheme`; ordinary declarations remain genuine first-order
-`Interface.proper` values, so applications such as `g X` are not hidden.
+/-! A raw source-side witness for carrying a higher-order scheme.
 
-`CarriedClient` is an alias for the raw client grammar from `Interfaces`: its
-constructors are source-side lookup, lambda, application, instantiation and
-conversion.  The theorem below derives the first-order typing from that raw
-derivation; no target typing is supplied as a premise.  `source_trace` makes
-the source-side status explicit by recovering an ordinary `OmegaTrace.Trace`.
+The term below first computes `f p`, where the result is a high scheme, then
+instantiates that result with a live ordinary type `g X`.  The proof uses the
+six raw `OmegaTrace.Trace` rules only: variables, application, instantiation,
+conversion, and two lambdas.  `LocalClasses.covered_accepts` supplies the
+source-side uniform instance check, and `LocalTrace.lower` supplies the
+first-order result.  There is no target typing premise and no interface-level
+wrapper in this file.
 -/
-namespace FrontierResearch.Lowering.CarriedSchemes
+namespace FrontierResearch.Lowering.CarriedSchemes.RawExample
 
 open Problem5 Problem5.Omega
-open OmegaTrace Shared Interfaces
+open Shared OmegaTrace LocalKinding LocalProjection LocalClasses LocalTrace
 
-abbrev CarriedClient {d : List Kind} := Interfaces.Client (d := d)
-
-def carriedScheme (g : Ty) (hg : F1.HasKind d g Rigid.unary) : Scheme d :=
-  ⟨g, hg, functionPattern⟩
-
-def computedProper (g : Ty) (hg : F1.HasKind d g Rigid.unary)
-    (b : Ty) (hb : F1.HasKind (Rigid.unary :: d) b .star) : Interface d :=
-  .proper (instantiate b g) (F1.Boundary.kind_instantiate hb hg)
-
-def carriedReturnType (g : Ty) (hg : F1.HasKind d g Rigid.unary)
-    (b : Ty) (hb : F1.HasKind (Rigid.unary :: d) b .star) : Interface d :=
-  .arr (functionScheme hg)
-    (.arr (.arr (functionScheme hg) (functionScheme hg))
-      (.arr (computedProper g hg b hb) (computedProper g hg b hb)))
-
-/- The high value is computed by `f p`; only then is its returned scheme
-   instantiated at `b`.  This is a separate theorem from the direct-use rule
-   in C020. -/
-theorem computed_return_use (hg : F1.HasKind d g Rigid.unary)
-    (hb : F1.HasKind (Rigid.unary :: d) b .star) :
-    CarriedClient [] Interfaces.returnedScheme (carriedReturnType g hg b hb) := by
-  unfold carriedReturnType Interfaces.returnedScheme
-  apply Interfaces.Client.lam
-  apply Interfaces.Client.lam
-  apply Interfaces.Client.lam
-  have ret : CarriedClient
-      [computedProper g hg b hb,
-        .arr (functionScheme hg) (functionScheme hg), functionScheme hg]
-      (.app (.var 1) (.var 2)) (functionScheme hg) :=
-    .app (.var rfl) (.var rfl)
-  have arg : CarriedClient
-      [computedProper g hg b hb,
-        .arr (functionScheme hg) (functionScheme hg), functionScheme hg]
-      (.var 0) (computedProper g hg b hb) := by
-    apply Client.var
-    rfl
-  exact .app (.inst ret hb) arg
-
-/- The same raw derivation has both source and first-order readings.  The
-   source result keeps the high scheme; the target replaces it by the ordinary
-   scheme and keeps the computed ordinary value literally. -/
-theorem computed_return_both (hg : F1.HasKind d g Rigid.unary)
-    (hb : F1.HasKind (Rigid.unary :: d) b .star) :
-    HasType d [] Interfaces.returnedScheme
-        (carriedReturnType g hg b hb).source ∧
-      F1.HasType d [] Interfaces.returnedScheme
-        (carriedReturnType g hg b hb).target :=
-  (computed_return_use hg hb).both
-
-/- `Client.both` is a whole-derivation theorem.  This wrapper records the
-   exact source fragment used here and makes the absence of a target premise
-   visible at the call site. -/
-theorem whole_derivation
-    (h : CarriedClient (d := d) ctx m a) :
-    HasType d (ctx.map Interface.source) m a.source ∧
-      F1.HasType d (ctx.map Interface.target) m a.target :=
-  h.both
-
-theorem source_trace
-    (h : CarriedClient (d := d) ctx m a) :
-    Nonempty (Trace d (ctx.map Interface.source) m a.source) :=
-  (OmegaTrace.trace_iff.mpr h.both.1)
-
-/- The ordinary quantifier is closed at the exact scope of the raw client.  It
-   is allowed only when the client term context is empty; this is the same
-   scope discipline as `Interfaces.generalize_closed`. -/
-theorem ordinary_quantifier [F1.FirstKind k]
-    (h : CarriedClient (d := k :: d) [] m a) :
-    HasType d [] m (.all k a.source) ∧
-      F1.HasType d [] m (.all k a.target) :=
-  Interfaces.generalize_closed h
-
-/- A live ordinary constructor `g` and ordinary type `X` occur in the body
-   supplied to the carried high scheme.  In the body context
-   `[unary, star, unary]`, indices 2 and 1 denote `g` and `X`; index 0 is the
-   high argument introduced by the scheme instantiation and is deliberately
-   unused. -/
-abbrev liveKinds : List Kind := [Rigid.unary]
+abbrev kinds : List Kind := [Kind.star, Rigid.unary]
 abbrev liveG : Ty := .var 1
-abbrev liveBody : Ty := .app (.var 2) (.var 1)
+abbrev liveX : Ty := .var 0
+abbrev liveB : Ty := .app liveG liveX
+abbrev carriedS : Ty := Shared.highScheme Conversion.identity functionPattern
+abbrev carriedBody : Ty :=
+  .arr (.app (.var 0) Conversion.identity) (.app (.var 0) Conversion.identity)
+abbrev carriedF : Ty := .abs Rigid.unary (liveB.rename Nat.succ)
 
-theorem liveG_kind : F1.HasKind [Kind.star, Rigid.unary] liveG Rigid.unary :=
-  .var rfl
+/- The raw term is `λS. λf. λx. (f S) x`. -/
+abbrev carriedTerm : Term :=
+  .lam (.lam (.lam (.app (.app (.var 1) (.var 2)) (.var 0))))
+abbrev carriedType : Ty :=
+  .arr carriedS
+    (.arr (.arr carriedS carriedS) (.arr liveB liveB))
 
-theorem liveBody_kind :
-    F1.HasKind (Rigid.unary :: [Kind.star, Rigid.unary]) liveBody .star := by
-  exact .app (.var rfl) (.var rfl)
+theorem live_g_kind : HasKind kinds liveG Rigid.unary := .var rfl
 
-theorem live_computed_value :
-    instantiate liveBody liveG = .app (.var 1) (.var 0) := by
-  rfl
+theorem live_x_kind : HasKind kinds liveX .star := .var rfl
 
-def liveReturnType : Interface [Kind.star, Rigid.unary] :=
-  carriedReturnType liveG liveG_kind liveBody liveBody_kind
+theorem live_b_kind : HasKind kinds liveB .star :=
+  .app live_g_kind live_x_kind
 
-theorem live_computed_return_both :
-    HasType [Kind.star, Rigid.unary] [] Interfaces.returnedScheme
-        liveReturnType.source ∧
-      F1.HasType [Kind.star, Rigid.unary] [] Interfaces.returnedScheme
-        liveReturnType.target := by
-  exact computed_return_both liveG_kind liveBody_kind
+theorem identity_kind_source : HasKind kinds Conversion.identity Rigid.unary := by
+  exact ProducersSyntax.omega_closed
+    (F1.Embedding.hasKind_embed Conversion.identity_kind)
 
-/- Closing the ordinary X binder yields a literal `∀X. ... g X ...` target;
-   the source and target quantifiers use the same shifted scope. -/
-abbrev quantifiedG : Ty := .var 1
-abbrev quantifiedBody : Ty := .app (.var 2) (.var 1)
+theorem identity_kind_high :
+    HasKind (Rigid.high :: kinds) Conversion.identity Rigid.unary := by
+  exact ProducersSyntax.omega_closed
+    (F1.Embedding.hasKind_embed Conversion.identity_kind)
 
-theorem quantifiedG_kind : F1.HasKind [Kind.star, Rigid.unary] quantifiedG Rigid.unary :=
-  .var rfl
+theorem scheme_kind : HasKind kinds carriedS .star := by
+  apply HasKind.all
+  exact .arr
+    (.app (.var rfl) identity_kind_high)
+    (.app (.var rfl) identity_kind_high)
 
-theorem quantifiedBody_kind :
-    F1.HasKind (Rigid.unary :: [Kind.star, Rigid.unary]) quantifiedBody .star := by
-  exact .app (.var rfl) (.var rfl)
+theorem body_kind : HasKind (Rigid.high :: kinds) carriedBody .star := by
+  exact .arr
+    (.app (.var rfl) (.abs (.var rfl)))
+    (.app (.var rfl) (.abs (.var rfl)))
 
-def quantifiedReturnType : Interface [Kind.star, Rigid.unary] :=
-  carriedReturnType quantifiedG quantifiedG_kind quantifiedBody quantifiedBody_kind
+theorem f_kind : HasKind kinds carriedF Rigid.high := by
+  apply HasKind.abs
+  exact ProducersSyntax.omega_rename live_b_kind
+    (r := Nat.succ) (fun {_ _} h => h)
 
-theorem quantified_carried_return_both :
-    HasType [Rigid.unary] [] Interfaces.returnedScheme
-        (.all Kind.star quantifiedReturnType.source) ∧
-      F1.HasType [Rigid.unary] [] Interfaces.returnedScheme
-        (.all Kind.star quantifiedReturnType.target) := by
-  exact ordinary_quantifier (computed_return_use quantifiedG_kind quantifiedBody_kind)
+theorem f_identity_beta :
+    Conv (.app carriedF Conversion.identity) liveB := by
+  change Conv
+    (.app (.abs Rigid.unary (.app (.var 2) (.var 1))) Conversion.identity)
+    (.app (.var 1) (.var 0))
+  exact .beta
 
-def literalLowScheme : Ty :=
+/- The six-rule source derivation for `λS. λf. λx. (f S) x`. -/
+def sourceTrace : Trace kinds [] carriedTerm carriedType := by
+  have p : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
+      (.var 2) carriedS := .var rfl scheme_kind
+  have f : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
+      (.var 1) (.arr carriedS carriedS) :=
+    .var rfl (.arr scheme_kind scheme_kind)
+  have fp : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
+      (.app (.var 1) (.var 2)) carriedS := .app f p
+  have inst : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
+      (.app (.var 1) (.var 2))
+      (.arr (.app carriedF Conversion.identity) (.app carriedF Conversion.identity)) := by
+    have h := Trace.inst fp f_kind
+    change Trace kinds [liveB, .arr carriedS carriedS, carriedS]
+      (.app (.var 1) (.var 2))
+      (.arr (.app carriedF Conversion.identity) (.app carriedF Conversion.identity)) at h
+    exact h
+  have x : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
+      (.var 0) (.app carriedF Conversion.identity) := by
+    exact .conv (.var rfl live_b_kind) (.sym f_identity_beta)
+      (by exact .app f_kind identity_kind_source)
+  have app : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
+      (.app (.app (.var 1) (.var 2)) (.var 0))
+      (.app carriedF Conversion.identity) := .app inst x
+  have body : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
+      (.app (.app (.var 1) (.var 2)) (.var 0)) liveB := by
+    exact .conv app f_identity_beta live_b_kind
+  have lx : Trace kinds [.arr carriedS carriedS, carriedS]
+      (.lam (.app (.app (.var 1) (.var 2)) (.var 0))) (.arr liveB liveB) :=
+    .lam live_b_kind body
+  have lf : Trace kinds [carriedS]
+      (.lam (.lam (.app (.app (.var 1) (.var 2)) (.var 0))))
+      (.arr (.arr carriedS carriedS) (.arr liveB liveB)) :=
+    .lam (.arr scheme_kind scheme_kind) lx
+  exact .lam scheme_kind lf
+
+theorem sourceTrace_typing :
+    HasType kinds [] carriedTerm carriedType := sourceTrace.typing
+
+theorem sourceTrace_covered : covered sourceTrace := by
+  have hi : InstanceClass kinds Rigid.high
+      (functionPattern.fill (.app (.var 0) Conversion.identity)) carriedF :=
+    .uniform functionPattern identity_kind_high .refl
+  simp [sourceTrace, covered, id, hi]
+
+theorem sourceTrace_accepts : accepts sourceTrace = true :=
+  covered_accepts sourceTrace sourceTrace_covered
+
+theorem sourceTrace_lowered :
+    F1.HasType (kinds.map cut) [] carriedTerm
+      (project (proper sourceTrace.typing)) :=
+  LocalTrace.lower sourceTrace sourceTrace_accepts .nil
+
+/- A parametric form of the same uniform-instance step.  It accepts any
+   covered raw derivation of a high scheme whose body matches a pattern after
+   applying an ordinary `G`, then instantiates it with any well-kinded high
+   argument `F`.  The term context and target environment stay arbitrary. -/
+theorem uniform_instance_accepts
+    {d : List Kind} {ctx : List Ty} {m : Term} {b F G : Ty}
+    (p : Pattern)
+    (t : Trace d ctx m (.all Rigid.high b))
+    (ht : covered t)
+    (hG : HasKind (Rigid.high :: d) G Rigid.unary)
+    (hb : Conv b (p.fill (.app (.var 0) G)))
+    (hF : HasKind d F Rigid.high) :
+    accepts (Trace.inst t hF) = true := by
+  exact covered_accepts _ ⟨ht, .uniform p hG hb⟩
+
+theorem uniform_instance_lowered
+    {d : List Kind} {ctx e : List Ty} {m : Term} {b F G : Ty}
+    (p : Pattern)
+    (t : Trace d ctx m (.all Rigid.high b))
+    (ht : covered t)
+    (hG : HasKind (Rigid.high :: d) G Rigid.unary)
+    (hb : Conv b (p.fill (.app (.var 0) G)))
+    (hF : HasKind d F Rigid.high)
+    (env : Env d ctx e) :
+    F1.HasType (d.map cut) e m
+      (project (proper (Trace.inst t hF).typing)) :=
+  LocalTrace.lower _ (uniform_instance_accepts p t ht hG hb hF) env
+
+abbrev projectedLow : Ty :=
   .all Kind.star (.arr (.var 0) (.var 0))
 
-def literalTarget : Ty :=
-  .all Kind.star
-    (.arr literalLowScheme
-      (.arr (.arr literalLowScheme literalLowScheme)
-        (.arr (.app (.var 1) (.var 0)) (.app (.var 1) (.var 0)))))
+abbrev projectedTarget : Ty :=
+  .arr projectedLow
+    (.arr (.arr projectedLow projectedLow) (.arr liveB liveB))
 
-theorem quantified_target_literal :
-    (.all Kind.star quantifiedReturnType.target) = literalTarget := by
+theorem carried_type_kind : HasKind kinds carriedType .star :=
+  .arr scheme_kind
+    (.arr (.arr scheme_kind scheme_kind) (.arr live_b_kind live_b_kind))
+
+theorem scheme_project : project scheme_kind = projectedLow := by
+  have leaf : ConversionNormal.BetaNormal
+      (.app (.var 0) Conversion.identity) := by
+    exact .app .var (.abs .var) (by intro q b h; cases h)
+  have normal : ConversionNormal.BetaNormal carriedS := by
+    change ConversionNormal.BetaNormal
+      (.all Rigid.high
+        (.arr (.app (.var 0) Conversion.identity)
+          (.app (.var 0) Conversion.identity)))
+    exact .all (.arr leaf leaf)
+  have keyeq := key_of_normal scheme_kind normal (.refl)
+  unfold project
+  rw [keyeq]
   rfl
 
-theorem quantified_literal_f1 :
-    F1.HasType [Rigid.unary] [] Interfaces.returnedScheme literalTarget := by
-  rw [← quantified_target_literal]
-  exact (quantified_carried_return_both).2
+theorem live_b_project : project live_b_kind = liveB := by
+  have normal : ConversionNormal.BetaNormal liveB := by
+    exact .app .var .var (by intro q b h; cases h)
+  have keyeq := key_of_normal live_b_kind normal (.refl)
+  unfold project
+  rw [keyeq]
+  rfl
 
-end FrontierResearch.Lowering.CarriedSchemes
+theorem sourceTrace_projection :
+    project (proper sourceTrace.typing) = projectedTarget := by
+  have he : proper sourceTrace.typing = carried_type_kind :=
+    Subsingleton.elim _ _
+  rw [he]
+  have h1 : project carried_type_kind =
+      .arr (project scheme_kind)
+        (project (.arr (.arr scheme_kind scheme_kind)
+          (.arr live_b_kind live_b_kind))) :=
+    project_arr scheme_kind (.arr (.arr scheme_kind scheme_kind)
+      (.arr live_b_kind live_b_kind))
+  rw [h1]
+  rw [project_arr (.arr scheme_kind scheme_kind)
+    (.arr live_b_kind live_b_kind)]
+  rw [project_arr scheme_kind scheme_kind]
+  rw [project_arr live_b_kind live_b_kind]
+  rw [scheme_project, live_b_project]
+
+theorem lowered_literal_target :
+    F1.HasType (kinds.map cut) [] carriedTerm projectedTarget := by
+  rw [← sourceTrace_projection]
+  exact sourceTrace_lowered
+
+end FrontierResearch.Lowering.CarriedSchemes.RawExample
