@@ -142,14 +142,12 @@ private theorem proper_head (hk : HasKind [.star] t .star) (hn : BetaNormal t) :
         obtain ⟨b,hit⟩ := function_head oneProper hf nf
         exact False.elim (no _ b hit)
 
-/-- A decoder would have to turn the two proper codes into their values at U.
-No closed Fω constructor D : ★→★ can do this even at the two displayed
-closed constant unary inputs. This also excludes every closed F₁ decoder. -/
-theorem no_decoder :
-    ¬ ∃ D, HasKind [] D Finite.unaryKind ∧
-      Conv (.app D (code constU)) (.app constU U) ∧
-      Conv (.app D (code constW)) (.app constW U) := by
-  rintro ⟨D,hd,atU,atW⟩
+/-- With a universal type at its input, a closed unary constructor cannot
+return a universal at one input and an arrow at another. This statement is
+about the outer constructor of the output, so the two bodies may be arbitrary. -/
+theorem universal_inputs (hd : HasKind [] D Finite.unaryKind) :
+    ¬ (Conv (.app D (.all k x)) (.all j y) ∧ Conv (.app D (.all l z)) (.arr u v)) := by
+  rintro ⟨first,second⟩
   obtain ⟨b,eq⟩ := function_head closedCtx (key_kind hd) (key hd).property.1
   have fn : Conv D (.abs .star b) := eq ▸ (key hd).property.2
   have hk : HasKind [.star] b .star := by
@@ -162,17 +160,42 @@ theorem no_decoder :
     rw [eq] at nb
     cases nb
     assumption
-  have reduce {v w o : Ty} (hc : Conv (code v) w) (out : Conv (.app v U) o)
-      (law : Conv (.app D (code v)) (.app v U)) : Conv (instantiate b w) o :=
-    (Conv.beta (k := .star)).sym.trans ((Conv.app fn.sym hc.sym).trans (law.trans out))
-  have lu : Conv (instantiate b (.all .star U)) U :=
-    reduce (.all (probe_abs U)) Conv.beta atU
-  have lw : Conv (instantiate b (.all .star W)) W :=
-    reduce (.all (probe_abs W)) Conv.beta atW
+  have reduce {a o : Ty} (law : Conv (.app D a) o) : Conv (instantiate b a) o :=
+    (Conv.beta (k := .star)).sym.trans ((Conv.app fn.sym .refl).trans law)
+  have lu := reduce first
+  have lw := reduce second
   rcases proper_head hk hn with rfl | ⟨a,b,rfl⟩ | ⟨k,a,rfl⟩
   · exact arrow_ne_all lw.sym
   · exact arrow_ne_all lu
   · exact arrow_ne_all lw.sym
+
+/-- A closed decoder would have to turn both proper codes into the required
+values at U, whose outer constructors differ. -/
+theorem no_decoder :
+    ¬ ∃ D, HasKind [] D Finite.unaryKind ∧
+      Conv (.app D (code constU)) (.app constU U) ∧
+      Conv (.app D (code constW)) (.app constW U) := by
+  rintro ⟨D,hd,h₀,h₁⟩
+  exact universal_inputs hd ⟨h₀.trans (show Conv (.app constU U) U from .beta),
+    h₁.trans (show Conv (.app constW U) W from .beta)⟩
+
+/-- These two closed unary inputs contain only ordinary variables, arrows
+and their outer type lambda. They lie in the monomorphic fragment of #4. -/
+def idInput := Ty.abs .star (.var 0)
+def arrowInput := Ty.abs .star (.arr (.var 0) (.var 0))
+
+theorem monomorphic_inputs :
+    F1.HasKind [] idInput Finite.unaryKind ∧ F1.HasKind [] arrowInput Finite.unaryKind ∧
+    Conv (.app idInput U) U ∧ Conv (.app arrowInput U) W :=
+  ⟨.abs (.var rfl),.abs (.arr (.var rfl) (.var rfl)),.beta,.beta⟩
+
+theorem no_monomorphic_decoder :
+    ¬ ∃ D, HasKind [] D Finite.unaryKind ∧
+      Conv (.app D (code idInput)) (.app idInput U) ∧
+      Conv (.app D (code arrowInput)) (.app arrowInput U) := by
+  rintro ⟨D,hd,h₀,h₁⟩
+  exact universal_inputs hd ⟨h₀.trans monomorphic_inputs.2.2.1,
+    h₁.trans monomorphic_inputs.2.2.2⟩
 
 theorem no_first_order_decoder :
     ¬ ∃ D, F1.HasKind [] D Finite.unaryKind ∧
