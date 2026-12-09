@@ -21,6 +21,8 @@ For proof work, start with the [literature guide](literature.md). Its sections m
 | MAL93 | [Małecki, restricted System F](https://www.persee.fr/doc/cras_0764-4442_1993_num_316_11_57180) | Page 1111 gives the grammar for F′. The paper addresses second-order typability. |
 | KRI07 | [Krivine, A call-by-name lambda-calculus machine](https://www.irif.fr/~krivine/articles/lazymach.pdf) | The introduction and machine rules give the operational background for the F₁ weak-head check. |
 
+[Subject expansion for a non-erasing redex](literature.md#rebuilding-a-non-erasing-redex) links Dudenhefner’s workshop paper [DUD24] and its Coq proof. It also pinpoints the difference between the intersection-type rule there and the single F₁ declaration needed in Q056.
+
 ## Historical correspondence inspected
 
 - [Urzyczyn, Typability in F-omega, 29 September 1991](https://www.seas.upenn.edu/~sweirich/types/archive/1991/msg00054.html) records the rank-1 typing of 22K and says that no level-separating example was known then.
