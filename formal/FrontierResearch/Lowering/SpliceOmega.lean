@@ -503,7 +503,8 @@ private theorem typing_step (h : HasType d g m a) (wf : WellFormed d g)
   | inst hb hk ih => exact .inst (ih wf step) hk
   | conv hb cv hk ih => exact .conv (ih wf step) cv hk
 
-private theorem typing_steps (h : HasType d g m a) (wf : WellFormed d g)
+theorem typing_steps (h : HasType d g m a)
+    (wf : ∀ t ∈ g, HasKind d t .star)
     (steps : Subject.Steps m n) : HasType d g n a := by
   induction steps generalizing a with
   | refl => exact h
