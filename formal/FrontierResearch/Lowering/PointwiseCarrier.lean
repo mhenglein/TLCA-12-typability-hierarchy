@@ -1,19 +1,9 @@
-import FrontierResearch.Lowering.GenericInterfaceSelectors
-import FrontierResearch.Lowering.SchemeIntro
+import FrontierResearch.Lowering.PointwiseSource
 
-/-!
-# Target declarations inferred from a checked pointwise body
-
-The selector construction gives a function one declaration that can be
-instantiated with a different first-order projection at each call.  This file
-adds the missing target-side step for a fixed raw implementation.  The body is
-checked while all selector variables are open.  Closing those variables then
-gives the same raw lambda term a carrierScheme declaration.
-
-The checker is deliberately exposed as a hypothesis.  It is executable and
-its soundness is proved by SchemeIntro.checkAt_sound; the theorem therefore
-does not assume a target typing of the lambda itself.
--/
+/-! The input and result share a list of slots. Check the raw body once
+at independent proper variables. Under the selectors and fresh coordinates,
+specialize the argument and replay that check at the selector applications.
+Closing the coordinates and selectors gives the original lambda one type. -/
 namespace FrontierResearch
 namespace Lowering
 namespace PointwiseCarrier
@@ -40,17 +30,6 @@ private theorem input_kind {xs : List Ty} (n : Nat) (input : SlotExpr xs)
   apply argument_kind
   intro i
   exact selector_var_kind n d i
-
-private theorem close_selectors [F1.FirstKind q] (k : Nat)
-    (h : F1.HasType (List.replicate k q ++ d) [] m t) :
-    F1.HasType d [] m (bindKinds q k t) := by
-  induction k generalizing t with
-  | zero =>
-      simpa [bindKinds] using h
-  | succ k ih =>
-      apply ih
-      apply F1.HasType.gen
-      simpa only [List.replicate_succ, List.cons_append, List.map_nil] using h
 
 private abbrev F1Valid (d e : List Kind) (s : Nat → Ty) :=
   ∀ {i j}, d[i]? = some j → F1.HasKind e (s i) j
@@ -185,26 +164,9 @@ private theorem renameDepth_var (n i : Nat) :
   | succ n ih =>
       simp [renameDepth, Ty.rename, ih, Nat.succ_add]
 
-private theorem generalize_coordinates (n : Nat)
-    (h : F1.HasType (List.replicate n .star ++ d)
-      (g.map (fun t => renameDepth n t)) m t) :
-    F1.HasType d g m (Finite.closeSlots n t) := by
-  induction n generalizing d g t with
-  | zero =>
-      simpa [Finite.closeSlots, renameDepth] using h
-  | succ n ih =>
-      apply ih (d := d) (g := g) (t := .all .star t)
-      apply F1.HasType.gen
-      change F1.HasType (List.replicate (n + 1) .star ++ d)
-        ((g.map (fun u => renameDepth n u)).map (Ty.rename Nat.succ)) m t
-      simpa [List.map_map, Function.comp_def, renameDepth,
-        List.replicate_succ, List.cons_append] using h
-
-/-- The one independent-slot check used by the pointwise theorem. -/
-def independentCheck {xs : List Ty} (input output : SlotExpr xs)
-    (body : Term) : Bool :=
-  SchemeIntro.checkAt (List.replicate xs.length .star)
-    [input.first xs 0] body (output.first xs 0)
+/-- The same executable body test used for the high source declaration. -/
+abbrev independentCheck {xs : List Ty} (input output : SlotExpr xs) (body : Term) :=
+  PointwiseSource.checkBody input output body
 
 private theorem fill_atIndex_congr {xs : List Ty}
     (l r : Fin xs.length → Ty) (depth : Nat) (e : SlotExpr xs)
@@ -357,7 +319,7 @@ private theorem generalized_body
         | succ i => simp at look)
     rw [firstOut] at ht
     exact ht
-  have closed := generalize_coordinates (d := e)
+  have closed := Producers.generalize_many (d := e)
     (g := [argumentScheme n (fun i : Fin xs.length => .var i.val) input]) n (by
       simpa [big, e] using transported)
   simpa [Finite.closeSlots, e, argOut, outBody, vals, coords] using closed
@@ -378,8 +340,7 @@ theorem from_slots {xs : List Ty} (n : Nat)
         (argumentScheme n (fun i : Fin xs.length => .var i.val) input)
         (argumentScheme n (fun i : Fin xs.length => .var i.val) output)) :=
     .lam (input_kind n input d) hb
-  have closed := close_selectors xs.length hl
-  simpa [carrierScheme, bindKinds, selectorKind] using closed
+  exact generalize_selectors xs.length hl
 
 end PointwiseCarrier
 end Lowering

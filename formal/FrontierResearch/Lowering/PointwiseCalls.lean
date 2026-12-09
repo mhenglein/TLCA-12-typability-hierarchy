@@ -1,4 +1,5 @@
 import FrontierResearch.Lowering.PointwiseSource
+import FrontierResearch.Lowering.PointwiseCarrier
 
 /-! Calling an inferred carrier at a source specialization. Pad the caller's
 coordinates inside the call, then remove the padding from its result. -/
@@ -56,18 +57,6 @@ theorem apply_grouped {xs : List Ty} {v : Fin xs.length → Ty}
   have eq : (fun i => part (padded i)) = part := funext (fun i => unpad hv (part i))
   rw [eq] at final
   exact final
-
-private theorem append_source (h : HasType d g m a) (extra : List Ty) :
-    HasType d (g ++ extra) m a := by
-  induction h generalizing extra with
-  | var look hk =>
-    obtain ⟨lt,_⟩ := List.getElem?_eq_some_iff.mp look
-    exact .var (by simpa [List.getElem?_append, lt] using look) hk
-  | lam hk _ ih => exact .lam hk (ih extra)
-  | app _ _ f u => exact .app (f extra) (u extra)
-  | gen _ ih => apply HasType.gen; rw [List.map_append]; exact ih _
-  | inst _ hk ih => exact .inst (ih extra) hk
-  | conv _ c hk ih => exact .conv (ih extra) c hk
 
 private theorem append_target (h : F1.HasType d g m a) (extra : List Ty) :
     F1.HasType d (g ++ extra) m a := by
@@ -172,6 +161,34 @@ def infer (ha : HasKind d a .star) (hb : HasKind d b .star) (m : Term) : Option 
     return carrierScheme z.inputs.length z.domain z.result
   else none
 
+/-- A successful inference supplies both judgments for the same raw
+function. Its only proof inputs describe the source types and the check. -/
+theorem lower (ha : HasKind d a .star) (hb : HasKind d b .star)
+    (ok : infer ha hb m = some t) :
+    HasType d [] (.lam m) (.arr a b) ∧ F1.HasType kd [] (.lam m) t := by
+  obtain ⟨z, hit, yes⟩ := Option.bind_eq_some_iff.mp ok
+  split at yes
+  next checked =>
+    cases yes
+    exact ⟨PointwiseSource.source_from_read ha hb hit checked,
+      PointwiseCarrier.from_slots z.inputs.length z.domain z.result m kd checked⟩
+  next => contradiction
+
+/-- The second checked function consumes the output of the first, with
+a separate grouping at each of the two calls. All four success premises
+are checks of raw bodies or arguments against source patterns. -/
+theorem closed_two_calls {xs : List Ty} {v : Fin xs.length → Ty}
+    (hv : ∀ i, HasKind [q] (v i) Finite.unaryKind) (hx : HasKind [] x q) (hy : HasKind [] y q)
+    (a b c : SlotExpr xs)
+    (hf : PointwiseSource.checkBody a b m = true) (hg : PointwiseSource.checkBody b c n = true)
+    (p₀ok : checkProducer (fun i => kind_inst (hv i) hx) a p₀ = true)
+    (p₁ok : checkProducer (fun i => kind_inst (hv i) hy) a p₁ = true) :
+    HasType [] [] (program (.lam m) (.lam n) p₀ p₁) (scheme (fun i => instantiate (v i) x) c) ∧
+    F1.HasType [] [] (program (.lam m) (.lam n) p₀ p₁) (grouped (fun i => kind_inst (hv i) hx) c) :=
+  program_typed hv hx hy a b c (.gen (PointwiseSource.source_carrier hv a b m hf))
+    (PointwiseCarrier.from_slots xs.length a b m [] hf) (.gen (PointwiseSource.source_carrier hv b c n hg))
+    (PointwiseCarrier.from_slots xs.length b c n [] hg) p₀ok p₁ok
+
 namespace Example
 
 open ConversionNormal ConversionKeys
@@ -180,7 +197,7 @@ private abbrev U := Rigid.unitTy
 private abbrev UU := Ty.arr U U
 private abbrev xs : List Ty := [.abs .star (.var 1), .abs .star U]
 private def ab : SlotExpr xs := .arr (.slot 0) (.arr (.slot 1) (.slot 0))
-private def ba : SlotExpr xs := .arr (.slot 1) (.arr (.slot 0) (.slot 0))
+private def twiceB : SlotExpr xs := .arr (.slot 0) (.arr (.slot 1) (.arr (.slot 1) (.slot 0)))
 private theorem uk : HasKind d U .star := .all (.arr (.var rfl) (.var rfl))
 private theorem kinds (i : Fin xs.length) : HasKind [.star] (xs.get i) Finite.unaryKind := by
   obtain ⟨n, h⟩ := i
@@ -189,31 +206,48 @@ private theorem kinds (i : Fin xs.length) : HasKind [.star] (xs.get i) Finite.un
   | 1 => exact .abs uk
   | n+2 => exact False.elim (by change n+2 < 2 at h; omega)
 
-/-- Under p, the first implementation computes λb.λa.p (p a b) b. -/
+/-- Under p, the first implementation computes λa.λb.λc.p (p a b) c. -/
 def twiceBody : Term :=
-  let p := Term.var 2
-  let a := Term.var 0
+  let p := Term.var 3
+  let a := Term.var 2
   let b := Term.var 1
-  .lam (.lam (.app (.app p (.app (.app p a) b)) b))
+  let c := Term.var 0
+  .lam (.lam (.lam (.app (.app p (.app (.app p a) b)) c)))
 
-/-- Under its input q, the second computes λa.λb.q b a. -/
-def flipBody : Term := .lam (.lam (.app (.app (.var 2) (.var 0)) (.var 1)))
+/-- Under q, the second implementation computes λa.λb.q a b b. -/
+def repeatBody : Term := .lam (.lam (.app (.app (.app (.var 2) (.var 1)) (.var 0)) (.var 0)))
 
 private def second : Term := .lam (.lam (.var 0))
 
-private theorem twice_checks : PointwiseSource.checkBody ab ba twiceBody = true := by rfl
-private theorem flip_checks : PointwiseSource.checkBody ba ab flipBody = true := by rfl
-
 private def sourceIn := scheme xs.get ab
-private def sourceOut := scheme xs.get ba
+private def sourceOut := scheme xs.get twiceB
 private theorem si : HasKind [.star] sourceIn .star := scheme_kind kinds ab
-private theorem so : HasKind [.star] sourceOut .star := scheme_kind kinds ba
+private theorem so : HasKind [.star] sourceOut .star := scheme_kind kinds twiceB
 
-private def pair : PointwiseSource.Interface [.star] := ⟨xs, kinds, ab, ba⟩
+private def pair : PointwiseSource.Interface [.star] := ⟨xs, kinds, ab, twiceB⟩
 private theorem joint_read : PointwiseSource.recoverInterface si so = some pair := by
   unfold PointwiseSource.recoverInterface
   rw [key_of_normal si ((isNormal_iff _).mp rfl) .refl, key_of_normal so ((isNormal_iff _).mp rfl) .refl]
   rfl
+
+private def back : PointwiseSource.Interface [.star] := ⟨xs, kinds, twiceB, ab⟩
+private theorem return_read : PointwiseSource.recoverInterface so si = some back := by
+  unfold PointwiseSource.recoverInterface
+  rw [key_of_normal so ((isNormal_iff _).mp rfl) .refl, key_of_normal si ((isNormal_iff _).mp rfl) .refl]
+  rfl
+
+/-- The two raw bodies and their source types determine both target
+declarations, including which coordinates are shared across the arrow. -/
+theorem inferred_declarations :
+    infer si so twiceBody = some (carrierScheme xs.length ab twiceB) ∧
+    infer so si repeatBody = some (carrierScheme xs.length twiceB ab) := by
+  constructor
+  · unfold infer
+    rw [joint_read]
+    rfl
+  · unfold infer
+    rw [return_read]
+    rfl
 
 private abbrev xk := (uk : HasKind [] U .star)
 private abbrev yk : HasKind [] UU .star := .arr xk xk
@@ -267,6 +301,17 @@ theorem producer_checks :
         (.arr (.var (0 + (keys yActual).idxOf (key (yActual 1)).val)) (.var (0 + (keys yActual).idxOf (key (yActual 0)).val)))) = false
     rw [yslots, ykey, ykey]
     rfl
+
+/-- The declarations for both supplied functions come from their raw bodies
+and their source types. Both computed branches type in the two calculi. -/
+theorem closed_from_source :
+    let m := program (.lam twiceBody) (.lam repeatBody) second Term.kestrel
+    HasType [] [] m (scheme (fun i => instantiate (xs.get i) U) ab) ∧
+      F1.HasType [] [] m (grouped xActual ab) := by
+  obtain ⟨_, _, px, py, _⟩ := producer_checks
+  have f := lower (kd := []) si so inferred_declarations.1
+  have g := lower (kd := []) so si inferred_declarations.2
+  exact program_typed kinds xk yk ab twiceB ab (.gen f.1) f.2 (.gen g.1) g.2 px py
 
 private def onlyA : SlotExpr xs := .arr (.slot 0) (.slot 0)
 private def extraB : SlotExpr xs := .arr (.slot 1) onlyA

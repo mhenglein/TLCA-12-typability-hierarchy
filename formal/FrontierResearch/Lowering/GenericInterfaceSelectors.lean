@@ -198,7 +198,7 @@ theorem selected_scheme {xs ys : List Ty} (part : Fin xs.length → Fin ys.lengt
   apply close_conv
   exact (TransportBoundaryMap.fill_vars part e 0) ▸ fill_congr h e 0
 
-def bindKinds (q : Kind) : Nat → Ty → Ty
+private def bindKinds (q : Kind) : Nat → Ty → Ty
   | 0, t => t
   | n+1, t => bindKinds q n (.all q t)
 
@@ -334,7 +334,7 @@ theorem apply_carrier {xs ys : List Ty} (input output : SlotExpr xs) (part : Fin
   have co := selected_scheme (d := d) part output
   exact .conv (.app use (.conv hp ci.sym (F1.conv_wellKinded ci).1)) co (F1.conv_wellKinded co).2
 
-private theorem generalize_selectors [F1.FirstKind q] (k : Nat)
+theorem generalize_selectors [F1.FirstKind q] (k : Nat)
     (h : F1.HasType (List.replicate k q ++ d) [] m t) : F1.HasType d [] m (bindKinds q k t) := by
   induction k generalizing t with
   | zero => exact h
