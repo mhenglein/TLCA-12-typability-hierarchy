@@ -32,21 +32,88 @@ private def inputMem (g : Ty) : List Input → Bool
   | x :: xs => if x.ty = g then true else inputMem g xs
 
 private def dedupGo : List Input → List Input → List Input
-  | [], _ => []
+  | [], seen => seen
   | x :: xs, seen =>
       if inputMem x.ty seen then
         dedupGo xs seen
       else
-        x :: dedupGo xs (x :: seen)
+        dedupGo xs (seen ++ [x])
 
 private def dedupInputs (xs : List Input) : List Input :=
   dedupGo xs []
+
+private def occurs (g : Ty) : List Input → Prop
+  | [] => False
+  | x :: xs => x.ty = g ∨ occurs g xs
+
+private theorem inputMem_iff (g : Ty) (xs : List Input) :
+    inputMem g xs = true ↔ occurs g xs := by
+  induction xs with
+  | nil => simp [inputMem, occurs]
+  | cons x xs ih =>
+      by_cases h : x.ty = g
+      · simp [inputMem, occurs, h]
+      · simp [inputMem, occurs, h, ih, eq_comm]
+
+private theorem occurs_append (g : Ty) (xs ys : List Input) :
+    occurs g (xs ++ ys) ↔ occurs g xs ∨ occurs g ys := by
+  induction xs with
+  | nil => simp [occurs]
+  | cons x xs ih => simp [occurs, ih, or_assoc]
+
+private theorem dedupGo_occurs (g : Ty) (xs seen : List Input) :
+    occurs g xs ∨ occurs g seen → occurs g (dedupGo xs seen) := by
+  induction xs generalizing seen with
+  | nil =>
+      intro h
+      simpa [dedupGo, occurs] using h
+  | cons x xs ih =>
+      intro h
+      by_cases hm : inputMem x.ty seen = true
+      · have hseen : occurs x.ty seen := (inputMem_iff x.ty seen).mp hm
+        have h' : occurs g xs ∨ occurs g seen := by
+          rcases h with hxs | hseen0
+          · rcases hxs with hx | htail
+            · exact Or.inr (by simpa [← hx] using hseen)
+            · exact Or.inl htail
+          · exact Or.inr hseen0
+        simpa [dedupGo, hm] using ih seen h'
+      · have hnew : ¬ occurs x.ty seen := by
+          intro hs
+          exact hm ((inputMem_iff x.ty seen).mpr hs)
+        have h' : occurs g xs ∨ occurs g (seen ++ [x]) := by
+          rcases h with hxs | hseen0
+          · rcases hxs with hx | htail
+            · exact Or.inr ((occurs_append g seen [x]).2
+                (Or.inr (by exact Or.inl hx)))
+            · exact Or.inl htail
+          · exact Or.inr ((occurs_append g seen [x]).2 (Or.inl hseen0))
+        simpa [dedupGo, hm] using ih (seen ++ [x]) h'
+
+private theorem dedupInputs_occurs (g : Ty) (xs : List Input)
+    (h : occurs g xs) : occurs g (dedupInputs xs) :=
+  dedupGo_occurs g xs [] (Or.inl h)
 
 private def inputIndex (g : Ty) : List Input → Option Nat
   | [] => none
   | x :: xs =>
       if x.ty = g then some 0 else
         (inputIndex g xs).map Nat.succ
+
+private theorem inputIndex_exists (g : Ty) (xs : List Input)
+    (h : occurs g xs) : ∃ i, inputIndex g xs = some i := by
+  induction xs with
+  | nil => cases h
+  | cons x xs ih =>
+      by_cases he : x.ty = g
+      · subst g
+        exact ⟨0, by simp [inputIndex]⟩
+      · obtain ⟨i, hi⟩ := ih (by
+          rcases h with hhead | htail
+          · exact (he hhead).elim
+          · exact htail)
+        refine ⟨i + 1, ?_⟩
+        simp [inputIndex, he, hi]
 
 private theorem inputIndex_bound (g : Ty) (xs : List Input) (i : Nat)
     (h : inputIndex g xs = some i) : i < (inputTypes xs).length := by
@@ -86,6 +153,13 @@ private def slotAt (g : Ty) (xs : List Input) : Option (Fin (inputTypes xs).leng
   | none => none
   | some i =>
       if hi : i < (inputTypes xs).length then some ⟨i, hi⟩ else none
+
+private theorem slotAt_exists (g : Ty) (xs : List Input)
+    (h : occurs g xs) : ∃ i, slotAt g xs = some i := by
+  obtain ⟨j, hj⟩ := inputIndex_exists g xs h
+  have hb := inputIndex_bound g xs j hj
+  refine ⟨⟨j, hb⟩, ?_⟩
+  simp [slotAt, hj, hb]
 
 private theorem slotAt_value (g : Ty) (xs : List Input) (i : Fin (inputTypes xs).length)
     (h : slotAt g xs = some i) :
@@ -161,6 +235,90 @@ theorem build_complete (d : Nat) (xs : List Input)
       obtain ⟨q, hq⟩ := ih (d := d + 1) hp
       refine ⟨.all q, ?_⟩
       simp [build, Finite.SlotExpr.omega, hq]
+
+def Covered (orig : List Ty) (xs : List Input) :
+    Finite.SlotExpr orig → Prop
+  | .slot i => occurs (orig.get i) xs
+  | .arr a b => Covered orig xs a ∧ Covered orig xs b
+  | .all b => Covered orig xs b
+
+theorem build_complete_covered (d : Nat) (orig : List Ty)
+    (xs : List Input) (p : Finite.SlotExpr orig)
+    (hc : Covered orig xs p) :
+    ∃ q, build d xs (p.omega orig d) = some q := by
+  induction p generalizing d with
+  | slot i =>
+      obtain ⟨j, hj⟩ := slotAt_exists (orig.get i) xs hc
+      refine ⟨.slot j, ?_⟩
+      have hm := congrArg
+        (Option.map (fun j => (Finite.SlotExpr.slot j :
+          Finite.SlotExpr (inputTypes xs)))) hj
+      simpa [build, Finite.SlotExpr.omega] using hm
+  | arr a b iha ihb =>
+      obtain ⟨ha, hb⟩ := hc
+      obtain ⟨qa, hqa⟩ := iha d ha
+      obtain ⟨qb, hqb⟩ := ihb d hb
+      refine ⟨.arr qa qb, ?_⟩
+      simp [build, Finite.SlotExpr.omega, hqa, hqb]
+  | all b ih =>
+      obtain ⟨q, hq⟩ := ih (d := d + 1) hc
+      refine ⟨.all q, ?_⟩
+      simp [build, Finite.SlotExpr.omega, hq]
+
+private theorem covered_append_dedup (orig : List Ty) (xs ys : List Input)
+    (p : Finite.SlotExpr orig) (hc : Covered orig xs p) :
+    Covered orig (dedupInputs (xs ++ ys)) p := by
+  induction p with
+  | slot i =>
+      exact dedupInputs_occurs (orig.get i) (xs ++ ys)
+        ((occurs_append (orig.get i) xs ys).2 (Or.inl hc))
+  | arr a b iha ihb =>
+      exact ⟨iha hc.1, ihb hc.2⟩
+  | all b ih => exact ih hc
+
+private theorem covered_dedup (orig : List Ty) (xs : List Input)
+    (p : Finite.SlotExpr orig) (hc : Covered orig xs p) :
+    Covered orig (dedupInputs xs) p := by
+  simpa using covered_append_dedup orig xs [] p hc
+
+private theorem covered_append_dedup_right (orig : List Ty)
+    (xs ys : List Input) (p : Finite.SlotExpr orig) (hc : Covered orig ys p) :
+    Covered orig (dedupInputs (xs ++ ys)) p := by
+  induction p with
+  | slot i =>
+      exact dedupInputs_occurs (orig.get i) (xs ++ ys)
+        ((occurs_append (orig.get i) xs ys).2 (Or.inr hc))
+  | arr a b iha ihb =>
+      exact ⟨iha hc.1, ihb hc.2⟩
+  | all b ih => exact ih hc
+
+theorem gather_covers (orig : List Ty)
+    (hk : ∀ i : Fin orig.length, F1.HasKind [] (orig.get i) unary)
+    (d : Nat) (p : Finite.SlotExpr orig) :
+    ∃ xs, gather d (p.omega orig d) = some xs ∧ Covered orig xs p := by
+  induction p generalizing d with
+  | slot i =>
+      let hi : F1.HasKind [] (orig.get i) unary := hk i
+      let hInfer := Representability.infer_iff.mpr hi
+      refine ⟨[⟨orig.get i, hi⟩], ?_, ?_⟩
+      · change gather d (.app (.var d) (orig.get i)) =
+          some [⟨orig.get i, hi⟩]
+        simp [gather, hInfer]
+        change Representability.inferKind [] (orig.get i) = some unary
+        exact hInfer
+      · exact Or.inl rfl
+  | arr a b iha ihb =>
+      obtain ⟨xs, hxs, hca⟩ := iha d
+      obtain ⟨ys, hys, hcb⟩ := ihb d
+      refine ⟨dedupInputs (xs ++ ys), ?_, ?_⟩
+      · simp [Finite.SlotExpr.omega, gather, hxs, hys]
+      · exact ⟨covered_append_dedup orig xs ys a hca,
+          covered_append_dedup_right orig xs ys b hcb⟩
+  | all b ih =>
+      obtain ⟨xs, hxs, hcb⟩ := ih (d := d + 1)
+      refine ⟨dedupInputs xs, ?_, ?_⟩
+      · simp [Finite.SlotExpr.omega, gather, hxs]
+      · exact covered_dedup orig xs b hcb
 
 private theorem build_sound (d : Nat) (xs : List Input) (t : Ty)
     (p : Finite.SlotExpr (inputTypes xs))
@@ -252,6 +410,22 @@ theorem readNormal_sound {n : Ty} {z : LocalShared.Spec}
 theorem readNormal_conv {n : Ty} {z : LocalShared.Spec}
     (h : readNormal n = some z) : Conv n z.source :=
   (readNormal_sound h) ▸ Conv.refl
+
+theorem readNormal_spec_some (z : LocalShared.Spec) :
+    (readNormal z.source).isSome = true := by
+  obtain ⟨xs, hg, hc⟩ :=
+    gather_covers z.inputs z.kind 0 z.body
+  obtain ⟨p, hp⟩ :=
+    build_complete_covered 0 z.inputs xs z.body hc
+  change (readNormal (FiniteClients.highScheme z.inputs z.body)).isSome = true
+  simp [readNormal, FiniteClients.highScheme, hg, hp]
+
+def openInput : Ty :=
+  .all high (.app (.var 0) (.abs unary (.var 2)))
+
+theorem open_input_rejected :
+    readNormal openInput = none := by
+  rfl
 
 def distinctType (g h : Ty) : Ty :=
   .all high (.arr (.app (.var 0) g) (.app (.var 0) h))
