@@ -8,6 +8,8 @@ Lean now checks six-rule source proofs that carry open observation families thro
 
 For the closed unary inputs in #4, one fresh proper variable distinguishes exactly the β-conversion classes. Packaging that observation as a universal type loses the ability to evaluate it by a fixed type constructor. The inputs λZ.Z and λZ.Z→Z already rule out this decoder inside #4’s closed monomorphic fragment. [Unary code theorem](research/claims/C036.md)
 
+A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed unary G exactly when B is already one of the test points up to β-conversion. Every fixed finite list misses an inhabited B, even for the two monomorphic inputs above. The remaining lowering problem allows the list and surrounding types to depend on the source derivation. [Recovering a monomorphic input from one observation](research/claims/C037.md) · [Finite observation theorem](research/claims/C038.md)
+
 ## What is checked
 
 | Result | Evidence |

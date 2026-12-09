@@ -1338,6 +1338,82 @@
       "reviews": [
         "reviews/2026-12-09-generic-functions.md"
       ]
+    },
+    {
+      "id": "Q036",
+      "title": "Can a single closed observation distinguish monomorphic inputs and support a change of test?",
+      "status": "resolved",
+      "path": "research/questions/Q036.md",
+      "owner": "",
+      "next_step": "Use the fixed closed test to recognize inputs; use C038 when the point changes.",
+      "depends_on": [
+        "Q004",
+        "C036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MonomorphicObservation.lean",
+        "formal/FrontierResearch/Lowering/ClosedObservationDecoder.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "Applying at U detects exactly the closed monomorphic arrow trees",
+      "status": "established",
+      "path": "research/claims/C037.md",
+      "owner": "",
+      "next_step": "Use the external tree reader to identify monomorphic observations in source proofs.",
+      "depends_on": [
+        "Q036",
+        "C036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MonomorphicObservation.lean",
+        "formal/FrontierResearch/Lowering/ClosedObservationDecoder.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
+    },
+    {
+      "id": "Q037",
+      "title": "Which additional observations can a closed function recover from a fixed finite tuple?",
+      "status": "resolved",
+      "path": "research/questions/Q037.md",
+      "owner": "",
+      "next_step": "Read demands from the source before committing to a finite family of points.",
+      "depends_on": [
+        "Q004",
+        "Q036",
+        "C035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteObservationDecoder.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "Uniform finite observation tables compute precisely the test points already present",
+      "status": "established",
+      "path": "research/claims/C038.md",
+      "owner": "",
+      "next_step": "Use this obstruction to distinguish a missing point from a conflict among points already in a source proof.",
+      "depends_on": [
+        "Q037",
+        "C035",
+        "C036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteObservationDecoder.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
     }
   ]
 }

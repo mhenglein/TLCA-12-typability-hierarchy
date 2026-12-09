@@ -164,6 +164,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the distinction between deciding input equality and reconstructing a term-level typing.
 
+- [C037: Applying at U detects exactly the closed monomorphic arrow trees](../research/claims/C037.md) (established)
+  - Owner: unassigned
+  - Next: Use the external tree reader to identify monomorphic observations in source proofs.
+
+- [C038: Uniform finite observation tables compute precisely the test points already present](../research/claims/C038.md) (established)
+  - Owner: unassigned
+  - Next: Use this obstruction to distinguish a missing point from a conflict among points already in a source proof.
+
 ## Experiments
 
 No records yet.
@@ -305,3 +313,11 @@ No records yet.
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
   - Next: Use explicit observations when a function must evaluate a coded input.
+
+- [Q036: Can a single closed observation distinguish monomorphic inputs and support a change of test?](../research/questions/Q036.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the fixed closed test to recognize inputs; use C038 when the point changes.
+
+- [Q037: Which additional observations can a closed function recover from a fixed finite tuple?](../research/questions/Q037.md) (resolved)
+  - Owner: unassigned
+  - Next: Read demands from the source before committing to a finite family of points.

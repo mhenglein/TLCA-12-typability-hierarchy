@@ -2285,6 +2285,276 @@
       "name": "FrontierResearch.Lowering.UnaryProbe.no_first_order_decoder",
       "module": "FrontierResearch.Lowering.UnaryProbe",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ClosedObservationDecoder.Transfers",
+      "module": "FrontierResearch.Lowering.ClosedObservationDecoder",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ClosedObservationDecoder.transfer_identity",
+      "module": "FrontierResearch.Lowering.ClosedObservationDecoder",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ClosedObservationDecoder.two_tests_iff",
+      "module": "FrontierResearch.Lowering.ClosedObservationDecoder",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ClosedObservationDecoder.all_closed_iff",
+      "module": "FrontierResearch.Lowering.ClosedObservationDecoder",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ClosedObservationDecoder.kestrelTy",
+      "module": "FrontierResearch.Lowering.ClosedObservationDecoder",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ClosedObservationDecoder.inhabited_test_points",
+      "module": "FrontierResearch.Lowering.ClosedObservationDecoder",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ClosedObservationDecoder.no_transfer_between_controls",
+      "module": "FrontierResearch.Lowering.ClosedObservationDecoder",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ClosedObservationDecoder.fixed_test_collision",
+      "module": "FrontierResearch.Lowering.ClosedObservationDecoder",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteObservationDecoder.mixed_outputs_projection",
+      "module": "FrontierResearch.Lowering.FiniteObservationDecoder",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteObservationDecoder.observes",
+      "module": "FrontierResearch.Lowering.FiniteObservationDecoder",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteObservationDecoder.two_tests_iff",
+      "module": "FrontierResearch.Lowering.FiniteObservationDecoder",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteObservationDecoder.all_closed_iff",
+      "module": "FrontierResearch.Lowering.FiniteObservationDecoder",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteObservationDecoder.fresh_inhabited_test",
+      "module": "FrontierResearch.Lowering.FiniteObservationDecoder",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GenericInterfaceSelectors.selects_raw",
+      "module": "FrontierResearch.Lowering.GenericInterfaceSelectors",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.ArrowTree",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.unitInput",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.fill",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.read",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.read_fill",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.ForallFree",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.ClosedArrowConstructor",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.arrowTree_kind",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.constructor_kind",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.unitInput_kind",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.unitInput_normal",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.forallFree_rename",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.forallFree_subst",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.forallFree_par",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.forallFree_star",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.forallFree_normal_of_conv",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.normal_arrow_body",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.forallFree_closed_arrow",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.fill_normal",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.fill_injective",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.fill_conv_reflect",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.arrow_tree_apply_iff",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.closed_arrow_observation_iff",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.forallFree_observation_iff",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.recover_raw",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.internalRedex",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.identityConstructor",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.doubleArrowConstructor",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.internalRedex_kind",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.internalRedex_normalizes",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.internalRedex_is_recognized",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.identity_is_recognized",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.doubleArrow_is_recognized",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.internalRedex_observation",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.asymmetric_not_convertible",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MonomorphicObservation.asymmetric_observation_not_convertible",
+      "module": "FrontierResearch.Lowering.MonomorphicObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.function_head",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.arrow_ne_all",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.proper_head",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.mixed_outputs_identity",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

@@ -25,6 +25,9 @@ import FrontierResearch.Lowering.GenericCarrierExample
 import FrontierResearch.Lowering.GenericInterfaceSelectorsSource
 import FrontierResearch.Lowering.GenericInterfaceSelectorCalls
 import FrontierResearch.Lowering.UnaryProbe
+import FrontierResearch.Lowering.MonomorphicObservation
+import FrontierResearch.Lowering.ClosedObservationDecoder
+import FrontierResearch.Lowering.FiniteObservationDecoder
 
 /-!
 # TLCA Problem 12 formal lane

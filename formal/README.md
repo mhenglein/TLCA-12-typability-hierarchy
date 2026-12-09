@@ -102,3 +102,7 @@ The [F₁ soundness proof](FrontierResearch/Lowering/Inhabitation.lean) covers e
 | Proper-type projections encode exactly the rowwise-compatible groupings. One function can accept differently grouped arguments. | [`table_iff`, `selected_scheme` and `apply_padded_consumer`](FrontierResearch/Lowering/GenericInterfaceSelectors.lean) |
 
 The proper code ∀X.G X detects exactly β-conversion of closed unary constructors. The same module proves an open η counterexample and excludes a closed decoder even for the monomorphic inputs λZ.Z and λZ.Z→Z at U. [`UnaryProbe.closed_code_iff`, `open_high_observer` and `no_monomorphic_decoder`](FrontierResearch/Lowering/UnaryProbe.lean)
+
+On closed monomorphic constructors a single observation at U preserves and reflects β-conversion. The normal arrow tree can be read back from the observation. [Arrow-tree recognition and conversion](FrontierResearch/Lowering/MonomorphicObservation.lean)
+
+For the alternative observation G A, the one-place and finite-place theorems identify exactly when a closed type function can recover G B. Every finite list misses a type inhabited by the identity. [`ClosedObservationDecoder.two_tests_iff`](FrontierResearch/Lowering/ClosedObservationDecoder.lean) · [`FiniteObservationDecoder.all_closed_iff` and `fresh_inhabited_test`](FrontierResearch/Lowering/FiniteObservationDecoder.lean)
