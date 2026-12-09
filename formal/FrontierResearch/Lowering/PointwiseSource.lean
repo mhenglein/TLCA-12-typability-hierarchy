@@ -107,6 +107,31 @@ private theorem instantiate_fresh (b : Ty) :
 def checkBody {xs : List Ty} (input output : SlotExpr xs) (m : Term) : Bool :=
   SchemeIntro.checkAt (List.replicate xs.length .star) [input.first xs 0] m (output.first xs 0)
 
+private theorem valid_row {xs : List Ty} {v : Fin xs.length → Ty}
+    (hv : ∀ i, HasKind d (v i) Finite.unaryKind) :
+    LocalSubstitution.Valid (List.replicate xs.length .star) (Finite.highKind :: d) (atIndex (row v)) := by
+  intro i k hk
+  obtain ⟨bound, _⟩ := List.getElem?_eq_some_iff.mp hk
+  have hi : i < xs.length := by simpa using bound
+  have eq : k = .star := by simpa [List.getElem?_replicate, hi] using hk.symm
+  rw [eq]
+  let j : Fin xs.length := ⟨i, hi⟩
+  show HasKind _ (atIndex (row v) j.val) .star
+  rw [atIndex_eq]
+  exact .app (.var rfl) (omega_rename (hv j) (fun {_ _} look => look))
+
+/-- A closed producer checked at independent slots also has the original high
+scheme. The surrounding term context is arbitrary. -/
+theorem source_producer {xs : List Ty} {v : Fin xs.length → Ty}
+    (hv : ∀ i, HasKind d (v i) Finite.unaryKind) (e : SlotExpr xs)
+    (checked : SchemeIntro.checkAt (List.replicate xs.length .star) [] p (e.first xs 0) = true) :
+    HasType d g p (scheme v e) := by
+  apply HasType.gen
+  rw [← point_body v e]
+  apply transport (F1.Embedding.hasType_embed (SchemeIntro.checkAt_sound checked)) (valid_row hv)
+  intro i a look
+  simp at look
+
 /-- The identical implementation maps one high scheme to the other for every
 well-kinded tuple of external unary inputs, including open and repeated inputs. -/
 theorem source_carrier {xs : List Ty} {v : Fin xs.length → Ty}
@@ -115,21 +140,9 @@ theorem source_carrier {xs : List Ty} {v : Fin xs.length → Ty}
     HasType d [] (.lam m) (.arr (scheme v input) (scheme v output)) := by
   apply HasType.lam (scheme_kind hv input)
   apply HasType.gen
-  let s := atIndex (row v)
-  have valid : LocalSubstitution.Valid (List.replicate xs.length .star) (Finite.highKind :: d) s := by
-    intro i k hk
-    have hi : i < xs.length := by
-      obtain ⟨bound, _⟩ := List.getElem?_eq_some_iff.mp hk
-      simpa using bound
-    have eq : k = .star := by simpa [List.getElem?_replicate, hi] using hk.symm
-    subst k
-    let j : Fin xs.length := ⟨i, hi⟩
-    show HasKind _ (atIndex (row v) j.val) .star
-    rw [atIndex_eq]
-    exact .app (.var rfl) (omega_rename (hv j) (fun {_ _} look => look))
   have openBody := F1.Embedding.hasType_embed (SchemeIntro.checkAt_sound checked)
   rw [← point_body v output]
-  apply transport openBody valid
+  apply transport openBody (valid_row hv)
   intro i a look
   cases i with
   | zero =>
