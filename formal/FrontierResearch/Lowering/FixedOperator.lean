@@ -103,4 +103,46 @@ theorem collapse_iff_applications : Collapse ↔ Applications := by
     have app := test _ sc norm use op
     exact extract_open (ProjectionGuard.closedTest_first_reflect app)
 
+/-- Count free uses of an index at the current binder depth. Shadowed
+variables have different indices. -/
+def occurrences (i : Nat) : Term → Nat
+  | .var j => if i = j then 1 else 0
+  | .lam b => occurrences (i+1) b
+  | .app f u => occurrences i f + occurrences i u
+
+private abbrev partialBody := Term.lam (.app (.var 1) (.var 0))
+private abbrev fullBody := Term.lam (.lam (.app (.app (.var 2) (.var 1)) (.var 0)))
+
+private theorem w_kind (d : List Kind) : F1.HasKind d W .star :=
+  .all (.all (.arr (.var rfl) (.arr (.var rfl) (.var rfl))))
+
+private theorem partial_first : F1.HasType [] [] (.lam partialBody) (.arr W W) := by
+  apply F1.HasType.lam (w_kind [])
+  apply F1.HasType.gen (k := .star); apply F1.HasType.gen (k := .star)
+  apply F1.HasType.lam (F1.HasKind.var (i := 1) rfl)
+  have r : F1.HasType [.star,.star] [Ty.var 1,W] (.var 1) W := .var rfl (w_kind _)
+  have atXY := F1.HasType.inst (F1.HasType.inst r (F1.HasKind.var (i := 1) rfl)) (F1.HasKind.var (i := 0) rfl)
+  exact .app atXY (.var rfl (.var rfl))
+
+private theorem full_first : F1.HasType [] [] (.lam fullBody) (.arr W W) := by
+  apply F1.HasType.lam (w_kind [])
+  apply F1.HasType.gen (k := .star); apply F1.HasType.gen (k := .star)
+  apply F1.HasType.lam (F1.HasKind.var (i := 1) rfl)
+  apply F1.HasType.lam (F1.HasKind.var (i := 0) rfl)
+  have r : F1.HasType [.star,.star] [Ty.var 0,Ty.var 1,W] (.var 2) W := .var rfl (w_kind _)
+  have atXY := F1.HasType.inst (F1.HasType.inst r (F1.HasKind.var (i := 1) rfl)) (F1.HasKind.var (i := 0) rfl)
+  exact .app (.app atXY (.var rfl (.var rfl))) (.var rfl (.var rfl))
+
+/-- The identity, one-argument and two-argument controls all satisfy
+the proposed one-use restriction and have the exact first-order typing. -/
+theorem one_use_controls : ∀ b ∈ [Term.var 0, partialBody, fullBody],
+    occurrences 0 b = 1 ∧ freeWidth (.lam b) = 0 ∧ redexes (.lam b) = 0 ∧
+    NonErasingControl.nonErasing (.lam b) = true ∧ F1.HasType [] [] (.lam b) (.arr W W) := by
+  intro b member
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at member
+  rcases member with rfl | rfl | rfl
+  · exact ⟨rfl,rfl,rfl,rfl,.lam (w_kind _) (.var rfl (w_kind _))⟩
+  · exact ⟨rfl,rfl,rfl,rfl,partial_first⟩
+  · exact ⟨rfl,rfl,rfl,rfl,full_first⟩
+
 end FrontierResearch.Lowering.FixedOperator
