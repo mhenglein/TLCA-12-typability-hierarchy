@@ -11,11 +11,11 @@ open FiniteClients
 open Finite (SlotExpr)
 open ProducersSyntax (omega_rename)
 
-private def under (d : List Kind) : Nat → List Kind
+def under (d : List Kind) : Nat → List Kind
   | 0 => d
   | n+1 => .star :: under d n
 
-private theorem lift_kind (h : HasKind d t k) (n : Nat) :
+theorem lift_kind (h : HasKind d t k) (n : Nat) :
     HasKind (under d n) (renameDepth n t) k := by
   induction n with
   | zero => exact h
@@ -31,13 +31,13 @@ private theorem project_lift (h : HasKind d t k) (n : Nat) :
     rw [project_rename (lift_kind h n) (e := .star :: under d n) (r := Nat.succ) (fun {_ _} hv => hv), ih]
     rfl
 
-private def atIndex (v : Fin n → Ty) := prefixSub (List.ofFn v)
+def atIndex (v : Fin n → Ty) := prefixSub (List.ofFn v)
 
-private theorem atIndex_eq (v : Fin n → Ty) (i : Fin n) : atIndex v i.val = v i := by
+theorem atIndex_eq (v : Fin n → Ty) (i : Fin n) : atIndex v i.val = v i := by
   have eq := prefixSub_map_get id (List.ofFn v) ⟨i.val, by simp⟩
   simpa [atIndex] using eq
 
-private theorem filled_kind {slots : List Ty} (v : Fin slots.length → Ty)
+theorem filled_kind {slots : List Ty} (v : Fin slots.length → Ty)
     (hv : ∀ i, HasKind d (v i) .star) (n : Nat) (e : SlotExpr slots) :
     HasKind (under d n) (fill (atIndex v) n e) .star := by
   induction e generalizing n with
