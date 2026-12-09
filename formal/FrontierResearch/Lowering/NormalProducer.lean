@@ -11,15 +11,22 @@ open Problem5 Problem5.Omega ObserverPairs NormalSpine SingleRedex
 /-- A derivation with only the three simply typed term rules. Its domain
 and variable kinding evidence is first order. -/
 inductive Simple (d : List Kind) : List Ty → Term → Ty → Prop where
-  | var : Γ[i]? = some a → F1.HasKind d a .star → Simple d Γ (.var i) a
-  | lam : F1.HasKind d a .star → Simple d (a :: Γ) b t → Simple d Γ (.lam b) (.arr a t)
+  | var : Γ[i]? = some a → Ordinary a → F1.HasKind d a .star → Simple d Γ (.var i) a
+  | lam : Ordinary a → F1.HasKind d a .star → Simple d (a :: Γ) b t → Simple d Γ (.lam b) (.arr a t)
   | app : Simple d Γ f (.arr a b) → Simple d Γ u a → Simple d Γ (.app f u) b
 
 theorem Simple.first (h : Simple d Γ m a) : F1.HasType d Γ m a := by
   induction h with
-  | var l k => exact .var l k
-  | lam k _ ih => exact .lam k ih
+  | var l _ k => exact .var l k
+  | lam _ k _ ih => exact .lam k ih
   | app _ _ f u => exact .app f u
+
+/-- Every subderivation of this three-rule system concludes at an ordinary type. -/
+theorem Simple.result_ordinary (h : Simple d Γ m a) : Ordinary a := by
+  induction h with
+  | var _ o _ => exact o
+  | lam o _ _ ih => exact .arr o ih
+  | app _ _ f _ => cases f with | arr _ out => exact out
 
 private theorem first_kind (o : Ordinary t) (h : HasKind d t .star) : F1.HasKind d t .star := by
   induction o with
@@ -54,7 +61,9 @@ private theorem normal_read (m : Term) (hn : redexes m = 0) : Check m ∧ Read m
     have read : Read (.var i) := by
       intro d g Γ t o k _ sp
       cases sp with
-      | var look => exact .var look (first_kind (o _ (List.mem_of_getElem? look)) (k _ (List.mem_of_getElem? look)))
+      | var look =>
+        have ot := o _ (List.mem_of_getElem? look)
+        exact .var look ot (first_kind ot (k _ (List.mem_of_getElem? look)))
     exact ⟨check_neutral .var read,read⟩
   | lam b ih =>
     constructor
@@ -63,7 +72,7 @@ private theorem normal_read (m : Term) (hn : redexes m = 0) : Check m ∧ Read m
       have hk := LocalKinding.proper ht
       cases hk with
       | arr ka kc =>
-        apply Simple.lam (first_kind oa ka)
+        apply Simple.lam oa (first_kind oa ka)
         apply (ih hn).1 (g := x :: g) (Γ := a :: Γ) _ _ _ (.conv body cod kc) oc
         · intro v mem
           rcases List.mem_cons.mp mem with rfl | more
@@ -154,7 +163,7 @@ private abbrev Atomic (Γ : List Ty) := ∀ t ∈ Γ, ∃ i, t = Ty.var i
 private theorem variable_head (h : Simple d Γ m t) (n : Neutral m) (atoms : Atomic Γ) :
     ∃ i, m = .var i ∧ Γ[i]? = some t := by
   induction h with
-  | var l _ => exact ⟨_,rfl,l⟩
+  | var l _ _ => exact ⟨_,rfl,l⟩
   | lam => cases n
   | app _ _ ih _ =>
     cases n with
@@ -187,11 +196,11 @@ theorem normal_at_W (h : HasType [] [] m ObserverVariable.W) (hn : redexes m = 0
   change Simple _ [] m (.arr (.var 1) (.arr (.var 0) (.var 1))) at simple
   obtain ⟨b,rfl⟩ := need_lambda simple hn (by simp [Atomic])
   cases simple with
-  | lam _ sb =>
+  | lam _ _ sb =>
     have one : Atomic [Ty.var 1] := by simp [Atomic]
     obtain ⟨u,rfl⟩ := need_lambda sb hn one
     cases sb with
-    | lam _ su =>
+    | lam _ _ su =>
       have two : Atomic [Ty.var 0, Ty.var 1] := by simp [Atomic]
       have neutral : Neutral u := neutral_head u hn (by rintro v rfl; cases su)
       obtain ⟨i,rfl,look⟩ := variable_head su neutral two
