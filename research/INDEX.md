@@ -236,6 +236,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test splicing out the selected argument in Q053.
 
+- [C055: Normal terms keep fixed atomic assumptions at some F₁ result type](../research/claims/C055.md) (established)
+  - Owner: unassigned
+  - Next: Use this for the discarded argument in C056.
+
+- [C056: Exact typing of a saturated projection use splits into two open judgments](../research/claims/C056.md) (established)
+  - Owner: unassigned
+  - Next: Q056 asks for exact retyping of the non-erasing selected application.
+
+- [C057: One unused binder and one outer projection call give a fixed test for full collapse](../research/claims/C057.md) (established)
+  - Owner: unassigned
+  - Next: Keep every binder used in the contrasting test Q056.
+
+- [C058: Non-erasing reduction preserves free variables and cannot decrease their counts](../research/claims/C058.md) (established)
+  - Owner: unassigned
+  - Next: Use the unique original occurrence of x in Q056; the Lean normalization consequence takes an explicit reduction.
+
+- [C059: A normal head applied to arbitrary atomic variables lowers at its exact result](../research/claims/C059.md) (established)
+  - Owner: unassigned
+  - Next: At least one compound trailing operand is needed in a remaining Q056 counterexample.
+
 ## Experiments
 
 No records yet.
@@ -444,8 +464,32 @@ No records yet.
 
 - [Q052: Does a single use of W suffice for exact F₁ retyping at W→W?](../research/questions/Q052.md) (open)
   - Owner: unassigned
-  - Next: Type the arguments of the unique head occurrence. Their number is unbounded. Q053 tests what can be recovered by supplying K.
+  - Next: Handle non-erasing selected applications in Q056 and the operators with fewer than two result lambdas.
 
-- [Q053: Does splicing the selected branch characterize saturated one-use operators?](../research/questions/Q053.md) (open)
+- [Q053: Does splicing the selected branch characterize saturated one-use operators?](../research/questions/Q053.md) (resolved)
   - Owner: unassigned
-  - Next: Prove the extraction and reconstruction directions in each calculus under the same two atomic declarations.
+  - Next: For normal operators C055 handles the discarded term; Q056 is the exact selected-argument obligation.
+
+- [Q054: Can a normal term keep fixed atomic assumptions when lowered at some result type?](../research/questions/Q054.md) (resolved)
+  - Owner: unassigned
+  - Next: C055 gives an exact syntactic test and constructs the target typing.
+
+- [Q055: Does one unused binder make a single projection call as hard as full collapse?](../research/questions/Q055.md) (resolved)
+  - Owner: unassigned
+  - Next: C057 proves the equivalence with a single trailing argument.
+
+- [Q056: Does a non-erasing selected redex keep its exact atomic result?](../research/questions/Q056.md) (open)
+  - Owner: unassigned
+  - Next: Q058 tests a parameter used once. The compound self-application in C059 requires a polymorphic declaration.
+
+- [Q057: Can exact retyping be proved for every list of trailing atomic variables?](../research/questions/Q057.md) (resolved)
+  - Owner: unassigned
+  - Next: C059 constructs the simply typed derivation, which lifts back to the outer operator.
+
+- [Q058: Can a single-use beta contraction be reversed at the same simple type?](../research/questions/Q058.md) (open)
+  - Owner: unassigned
+  - Next: Recover the declaration from the one occurrence, including under a lambda; extend to finite paths.
+
+- [Q059: Do linearly bound terms lower at their exact ordinary result?](../research/questions/Q059.md) (open)
+  - Owner: unassigned
+  - Next: Construct the finite single-use reduction and apply Q058 backwards.

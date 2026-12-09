@@ -2016,7 +2016,7 @@
       "status": "open",
       "path": "research/questions/Q052.md",
       "owner": "",
-      "next_step": "Type the arguments of the unique head occurrence. Their number is unbounded. Q053 tests what can be recovered by supplying K.",
+      "next_step": "Handle non-erasing selected applications in Q056 and the operators with fewer than two result lambdas.",
       "depends_on": [
         "C052",
         "C053"
@@ -2055,17 +2055,225 @@
     {
       "id": "Q053",
       "title": "Does splicing the selected branch characterize saturated one-use operators?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q053.md",
       "owner": "",
-      "next_step": "Prove the extraction and reconstruction directions in each calculus under the same two atomic declarations.",
+      "next_step": "For normal operators C055 handles the discarded term; Q056 is the exact selected-argument obligation.",
       "depends_on": [
         "C054",
         "Q052"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/OneUseSpine.lean",
-        "formal/FrontierResearch/Lowering/FixedOperator.lean"
+        "formal/FrontierResearch/Lowering/Splice.lean",
+        "formal/FrontierResearch/Lowering/SpliceFirst.lean",
+        "formal/FrontierResearch/Lowering/SpliceOmega.lean",
+        "formal/FrontierResearch/Lowering/SelectedBranch.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "Q054",
+      "title": "Can a normal term keep fixed atomic assumptions when lowered at some result type?",
+      "status": "resolved",
+      "path": "research/questions/Q054.md",
+      "owner": "",
+      "next_step": "C055 gives an exact syntactic test and constructs the target typing.",
+      "depends_on": [
+        "Q053",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/AtomicNormal.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "C055",
+      "title": "Normal terms keep fixed atomic assumptions at some F\u2081 result type",
+      "status": "established",
+      "path": "research/claims/C055.md",
+      "owner": "",
+      "next_step": "Use this for the discarded argument in C056.",
+      "depends_on": [
+        "Q054",
+        "C054"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/AtomicNormal.lean",
+        "formal/FrontierResearch/Lowering/NormalSpine.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "Exact typing of a saturated projection use splits into two open judgments",
+      "status": "established",
+      "path": "research/claims/C056.md",
+      "owner": "",
+      "next_step": "Q056 asks for exact retyping of the non-erasing selected application.",
+      "depends_on": [
+        "Q053",
+        "C055"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Splice.lean",
+        "formal/FrontierResearch/Lowering/SpliceFirst.lean",
+        "formal/FrontierResearch/Lowering/SpliceOmega.lean",
+        "formal/FrontierResearch/Lowering/SelectedBranch.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "Q055",
+      "title": "Does one unused binder make a single projection call as hard as full collapse?",
+      "status": "resolved",
+      "path": "research/questions/Q055.md",
+      "owner": "",
+      "next_step": "C057 proves the equivalence with a single trailing argument.",
+      "depends_on": [
+        "C053",
+        "Q053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OneUnusedSplice.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "One unused binder and one outer projection call give a fixed test for full collapse",
+      "status": "established",
+      "path": "research/claims/C057.md",
+      "owner": "",
+      "next_step": "Keep every binder used in the contrasting test Q056.",
+      "depends_on": [
+        "Q055",
+        "C053",
+        "C056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OneUnusedSplice.lean",
+        "formal/FrontierResearch/Lowering/ProjectionGuard.lean",
+        "formal/FrontierResearch/Lowering/FixedResultReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "Q056",
+      "title": "Does a non-erasing selected redex keep its exact atomic result?",
+      "status": "open",
+      "path": "research/questions/Q056.md",
+      "owner": "",
+      "next_step": "Q058 tests a parameter used once. The compound self-application in C059 requires a polymorphic declaration.",
+      "depends_on": [
+        "Q052",
+        "C056",
+        "C057"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SelectedBranch.lean",
+        "formal/FrontierResearch/Lowering/RelevantSupport.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C058",
+      "title": "Non-erasing reduction preserves free variables and cannot decrease their counts",
+      "status": "established",
+      "path": "research/claims/C058.md",
+      "owner": "",
+      "next_step": "Use the unique original occurrence of x in Q056; the Lean normalization consequence takes an explicit reduction.",
+      "depends_on": [
+        "Q056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/RelevantSupport.lean",
+        "formal/FrontierResearch/Lowering/SelectedBranch.lean",
+        "formal/FrontierResearch/Lowering/SpliceOmega.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "Q057",
+      "title": "Can exact retyping be proved for every list of trailing atomic variables?",
+      "status": "resolved",
+      "path": "research/questions/Q057.md",
+      "owner": "",
+      "next_step": "C059 constructs the simply typed derivation, which lifts back to the outer operator.",
+      "depends_on": [
+        "Q056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/VariableSpine.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "A normal head applied to arbitrary atomic variables lowers at its exact result",
+      "status": "established",
+      "path": "research/claims/C059.md",
+      "owner": "",
+      "next_step": "At least one compound trailing operand is needed in a remaining Q056 counterexample.",
+      "depends_on": [
+        "Q057",
+        "C056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/VariableSpine.lean",
+        "formal/FrontierResearch/Lowering/SelectedBranch.lean",
+        "formal/FrontierResearch/Lowering/SpliceOmega.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-projection-splicing.md"
+      ]
+    },
+    {
+      "id": "Q058",
+      "title": "Can a single-use beta contraction be reversed at the same simple type?",
+      "status": "open",
+      "path": "research/questions/Q058.md",
+      "owner": "",
+      "next_step": "Recover the declaration from the one occurrence, including under a lambda; extend to finite paths.",
+      "depends_on": [
+        "Q056",
+        "C059"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/VariableSpine.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q059",
+      "title": "Do linearly bound terms lower at their exact ordinary result?",
+      "status": "open",
+      "path": "research/questions/Q059.md",
+      "owner": "",
+      "next_step": "Construct the finite single-use reduction and apply Q058 backwards.",
+      "depends_on": [
+        "Q058",
+        "C052",
+        "C058"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NormalProducer.lean"
       ],
       "reviews": []
     }
