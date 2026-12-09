@@ -6,6 +6,7 @@ import FrontierResearch.Lowering.Finite
 import FrontierResearch.Lowering.FiniteInstances
 import FrontierResearch.Lowering.Interfaces
 import FrontierResearch.Lowering.Representability
+import FrontierResearch.Lowering.ProducersReadback
 
 /-!
 # TLCA Problem 12 formal lane

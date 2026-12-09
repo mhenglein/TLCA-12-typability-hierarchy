@@ -73,14 +73,17 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Test producer and consumer together under live term assumptions in Q017.",
+      "next_step": "Derive or refute a source-only condition for compatible annotations at raw term rules in Q021.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
         "research/claims/C004.md",
         "research/claims/C005.md",
         "research/claims/C006.md",
-        "research/claims/C007.md"
+        "research/claims/C007.md",
+        "research/claims/C012.md",
+        "research/claims/C013.md",
+        "research/claims/C015.md"
       ],
       "reviews": []
     },
@@ -203,12 +206,15 @@
       "title": "Lower the finitely observed uses of one order-two constructor",
       "status": "active",
       "path": "research/approaches/A003.md",
-      "owner": "Formal worker and integrator",
-      "next_step": "Verify slot coherence and an actual higher-order instantiation.",
+      "owner": "Research integrator",
+      "next_step": "Test source-only compatibility across raw typing rules in Q021.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
+      "evidence": [
+        "research/questions/Q004.md",
+        "research/questions/Q021.md"
+      ],
       "reviews": []
     },
     {
@@ -358,7 +364,7 @@
       "status": "resolved",
       "path": "research/questions/Q014.md",
       "owner": "",
-      "next_step": "Continue with scheme production under live assumptions in Q017.",
+      "next_step": "Use both finite observations as a compatibility control for Q021.",
       "depends_on": [
         "C006",
         "C007"
@@ -376,7 +382,7 @@
       "status": "resolved",
       "path": "research/questions/Q015.md",
       "owner": "",
-      "next_step": "Apply the finite test to high instances and study same-term retyping when it fails.",
+      "next_step": "Apply the changed-type example C013 when testing reconstructions.",
       "depends_on": [
         "Q004"
       ],
@@ -412,7 +418,7 @@
       "status": "resolved",
       "path": "research/questions/Q016.md",
       "owner": "",
-      "next_step": "Extend first-class use to a producer under live assumptions in Q017.",
+      "next_step": "Use C012 and C013 for introduction under live assumptions.",
       "depends_on": [
         "C006"
       ],
@@ -429,7 +435,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "Track the introduction of new schemes under live assumptions in Q017.",
+      "next_step": "Compare the locally bound observation with the closed-input scope of C015.",
       "depends_on": [
         "Q016",
         "C006",
@@ -449,7 +455,7 @@
       "status": "established",
       "path": "research/claims/C008.md",
       "owner": "",
-      "next_step": "Construct a fresh shared scheme under live assumptions in Q017.",
+      "next_step": "Use the distinct two-column declarations as a control for Q021.",
       "depends_on": [
         "Q014",
         "C006",
@@ -468,7 +474,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "Use the finite elimination rule when tracking new producers in Q017.",
+      "next_step": "Use C013 when a component needs a changed target type.",
       "depends_on": [
         "C008",
         "C009"
@@ -483,16 +489,173 @@
     {
       "id": "Q017",
       "title": "Can a client create a fresh high scheme under live assumptions and then use it?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q017.md",
       "owner": "",
-      "next_step": "Test a producer that depends on a live assumption before it generalizes.",
+      "next_step": "Use the rule to test source-derived annotations in Q021.",
       "depends_on": [
         "C008",
         "C010",
         "C011"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Producers.lean",
+        "formal/FrontierResearch/Lowering/ProducersExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
+    },
+    {
+      "id": "Q018",
+      "title": "Does full F₁ consistency rule out the independently quantified producer?",
+      "status": "resolved",
+      "path": "research/questions/Q018.md",
+      "owner": "",
+      "next_step": "Check any proposed producer at the required target type.",
+      "depends_on": [
+        "C008",
+        "C011"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Inhabitation.lean",
+        "formal/FrontierResearch/Lowering/ProducersReadback.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
+    },
+    {
+      "id": "Q019",
+      "title": "Can an interacting program consume an output with no convertible F₁ type?",
+      "status": "resolved",
+      "path": "research/questions/Q019.md",
+      "owner": "",
+      "next_step": "Use the witness to test future source-derived lowerings.",
+      "depends_on": [
+        "C009",
+        "Q017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProducersExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
+    },
+    {
+      "id": "Q020",
+      "title": "Can a source type supply its own observation table and instance outputs?",
+      "status": "resolved",
+      "path": "research/questions/Q020.md",
+      "owner": "",
+      "next_step": "Test compatibility of separately recovered codes in Q021.",
+      "depends_on": [
+        "Q017",
+        "Q019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProducersReadback.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
+    },
+    {
+      "id": "C012",
+      "title": "Nested finite schemes can be introduced and used under live assumptions",
+      "status": "supported",
+      "path": "research/claims/C012.md",
+      "owner": "",
+      "next_step": "Find source-side conditions producing these annotations for Q021.",
+      "depends_on": [
+        "Q017",
+        "C004",
+        "C008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProducersSyntax.lean",
+        "formal/FrontierResearch/Lowering/Producers.lean",
+        "formal/FrontierResearch/Lowering/ProducersExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
+    },
+    {
+      "id": "C013",
+      "title": "A computed scheme with a nonrepresentable output can be consumed by a closed program",
+      "status": "supported",
+      "path": "research/claims/C013.md",
+      "owner": "",
+      "next_step": "Preserve this example in any replacement for the structural output rule.",
+      "depends_on": [
+        "Q019",
+        "C012",
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProducersExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
+    },
+    {
+      "id": "C014",
+      "title": "Splitting convertible observations can require an uninhabited F₁ declaration",
+      "status": "supported",
+      "path": "research/claims/C014.md",
+      "owner": "",
+      "next_step": "Test sharing proposals against both the impossible and merged declarations.",
+      "depends_on": [
+        "Q018",
+        "C008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Inhabitation.lean",
+        "formal/FrontierResearch/Lowering/ProducersReadback.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "Finite source observations and result annotations can be recovered with conversion guarantees",
+      "status": "supported",
+      "path": "research/claims/C015.md",
+      "owner": "",
+      "next_step": "Compare recovered types across elimination of a raw source universal in Q021.",
+      "depends_on": [
+        "Q020",
+        "C012",
+        "C013",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProducersReadback.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
+    },
+    {
+      "id": "Q021",
+      "title": "Can a raw source derivation supply compatible annotations at every term rule?",
+      "status": "open",
+      "path": "research/questions/Q021.md",
+      "owner": "",
+      "next_step": "Test source instantiation where the premise and result both recover.",
+      "depends_on": [
+        "C012",
+        "C013",
+        "C014",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProducersReadback.lean"
+      ],
       "reviews": []
     }
   ]

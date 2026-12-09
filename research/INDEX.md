@@ -15,8 +15,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Recover the missing primary texts for the prior-proof audit and restricted lowering theorem.
 
 - [A003: Lower the finitely observed uses of one order-two constructor](../research/approaches/A003.md) (active)
-  - Owner: Formal worker and integrator
-  - Next: Verify slot coherence and an actual higher-order instantiation.
+  - Owner: Research integrator
+  - Next: Test source-only compatibility across raw typing rules in Q021.
 
 ## Claims
 
@@ -50,7 +50,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C008: One shared finite declaration supports independently chosen internal instances](../research/claims/C008.md) (established)
   - Owner: unassigned
-  - Next: Construct a fresh shared scheme under live assumptions in Q017.
+  - Next: Use the distinct two-column declarations as a control for Q021.
 
 - [C009: A component has a convertible F₁ representative exactly when its normal form kind-checks](../research/claims/C009.md) (established)
   - Owner: unassigned
@@ -58,11 +58,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Shared schemes can be passed, returned and instantiated at a locally bound observation](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: Track the introduction of new schemes under live assumptions in Q017.
+  - Next: Compare the locally bound observation with the closed-input scope of C015.
 
 - [C011: An arbitrary high function can instantiate a finite scheme whenever its outputs have first-order representatives](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: Use the finite elimination rule when tracking new producers in Q017.
+  - Next: Use C013 when a component needs a changed target type.
+
+- [C012: Nested finite schemes can be introduced and used under live assumptions](../research/claims/C012.md) (supported)
+  - Owner: unassigned
+  - Next: Find source-side conditions producing these annotations for Q021.
+
+- [C013: A computed scheme with a nonrepresentable output can be consumed by a closed program](../research/claims/C013.md) (supported)
+  - Owner: unassigned
+  - Next: Preserve this example in any replacement for the structural output rule.
+
+- [C014: Splitting convertible observations can require an uninhabited F₁ declaration](../research/claims/C014.md) (supported)
+  - Owner: unassigned
+  - Next: Test sharing proposals against both the impossible and merged declarations.
+
+- [C015: Finite source observations and result annotations can be recovered with conversion guarantees](../research/claims/C015.md) (supported)
+  - Owner: unassigned
+  - Next: Compare recovered types across elimination of a raw source universal in Q021.
 
 ## Experiments
 
@@ -80,7 +96,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Test producer and consumer together under live term assumptions in Q017.
+  - Next: Derive or refute a source-only condition for compatible annotations at raw term rules in Q021.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -120,16 +136,32 @@ No records yet.
 
 - [Q014: Can a shared high declaration support several observed arguments?](../research/questions/Q014.md) (resolved)
   - Owner: unassigned
-  - Next: Continue with scheme production under live assumptions in Q017.
+  - Next: Use both finite observations as a compatibility control for Q021.
 
 - [Q015: Which Fω components have convertible F₁ representatives?](../research/questions/Q015.md) (resolved)
   - Owner: unassigned
-  - Next: Apply the finite test to high instances and study same-term retyping when it fails.
+  - Next: Apply the changed-type example C013 when testing reconstructions.
 
 - [Q016: Can a quantified declaration be passed whole and instantiated in the same term?](../research/questions/Q016.md) (resolved)
   - Owner: unassigned
-  - Next: Extend first-class use to a producer under live assumptions in Q017.
+  - Next: Use C012 and C013 for introduction under live assumptions.
 
-- [Q017: Can a client create a fresh high scheme under live assumptions and then use it?](../research/questions/Q017.md) (open)
+- [Q017: Can a client create a fresh high scheme under live assumptions and then use it?](../research/questions/Q017.md) (resolved)
   - Owner: unassigned
-  - Next: Test a producer that depends on a live assumption before it generalizes.
+  - Next: Use the rule to test source-derived annotations in Q021.
+
+- [Q018: Does full F₁ consistency rule out the independently quantified producer?](../research/questions/Q018.md) (resolved)
+  - Owner: unassigned
+  - Next: Check any proposed producer at the required target type.
+
+- [Q019: Can an interacting program consume an output with no convertible F₁ type?](../research/questions/Q019.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the witness to test future source-derived lowerings.
+
+- [Q020: Can a source type supply its own observation table and instance outputs?](../research/questions/Q020.md) (resolved)
+  - Owner: unassigned
+  - Next: Test compatibility of separately recovered codes in Q021.
+
+- [Q021: Can a raw source derivation supply compatible annotations at every term rule?](../research/questions/Q021.md) (open)
+  - Owner: unassigned
+  - Next: Test source instantiation where the premise and result both recover.
