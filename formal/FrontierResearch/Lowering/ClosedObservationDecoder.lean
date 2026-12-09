@@ -75,4 +75,19 @@ theorem no_transfer_between_controls :
   have different : U ≠ kestrelTy := by decide
   exact different (hu.symm.trans hk)
 
+/-- A fixed closed test loses injectivity as soon as closed polymorphic
+constants are admitted: the identity and the constant U agree exactly at U. -/
+theorem fixed_test_collision :
+    F1.HasKind [] idInput Finite.unaryKind ∧ F1.HasKind [] (.abs .star Rigid.unitTy) Finite.unaryKind ∧
+    Conv (.app idInput Rigid.unitTy) (.app (.abs .star Rigid.unitTy) Rigid.unitTy) ∧
+    ¬ Conv idInput (.abs .star Rigid.unitTy) := by
+  refine ⟨.abs (.var rfl), .abs (.all (.arr (.var rfl) (.var rfl))),
+    (id_beta U).trans (show Conv (.app constU U) U from .beta).sym, ?_⟩
+  intro bad
+  obtain ⟨z,l,r⟩ := ConversionCore.convJoin bad
+  have hl := ConversionNormal.normalStarEq ((ConversionKeys.isNormal_iff idInput).mp rfl) l
+  have hr := ConversionNormal.normalStarEq ((ConversionKeys.isNormal_iff constU).mp rfl) r
+  have different : idInput ≠ constU := by decide
+  exact different (hl.symm.trans hr)
+
 end FrontierResearch.Lowering.ClosedObservationDecoder
