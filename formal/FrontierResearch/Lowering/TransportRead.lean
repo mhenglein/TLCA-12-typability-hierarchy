@@ -100,11 +100,13 @@ theorem impossible_interface :
     HasType [] [] Term.identity (.arr TransportBoundary.domain TransportBoundary.range) ∧
     (∀ m, ¬ F1.HasType [] [] m (translate reader (proper TransportBoundary.trace.typing))) ∧
     F1.HasType [] [] Term.identity (.arr TransportBoundary.targetRange TransportBoundary.targetRange) := by
-  let z := FiniteReadMulti.twoSpec Conversion.identity (.abs .star Rigid.unitTy) Conversion.identity_kind
-    (F1.HasKind.abs (F1.HasKind.all (.arr (.var rfl) (.var rfl))))
-  have hit : reader.read TransportBoundary.range = some z := by rfl
-  have fail := TransportBoundary.no_translated_inhabitant reader (by rfl) hit (by rfl)
-  exact ⟨fail.1, fail.2, TransportBoundary.retype_domain⟩
+  have read : (reader.read TransportBoundary.range).map Spec.target = some TransportBoundary.targetRange := rfl
+  cases hit : reader.read TransportBoundary.range with
+  | none => simp [hit] at read
+  | some z =>
+    have eq : z.target = TransportBoundary.targetRange := by simpa [hit] using read
+    have fail := TransportBoundary.no_translated_inhabitant reader (by rfl) hit eq
+    exact ⟨fail.1, fail.2, TransportBoundary.retype_domain⟩
 
 theorem rejects_identity_trace (I : TransportTrace.Introduction) :
     TransportTrace.accepts reader I TransportBoundary.trace = false := by
