@@ -118,4 +118,18 @@ theorem close_independent (oe : Ordinary e) (he : HasKind (List.replicate n .sta
     HasType [] [] m (independent n e) :=
   generalize_slots ((fill_vars oe he) ▸ h)
 
+/-- Open a closed independent scheme at its own fresh proper variables. -/
+theorem open_independent (oe : Ordinary e) (he : HasKind (List.replicate n .star) e .star)
+    (h : HasType [] [] m (independent n e)) : HasType (List.replicate n .star) [] m e := by
+  let vs := fun i : Fin n => Ty.var i.val
+  have lift := PointwiseSource.substitute_types (e := List.replicate n Kind.star) (s := Ty.var)
+    h (fun {_ _} look => by simp at look)
+  simp only [ConversionCore.tyIdentity, List.map_nil] at lift
+  have opened := instantiate_slots (args := List.ofFn vs) (e := e)
+    (by simpa using lift) (by
+      intro v hv
+      obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hv
+      exact HasKind.var (by simp [i.isLt]))
+  exact fill_vars oe he ▸ opened
+
 end FrontierResearch.Lowering.SchemeObservation
