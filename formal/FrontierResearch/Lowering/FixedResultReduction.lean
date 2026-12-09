@@ -1,4 +1,5 @@
 import FrontierResearch.Lowering.ObserverVariable
+import FrontierResearch.Lowering.SubjectReductionSyntax
 
 /-! The whole collapse question reduces to closed one-step expansions of
 the first projection at a single fixed source type. -/
@@ -6,20 +7,8 @@ namespace FrontierResearch.Lowering.FixedResultReduction
 
 open Problem5 Problem5.Omega ObserverVariable
 
-private def renameTerm (r : Nat → Nat) : Term → Term
-  | .var i => .var (r i)
-  | .lam m => .lam (renameTerm (upRen r) m)
-  | .app f u => .app (renameTerm r f) (renameTerm r u)
-
-private def substTerm (s : Nat → Term) : Term → Term
-  | .var i => s i
-  | .lam m => .lam (substTerm (fun | 0 => .var 0 | i+1 => renameTerm Nat.succ (s i)) m)
-  | .app f u => .app (substTerm s f) (substTerm s u)
-
-/-- Contract exactly one beta redex at the root, avoiding capture. -/
-def rootBeta : Term → Option Term
-  | .app (.lam body) arg => some (substTerm (fun | 0 => arg | i+1 => .var i) body)
-  | _ => none
+/-- The same capture-avoiding root contraction used for general subject reduction. -/
+abbrev rootBeta := Subject.rootBeta
 
 /-- The unused argument can contain an arbitrary computation. -/
 def wrap (arg : Term) : Term := .app (.lam K) arg
