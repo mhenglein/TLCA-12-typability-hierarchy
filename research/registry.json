@@ -2016,14 +2016,56 @@
       "status": "open",
       "path": "research/questions/Q052.md",
       "owner": "",
-      "next_step": "Handle a first-class or partly applied input and hidden types in its arguments. Three basic uses have exact F\u2081 typings.",
+      "next_step": "Type the arguments of the unique head occurrence. Their number is unbounded. Q053 tests what can be recovered by supplying K.",
       "depends_on": [
         "C052",
         "C053"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedOperator.lean",
-        "formal/FrontierResearch/Lowering/NormalProducer.lean"
+        "formal/FrontierResearch/Lowering/NormalProducer.lean",
+        "formal/FrontierResearch/Lowering/OneUseSpine.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-one-use-spine.md"
+      ]
+    },
+    {
+      "id": "C054",
+      "title": "A used input heads every normal W\u2192W operator, and a single use can have any arity",
+      "status": "established",
+      "path": "research/claims/C054.md",
+      "owner": "",
+      "next_step": "Test splicing out the selected argument in Q053.",
+      "depends_on": [
+        "Q052",
+        "C052",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OneUseSpine.lean",
+        "formal/FrontierResearch/Lowering/NormalInversion.lean",
+        "formal/FrontierResearch/Lowering/NormalSpine.lean",
+        "formal/FrontierResearch/Lowering/FixedOperator.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-one-use-spine.md"
+      ]
+    },
+    {
+      "id": "Q053",
+      "title": "Does splicing the selected branch characterize saturated one-use operators?",
+      "status": "open",
+      "path": "research/questions/Q053.md",
+      "owner": "",
+      "next_step": "Prove the extraction and reconstruction directions in each calculus under the same two atomic declarations.",
+      "depends_on": [
+        "C054",
+        "Q052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OneUseSpine.lean",
+        "formal/FrontierResearch/Lowering/FixedOperator.lean"
       ],
       "reviews": []
     }

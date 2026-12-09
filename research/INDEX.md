@@ -232,6 +232,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine whether one use of the polymorphic input suffices in Q052, or whether shared uses matter.
 
+- [C054: A used input heads every normal W→W operator, and a single use can have any arity](../research/claims/C054.md) (established)
+  - Owner: unassigned
+  - Next: Test splicing out the selected argument in Q053.
+
 ## Experiments
 
 No records yet.
@@ -440,4 +444,8 @@ No records yet.
 
 - [Q052: Does a single use of W suffice for exact F₁ retyping at W→W?](../research/questions/Q052.md) (open)
   - Owner: unassigned
-  - Next: Handle a first-class or partly applied input and hidden types in its arguments. Three basic uses have exact F₁ typings.
+  - Next: Type the arguments of the unique head occurrence. Their number is unbounded. Q053 tests what can be recovered by supplying K.
+
+- [Q053: Does splicing the selected branch characterize saturated one-use operators?](../research/questions/Q053.md) (open)
+  - Owner: unassigned
+  - Next: Prove the extraction and reconstruction directions in each calculus under the same two atomic declarations.
