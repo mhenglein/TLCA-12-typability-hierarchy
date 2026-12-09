@@ -19,16 +19,16 @@ inductive Generated : Ty → Ty → Prop where
   | arr : Generated a b → Generated c d → Generated (.arr a c) (.arr b d)
   | dup : Generated a b → Generated a (.arr b b)
 
-private theorem normal (h : Ordinary a) : BetaNormal a := by
+theorem normal (h : Ordinary a) : BetaNormal a := by
   induction h with
   | var => exact .var
   | arr _ _ l r => exact .arr l r
 
-private theorem same_normal (ha : BetaNormal a) (hb : BetaNormal b) (eq : Conv a b) : a = b := by
+theorem same_normal (ha : BetaNormal a) (hb : BetaNormal b) (eq : Conv a b) : a = b := by
   obtain ⟨_, l, r⟩ := convJoin eq
   exact (normalStarEq ha l).symm.trans (normalStarEq hb r)
 
-private theorem arrow_parts (ht : Ordinary t) (eq : Conv (.arr a b) t) :
+theorem arrow_parts (ht : Ordinary t) (eq : Conv (.arr a b) t) :
     ∃ x y, t = .arr x y ∧ Ordinary x ∧ Ordinary y ∧ Conv a x ∧ Conv b y := by
   obtain ⟨_, l, r⟩ := convJoin eq
   obtain rfl := normalStarEq (normal ht) r
@@ -37,7 +37,7 @@ private theorem arrow_parts (ht : Ordinary t) (eq : Conv (.arr a b) t) :
   cases ht with
   | arr p q => exact ⟨x, y, rfl, p, q, starToConv left, starToConv right⟩
 
-private theorem all_disjoint (ht : Ordinary t) (eq : Conv (.all k b) t) : False := by
+theorem all_disjoint (ht : Ordinary t) (eq : Conv (.all k b) t) : False := by
   obtain ⟨_, l, r⟩ := convJoin eq
   obtain rfl := normalStarEq (normal ht) r
   obtain ⟨_, root, _⟩ := TraceLowering.star_all l
