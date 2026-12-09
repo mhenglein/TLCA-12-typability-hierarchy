@@ -72,7 +72,7 @@ private theorem invariant_lift (h : Invariant t d g) (k : Kind) :
   refine ⟨?_, ?_⟩
   · obtain ⟨lt,look⟩ := List.getElem?_eq_some_iff.mp h.1
     have w_ren : W.rename Nat.succ = W := by rfl
-    simpa [List.getElem?_map, h.1, w_ren]
+    simp [List.getElem?_map, h.1, w_ren]
   · obtain ⟨a,ht⟩ := h.2
     exact ⟨a.rename Nat.succ, under_kind ht k⟩
 
@@ -126,7 +126,7 @@ private theorem w_kind (d : List Kind) : F1.HasKind d W .star :=
   .all (.all (.arr (.var rfl) (.arr (.var rfl) (.var rfl))))
 
 private theorem sufficiency {s t : Term} {vs : List Term}
-    (sc : Splice.Scoped s t vs)
+    (_sc : Splice.Scoped s t vs)
     (hs : F1.HasType D G (Splice.apps s vs) X)
     (ht : ∃ a, F1.HasType D G t a) :
     F1.HasType [] [] (Splice.operator s t vs) (.arr W W) := by
@@ -286,7 +286,7 @@ private theorem subst_spine (s t : Term) (vs : List Term)
     have map_id : vs.map id = vs := by
       induction vs with
       | nil => rfl
-      | cons v vs ih => simp [ih]
+      | cons v vs ih => simp
     calc
       vs.map (Subject.subst (liftN 2 (Subject.one K))) =
           (vs.map id).map (Subject.subst (liftN 2 (Subject.one K))) := by
@@ -470,7 +470,7 @@ private theorem extract_apps {s : Term} {vs : List Term}
     F1.HasType D G (Splice.apps s vs) X := by
   have opened := open_W h
   obtain ⟨a, b, hx, cdom, ccod⟩ := F1Abstraction.arrow_view opened
-  have hx' := retype_head_wf hx cdom (by simp [ObserverVariable.W, W])
+  have hx' := retype_head_wf hx cdom (by simp)
   have hx'' := F1.HasType.conv hx' ccod
     (.arr y_kind x_kind)
   obtain ⟨a', b', hy, cdom', ccod'⟩ := F1Abstraction.arrow_view hx''
