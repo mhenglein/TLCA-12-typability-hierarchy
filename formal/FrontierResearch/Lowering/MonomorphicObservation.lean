@@ -135,41 +135,17 @@ theorem forallFree_normal_of_conv {t n : Ty} (ht : ForallFree t)
   have eq : z = n := normalStarEq hn r
   exact eq ▸ hz
 
-def ProperOnly (d : List Kind) : Prop :=
-  ∀ {i : Nat} {k : Kind}, d[i]? = some k → k = Kind.star
-
-private theorem properEmpty : ProperOnly [] := by
-  unfold ProperOnly
+private theorem properEmpty : UnaryProbe.ProperOnly [] := by
+  unfold UnaryProbe.ProperOnly
   intro i k h
   simp at h
 
-private theorem properStar : ProperOnly [.star] := by
-  unfold ProperOnly
+private theorem properStar : UnaryProbe.ProperOnly [.star] := by
+  unfold UnaryProbe.ProperOnly
   intro i k h
   cases i with
   | zero => exact (Option.some.inj h).symm
   | succ i => simp at h
-
-theorem normal_function_head (hd : ProperOnly d)
-    (hk : HasKind d t (.arr q k)) (hn : BetaNormal t) :
-    ∃ b, t = .abs q b := by
-  unfold ProperOnly at hd
-  induction t generalizing q k with
-  | var i =>
-      cases hk with
-      | var look => cases hd look
-  | abs _ b _ =>
-      cases hk
-      exact ⟨b, rfl⟩
-  | arr => cases hk
-  | all => cases hk
-  | app f a ih _ =>
-      cases hk with
-      | app hf _ =>
-          cases hn with
-          | app nf _ no =>
-              obtain ⟨b, hit⟩ := ih hf nf
-              exact False.elim (no _ b hit)
 
 theorem normal_arrow_body {b : Ty} (hk : HasKind [.star] b .star)
     (hn : BetaNormal b) (hf : ForallFree b) : ArrowTree b := by
@@ -194,39 +170,20 @@ theorem normal_arrow_body {b : Ty} (hk : HasKind [.star] b .star)
       | app hfun harg =>
           cases hn with
           | app hnf hna no =>
-              obtain ⟨b, hit⟩ := normal_function_head properStar hfun hnf
+              obtain ⟨b, hit⟩ := UnaryProbe.function_head properStar hfun hnf
               exact False.elim (no _ b hit)
-
-theorem star_preserves_kind {a b : Ty} (h : Star a b) (ha : HasKind d a k) :
-    HasKind d b k := by
-  induction h generalizing d k with
-  | refl => exact ha
-  | tail _ step ih => exact LocalKinding.par_kind step (ih ha)
-
-theorem conv_preserves_normal_kind (h : Conv a b) (hb : BetaNormal b)
-    (ha : HasKind d a k) :
-    HasKind d b k := by
-  obtain ⟨z, l, r⟩ := convJoin h
-  have hz := star_preserves_kind l ha
-  have eq : z = b := normalStarEq hb r
-  exact eq ▸ hz
 
 /-- Every closed well-kinded forall-free unary constructor is recognized by the
 normal-form grammar above.  This is the raw-term form of the positive result:
 beta-redexes are allowed in `g`, but its normal form has only `X` and arrows. -/
 theorem forallFree_closed_arrow {g : Ty} (hk : HasKind [] g unary)
     (hf : ForallFree g) : ClosedArrowConstructor g := by
-  have red' : Red unary (g.subst Ty.var) :=
-    fundamental hk (s := Ty.var) (rs := by
-      intro i k h
-      simp at h)
-  have red : Red unary g := by
-    rw [tyIdentity g] at red'
-    exact red'
-  obtain ⟨n, hn, hgn⟩ := redWeak red
-  have hnk : HasKind [] n unary := conv_preserves_normal_kind hgn hn hk
+  let n := (ConversionKeys.key hk).val
+  have hn : BetaNormal n := (ConversionKeys.key hk).property.1
+  have hgn : Conv g n := (ConversionKeys.key hk).property.2
+  have hnk : HasKind [] n unary := LocalKinding.key_kind hk
   have hnf : ForallFree n := forallFree_normal_of_conv hf hn hgn
-  obtain ⟨b, eq⟩ := normal_function_head properEmpty hnk hn
+  obtain ⟨b, eq⟩ := UnaryProbe.function_head properEmpty hnk hn
   have hbkind : HasKind [.star] b .star := by
     rw [eq] at hnk
     cases hnk
@@ -247,24 +204,7 @@ theorem fill_normal {t : Ty} (h : ArrowTree t) : BetaNormal (fill t) := by
 
 theorem fill_injective {t s : Ty} (ht : ArrowTree t) (hs : ArrowTree s)
     (h : fill t = fill s) : t = s := by
-  induction ht generalizing s with
-  | var =>
-      cases hs with
-      | var => rfl
-      | arr hs₁ hs₂ =>
-          change unitInput = Ty.arr (fill _) (fill _) at h
-          simp [unitInput, Rigid.unitTy] at h
-  | arr ht₁ ht₂ ih₁ ih₂ =>
-      cases hs with
-      | var =>
-          change Ty.arr (fill _) (fill _) = unitInput at h
-          simp [unitInput, Rigid.unitTy] at h
-      | arr hs₁ hs₂ =>
-          change Ty.arr (fill _) (fill _) = Ty.arr (fill _) (fill _) at h
-          injection h with h₁ h₂
-          cases ih₁ hs₁ h₁
-          cases ih₂ hs₂ h₂
-          rfl
+  exact Option.some.inj ((read_fill ht).symm.trans ((congrArg read h).trans (read_fill hs)))
 
 theorem fill_conv_reflect {t s : Ty} (ht : ArrowTree t) (hs : ArrowTree s)
     (h : Conv (fill t) (fill s)) : fill t = fill s := by
@@ -311,8 +251,24 @@ theorem closed_arrow_observation_iff {g j : Ty}
   · intro h
     exact Conv.app h .refl
 
-/-! Concrete checks.  The first constructor contains a genuine internal beta
-redex.  The second pair has asymmetric normal arrow bodies. -/
+/-- Source hypotheses alone suffice, including on unreduced constructors. -/
+theorem forallFree_observation_iff (hg : HasKind [] g unary) (hj : HasKind [] j unary)
+    (fg : ForallFree g) (fj : ForallFree j) :
+    Conv (.app g unitInput) (.app j unitInput) ↔ Conv g j :=
+  closed_arrow_observation_iff (forallFree_closed_arrow hg fg) (forallFree_closed_arrow hj fj)
+
+/-- Normalize only the observed proper type and read it. The result is a
+tree for the original constructor, including when that constructor has redexes. -/
+theorem recover_raw (hg : HasKind [] g unary) (fg : ForallFree g) :
+    ∃ t, read (ConversionKeys.key (HasKind.app hg unitInput_kind)).val = some t ∧
+      ArrowTree t ∧ Conv g (.abs .star t) := by
+  obtain ⟨t,tree,_,source⟩ := forallFree_closed_arrow hg fg
+  refine ⟨t,?_,tree,source⟩
+  have ev : Conv (.app g unitInput) (fill t) := (Conv.app source .refl).trans .beta
+  rw [LocalKinding.key_of_normal _ (fill_normal tree) ev]
+  exact read_fill tree
+
+/-! Concrete checks include an internal beta redex and unequal normal arrow trees. -/
 
 def internalRedex : Ty :=
   .abs .star (.app (.abs .star (.var 0)) (.var 0))
