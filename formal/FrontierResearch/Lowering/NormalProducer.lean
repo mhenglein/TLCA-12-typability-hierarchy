@@ -210,4 +210,24 @@ theorem normal_at_W (h : HasType [] [] m ObserverVariable.W) (hn : redexes m = 0
         | zero => rfl
         | succ i => simp at look
 
+/-- At the polymorphic identity type, the only closed beta-normal Fω
+inhabitant is the identity itself. -/
+theorem normal_at_identity (h : HasType [] [] m Rigid.unitTy) (hn : redexes m = 0) :
+    m = Term.identity := by
+  let e := Ty.arr (.var 0) (.var 0)
+  have oe : Ordinary e := .arr .var .var
+  have he : HasKind (List.replicate 1 .star) e .star := .arr (.var rfl) (.var rfl)
+  have opened := SchemeObservation.open_independent oe he h
+  have simple := ordinary hn (by simp [OrdinaryCtx]) (by simp [ProperCtx]) opened oe
+  change Simple _ [] m (.arr (.var 0) (.var 0)) at simple
+  obtain ⟨b,rfl⟩ := need_lambda simple hn (by simp [Atomic])
+  cases simple with
+  | lam _ _ body =>
+    have neutral : Neutral b := neutral_head b hn (by rintro v rfl; cases body)
+    have atoms : Atomic [Ty.var 0] := by simp [Atomic]
+    obtain ⟨i,rfl,look⟩ := variable_head body neutral atoms
+    cases i with
+    | zero => rfl
+    | succ i => simp at look
+
 end FrontierResearch.Lowering.NormalProducer
