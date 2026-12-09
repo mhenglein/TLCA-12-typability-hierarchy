@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Extend the marked-declaration theorem to higher-order values that can be passed or returned in an ordinary polymorphic context.",
+      "next_step": "Recover multi-column schemes at variable and computed high uses.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -646,7 +646,7 @@
       "status": "open",
       "path": "research/questions/Q021.md",
       "owner": "",
-      "next_step": "Retain ordinary applications in Q024 and reconcile separate higher-order binder tables in Q025.",
+      "next_step": "Bridge source-local projection and multi-column synthesis at a neutral high use.",
       "depends_on": [
         "C012",
         "C013",
@@ -760,7 +760,7 @@
       "status": "open",
       "path": "research/questions/Q024.md",
       "owner": "",
-      "next_step": "Extend the marked-declaration theorem to a high value that passes intact through an ordinary client.",
+      "next_step": "Extend raw computed-scheme lowering from a repeated observation to distinct observations.",
       "depends_on": [
         "C017",
         "C016"
@@ -817,7 +817,7 @@
       "status": "open",
       "path": "research/questions/Q025.md",
       "owner": "",
-      "next_step": "Define acyclic demand across two high binders and prove alignment at shared applications.",
+      "next_step": "Recover several distinct observations per binder in an acyclic raw proof.",
       "depends_on": [
         "C018",
         "C012"
@@ -825,6 +825,168 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/GrowingObservations.lean",
         "formal/FrontierResearch/Lowering/TraceLowering.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q026",
+      "title": "Can distinct observations of one binder stay aligned throughout a raw proof?",
+      "status": "open",
+      "path": "research/questions/Q026.md",
+      "owner": "",
+      "next_step": "Transport an intact multi-column scheme through term application and recover compatible lists.",
+      "depends_on": [
+        "Q004",
+        "Q025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LocalColumns.lean",
+        "formal/FrontierResearch/Lowering/LocalResidual.lean",
+        "formal/FrontierResearch/Lowering/LocalShared.lean",
+        "formal/FrontierResearch/Lowering/LocalSharedExample.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q027",
+      "title": "Does projection commute with every ordinary-kind instantiation?",
+      "status": "resolved",
+      "path": "research/questions/Q027.md",
+      "owner": "",
+      "next_step": "Use the first-order theorem at ordinary eliminations throughout a source proof.",
+      "depends_on": [
+        "Q021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LocalSubstitution.lean",
+        "formal/FrontierResearch/Lowering/LocalOrdinary.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q028",
+      "title": "Can introduction followed by high instantiation be removed from the source proof?",
+      "status": "resolved",
+      "path": "research/questions/Q028.md",
+      "owner": "",
+      "next_step": "Apply the rewrite before analyzing eliminations at variables or computed values.",
+      "depends_on": [
+        "Q021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LocalCuts.lean",
+        "formal/FrontierResearch/Lowering/LocalResidual.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C021",
+      "title": "A source proof can choose a replacement at each instantiation",
+      "status": "supported",
+      "path": "research/claims/C021.md",
+      "owner": "",
+      "next_step": "Extend the one-variable test to several observed inputs.",
+      "depends_on": [
+        "Q025",
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LocalProjection.lean",
+        "formal/FrontierResearch/Lowering/LocalMatch.lean",
+        "formal/FrontierResearch/Lowering/LocalTrace.lean",
+        "formal/FrontierResearch/Lowering/LocalClasses.lean",
+        "formal/FrontierResearch/Lowering/LocalGrowth.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C022",
+      "title": "Every first-order instantiation commutes with projection up to conversion",
+      "status": "supported",
+      "path": "research/claims/C022.md",
+      "owner": "",
+      "next_step": "Focus high-order analysis on the remaining eliminations.",
+      "depends_on": [
+        "Q027",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LocalSubstitution.lean",
+        "formal/FrontierResearch/Lowering/LocalOrdinary.lean",
+        "formal/FrontierResearch/Lowering/LocalOrdinaryExample.lean",
+        "formal/FrontierResearch/Lowering/LocalReduction.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C023",
+      "title": "Independent columns can specialize outputs with no first-order representative",
+      "status": "supported",
+      "path": "research/claims/C023.md",
+      "owner": "",
+      "next_step": "Recover the required multi-column scheme from a raw derivation.",
+      "depends_on": [
+        "Q026",
+        "C007",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LocalColumns.lean",
+        "formal/FrontierResearch/Lowering/LocalColumnsExample.lean",
+        "formal/FrontierResearch/Lowering/LocalConflict.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C024",
+      "title": "A higher-order introduction followed by elimination can be removed",
+      "status": "supported",
+      "path": "research/claims/C024.md",
+      "owner": "",
+      "next_step": "Handle high eliminations whose subject is a variable or a computed scheme.",
+      "depends_on": [
+        "Q028",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LocalCuts.lean",
+        "formal/FrontierResearch/Lowering/LocalCutsExample.lean",
+        "formal/FrontierResearch/Lowering/LocalResidual.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C025",
+      "title": "A computed higher-order scheme can be carried through ordinary polymorphic code",
+      "status": "supported",
+      "path": "research/claims/C025.md",
+      "owner": "",
+      "next_step": "Handle a transported scheme with different output rows.",
+      "depends_on": [
+        "Q024",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CarriedSchemes.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C026",
+      "title": "A shared declaration can use different finite outputs at each lookup",
+      "status": "supported",
+      "path": "research/claims/C026.md",
+      "owner": "",
+      "next_step": "Track an intact multi-column scheme across an ordinary function call.",
+      "depends_on": [
+        "Q026",
+        "C023",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LocalShared.lean",
+        "formal/FrontierResearch/Lowering/LocalSharedExample.lean"
       ],
       "reviews": []
     }

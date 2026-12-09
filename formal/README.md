@@ -70,3 +70,15 @@ The [F₁ soundness proof](FrontierResearch/Lowering/Inhabitation.lean) covers e
 | See why a single table per kind cannot cover every proof of a typable term. | [`no_shared_table`, `local_tables`](FrontierResearch/Lowering/GrowingObservations.lean) |
 | See an ordinary locally bound type argument survive in the target. | [`leaf_outside`, `rejected`, `target`](FrontierResearch/Lowering/OpenFirstOrder.lean) |
 | Retain arbitrary ordinary constructor applications around one marked higher-order declaration. | [`component_from_endpoint`, `lower`, `close_typable`](FrontierResearch/Lowering/OrdinaryClient.lean) · [Two distinct uses of one declaration](FrontierResearch/Lowering/OrdinaryClientExamples.lean) |
+
+## Local lowering
+
+| Mathematical question | Lean entry point |
+|---|---|
+| Does a raw proof passing the local test type the same term in F₁? | [`LocalTrace.lower` and `typable`](FrontierResearch/Lowering/LocalTrace.lean) |
+| Which instantiations always pass? | [`LocalOrdinary.first_project_inst`](FrontierResearch/Lowering/LocalOrdinary.lean) and [`LocalClasses.uniform_step`](FrontierResearch/Lowering/LocalClasses.lean) |
+| Can we eliminate a high introduction followed by instantiation? | [`LocalCuts.remove_cuts` and `lower_ready`](FrontierResearch/Lowering/LocalCuts.lean) |
+| When do independent columns give the exact projected result? | [`LocalColumns.projected_instance`, `eliminate` and `specialize`](FrontierResearch/Lowering/LocalColumns.lean) |
+| What still resists automatic reconstruction? | [`LocalResidual.closed_outside_class` and `two_column_lookup`](FrontierResearch/Lowering/LocalResidual.lean) |
+| How can one shared declaration serve different high instances across a raw proof? | [`LocalShared.lower` and `close_one`](FrontierResearch/Lowering/LocalShared.lean) · [Closed self-application](FrontierResearch/Lowering/LocalSharedExample.lean) |
+| What exactly remains of TLCA #12? | [`typable_iff_ordinary_proof` and `collapse_iff`](FrontierResearch/Lowering/LocalReduction.lean) |

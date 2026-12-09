@@ -17,10 +17,12 @@ For proof work, start with the [literature guide](literature.md). Its sections m
 | PISTONE15 | [Pistone, *On Proofs and Types in Second Order Logic*](https://perso.ens-lyon.fr/paolo.pistone/thesis.pdf) ([repository record](https://arcadia.sba.uniroma3.it/handle/2307/5024)) | Open 2015 doctoral thesis. Chapter 2, §2.4.1, pages 51–54 and the bibliography were inspected. It uses Urzyczyn 1997 and Małecki 1997 as background for Fomega; it does not repair or settle TLCA12. |
 | REMY25 | [Rémy, *Type systems for programming languages*](https://pauillac.inria.fr/~remy/mpri/cours-fomega.pdf) | Open version dated 17 December 2025. Chapter 7, §7.4.1, printed page 133, gives an explicit rank/index crosswalk: base kind rank 1, F¹ = System F, and alternate conventions may shift the index. It is a convention guide, not a collapse result. |
 | Q010 | [Pinned #5 Lean artifact](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/512e7fe7ff105e71fcb361ee328d7f988ece6deb/formal/Problem5/Work/Q010.lean) | Commit-pinned positive control. Q010 checks the numeral-family derivation for `(m-bar n-bar) K` for all natural `m,n`; its displayed Fomega proof uses constructor kinds `star` and `star -> star`. It does not prove TLCA12. |
+| MAL93 | [Małecki, restricted System F](https://www.persee.fr/doc/cras_0764-4442_1993_num_316_11_57180) | Page 1111 gives the grammar for F′. The paper addresses second-order typability. |
 
 ## Historical correspondence inspected
 
 - [Urzyczyn, Typability in F-omega, 29 September 1991](https://www.seas.upenn.edu/~sweirich/types/archive/1991/msg00054.html) records the rank-1 typing of 22K and says that no level-separating example was known then.
+- URZ92mail identifies the Boston `fomega-short` draft about undecidability. [Urzyczyn, July 1992](https://www.engineering.upenn.edu/~sweirich/types/archive/1992/msg00095.html)
 - KUC93 gives the index convention used in the 1993 correspondence. Kucan calls ordinary System F “F₂” and asks about separation above F₃. [Kucan, 5 February 1993](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00021.html)
 - RDR93 reports a procedure that lowers some derivations to F₃ while preserving the raw term. The letter omits the occurrence restrictions. [Ronchi Della Rocca, 10 February 1993](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00026.html)
 

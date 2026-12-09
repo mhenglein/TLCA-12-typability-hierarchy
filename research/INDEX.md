@@ -100,6 +100,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Allow a computed or passed high scheme at the marked uses.
 
+- [C021: A source proof can choose a replacement at each instantiation](../research/claims/C021.md) (supported)
+  - Owner: unassigned
+  - Next: Extend the one-variable test to several observed inputs.
+
+- [C022: Every first-order instantiation commutes with projection up to conversion](../research/claims/C022.md) (supported)
+  - Owner: unassigned
+  - Next: Focus high-order analysis on the remaining eliminations.
+
+- [C023: Independent columns can specialize outputs with no first-order representative](../research/claims/C023.md) (supported)
+  - Owner: unassigned
+  - Next: Recover the required multi-column scheme from a raw derivation.
+
+- [C024: A higher-order introduction followed by elimination can be removed](../research/claims/C024.md) (supported)
+  - Owner: unassigned
+  - Next: Handle high eliminations whose subject is a variable or a computed scheme.
+
+- [C025: A computed higher-order scheme can be carried through ordinary polymorphic code](../research/claims/C025.md) (supported)
+  - Owner: unassigned
+  - Next: Handle a transported scheme with different output rows.
+
+- [C026: A shared declaration can use different finite outputs at each lookup](../research/claims/C026.md) (supported)
+  - Owner: unassigned
+  - Next: Track an intact multi-column scheme across an ordinary function call.
+
 ## Experiments
 
 No records yet.
@@ -116,7 +140,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Extend the marked-declaration theorem to higher-order values that can be passed or returned in an ordinary polymorphic context.
+  - Next: Recover multi-column schemes at variable and computed high uses.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -184,7 +208,7 @@ No records yet.
 
 - [Q021: Can a raw source derivation supply compatible annotations at every term rule?](../research/questions/Q021.md) (open)
   - Owner: unassigned
-  - Next: Retain ordinary applications in Q024 and reconcile separate higher-order binder tables in Q025.
+  - Next: Bridge source-local projection and multi-column synthesis at a neutral high use.
 
 - [Q022: Can a source-only shape test lower every rule of a raw Fω typing proof?](../research/questions/Q022.md) (resolved)
   - Owner: unassigned
@@ -196,8 +220,20 @@ No records yet.
 
 - [Q024: Can specialization preserve ordinary constructor applications to bound types?](../research/questions/Q024.md) (open)
   - Owner: unassigned
-  - Next: Extend the marked-declaration theorem to a high value that passes intact through an ordinary client.
+  - Next: Extend raw computed-scheme lowering from a repeated observation to distinct observations.
 
 - [Q025: Can distinct high binders use different finite tables throughout a raw proof?](../research/questions/Q025.md) (open)
   - Owner: unassigned
-  - Next: Define acyclic demand across two high binders and prove alignment at shared applications.
+  - Next: Recover several distinct observations per binder in an acyclic raw proof.
+
+- [Q026: Can distinct observations of one binder stay aligned throughout a raw proof?](../research/questions/Q026.md) (open)
+  - Owner: unassigned
+  - Next: Transport an intact multi-column scheme through term application and recover compatible lists.
+
+- [Q027: Does projection commute with every ordinary-kind instantiation?](../research/questions/Q027.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the first-order theorem at ordinary eliminations throughout a source proof.
+
+- [Q028: Can introduction followed by high instantiation be removed from the source proof?](../research/questions/Q028.md) (resolved)
+  - Owner: unassigned
+  - Next: Apply the rewrite before analyzing eliminations at variables or computed values.
