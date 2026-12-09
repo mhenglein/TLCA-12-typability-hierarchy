@@ -333,6 +333,16 @@ theorem exactNonErasing_iff_identityHeadAt :
       exact all hs hsScope hsNon (identityTest_source source)
     exact (identityTest_first_iff).1 htest
 
+theorem q056ExactAt_iff_identityHeadAt :
+    Q056ExactAt ↔ IdentityHeadAt := by
+  constructor
+  · exact q056ExactAt_implies_identityHeadAt
+  · intro all s vs nonempty normalHead normalArgs scopeHead scopeArgs non source
+    have scope : freeWidth (Splice.apps s vs) ≤ 2 := by
+      have raw := SingleRedex.source_scope source
+      simpa [Splice.G] using raw
+    exact (exactNonErasing_iff_identityHeadAt.mpr all) scope non source
+
 /-! A concrete closed, non-erasing control.  The selected head is
 `λz.z x`; after the fixed identity argument it returns `x`.  The discarded
 normal term `λk.k x y` mentions both outer variables, so all binders in the
