@@ -23,7 +23,7 @@ private theorem rename_conv (h : Conv a b) (depth : Nat) :
   | zero => exact h
   | succ _ ih => exact ConversionNormal.convRename ih Nat.succ
 
-private theorem source_convert (e : Finite.SlotExpr slots)
+theorem source_convert (e : Finite.SlotExpr slots)
     (hg : ∀ i, HasKind [] (slots.get i) Finite.unaryKind)
     (eq : ∀ i, Conv (.app f (slots.get i)) (values i.val)) (d : Nat) :
     Conv ((e.omega slots d).subst (liftSubN d (oneSub f))) (fill values d e) := by
