@@ -1,0 +1,142 @@
+import FrontierResearch.Lowering.FixedResultReduction
+
+/-! A single syntactic beta redex can encode any raw subject. Place the
+polymorphic identity before each application, using one shared variable. -/
+namespace FrontierResearch.Lowering.SingleRedex
+
+open Problem5 Problem5.Omega Subject FixedResultReduction
+
+private def rootWeight : Term → Nat
+  | .lam _ => 1
+  | _ => 0
+
+/-- Count every syntactic beta-redex, including beneath lambdas and in arguments. -/
+def redexes : Term → Nat
+  | .var _ => 0
+  | .lam m => redexes m
+  | .app f u => rootWeight f + redexes f + redexes u
+
+/-- The ambient context length required by the raw de Bruijn term. -/
+def freeWidth : Term → Nat
+  | .var i => i+1
+  | .lam m => freeWidth m - 1
+  | .app f u => max (freeWidth f) (freeWidth u)
+
+private def bottom : Ty := .all .star (.var 0)
+private theorem bottom_kind : F1.HasKind [] bottom .star := .all (.var rfl)
+
+private theorem normal_at (m : Term) (norm : redexes m = 0) {n : Nat} (scope : freeWidth m ≤ n) :
+    (∃ a, F1.HasType [] (List.replicate n bottom) m a) ∧
+    (rootWeight m = 0 → ∀ a, F1.HasKind [] a .star →
+      F1.HasType [] (List.replicate n bottom) m a) := by
+  induction m generalizing n with
+  | var i =>
+    have hi : i < n := by change i + 1 ≤ n at scope; omega
+    have look : (List.replicate n bottom)[i]? = some bottom := by simp [hi]
+    have ht := F1.HasType.var look bottom_kind
+    exact ⟨⟨bottom, ht⟩, fun _ _ hk => .inst ht hk⟩
+  | lam m ih =>
+    have next : freeWidth m ≤ n+1 := by simp [freeWidth] at scope; omega
+    obtain ⟨a, h⟩ := (ih norm next).1
+    exact ⟨⟨.arr bottom a, F1.HasType.lam bottom_kind h⟩, fun bad => by cases bad⟩
+  | app f u ihf ihu =>
+    have parts := Nat.max_le.mp scope
+    change rootWeight f + redexes f + redexes u = 0 at norm
+    have fn := (ihf (by omega) parts.1).2 (by omega)
+    obtain ⟨a, arg⟩ := (ihu (by omega) parts.2).1
+    have build (b : Ty) (hb : F1.HasKind [] b .star) :
+        F1.HasType [] (List.replicate n bottom) (.app f u) b :=
+      .app (fn (.arr a b) (.arr (F1.Boundary.typing_is_proper arg) hb)) arg
+    exact ⟨⟨_, build bottom bottom_kind⟩, fun _ => build⟩
+
+/-- Every beta-normal raw term, open or closed, admits an F₁ typing.
+All initial assumptions are the single System F type ∀X.X. -/
+theorem normal_typable (norm : redexes m = 0) : F1.Typable m := by
+  obtain ⟨a, h⟩ := (normal_at m norm (Nat.le_refl _)).1
+  refine ⟨[], _, a, trivial, ?_, h⟩
+  intro t mem
+  have eq : t = bottom := (List.mem_replicate.mp mem).2
+  exact eq ▸ bottom_kind
+
+/-- The guard index r stays free in the body. The renaming accounts for
+the extra variable while descending through term binders. -/
+def guard (r : Nat) (ren : Nat → Nat) : Term → Term
+  | .var i => .var (ren i)
+  | .lam b => .lam (guard (r+1) (upRen ren) b)
+  | .app f u => .app (.app (.var r) (guard r ren f)) (guard r ren u)
+
+def single (m : Term) : Term := .app (.lam (guard 0 Nat.succ m)) Term.identity
+
+theorem guard_normal (m : Term) (r : Nat) (ren : Nat → Nat) :
+    redexes (guard r ren m) = 0 := by
+  induction m generalizing r ren with
+  | var => rfl
+  | lam b ih => exact ih _ _
+  | app f u ihf ihu => simp [guard, redexes, rootWeight, ihf, ihu]
+
+theorem exactly_one (m : Term) : redexes (single m) = 1 := by
+  simp [single, redexes, rootWeight, Term.identity, guard_normal]
+
+private theorem remove_guards (m : Term) (r : Nat) (ren out : Nat → Nat) (s : Nat → Term)
+    (hr : s r = Term.identity) (hv : ∀ i, s (ren i) = .var (out i)) :
+    Steps (Subject.subst s (guard r ren m)) (Subject.rename out m) := by
+  induction m generalizing r ren out s with
+  | var i => simpa [guard, Subject.subst, Subject.rename, hv] using Steps.refl (Term.var (out i))
+  | lam m ih =>
+    apply Steps.under_lam
+    apply ih (r := r+1) (ren := upRen ren) (out := upRen out) (s := Subject.lift s)
+    · simp [Subject.lift, hr, Term.identity, Subject.rename, upRen]
+    · intro i
+      cases i with
+      | zero => rfl
+      | succ i => simp [upRen, Subject.lift, hv, Subject.rename]
+  | app f u ihf ihu =>
+    simp only [guard, Subject.subst, hr, Subject.rename]
+    exact .cons (.left (.beta (.var 0) _))
+      ((ihf r ren out s hr hv).under_app (ihu r ren out s hr hv))
+
+/-- Contract the root and the inserted identities to recover the identical
+original term, including its original redexes. -/
+theorem single_reduces (m : Term) : Steps (single m) m := by
+  apply Steps.cons (.beta _ _)
+  simpa [Subject.inst, Subject.rename_id] using
+    remove_guards m 0 Nat.succ id (Subject.one Term.identity) rfl (fun _ => rfl)
+
+private abbrev idType : Ty := .all .star (.arr (.var 0) (.var 0))
+private theorem id_kind : HasKind d idType .star := .all (.arr (.var rfl) (.var rfl))
+
+private theorem guard_typing (h : HasType d g m a) {ctx : List Ty} (r : Nat) (ren : Nat → Nat)
+    (hr : ctx[r]? = some idType) (env : ∀ {i t}, g[i]? = some t → ctx[ren i]? = some t) :
+    HasType d ctx (guard r ren m) a := by
+  induction h generalizing ctx r ren with
+  | var look hk => exact .var (env look) hk
+  | lam hk hb ih =>
+    apply HasType.lam hk
+    apply ih (r := r+1) (ren := upRen ren) hr
+    intro i t look
+    cases i with
+    | zero => exact look
+    | succ i => exact env look
+  | app hf hu ihf ihu =>
+    have fn := ihf r ren hr env
+    have arg := ihu r ren hr env
+    have atArrow := HasType.inst (HasType.var hr id_kind) (LocalKinding.proper hf)
+    exact .app (.app atArrow fn) arg
+  | gen hb ih =>
+    apply HasType.gen
+    apply ih r ren (Finite.map_getElem? (Ty.rename Nat.succ) hr)
+    intro i t look
+    rw [List.getElem?_map] at look
+    obtain ⟨v, hv, rfl⟩ := Option.map_eq_some_iff.mp look
+    exact Finite.map_getElem? _ (env hv)
+  | inst _ hk ih => exact .inst (ih r ren hr env) hk
+  | conv _ cv hk ih => exact .conv (ih r ren hr env) cv hk
+
+/-- The source context and result type are preserved even for open terms. -/
+theorem single_source (h : HasType d g m a) : HasType d g (single m) a := by
+  have identity : HasType d g Term.identity idType :=
+    .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+  exact .app (.lam id_kind (guard_typing h 0 Nat.succ (ctx := idType :: g) rfl
+    (fun {_ _} look => look))) identity
+
+end FrontierResearch.Lowering.SingleRedex
