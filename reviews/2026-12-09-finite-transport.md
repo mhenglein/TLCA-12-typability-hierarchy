@@ -54,3 +54,5 @@ example (n : Nat) : F1.HasType [] [] (TransportCertified.completeTerm n) Transpo
 ```
 
 The combined inventory adds 87 public declarations. Direct `#print axioms` on all 87 gave 74 using `propext` and `Quot.sound`, and 13 using only `propext`. The 36 infrastructure tests passed. The manifest has no experiments. [Axiom inventory](../formal/audit.json) · [Fresh-clone reproduction](../docs/reproduction.md)
+
+Fresh-clone reproduction at [2e1105e](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/2e1105e) passed on Python 3.12.5 and Lean 4.33.1. The inventory checked all 307 public declarations and the new Lean kernel process replayed the proof. The 36 infrastructure tests passed. Research experiments were `NOT_RUN` because zero are registered.

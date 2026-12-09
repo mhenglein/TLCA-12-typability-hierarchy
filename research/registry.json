@@ -1047,10 +1047,10 @@
     {
       "id": "Q031",
       "title": "Can target variables remain compatible when ordinary substitution changes the observed inputs?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q031.md",
       "owner": "",
-      "next_step": "Identify later demands before choosing the declaration of an ordinary polymorphic value.",
+      "next_step": "The fixed translation fails and column merging is one-way. See Q033 for broader inference.",
       "depends_on": [
         "Q026",
         "C022"
@@ -1067,10 +1067,10 @@
     {
       "id": "Q032",
       "title": "Can a shared scheme reserve columns before its ordinary parameters are known?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q032.md",
       "owner": "",
-      "next_step": "Propagate the separately recovered open declarations across function boundaries in a raw proof.",
+      "next_step": "See C031 and C032 for the finite case and Q033 for whole-proof propagation.",
       "depends_on": [
         "Q031",
         "C023"
@@ -1204,6 +1204,24 @@
       "reviews": [
         "reviews/2026-12-09-finite-transport.md"
       ]
+    },
+    {
+      "id": "Q033",
+      "title": "Can independently recovered open declarations agree across an entire function proof?",
+      "status": "open",
+      "path": "research/questions/Q033.md",
+      "owner": "",
+      "next_step": "Type two computed uses of the same polymorphic carrier, then seek a source-only rule across function applications.",
+      "depends_on": [
+        "Q026",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TransportFamilyRead.lean",
+        "formal/FrontierResearch/Lowering/TransportFamilyUses.lean"
+      ],
+      "reviews": []
     }
   ]
 }

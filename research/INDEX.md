@@ -270,10 +270,14 @@ No records yet.
   - Owner: unassigned
   - Next: Handle producers that require type instantiation inside the recovered body.
 
-- [Q031: Can target variables remain compatible when ordinary substitution changes the observed inputs?](../research/questions/Q031.md) (open)
+- [Q031: Can target variables remain compatible when ordinary substitution changes the observed inputs?](../research/questions/Q031.md) (resolved)
   - Owner: unassigned
-  - Next: Identify later demands before choosing the declaration of an ordinary polymorphic value.
+  - Next: The fixed translation fails and column merging is one-way. See Q033 for broader inference.
 
-- [Q032: Can a shared scheme reserve columns before its ordinary parameters are known?](../research/questions/Q032.md) (open)
+- [Q032: Can a shared scheme reserve columns before its ordinary parameters are known?](../research/questions/Q032.md) (resolved)
   - Owner: unassigned
-  - Next: Propagate the separately recovered open declarations across function boundaries in a raw proof.
+  - Next: See C031 and C032 for the finite case and Q033 for whole-proof propagation.
+
+- [Q033: Can independently recovered open declarations agree across an entire function proof?](../research/questions/Q033.md) (open)
+  - Owner: unassigned
+  - Next: Type two computed uses of the same polymorphic carrier, then seek a source-only rule across function applications.
