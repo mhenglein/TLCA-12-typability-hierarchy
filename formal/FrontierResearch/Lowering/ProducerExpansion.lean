@@ -2,6 +2,7 @@ import FrontierResearch.Lowering.LinearNormal
 import FrontierResearch.Lowering.FiniteProducer
 import FrontierResearch.Lowering.SchemeObservation
 import FrontierResearch.Lowering.PointwiseSelfApplication
+import FrontierResearch.Lowering.SharedIdentity
 
 /-! Exact finite-producer lowering through a witnessed linear reduction.
 
@@ -17,6 +18,7 @@ namespace FrontierResearch.Lowering.ProducerExpansion
 open Problem5 Problem5.Omega Subject SingleRedex
 open LinearExpansion LinearNormal NormalProducer NormalSpine
 open FiniteProducer SchemeObservation MonomorphicObservation ObserverPairs
+open SharedIdentity
 
 private theorem subject_step_of_linear {m n : Term} :
     LinearStep m n → Subject.Step m n
@@ -56,6 +58,60 @@ theorem lower_after_linear_path {g : Fin n → Ty}
     simpa using simpleSource.first
   simpa [SchemeObservation.independent] using
     (Finite.close_empty (n := n) (d := []) (m := m) (t := e) firstCtx)
+
+/-! An arbitrary outer identity expansion may use its parameter many times.
+Only the reduct after that one expansion must have a linear path. The shared
+identity theorem reconstructs the original redex from the simple derivation of
+the reduct, so this is strictly stronger than requiring the whole input term
+to satisfy `LinearNormal.Linear`. -/
+theorem lower_after_identity_expansion_independent {body nf : Term}
+    (oe : Ordinary e)
+    (he : HasKind (List.replicate n .star) e .star)
+    (src : HasType [] [] (.app (.lam body) Term.identity) (independent n e))
+    (path : LinearSteps (Subject.inst body Term.identity) nf)
+    (hn : redexes nf = 0) :
+    F1.HasType [] [] (.app (.lam body) Term.identity) (independent n e) := by
+  have openedRedex : HasType (List.replicate n .star) []
+      (.app (.lam body) Term.identity) e :=
+    SchemeObservation.open_independent oe he src
+  have betaPath : Subject.Steps (.app (.lam body) Term.identity)
+      (Subject.inst body Term.identity) :=
+    .cons (.beta body Term.identity) (.refl _)
+  have openedReduct : HasType (List.replicate n .star) []
+      (Subject.inst body Term.identity) e :=
+    SpliceOmega.typing_steps openedRedex (by simp) betaPath
+  have endpoint : HasType (List.replicate n .star) [] nf e :=
+    SpliceOmega.typing_steps openedReduct (by simp)
+      (subject_steps_of_linear path)
+  have simpleEndpoint : Simple (List.replicate n .star) [] nf e :=
+    NormalProducer.ordinary hn (by simp [OrdinaryCtx]) (by simp [ProperCtx]) endpoint oe
+  have simpleReduct : Simple (List.replicate n .star) []
+      (Subject.inst body Term.identity) e :=
+    LinearExpansion.simple_linear_steps simpleEndpoint path
+  have expanded : F1.HasType (List.replicate n .star) []
+      (.app (.lam body) Term.identity) e :=
+    SharedIdentity.identity_beta simpleReduct
+  have firstCtx : F1.HasType (List.replicate n .star ++ []) []
+      (.app (.lam body) Term.identity) e := by
+    simpa using expanded
+  simpa [SchemeObservation.independent] using
+    (Finite.close_empty (n := n) (d := [])
+      (m := .app (.lam body) Term.identity) (t := e) firstCtx)
+
+theorem lower_after_identity_expansion {g : Fin n → Ty} {body nf : Term}
+    (hk : ∀ i, HasKind [] (g i) Finite.unaryKind)
+    (mono : ∀ i, ForallFree (g i))
+    (separate : ∀ i j, Conv (g i) (g j) → i = j)
+    (oe : Ordinary e)
+    (he : HasKind (List.replicate n .star) e .star)
+    (src : HasType [] [] (.app (.lam body) Term.identity) (source g e))
+    (path : LinearSteps (Subject.inst body Term.identity) nf)
+    (hn : redexes nf = 0) :
+    F1.HasType [] [] (.app (.lam body) Term.identity) (independent n e) := by
+  have sourceIndependent : HasType [] [] (.app (.lam body) Term.identity)
+      (independent n e) :=
+    (FiniteProducer.closed_iff hk mono separate oe he).mp src
+  exact lower_after_identity_expansion_independent oe he sourceIndependent path hn
 
 /-! A concrete two-input family.  The first and second constructors are
 closed, monomorphic, and syntactically different; the result expression keeps
@@ -152,6 +208,46 @@ theorem expandedProducer_control :
     HasType [] [] expandedProducer (source twoInput twoExpr) ∧
     F1.HasType [] [] expandedProducer (independent 2 twoExpr) := by
   exact ⟨expandedProducer_redexes, expandedProducer_source, expandedProducer_first⟩
+
+/-! C050's published three-input witness has an erased outer identity
+parameter. It is therefore not a `Linear` input, but its reduct is already
+normal; the arbitrary-identity theorem still gives the exact independent F₁
+scheme for the unchanged raw producer. -/
+private def c050Body : Term := .lam (.lam (.lam (.var 2)))
+
+private theorem c050_endpoint_normal :
+    redexes (Subject.inst c050Body Term.identity) = 0 := by decide
+
+private theorem c050_endpoint_path :
+    LinearSteps (Subject.inst c050Body Term.identity)
+      (Subject.inst c050Body Term.identity) := .refl _
+
+private theorem firstOfThree_ordinary :
+    Ordinary FiniteProducer.firstOfThree := by
+  exact .arr .var (.arr .var (.arr .var .var))
+
+private theorem firstOfThree_kind :
+    HasKind (List.replicate 3 .star) FiniteProducer.firstOfThree .star := by
+  exact .arr (.var rfl) (.arr (.var rfl) (.arr (.var rfl) (.var rfl)))
+
+theorem finiteProducer_test_first :
+    F1.HasType [] [] FiniteProducer.testTerm
+      (independent 3 FiniteProducer.firstOfThree) := by
+  have sourceIndependent := FiniteProducer.test_independent
+  have h := lower_after_identity_expansion_independent
+    (n := 3) (e := FiniteProducer.firstOfThree) (body := c050Body)
+    firstOfThree_ordinary firstOfThree_kind (by
+      simpa [c050Body, FiniteProducer.testTerm] using sourceIndependent)
+    c050_endpoint_path c050_endpoint_normal
+  simpa [c050Body, FiniteProducer.testTerm] using h
+
+theorem finiteProducer_test_control :
+    redexes FiniteProducer.testTerm = 1 ∧
+    HasType [] [] FiniteProducer.testTerm
+      (source FiniteProducer.three FiniteProducer.firstOfThree) ∧
+    F1.HasType [] [] FiniteProducer.testTerm
+      (independent 3 FiniteProducer.firstOfThree) := by
+  exact ⟨by decide, FiniteProducer.test_source, finiteProducer_test_first⟩
 
 /-! Nonlinear binders are deliberately outside the path theorem.  The closed
 self-application `δ` has a higher-order source type and an ordinary F₁ type,
