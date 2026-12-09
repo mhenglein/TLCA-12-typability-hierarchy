@@ -258,4 +258,41 @@ theorem apply_padded_consumer {xs ys zs : List Ty} (e : SlotExpr xs)
   rw [relabel_comp] at padded
   exact apply_consumer e _ hf padded
 
+private theorem lift_kind_in (q : Kind) (h : F1.HasKind d a k) (n : Nat) :
+    F1.HasKind (List.replicate n q ++ d) (renameDepth n a) k := by
+  induction n with
+  | zero => exact h
+  | succ n ih => simpa only [List.replicate_succ, List.cons_append, renameDepth] using
+      (Inhabitation.kind_rename_succ (q := q) ih)
+
+theorem argument_kind {xs : List Ty} {sel : Fin xs.length → Ty} (e : SlotExpr xs) (n : Nat)
+    (h : ∀ i, F1.HasKind d (sel i) (arrows n .star)) :
+    F1.HasKind d (argumentScheme n sel e) .star := by
+  apply closeSlots_kind
+  let kctx := List.replicate n Kind.star ++ d
+  have kh (i : Fin xs.length) :
+      F1.HasKind kctx (applyVector (renameDepth n (sel i)) (coords n)) .star := by
+    apply apply_kind (k := .star) (args := List.ofFn (coords n))
+      (by simpa using lift_kind_in .star (h i) n)
+    intro a ha
+    obtain ⟨j,rfl⟩ := List.mem_ofFn.mp ha
+    apply F1.HasKind.var
+    simp [kctx, List.getElem?_append, j.isLt]
+  exact (F1.conv_wellKinded (fill_congr (fun i => F1.Conv.refl (kh i)) e 0)).1
+
+private theorem bind_kind [F1.FirstKind q] (h : F1.HasKind (List.replicate n q ++ d) t .star) :
+    F1.HasKind d (bindKinds q n t) .star := by
+  induction n generalizing t with
+  | zero => exact h
+  | succ n ih => exact ih (.all (by simpa only [List.replicate_succ, List.cons_append] using h))
+
+theorem consumer_kind {xs : List Ty} (n : Nat) (e : SlotExpr xs) (hr : F1.HasKind d r .star) :
+    F1.HasKind d (consumerScheme n e r) .star := by
+  apply bind_kind
+  apply F1.HasKind.arr _ (lift_kind_in _ hr xs.length)
+  apply argument_kind
+  intro i
+  apply F1.HasKind.var
+  simp [List.getElem?_append, i.isLt]
+
 end FrontierResearch.Lowering.GenericInterfaceSelectors

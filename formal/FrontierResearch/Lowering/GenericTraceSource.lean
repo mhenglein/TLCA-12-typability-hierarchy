@@ -63,7 +63,7 @@ def Align (g : List Ty) (env : List Form) : Prop :=
     ∃ c : Form, env[i]? = some c ∧ Conv a c.source
 
 private theorem align_shift {g : List Ty} {env : List Form}
-    (h : Align g env) (q : Kind) :
+    (h : Align g env) :
     Align (g.map (Ty.rename Nat.succ)) (env.map Form.shift) := by
   unfold Align at *
   intro i a hi
@@ -132,7 +132,7 @@ private theorem generalize_source {d : List Kind} {q : Kind} {b : Ty}
           exact hr
         have rd : Conv (key hk).val z.source := rdEq ▸ .refl
         exact (key hk).property.2.trans rd
-      · simp only [hi, Bool.not_eq_true, ↓reduceIte] at ok
+      · simp only [hi] at ok
         obtain ⟨c, hc, rfl⟩ := Option.map_eq_some_iff.mp ok
         exact .all (ih hc)
 
@@ -213,7 +213,7 @@ theorem run_source (t : Trace d g m a) (hg : Align g env)
               exact conv_arrow_right hf'
           next => contradiction
   | @gen q d m b g t ih =>
-      have childAlign := align_shift hg q
+      have childAlign := align_shift hg
       have childSource : ∀ {c}, run t (env.map Form.shift) = some c → Conv b c.source :=
         fun hc => ih childAlign hc
       exact generalize_source (.all (proper t.typing)) childSource ok
