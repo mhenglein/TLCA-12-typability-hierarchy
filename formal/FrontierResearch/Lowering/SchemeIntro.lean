@@ -19,7 +19,8 @@ termination argument directly, so no external target typing is supplied.
 Completeness is stated for the explicit beta-normal arrow relation below.  It
 contains neutral variables and neutral application spines, plus checked
 lambdas.  It is intentionally not a completeness theorem for F₁ conversion,
-type instantiation, or arbitrary Curry derivations.
+type instantiation, or arbitrary Curry derivations. The final example shows
+where a term needs an implicit type argument inside its body.
 -/
 
 namespace FrontierResearch
@@ -304,18 +305,6 @@ theorem normal_sound {d : List Kind} {g : List Ty} {m : Term} {a : Ty}
 
 /-! ## Closing the recovered target scheme -/
 
-private theorem generalize_many (n : Nat)
-    (h : F1.HasType (List.replicate n (.star : Kind) ++ d)
-      (g.map (renameDepth n)) m t) :
-    F1.HasType d g m (Finite.closeSlots n t) := by
-  induction n generalizing d g t with
-  | zero => simpa [renameDepth, Finite.closeSlots] using h
-  | succ n ih =>
-      apply ih
-      apply F1.HasType.gen
-      simpa [List.replicate_succ, List.map_map, Function.comp_def,
-        renameDepth] using h
-
 /-- Open all finite columns, run the structural checker, and close the
 ordinary quantifiers again. -/
 def check (d : List Kind) (g : List Ty) (m : Term)
@@ -328,28 +317,13 @@ def check (d : List Kind) (g : List Ty) (m : Term)
 /-- Kernel-certified soundness of the executable finite-scheme introduction. -/
 theorem sound (h : check d g m z = true) :
     F1.HasType d g m z.target := by
-  have hbody : F1.HasType
-      (List.replicate z.inputs.length (.star : Kind) ++ d)
-      (g.map (renameDepth z.inputs.length)) m
-      (z.body.first z.inputs 0) := by
-    exact checkAt_sound h
-  exact generalize_many z.inputs.length hbody
+  exact Producers.generalize_many z.inputs.length (checkAt_sound h)
 
 /-! ## Examples -/
 
 def twoColumnKSpec : LocalShared.Spec where
-  inputs := [Finite.unaryIdentity, Finite.unaryIdentity]
-  kind := by
-    intro i
-    have hi : i.val < 2 := by simpa using i.isLt
-    have hval : i.val = 0 ∨ i.val = 1 := by omega
-    rcases hval with hval | hval
-    · have hi' : i = ⟨0, by decide⟩ := Fin.ext hval
-      subst i
-      exact Finite.first_unaryIdentity []
-    · have hi' : i = ⟨1, by decide⟩ := Fin.ext hval
-      subst i
-      exact Finite.first_unaryIdentity []
+  inputs := List.replicate 2 Finite.unaryIdentity
+  kind _ := by simpa only [List.get_eq_getElem, List.getElem_replicate] using Finite.first_unaryIdentity []
   body := .arr (.slot ⟨1, by decide⟩)
     (.arr (.slot ⟨0, by decide⟩) (.slot ⟨1, by decide⟩))
 
@@ -362,13 +336,8 @@ theorem twoColumnK :
   exact sound twoColumnK_checked
 
 def applySpec : LocalShared.Spec where
-  inputs := [Finite.unaryIdentity]
-  kind := by
-    intro i
-    have hi : i.val = 0 := by simpa using i.isLt
-    have hi' : i = ⟨0, by decide⟩ := Fin.ext hi
-    subst i
-    exact Finite.first_unaryIdentity []
+  inputs := List.replicate 1 Finite.unaryIdentity
+  kind _ := by simpa only [List.get_eq_getElem, List.getElem_replicate] using Finite.first_unaryIdentity []
   body := .arr (.arr (.slot ⟨0, by decide⟩) (.slot ⟨0, by decide⟩))
     (.arr (.slot ⟨0, by decide⟩) (.slot ⟨0, by decide⟩))
 
@@ -405,6 +374,26 @@ theorem twoColumnK_nonempty_checked :
 theorem twoColumnK_nonempty :
     F1.HasType [.star] [liveArrow] Term.kestrel twoColumnKSpec.target := by
   exact sound twoColumnK_nonempty_checked
+
+private def etaSpec : LocalShared.Spec :=
+  { applySpec with body := .arr (.slot ⟨0, by decide⟩) (.slot ⟨0, by decide⟩) }
+
+private def useLive : Term := .lam (.app (.var 1) (.var 0))
+
+/-- In λx.p x the live p has type ∀A.A→A. Instantiating p types the exact
+subject in both systems. An arrow-only check inside this introduction fails. -/
+theorem needs_inner_instance :
+    check [] [Rigid.unitTy] useLive etaSpec = false ∧
+    Omega.HasType [] [Rigid.unitTy] useLive etaSpec.source ∧
+    F1.HasType [] [Rigid.unitTy] useLive etaSpec.target := by
+  have hs : Omega.HasKind [Finite.highKind] (.app (.var 0) Finite.unaryIdentity) .star :=
+    .app (.var rfl) (.abs (.var rfl))
+  have ht : F1.HasKind [.star] (.var 0) .star := .var rfl
+  have omegaId : Omega.HasKind [Finite.highKind] Rigid.unitTy .star := .all (.arr (.var rfl) (.var rfl))
+  have firstId : F1.HasKind [.star] Rigid.unitTy .star := .all (.arr (.var rfl) (.var rfl))
+  refine ⟨rfl, .gen (.lam hs (.app ?_ (.var rfl hs))), .gen (.lam ht (.app ?_ (.var rfl ht)))⟩
+  · exact Omega.HasType.inst (.var (i := 1) rfl omegaId) hs
+  · exact F1.HasType.inst (.var (i := 1) rfl firstId) ht
 
 end SchemeIntro
 end Lowering
