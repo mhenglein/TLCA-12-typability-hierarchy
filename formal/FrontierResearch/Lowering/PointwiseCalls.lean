@@ -164,4 +164,128 @@ private theorem program_typed {xs : List Ty} {v : Fin xs.length → Ty}
     .app (.app (.app (.lam (F1.Boundary.typing_is_proper ft)
       (.lam (F1.Boundary.typing_is_proper gt) (.lam kdst bt))) ft) gt) kt⟩
 
+/-- A single check constructs the declaration from the two source types
+and the implementation. The number of distinct observations fixes its width. -/
+def infer (ha : HasKind d a .star) (hb : HasKind d b .star) (m : Term) : Option Ty := do
+  let z ← PointwiseSource.recoverInterface ha hb
+  if PointwiseSource.checkBody z.domain z.result m then
+    return carrierScheme z.inputs.length z.domain z.result
+  else none
+
+namespace Example
+
+open ConversionNormal ConversionKeys
+
+private abbrev U := Rigid.unitTy
+private abbrev UU := Ty.arr U U
+private abbrev xs : List Ty := [.abs .star (.var 1), .abs .star U]
+private def ab : SlotExpr xs := .arr (.slot 0) (.arr (.slot 1) (.slot 0))
+private def ba : SlotExpr xs := .arr (.slot 1) (.arr (.slot 0) (.slot 0))
+private theorem uk : HasKind d U .star := .all (.arr (.var rfl) (.var rfl))
+private theorem kinds (i : Fin xs.length) : HasKind [.star] (xs.get i) Finite.unaryKind := by
+  obtain ⟨n, h⟩ := i
+  match n with
+  | 0 => exact .abs (.var rfl)
+  | 1 => exact .abs uk
+  | n+2 => exact False.elim (by change n+2 < 2 at h; omega)
+
+/-- Under p, the first implementation computes λb.λa.p (p a b) b. -/
+def twiceBody : Term :=
+  let p := Term.var 2
+  let a := Term.var 0
+  let b := Term.var 1
+  .lam (.lam (.app (.app p (.app (.app p a) b)) b))
+
+/-- Under its input q, the second computes λa.λb.q b a. -/
+def flipBody : Term := .lam (.lam (.app (.app (.var 2) (.var 0)) (.var 1)))
+
+private def second : Term := .lam (.lam (.var 0))
+
+private theorem twice_checks : PointwiseSource.checkBody ab ba twiceBody = true := by rfl
+private theorem flip_checks : PointwiseSource.checkBody ba ab flipBody = true := by rfl
+
+private def sourceIn := scheme xs.get ab
+private def sourceOut := scheme xs.get ba
+private theorem si : HasKind [.star] sourceIn .star := scheme_kind kinds ab
+private theorem so : HasKind [.star] sourceOut .star := scheme_kind kinds ba
+
+private def pair : PointwiseSource.Interface [.star] := ⟨xs, kinds, ab, ba⟩
+private theorem joint_read : PointwiseSource.recoverInterface si so = some pair := by
+  unfold PointwiseSource.recoverInterface
+  rw [key_of_normal si ((isNormal_iff _).mp rfl) .refl, key_of_normal so ((isNormal_iff _).mp rfl) .refl]
+  rfl
+
+private abbrev xk := (uk : HasKind [] U .star)
+private abbrev yk : HasKind [] UU .star := .arr xk xk
+private theorem xActual (i : Fin xs.length) : HasKind [] (instantiate (xs.get i) U) Finite.unaryKind := kind_inst (kinds i) xk
+private theorem yActual (i : Fin xs.length) : HasKind [] (instantiate (xs.get i) UU) Finite.unaryKind := kind_inst (kinds i) yk
+
+private theorem xkey (i : Fin xs.length) : (key (xActual i)).val = .abs .star U := by
+  apply key_of_normal _ ((isNormal_iff _).mp rfl)
+  obtain ⟨i, h⟩ := i
+  match i with
+  | 0 | 1 => exact .refl
+  | i+2 => exact False.elim (by change i+2 < 2 at h; omega)
+
+private theorem ykey (i : Fin xs.length) :
+    (key (yActual i)).val = (if i.val = 0 then Ty.abs .star UU else .abs .star U) := by
+  obtain ⟨i, h⟩ := i
+  match i with
+  | 0 => exact key_of_normal _ ((isNormal_iff _).mp rfl) .refl
+  | 1 => exact key_of_normal _ ((isNormal_iff _).mp rfl) .refl
+  | i+2 => exact False.elim (by change i+2 < 2 at h; omega)
+
+private theorem xslots : keys xActual = [.abs .star U] := by
+  unfold keys
+  simp only [xkey]
+  rfl
+
+private theorem yslots : keys yActual = [.abs .star UU, .abs .star U] := by
+  unfold keys
+  simp only [ykey]
+  rfl
+
+/-- Different producer shapes are accepted after specialization. The first
+call merges both columns. The second keeps two and rejects the second projection. -/
+theorem producer_checks :
+    (keys xActual).length = 1 ∧ (keys yActual).length = 2 ∧
+    checkProducer xActual ab second = true ∧
+    checkProducer yActual ab Term.kestrel = true ∧ checkProducer yActual ab second = false := by
+  refine ⟨by rw [xslots]; rfl, by rw [yslots]; rfl, ?_, ?_, ?_⟩
+  · change SchemeIntro.checkAt (List.replicate (keys xActual).length _) [] second
+      (.arr (.var (0 + (keys xActual).idxOf (key (xActual 0)).val))
+        (.arr (.var (0 + (keys xActual).idxOf (key (xActual 1)).val)) (.var (0 + (keys xActual).idxOf (key (xActual 0)).val)))) = true
+    rw [xslots, xkey, xkey]
+    rfl
+  · change SchemeIntro.checkAt (List.replicate (keys yActual).length _) [] Term.kestrel
+      (.arr (.var (0 + (keys yActual).idxOf (key (yActual 0)).val))
+        (.arr (.var (0 + (keys yActual).idxOf (key (yActual 1)).val)) (.var (0 + (keys yActual).idxOf (key (yActual 0)).val)))) = true
+    rw [yslots, ykey, ykey]
+    rfl
+  · change SchemeIntro.checkAt (List.replicate (keys yActual).length _) [] second
+      (.arr (.var (0 + (keys yActual).idxOf (key (yActual 0)).val))
+        (.arr (.var (0 + (keys yActual).idxOf (key (yActual 1)).val)) (.var (0 + (keys yActual).idxOf (key (yActual 0)).val)))) = false
+    rw [yslots, ykey, ykey]
+    rfl
+
+private def onlyA : SlotExpr xs := .arr (.slot 0) (.slot 0)
+private def extraB : SlotExpr xs := .arr (.slot 1) onlyA
+
+/-- The result introduces an observation absent from the domain. Reading the
+two sides reserves both slots and checks the actual implementation λp.λb.p. -/
+theorem result_only_slot :
+    infer (scheme_kind kinds onlyA) (scheme_kind kinds extraB) (.lam (.var 1)) =
+      some (carrierScheme xs.length onlyA extraB) := by
+  have hit : PointwiseSource.recoverInterface (scheme_kind kinds onlyA) (scheme_kind kinds extraB) =
+      some (⟨xs, kinds, onlyA, extraB⟩ : PointwiseSource.Interface [.star]) := by
+    unfold PointwiseSource.recoverInterface
+    rw [key_of_normal (scheme_kind kinds onlyA) ((isNormal_iff _).mp rfl) .refl,
+        key_of_normal (scheme_kind kinds extraB) ((isNormal_iff _).mp rfl) .refl]
+    rfl
+  unfold infer
+  rw [hit]
+  rfl
+
+end Example
+
 end FrontierResearch.Lowering.PointwiseCalls

@@ -75,6 +75,16 @@ private theorem transport (h : HasType d g m a) {s : Nat → Ty}
     exact .inst (ih hs env) (kind_subst hv hs)
   | conv _ cv hk ih => exact .conv (ih hs env) (Rigid.raw_sub cv s) (kind_subst hk hs)
 
+/-- Extend the kind context without changing any raw term indices. -/
+theorem under_binder (h : HasType d g m a) (q : Kind) :
+    HasType (q :: d) (g.map (Ty.rename Nat.succ)) m (a.rename Nat.succ) := by
+  rw [← ConversionNormal.substVarRename]
+  apply transport h (fun {i k} look => HasKind.var (d := q :: d) (i := i+1) look)
+  intro i a look
+  refine ⟨a.rename Nat.succ, Finite.map_getElem? _ look, ?_⟩
+  rw [ConversionNormal.substVarRename]
+  exact .same _
+
 private theorem rename_var_depth (n i : Nat) : renameDepth n (.var i) = .var (n+i) := by
   induction n with
   | zero => simp [renameDepth]
