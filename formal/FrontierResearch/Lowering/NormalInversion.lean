@@ -76,6 +76,20 @@ private theorem reach (h : HasType d g m t) : ∀ body, m = .lam body → Reach 
     obtain ⟨u, v, cv'⟩ := ih b eq
     exact ⟨_, v, cv'.trans cv⟩
 
+/-- Inverting a lambda at an arbitrary arrow also covers polymorphic domains. -/
+theorem arrow_lambda (h : HasType d g (.lam m) (.arr a b)) :
+    ∃ x y, HasType d (x :: g) m y ∧ Conv x a ∧ Conv y b := by
+  obtain ⟨u, view, cv⟩ := reach h m rfl
+  cases view with
+  | all => exact (arrow_not_all cv.sym).elim
+  | arrow _ body =>
+    obtain ⟨_, l, r⟩ := convJoin cv
+    obtain ⟨_, _, rfl, lx, ly⟩ := TraceLowering.star_arrow l
+    obtain ⟨_, _, eq, rx, ry⟩ := TraceLowering.star_arrow r
+    obtain ⟨rfl, rfl⟩ := Ty.arr.inj eq
+    exact ⟨_, _, body, (starToConv lx).trans (starToConv rx).sym,
+      (starToConv ly).trans (starToConv ry).sym⟩
+
 /-- A lambda at any ordinary result has an arrow there. Its actual body
 has the corresponding component types up to β-conversion. -/
 theorem ordinary_lambda (h : HasType d g (.lam m) t) (ot : ObserverPairs.Ordinary t) :

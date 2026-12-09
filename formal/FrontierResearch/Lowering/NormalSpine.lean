@@ -54,6 +54,40 @@ private theorem Covered.arrow (h : Covered s (.arr x y)) (os : Ordinary s) :
     exact ⟨a,b,eq,l,r.sym⟩
   | all _ cv => exact (arrow_not_all cv.sym).elim
 
+/-- A variable-headed application chain, with no condition on its arguments. -/
+inductive Headed (i : Nat) : Term → Prop where
+  | var : Headed i (.var i)
+  | app : Headed i f → Headed i (.app f u)
+
+/-- If the declaration of the head is an atom, it cannot take an argument.
+Other declarations, implicit instantiations and argument terms are unrestricted. -/
+theorem atomic_head (ht : HasType d g m t) (head : Headed i m)
+    (look : g[i]? = some a) (atom : Conv a (.var j)) :
+    m = .var i ∧ Covered (.var j) t := by
+  induction ht generalizing i a j with
+  | var actual _ =>
+    cases head
+    have eq := Option.some.inj (actual.symm.trans look)
+    subst_vars
+    exact ⟨rfl, .same atom.sym⟩
+  | lam => cases head
+  | app _ _ ih _ =>
+    cases head with
+    | app prev =>
+      obtain ⟨_, relation⟩ := ih prev look atom
+      obtain ⟨_, _, bad, _, _⟩ := relation.arrow Ordinary.var
+      cases bad
+  | @gen k d g m b _ ih =>
+    have moved := Finite.map_getElem? (Ty.rename Nat.succ) look
+    obtain ⟨eq, relation⟩ := ih head moved (ConversionNormal.convRename atom Nat.succ)
+    exact ⟨eq, .all relation .refl⟩
+  | inst _ _ ih =>
+    obtain ⟨eq, relation⟩ := ih head look atom
+    exact ⟨eq, relation.inst Ordinary.var _⟩
+  | conv _ cv _ ih =>
+    obtain ⟨eq, relation⟩ := ih head look atom
+    exact ⟨eq, relation.conv cv⟩
+
 /-- The original source declarations g may differ from the ordinary
 declarations Γ by conversion. Each argument has an actual Fω judgment at
 the domain found on the ordinary head declaration. -/
