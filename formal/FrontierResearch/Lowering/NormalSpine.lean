@@ -22,7 +22,7 @@ theorem Covered.conv (h : Covered s t) (cv : Conv t u) : Covered s u := by
   | same e => exact .same (e.trans cv)
   | all inner e => exact .all inner (e.trans cv)
 
-private theorem Covered.sub (h : Covered a b) (s : Nat → Ty) : Covered (a.subst s) (b.subst s) := by
+theorem Covered.sub (h : Covered a b) (s : Nat → Ty) : Covered (a.subst s) (b.subst s) := by
   induction h generalizing s with
   | same cv => exact .same (Rigid.raw_sub cv s)
   | @all a t k b inner cv ih =>

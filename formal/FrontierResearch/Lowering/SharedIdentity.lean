@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.IdentitySchemes
 import FrontierResearch.Lowering.LinearNormal
 import FrontierResearch.Lowering.VariableSpine
 
@@ -119,61 +120,11 @@ theorem chain_first (n : Nat) : F1.HasType Splice.D Splice.G (chain n) Splice.X 
   have kx : F1.HasKind Splice.D Splice.X .star := .var rfl
   exact .app (copies_reduct n .var kx) (.var rfl .var kx)
 
-/-- Source and target results whose endpoint types differ can still be taken
-by the raw identity through instantiation of its bound argument. -/
-private inductive Diagonal : Ty → Prop where
-  | arr (cv : Conv (.arr a a) t) : Diagonal t
-  | all (inner : Diagonal b) (cv : Conv (.all k b) t) : Diagonal t
-
-private theorem Diagonal.conv (h : Diagonal t) (cv : Conv t u) : Diagonal u := by
-  cases h with
-  | arr old => exact .arr (old.trans cv)
-  | all body old => exact .all body (old.trans cv)
-
-private theorem Diagonal.sub (h : Diagonal t) (s : Nat → Ty) : Diagonal (t.subst s) := by
-  induction h generalizing s with
-  | arr cv => exact .arr (Rigid.raw_sub cv s)
-  | all _ cv ih => exact .all (ih (liftSub s)) (Rigid.raw_sub cv s)
-
-private theorem Diagonal.inst (h : Diagonal (.all k b)) (a : Ty) :
-    Diagonal (instantiate b a) := by
-  cases h with
-  | arr cv => exact (NormalInversion.arrow_not_all cv).elim
-  | all inner cv =>
-    obtain ⟨rfl, same⟩ := NormalInversion.all_parts cv
-    exact (inner.sub (FiniteClients.oneSub a)).conv (LocalKinding.inst_congr same .refl)
-
-private theorem var_diagonal (h : HasType d g m t) :
-    ∀ i, m = .var i → g[i]? = some Rigid.unitTy → Diagonal t := by
-  induction h with
-  | var lookup _ =>
-    intro i hm hi
-    cases hm
-    obtain rfl := Option.some.inj (lookup.symm.trans hi)
-    exact .all (.arr (.refl)) .refl
-  | lam => intro i e _; cases e
-  | app => intro i e _; cases e
-  | gen _ ih =>
-    intro i e hi
-    apply Diagonal.all (ih i e ?_) .refl
-    rw [List.getElem?_map]
-    exact Option.map_eq_some_iff.mpr ⟨Rigid.unitTy, hi, rfl⟩
-  | inst _ _ ih => exact fun i e hi => (ih i e hi).inst _
-  | conv _ cv _ ih => exact fun i e hi => (ih i e hi).conv cv
-
-/-- Any arrow type obtained by lookup from U has convertible endpoints.
-The derivation for that lookup can use arbitrary Fω rules and kinds. -/
+/-- Lookup at the polymorphic identity declaration preserves convertible
+arrow endpoints under arbitrary Fω instantiation. -/
 theorem lookup_endpoints (atU : g[i]? = some Rigid.unitTy)
-    (h : HasType d g (.var i) (.arr a b)) : Conv a b := by
-  cases var_diagonal h i rfl atU with
-  | all inner cv => exact (NormalInversion.arrow_not_all cv.sym).elim
-  | arr cv =>
-    obtain ⟨_, l, r⟩ := ConversionCore.convJoin cv
-    obtain ⟨_, _, rfl, la, lb⟩ := TraceLowering.star_arrow l
-    obtain ⟨_, _, eq, ra, rb⟩ := TraceLowering.star_arrow r
-    obtain ⟨rfl, rfl⟩ := Ty.arr.inj eq
-    exact (ConversionCore.starToConv ra).trans ((ConversionCore.starToConv la).sym.trans
-      ((ConversionCore.starToConv lb).trans (ConversionCore.starToConv rb).sym))
+    (h : HasType d g (.var i) (.arr a b)) : Conv a b :=
+  IdentitySchemes.unit_endpoints atU h
 
 /-- U and U → U are both inhabited. The identity sends a polymorphic identity
 to one of its own instances, whereas a variable declared at U cannot take
