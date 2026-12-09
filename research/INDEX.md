@@ -122,7 +122,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C026: A shared declaration can use different finite outputs at each lookup](../research/claims/C026.md) (established)
   - Owner: unassigned
-  - Next: Track an intact multi-column scheme across an ordinary function call.
+  - Next: See C028 for transport through a function and C031 for parameter-dependent observations.
+
+- [C027: The normalized reader recognizes exactly the closed finite schemes up to conversion](../research/claims/C027.md) (established)
+  - Owner: unassigned
+  - Next: See C032 for exact recovery in an open kind context.
+
+- [C028: A recovered finite scheme can pass through functions and return inside an observed output](../research/claims/C028.md) (established)
+  - Owner: unassigned
+  - Next: Handle a producer that requires additional polymorphic eliminations at introduction.
+
+- [C029: A fixed finite-scheme translation gives a closed identity typing an uninhabited arrow](../research/claims/C029.md) (established)
+  - Owner: unassigned
+  - Next: Find a source-based choice of declaration that anticipates future type substitutions.
+
+- [C030: Independent columns can be identified or permuted on the same term](../research/claims/C030.md) (established)
+  - Owner: unassigned
+  - Next: Use reindexing when substitutions make open inputs convertible.
+
+- [C031: Open observations can be reserved before a parameter is known and regrouped afterward](../research/claims/C031.md) (established)
+  - Owner: unassigned
+  - Next: Use C032 to read each eligible declaration, then align them across an entire raw proof.
+
+- [C032: Open observation families are recoverable exactly from a source declaration](../research/claims/C032.md) (established)
+  - Owner: unassigned
+  - Next: Propagate consistent open declarations through arbitrary function and quantifier rules.
 
 ## Experiments
 
@@ -228,7 +252,7 @@ No records yet.
 
 - [Q026: Can distinct observations of one binder stay aligned throughout a raw proof?](../research/questions/Q026.md) (open)
   - Owner: unassigned
-  - Next: Transport an intact multi-column scheme through term application and recover compatible lists.
+  - Next: Infer compatible open families for clients that compute, carry and instantiate a declaration.
 
 - [Q027: Does projection commute with every ordinary-kind instantiation?](../research/questions/Q027.md) (resolved)
   - Owner: unassigned
@@ -237,3 +261,19 @@ No records yet.
 - [Q028: Can introduction followed by high instantiation be removed from the source proof?](../research/questions/Q028.md) (resolved)
   - Owner: unassigned
   - Next: Apply the rewrite before analyzing eliminations at variables or computed values.
+
+- [Q029: Which finite schemes can be recovered from their raw source type?](../research/questions/Q029.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the recovered scheme in a complete raw proof.
+
+- [Q030: When can a raw producer introduce several independent target variables?](../research/questions/Q030.md) (open)
+  - Owner: unassigned
+  - Next: Handle producers that require type instantiation inside the recovered body.
+
+- [Q031: Can target variables remain compatible when ordinary substitution changes the observed inputs?](../research/questions/Q031.md) (open)
+  - Owner: unassigned
+  - Next: Identify later demands before choosing the declaration of an ordinary polymorphic value.
+
+- [Q032: Can a shared scheme reserve columns before its ordinary parameters are known?](../research/questions/Q032.md) (open)
+  - Owner: unassigned
+  - Next: Propagate the separately recovered open declarations across function boundaries in a raw proof.

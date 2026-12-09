@@ -34,7 +34,7 @@
     },
     {
       "id": "Q001",
-      "title": "Does the restricted rule system embed into Curry-style Fω?",
+      "title": "Does the restricted rule system embed into Curry-style F\u03c9?",
       "status": "resolved",
       "path": "research/questions/Q001.md",
       "owner": "",
@@ -51,11 +51,11 @@
     },
     {
       "id": "Q002",
-      "title": "Does the whole numeral-pair derivation fit F₁?",
+      "title": "Does the whole numeral-pair derivation fit F\u2081?",
       "status": "resolved",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Use the positive family when testing candidate F₁ obstructions.",
+      "next_step": "Use the positive family when testing candidate F\u2081 obstructions.",
       "depends_on": [
         "Q001"
       ],
@@ -93,7 +93,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Construct an Fω typing and vary the candidate F₁ declarations.",
+      "next_step": "Construct an F\u03c9 typing and vary the candidate F\u2081 declarations.",
       "depends_on": [],
       "evidence": [],
       "reviews": []
@@ -113,7 +113,7 @@
     },
     {
       "id": "Q007",
-      "title": "Does Fω typability collapse to F₁ on all pure terms?",
+      "title": "Does F\u03c9 typability collapse to F\u2081 on all pure terms?",
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
@@ -152,7 +152,7 @@
     },
     {
       "id": "C001",
-      "title": "Every pair of Church numerals applied to K has an F₁ typing",
+      "title": "Every pair of Church numerals applied to K has an F\u2081 typing",
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "",
@@ -171,7 +171,7 @@
     },
     {
       "id": "C002",
-      "title": "Every first-order typing embeds into Fω with the same term and type",
+      "title": "Every first-order typing embeds into F\u03c9 with the same term and type",
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "",
@@ -219,7 +219,7 @@
     },
     {
       "id": "Q011",
-      "title": "Can F₁ replay unrestricted conversion between its well-kinded endpoints?",
+      "title": "Can F\u2081 replay unrestricted conversion between its well-kinded endpoints?",
       "status": "resolved",
       "path": "research/questions/Q011.md",
       "owner": "",
@@ -254,7 +254,7 @@
     },
     {
       "id": "C004",
-      "title": "F₁ replays Fω conversion between its well-kinded endpoints",
+      "title": "F\u2081 replays F\u03c9 conversion between its well-kinded endpoints",
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "",
@@ -378,7 +378,7 @@
     },
     {
       "id": "Q015",
-      "title": "Which Fω components have convertible F₁ representatives?",
+      "title": "Which F\u03c9 components have convertible F\u2081 representatives?",
       "status": "resolved",
       "path": "research/questions/Q015.md",
       "owner": "",
@@ -395,7 +395,7 @@
     },
     {
       "id": "C009",
-      "title": "A component has a convertible F₁ representative exactly when its normal form kind-checks",
+      "title": "A component has a convertible F\u2081 representative exactly when its normal form kind-checks",
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "",
@@ -508,7 +508,7 @@
     },
     {
       "id": "Q018",
-      "title": "Does full F₁ consistency rule out the independently quantified producer?",
+      "title": "Does full F\u2081 consistency rule out the independently quantified producer?",
       "status": "resolved",
       "path": "research/questions/Q018.md",
       "owner": "",
@@ -527,7 +527,7 @@
     },
     {
       "id": "Q019",
-      "title": "Can an interacting program consume an output with no convertible F₁ type?",
+      "title": "Can an interacting program consume an output with no convertible F\u2081 type?",
       "status": "resolved",
       "path": "research/questions/Q019.md",
       "owner": "",
@@ -603,7 +603,7 @@
     },
     {
       "id": "C014",
-      "title": "Splitting convertible observations can require an uninhabited F₁ declaration",
+      "title": "Splitting convertible observations can require an uninhabited F\u2081 declaration",
       "status": "established",
       "path": "research/claims/C014.md",
       "owner": "",
@@ -682,7 +682,7 @@
     },
     {
       "id": "Q022",
-      "title": "Can a source-only shape test lower every rule of a raw Fω typing proof?",
+      "title": "Can a source-only shape test lower every rule of a raw F\u03c9 typing proof?",
       "status": "resolved",
       "path": "research/questions/Q022.md",
       "owner": "",
@@ -700,7 +700,7 @@
     },
     {
       "id": "C017",
-      "title": "A finite source shape test lowers a whole raw Fω derivation",
+      "title": "A finite source shape test lowers a whole raw F\u03c9 derivation",
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
@@ -834,7 +834,7 @@
       "status": "open",
       "path": "research/questions/Q026.md",
       "owner": "",
-      "next_step": "Transport an intact multi-column scheme through term application and recover compatible lists.",
+      "next_step": "Infer compatible open families for clients that compute, carry and instantiate a declaration.",
       "depends_on": [
         "Q004",
         "Q025"
@@ -992,7 +992,7 @@
       "status": "established",
       "path": "research/claims/C026.md",
       "owner": "",
-      "next_step": "Track an intact multi-column scheme across an ordinary function call.",
+      "next_step": "See C028 for transport through a function and C031 for parameter-dependent observations.",
       "depends_on": [
         "Q026",
         "C023",
@@ -1004,6 +1004,205 @@
       ],
       "reviews": [
         "reviews/2026-12-09-local-lowering.md"
+      ]
+    },
+    {
+      "id": "Q029",
+      "title": "Which finite schemes can be recovered from their raw source type?",
+      "status": "resolved",
+      "path": "research/questions/Q029.md",
+      "owner": "",
+      "next_step": "Use the recovered scheme in a complete raw proof.",
+      "depends_on": [
+        "Q026",
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteReadMulti.lean",
+        "formal/FrontierResearch/Lowering/TransportRead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "Q030",
+      "title": "When can a raw producer introduce several independent target variables?",
+      "status": "open",
+      "path": "research/questions/Q030.md",
+      "owner": "",
+      "next_step": "Handle producers that require type instantiation inside the recovered body.",
+      "depends_on": [
+        "Q026",
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SchemeIntro.lean",
+        "formal/FrontierResearch/Lowering/TransportCertified.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "Q031",
+      "title": "Can target variables remain compatible when ordinary substitution changes the observed inputs?",
+      "status": "open",
+      "path": "research/questions/Q031.md",
+      "owner": "",
+      "next_step": "Identify later demands before choosing the declaration of an ordinary polymorphic value.",
+      "depends_on": [
+        "Q026",
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TransportBoundary.lean",
+        "formal/FrontierResearch/Lowering/TransportBoundaryMap.lean",
+        "formal/FrontierResearch/Lowering/TransportRead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "Q032",
+      "title": "Can a shared scheme reserve columns before its ordinary parameters are known?",
+      "status": "open",
+      "path": "research/questions/Q032.md",
+      "owner": "",
+      "next_step": "Propagate the separately recovered open declarations across function boundaries in a raw proof.",
+      "depends_on": [
+        "Q031",
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TransportFamily.lean",
+        "formal/FrontierResearch/Lowering/TransportFamilyUses.lean",
+        "formal/FrontierResearch/Lowering/TransportFamilyExample.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "The normalized reader recognizes exactly the closed finite schemes up to conversion",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "",
+      "next_step": "See C032 for exact recovery in an open kind context.",
+      "depends_on": [
+        "Q029",
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteReadMulti.lean",
+        "formal/FrontierResearch/Lowering/TransportRead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "A recovered finite scheme can pass through functions and return inside an observed output",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "",
+      "next_step": "Handle a producer that requires additional polymorphic eliminations at introduction.",
+      "depends_on": [
+        "Q026",
+        "Q030",
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TransportShape.lean",
+        "formal/FrontierResearch/Lowering/TransportColumns.lean",
+        "formal/FrontierResearch/Lowering/TransportTrace.lean",
+        "formal/FrontierResearch/Lowering/SchemeIntro.lean",
+        "formal/FrontierResearch/Lowering/TransportExamples.lean",
+        "formal/FrontierResearch/Lowering/TransportCertified.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "A fixed finite-scheme translation gives a closed identity typing an uninhabited arrow",
+      "status": "established",
+      "path": "research/claims/C029.md",
+      "owner": "",
+      "next_step": "Find a source-based choice of declaration that anticipates future type substitutions.",
+      "depends_on": [
+        "Q031",
+        "C014",
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TransportBoundary.lean",
+        "formal/FrontierResearch/Lowering/TransportRead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "Independent columns can be identified or permuted on the same term",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "",
+      "next_step": "Use reindexing when substitutions make open inputs convertible.",
+      "depends_on": [
+        "Q031",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TransportBoundaryMap.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "Open observations can be reserved before a parameter is known and regrouped afterward",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "",
+      "next_step": "Use C032 to read each eligible declaration, then align them across an entire raw proof.",
+      "depends_on": [
+        "Q032",
+        "C030",
+        "C028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TransportFamily.lean",
+        "formal/FrontierResearch/Lowering/TransportFamilyUses.lean",
+        "formal/FrontierResearch/Lowering/TransportFamilyExample.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "Open observation families are recoverable exactly from a source declaration",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "",
+      "next_step": "Propagate consistent open declarations through arbitrary function and quantifier rules.",
+      "depends_on": [
+        "Q032",
+        "C027",
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TransportFamilyRead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-transport.md"
       ]
     }
   ]

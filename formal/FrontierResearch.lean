@@ -16,6 +16,9 @@ import FrontierResearch.Lowering.LocalSharedExample
 import FrontierResearch.Lowering.CarriedSchemes
 import FrontierResearch.Lowering.LocalOrdinaryExample
 import FrontierResearch.Lowering.LocalReduction
+import FrontierResearch.Lowering.TransportCertified
+import FrontierResearch.Lowering.TransportFamilyExample
+import FrontierResearch.Lowering.TransportFamilyRead
 
 /-!
 # TLCA Problem 12 formal lane

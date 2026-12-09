@@ -81,4 +81,10 @@ The [F₁ soundness proof](FrontierResearch/Lowering/Inhabitation.lean) covers e
 | When do independent columns give the exact projected result? | [`LocalColumns.projected_instance`, `eliminate` and `specialize`](FrontierResearch/Lowering/LocalColumns.lean) |
 | What still resists automatic reconstruction? | [`LocalResidual.closed_outside_class` and `two_column_lookup`](FrontierResearch/Lowering/LocalResidual.lean) |
 | How can one shared declaration serve different high instances across a raw proof? | [`LocalShared.lower` and `close_one`](FrontierResearch/Lowering/LocalShared.lean) · [Closed self-application](FrontierResearch/Lowering/LocalSharedExample.lean) |
+| Exactly which source types have a recoverable finite scheme? | [`TransportRead.recover_iff`](FrontierResearch/Lowering/TransportRead.lean) |
+| Can a computed scheme be used again at arbitrary finite depth? | [`TransportCertified.lower` and `closed_at_every_depth`](FrontierResearch/Lowering/TransportCertified.lean) |
+| Can an ordinary substitution make the computed target uninhabitable? | [`TransportRead.impossible_interface`](FrontierResearch/Lowering/TransportRead.lean) |
+| When can a term identify two previously independent columns? | [`TransportBoundaryMap.reindex`](FrontierResearch/Lowering/TransportBoundaryMap.lean) |
+| Can two calls vary both the ordinary parameter and the high constructor? | [`regroup` and `same_column_iff`](FrontierResearch/Lowering/TransportFamily.lean) · [`two_uses`](FrontierResearch/Lowering/TransportFamilyUses.lean) · [Closed example](FrontierResearch/Lowering/TransportFamilyExample.lean) |
+| Can a source type reveal its open input family before the parameter is known? | [`TransportFamilyRead.recover_iff`, `two_uses`, and the three scope tests](FrontierResearch/Lowering/TransportFamilyRead.lean) |
 | What exactly remains of TLCA #12? | [`typable_iff_ordinary_proof` and `collapse_iff`](FrontierResearch/Lowering/LocalReduction.lean) |
