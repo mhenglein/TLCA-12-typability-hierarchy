@@ -48,7 +48,7 @@ private theorem lift_rename {d e : List Kind} {r : Nat → Nat} {q : Kind}
   | zero => exact h
   | succ i => exact hr h
 
-private theorem kind_rename {d e : List Kind} {r : Nat → Nat}
+theorem kind_rename {d e : List Kind} {r : Nat → Nat}
     (h : HasKind d t k) (hr : ∀ {i j}, d[i]? = some j → e[r i]? = some j) :
     HasKind e (t.rename r) k := by
   induction h generalizing e r with

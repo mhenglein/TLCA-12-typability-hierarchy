@@ -75,7 +75,7 @@ inductive Deriv : {w : List Binder} → List (Code w) → Term → Code w → Pr
       Deriv ctx m (.fixed (instantiate b u) (by cases hk with | all hb => exact F1.Boundary.kind_instantiate hb hu))
   | conv : Deriv ctx m a → Equiv a b → Deriv ctx m b
 
-private theorem generalize_many (n : Nat)
+theorem generalize_many (n : Nat)
     (h : F1.HasType (List.replicate n .star ++ d) (g.map (renameDepth n)) m t) :
     F1.HasType d g m (Finite.closeSlots n t) := by
   induction n generalizing t with
