@@ -126,6 +126,14 @@ theorem fixed_iff (norm : redexes m = 0) (atoms : AtomicTail 0 g)
     (∃ a, HasType d g m a) ↔ ∃ b, F1.HasType d g m b :=
   ⟨fun ⟨_,h⟩ => lower h norm atoms kg, fun ⟨a,h⟩ => ⟨a,F1.Embedding.hasType_embed h⟩⟩
 
+/-- In a first-order ambient kind context, this is a witness for the
+project's full existential definition of F₁ typability. -/
+theorem typable_in_context (h : HasType d g m a) (norm : redexes m = 0)
+    (hd : F1.FirstContext d) (atoms : AtomicTail 0 g)
+    (kg : ∀ v ∈ g, F1.HasKind d v .star) : F1.Typable m := by
+  obtain ⟨b,typed⟩ := lower h norm atoms kg
+  exact ⟨d,g,b,hd,kg,typed⟩
+
 /-- The necessary and sufficient condition is executable on the raw subject. -/
 theorem check_iff (norm : redexes m = 0) (atoms : AtomicTail 0 g)
     (kg : ∀ v ∈ g, F1.HasKind d v .star) :
