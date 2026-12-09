@@ -11,7 +11,7 @@ The pointwise body checker deliberately does not perform this implicit
 instantiation at a variable head, so it rejects the open body.  Finally, if
 one postulates the stronger shared selector declaration, specializing its
 selector to the constant U constructor would make Ω = δ δ typable.  This is
-only a conditional control on that declaration. -/
+the premise of the contradiction in PointwiseBoundary. -/
 namespace FrontierResearch.Lowering.PointwiseSelfApplication
 
 open Problem5 Problem5.Omega
@@ -30,10 +30,7 @@ def S : Ty :=
   .all high (.arr (.app (.var 0) G) (.app (.var 0) G))
 private def Sbody : Ty := .arr (.app (.var 0) G) (.app (.var 0) G)
 
-/- A cleaner source control uses only the observation A = H G.  Here the
-argument p has type ∀H.H G.  One occurrence is instantiated at λ_.A→A and
-the other at λ_.A. -/
-def sourceSimple : Ty := .all high (.app (.var 0) G)
+/- The two high instantiations below mention the external H only at G. -/
 def sourceA : Ty := .app (.var 0) G
 def sourceFunWitness : Ty :=
   .abs unary (.arr (.app (.var 1) G) (.app (.var 1) G))
@@ -74,9 +71,6 @@ theorem delta_source :
   apply Problem5.Omega.HasType.lam s_kind
   exact .app p_source_function p_source
 
-private theorem sourceSimple_kind : HasKind [] sourceSimple .star := by
-  exact .all (.app (.var rfl) (ProducersSyntax.omega_closed g_kind))
-
 private theorem sourceA_kind : HasKind [high] sourceA .star := by
   exact .app (.var rfl) (ProducersSyntax.omega_closed g_kind)
 
@@ -90,42 +84,23 @@ private theorem sourceArgWitness_kind :
     HasKind [high] sourceArgWitness high := by
   exact .abs (.app (.var rfl) (ProducersSyntax.omega_closed g_kind))
 
-private theorem sourceSimple_rename :
-    sourceSimple.rename Nat.succ = sourceSimple := by
-  rfl
-
-private theorem p_sourceSimple :
-    HasType [high] [sourceSimple] (.var 0) sourceSimple :=
-  .var rfl (ProducersSyntax.omega_closed sourceSimple_kind)
-
-private theorem p_sourceSimple_function :
-    HasType [high] [sourceSimple] (.var 0) (.arr sourceA sourceA) := by
-  have h := HasType.inst p_sourceSimple sourceFunWitness_kind
-  have c : Conv (instantiate (.app (.var 0) G) sourceFunWitness)
-      (.arr sourceA sourceA) := by
-    change Conv (.app sourceFunWitness G) (.arr sourceA sourceA)
-    exact .beta
-  exact .conv h c (.arr sourceA_kind sourceA_kind)
-
-private theorem p_sourceSimple_argument :
-    HasType [high] [sourceSimple] (.var 0) sourceA := by
-  have h := HasType.inst p_sourceSimple sourceArgWitness_kind
-  have c : Conv (instantiate (.app (.var 0) G) sourceArgWitness) sourceA := by
-    change Conv (.app sourceArgWitness G) sourceA
-    exact .beta
-  exact .conv h c sourceA_kind
-
-/-- A cleaner source witness uses only one closed monomorphic observation `G`.
-The function occurrence of `p` is instantiated at `λ_.(H G → H G)` and the
-argument occurrence at `λ_.H G`; both unary formals are ignored. -/
-theorem delta_source_simple :
-    HasType [] [] delta (.arr sourceSimple sourceSimple) := by
-  apply Problem5.Omega.HasType.lam sourceSimple_kind
-  apply Problem5.Omega.HasType.gen
-  change HasType [high] [sourceSimple.rename Nat.succ]
-    (.app (.var 0) (.var 0)) (.app (.var 0) G)
-  rw [sourceSimple_rename]
-  exact .app p_sourceSimple_function p_sourceSimple_argument
+/-- Repeat the source judgment using two high instances that observe only
+the closed identity G. Under the result observer H write A = H G. In the
+function occurrence of p choose the constant observer returning A→A, and
+in its argument occurrence choose the constant observer returning A. -/
+theorem delta_source_at_one_input : HasType [] [] delta (.arr S S) := by
+  apply HasType.lam s_kind
+  apply HasType.gen
+  have pv : HasType [high] [S] (.var 0) S := .var rfl (ProducersSyntax.omega_closed s_kind)
+  have left : Conv (instantiate Sbody sourceFunWitness)
+      (.arr (.arr sourceA sourceA) (.arr sourceA sourceA)) := by
+    exact .arr .beta .beta
+  have right : Conv (instantiate Sbody sourceArgWitness) (.arr sourceA sourceA) := by
+    exact .arr .beta .beta
+  have ak := HasKind.arr sourceA_kind sourceA_kind
+  have fn := HasType.conv (HasType.inst pv sourceFunWitness_kind) left (HasKind.arr ak ak)
+  have arg := HasType.conv (HasType.inst pv sourceArgWitness_kind) right ak
+  exact .app fn arg
 
 private theorem p_f1 :
     F1.HasType [] [U] (.var 0) U := .var rfl u_kind
@@ -172,7 +147,7 @@ private def coordsN (n : Nat) : Fin n → Ty := fun i => .var i.val
 private theorem coordsN_kind (n : Nat) (i : Fin n) :
     F1.HasKind (List.replicate n .star) (coordsN n i) .star := by
   apply F1.HasKind.var
-  simp [coordsN, i.isLt]
+  simp [i.isLt]
 
 private theorem constUN_renamed (n : Nat) :
     renameDepth n (constUN n) = constUN n := by
@@ -213,7 +188,7 @@ private theorem argument_const_conv (n : Nat) :
       (argumentScheme n (fun _ => constUN n) pattern)
       (Finite.closeSlots n (.arr U U)) := by
   unfold argumentScheme
-  simp only [pattern, leaf, fill, atIndex_eq]
+  simp only [pattern, leaf, fill]
   apply closeSlots_conv n
   exact .arr (const_application_conv n) (const_application_conv n)
 

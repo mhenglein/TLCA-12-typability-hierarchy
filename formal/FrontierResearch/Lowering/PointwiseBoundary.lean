@@ -27,6 +27,14 @@ theorem single_assumption (m : Term) :
 theorem no_shared : ¬ F1.HasType [] [] delta carrier :=
   fun h => HeadNormalization.loop_not_typable (shared_declaration_implies_omega_typable h)
 
+/-- Increasing selector arity, including choosing zero, cannot type the
+self-application function at this declaration. The identity inhabits each width. -/
+theorem all_widths (n : Nat) :
+    F1.HasType [] [] Term.identity (GenericInterfaceSelectors.carrierScheme n pattern pattern) ∧
+    ¬ F1.HasType [] [] delta (GenericInterfaceSelectors.carrierScheme n pattern pattern) :=
+  ⟨GenericInterfaceSelectors.carrier_identity n pattern,
+    fun h => HeadNormalization.loop_not_typable (shared_declaration_implies_omega_any_width n h)⟩
+
 /-- The identical δ has a different F₁ typing. The rejected declaration is
 itself inhabited, so the obstruction depends on the function body. -/
 theorem comparison :
