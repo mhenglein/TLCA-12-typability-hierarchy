@@ -61,4 +61,38 @@ theorem two_uses (R : Reader) (u w : Use d q) (e : SlotExpr xs)
   exact ⟨.lam decl (.lam useK (.app (.app (.var rfl useK) first.1) second.1)),
     .lam (target_kind e) (.lam dstK (.app (.app (.var rfl dstK) first.2) second.2))⟩
 
+/-- Instantiate the ordinary parameter, pass the resulting intact high
+scheme through a real function f, then instantiate f p at the chosen H.
+The two typing derivations are constructed from source kinds alone. -/
+theorem through_function (R : Reader) (u : Use d q) (e : SlotExpr xs)
+    (hv : ∀ i, HasKind (q :: d) (v i) Finite.unaryKind) :
+    let actual := fun i => kind_inst (hv i) u.parameter_kind
+    let grouped := TransportBoundaryMap.relabel (column actual) e
+    let s := scheme (keys actual).get grouped
+    let l := lowScheme (keys actual) grouped
+    let m := Term.lam (.lam (.app (.var 0) (.var 1)))
+    HasType d [] m (.arr (.all q (scheme v e)) (.arr (.arr s s) (u.out v e))) ∧
+      F1.HasType (d.map LocalProjection.cut) [] m (.arr (lowScheme xs e)
+        (.arr (.arr l l) (translate R (u.kind hv e)))) := by
+  let actual := fun i => kind_inst (hv i) u.parameter_kind
+  let grouped := TransportBoundaryMap.relabel (column actual) e
+  let s := scheme (keys actual).get grouped
+  let l := lowScheme (keys actual) grouped
+  let hs := scheme_kind (key_kind_at actual) grouped
+  let hl := target_kind (d := d.map LocalProjection.cut) grouped
+  let decl := Ty.all q (scheme v e)
+  have hd : HasKind d decl .star := .all (scheme_kind hv e)
+  have pv : HasType d [.arr s s, decl] (.var 1) decl := .var rfl hd
+  have pt : F1.HasType (d.map LocalProjection.cut) [.arr l l, lowScheme xs e] (.var 1) (lowScheme xs e) :=
+    .var rfl (target_kind e)
+  obtain ⟨p, p'⟩ := regroup e hv u.parameter_kind pv pt
+  have carried := HasType.app (.var (i := 0) rfl (.arr hs hs)) p
+  have carried' := F1.HasType.app (.var (i := 0) rfl (.arr hl hl)) p'
+  have used := HasType.inst carried u.fn_kind
+  have used' := TransportFamily.eliminate R grouped (key_kind_at actual) u.fn_kind carried'
+  have eq := inst_congr (grouped_body e actual) (Conv.refl (a := u.fn))
+  have align := translate_conv R (u.kind hv e) (proper used) eq
+  exact ⟨.lam hd (.lam (.arr hs hs) (.conv used eq.sym (u.kind hv e))),
+    .lam (target_kind e) (.lam (.arr hl hl) (align.symm ▸ used'))⟩
+
 end FrontierResearch.Lowering.TransportFamilyUses
