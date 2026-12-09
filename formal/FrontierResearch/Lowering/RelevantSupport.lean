@@ -233,4 +233,35 @@ theorem atomic_counts (h : Omega.HasType Splice.D Splice.G m Splice.X)
   obtain rfl := SelectedBranch.normal_is_x typed hn
   exact reaches_var path ne
 
+/-- Give one free index weight k and every other index weight zero. -/
+theorem weight_at (m : Term) (i k : Nat) :
+    weight (fun j => if i = j then k else 0) m = k * occurrences i m := by
+  have h : (fun j => if i = j then k else 0) = fun j => k * unitAt i j := by
+    funext j
+    by_cases e : i = j <;> simp [unitAt, e]
+  rw [h, weight_scale, weight_unit]
+
+/-- Lifting a renaming or substitution beneath a lambda protects its binder. -/
+theorem occurrences_upRen (b : Term) (r : Nat → Nat) :
+    occurrences 0 (Subject.rename (upRen r) b) = occurrences 0 b := by
+  rw [← weight_unit, weight_rename]
+  have env : (fun i => unitAt 0 (upRen r i)) = unitAt 0 := by
+    funext i
+    cases i <;> rfl
+  rw [env, weight_unit]
+
+theorem occurrences_lift (b : Term) (s : Nat → Term) :
+    occurrences 0 (Subject.subst (Subject.lift s) b) = occurrences 0 b := by
+  rw [← weight_unit, weight_subst]
+  have env : (fun i => weight (unitAt 0) (Subject.lift s i)) = unitAt 0 := by
+    funext i
+    cases i with
+    | zero => rfl
+    | succ i => exact (weight_rename _ _ _).trans (weight_zero _)
+  rw [env, weight_unit]
+
+theorem occurrences_inst (b u : Term) (i : Nat) :
+    occurrences i (Subject.inst b u) = occurrences (i+1) b + occurrences i u * occurrences 0 b := by
+  simpa only [weight_unit, occurrences] using weight_inst b u (unitAt i)
+
 end FrontierResearch.Lowering.RelevantSupport
