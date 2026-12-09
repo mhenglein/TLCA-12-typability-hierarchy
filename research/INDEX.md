@@ -164,7 +164,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the distinction between deciding input equality and reconstructing a term-level typing.
 
-- [C037: Applying at U detects exactly the closed monomorphic arrow trees](../research/claims/C037.md) (established)
+- [C037: Observation at U preserves and reflects conversion of closed monomorphic unary constructors](../research/claims/C037.md) (established)
   - Owner: unassigned
   - Next: Use the external tree reader to identify monomorphic observations in source proofs.
 

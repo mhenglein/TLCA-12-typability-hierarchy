@@ -1360,7 +1360,7 @@
     },
     {
       "id": "C037",
-      "title": "Applying at U detects exactly the closed monomorphic arrow trees",
+      "title": "Observation at U preserves and reflects conversion of closed monomorphic unary constructors",
       "status": "established",
       "path": "research/claims/C037.md",
       "owner": "",
