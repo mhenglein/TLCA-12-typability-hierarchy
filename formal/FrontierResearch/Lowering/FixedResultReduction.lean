@@ -75,6 +75,11 @@ private theorem child_typable (h : F1.Typable m) (c : Child u m) : F1.Typable u 
   obtain ⟨_, _, _, hd, wf, ht⟩ := h
   exact child_of_derivation ht hd wf c
 
+/-- An application typing includes a typing of its argument, even if the
+outer derivation uses implicit type rules. -/
+theorem argument_typable (h : F1.Typable (.app f u)) : F1.Typable u :=
+  child_typable h (.argument f u)
+
 private theorem open_binders (h : F1.Typable (abstractTerm n m)) : F1.Typable m := by
   induction n generalizing m with
   | zero => exact h
