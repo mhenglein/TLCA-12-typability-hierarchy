@@ -298,4 +298,58 @@ theorem consumer_kind {xs : List Ty} (n : Nat) (e : SlotExpr xs) (hr : F1.HasKin
   apply F1.HasKind.var
   simp [List.getElem?_append, i.isLt]
 
+/-- One choice of selectors can occur on both sides of an arrow. -/
+def carrierScheme {xs : List Ty} (n : Nat) (input output : SlotExpr xs) :=
+  let atVars := argumentScheme n (fun i : Fin xs.length => .var i.val)
+  bindKinds (arrows n .star) xs.length (.arr (atVars input) (atVars output))
+
+private theorem subst_argument {xs ys : List Ty} (e : SlotExpr xs) (part : Fin xs.length → Fin ys.length) :
+    (argumentScheme ys.length (fun i : Fin xs.length => .var i.val) e).subst
+      (atIndex (fun i => projection (part i))) = argumentScheme ys.length (fun i => projection (part i)) e := by
+  rw [argument_sub]
+  apply congrArg (fun sels => argumentScheme ys.length sels e)
+  funext i
+  exact atIndex_eq _ i
+
+/-- Each call may select a different partition; within that call its function
+domain and result use the same partition. Both slot patterns are arbitrary. -/
+theorem apply_carrier {xs ys : List Ty} (input output : SlotExpr xs) (part : Fin xs.length → Fin ys.length)
+    (hf : F1.HasType d g f (carrierScheme ys.length input output))
+    (hp : F1.HasType d g p (lowScheme ys (TransportBoundaryMap.relabel part input))) :
+    F1.HasType d g (.app f p) (lowScheme ys (TransportBoundaryMap.relabel part output)) := by
+  let sels := fun i : Fin xs.length => projection (part i)
+  let body := Ty.arr (argumentScheme ys.length (fun i : Fin xs.length => .var i.val) input)
+    (argumentScheme ys.length (fun i : Fin xs.length => .var i.val) output)
+  have use := instKinds (d := d) (g := g) (m := f) (List.ofFn sels) body (q := arrows ys.length .star) (fun x hx => by
+    obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hx
+    exact projection_kind (part i)) (by simpa [body, carrierScheme] using hf)
+  change F1.HasType d g f (.arr ((argumentScheme _ _ input).subst (atIndex sels))
+    ((argumentScheme _ _ output).subst (atIndex sels))) at use
+  rw [subst_argument input part, subst_argument output part] at use
+  have ci := selected_scheme (d := d) part input
+  have co := selected_scheme (d := d) part output
+  exact .conv (.app use (.conv hp ci.sym (F1.conv_wellKinded ci).1)) co (F1.conv_wellKinded co).2
+
+private theorem generalize_selectors [F1.FirstKind q] (k : Nat)
+    (h : F1.HasType (List.replicate k q ++ d) [] m t) : F1.HasType d [] m (bindKinds q k t) := by
+  induction k generalizing t with
+  | zero => exact h
+  | succ n ih =>
+    apply ih
+    apply F1.HasType.gen
+    simpa only [List.map_nil, List.replicate_succ, List.cons_append] using h
+
+/-- The quantified declaration is inhabited for every pattern, including
+when some of its specialized argument types themselves have no inhabitant. -/
+theorem carrier_identity {xs : List Ty} (n : Nat) (e : SlotExpr xs) :
+    F1.HasType d [] Term.identity (carrierScheme n e e) := by
+  apply generalize_selectors
+  have hk : F1.HasKind (List.replicate xs.length (arrows n .star) ++ d)
+      (argumentScheme n (fun i : Fin xs.length => .var i.val) e) .star := by
+    apply argument_kind
+    intro i
+    apply F1.HasKind.var
+    simp [List.getElem?_append, i.isLt]
+  exact .lam hk (.var rfl hk)
+
 end FrontierResearch.Lowering.GenericInterfaceSelectors
