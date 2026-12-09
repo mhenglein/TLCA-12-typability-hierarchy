@@ -155,11 +155,11 @@ private theorem subst_pair (a b : Ty) (s : Nat → Ty) :
 
 private theorem subst_value (p : Ty) (s : Nat → Ty) :
     (value p).subst s = value (p.subst s) := by
-  simp [value, Ty.subst, liftSub, Ty.rename, upRen]
+  simp [value, Ty.subst, liftSub, Ty.rename]
 
 private theorem subst_tag (p : Ty) (s : Nat → Ty) :
     (tag p).subst s = tag (p.subst s) := by
-  simp [tag, Ty.subst, liftSub, upRen]
+  simp [tag, Ty.subst, liftSub]
 
 private theorem tr_subst (m0 m1 t : Ty) (s s' : Nat → Ty)
     (hs : ∀ i, s' i = tr m0 (s i))

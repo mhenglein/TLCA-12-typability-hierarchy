@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.DecoratedSyntax
+import FrontierResearch.Lowering.DecoratedTyping
 import FrontierResearch.Lowering.ObserverVariable
 
 /-! Reading the two translated inputs at a type-level pair separates the
@@ -67,5 +67,16 @@ theorem read_two (h : HasType target [] m (value (tr (.var 0) S))) :
   have kx : HasKind target (.var 1) .star := .var rfl
   have ky : HasKind target (.var 0) .star := .var rfl
   exact .gen (.gen (.conv chosen reader_conversion (.arr kx (.arr ky kx))))
+
+
+/-- A closed proof can type the very same raw term at two independently
+quantified proper types. The derivation may contain arbitrary redexes. -/
+theorem closed_to_independent (h : HasType [] [] m S) : HasType [] [] m W := by
+  apply read_two
+  exact Decorated.tr_typing (e := [Kind.star, Kind.star]) (marker := Ty.var 0) h (.var rfl)
+
+/-- Closed producers have the same extension at the two schemes in Fω. -/
+theorem closed_iff : HasType [] [] m S ↔ HasType [] [] m W :=
+  ⟨closed_to_independent, ObserverVariable.restrict_to_source⟩
 
 end FrontierResearch.Lowering.ClosedProducer

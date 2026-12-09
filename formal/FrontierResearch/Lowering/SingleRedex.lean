@@ -1,4 +1,6 @@
 import FrontierResearch.Lowering.FixedResultReduction
+import FrontierResearch.Lowering.SubjectPreservation
+import FrontierResearch.Lowering.HeadNormalization
 
 /-! A single syntactic beta redex can encode any raw subject. Place the
 polymorphic identity before each application, using one shared variable. -/
@@ -196,5 +198,58 @@ def FixedIdentityTest (r : Ty) : Prop :=
     HasType [] [] (.app (.lam body) Term.identity) r →
     threeHead (.app (.lam body) Term.identity) = some ObserverVariable.K →
     F1.Typable (.app (.lam body) Term.identity)
+
+
+/-- Guarding preserves and reflects F₁ typability, including for open terms. -/
+theorem single_typable_iff : F1.Typable (single m) ↔ F1.Typable m := by
+  constructor
+  · rintro ⟨d, g, a, hd, wf, ht⟩
+    exact ⟨d, g, a, hd, wf, SubjectPreservation.typing_steps ht wf (single_reduces m)⟩
+  · rintro ⟨d, g, a, hd, wf, ht⟩
+    exact ⟨d, g, a, hd, wf, single_first ht⟩
+
+/-- Encode any source term in the same closed test, at both fixed result
+types. An F₁ typing of the test recovers one for the original open term. -/
+theorem hard_instance (hm : Omega.Typable m) : ∃ body,
+    redexes body = 0 ∧
+    HasType [] [] (.app (.lam body) Term.identity) ObserverVariable.W ∧
+    HasType [] [] (.app (.lam body) Term.identity) ObserverVariable.S ∧
+    threeHead (.app (.lam body) Term.identity) = some ObserverVariable.K ∧
+    (F1.Typable (.app (.lam body) Term.identity) → F1.Typable m) := by
+  obtain ⟨n, a, ha⟩ := close_open hm
+  let t := wrap (abstractTerm n m)
+  exact ⟨guard 0 Nat.succ t, guard_normal _ _ _, single_source (wrap_W ha),
+    single_source (wrap_S ha), three_to_first _, fun hf =>
+      extract_open ((single_typable_iff (m := t)).mp hf)⟩
+
+private theorem test_of_collapse (all : ∀ m, Omega.Typable m → F1.Typable m) :
+    FixedIdentityTest r := fun _ _ ht _ => all _ ⟨[], [], _, by simp, ht⟩
+
+/-- TLCA #12 is equivalent to this single-redex test at ∀A B. A → B → A. -/
+theorem collapse_iff_fixed_W :
+    (∀ m, Omega.Typable m → F1.Typable m) ↔ FixedIdentityTest ObserverVariable.W := by
+  refine ⟨test_of_collapse, ?_⟩
+  intro test m hm
+  obtain ⟨b, norm, hw, _, steps, reflect⟩ := hard_instance hm
+  exact reflect (test b norm hw steps)
+
+/-- The same test characterizes collapse at the two-observation scheme. -/
+theorem collapse_iff_fixed_S :
+    (∀ m, Omega.Typable m → F1.Typable m) ↔ FixedIdentityTest ObserverVariable.S := by
+  refine ⟨test_of_collapse, ?_⟩
+  intro test m hm
+  obtain ⟨b, norm, _, hs, steps, reflect⟩ := hard_instance hm
+  exact reflect (test b norm hs steps)
+
+/-- A three-step head evaluation and one syntactic redex alone cannot give
+an F₁ typing. This diagnostic hides the untypable self-application. -/
+theorem untypable_fast_control :
+    redexes (single (wrap (.app Term.selfApp Term.selfApp))) = 1 ∧
+    threeHead (single (wrap (.app Term.selfApp Term.selfApp))) = some ObserverVariable.K ∧
+    ¬ F1.Typable (single (wrap (.app Term.selfApp Term.selfApp))) := by
+  refine ⟨exactly_one _, three_to_first _, ?_⟩
+  intro ht
+  exact HeadNormalization.loop_not_typable
+    (extract_open (n := 0) (single_typable_iff.mp ht))
 
 end FrontierResearch.Lowering.SingleRedex
