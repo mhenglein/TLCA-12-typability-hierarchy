@@ -67,7 +67,7 @@ private theorem constructors_subst (m : Term) (s : Nat → Term) :
     rw [env]
     exact Nat.add_right_comm _ _ _
 
-private theorem constructors_inst (b u : Term) :
+theorem constructors_inst (b u : Term) :
     constructors (Subject.inst b u) = constructors b + constructors u * occurrences 0 b := by
   rw [Subject.inst, constructors_subst]
   have env : (fun i => constructors (Subject.one u i)) =

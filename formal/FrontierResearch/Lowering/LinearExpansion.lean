@@ -319,6 +319,18 @@ inductive LinearSteps : Term → Term → Prop where
   | refl (m : Term) : LinearSteps m m
   | cons : LinearStep m n → LinearSteps n u → LinearSteps m u
 
+theorem subject_step_of_linear {m n : Term} :
+    LinearStep m n → Subject.Step m n
+  | .beta b v _ => .beta b v
+  | .lam h => .lam (subject_step_of_linear h)
+  | .left h => .left (subject_step_of_linear h)
+  | .right h => .right (subject_step_of_linear h)
+
+theorem subject_steps_of_linear {m n : Term} :
+    LinearSteps m n → Subject.Steps m n
+  | .refl m => .refl m
+  | .cons h hs => .cons (subject_step_of_linear h) (subject_steps_of_linear hs)
+
 theorem simple_linear_step (h : Simple d g n t) (step : LinearStep m n) :
     Simple d g m t := by
   induction step generalizing g t with

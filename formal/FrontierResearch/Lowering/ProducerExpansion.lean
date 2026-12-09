@@ -20,18 +20,6 @@ open LinearExpansion LinearNormal NormalProducer NormalSpine
 open FiniteProducer SchemeObservation MonomorphicObservation ObserverPairs
 open SharedIdentity
 
-private theorem subject_step_of_linear {m n : Term} :
-    LinearStep m n → Subject.Step m n
-  | .beta b v _ => .beta b v
-  | .lam h => .lam (subject_step_of_linear h)
-  | .left h => .left (subject_step_of_linear h)
-  | .right h => .right (subject_step_of_linear h)
-
-private theorem subject_steps_of_linear {m n : Term} :
-    LinearSteps m n → Subject.Steps m n
-  | .refl m => .refl m
-  | .cons h hs => .cons (subject_step_of_linear h) (subject_steps_of_linear hs)
-
 /-! The ordinary proof is made at the endpoint.  `Finite.close_empty` is the
 F₁ closing step corresponding to `SchemeObservation.generalize_slots` in Fω. -/
 theorem lower_after_linear_path {g : Fin n → Ty}
