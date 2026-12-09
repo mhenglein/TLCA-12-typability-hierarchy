@@ -66,7 +66,7 @@ theorem scheme_sub (s : Nat → Ty) (v : Fin xs.length → Ty) (e : SlotExpr xs)
     (scheme v e).subst s = scheme (fun i => (v i).subst s) e := by
   exact congrArg (Ty.all Finite.highKind) (body_sub s v 0 e)
 
-private theorem shape_instance (f : Ty) (v : Fin xs.length → Ty) (e : SlotExpr xs) (n : Nat) :
+theorem shape_instance (f : Ty) (v : Fin xs.length → Ty) (e : SlotExpr xs) (n : Nat) :
     (body v n e).subst (liftSubN n (oneSub f)) =
       fill (atIndex (fun i => Ty.app f (v i))) n e := by
   induction e generalizing n with
