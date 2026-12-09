@@ -7,6 +7,18 @@ namespace FrontierResearch.Lowering.ClosedProducer
 
 open Problem5 Problem5.Omega Decorated ObserverVariable
 
+/-- Each represented kind has order two more than the original. -/
+theorem lift_order (k : Kind) :
+    F1.Boundary.kindOrder (liftKind k) = F1.Boundary.kindOrder k + 2 := by
+  induction k with
+  | star => rfl
+  | arr u v hu hv =>
+    simp only [liftKind, F1.Boundary.kindOrder, hu, hv]
+    omega
+
+/-- The final observer instantiation in this proof has order four. -/
+theorem reader_order : F1.Boundary.kindOrder (liftKind Finite.highKind) = 4 := rfl
+
 private abbrev target := [Kind.star, Kind.star]
 
 /-- Under the observer binder the ordinary type variables are B and A.
