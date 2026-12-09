@@ -1,20 +1,25 @@
 import FrontierResearch.Lowering.LocalShared
+import FrontierResearch.Lowering.Representability
 
 /-!
-# A small certified scheme-introduction checker
+# Certified bidirectional introduction for finite schemes
 
-This module is intentionally a *success fragment*, not a decision procedure for
-all F₁ typings.  It recognizes the closed K subject
-`λx.λy.x` when the recovered finite body is the corresponding two-column
-arrow skeleton.  The checker does not receive a target derivation: it computes
-from the raw subject and the recovered `LocalShared.Spec` alone.
+`analyse` is a structural, executable bidirectional checker for the
+beta-normal arrow fragment of F₁.  A lambda is checked against an arrow by
+checking its domain kind and then analysing its body in the extended term
+context.  A variable or application is checked by synthesis: variables read a
+well-kinded declaration, and an application synthesizes an arrow for its
+function, checks the argument against the domain, and returns the codomain.
 
-The proof below separates the two computational steps.  First, a structural
-`SlotTyping` skeleton is replayed in F₁ under an arbitrary live term context.
-Second, `z.inputs.length` ordinary `∀★` binders are introduced.  Thus the
-completeness claim is exact: this checker is complete for the single K-shaped
-normal lambda fragment recognized by `kShape`, and says nothing about beta
-conversion, neutral spines, or other normal forms.
+The public `check` opens every recovered input column as an ordinary `∀★`,
+shifts live target declarations beneath those binders, and checks the open
+`SlotExpr.first` body.  Structural recursion on the raw term supplies the
+termination argument directly, so no external target typing is supplied.
+
+Completeness is stated for the explicit beta-normal arrow relation below.  It
+contains neutral variables and neutral application spines, plus checked
+lambdas.  It is intentionally not a completeness theorem for F₁ conversion,
+type instantiation, or arbitrary Curry derivations.
 -/
 
 namespace FrontierResearch
@@ -28,68 +33,278 @@ open Finite
 open FiniteClients
 open LocalShared
 
-/-! ## The computable fragment -/
+/-! ## Structural bidirectional analysis -/
 
-/-- The two-column K-shaped finite body.  The test is index-based, so it also
-allows unused additional input columns; all of them are still introduced in
-the target scheme. -/
-def kShape : Finite.SlotExpr slots → Bool
-  | .arr (.slot i) (.arr (.slot j) (.slot k)) =>
-      (i.val == 1) && (j.val == 0) && (k.val == 1)
-  | _ => false
+def matchesType (actual : Option Ty) (expected : Ty) : Bool :=
+  match actual with
+  | some a => a == expected
+  | none => false
 
-/-- A raw, computable success test for the K-shaped introduction fragment. -/
-def check (d : List Kind) (g : List Ty) (m : Term)
-    (z : LocalShared.Spec) : Bool :=
-  (m == Term.kestrel) && kShape z.body
+/-- Synthesize a type and return a checking function for one raw term. -/
+def analyse : Term → List Kind → List Ty → Option Ty × (Ty → Bool)
+  | .var i, d, g =>
+      let inferred :=
+        match g[i]? with
+        | some a =>
+            if Representability.inferKind d a == some .star then some a else none
+        | none => none
+      (inferred, matchesType inferred)
+  | .app f u, d, g =>
+      let fn := analyse f d g
+      let arg := analyse u d g
+      let inferred :=
+        match fn.1 with
+        | some (.arr a b) => if arg.2 a then some b else none
+        | _ => none
+      (inferred, matchesType inferred)
+  | .lam body, d, g =>
+      (none, fun expected =>
+        match expected with
+        | .arr a b =>
+            if Representability.inferKind d a == some .star then
+              (analyse body d (a :: g)).2 b
+            else false
+        | _ => false)
 
-/-! ## Context bookkeeping -/
+/-- The synthesis projection used by the neutral application spine. -/
+def synth (d : List Kind) (g : List Ty) (m : Term) : Option Ty :=
+  (analyse m d g).1
 
-/-- F₁ kinding is stable when unrelated declarations are appended to the
-kind context.  This is the weakening needed by a live target kind context. -/
-theorem kind_append {d e : List Kind} {t : Ty} {k : Kind}
-    (h : F1.HasKind d t k) : F1.HasKind (d ++ e) t k := by
-  simpa only [ConversionCore.tyIdentity] using
-    (F1.Boundary.kind_subst (e := d ++ e) (s := Ty.var) h (by
-      intro i j hi hj
-      apply F1.HasKind.var
-      obtain ⟨hi', hij⟩ := List.getElem?_eq_some_iff.mp hi
-      rw [List.getElem?_append_left hi']
-      exact List.getElem?_eq_some_iff.mpr ⟨hi', hij⟩))
+/-- The checking projection used by the public checker. -/
+def checkAt (d : List Kind) (g : List Ty) (m : Term) (a : Ty) : Bool :=
+  (analyse m d g).2 a
 
-/-- Replay a slot skeleton with arbitrary live target terms appended to its
-term context.  The slot variables occupy the nearest declarations, so the
-live context is not inspected by the skeleton. -/
-theorem first_slotTyping_live {slots : List Ty}
-    (hSlots : Finite.FirstSlotFamily slots)
-    {ctx : List (Finite.SlotExpr slots)} {m : Term}
-    {a : Finite.SlotExpr slots}
-    (h : Finite.SlotTyping slots ctx m a)
-    (d : List Kind) (g : List Ty) :
-    F1.HasType (List.replicate slots.length (.star : Kind) ++ d)
-      (Finite.slotCtxFirst slots ctx ++ g) m (a.first slots 0) := by
-  induction h generalizing d g with
-  | @var ctx i a hlookup =>
-      have hmap := Finite.map_getElem? (fun e => e.first slots 0) hlookup
-      obtain ⟨hi, _⟩ := List.getElem?_eq_some_iff.mp hlookup
-      apply F1.HasType.var
-      · simp only [Finite.slotCtxFirst]
-        have hi' : i < (ctx.map (fun e => e.first slots 0)).length := by
-          simpa using hi
-        exact (List.getElem?_append_left hi').trans hmap
-      · exact kind_append (Finite.first_kind slots hSlots 0 _)
-  | lam hbody ih =>
-      simpa [Finite.SlotExpr.first, Finite.slotCtxFirst] using
-        (F1.HasType.lam
-          (kind_append (Finite.first_kind slots hSlots 0 _)) (ih d g))
-  | app hfun harg ihfun iharg =>
-      exact F1.HasType.app (by
-        simpa only [Finite.SlotExpr.first] using ihfun d g) (by
-        simpa only [Finite.SlotExpr.first] using iharg d g)
+/-! ## Soundness -/
 
-/-- Introduce an arbitrary number of leading ordinary `∀★` binders while
-shifting every live term declaration exactly as F₁'s `gen` rule requires. -/
-theorem generalize_many (n : Nat)
+private theorem analyse_sound (m : Term) :
+    (∀ (d : List Kind) (g : List Ty) (a : Ty),
+      checkAt d g m a = true → F1.HasType d g m a) ∧
+    (∀ (d : List Kind) (g : List Ty) (a : Ty),
+      synth d g m = some a → F1.HasType d g m a) := by
+  induction m with
+  | var i =>
+      constructor
+      · intro d g a h
+        generalize hv : g[i]? = q
+        cases q with
+        | none => simp [checkAt, analyse, matchesType, hv] at h
+        | some t =>
+            generalize hk : Representability.inferKind d t = k
+            cases k with
+            | none => simp [checkAt, analyse, matchesType, hv, hk] at h
+            | some k' =>
+                by_cases hstar : k' = .star
+                · subst k'
+                  have ht : F1.HasKind d t .star :=
+                    Representability.infer_iff.mp hk
+                  have heq : t = a := by
+                    simpa [checkAt, analyse, matchesType, hv, hk] using h
+                  exact heq ▸ .var hv ht
+                · simp [checkAt, analyse, matchesType, hv, hk, hstar] at h
+      · intro d g a h
+        generalize hv : g[i]? = q
+        cases q with
+        | none => simp [synth, analyse, hv] at h
+        | some t =>
+            generalize hk : Representability.inferKind d t = k
+            cases k with
+            | none => simp [synth, analyse, hv, hk] at h
+            | some k' =>
+                by_cases hstar : k' = .star
+                · subst k'
+                  have ht : F1.HasKind d t .star :=
+                    Representability.infer_iff.mp hk
+                  have heq : t = a := by
+                    simpa [synth, analyse, hv, hk] using h
+                  exact heq ▸ .var hv ht
+                · simp [synth, analyse, hv, hk, hstar] at h
+  | app f u ihf ihu =>
+      have appSynth :
+          ∀ (d : List Kind) (g : List Ty) (a : Ty),
+            synth d g (.app f u) = some a →
+              F1.HasType d g (.app f u) a := by
+        intro d g a h
+        cases hf : synth d g f with
+        | none =>
+            have hf' : (analyse f d g).1 = none := by
+              simpa [synth] using hf
+            simp [synth, analyse, hf'] at h
+        | some tf =>
+            have hf' : (analyse f d g).1 = some tf := by
+              simpa [synth] using hf
+            cases tf with
+            | var i => simp [synth, analyse, hf'] at h
+            | all k b => simp [synth, analyse, hf'] at h
+            | abs k b => simp [synth, analyse, hf'] at h
+            | app f' u' => simp [synth, analyse, hf'] at h
+            | arr dom cod =>
+                cases hu : checkAt d g u dom with
+                | false =>
+                    have hu' : (analyse u d g).2 dom = false := by
+                      simpa [checkAt] using hu
+                    simp [synth, analyse, hf', hu'] at h
+                | true =>
+                    have hu' : (analyse u d g).2 dom = true := by
+                      simpa [checkAt] using hu
+                    have hfun : F1.HasType d g f (.arr dom cod) :=
+                      ihf.2 d g (.arr dom cod) hf
+                    have harg : F1.HasType d g u dom :=
+                      ihu.1 d g dom hu
+                    have happ := F1.HasType.app hfun harg
+                    have heq : cod = a := by
+                      simpa [synth, analyse, hf', hu'] using h
+                    exact heq ▸ happ
+      constructor
+      · intro d g a h
+        cases hs : synth d g (.app f u) with
+        | none =>
+            change matchesType (synth d g (.app f u)) a = true at h
+            rw [hs] at h
+            simp [matchesType] at h
+        | some b =>
+            change matchesType (synth d g (.app f u)) a = true at h
+            rw [hs] at h
+            have heq : b = a := by
+              exact beq_iff_eq.mp (by simpa [matchesType] using h)
+            exact heq ▸ appSynth d g b hs
+      · intro d g a h
+        exact appSynth d g a h
+  | lam body ih =>
+      constructor
+      · intro d g a h
+        cases a with
+        | var i => simp [checkAt, analyse] at h
+        | all k b => simp [checkAt, analyse] at h
+        | abs k b => simp [checkAt, analyse] at h
+        | app f u => simp [checkAt, analyse] at h
+        | arr dom cod =>
+            by_cases hk : Representability.inferKind d dom == some .star
+            · have hk' : Representability.inferKind d dom = some .star :=
+                beq_iff_eq.mp hk
+              have hbody : checkAt d (dom :: g) body cod = true := by
+                simpa [checkAt, analyse, hk'] using h
+              exact .lam (Representability.infer_iff.mp hk')
+                (ih.1 d (dom :: g) cod hbody)
+            · have hk' : Representability.inferKind d dom ≠ some .star := by
+                intro hk'
+                apply hk
+                exact beq_iff_eq.mpr hk'
+              have hkind : Representability.inferKind d dom = some .star := by
+                have hh :
+                    Representability.inferKind d dom = some .star ∧
+                      (analyse body d (dom :: g)).2 cod = true := by
+                  simpa [checkAt, analyse] using h
+                exact hh.1
+              exfalso
+              apply hk'
+              exact hkind
+      · intro d g a h
+        simp [synth, analyse] at h
+
+theorem checkAt_sound {d : List Kind} {g : List Ty} {m : Term} {a : Ty}
+    (h : checkAt d g m a = true) : F1.HasType d g m a :=
+  (analyse_sound m).1 d g a h
+
+theorem synth_sound {d : List Kind} {g : List Ty} {m : Term} {a : Ty}
+    (h : synth d g m = some a) : F1.HasType d g m a :=
+  (analyse_sound m).2 d g a h
+
+/-! ## Beta-normal arrow completeness -/
+
+mutual
+
+  /-- A neutral beta-normal spine has a typed variable head. -/
+  inductive Neutral : List Kind → List Ty → Term → Ty → Prop where
+    | var {d : List Kind} {g : List Ty} {i : Nat} {a : Ty} :
+        g[i]? = some a → F1.HasKind d a .star → Neutral d g (.var i) a
+    | app {d : List Kind} {g : List Ty} {f u : Term} {a b : Ty} :
+        Neutral d g f (.arr a b) → Normal d g u a →
+          Neutral d g (.app f u) b
+
+  /-- Beta-normal terms in the arrow fragment. -/
+  inductive Normal : List Kind → List Ty → Term → Ty → Prop where
+    | neutral {d : List Kind} {g : List Ty} {m : Term} {a : Ty} :
+        Neutral d g m a → Normal d g m a
+    | lam {d : List Kind} {g : List Ty} {m : Term} {a b : Ty} :
+        F1.HasKind d a .star → Normal d (a :: g) m b →
+          Normal d g (.lam m) (.arr a b)
+
+end
+
+private theorem complete (m : Term) :
+    (∀ (d : List Kind) (g : List Ty) (a : Ty),
+      Normal d g m a → checkAt d g m a = true) ∧
+    (∀ (d : List Kind) (g : List Ty) (a : Ty),
+      Neutral d g m a → synth d g m = some a) := by
+  induction m with
+  | var i =>
+      constructor
+      · intro d g a h
+        cases h with
+        | neutral hneutral =>
+            cases hneutral with
+            | var hlook hk =>
+                have hk' := Representability.infer_iff.mpr hk
+                simp [checkAt, analyse, matchesType, hlook, hk']
+      · intro d g a h
+        cases h with
+        | var hlook hk =>
+            have hk' := Representability.infer_iff.mpr hk
+            simp [synth, analyse, hlook, hk']
+  | app f u ihf ihu =>
+      constructor
+      · intro d g a h
+        cases h with
+        | neutral hneutral =>
+            cases hneutral with
+            | app hfun harg =>
+                have hf := ihf.2 d g _ hfun
+                have hu := ihu.1 d g _ harg
+                have hf' := hf
+                simp only [synth] at hf'
+                have hu' := hu
+                simp only [checkAt] at hu'
+                simp [checkAt, analyse, hf', hu', matchesType]
+      · intro d g a h
+        cases h with
+        | app hfun harg =>
+            have hf := ihf.2 d g _ hfun
+            have hu := ihu.1 d g _ harg
+            have hf' := hf
+            simp only [synth] at hf'
+            have hu' := hu
+            simp only [checkAt] at hu'
+            simp [synth, analyse, hf', hu']
+  | lam body ih =>
+      constructor
+      · intro d g a h
+        cases h with
+        | neutral hneutral =>
+            cases hneutral
+        | lam hk hbody =>
+            have hk' := Representability.infer_iff.mpr hk
+            have hb := ih.1 d _ _ hbody
+            have hb' := hb
+            simp only [checkAt] at hb'
+            simp [checkAt, analyse, hk', hb']
+      · intro d g a h
+        cases h
+
+theorem normal_complete {d : List Kind} {g : List Ty} {m : Term} {a : Ty}
+    (h : Normal d g m a) : checkAt d g m a = true :=
+  (complete m).1 d g a h
+
+theorem neutral_complete {d : List Kind} {g : List Ty} {m : Term} {a : Ty}
+    (h : Neutral d g m a) : synth d g m = some a :=
+  (complete m).2 d g a h
+
+theorem normal_sound {d : List Kind} {g : List Ty} {m : Term} {a : Ty}
+    (h : Normal d g m a) : F1.HasType d g m a :=
+  checkAt_sound (normal_complete h)
+
+/-! ## Closing the recovered target scheme -/
+
+private theorem generalize_many (n : Nat)
     (h : F1.HasType (List.replicate n (.star : Kind) ++ d)
       (g.map (renameDepth n)) m t) :
     F1.HasType d g m (Finite.closeSlots n t) := by
@@ -101,89 +316,26 @@ theorem generalize_many (n : Nat)
       simpa [List.replicate_succ, List.map_map, Function.comp_def,
         renameDepth] using h
 
-/-- A slot skeleton can be closed under all of its observed columns in any
-kind context and beside any live term declarations. -/
-theorem first_slotTyping_closed_live {slots : List Ty}
-    (hSlots : Finite.FirstSlotFamily slots)
-    {m : Term} {a : Finite.SlotExpr slots}
-    (h : Finite.SlotTyping slots [] m a)
-    (d : List Kind) (g : List Ty) :
-    F1.HasType d g m (Finite.closeSlots slots.length (a.first slots 0)) := by
-  have hbody := first_slotTyping_live hSlots h d
-    (g.map (renameDepth slots.length))
-  exact generalize_many slots.length hbody
+/-- Open all finite columns, run the structural checker, and close the
+ordinary quantifiers again. -/
+def check (d : List Kind) (g : List Ty) (m : Term)
+    (z : LocalShared.Spec) : Bool :=
+  checkAt
+    (List.replicate z.inputs.length (.star : Kind) ++ d)
+    (g.map (renameDepth z.inputs.length)) m
+    (z.body.first z.inputs 0)
 
-/-! ## The K recovery theorem -/
-
-private theorem kShape_eq {slots : List Ty} {e : Finite.SlotExpr slots}
-    (h : kShape e = true) :
-    ∃ (i₁ i₀ : Fin slots.length),
-      i₁.val = 1 ∧ i₀.val = 0 ∧
-      e = .arr (.slot i₁) (.arr (.slot i₀) (.slot i₁)) := by
-  cases e with
-  | slot i => simp [kShape] at h
-  | arr a b =>
-      cases a with
-      | slot i₁ =>
-          cases b with
-          | slot i => simp [kShape] at h
-          | all _ => simp [kShape] at h
-          | arr b₀ b₁ =>
-              cases b₀ with
-              | slot i₀ =>
-                  cases b₁ with
-                  | slot i₂ =>
-                      simp only [kShape] at h
-                      have hh := Bool.and_eq_true_iff.mp h
-                      have hh' := Bool.and_eq_true_iff.mp hh.1
-                      have hi₁ := beq_iff_eq.mp hh'.1
-                      have hi₀ := beq_iff_eq.mp hh'.2
-                      have hi₂ := beq_iff_eq.mp hh.2
-                      refine ⟨i₁, i₀, hi₁, hi₀, ?_⟩
-                      have hi₂' : i₂ = i₁ :=
-                        Fin.ext (hi₂.trans hi₁.symm)
-                      exact congrArg
-                        (fun i : Fin slots.length =>
-                          Finite.SlotExpr.arr (Finite.SlotExpr.slot i₁)
-                            (Finite.SlotExpr.arr (Finite.SlotExpr.slot i₀)
-                              (Finite.SlotExpr.slot i))) hi₂'
-                  | arr _ _ => simp [kShape] at h
-                  | all _ => simp [kShape] at h
-              | arr _ _ => simp [kShape] at h
-              | all _ => simp [kShape] at h
-      | arr _ _ => simp [kShape] at h
-      | all _ => simp [kShape] at h
-  | all _ => simp [kShape] at h
-
-private theorem kestrel_skeleton {slots : List Ty}
-    {i₁ i₀ : Fin slots.length}
-    (h₁ : i₁.val = 1) (h₀ : i₀.val = 0) :
-    Finite.SlotTyping slots [] Term.kestrel
-      (.arr (.slot i₁) (.arr (.slot i₀) (.slot i₁))) := by
-  apply Finite.SlotTyping.lam
-  apply Finite.SlotTyping.lam
-  apply Finite.SlotTyping.var
-  simp [h₁, h₀]
-
-/-- The requested kernel-certified checker soundness theorem. -/
+/-- Kernel-certified soundness of the executable finite-scheme introduction. -/
 theorem sound (h : check d g m z = true) :
     F1.HasType d g m z.target := by
-  have hm : m = Term.kestrel := by
-    have hm' := (Bool.and_eq_true_iff.mp h).1
-    exact beq_iff_eq.mp hm'
-  have he := (Bool.and_eq_true_iff.mp h).2
-  obtain ⟨i₁, i₀, hi₁, hi₀, hbody⟩ := kShape_eq he
-  subst m
-  change F1.HasType d g Term.kestrel
-    (Finite.closeSlots z.inputs.length (z.body.first z.inputs 0))
-  rw [hbody]
-  have hSlots : Finite.FirstSlotFamily z.inputs :=
-    (Finite.of_closed_kinding z.kind).2.1
-  have hskeleton := kestrel_skeleton hi₁ hi₀
-  simpa [LocalShared.Spec.target, FiniteClients.lowScheme] using
-    first_slotTyping_closed_live hSlots hskeleton d g
+  have hbody : F1.HasType
+      (List.replicate z.inputs.length (.star : Kind) ++ d)
+      (g.map (renameDepth z.inputs.length)) m
+      (z.body.first z.inputs 0) := by
+    exact checkAt_sound h
+  exact generalize_many z.inputs.length hbody
 
-/-! ## A concrete two-column K client -/
+/-! ## Examples -/
 
 def twoColumnKSpec : LocalShared.Spec where
   inputs := [Finite.unaryIdentity, Finite.unaryIdentity]
@@ -201,14 +353,58 @@ def twoColumnKSpec : LocalShared.Spec where
   body := .arr (.slot ⟨1, by decide⟩)
     (.arr (.slot ⟨0, by decide⟩) (.slot ⟨1, by decide⟩))
 
-theorem twoColumnK :
-    F1.HasType [] [] Term.kestrel twoColumnKSpec.target := by
-  apply sound (d := []) (g := []) (m := Term.kestrel) (z := twoColumnKSpec)
-  decide
-
 theorem twoColumnK_checked :
     check [] [] Term.kestrel twoColumnKSpec = true := by
-  rfl
+  decide
+
+theorem twoColumnK :
+    F1.HasType [] [] Term.kestrel twoColumnKSpec.target := by
+  exact sound twoColumnK_checked
+
+def applySpec : LocalShared.Spec where
+  inputs := [Finite.unaryIdentity]
+  kind := by
+    intro i
+    have hi : i.val = 0 := by simpa using i.isLt
+    have hi' : i = ⟨0, by decide⟩ := Fin.ext hi
+    subst i
+    exact Finite.first_unaryIdentity []
+  body := .arr (.arr (.slot ⟨0, by decide⟩) (.slot ⟨0, by decide⟩))
+    (.arr (.slot ⟨0, by decide⟩) (.slot ⟨0, by decide⟩))
+
+def applyTerm : Term := .lam (.lam (.app (.var 1) (.var 0)))
+
+theorem apply_checked :
+    check [] [] applyTerm applySpec = true := by
+  decide
+
+theorem apply_typing :
+    F1.HasType [] [] applyTerm applySpec.target := by
+  exact sound apply_checked
+
+/- A genuine live neutral lookup at an arrow type, checked before scheme
+opening.  The same arbitrary-live-context support is used by `sound`; the
+scheme-level K example below also checks in a nonempty well-formed context. -/
+def liveArrow : Ty := .arr (.var 0) (.var 0)
+
+theorem liveArrow_kind : F1.HasKind [.star] liveArrow .star := by
+  exact .arr (.var rfl) (.var rfl)
+
+theorem live_checked_at :
+    checkAt [.star] [liveArrow] (.var 0) liveArrow = true := by
+  decide
+
+theorem live_typing_at :
+    F1.HasType [.star] [liveArrow] (.var 0) liveArrow := by
+  exact checkAt_sound live_checked_at
+
+theorem twoColumnK_nonempty_checked :
+    check [.star] [liveArrow] Term.kestrel twoColumnKSpec = true := by
+  decide
+
+theorem twoColumnK_nonempty :
+    F1.HasType [.star] [liveArrow] Term.kestrel twoColumnKSpec.target := by
+  exact sound twoColumnK_nonempty_checked
 
 end SchemeIntro
 end Lowering
