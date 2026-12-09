@@ -115,6 +115,11 @@ theorem closedLeaf_recover_target :
           (recover_from_normal [] closedLeaf_omega_kind closedLeaf_normal .refl)
     _ = some closedLeaf := by rfl
 
+theorem afterProper_recover :
+    ∃ binder body, (recover [] afterProper_omega_kind).map Subtype.val = some (.all binder body) := by
+  rw [recover_from_normal [] afterProper_omega_kind afterProper_normal .refl]
+  exact ⟨_, _, rfl⟩
+
 theorem afterProper_recover_target :
     (recover [] afterProper_omega_kind).map
       (fun a => a.val.realize .target) = some Rigid.unitTy := by
@@ -192,12 +197,7 @@ theorem Producers.Deriv.eliminate_fixed_closed
         (instantiate b u) ∧
     F1.HasType (kinds .target w) (ctx.map (Code.realize .target)) m
         (instantiate b u) := by
-  have both := h.both
-  have sourceArg : HasKind (kinds .source w) u k :=
-    ProducersSyntax.omega_closed (F1.Embedding.hasKind_embed hu)
-  have targetArg : F1.HasKind (kinds .target w) u k :=
-    Shared.closed_kind hu
-  exact ⟨.inst both.1 sourceArg, .inst both.2 targetArg⟩
+  exact (h.instFixed hk hu).both
 
 def liveFixedCode : Code [] := .fixed closedLeaf closedLeaf_kind
 
@@ -212,6 +212,18 @@ theorem live_fixed_eliminated :
     live_fixed_deriv properArgument properArgument_kind
   rw [closedLeaf_instantiate] at h
   exact h
+
+/-- A function accepts the eliminated value at its literal F₁ type. Both
+assumptions are used and the result is a structural judgment, so a surrounding
+client can continue after the formerly opaque elimination. -/
+theorem pass_fixed_result : Producers.Deriv (w := []) []
+    (.lam (.lam (.app (.var 0) (.var 1))))
+    (.arr liveFixedCode (.arr (.arr (.fixed afterProper afterProper_kind) ProducersExamples.unitCode)
+      ProducersExamples.unitCode)) := by
+  apply Producers.Deriv.lam
+  apply Producers.Deriv.lam
+  refine .app (.var rfl) ?_
+  exact .instFixed closedLeaf_kind properArgument_kind (.var rfl)
 
 #guard (recover [] closedLeaf_omega_kind).isSome
 #guard (recover [] afterProper_omega_kind).isSome

@@ -67,6 +67,12 @@ inductive Deriv : {w : List Binder} → List (Code w) → Term → Code w → Pr
   | inst {w} {ctx : List (Code w)} {b : Binder} {a : Code (b :: w)} {m : Term} :
       Deriv ctx m (.all b a) → (i : Instance w b) →
       Deriv (w := w) ctx m (a.substitute (assign i.output))
+  /-- A closed F₁ leaf can itself be a universal. Its raw eliminator keeps
+  the result as a closed leaf, available to the rest of the derivation. -/
+  | instFixed {w} {ctx : List (Code w)} {m : Term} {k : Kind} {b u : Ty}
+      (hk : F1.HasKind [] (.all k b) .star) (hu : F1.HasKind [] u k) :
+      Deriv ctx m (.fixed (.all k b) hk) →
+      Deriv ctx m (.fixed (instantiate b u) (by cases hk with | all hb => exact F1.Boundary.kind_instantiate hb hu))
   | conv : Deriv ctx m a → Equiv a b → Deriv ctx m b
 
 private theorem generalize_many (n : Nat)
@@ -142,6 +148,8 @@ theorem Deriv.both (h : Deriv (w := w) g m a) :
     · apply generalize_many
       simpa only [List.map_map, Function.comp_def, realize_weaken, Binder.width, kinds] using ih.2
   | inst _ i ih => exact ⟨source_step i _ ih.1, target_step i _ ih.2⟩
+  | instFixed _ hu _ ih =>
+    exact ⟨.inst ih.1 (omega_closed (F1.Embedding.hasKind_embed hu)), .inst ih.2 (Shared.closed_kind hu)⟩
   | conv _ eq ih =>
     exact ⟨.conv ih.1 (eq.converts .source) (Code.kinding _).1,
            .conv ih.2 (ConversionReflection.reflect_conv (Code.kinding _).2 (Code.kinding _).2
