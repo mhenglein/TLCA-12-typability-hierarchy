@@ -16,7 +16,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A003: Lower the finitely observed uses of one order-two constructor](../research/approaches/A003.md) (active)
   - Owner: Research integrator
-  - Next: Test source-only compatibility across raw typing rules in Q021.
+  - Next: Test higher-order values passed intact among ordinary clients, and acyclic binder-specific demand in Q025.
 
 ## Claims
 
@@ -66,7 +66,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C012: Nested finite schemes can be introduced and used under live assumptions](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: Find source-side conditions producing these annotations for Q021.
+  - Next: Use the annotated theorem as the interpretation of reconstructed raw derivations.
 
 - [C013: A computed scheme with a nonrepresentable output can be consumed by a closed program](../research/claims/C013.md) (established)
   - Owner: unassigned
@@ -78,11 +78,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C015: Finite source observations and result annotations can be recovered with conversion guarantees](../research/claims/C015.md) (established)
   - Owner: unassigned
-  - Next: Compare recovered types across elimination of a raw source universal in Q021.
+  - Next: Compare the raw finite-table reconstruction with first-order-preserving readback for shared declarations.
 
 - [C016: The source conclusion can omit an observation, and successful local type recoveries can disagree at elimination](../research/claims/C016.md) (established)
   - Owner: unassigned
-  - Next: Test a whole-derivation criterion in Q021 against both examples.
+  - Next: Keep the hidden-use control when testing a wider raw-proof condition.
+
+- [C017: A finite source shape test lowers a whole raw Fω derivation](../research/claims/C017.md) (supported)
+  - Owner: unassigned
+  - Next: Extend coverage beyond tables shared by all binders of a kind.
+
+- [C018: A closed identity proof defeats every finite table shared by constructor kind](../research/claims/C018.md) (supported)
+  - Owner: unassigned
+  - Next: Use the two one-entry tables as a positive control for Q025.
+
+- [C019: A closed input at the high variable still allows ordinary applications outside the table grammar](../research/claims/C019.md) (supported)
+  - Owner: unassigned
+  - Next: Retain this raw proof and its ordinary declaration in proposed extensions.
+
+- [C020: A shared high declaration can be specialized throughout an ordinary polymorphic client](../research/claims/C020.md) (supported)
+  - Owner: unassigned
+  - Next: Allow a computed or passed high scheme at the marked uses.
 
 ## Experiments
 
@@ -100,7 +116,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Derive or refute a source-only condition for compatible annotations at raw term rules in Q021.
+  - Next: Extend the marked-declaration theorem to higher-order values that can be passed or returned in an ordinary polymorphic context.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -168,4 +184,20 @@ No records yet.
 
 - [Q021: Can a raw source derivation supply compatible annotations at every term rule?](../research/questions/Q021.md) (open)
   - Owner: unassigned
-  - Next: Find a source-only compatibility condition across one entire derivation. Start with one common closed input at every use of H.
+  - Next: Retain ordinary applications in Q024 and reconcile separate higher-order binder tables in Q025.
+
+- [Q022: Can a source-only shape test lower every rule of a raw Fω typing proof?](../research/questions/Q022.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C017 when its supplied finite policy passes.
+
+- [Q023: Can one finite input table per kind always cover a finite source proof?](../research/questions/Q023.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the counterexample when testing a replacement policy.
+
+- [Q024: Can specialization preserve ordinary constructor applications to bound types?](../research/questions/Q024.md) (open)
+  - Owner: unassigned
+  - Next: Extend the marked-declaration theorem to a high value that passes intact through an ordinary client.
+
+- [Q025: Can distinct high binders use different finite tables throughout a raw proof?](../research/questions/Q025.md) (open)
+  - Owner: unassigned
+  - Next: Define acyclic demand across two high binders and prove alignment at shared applications.

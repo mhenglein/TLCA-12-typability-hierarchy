@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Derive or refute a source-only condition for compatible annotations at raw term rules in Q021.",
+      "next_step": "Extend the marked-declaration theorem to higher-order values that can be passed or returned in an ordinary polymorphic context.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -207,7 +207,7 @@
       "status": "active",
       "path": "research/approaches/A003.md",
       "owner": "Research integrator",
-      "next_step": "Test source-only compatibility across raw typing rules in Q021.",
+      "next_step": "Test higher-order values passed intact among ordinary clients, and acyclic binder-specific demand in Q025.",
       "depends_on": [
         "Q001"
       ],
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "Find source-side conditions producing these annotations for Q021.",
+      "next_step": "Use the annotated theorem as the interpretation of reconstructed raw derivations.",
       "depends_on": [
         "Q017",
         "C004",
@@ -626,7 +626,7 @@
       "status": "established",
       "path": "research/claims/C015.md",
       "owner": "",
-      "next_step": "Compare recovered types across elimination of a raw source universal in Q021.",
+      "next_step": "Compare the raw finite-table reconstruction with first-order-preserving readback for shared declarations.",
       "depends_on": [
         "Q020",
         "C012",
@@ -646,7 +646,7 @@
       "status": "open",
       "path": "research/questions/Q021.md",
       "owner": "",
-      "next_step": "Find a source-only compatibility condition across one entire derivation. Start with one common closed input at every use of H.",
+      "next_step": "Retain ordinary applications in Q024 and reconcile separate higher-order binder tables in Q025.",
       "depends_on": [
         "C012",
         "C013",
@@ -666,7 +666,7 @@
       "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
-      "next_step": "Test a whole-derivation criterion in Q021 against both examples.",
+      "next_step": "Keep the hidden-use control when testing a wider raw-proof condition.",
       "depends_on": [
         "Q021",
         "C015",
@@ -679,6 +679,154 @@
       "reviews": [
         "reviews/2026-12-09-producers.md"
       ]
+    },
+    {
+      "id": "Q022",
+      "title": "Can a source-only shape test lower every rule of a raw Fω typing proof?",
+      "status": "resolved",
+      "path": "research/questions/Q022.md",
+      "owner": "",
+      "next_step": "Use C017 when its supplied finite policy passes.",
+      "depends_on": [
+        "Q021",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OmegaTrace.lean",
+        "formal/FrontierResearch/Lowering/SourceForms.lean",
+        "formal/FrontierResearch/Lowering/TraceCheck.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C017",
+      "title": "A finite source shape test lowers a whole raw Fω derivation",
+      "status": "supported",
+      "path": "research/claims/C017.md",
+      "owner": "",
+      "next_step": "Extend coverage beyond tables shared by all binders of a kind.",
+      "depends_on": [
+        "Q022",
+        "C012",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OmegaTrace.lean",
+        "formal/FrontierResearch/Lowering/SourceForms.lean",
+        "formal/FrontierResearch/Lowering/TraceLowering.lean",
+        "formal/FrontierResearch/Lowering/TraceCheck.lean",
+        "formal/FrontierResearch/Lowering/TraceExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-source-traces.md"
+      ]
+    },
+    {
+      "id": "Q023",
+      "title": "Can one finite input table per kind always cover a finite source proof?",
+      "status": "resolved",
+      "path": "research/questions/Q023.md",
+      "owner": "",
+      "next_step": "Use the counterexample when testing a replacement policy.",
+      "depends_on": [
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/GrowingObservations.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C018",
+      "title": "A closed identity proof defeats every finite table shared by constructor kind",
+      "status": "supported",
+      "path": "research/claims/C018.md",
+      "owner": "",
+      "next_step": "Use the two one-entry tables as a positive control for Q025.",
+      "depends_on": [
+        "Q023",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/GrowingObservations.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-source-traces.md"
+      ]
+    },
+    {
+      "id": "Q024",
+      "title": "Can specialization preserve ordinary constructor applications to bound types?",
+      "status": "open",
+      "path": "research/questions/Q024.md",
+      "owner": "",
+      "next_step": "Extend the marked-declaration theorem to a high value that passes intact through an ordinary client.",
+      "depends_on": [
+        "C017",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OpenFirstOrder.lean",
+        "formal/FrontierResearch/Lowering/OrdinaryClient.lean",
+        "formal/FrontierResearch/Lowering/OrdinaryClientExamples.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C019",
+      "title": "A closed input at the high variable still allows ordinary applications outside the table grammar",
+      "status": "supported",
+      "path": "research/claims/C019.md",
+      "owner": "",
+      "next_step": "Retain this raw proof and its ordinary declaration in proposed extensions.",
+      "depends_on": [
+        "Q024",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OpenFirstOrder.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-source-traces.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "A shared high declaration can be specialized throughout an ordinary polymorphic client",
+      "status": "supported",
+      "path": "research/claims/C020.md",
+      "owner": "",
+      "next_step": "Allow a computed or passed high scheme at the marked uses.",
+      "depends_on": [
+        "Q024",
+        "C004",
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OrdinaryClient.lean",
+        "formal/FrontierResearch/Lowering/OrdinaryClientExamples.lean",
+        "formal/FrontierResearch/Lowering/OpenFirstOrder.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-source-traces.md"
+      ]
+    },
+    {
+      "id": "Q025",
+      "title": "Can distinct high binders use different finite tables throughout a raw proof?",
+      "status": "open",
+      "path": "research/questions/Q025.md",
+      "owner": "",
+      "next_step": "Define acyclic demand across two high binders and prove alignment at shared applications.",
+      "depends_on": [
+        "C018",
+        "C012"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/GrowingObservations.lean",
+        "formal/FrontierResearch/Lowering/TraceLowering.lean"
+      ],
+      "reviews": []
     }
   ]
 }

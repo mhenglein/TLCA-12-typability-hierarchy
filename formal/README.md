@@ -57,3 +57,16 @@ This builds the modules, checks the exact axiom list for every [audited declarat
 The [F₁ soundness proof](FrontierResearch/Lowering/Inhabitation.lean) covers every F₁ typing rule under well-formed assumptions. `no_closed_bottom` and `no_closed_independent` rule out all closed producers of the two indicated types. `splitting_aliases_fails` in [the source recovery module](FrontierResearch/Lowering/ProducersReadback.lean) then handles β-equivalent observations of *any* argument kind. [Ordinary argument](../research/claims/C014.md)
 
 [Hidden observations](FrontierResearch/Lowering/HiddenObservation.lean) checks `same_source_two_targets`, `conclusion_recovers_one` and the repair `recover_from_wider_derivation`. [Raw-rule tests](FrontierResearch/Lowering/RawRules.lean) checks successful but incompatible type recoveries at one universal elimination. `pass_fixed_result` uses the literal result inside a full program. [Worked examples](../research/claims/C016.md)
+
+## Starting from an original Fω proof
+
+| Read in this order | Lean entry points |
+|---|---|
+| Record the six original typing rules and recover the original judgment. | [`Trace.typing`, `trace_iff`](FrontierResearch/Lowering/OmegaTrace.lean) |
+| State the source grammar and prove that two codes for convertible source types coincide. | [`Fits`, `represents`, `coherent`, `substituted`](FrontierResearch/Lowering/SourceForms.lean) |
+| Derive compatible declarations and intermediate results across the full raw proof. | [`Admissible`, `reconstruct`, `closed_at`, `same_term`](FrontierResearch/Lowering/TraceLowering.lean) |
+| Decide the condition on a supplied proof and table. | [`fitsCheck_iff`, `traceCheck_iff`, `checked_same_term`](FrontierResearch/Lowering/TraceCheck.lean) |
+| Run self-application and a family with a hidden use. | [`self_at_one`, `hidden_iff`](FrontierResearch/Lowering/TraceExamples.lean) |
+| See why a single table per kind cannot cover every proof of a typable term. | [`no_shared_table`, `local_tables`](FrontierResearch/Lowering/GrowingObservations.lean) |
+| See an ordinary locally bound type argument survive in the target. | [`leaf_outside`, `rejected`, `target`](FrontierResearch/Lowering/OpenFirstOrder.lean) |
+| Retain arbitrary ordinary constructor applications around one marked higher-order declaration. | [`component_from_endpoint`, `lower`, `close_typable`](FrontierResearch/Lowering/OrdinaryClient.lean) · [Two distinct uses of one declaration](FrontierResearch/Lowering/OrdinaryClientExamples.lean) |
