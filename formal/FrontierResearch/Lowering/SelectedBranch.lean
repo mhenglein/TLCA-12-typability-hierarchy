@@ -1,3 +1,5 @@
+import FrontierResearch.Lowering.SpliceFirst
+import FrontierResearch.Lowering.SpliceOmega
 import FrontierResearch.Lowering.AtomicNormal
 
 /-! What happens to the application of the first argument of the projection. -/
@@ -83,5 +85,26 @@ theorem one_redex (h : HasType D G (apps s (v :: vs)) X) (hs : redexes s = 0)
     refine ⟨⟨b,rfl⟩,?_⟩
     change 1 + redexes (.lam b) + redexes v = 1
     omega
+
+/-- Under a source typing, the normal discarded component always lowers.
+Only the exact typing of the selected computation remains. -/
+theorem lower_iff (sc : Scoped s t vs) (nt : redexes t = 0)
+    (src : HasType [] [] (Splice.operator s t vs) (.arr W W)) :
+    F1.HasType [] [] (Splice.operator s t vs) (.arr W W) ↔
+    F1.HasType D G (apps s vs) X := by
+  obtain ⟨_,⟨a,ht⟩⟩ := (SpliceOmega.omega_iff sc).mp src
+  exact ⟨fun h => ((SpliceFirst.first_iff sc).mp h).1, fun h =>
+    (SpliceFirst.first_iff sc).mpr ⟨h, AtomicNormal.discarded ht nt⟩⟩
+
+/-- With no trailing arguments, every normal admitted pair retains the
+exact W→W typing. Its first component must literally be x. -/
+theorem no_trailing (sc : Scoped s t []) (ns : redexes s = 0) (nt : redexes t = 0)
+    (src : HasType [] [] (Splice.operator s t []) (.arr W W)) :
+    s = .var 1 ∧ F1.HasType [] [] (Splice.operator s t []) (.arr W W) := by
+  obtain ⟨hs,_⟩ := (SpliceOmega.omega_iff sc).mp src
+  have eq : s = .var 1 := normal_is_x hs ns
+  refine ⟨eq,(lower_iff sc nt src).mpr ?_⟩
+  subst s
+  exact .var (i := 1) rfl (.var rfl)
 
 end FrontierResearch.Lowering.SelectedBranch

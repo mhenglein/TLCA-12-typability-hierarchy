@@ -1,3 +1,6 @@
+import FrontierResearch.Lowering.OneUnusedSplice
+import FrontierResearch.Lowering.RelevantSupport
+import FrontierResearch.Lowering.VariableSpine
 import FrontierResearch.Lowering.NormalProducer
 import FrontierResearch.Lowering.OneUseSpine
 import FrontierResearch.Problem5.F1

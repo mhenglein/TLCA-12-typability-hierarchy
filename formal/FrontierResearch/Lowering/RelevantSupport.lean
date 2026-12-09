@@ -220,4 +220,17 @@ theorem no_projection_reduct (ne : nonErasing m = true) :
   have bad := (support_steps path ne).1
   contradiction
 
+/-- Given a source judgment at A and a finite normalization, the entire
+original non-erasing term contains x once and contains no other free variable. -/
+theorem atomic_counts (h : Omega.HasType Splice.D Splice.G m Splice.X)
+    (ne : nonErasing m = true) (path : Subject.Steps m n) (hn : redexes n = 0) :
+    occurrences 1 m = 1 ∧ ∀ j, j ≠ 1 → occurrences j m = 0 := by
+  have wf : ∀ a ∈ Splice.G, Omega.HasKind Splice.D a .star := by
+    intro a mem
+    simp only [Splice.G, List.mem_cons, List.not_mem_nil, or_false] at mem
+    rcases mem with rfl | rfl <;> exact .var rfl
+  have typed := SpliceOmega.typing_steps h wf path
+  obtain rfl := SelectedBranch.normal_is_x typed hn
+  exact reaches_var path ne
+
 end FrontierResearch.Lowering.RelevantSupport
