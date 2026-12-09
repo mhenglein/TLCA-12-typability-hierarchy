@@ -708,3 +708,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.SingleRedex.untypable_fast_control
 #print axioms FrontierResearch.Lowering.SingleRedex.source_scope
 #print axioms FrontierResearch.Lowering.SingleRedex.relocate_counterexample
+#print axioms FrontierResearch.Lowering.NonErasingControl.uses
+#print axioms FrontierResearch.Lowering.NonErasingControl.nonErasing
+#print axioms FrontierResearch.Lowering.NonErasingControl.original
+#print axioms FrontierResearch.Lowering.NonErasingControl.translated
+#print axioms FrontierResearch.Lowering.NonErasingControl.composition
+#print axioms FrontierResearch.Lowering.NonErasingControl.helperType
+#print axioms FrontierResearch.Lowering.NonErasingControl.composition_typing
+#print axioms FrontierResearch.Lowering.NonErasingControl.translated_typing
+#print axioms FrontierResearch.Lowering.NonErasingControl.original_not_typable
+#print axioms FrontierResearch.Lowering.NonErasingControl.unrestricted_helper_fails

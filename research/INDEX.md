@@ -212,6 +212,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine whether the Fω typing can be replaced on this class, or use Q048 to avoid dead arguments.
 
+- [C049: An inhabited helper does not guarantee reflection for the plain non-erasing replacement](../research/claims/C049.md) (established)
+  - Owner: unassigned
+  - Next: Test a forced helper declaration or the source-typable input restriction in Q048.
+
 ## Experiments
 
 No records yet.
@@ -404,4 +408,4 @@ No records yet.
 
 - [Q048: Does collapse on terms in which every lambda uses its bound variable imply full collapse?](../research/questions/Q048.md) (open)
   - Owner: unassigned
-  - Next: Test whether a non-erasing context can force a first-projection declaration under F₁ retyping.
+  - Next: Force the result to track the first argument, or prove reflection under a source typing premise.

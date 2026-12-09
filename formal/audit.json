@@ -3535,6 +3535,56 @@
       "name": "FrontierResearch.Lowering.SingleRedex.relocate_counterexample",
       "module": "FrontierResearch.Lowering.SingleRedex",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.uses",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.nonErasing",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.original",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.translated",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.composition",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.helperType",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.composition_typing",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.translated_typing",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.original_not_typable",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NonErasingControl.unrestricted_helper_fails",
+      "module": "FrontierResearch.Lowering.NonErasingControl",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

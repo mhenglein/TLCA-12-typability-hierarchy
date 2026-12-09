@@ -1820,16 +1820,35 @@
       "status": "open",
       "path": "research/questions/Q048.md",
       "owner": "",
-      "next_step": "Test whether a non-erasing context can force a first-projection declaration under F\u2081 retyping.",
+      "next_step": "Force the result to track the first argument, or prove reflection under a source typing premise.",
       "depends_on": [
         "C048"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
         "formal/FrontierResearch/Lowering/SingleRedex.lean",
-        "sources/literature.md"
+        "sources/literature.md",
+        "formal/FrontierResearch/Lowering/NonErasingControl.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C049",
+      "title": "An inhabited helper does not guarantee reflection for the plain non-erasing replacement",
+      "status": "established",
+      "path": "research/claims/C049.md",
+      "owner": "",
+      "next_step": "Test a forced helper declaration or the source-typable input restriction in Q048.",
+      "depends_on": [
+        "Q048",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NonErasingControl.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-closed-producers.md"
+      ]
     }
   ]
 }

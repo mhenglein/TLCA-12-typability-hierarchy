@@ -17,3 +17,7 @@ The first combined reproduction stopped at the audit inventory because three new
 ## Source boundary
 
 The historical search and the formal restrictions are independent. The coauthor’s primary announcement confirms effective retyping under a condition on occurrences in the source derivation. Her announcement omits its exact specification. Liquori and van Bakel et al. both identify GHR93 Theorem 2.2.1 as dependency erasure. Honsell's four-page publication list is a bibliography. It gives no theorem page or side condition. C046–C048 neither assume that predicate nor identify it with a repo rule. [Source audit](../sources/ghr93.md) · [1993 author announcement](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00026.html)
+
+## Non-erasing control
+
+In a separate checkout, a reader independently typed λc.((λz.c δ z) I) δ by assigning c the type ∀X.X and proved that ((λz.δ) I) δ reduces to δ δ, which has no F₁ typing. The integrator checked a stronger positive witness. The declaration of c can be inhabited by the closed composition function λf.λx.λg.f (g x). Applying the transformed term to this function gives a closed non-erasing term with an F₁ typing. The checks for bound-variable occurrence and closedness reduce in the kernel. The negative premise excludes unconditional reflection of this particular transformation. [Formal control](../formal/FrontierResearch/Lowering/NonErasingControl.lean) · [Remaining Q048](../research/questions/Q048.md)

@@ -34,6 +34,7 @@ import FrontierResearch.Lowering.ObserverFamily
 import FrontierResearch.Lowering.ObserverVariable
 import FrontierResearch.Lowering.ClosedProducer
 import FrontierResearch.Lowering.SingleRedex
+import FrontierResearch.Lowering.NonErasingControl
 
 /-!
 # TLCA Problem 12 formal lane
