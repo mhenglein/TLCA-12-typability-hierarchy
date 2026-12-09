@@ -1,16 +1,9 @@
 import FrontierResearch.Lowering.OmegaTrace
 import FrontierResearch.Lowering.LocalClasses
 
-/-! A raw source-side witness for carrying a higher-order scheme.
-
-The term below first computes `f p`, where the result is a high scheme, then
-instantiates that result with a live ordinary type `g X`.  The proof uses the
-six raw `OmegaTrace.Trace` rules only: variables, application, instantiation,
-conversion, and two lambdas.  `LocalClasses.covered_accepts` supplies the
-source-side uniform instance check, and `LocalTrace.lower` supplies the
-first-order result.  There is no target typing premise and no interface-level
-wrapper in this file.
--/
+/-! The value returned by `f p` has a higher-order scheme. Instantiate
+that scheme with the constant constructor returning the live type `g X`,
+then apply the resulting function to x. The final theorem closes both g and X. -/
 namespace FrontierResearch.Lowering.CarriedSchemes.RawExample
 
 open Problem5 Problem5.Omega
@@ -54,11 +47,6 @@ theorem scheme_kind : HasKind kinds carriedS .star := by
     (.app (.var rfl) identity_kind_high)
     (.app (.var rfl) identity_kind_high)
 
-theorem body_kind : HasKind (Rigid.high :: kinds) carriedBody .star := by
-  exact .arr
-    (.app (.var rfl) (.abs (.var rfl)))
-    (.app (.var rfl) (.abs (.var rfl)))
-
 theorem f_kind : HasKind kinds carriedF Rigid.high := by
   apply HasKind.abs
   exact ProducersSyntax.omega_rename live_b_kind
@@ -71,41 +59,18 @@ theorem f_identity_beta :
     (.app (.var 1) (.var 0))
   exact .beta
 
-/- The six-rule source derivation for `λS. λf. λx. (f S) x`. -/
+/-- The quantifier elimination acts on an application in the raw source tree. -/
 def sourceTrace : Trace kinds [] carriedTerm carriedType := by
-  have p : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
-      (.var 2) carriedS := .var rfl scheme_kind
-  have f : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
-      (.var 1) (.arr carriedS carriedS) :=
-    .var rfl (.arr scheme_kind scheme_kind)
-  have fp : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
-      (.app (.var 1) (.var 2)) carriedS := .app f p
-  have inst : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
-      (.app (.var 1) (.var 2))
-      (.arr (.app carriedF Conversion.identity) (.app carriedF Conversion.identity)) := by
-    have h := Trace.inst fp f_kind
-    change Trace kinds [liveB, .arr carriedS carriedS, carriedS]
-      (.app (.var 1) (.var 2))
-      (.arr (.app carriedF Conversion.identity) (.app carriedF Conversion.identity)) at h
-    exact h
-  have x : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
-      (.var 0) (.app carriedF Conversion.identity) := by
-    exact .conv (.var rfl live_b_kind) (.sym f_identity_beta)
-      (by exact .app f_kind identity_kind_source)
-  have app : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
-      (.app (.app (.var 1) (.var 2)) (.var 0))
-      (.app carriedF Conversion.identity) := .app inst x
-  have body : Trace kinds [liveB, .arr carriedS carriedS, carriedS]
-      (.app (.app (.var 1) (.var 2)) (.var 0)) liveB := by
-    exact .conv app f_identity_beta live_b_kind
-  have lx : Trace kinds [.arr carriedS carriedS, carriedS]
-      (.lam (.app (.app (.var 1) (.var 2)) (.var 0))) (.arr liveB liveB) :=
-    .lam live_b_kind body
-  have lf : Trace kinds [carriedS]
-      (.lam (.lam (.app (.app (.var 1) (.var 2)) (.var 0))))
-      (.arr (.arr carriedS carriedS) (.arr liveB liveB)) :=
-    .lam (.arr scheme_kind scheme_kind) lx
-  exact .lam scheme_kind lf
+  let ctx := [liveB, .arr carriedS carriedS, carriedS]
+  have returned : Trace kinds ctx (.app (.var 1) (.var 2)) carriedS :=
+    .app (.var rfl (.arr scheme_kind scheme_kind)) (.var rfl scheme_kind)
+  have used : Trace kinds ctx (.app (.var 1) (.var 2))
+      (.arr (.app carriedF Conversion.identity) (.app carriedF Conversion.identity)) :=
+    .inst returned f_kind
+  have x : Trace kinds ctx (.var 0) (.app carriedF Conversion.identity) :=
+    .conv (.var rfl live_b_kind) f_identity_beta.sym (.app f_kind identity_kind_source)
+  exact .lam scheme_kind (.lam (.arr scheme_kind scheme_kind) (.lam live_b_kind
+    (.conv (.app used x) f_identity_beta live_b_kind)))
 
 theorem sourceTrace_typing :
     HasType kinds [] carriedTerm carriedType := sourceTrace.typing
@@ -114,7 +79,7 @@ theorem sourceTrace_covered : covered sourceTrace := by
   have hi : InstanceClass kinds Rigid.high
       (functionPattern.fill (.app (.var 0) Conversion.identity)) carriedF :=
     .uniform functionPattern identity_kind_high .refl
-  simp [sourceTrace, covered, id, hi]
+  simp [sourceTrace, covered, hi]
 
 theorem sourceTrace_accepts : accepts sourceTrace = true :=
   covered_accepts sourceTrace sourceTrace_covered
@@ -188,25 +153,20 @@ theorem live_b_project : project live_b_kind = liveB := by
 
 theorem sourceTrace_projection :
     project (proper sourceTrace.typing) = projectedTarget := by
-  have he : proper sourceTrace.typing = carried_type_kind :=
-    Subsingleton.elim _ _
-  rw [he]
-  have h1 : project carried_type_kind =
-      .arr (project scheme_kind)
-        (project (.arr (.arr scheme_kind scheme_kind)
-          (.arr live_b_kind live_b_kind))) :=
-    project_arr scheme_kind (.arr (.arr scheme_kind scheme_kind)
-      (.arr live_b_kind live_b_kind))
-  rw [h1]
-  rw [project_arr (.arr scheme_kind scheme_kind)
-    (.arr live_b_kind live_b_kind)]
-  rw [project_arr scheme_kind scheme_kind]
-  rw [project_arr live_b_kind live_b_kind]
-  rw [scheme_project, live_b_project]
+  change project (HasKind.arr scheme_kind (HasKind.arr (HasKind.arr scheme_kind scheme_kind)
+    (HasKind.arr live_b_kind live_b_kind))) = _
+  rw [project_arr scheme_kind (HasKind.arr (HasKind.arr scheme_kind scheme_kind) (HasKind.arr live_b_kind live_b_kind)),
+    project_arr (HasKind.arr scheme_kind scheme_kind) (HasKind.arr live_b_kind live_b_kind),
+    project_arr scheme_kind scheme_kind, project_arr live_b_kind live_b_kind, scheme_project, live_b_project]
 
 theorem lowered_literal_target :
     F1.HasType (kinds.map cut) [] carriedTerm projectedTarget := by
   rw [← sourceTrace_projection]
   exact sourceTrace_lowered
+
+theorem closed_carried :
+    HasType [] [] carriedTerm (.all Rigid.unary (.all .star carriedType)) ∧
+    F1.HasType [] [] carriedTerm (.all Rigid.unary (.all .star projectedTarget)) :=
+  ⟨.gen (.gen sourceTrace_typing), .gen (.gen lowered_literal_target)⟩
 
 end FrontierResearch.Lowering.CarriedSchemes.RawExample
