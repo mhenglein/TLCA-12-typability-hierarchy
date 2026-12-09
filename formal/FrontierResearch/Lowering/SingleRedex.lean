@@ -139,6 +139,43 @@ theorem single_source (h : HasType d g m a) : HasType d g (single m) a := by
   exact .app (.lam id_kind (guard_typing h 0 Nat.succ (ctx := idType :: g) rfl
     (fun {_ _} look => look))) identity
 
+private theorem first_id_kind : F1.HasKind d idType .star := .all (.arr (.var rfl) (.var rfl))
+
+private theorem guard_first (h : F1.HasType d g m a) {ctx : List Ty} (r : Nat) (ren : Nat → Nat)
+    (hr : ctx[r]? = some idType) (env : ∀ {i t}, g[i]? = some t → ctx[ren i]? = some t) :
+    F1.HasType d ctx (guard r ren m) a := by
+  induction h generalizing ctx r ren with
+  | var look hk => exact .var (env look) hk
+  | lam hk hb ih =>
+    apply F1.HasType.lam hk
+    apply ih (r := r+1) (ren := upRen ren) hr
+    intro i t look
+    cases i with
+    | zero => exact look
+    | succ i => exact env look
+  | app hf hu ihf ihu =>
+    have fn := ihf r ren hr env
+    have arg := ihu r ren hr env
+    have atArrow := F1.HasType.inst (F1.HasType.var hr first_id_kind) (F1.Boundary.typing_is_proper hf)
+    exact .app (.app atArrow fn) arg
+  | gen hb ih =>
+    apply F1.HasType.gen
+    apply ih r ren (Finite.map_getElem? (Ty.rename Nat.succ) hr)
+    intro i t look
+    rw [List.getElem?_map] at look
+    obtain ⟨v, hv, rfl⟩ := Option.map_eq_some_iff.mp look
+    exact Finite.map_getElem? _ (env hv)
+  | inst _ hk ih => exact .inst (ih r ren hr env) hk
+  | conv _ cv hk ih => exact .conv (ih r ren hr env) cv hk
+
+/-- The same identity declaration and the original result also work
+when the original typing already belongs to F₁. -/
+theorem single_first (h : F1.HasType d g m a) : F1.HasType d g (single m) a := by
+  have identity : F1.HasType d g Term.identity idType :=
+    .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+  exact .app (.lam first_id_kind (guard_first h 0 Nat.succ (ctx := idType :: g) rfl
+    (fun {_ _} look => look))) identity
+
 /-- Take one leftmost weak-head step. Evaluation stops at an outer lambda. -/
 def headStep : Term → Option Term
   | .app (.lam body) arg => some (Subject.inst body arg)
