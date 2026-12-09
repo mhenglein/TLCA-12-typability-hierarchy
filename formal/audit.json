@@ -4225,6 +4225,11 @@
       "name": "FrontierResearch.Lowering.PointwiseSource.substitute_types",
       "module": "FrontierResearch.Lowering.PointwiseSource",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NormalProducer.Simple.result_ordinary",
+      "module": "FrontierResearch.Lowering.NormalProducer",
+      "allowed_axioms": ["propext"]
     }
   ]
 }

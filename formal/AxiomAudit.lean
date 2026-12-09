@@ -846,3 +846,4 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.NormalProducer.normal_at_W
 #print axioms FrontierResearch.Lowering.SchemeObservation.open_independent
 #print axioms FrontierResearch.Lowering.PointwiseSource.substitute_types
+#print axioms FrontierResearch.Lowering.NormalProducer.Simple.result_ordinary
