@@ -1,5 +1,5 @@
 import FrontierResearch.Lowering.GenericTrace
-import FrontierResearch.Lowering.Rigid
+import FrontierResearch.Lowering.TraceLowering
 
 /-! Source-side agreement for the generic trace checker.
 
@@ -16,23 +16,7 @@ open FiniteClients LocalKinding LocalProjection LocalColumns ConversionCore Conv
 open Finite (SlotExpr)
 open TransportFamily TransportFamilyRead TransportShape
 
-private theorem star_arrow (h : Star (.arr a b) t) :
-    ∃ x y, t = .arr x y ∧ Star a x ∧ Star b y := by
-  induction h with
-  | refl => exact ⟨_, _, rfl, .refl, .refl⟩
-  | tail _ step ih =>
-    obtain ⟨x, y, rfl, hx, hy⟩ := ih
-    cases step with
-    | arr l r => exact ⟨_, _, rfl, .tail hx l, .tail hy r⟩
-
-private theorem star_all (h : Star (.all k b) t) :
-    ∃ u, t = .all k u ∧ Star b u := by
-  induction h with
-  | refl => exact ⟨_, rfl, .refl⟩
-  | tail _ step ih =>
-    obtain ⟨x, rfl, hx⟩ := ih
-    cases step with
-    | all s => exact ⟨_, rfl, .tail hx s⟩
+open TraceLowering (star_arrow star_all)
 
 private theorem conv_arrow_right (h : Conv (.arr a b) (.arr c d)) : Conv b d := by
   obtain ⟨w, l, r⟩ := convJoin h
@@ -226,7 +210,6 @@ theorem run_source (t : Trace d g m a) (hg : Align g env)
           next eq =>
               cases happ
               have hf' := ihf hg hf
-              have hu' := ihu hg hu
               exact conv_arrow_right hf'
           next => contradiction
   | @gen q d m b g t ih =>

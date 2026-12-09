@@ -21,7 +21,7 @@ def Admissible (p : Policy) : {d : List Kind} → {g : List Ty} → {m : Term} �
       Admissible p body ∧ ∀ i, Fits p d ((p.obs k i).apply u)
   | _, _, _, _, .conv body _ _ => Admissible p body
 
-private theorem star_arrow (h : Star (.arr a b) t) :
+theorem star_arrow (h : Star (.arr a b) t) :
     ∃ x y, t = .arr x y ∧ Star a x ∧ Star b y := by
   induction h with
   | refl => exact ⟨_, _, rfl, .refl, .refl⟩
@@ -30,7 +30,7 @@ private theorem star_arrow (h : Star (.arr a b) t) :
     cases step with
     | arr l r => exact ⟨_, _, rfl, .tail hx l, .tail hy r⟩
 
-private theorem star_all (h : Star (.all k b) t) :
+theorem star_all (h : Star (.all k b) t) :
     ∃ u, t = .all k u ∧ Star b u := by
   induction h with
   | refl => exact ⟨_, rfl, .refl⟩
