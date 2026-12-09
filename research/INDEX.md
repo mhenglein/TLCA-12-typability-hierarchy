@@ -202,7 +202,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C046: Closed producers of the two-input scheme take two independent types in Fω](../research/claims/C046.md) (established)
   - Owner: unassigned
-  - Next: See C050 for all finite families and Q050 for exact F₁ typing on normal subjects.
+  - Next: See C050 for all finite families and C052 for exact F₁ typing on normal subjects.
 
 - [C047: Closed one-step expansions of K at either fixed type suffice to test collapse](../research/claims/C047.md) (established)
   - Owner: unassigned
@@ -214,11 +214,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C049: An inhabited helper does not guarantee reflection for the plain non-erasing replacement](../research/claims/C049.md) (established)
   - Owner: unassigned
-  - Next: Test a forced helper declaration or the source-typable input restriction in Q048.
+  - Next: C051 keeps one unused binder in K. Find a reflecting test with no unused binder in its complete subject.
 
 - [C050: A closed producer can separate any finite family of distinct monomorphic unary inputs in Fω](../research/claims/C050.md) (established)
   - Owner: unassigned
-  - Next: Test how the exact low result scheme behaves on normal subjects, then on a redex.
+  - Next: Use C052 on normal producers. Determine which non-normal producers keep the same low scheme.
+
+- [C051: One redex and one unused binder suffice to test the full typability question](../research/claims/C051.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether a completely non-erasing subject also suffices when the target type is existential.
+
+- [C052: Normal terms keep their exact ordinary prenex types in F₁](../research/claims/C052.md) (established)
+  - Owner: unassigned
+  - Next: Test how far this extends to one polymorphic declaration on the left of an arrow.
+
+- [C053: Collapse is equivalent to exact retyping of canonical normal operators at W→W](../research/claims/C053.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether one use of the polymorphic input suffices in Q052, or whether shared uses matter.
 
 ## Experiments
 
@@ -236,7 +248,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Determine which jointly realizable rows one unchanged or retyped term declaration can support.
+  - Next: Determine whether one shared declaration works throughout an arbitrary finite specialization. C052 handles closed normal producers. The printed 1993 hypothesis remains unverified.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -248,7 +260,7 @@ No records yet.
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Determine F₁ typability of the source-typable one-redex test from C048.
+  - Next: Use C053 to test exact F₁ retyping on canonical normal operators at W→W. Q052 starts with one use of the input.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -408,12 +420,24 @@ No records yet.
 
 - [Q047: Can closed derivations separate each member of a finite family of monomorphic unary constructors?](../research/questions/Q047.md) (resolved)
   - Owner: unassigned
-  - Next: Test exact F₁ typing on normal producers in Q050.
+  - Next: Use C052 for the exact F₁ result on normal subjects. Extend that result to a controlled class containing redexes.
 
 - [Q048: Does collapse on terms in which every lambda uses its bound variable imply full collapse?](../research/questions/Q048.md) (open)
   - Owner: unassigned
-  - Next: Force the result to track the first argument, or prove reflection under a source typing premise.
+  - Next: Find a complete non-erasing subject whose existential F₁ typability reflects the input. C051 confines the only unused binder to K.
 
-- [Q050: Can a normal closed producer keep its exact prenex arrow result in F₁?](../research/questions/Q050.md) (open)
+- [Q049: Does one syntactic redex with one unused binder suffice to test collapse?](../research/questions/Q049.md) (resolved)
   - Owner: unassigned
-  - Next: Prove a simple-context inversion lemma for neutral spines and normal lambdas.
+  - Next: Use C051 and C053 to locate the remaining non-erasing and fixed-type obligations.
+
+- [Q050: Can a normal closed producer keep its exact prenex arrow result in F₁?](../research/questions/Q050.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C052 for normal programs at ordinary prenex results. Test one polymorphic input at W→W in Q052.
+
+- [Q051: Does collapse reduce to exact retyping at one closed normal operator type?](../research/questions/Q051.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C053 to isolate which uses of the polymorphic input require higher-order instantiation.
+
+- [Q052: Does a single use of W suffice for exact F₁ retyping at W→W?](../research/questions/Q052.md) (open)
+  - Owner: unassigned
+  - Next: Handle a first-class or partly applied input and hidden types in its arguments. Three basic uses have exact F₁ typings.

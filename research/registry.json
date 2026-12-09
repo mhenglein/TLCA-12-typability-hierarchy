@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Determine which jointly realizable rows one unchanged or retyped term declaration can support.",
+      "next_step": "Determine whether one shared declaration works throughout an arbitrary finite specialization. C052 handles closed normal producers. The printed 1993 hypothesis remains unverified.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -122,7 +122,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Determine F\u2081 typability of the source-typable one-redex test from C048.",
+      "next_step": "Use C053 to test exact F\u2081 retyping on canonical normal operators at W\u2192W. Q052 starts with one use of the input.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -1704,7 +1704,7 @@
       "status": "established",
       "path": "research/claims/C046.md",
       "owner": "",
-      "next_step": "See C050 for all finite families and Q050 for exact F\u2081 typing on normal subjects.",
+      "next_step": "See C050 for all finite families and C052 for exact F\u2081 typing on normal subjects.",
       "depends_on": [
         "Q044",
         "C045"
@@ -1802,7 +1802,7 @@
       "status": "resolved",
       "path": "research/questions/Q047.md",
       "owner": "",
-      "next_step": "Test exact F\u2081 typing on normal producers in Q050.",
+      "next_step": "Use C052 for the exact F\u2081 result on normal subjects. Extend that result to a controlled class containing redexes.",
       "depends_on": [
         "C046",
         "C044"
@@ -1828,7 +1828,7 @@
       "status": "open",
       "path": "research/questions/Q048.md",
       "owner": "",
-      "next_step": "Force the result to track the first argument, or prove reflection under a source typing premise.",
+      "next_step": "Find a complete non-erasing subject whose existential F\u2081 typability reflects the input. C051 confines the only unused binder to K.",
       "depends_on": [
         "C048"
       ],
@@ -1846,7 +1846,7 @@
       "status": "established",
       "path": "research/claims/C049.md",
       "owner": "",
-      "next_step": "Test a forced helper declaration or the source-typable input restriction in Q048.",
+      "next_step": "C051 keeps one unused binder in K. Find a reflecting test with no unused binder in its complete subject.",
       "depends_on": [
         "Q048",
         "C048"
@@ -1864,7 +1864,7 @@
       "status": "established",
       "path": "research/claims/C050.md",
       "owner": "",
-      "next_step": "Test how the exact low result scheme behaves on normal subjects, then on a redex.",
+      "next_step": "Use C052 on normal producers. Determine which non-normal producers keep the same low scheme.",
       "depends_on": [
         "Q047",
         "C046",
@@ -1888,17 +1888,142 @@
     {
       "id": "Q050",
       "title": "Can a normal closed producer keep its exact prenex arrow result in F\u2081?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q050.md",
       "owner": "",
-      "next_step": "Prove a simple-context inversion lemma for neutral spines and normal lambdas.",
+      "next_step": "Use C052 for normal programs at ordinary prenex results. Test one polymorphic input at W\u2192W in Q052.",
       "depends_on": [
         "C050",
         "C048"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/FiniteProducer.lean",
-        "formal/FrontierResearch/Lowering/SingleRedex.lean"
+        "formal/FrontierResearch/Lowering/NormalProducer.lean",
+        "formal/FrontierResearch/Lowering/NormalSpine.lean",
+        "formal/FrontierResearch/Lowering/NormalInversion.lean",
+        "formal/FrontierResearch/Lowering/FiniteProducer.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-normal-and-fixed-operators.md"
+      ]
+    },
+    {
+      "id": "Q049",
+      "title": "Does one syntactic redex with one unused binder suffice to test collapse?",
+      "status": "resolved",
+      "path": "research/questions/Q049.md",
+      "owner": "",
+      "next_step": "Use C051 and C053 to locate the remaining non-erasing and fixed-type obligations.",
+      "depends_on": [
+        "Q048",
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProjectionGuard.lean",
+        "formal/FrontierResearch/Lowering/SubjectPreservation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-normal-and-fixed-operators.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "One redex and one unused binder suffice to test the full typability question",
+      "status": "established",
+      "path": "research/claims/C051.md",
+      "owner": "",
+      "next_step": "Determine whether a completely non-erasing subject also suffices when the target type is existential.",
+      "depends_on": [
+        "Q049",
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProjectionGuard.lean",
+        "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
+        "formal/FrontierResearch/Lowering/SubjectPreservation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-normal-and-fixed-operators.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "Normal terms keep their exact ordinary prenex types in F\u2081",
+      "status": "established",
+      "path": "research/claims/C052.md",
+      "owner": "",
+      "next_step": "Test how far this extends to one polymorphic declaration on the left of an arrow.",
+      "depends_on": [
+        "Q050",
+        "C050"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NormalProducer.lean",
+        "formal/FrontierResearch/Lowering/NormalSpine.lean",
+        "formal/FrontierResearch/Lowering/NormalInversion.lean",
+        "formal/FrontierResearch/Lowering/SchemeObservation.lean",
+        "formal/FrontierResearch/Lowering/PointwiseSource.lean",
+        "formal/FrontierResearch/Lowering/FiniteProducer.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-normal-and-fixed-operators.md"
+      ]
+    },
+    {
+      "id": "Q051",
+      "title": "Does collapse reduce to exact retyping at one closed normal operator type?",
+      "status": "resolved",
+      "path": "research/questions/Q051.md",
+      "owner": "",
+      "next_step": "Use C053 to isolate which uses of the polymorphic input require higher-order instantiation.",
+      "depends_on": [
+        "C051",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FixedOperator.lean",
+        "formal/FrontierResearch/Lowering/ProjectionGuard.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-normal-and-fixed-operators.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "Collapse is equivalent to exact retyping of canonical normal operators at W\u2192W",
+      "status": "established",
+      "path": "research/claims/C053.md",
+      "owner": "",
+      "next_step": "Determine whether one use of the polymorphic input suffices in Q052, or whether shared uses matter.",
+      "depends_on": [
+        "Q051",
+        "C051"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FixedOperator.lean",
+        "formal/FrontierResearch/Lowering/ProjectionGuard.lean",
+        "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
+        "formal/FrontierResearch/Lowering/SubjectPreservation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-normal-and-fixed-operators.md"
+      ]
+    },
+    {
+      "id": "Q052",
+      "title": "Does a single use of W suffice for exact F\u2081 retyping at W\u2192W?",
+      "status": "open",
+      "path": "research/questions/Q052.md",
+      "owner": "",
+      "next_step": "Handle a first-class or partly applied input and hidden types in its arguments. Three basic uses have exact F\u2081 typings.",
+      "depends_on": [
+        "C052",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FixedOperator.lean",
+        "formal/FrontierResearch/Lowering/NormalProducer.lean"
       ],
       "reviews": []
     }
