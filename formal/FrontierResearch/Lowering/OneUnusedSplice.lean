@@ -110,4 +110,24 @@ theorem selected_first_iff (scope : freeWidth u = 0) :
     obtain ⟨a,typed⟩ := closed_first h scope
     exact ProjectionGuard.closedTest_first (first_payload typed)
 
+/-- The same fixed judgment exists on the source side for every closed
+Fω program, independently of what result type that program has. -/
+theorem selected_source (h : HasType [] [] u a) :
+    HasType D G (apps (selected u) [K]) X :=
+  ProjectionGuard.closedTest_source (source_payload h)
+
+/-- The open, atomic-result computation alone already tests full collapse.
+Its only operand is K, whose second binder goes unused. -/
+theorem collapse_iff_selected : (∀ m, Omega.Typable m → F1.Typable m) ↔
+    ∀ {u a}, HasType [] [] u a → F1.HasType D G (apps (selected u) [K]) X := by
+  constructor
+  · intro all u a h
+    exact (selected_first_iff (Nat.eq_zero_of_le_zero (source_scope h))).mpr
+      (all u ⟨[],[],a,by simp,h⟩)
+  · intro each
+    apply collapse_iff_canonical.mpr
+    intro u a h
+    have sc := Nat.eq_zero_of_le_zero (source_scope h)
+    exact (canonical_first_iff sc).mpr ((selected_first_iff sc).mp (each h))
+
 end FrontierResearch.Lowering.OneUnusedSplice
