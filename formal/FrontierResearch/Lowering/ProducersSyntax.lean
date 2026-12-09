@@ -159,7 +159,7 @@ private theorem shift_sub (t : Ty) (n : Nat) (r : Nat → Ty) :
   | zero => rfl
   | succ n ih => simp only [renameDepth, tySR, ih, Nat.add_succ]
 
-private theorem shift_lift (t : Ty) (n : Nat) (r : Nat → Ty) :
+theorem shift_lift (t : Ty) (n : Nat) (r : Nat → Ty) :
     (renameDepth n t).subst (liftSubN n r) = renameDepth n (t.subst r) := by
   induction n with
   | zero => rfl
@@ -170,7 +170,7 @@ private theorem shift_lift (t : Ty) (n : Nat) (r : Nat → Ty) :
     exact (tyRS (renameDepth n t) (liftSubN n r) Nat.succ).symm.trans
       (congrArg (Ty.rename Nat.succ) ih)
 
-private theorem lift_local (r : Nat → Ty) {n i : Nat} (hi : i < n) :
+theorem lift_local (r : Nat → Ty) {n i : Nat} (hi : i < n) :
     liftSubN n r i = .var i := by
   induction n generalizing i with
   | zero => exact (Nat.not_lt_zero _ hi).elim
@@ -179,7 +179,7 @@ private theorem lift_local (r : Nat → Ty) {n i : Nat} (hi : i < n) :
     | zero => rfl
     | succ i => simp only [liftSubN, liftSub, ih (Nat.lt_of_succ_lt_succ hi), Ty.rename]
 
-private theorem telescope_sub (n : Nat) (a : Ty) (s : Nat → Ty) :
+theorem telescope_sub (n : Nat) (a : Ty) (s : Nat → Ty) :
     (Finite.closeSlots n a).subst s = Finite.closeSlots n (a.subst (liftSubN n s)) := by
   induction n generalizing a with
   | zero => rfl

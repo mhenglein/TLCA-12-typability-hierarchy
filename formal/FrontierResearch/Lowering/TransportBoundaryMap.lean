@@ -59,7 +59,7 @@ private theorem rename_var (n i : Nat) : renameDepth n (.var i) = .var (n + i) :
   | zero => simp [renameDepth]
   | succ n ih => simp [renameDepth, ih, Ty.rename, Nat.succ_add]
 
-private theorem fill_vars {xs ys : List Ty} (f : Fin xs.length → Fin ys.length) (e : SlotExpr xs) (n : Nat) :
+theorem fill_vars {xs ys : List Ty} (f : Fin xs.length → Fin ys.length) (e : SlotExpr xs) (n : Nat) :
     fill (LocalColumns.atIndex (fun i => Ty.var (f i).val)) n e = (relabel f e).first ys n := by
   induction e generalizing n with
   | slot i => simp only [fill, LocalColumns.atIndex_eq, relabel, SlotExpr.first, rename_var]
