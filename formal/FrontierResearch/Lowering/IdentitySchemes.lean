@@ -311,4 +311,94 @@ theorem no_common (producer : HasType d g Term.identity p)
   intro call₂
   exact arrow_not_all (shared_endpoints producer look₁ call₁ look₂ call₂).sym
 
+private def normalTest : Ty → Bool
+  | .all _ b => normalTest b
+  | .arr a b => decide (a = b)
+  | _ => false
+
+private theorem normalTest_iff (t : Ty) : normalTest t = true ↔ NormalScheme t := by
+  induction t with
+  | all k b ih =>
+    constructor
+    · exact fun ok => .all (ih.mp ok)
+    · intro h
+      cases h with | all v => exact ih.mpr v
+  | arr a b _ _ =>
+    constructor
+    · intro ok
+      have eq : a = b := of_decide_eq_true ok
+      cases eq
+      exact .arr _
+    · intro h
+      cases h
+      simp [normalTest]
+  | var | abs | app => constructor <;> intro h <;> cases h
+
+private theorem NormalScheme.shape (n : NormalScheme t) : Shape .equal t := by
+  induction n with
+  | arr => exact .arr Conv.refl .refl
+  | all _ ih => exact .all ih .refl
+
+/-- Decide whether a lookup from U can supply this exact declaration. -/
+def accepts (kp : HasKind d p .star) : Bool := normalTest (ConversionKeys.key kp).val
+
+theorem accepts_iff_anchor (kp : HasKind d p .star) : accepts kp = true ↔ Anchor p := by
+  let n := ConversionKeys.key kp
+  constructor
+  · intro ok
+    exact ((normalTest_iff n.val).mp ok).shape.conv n.property.2.sym
+  · intro h
+    exact (normalTest_iff n.val).mpr (normal_scheme h n.property.2 n.property.1)
+
+/-- Exactness is against the unrestricted lookup judgment in any context
+with U at the selected index. No prior atomic use is required. -/
+theorem accepts_iff_lookup (kp : HasKind d p .star) (fromU : g[i]? = some Rigid.unitTy) :
+    accepts kp = true ↔ HasType d g (.var i) p := by
+  rw [accepts_iff_anchor kp]
+  constructor
+  · intro cert
+    obtain ⟨tr,_⟩ := realize_trace cert kp fromU
+    exact tr.typing
+  · intro h
+    exact lookup_shape h i rfl _ fromU
+      (show Shape .equal Rigid.unitTy from .all (.arr Conv.refl .refl) .refl)
+
+/-- At a first-order-well-kinded target, the same test decides exact F₁ lookup. -/
+theorem accepts_iff_first_lookup (kp : F1.HasKind d p .star)
+    (fromU : g[i]? = some Rigid.unitTy) :
+    accepts (F1.Embedding.hasKind_embed kp) = true ↔ F1.HasType d g (.var i) p := by
+  constructor
+  · intro ok
+    exact realize_first ((accepts_iff_anchor _).mp ok) kp fromU
+  · intro h
+    exact (accepts_iff_lookup _ fromU).mpr (F1.Embedding.hasType_embed h)
+
+/-- U→U already passes although a variable given just this type cannot
+supply an endofunction at a type variable. The atomic sufficient test is
+therefore strictly weaker than the decision procedure. -/
+theorem accepted_without_atomic_use (look : g[i]? = some (.arr Rigid.unitTy Rigid.unitTy)) :
+    (∃ kp : HasKind [] (.arr Rigid.unitTy Rigid.unitTy) .star, accepts kp = true) ∧
+    ¬ HasType d g (.var i) (.arr (.var x) (.var x)) := by
+  have ku : HasKind [] Rigid.unitTy .star := .all (.arr (.var rfl) (.var rfl))
+  refine ⟨⟨.arr ku ku, (accepts_iff_anchor _).mpr (Shape.arr Conv.refl .refl)⟩, ?_⟩
+  intro use
+  rcases lookup_covered use i rfl _ look with view | poly
+  · cases view with
+    | same cv =>
+      obtain ⟨a,b,e,_,_,left,_⟩ := ObserverPairs.arrow_parts (.arr .var .var) cv
+      cases e
+      exact ObserverPairs.all_disjoint .var left
+    | all _ cv => exact arrow_not_all cv.sym
+  · obtain ⟨_,_,cv⟩ := poly
+    exact arrow_not_all cv.sym
+
+/-- The asymmetric inhabited arrow fails the test in every kind context. -/
+theorem rejects_asymmetric (kp : HasKind d (.arr Rigid.unitTy (.arr Rigid.unitTy Rigid.unitTy)) .star) :
+    accepts kp = false := by
+  cases ok : accepts kp with
+  | false => rfl
+  | true =>
+    have use := (accepts_iff_lookup (g := [Rigid.unitTy]) (i := 0) kp rfl).mp ok
+    exact False.elim (arrow_not_all (unit_endpoints (by rfl) use).sym)
+
 end FrontierResearch.Lowering.IdentitySchemes
