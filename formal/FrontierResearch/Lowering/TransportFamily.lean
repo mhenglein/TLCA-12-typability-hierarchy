@@ -133,6 +133,19 @@ private theorem body_congr {ys : List Ty} {w : Fin ys.length → Ty} (r : Fin xs
   | arr _ _ ia ib => exact .arr (ia n) (ib n)
   | all _ ih => exact .all (ih (n+1))
 
+theorem key_kind_at {v : Fin n → Ty} (hv : ∀ i, HasKind d (v i) Finite.unaryKind)
+    (j : Fin (keys hv).length) : HasKind d ((keys hv).get j) Finite.unaryKind := by
+  have mem := List.mem_eraseDups.mp (show (keys hv).get j ∈ keys hv from List.get_mem _ _)
+  obtain ⟨i, eq⟩ := List.mem_ofFn.mp mem
+  exact eq ▸ key_kind (hv i)
+
+theorem grouped_body (e : SlotExpr xs) (hv : ∀ i, HasKind d (v i) Finite.unaryKind) :
+    Conv (body v 0 e) (body (keys hv).get 0 (relabel (column hv) e)) := by
+  apply body_congr
+  intro i
+  rw [column_value]
+  exact (key (hv i)).property.2
+
 /-- An ordinary instance determines its own quotient of the reserved slots.
 Both the ordinary substitution and the change in width keep the raw value. -/
 theorem regroup (e : SlotExpr xs) (hv : ∀ i, HasKind (q :: d) (v i) Finite.unaryKind)
@@ -147,16 +160,7 @@ theorem regroup (e : SlotExpr xs) (hv : ∀ i, HasKind (q :: d) (v i) Finite.una
   have atParam := HasType.inst src ht
   change HasType _ _ _ ((scheme v e).subst (oneSub t)) at atParam
   rw [scheme_sub] at atParam
-  have cooked : ∀ i, HasKind d ((keys actual).get i) Finite.unaryKind := by
-    intro i
-    have mem := (List.mem_eraseDups.mp (show (keys actual).get i ∈ keys actual from List.get_mem _ _))
-    obtain ⟨j, eq⟩ := List.mem_ofFn.mp mem
-    exact eq ▸ key_kind (actual j)
-  have link : ∀ i, Conv (instantiate (v i) t) ((keys actual).get (column actual i)) := by
-    intro i
-    rw [column_value]
-    exact (key (actual i)).property.2
-  exact ⟨.conv atParam (.all (body_congr (column actual) e link 0)) (scheme_kind cooked _),
+  exact ⟨.conv atParam (.all (grouped_body e actual)) (scheme_kind (key_kind_at actual) _),
     TransportBoundaryMap.reindex e (column actual) dst⟩
 
 end FrontierResearch.Lowering.TransportFamily

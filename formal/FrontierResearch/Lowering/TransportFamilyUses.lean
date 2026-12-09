@@ -30,11 +30,14 @@ theorem apply_use (R : Reader) (u : Use d q) (e : SlotExpr xs)
     (hv : ∀ i, HasKind (q :: d) (v i) Finite.unaryKind)
     (src : HasType d g m (.all q (scheme v e))) (dst : F1.HasType (d.map LocalProjection.cut) target m (lowScheme xs e)) :
     HasType d g m (u.out v e) ∧ F1.HasType (d.map LocalProjection.cut) target m (translate R (u.kind hv e)) := by
-  have stage := HasType.inst src u.parameter_kind
-  change HasType d g m ((scheme v e).subst (oneSub u.parameter)) at stage
-  rw [scheme_sub] at stage
-  exact ⟨.inst stage u.fn_kind, TransportFamily.eliminate R e
-    (fun i => kind_inst (hv i) u.parameter_kind) u.fn_kind dst⟩
+  let actual := fun i => kind_inst (hv i) u.parameter_kind
+  let grouped := TransportBoundaryMap.relabel (column actual) e
+  obtain ⟨source, targetStage⟩ := regroup e hv u.parameter_kind src dst
+  have useSource := HasType.inst source u.fn_kind
+  have useTarget := TransportFamily.eliminate R grouped (key_kind_at actual) u.fn_kind targetStage
+  have eq := inst_congr (grouped_body e actual) (Conv.refl (a := u.fn))
+  have translated := translate_conv R (u.kind hv e) (proper useSource) eq
+  exact ⟨.conv useSource eq.sym (u.kind hv e), translated.symm ▸ useTarget⟩
 
 def client : Term := .lam (.lam (.app (.app (.var 0) (.var 1)) (.var 1)))
 
