@@ -218,3 +218,6 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.LocalShared.close_one
 #print axioms FrontierResearch.Lowering.LocalSharedExample.both_uses
 #print axioms FrontierResearch.Lowering.LocalSharedExample.shared_self_application
+#print axioms FrontierResearch.Lowering.LocalReduction.firstOnly_covered
+#print axioms FrontierResearch.Lowering.LocalReduction.typable_iff_ordinary_proof
+#print axioms FrontierResearch.Lowering.LocalReduction.collapse_iff

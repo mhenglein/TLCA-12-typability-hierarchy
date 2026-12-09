@@ -1085,6 +1085,21 @@
       "name": "FrontierResearch.Lowering.LocalSharedExample.shared_self_application",
       "module": "FrontierResearch.Lowering.LocalSharedExample",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalReduction.firstOnly_covered",
+      "module": "FrontierResearch.Lowering.LocalReduction",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalReduction.typable_iff_ordinary_proof",
+      "module": "FrontierResearch.Lowering.LocalReduction",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalReduction.collapse_iff",
+      "module": "FrontierResearch.Lowering.LocalReduction",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
