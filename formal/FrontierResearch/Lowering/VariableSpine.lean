@@ -32,7 +32,7 @@ private theorem inst_var (b : Term) (i : Nat) :
   funext j
   cases j <;> rfl
 
-private theorem redexes_rename (m : Term) (r : Nat → Nat) :
+theorem redexes_rename (m : Term) (r : Nat → Nat) :
     redexes (Subject.rename r m) = redexes m := by
   induction m generalizing r with
   | var => rfl

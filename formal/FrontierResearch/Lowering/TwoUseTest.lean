@@ -95,6 +95,19 @@ theorem collapse_iff (n : Nat) : (∀ m, Omega.Typable m → F1.Typable m) ↔
     obtain ⟨d,g,t,ctx,wf,h⟩ := each p sc norm use op
     exact ⟨d,g,t,ctx,wf,SubjectPreservation.typing_steps h wf (exposes n p)⟩
 
+/-- Zero is the sharp lower boundary for this root-redex question. Every
+normal body that ignores the identity operand gives an F₁-typable application,
+including open bodies. No source typing is required. -/
+theorem zero_uses (normal : redexes b = 0) (no : occurrences 0 b = 0) :
+    F1.Typable (.app (.lam b) Term.identity) := by
+  have normal' : redexes (Subject.rename (LinearExpansion.eraseRen 0) b) = 0 :=
+    (VariableSpine.redexes_rename b _).trans normal
+  obtain ⟨d,g,t,ctx,wf,h⟩ := normal_typable normal'
+  rw [← LinearExpansion.subst_unused b Term.identity 0 no] at h
+  have typed := PolymorphicExpansion.unused h no U
+  have identity := id_first d g
+  exact ⟨d,g,t,ctx,wf,.app (.lam (F1.Boundary.typing_is_proper identity) typed) identity⟩
+
 private theorem step_positive (e : Subject.Step m u) : 0 < redexes m := by
   induction e with
   | beta b v => change 0 < 1 + redexes b + redexes v; omega

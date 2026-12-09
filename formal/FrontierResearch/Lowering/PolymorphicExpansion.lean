@@ -96,7 +96,8 @@ private theorem unrename (ht : F1.HasType d g raw t) :
   | inst _ hk ih => exact fun m r out eq env => .inst (ih m r out eq env) hk
   | conv _ cv hk ih => exact fun m r out eq env => .conv (ih m r out eq env) cv hk
 
-private theorem unused (h : F1.HasType d g (subst (eraseSub k w) b) t)
+/-- Reinsert a term declaration of any type at an unused index. -/
+theorem unused (h : F1.HasType d g (subst (eraseSub k w) b) t)
     (no : occurrences k b = 0) (a : Ty) : F1.HasType d (insertAt k a g) b t := by
   rw [subst_unused _ _ _ no] at h
   apply unrename h b (eraseRen k) _ rfl
