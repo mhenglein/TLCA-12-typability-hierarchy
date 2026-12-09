@@ -27,7 +27,7 @@ def lookup : (ρ : KEnv d) → {i : Nat} → {k : Kind} → d[i]? = some k → S
 
 def defaultSem : (k : Kind) → Sem k
   | .star => False
-  | .arr k j => fun _ => defaultSem j
+  | .arr _ j => fun _ => defaultSem j
 
 def interpAt (ρ : KEnv d) (k : Kind) : Ty → Sem k
   | .var i => if h : d[i]? = some k then lookup ρ h else defaultSem k
@@ -37,7 +37,7 @@ def interpAt (ρ : KEnv d) (k : Kind) : Ty → Sem k
   | .all q b => match k with
     | .star => ∀ x : Sem q, interpAt (.cons x ρ) .star b
     | .arr dom cod => defaultSem (.arr dom cod)
-  | .abs q b => match k with
+  | .abs _ b => match k with
     | .arr .star j => fun x => interpAt (.cons x ρ) j b
     | .arr (.arr dom cod) j => defaultSem (.arr (.arr dom cod) j)
     | .star => defaultSem .star
@@ -54,7 +54,7 @@ theorem interp_rename
       cases h with
       | @var d i k hv _ =>
           have hv' := hr hv
-          simp only [Ty.rename, interpAt, hv, hv', ↓reduceIte]
+          simp only [Ty.rename, interpAt, hv, hv']
           simpa using hs hv
   | arr a b ia ib =>
       cases h with
@@ -173,7 +173,7 @@ theorem interp_subst
   | var i =>
       cases h with
       | @var d i k hv _ =>
-          simp only [Ty.subst, interpAt, hv, ↓reduceIte]
+          simp only [Ty.subst, interpAt, hv]
           simpa using hval hv
   | arr a b ia ib =>
       cases h with
@@ -242,7 +242,7 @@ theorem interp_instantiate [F1.FirstKind q]
       cases i with
       | zero =>
           cases hi
-          simp [s, interpAt, lookup]
+          simp [s, lookup]
       | succ i =>
           have hdi : d[i]? = some q' := by simpa using hi
           change interpAt ρ q' (.var i) =
@@ -287,7 +287,7 @@ inductive TEnv (ρ : KEnv d) : List Ty → Prop where
   | cons {a : Ty} {g : List Ty} :
       interpAt ρ .star a → TEnv ρ g → TEnv ρ (a :: g)
 
-def lookupT : (env : TEnv ρ g) → {i : Nat} → {a : Ty} →
+theorem lookupT : (env : TEnv ρ g) → {i : Nat} → {a : Ty} →
     g[i]? = some a → interpAt ρ .star a
   | .cons x _, 0, _, h => by cases h; exact x
   | .cons _ env, i + 1, a, h => lookupT env (i := i) (a := a) h

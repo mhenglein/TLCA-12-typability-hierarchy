@@ -1,4 +1,5 @@
 import FrontierResearch.Lowering.ProducersExamples
+import FrontierResearch.Lowering.Inhabitation
 
 /-! Recover an annotated result type from its Fω normal form. At a quantifier,
 collect the complete spines at which its new variable is used, then share
@@ -231,6 +232,19 @@ theorem recovers_aliases :
     _ = _ := recovered_target [] aliases_kind
     _ = readTarget [] Representability.quantified := congrArg (readTarget []) exactNF
     _ = _ := rfl
+
+/-- At any argument kind, two convertible closed inputs allow a common
+source declaration for identity. Splitting its result into two independent
+ordinary variables gives a type with no closed inhabitant in F₁. -/
+theorem splitting_aliases_fails (ha : HasKind [] a k) (hb : HasKind [] b k) (eq : Conv a b) :
+    HasType [] [] Term.identity (.all (.arr k .star)
+      (.arr (.app (.var 0) a) (.app (.var 0) b))) ∧
+    (∀ m, ¬ F1.HasType [] [] m Inhabitation.independentType) ∧
+    F1.HasType [] [] Term.identity Rigid.unitTy := by
+  have left : HasKind [.arr k .star] (.app (.var 0) a) .star := .app (.var rfl) (omega_closed ha)
+  have right : HasKind [.arr k .star] (.app (.var 0) b) .star := .app (.var rfl) (omega_closed hb)
+  exact ⟨.gen (.lam left (.conv (.var rfl left) (.app .refl eq) right)),
+    Inhabitation.no_closed_independent, Inhabitation.positive_identity⟩
 
 /-- Here the g passed to H is locally bound below H. It is not a closed
 observation and remains visible in the normal form. -/
