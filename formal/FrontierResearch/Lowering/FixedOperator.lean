@@ -45,11 +45,9 @@ private theorem K_first (g : List Ty) : F1.HasType [] g K W :=
 private theorem wrap_first (h : F1.HasType [] [] u a) : F1.HasType [] [] (wrap u) W :=
   .app (.lam (F1.Boundary.typing_is_proper h) (K_first [_])) h
 
-/-- A canonical closed operator, with its sole shared variable bound on the
+/-- For a closed input this is a closed operator, with the shared variable bound on the
 outside. It takes K as an argument only when we recover u. -/
 def canonical (u : Term) := ProjectionGuard.operator (wrap u)
-
-private abbrev Collapse := ∀ m, Omega.Typable m → F1.Typable m
 
 /-- Every closed source typing gives this exact Fω type to the normal
 non-erasing operator. The type ignores the source result a. -/
@@ -77,7 +75,7 @@ def CanonicalExact : Prop := ∀ {u a}, HasType [] [] u a →
 
 /-- Only this one normal family and this one exact target judgment are
 needed for the full open-term collapse question. -/
-theorem collapse_iff_canonical : Collapse ↔ CanonicalExact := by
+theorem collapse_iff_canonical : (∀ m, Omega.Typable m → F1.Typable m) ↔ CanonicalExact := by
   constructor
   · intro all u a h
     exact (canonical_first_iff (Nat.eq_zero_of_le_zero (source_scope h))).mpr
@@ -93,7 +91,7 @@ p K. The exact W → W retyping above concerns canonical operators. -/
 def Applications : Prop := ∀ p, freeWidth p = 0 → redexes p = 0 →
   NonErasingControl.nonErasing p = true → HasType [] [] p (.arr W W) → F1.Typable (.app p K)
 
-theorem collapse_iff_applications : Collapse ↔ Applications := by
+theorem collapse_iff_applications : (∀ m, Omega.Typable m → F1.Typable m) ↔ Applications := by
   constructor
   · intro all p _ _ _ h
     exact all _ ⟨[],[],W,by simp,HasType.app h K_W⟩
@@ -110,8 +108,8 @@ def occurrences (i : Nat) : Term → Nat
   | .lam b => occurrences (i+1) b
   | .app f u => occurrences i f + occurrences i u
 
-private abbrev partialBody := Term.lam (.app (.var 1) (.var 0))
-private abbrev fullBody := Term.lam (.lam (.app (.app (.var 2) (.var 1)) (.var 0)))
+abbrev partialBody := Term.lam (.app (.var 1) (.var 0))
+abbrev fullBody := Term.lam (.lam (.app (.app (.var 2) (.var 1)) (.var 0)))
 
 private theorem w_kind (d : List Kind) : F1.HasKind d W .star :=
   .all (.all (.arr (.var rfl) (.arr (.var rfl) (.var rfl))))
