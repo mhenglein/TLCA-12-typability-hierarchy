@@ -62,8 +62,8 @@ def insertIndex : List Kind → Nat → Nat
 def insertColumn (p : Policy) : (pre d : List Kind) →
     (k : Kind) → Column (world p (pre ++ d)) →
       Column (world p (pre ++ k :: d))
-  | [], d, k, i => .there i
-  | q :: pre, d, k, .here i => .here i
+  | [], _, _, i => .there i
+  | _ :: _, _, _, .here i => .here i
   | q :: pre, d, k, .there i =>
       .there (insertColumn p pre d k i)
 
@@ -133,15 +133,6 @@ theorem insertColumn_columnAt (p : Policy) (pre d : List Kind)
           simpa [world, List.map, List.append_assoc] using
             congrArg Column.there hi
 
-theorem ty_rename_app (f a : Ty) (r : Nat → Nat) :
-    (f.app a).rename r = .app (f.rename r) (a.rename r) := by
-  induction f with
-  | var => rfl
-  | arr f g ihf ihg => simp [Ty.rename, ihf, ihg]
-  | all k b ih => simp [Ty.rename, ih]
-  | abs k b ih => simp [Ty.rename, ih]
-  | app f g ihf ihg => simp [Ty.rename, ihf, ihg]
-
 theorem observation_rename (o : Observation k) (f : Ty) :
     (o.apply f).rename Nat.succ = o.apply (f.rename Nat.succ) := by
   induction o generalizing f with
@@ -152,7 +143,7 @@ theorem observation_rename (o : Observation k) (f : Ty) :
       have ha : a.rename Nat.succ = a := by
         rw [← ConversionNormal.substVarRename]
         exact Shared.closed_omega_sub kind _
-      rw [ty_rename_app, ha]
+      simp only [Ty.rename, ha]
 
 theorem columnAt_source (p : Policy) (d : List Kind) (n : Nat)
     (k : Kind) (h : d[n]? = some k) (i : Fin (p.count k)) :
@@ -435,7 +426,7 @@ theorem canon_substitute_aux (p : Policy) :
       | here j =>
           change Canon p (q :: v) (.var (.here j))
           exact .var (p := p) (d := q :: v) (n := 0) (k := q)
-            (i := j) (by simp [frame])
+            (i := j) (by simp)
       | there col =>
           change Canon p (q :: v)
             ((σ col).rename (Column.there (b := frame p q)))
