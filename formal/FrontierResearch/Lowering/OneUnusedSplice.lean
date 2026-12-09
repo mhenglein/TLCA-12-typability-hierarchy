@@ -70,16 +70,45 @@ private theorem yx_first (t : Ty) (mem : t ∈ G) : F1.HasKind D t .star := by
   simp only [G, List.mem_cons, List.not_mem_nil, or_false] at mem
   rcases mem with rfl | rfl <;> exact .var rfl
 
-private theorem selected_scope (h : HasType [] [] u a) : freeWidth (selected u) ≤ 2 :=
-  source_scope (ProjectionGuard.operator_source (source_payload h))
+private theorem guard_scope (m : Term) (r : Nat) (ren : Nat → Nat) (bound : r < n)
+    (good : ∀ i, i < freeWidth m → ren i < n) : freeWidth (ProjectionGuard.guard r ren m) ≤ n := by
+  induction m generalizing n r ren with
+  | var i =>
+    have hi := good i (Nat.lt_succ_self i)
+    exact hi
+  | lam b ih =>
+    have under : freeWidth (ProjectionGuard.guard (r+1) (upRen ren) b) ≤ n+1 := by
+      apply ih _ _ (by omega)
+      intro i hi
+      cases i with
+      | zero => simp [upRen]
+      | succ i =>
+        have small : i < freeWidth (.lam b) := by simp only [freeWidth]; omega
+        have smaller := good i small
+        simpa [upRen] using smaller
+    simp only [ProjectionGuard.guard, freeWidth]
+    omega
+  | app f t hf ht =>
+    have left := hf r ren bound (fun i hi => good i (Nat.lt_of_lt_of_le hi (Nat.le_max_left _ _)))
+    have right := ht r ren bound (fun i hi => good i (Nat.lt_of_lt_of_le hi (Nat.le_max_right _ _)))
+    simp only [ProjectionGuard.guard, freeWidth, Term.identity]
+    omega
+
+private theorem selected_scope (scope : freeWidth u = 0) : freeWidth (selected u) ≤ 2 := by
+  have guard := guard_scope (payload u) 0 Nat.succ (n := 3) (by decide) (by
+    intro i hi
+    simp [payload, freeWidth, scope] at hi
+    omega)
+  change freeWidth (ProjectionGuard.guard 0 Nat.succ (payload u)) - 1 ≤ 2
+  omega
 
 /-- Exactly three term arguments follow r. The closed normal subject contains
 one use of r and one unused binder, the second lambda inside K. -/
-theorem shape (h : HasType [] [] u a) :
+theorem shape (scope : freeWidth u = 0) :
     freeWidth (test u) = 0 ∧ redexes (test u) = 0 ∧ unusedBinders (test u) = 1 ∧
     occurrences 0 (.lam (.lam (apps (.app (.app (.var 2) (selected u)) (.var 0)) [K]))) = 1 ∧
     OneUseSpine.headArity (apps (.app (.app (.var 2) (selected u)) (.var 0)) [K]) = 3 := by
-  have hs := selected_scope h
+  have hs := selected_scope scope
   have unused : unusedBinders (selected u) = 0 := no_unused (ProjectionGuard.operator_nonErasing _ _)
   have ux : uses 1 (selected u) = true := by
     simp [selected, payload, ProjectionGuard.operator, ProjectionGuard.guard, uses, upRen]
@@ -92,8 +121,8 @@ theorem shape (h : HasType [] [] u a) :
   · simp [test, Splice.operator, apps, unusedBinders, Term.kestrel, uses, ux, unused]
   · simp [apps, occurrences, Term.kestrel, no_far_use _ _ hs]
 
-private theorem scoped_test (h : HasType [] [] u a) : Scoped (selected u) (.var 0) [K] := by
-  refine ⟨selected_scope h, by decide, ?_⟩
+private theorem scoped_test (scope : freeWidth u = 0) : Scoped (selected u) (.var 0) [K] := by
+  refine ⟨selected_scope scope, by decide, ?_⟩
   intro v mem
   rcases List.mem_singleton.mp mem with rfl
   decide
