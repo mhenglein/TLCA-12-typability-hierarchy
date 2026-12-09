@@ -64,21 +64,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use C013 when a component needs a changed target type.
 
-- [C012: Nested finite schemes can be introduced and used under live assumptions](../research/claims/C012.md) (supported)
+- [C012: Nested finite schemes can be introduced and used under live assumptions](../research/claims/C012.md) (established)
   - Owner: unassigned
   - Next: Find source-side conditions producing these annotations for Q021.
 
-- [C013: A computed scheme with a nonrepresentable output can be consumed by a closed program](../research/claims/C013.md) (supported)
+- [C013: A computed scheme with a nonrepresentable output can be consumed by a closed program](../research/claims/C013.md) (established)
   - Owner: unassigned
   - Next: Preserve this example in any replacement for the structural output rule.
 
-- [C014: Splitting convertible observations can require an uninhabited F₁ declaration](../research/claims/C014.md) (supported)
+- [C014: Splitting convertible observations can require an uninhabited F₁ declaration](../research/claims/C014.md) (established)
   - Owner: unassigned
   - Next: Test sharing proposals against both the impossible and merged declarations.
 
-- [C015: Finite source observations and result annotations can be recovered with conversion guarantees](../research/claims/C015.md) (supported)
+- [C015: Finite source observations and result annotations can be recovered with conversion guarantees](../research/claims/C015.md) (established)
   - Owner: unassigned
   - Next: Compare recovered types across elimination of a raw source universal in Q021.
+
+- [C016: The source conclusion can omit an observation, and successful local type recoveries can disagree at elimination](../research/claims/C016.md) (supported)
+  - Owner: unassigned
+  - Next: Test a whole-derivation criterion in Q021 against both examples.
 
 ## Experiments
 
@@ -164,4 +168,4 @@ No records yet.
 
 - [Q021: Can a raw source derivation supply compatible annotations at every term rule?](../research/questions/Q021.md) (open)
   - Owner: unassigned
-  - Next: Test source instantiation where the premise and result both recover.
+  - Next: Find a source-only compatibility condition across one entire derivation. Start with one common closed input at every use of H.

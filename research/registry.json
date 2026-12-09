@@ -564,7 +564,7 @@
     {
       "id": "C012",
       "title": "Nested finite schemes can be introduced and used under live assumptions",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
       "next_step": "Find source-side conditions producing these annotations for Q021.",
@@ -585,7 +585,7 @@
     {
       "id": "C013",
       "title": "A computed scheme with a nonrepresentable output can be consumed by a closed program",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
       "next_step": "Preserve this example in any replacement for the structural output rule.",
@@ -604,7 +604,7 @@
     {
       "id": "C014",
       "title": "Splitting convertible observations can require an uninhabited F₁ declaration",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C014.md",
       "owner": "",
       "next_step": "Test sharing proposals against both the impossible and merged declarations.",
@@ -623,7 +623,7 @@
     {
       "id": "C015",
       "title": "Finite source observations and result annotations can be recovered with conversion guarantees",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C015.md",
       "owner": "",
       "next_step": "Compare recovered types across elimination of a raw source universal in Q021.",
@@ -646,7 +646,7 @@
       "status": "open",
       "path": "research/questions/Q021.md",
       "owner": "",
-      "next_step": "Test source instantiation where the premise and result both recover.",
+      "next_step": "Find a source-only compatibility condition across one entire derivation. Start with one common closed input at every use of H.",
       "depends_on": [
         "C012",
         "C013",
@@ -654,9 +654,31 @@
         "C015"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/ProducersReadback.lean"
+        "formal/FrontierResearch/Lowering/ProducersReadback.lean",
+        "formal/FrontierResearch/Lowering/HiddenObservation.lean",
+        "formal/FrontierResearch/Lowering/RawRules.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C016",
+      "title": "The source conclusion can omit an observation, and successful local type recoveries can disagree at elimination",
+      "status": "supported",
+      "path": "research/claims/C016.md",
+      "owner": "",
+      "next_step": "Test a whole-derivation criterion in Q021 against both examples.",
+      "depends_on": [
+        "Q021",
+        "C015",
+        "C012"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/HiddenObservation.lean",
+        "formal/FrontierResearch/Lowering/RawRules.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-producers.md"
+      ]
     }
   ]
 }
