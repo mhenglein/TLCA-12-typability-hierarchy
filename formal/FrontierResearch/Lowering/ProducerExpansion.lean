@@ -249,9 +249,9 @@ theorem finiteProducer_test_control :
       (independent 3 FiniteProducer.firstOfThree) := by
   exact ⟨by decide, FiniteProducer.test_source, finiteProducer_test_first⟩
 
-/-! Nonlinear binders are deliberately outside the path theorem.  The closed
-self-application `δ` has a higher-order source type and an ordinary F₁ type,
-but its binder occurs twice, so it is not a `LinearNormal.Linear` endpoint. -/
+/-! The path condition counts occurrences only at contracted redexes.
+The following normal term uses its parameter twice and has an F₁ typing.
+This checks the separate, stronger predicate on every binder of a term. -/
 theorem nonlinear_boundary :
     ¬ Linear (PointwiseSelfApplication.delta) ∧
     HasType [] [] PointwiseSelfApplication.delta
@@ -263,5 +263,40 @@ theorem nonlinear_boundary :
       simp [Linear, PointwiseSelfApplication.delta, FixedOperator.occurrences] at h,
     PointwiseSelfApplication.delta_source,
     PointwiseSelfApplication.delta_f1⟩
+
+/-- Here z occurs twice and the two type arguments are genuinely distinct.
+Reducing the outer identity redex leaves (I I) K, which reaches K by two
+once-used contractions. -/
+def repeatedBody : Term := .app (.app (.var 0) (.var 0)) Term.kestrel
+
+private theorem repeated_source :
+    HasType [] [] (.app (.lam repeatedBody) Term.identity) (source twoInput twoExpr) := by
+  let d : List Kind := [Finite.highKind]
+  let result := twoExpr.subst (LocalColumns.atIndex (SchemeObservation.inputs twoInput))
+  have kr : HasKind d result .star :=
+    SchemeObservation.fill_kind two_expr_kind (SchemeObservation.inputs_kind two_kind)
+  have ku : HasKind d Rigid.unitTy .star := .all (.arr (.var rfl) (.var rfl))
+  have z : HasType d [Rigid.unitTy] (.var 0) Rigid.unitTy := .var rfl ku
+  have zz : HasType d [Rigid.unitTy] (.app (.var 0) (.var 0)) Rigid.unitTy :=
+    .app (.inst z ku) z
+  have slot := SchemeObservation.inputs_kind two_kind
+  have k : HasType d [Rigid.unitTy] Term.kestrel result :=
+    .lam (slot 0) (.lam (slot 1) (.var rfl (slot 0)))
+  have body : HasType d [Rigid.unitTy] repeatedBody result :=
+    .app (.inst zz kr) k
+  have ident : HasType d [] Term.identity Rigid.unitTy :=
+    .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+  exact .gen (.app (.lam ku body) ident)
+
+theorem repeated_control :
+    FixedOperator.occurrences 0 repeatedBody = 2 ∧
+    HasType [] [] (.app (.lam repeatedBody) Term.identity) (source twoInput twoExpr) ∧
+    F1.HasType [] [] (.app (.lam repeatedBody) Term.identity) (independent 2 twoExpr) := by
+  refine ⟨rfl, repeated_source, ?_⟩
+  apply lower_after_identity_expansion (nf := Term.kestrel) two_kind two_mono
+    two_separate two_expr_ordinary two_expr_kind repeated_source
+  · exact .cons (.left (.beta (.var 0) Term.identity rfl))
+      (.cons (.beta (.var 0) Term.kestrel rfl) (.refl _))
+  · rfl
 
 end FrontierResearch.Lowering.ProducerExpansion
