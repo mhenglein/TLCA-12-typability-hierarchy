@@ -1704,7 +1704,7 @@
       "status": "established",
       "path": "research/claims/C046.md",
       "owner": "",
-      "next_step": "Test a finite family of distinct monomorphic unary inputs in Q047.",
+      "next_step": "See C050 for all finite families and Q050 for exact F\u2081 typing on normal subjects.",
       "depends_on": [
         "Q044",
         "C045"
@@ -1799,20 +1799,28 @@
     {
       "id": "Q047",
       "title": "Can closed derivations separate each member of a finite family of monomorphic unary constructors?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q047.md",
       "owner": "",
-      "next_step": "Use three distinct arrow trees, then prove substitution and conversion for the classifier.",
+      "next_step": "Test exact F\u2081 typing on normal producers in Q050.",
       "depends_on": [
         "C046",
         "C044"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/Decorated.lean",
-        "formal/FrontierResearch/Lowering/DecoratedTyping.lean",
-        "formal/FrontierResearch/Lowering/ClosedProducer.lean"
+        "formal/FrontierResearch/Lowering/FiniteProducer.lean",
+        "formal/FrontierResearch/Lowering/FlagReader.lean",
+        "formal/FrontierResearch/Lowering/FiniteClassifier.lean",
+        "formal/FrontierResearch/Lowering/AlgebraTyping.lean",
+        "formal/FrontierResearch/Lowering/TreeStates.lean",
+        "formal/FrontierResearch/Lowering/TreeInterpretation.lean",
+        "formal/FrontierResearch/Lowering/SchemeObservation.lean",
+        "formal/FrontierResearch/Lowering/ProofAlgebra.lean",
+        "formal/FrontierResearch/Lowering/StateTransition.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-finite-family.md"
+      ]
     },
     {
       "id": "Q048",
@@ -1849,6 +1857,50 @@
       "reviews": [
         "reviews/2026-12-09-closed-producers.md"
       ]
+    },
+    {
+      "id": "C050",
+      "title": "A closed producer can separate any finite family of distinct monomorphic unary inputs in F\u03c9",
+      "status": "established",
+      "path": "research/claims/C050.md",
+      "owner": "",
+      "next_step": "Test how the exact low result scheme behaves on normal subjects, then on a redex.",
+      "depends_on": [
+        "Q047",
+        "C046",
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteProducer.lean",
+        "formal/FrontierResearch/Lowering/FlagReader.lean",
+        "formal/FrontierResearch/Lowering/FiniteClassifier.lean",
+        "formal/FrontierResearch/Lowering/AlgebraTyping.lean",
+        "formal/FrontierResearch/Lowering/TreeStates.lean",
+        "formal/FrontierResearch/Lowering/TreeInterpretation.lean",
+        "formal/FrontierResearch/Lowering/SchemeObservation.lean",
+        "formal/FrontierResearch/Lowering/ProofAlgebra.lean",
+        "formal/FrontierResearch/Lowering/StateTransition.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-finite-family.md"
+      ]
+    },
+    {
+      "id": "Q050",
+      "title": "Can a normal closed producer keep its exact prenex arrow result in F\u2081?",
+      "status": "open",
+      "path": "research/questions/Q050.md",
+      "owner": "",
+      "next_step": "Prove a simple-context inversion lemma for neutral spines and normal lambdas.",
+      "depends_on": [
+        "C050",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteProducer.lean",
+        "formal/FrontierResearch/Lowering/SingleRedex.lean"
+      ],
+      "reviews": []
     }
   ]
 }

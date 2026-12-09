@@ -50,3 +50,5 @@ theorem infrastructure_smoke (p : Prop) : p → p := by
   exact hp
 
 end FrontierResearch
+
+import FrontierResearch.Lowering.FiniteProducer

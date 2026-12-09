@@ -127,3 +127,5 @@ For I and D, `ObserverVariable.restrict_to_source` converts a typing at independ
 [Worked single-redex proof](../research/claims/C048.md) · [Independent checks](../reviews/2026-12-09-closed-producers.md)
 
 The [non-erasing control](FrontierResearch/Lowering/NonErasingControl.lean) checks what happens if an unused variable is passed to a fresh helper. Even a concrete closed composition function permits an F₁ typing that fails to recover the input. [Counterexample](../research/claims/C049.md)
+
+For any finite family of closed monomorphic unary inputs, [`FiniteProducer.closed_iff` and `at_outputs`](FrontierResearch/Lowering/FiniteProducer.lean) retype the identical subject inside Fω. The [single finite reader](FrontierResearch/Lowering/FlagReader.lean) has order four for every width. The example starts from a direct source typing and includes a redex in the program and in one constructor. [Ordinary proof](../research/claims/C050.md)

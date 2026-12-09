@@ -202,7 +202,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C046: Closed producers of the two-input scheme take two independent types in Fω](../research/claims/C046.md) (established)
   - Owner: unassigned
-  - Next: Test a finite family of distinct monomorphic unary inputs in Q047.
+  - Next: See C050 for all finite families and Q050 for exact F₁ typing on normal subjects.
 
 - [C047: Closed one-step expansions of K at either fixed type suffice to test collapse](../research/claims/C047.md) (established)
   - Owner: unassigned
@@ -215,6 +215,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C049: An inhabited helper does not guarantee reflection for the plain non-erasing replacement](../research/claims/C049.md) (established)
   - Owner: unassigned
   - Next: Test a forced helper declaration or the source-typable input restriction in Q048.
+
+- [C050: A closed producer can separate any finite family of distinct monomorphic unary inputs in Fω](../research/claims/C050.md) (established)
+  - Owner: unassigned
+  - Next: Test how the exact low result scheme behaves on normal subjects, then on a redex.
 
 ## Experiments
 
@@ -402,10 +406,14 @@ No records yet.
   - Owner: unassigned
   - Next: Investigate the remaining F₁ retyping obligation on this class.
 
-- [Q047: Can closed derivations separate each member of a finite family of monomorphic unary constructors?](../research/questions/Q047.md) (open)
+- [Q047: Can closed derivations separate each member of a finite family of monomorphic unary constructors?](../research/questions/Q047.md) (resolved)
   - Owner: unassigned
-  - Next: Use three distinct arrow trees, then prove substitution and conversion for the classifier.
+  - Next: Test exact F₁ typing on normal producers in Q050.
 
 - [Q048: Does collapse on terms in which every lambda uses its bound variable imply full collapse?](../research/questions/Q048.md) (open)
   - Owner: unassigned
   - Next: Force the result to track the first argument, or prove reflection under a source typing premise.
+
+- [Q050: Can a normal closed producer keep its exact prenex arrow result in F₁?](../research/questions/Q050.md) (open)
+  - Owner: unassigned
+  - Next: Prove a simple-context inversion lemma for neutral spines and normal lambdas.

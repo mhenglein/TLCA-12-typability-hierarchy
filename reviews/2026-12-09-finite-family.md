@@ -1,0 +1,10 @@
+# Independent review of the closed finite-family theorem
+
+A reviewer started from a clean archive of `1828283`, separate from the implementation worktrees. That commit contains all nine new modules, including the unconditional endpoint. The reviewer built the 74 jobs needed by the endpoint using Lean 4.33.1, checked its axioms and compared its quantifiers with Q047. The previous aggregate inventory at that commit still contained 717 declarations. The integration inventory adds the new endpoints.
+
+- The source judgment and target judgment both use Fω, the same raw term, and empty contexts. The inputs are closed, kinded, universal-free unary constructors. Distinctness is measured by β-conversion. The output pattern can duplicate a variable and put it on either side of an arrow.
+- The reviewer replayed a direct source derivation with three inputs. The program is (λu.λx y z.x) I and the third input reduces to λX.(X→X)→X. Independently deriving the same three-variable target in F₁ confirmed that the test is inhabited. This F₁ check is one instance.
+- A separate scratch theorem used three copies of the same input with compatible outputs and applied `at_outputs`. The existing three-coordinate negative control in `ObserverFamily.controls` rejected incompatible output choices for an observer in the original calculus.
+- The generic proof depended only on the expected Lean core axioms `propext`, `Classical.choice` and `Quot.sound`. The worked source used `propext` and `Quot.sound`. The order-four bound is on the final reader.
+
+The subsequent `436feb8` replaces the direct order-four calculation with a general formula. Induction on the source kind shows that its represented kind has order two greater. Specializing this formula gives the original reader bound. The constructor definitions and public exchange theorem are identical to the reviewed versions. [Reviewed endpoint](https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/1828283/formal/FrontierResearch/Lowering/FiniteProducer.lean) · [General kind calculation](../formal/FrontierResearch/Lowering/FlagReader.lean) · [Claim and limits](../research/claims/C050.md)
