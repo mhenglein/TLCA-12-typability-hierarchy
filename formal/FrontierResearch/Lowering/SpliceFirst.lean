@@ -1,5 +1,14 @@
 import FrontierResearch.Lowering.Splice
 
+/-! Exact F₁ criterion for one saturated use of the first projection.
+
+The operator binds the projection, two result variables, and then applies a
+fixed argument spine.  Under the explicit scope condition, its exact closed
+type W → W is equivalent to an F₁ typing of the selected spine and an F₁
+typing of the discarded argument.  The reverse direction uses the shared
+projection declaration; the forward direction recovers both judgments from
+the original derivation, including arbitrary generalization, instantiation,
+and conversion wrappers. -/
 namespace FrontierResearch.Lowering.SpliceFirst
 
 open Problem5 Problem5.Omega
@@ -540,4 +549,4 @@ theorem first_iff {s t : Term} {vs : List Term}
   · rintro ⟨hs, ht⟩
     exact sufficiency sc hs ht
 
-
+end FrontierResearch.Lowering.SpliceFirst
