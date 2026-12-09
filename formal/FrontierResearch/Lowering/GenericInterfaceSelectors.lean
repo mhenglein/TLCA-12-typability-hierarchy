@@ -61,6 +61,13 @@ theorem projection_kind (i : Fin n) : F1.HasKind d (projection i) (arrows n .sta
 
 def applyVector (f : Ty) (v : Fin n → Ty) := applyArgs f (List.ofFn v)
 
+theorem selects_raw (i : Fin n) (v : Fin n → Ty) :
+    Conv (applyVector (projection i) v) (v i) := by
+  have eq := apply_abstract (List.ofFn v) (.var i.val)
+  rw [List.length_ofFn] at eq
+  change Conv (applyArgs (abstractArgs n (.var i.val)) (List.ofFn v)) (atIndex v i.val) at eq
+  rwa [atIndex_eq] at eq
+
 theorem selects (i : Fin n) (v : Fin n → Ty) (h : ∀ j, F1.HasKind d (v j) .star) :
     F1.Conv d .star (applyVector (projection i) v) (v i) := by
   refine ConversionReflection.reflect_conv ?_ (h i) ?_
@@ -68,10 +75,7 @@ theorem selects (i : Fin n) (v : Fin n → Ty) (h : ∀ j, F1.HasKind d (v j) .s
     intro a ha
     obtain ⟨j,rfl⟩ := List.mem_ofFn.mp ha
     exact h j
-  · have eq := apply_abstract (List.ofFn v) (.var i.val)
-    rw [List.length_ofFn] at eq
-    change Conv (applyArgs (abstractArgs n (.var i.val)) (List.ofFn v)) (atIndex v i.val) at eq
-    rwa [atIndex_eq] at eq
+  · exact selects_raw i v
 
 private def representative (part : Fin m → Fin n) (b : Fin n) :=
   (List.finRange m).find? (fun i => decide (part i = b))

@@ -33,7 +33,7 @@ private theorem probe_abs (b : Ty) : Conv (probe (.abs k b)) b := by
   have beta : Conv (probe (.abs k b)) (instantiate (b.rename (upRen Nat.succ)) (.var 0)) := .beta
   rwa [eq] at beta
 
-private theorem function_head (hd : ProperOnly d) (hk : HasKind d t (.arr q k)) (hn : BetaNormal t) :
+theorem function_head (hd : ProperOnly d) (hk : HasKind d t (.arr q k)) (hn : BetaNormal t) :
     ∃ b, t = .abs q b := by
   induction t generalizing q k with
   | var i => cases hk with | var look => cases hd look
@@ -109,7 +109,7 @@ private abbrev W := Ty.arr U U
 private abbrev constU := Ty.abs .star U
 private abbrev constW := Ty.abs .star W
 
-private theorem arrow_ne_all : ¬ Conv (.arr u v) (.all k w) := by
+theorem arrow_ne_all : ¬ Conv (.arr u v) (.all k w) := by
   intro h
   obtain ⟨z,l,r⟩ := convJoin h
   obtain ⟨a,b,eq,_,_⟩ := TraceLowering.star_arrow l
@@ -122,15 +122,13 @@ private theorem oneProper : ProperOnly [.star] := by
   | zero => exact (Option.some.inj h).symm
   | succ i => simp at h
 
-private theorem proper_head (hk : HasKind [.star] t .star) (hn : BetaNormal t) :
-    t = .var 0 ∨ (∃ a b, t = .arr a b) ∨ (∃ k b, t = .all k b) := by
+theorem proper_head (hd : ProperOnly d) (hk : HasKind d t .star) (hn : BetaNormal t) :
+    (∃ i, d[i]? = some Kind.star ∧ t = .var i) ∨
+    (∃ a b, t = .arr a b) ∨ (∃ k b, t = .all k b) := by
   cases t with
   | var i =>
     cases hk with
-    | var look =>
-      cases i with
-      | zero => exact .inl rfl
-      | succ i => simp at look
+    | var look => exact .inl ⟨i,look,rfl⟩
   | arr a b => exact .inr (.inl ⟨a,b,rfl⟩)
   | all k b => exact .inr (.inr ⟨k,b,rfl⟩)
   | abs => cases hk
@@ -139,7 +137,7 @@ private theorem proper_head (hk : HasKind [.star] t .star) (hn : BetaNormal t) :
     | app hf _ =>
       cases hn with
       | app nf _ no =>
-        obtain ⟨b,hit⟩ := function_head oneProper hf nf
+        obtain ⟨b,hit⟩ := function_head hd hf nf
         exact False.elim (no _ b hit)
 
 /-- If a closed unary constructor has a universal result on one input and an
@@ -163,8 +161,10 @@ theorem mixed_outputs_identity (hd : HasKind [] D Finite.unaryKind)
     (Conv.beta (k := .star)).sym.trans ((Conv.app fn.sym .refl).trans law)
   have lu := reduce first
   have lw := reduce second
-  rcases proper_head hk hn with rfl | ⟨a,b,rfl⟩ | ⟨k,a,rfl⟩
-  · exact fn
+  rcases proper_head oneProper hk hn with ⟨i,look,rfl⟩ | ⟨a,b,rfl⟩ | ⟨k,a,rfl⟩
+  · cases i with
+    | zero => exact fn
+    | succ i => simp at look
   · exact False.elim (arrow_ne_all lu)
   · exact False.elim (arrow_ne_all lw.sym)
 
