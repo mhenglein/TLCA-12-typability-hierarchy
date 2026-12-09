@@ -102,4 +102,50 @@ theorem all_closed_iff (points : Fin n → Ty) :
   · rintro ⟨i,eq⟩
     exact ⟨projection i, F1.Embedding.hasKind_embed (projection_kind i), fun G _ => available i eq G⟩
 
+private def universals : Ty → Nat
+  | .all _ b => universals b + 1
+  | _ => 0
+
+private def tower : Nat → Ty
+  | 0 => Rigid.unitTy
+  | k+1 => .all .star (tower k)
+
+private theorem tower_depth (k : Nat) : universals (tower k) = k+1 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => exact congrArg Nat.succ ih
+
+private theorem tower_normal (k : Nat) : BetaNormal (tower k) := by
+  induction k with
+  | zero => exact .all (.arr .var .var)
+  | succ k ih => exact .all ih
+
+private theorem tower_identity (k : Nat) : F1.HasType d [] Term.identity (tower k) := by
+  induction k generalizing d with
+  | zero => exact .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+  | succ k ih => exact .gen (ih (d := .star :: d))
+
+/-- Every preselected finite list misses an inhabited closed test point,
+even when the evaluator may be chosen after seeing that new point.
+Only the identity and diagonal-arrow unary constructors are used. -/
+theorem fresh_inhabited_test (points : Fin n → Ty) (hk : ∀ i, HasKind [] (points i) .star) :
+    ∃ b, F1.HasType [] [] Term.identity (.all .star b) ∧
+      ¬ ∃ D, HasKind [] D (arrows n .star) ∧
+        observes D points (.all .star b) idInput ∧ observes D points (.all .star b) arrowInput := by
+  let depths := List.ofFn (fun i => universals (key (hk i)).val)
+  let bound := depths.max?.getD 0
+  refine ⟨tower bound,tower_identity (bound+1),?_⟩
+  intro decoder
+  obtain ⟨i,eq⟩ := (two_tests_iff points).mp decoder
+  have same := (key (hk i)).property.2.sym.trans eq
+  obtain ⟨z,l,r⟩ := ConversionCore.convJoin same
+  have left := normalStarEq (key (hk i)).property.1 l
+  have right := normalStarEq (tower_normal (bound+1)) r
+  have deep := congrArg universals (left.symm.trans right)
+  change universals (key (hk i)).val = universals (tower (bound+1)) at deep
+  rw [tower_depth] at deep
+  have mem : universals (key (hk i)).val ∈ depths := List.mem_ofFn.mpr ⟨i,rfl⟩
+  have small : universals (key (hk i)).val ≤ bound := List.le_max?_getD_of_mem mem
+  omega
+
 end FrontierResearch.Lowering.FiniteObservationDecoder
