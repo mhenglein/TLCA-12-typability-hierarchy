@@ -149,4 +149,56 @@ theorem twice_control :
     · obtain rfl := List.mem_singleton.mp rest
       exact .arr (.var rfl) (.var rfl)
 
+private abbrev Atomic (Γ : List Ty) := ∀ t ∈ Γ, ∃ i, t = Ty.var i
+
+private theorem variable_head (h : Simple d Γ m t) (n : Neutral m) (atoms : Atomic Γ) :
+    ∃ i, m = .var i ∧ Γ[i]? = some t := by
+  induction h with
+  | var l _ => exact ⟨_,rfl,l⟩
+  | lam => cases n
+  | app _ _ ih _ =>
+    cases n with
+    | app nf =>
+      obtain ⟨_,_,look⟩ := ih nf atoms
+      obtain ⟨_,bad⟩ := atoms _ (List.mem_of_getElem? look)
+      cases bad
+
+private theorem need_lambda (h : Simple d Γ m (.arr a b)) (hn : redexes m = 0) (atoms : Atomic Γ) :
+    ∃ u, m = .lam u := by
+  cases m with
+  | lam u => exact ⟨_,rfl⟩
+  | var i =>
+    obtain ⟨_,_,look⟩ := variable_head h .var atoms
+    obtain ⟨_,bad⟩ := atoms _ (List.mem_of_getElem? look)
+    cases bad
+  | app f u =>
+    obtain ⟨_,bad,_⟩ := variable_head h (neutral_head _ hn (by intro b eq; cases eq)) atoms
+    cases bad
+
+/-- At W the only closed β-normal Fω inhabitant is the first projection.
+In particular its second binder is unused. -/
+theorem normal_at_W (h : HasType [] [] m ObserverVariable.W) (hn : redexes m = 0) :
+    m = ObserverVariable.K := by
+  let e := Ty.arr (.var 1) (.arr (.var 0) (.var 1))
+  have oe : Ordinary e := .arr .var (.arr .var .var)
+  have he : HasKind (List.replicate 2 .star) e .star := .arr (.var rfl) (.arr (.var rfl) (.var rfl))
+  have opened := SchemeObservation.open_independent oe he h
+  have simple := ordinary hn (by simp [OrdinaryCtx]) (by simp [ProperCtx]) opened oe
+  change Simple _ [] m (.arr (.var 1) (.arr (.var 0) (.var 1))) at simple
+  obtain ⟨b,rfl⟩ := need_lambda simple hn (by simp [Atomic])
+  cases simple with
+  | lam _ sb =>
+    have one : Atomic [Ty.var 1] := by simp [Atomic]
+    obtain ⟨u,rfl⟩ := need_lambda sb hn one
+    cases sb with
+    | lam _ su =>
+      have two : Atomic [Ty.var 0, Ty.var 1] := by simp [Atomic]
+      have neutral : Neutral u := neutral_head u hn (by rintro v rfl; cases su)
+      obtain ⟨i,rfl,look⟩ := variable_head su neutral two
+      cases i with
+      | zero => cases look
+      | succ i => cases i with
+        | zero => rfl
+        | succ i => simp at look
+
 end FrontierResearch.Lowering.NormalProducer
