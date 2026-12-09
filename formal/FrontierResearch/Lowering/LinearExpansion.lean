@@ -17,7 +17,7 @@ open Splice ObserverVariable
 private def eraseRen : Nat → Nat → Nat
   | 0, 0 => 0
   | 0, i + 1 => i
-  | k + 1, 0 => 0
+  | _ + 1, 0 => 0
   | k + 1, i + 1 => eraseRen k i + 1
 
 private def eraseSub (k : Nat) (v : Term) (i : Nat) : Term :=
@@ -25,7 +25,7 @@ private def eraseSub (k : Nat) (v : Term) (i : Nat) : Term :=
 
 private def insertAt : Nat → Ty → List Ty → List Ty
   | 0, a, g => a :: g
-  | k + 1, a, [] => []
+  | _ + 1, _, [] => []
   | k + 1, a, x :: g => x :: insertAt k a g
 
 private theorem eraseRen_succ (k i : Nat) :
@@ -79,7 +79,7 @@ private theorem eraseSub_lift (k : Nat) (v : Term) :
   | succ i =>
     by_cases eq : i = k
     · subst i
-      simp [Subject.lift, eraseSub, eraseRen_succ]
+      simp [Subject.lift, eraseSub]
     · simp [Subject.lift, Subject.rename, eraseSub, eraseRen_succ, eq]
 
 private theorem outside_eraseSub (k : Nat) (v : Term) :
@@ -153,7 +153,7 @@ private theorem insert_lookup {k : Nat} {a : Ty} {g : List Ty} {i : Nat}
     | succ i => simpa [insertAt, eraseRen] using look
   | succ k ih =>
     cases g with
-    | nil => simp [insertAt, eraseRen] at look
+    | nil => simp at look
     | cons x g =>
       cases i with
       | zero => simpa [insertAt, eraseRen] using look
@@ -163,7 +163,7 @@ private theorem insert_lookup {k : Nat} {a : Ty} {g : List Ty} {i : Nat}
         · simpa using look
         · intro bad
           apply neq
-          simpa [bad]
+          simp [bad]
 
 private theorem insert_self {k : Nat} {a : Ty} {g : List Ty}
     (bound : k ≤ g.length) : (insertAt k a g)[k]? = some a := by
@@ -178,8 +178,7 @@ private theorem insert_self {k : Nat} {a : Ty} {g : List Ty}
 
 private theorem simple_insert {m : Term} (h : Simple d g
     (Subject.rename (eraseRen k) m) t) (no : occurrences k m = 0)
-    (bound : k ≤ g.length) (a : Ty) (oa : Ordinary a)
-    (ka : F1.HasKind d a .star) :
+    (bound : k ≤ g.length) (a : Ty) :
     Simple d (insertAt k a g) m t := by
   induction m generalizing k g t with
   | var i =>
@@ -281,17 +280,13 @@ private theorem expand_at {b w : Term} (k : Nat)
           (w := w) f_one bound hf
         have hu' := hu
         rw [subst_erase u k (eraseSub k w) (outside_eraseSub k w) u_zero] at hu'
-        have oa := arg.result_ordinary
-        have ka := F1.Boundary.typing_is_proper arg.first
-        have u_body := simple_insert hu' u_zero bound a oa ka
+        have u_body := simple_insert hu' u_zero bound a
         exact ⟨a, .app f_body u_body, arg⟩
       · obtain ⟨a, u_body, arg⟩ := ihu (k := k) (g := g) (t := _)
           (w := w) u_one bound hu
         have hf' := hf
         rw [subst_erase f k (eraseSub k w) (outside_eraseSub k w) f_zero] at hf'
-        have oa := arg.result_ordinary
-        have ka := F1.Boundary.typing_is_proper arg.first
-        have f_body := simple_insert hf' f_zero bound a oa ka
+        have f_body := simple_insert hf' f_zero bound a
         exact ⟨a, .app f_body u_body, arg⟩
 
 /-- Reverse one beta step when its bound variable is used exactly once. -/
