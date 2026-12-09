@@ -142,12 +142,11 @@ private theorem proper_head (hk : HasKind [.star] t .star) (hn : BetaNormal t) :
         obtain ⟨b,hit⟩ := function_head oneProper hf nf
         exact False.elim (no _ b hit)
 
-/-- With a universal type at its input, a closed unary constructor cannot
-return a universal at one input and an arrow at another. This statement is
-about the outer constructor of the output, so the two bodies may be arbitrary. -/
-theorem universal_inputs (hd : HasKind [] D Finite.unaryKind) :
-    ¬ (Conv (.app D (.all k x)) (.all j y) ∧ Conv (.app D (.all l z)) (.arr u v)) := by
-  rintro ⟨first,second⟩
+/-- If a closed unary constructor has a universal result on one input and an
+arrow result on another, its normal form must be the identity. -/
+theorem mixed_outputs_identity (hd : HasKind [] D Finite.unaryKind)
+    (first : Conv (.app D x) (.all j y)) (second : Conv (.app D z) (.arr u v)) :
+    Conv D (.abs .star (.var 0)) := by
   obtain ⟨b,eq⟩ := function_head closedCtx (key_kind hd) (key hd).property.1
   have fn : Conv D (.abs .star b) := eq ▸ (key hd).property.2
   have hk : HasKind [.star] b .star := by
@@ -165,9 +164,19 @@ theorem universal_inputs (hd : HasKind [] D Finite.unaryKind) :
   have lu := reduce first
   have lw := reduce second
   rcases proper_head hk hn with rfl | ⟨a,b,rfl⟩ | ⟨k,a,rfl⟩
-  · exact arrow_ne_all lw.sym
-  · exact arrow_ne_all lu
-  · exact arrow_ne_all lw.sym
+  · exact fn
+  · exact False.elim (arrow_ne_all lu)
+  · exact False.elim (arrow_ne_all lw.sym)
+
+/-- A closed unary constructor cannot yield a universal result on one
+universal input and an arrow result on another universal input. -/
+theorem universal_inputs (hd : HasKind [] D Finite.unaryKind) :
+    ¬ (Conv (.app D (.all k x)) (.all j y) ∧ Conv (.app D (.all l z)) (.arr u v)) := by
+  rintro ⟨first,second⟩
+  have ident := mixed_outputs_identity hd first second
+  have same : Conv (.app D (.all l z)) (.all l z) :=
+    (Conv.app ident .refl).trans (show Conv (.app (.abs .star (.var 0)) _) _ from .beta)
+  exact arrow_ne_all (second.sym.trans same)
 
 /-- A closed decoder would have to turn both proper codes into the required
 values at U, whose outer constructors differ. -/
