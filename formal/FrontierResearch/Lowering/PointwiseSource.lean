@@ -75,6 +75,11 @@ private theorem transport (h : HasType d g m a) {s : Nat → Ty}
     exact .inst (ih hs env) (kind_subst hv hs)
   | conv _ cv hk ih => exact .conv (ih hs env) (Rigid.raw_sub cv s) (kind_subst hk hs)
 
+/-- Substitute kind-correct constructors throughout an unrestricted term derivation. -/
+theorem substitute_types (h : HasType d g m a) (hs : LocalSubstitution.Valid d e s) :
+    HasType e (g.map (Ty.subst s)) m (a.subst s) :=
+  transport h hs (fun {_ _} look => ⟨_, Finite.map_getElem? _ look, .same _⟩)
+
 /-- Extend the kind context without changing any raw term indices. -/
 theorem under_binder (h : HasType d g m a) (q : Kind) :
     HasType (q :: d) (g.map (Ty.rename Nat.succ)) m (a.rename Nat.succ) := by
