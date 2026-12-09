@@ -1060,6 +1060,31 @@
       "name": "FrontierResearch.Lowering.CarriedSchemes.RawExample.closed_carried",
       "module": "FrontierResearch.Lowering.CarriedSchemes",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalTrace.lower_step",
+      "module": "FrontierResearch.Lowering.LocalTrace",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalShared.lower",
+      "module": "FrontierResearch.Lowering.LocalShared",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalShared.close_one",
+      "module": "FrontierResearch.Lowering.LocalShared",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalSharedExample.both_uses",
+      "module": "FrontierResearch.Lowering.LocalSharedExample",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalSharedExample.shared_self_application",
+      "module": "FrontierResearch.Lowering.LocalSharedExample",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

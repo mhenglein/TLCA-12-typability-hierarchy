@@ -12,7 +12,7 @@ import FrontierResearch.Lowering.TraceExamples
 import FrontierResearch.Lowering.OpenFirstOrder
 import FrontierResearch.Lowering.OrdinaryClientExamples
 import FrontierResearch.Lowering.LocalColumnsExample
-import FrontierResearch.Lowering.LocalResidual
+import FrontierResearch.Lowering.LocalSharedExample
 import FrontierResearch.Lowering.CarriedSchemes
 import FrontierResearch.Lowering.LocalOrdinaryExample
 

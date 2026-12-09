@@ -213,3 +213,8 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.CarriedSchemes.RawExample.sourceTrace_projection
 #print axioms FrontierResearch.Lowering.CarriedSchemes.RawExample.lowered_literal_target
 #print axioms FrontierResearch.Lowering.CarriedSchemes.RawExample.closed_carried
+#print axioms FrontierResearch.Lowering.LocalTrace.lower_step
+#print axioms FrontierResearch.Lowering.LocalShared.lower
+#print axioms FrontierResearch.Lowering.LocalShared.close_one
+#print axioms FrontierResearch.Lowering.LocalSharedExample.both_uses
+#print axioms FrontierResearch.Lowering.LocalSharedExample.shared_self_application
