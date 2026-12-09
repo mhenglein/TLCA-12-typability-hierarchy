@@ -141,3 +141,12 @@ Let I = λv.v and U = ∀T.T→T. For a normal argument s independent of r, an F
 For an ordinary result in an ordinary context, a term in which each lambda binds one occurrence keeps its exact simple type. `LinearNormal.ordinary` constructs the normalizing path and uses `LinearExpansion.simple_linear_steps` to return to the original term. [Ordinary-type lowering](FrontierResearch/Lowering/LinearNormal.lean) · [Exact expansion](FrontierResearch/Lowering/LinearExpansion.lean)
 
 In Γ = [y:B,x:A], exact retyping of every non-erasing computation at A is equivalent to exact retyping for normal non-erasing heads applied to the single operand I. `identityTest_first_iff` recovers the original open judgment. `identityOperator_first_iff` expresses the same test inside a closed normal operator at W→W. [Lean](FrontierResearch/Lowering/RelevantIdentity.lean) · [Three equivalent statements](../research/claims/C062.md)
+
+## Repeated arguments and higher-order identity declarations
+
+- [SharedIdentity](FrontierResearch/Lowering/SharedIdentity.lean) restores one shared variable from arbitrarily many copies of I in a simple derivation. `chain_first` handles an unbounded family of self-applications.
+- [ProducerExpansion](FrontierResearch/Lowering/ProducerExpansion.lean) gives the exact independent F₁ scheme to finite-input producers along a specified path. `repeated_control` has two distinct constructor inputs and two uses of its identity parameter.
+- [IdentitySchemes](FrontierResearch/Lowering/IdentitySchemes.lean) proves `no_common` for all possible Fω declarations of the identity. `first_lookup` recovers each F₁-well-kinded result. `Anchor.trace_lookup` also handles higher-order results using a trace with only proper-kind instantiation.
+
+- [IdentitySchemes](FrontierResearch/Lowering/IdentitySchemes.lean) also contains the computable `accepts` test. `accepts_iff_lookup` characterizes exact Fω lookup from U. `accepts_iff_first_lookup` covers F₁-well-kinded targets. A negative answer only excludes this replacement.
+- [AnchoredConsumer](FrontierResearch/Lowering/AnchoredConsumer.lean) rebuilds an actual typing trace whose higher-order instantiations occur at variables assigned U in a compatible context. `replay_trace` preserves the exact result in Fω. `typable` gives an F₁ typing for the original term. [Statement and checks](../research/claims/C068.md)

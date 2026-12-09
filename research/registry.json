@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Determine whether one shared declaration works throughout an arbitrary finite specialization. C052 handles closed normal producers. The printed 1993 hypothesis remains unverified.",
+      "next_step": "Extend C065 and the shared identity-variable route of C068 to other producers or instantiations of a computed result. Coverage of the 1993 predicate remains unknown.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -2176,7 +2176,7 @@
       "status": "open",
       "path": "research/questions/Q056.md",
       "owner": "",
-      "next_step": "Use C062 to focus on one identity operand. C061 treats once-used parameters; C059 requires polymorphism after duplication.",
+      "next_step": "Test repeated uses beyond C064 when the reduct requires polymorphism and the proof needs a declaration that fails the exact U test.",
       "depends_on": [
         "Q052",
         "C056",
@@ -2400,6 +2400,248 @@
       ],
       "reviews": [
         "reviews/2026-12-09-identity-and-linear.md"
+      ]
+    },
+    {
+      "id": "Q062",
+      "title": "Can one identity declaration support arbitrary repetitions in a simple reduct?",
+      "status": "resolved",
+      "path": "research/questions/Q062.md",
+      "owner": "",
+      "next_step": "Resolved by C064. The reduct must have the required simple typing. C066 tests the limit on arbitrary lookups.",
+      "depends_on": [
+        "Q056",
+        "C061",
+        "C062"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SharedIdentity.lean",
+        "formal/FrontierResearch/Lowering/LinearNormal.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "C064",
+      "title": "One polymorphic identity declaration restores any number of copies in a simple reduct",
+      "status": "established",
+      "path": "research/claims/C064.md",
+      "owner": "",
+      "next_step": "The reduct must have the required simple typing. C066 tests the limit on arbitrary lookups.",
+      "depends_on": [
+        "Q062",
+        "C061",
+        "C062"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SharedIdentity.lean",
+        "formal/FrontierResearch/Lowering/LinearNormal.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "Q063",
+      "title": "Can finite-input producers with redexes keep their exact independent scheme?",
+      "status": "resolved",
+      "path": "research/questions/Q063.md",
+      "owner": "",
+      "next_step": "Resolved by C065. Handle producers whose reductions duplicate other compound terms, or never reach this simple endpoint by these paths.",
+      "depends_on": [
+        "Q004",
+        "C050",
+        "C052",
+        "C060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProducerExpansion.lean",
+        "formal/FrontierResearch/Lowering/SharedIdentity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "C065",
+      "title": "Unreduced finite-input producers keep their exact independent F\u2081 scheme along the checked paths",
+      "status": "established",
+      "path": "research/claims/C065.md",
+      "owner": "",
+      "next_step": "Handle producers whose reductions duplicate other compound terms, or never reach this simple endpoint by these paths.",
+      "depends_on": [
+        "Q063",
+        "C050",
+        "C052",
+        "C060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProducerExpansion.lean",
+        "formal/FrontierResearch/Lowering/SharedIdentity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "Q064",
+      "title": "Can any shared identity declaration serve both an atomic and an asymmetric arrow?",
+      "status": "resolved",
+      "path": "research/questions/Q064.md",
+      "owner": "",
+      "next_step": "Resolved by C066. The incompatible pair already fails in F\u03c9. Apply the restriction to reconstruct compatible uses in C067.",
+      "depends_on": [
+        "Q034",
+        "C064"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentitySchemes.lean",
+        "formal/FrontierResearch/Lowering/SharedIdentity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "C066",
+      "title": "One atomic use forces equal arrow endpoints at every use of an identity declaration",
+      "status": "established",
+      "path": "research/claims/C066.md",
+      "owner": "",
+      "next_step": "The incompatible pair already fails in F\u03c9. Apply the restriction to reconstruct compatible uses in C067.",
+      "depends_on": [
+        "Q064",
+        "C064"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentitySchemes.lean",
+        "formal/FrontierResearch/Lowering/SharedIdentity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "Q065",
+      "title": "Can one atomic use recover every first-order lookup of a higher-order identity declaration?",
+      "status": "resolved",
+      "path": "research/questions/Q065.md",
+      "owner": "",
+      "next_step": "Resolved by C067. Use the proper-kind replay through an entire consumer in C068.",
+      "depends_on": [
+        "Q004",
+        "C066",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentitySchemes.lean",
+        "formal/FrontierResearch/Lowering/ConversionReflection.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "One observed atomic endofunction reconstructs every first-order lookup and removes high instances at that variable",
+      "status": "established",
+      "path": "research/claims/C067.md",
+      "owner": "",
+      "next_step": "Use the proper-kind replay through an entire consumer in C068.",
+      "depends_on": [
+        "Q065",
+        "C066",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentitySchemes.lean",
+        "formal/FrontierResearch/Lowering/ConversionReflection.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "Q066",
+      "title": "Can a complete consumer eliminate higher-order instantiations at shared identity variables?",
+      "status": "resolved",
+      "path": "research/questions/Q066.md",
+      "owner": "",
+      "next_step": "Resolved by C068. The case of higher-order instantiation on an arbitrary computed term or an uncertified declaration stays open.",
+      "depends_on": [
+        "Q004",
+        "C067",
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/AnchoredConsumer.lean",
+        "formal/FrontierResearch/Lowering/IdentitySchemes.lean",
+        "formal/FrontierResearch/Lowering/LocalReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "A complete source trace lowers when higher-order instantiations are confined to certified identity variables",
+      "status": "established",
+      "path": "research/claims/C068.md",
+      "owner": "",
+      "next_step": "The case of higher-order instantiation on an arbitrary computed term or an uncertified declaration stays open.",
+      "depends_on": [
+        "Q066",
+        "C067",
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/AnchoredConsumer.lean",
+        "formal/FrontierResearch/Lowering/IdentitySchemes.lean",
+        "formal/FrontierResearch/Lowering/LocalReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "Q067",
+      "title": "Can normalization decide exactly when a variable at U supplies a given type?",
+      "status": "resolved",
+      "path": "research/questions/Q067.md",
+      "owner": "",
+      "next_step": "Resolved by C069. A negative result excludes U at the old declaration. Look for a different shared declaration or a different source derivation.",
+      "depends_on": [
+        "Q065",
+        "C067",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentitySchemes.lean",
+        "formal/FrontierResearch/Lowering/ConversionKeys.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "Normalization decides exact lookup from the polymorphic identity declaration in F\u03c9 and F\u2081",
+      "status": "established",
+      "path": "research/claims/C069.md",
+      "owner": "",
+      "next_step": "A negative result excludes U at the old declaration. Look for a different shared declaration or a different source derivation.",
+      "depends_on": [
+        "Q067",
+        "C067",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentitySchemes.lean",
+        "formal/FrontierResearch/Lowering/ConversionKeys.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-shared-identity.md"
       ]
     }
   ]

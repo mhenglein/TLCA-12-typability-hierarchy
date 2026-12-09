@@ -272,6 +272,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine whether every closed source payload retains the prescribed two-argument typing.
 
+- [C064: One polymorphic identity declaration restores any number of copies in a simple reduct](../research/claims/C064.md) (established)
+  - Owner: unassigned
+  - Next: The reduct must have the required simple typing. C066 tests the limit on arbitrary lookups.
+
+- [C065: Unreduced finite-input producers keep their exact independent F₁ scheme along the checked paths](../research/claims/C065.md) (established)
+  - Owner: unassigned
+  - Next: Handle producers whose reductions duplicate other compound terms, or never reach this simple endpoint by these paths.
+
+- [C066: One atomic use forces equal arrow endpoints at every use of an identity declaration](../research/claims/C066.md) (established)
+  - Owner: unassigned
+  - Next: The incompatible pair already fails in Fω. Apply the restriction to reconstruct compatible uses in C067.
+
+- [C067: One observed atomic endofunction reconstructs every first-order lookup and removes high instances at that variable](../research/claims/C067.md) (established)
+  - Owner: unassigned
+  - Next: Use the proper-kind replay through an entire consumer in C068.
+
+- [C068: A complete source trace lowers when higher-order instantiations are confined to certified identity variables](../research/claims/C068.md) (established)
+  - Owner: unassigned
+  - Next: The case of higher-order instantiation on an arbitrary computed term or an uncertified declaration stays open.
+
+- [C069: Normalization decides exact lookup from the polymorphic identity declaration in Fω and F₁](../research/claims/C069.md) (established)
+  - Owner: unassigned
+  - Next: A negative result excludes U at the old declaration. Look for a different shared declaration or a different source derivation.
+
 ## Experiments
 
 No records yet.
@@ -288,7 +312,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Determine whether one shared declaration works throughout an arbitrary finite specialization. C052 handles closed normal producers. The printed 1993 hypothesis remains unverified.
+  - Next: Extend C065 and the shared identity-variable route of C068 to other producers or instantiations of a computed result. Coverage of the 1993 predicate remains unknown.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -496,7 +520,7 @@ No records yet.
 
 - [Q056: Does a non-erasing selected redex keep its exact atomic result?](../research/questions/Q056.md) (open)
   - Owner: unassigned
-  - Next: Use C062 to focus on one identity operand. C061 treats once-used parameters; C059 requires polymorphism after duplication.
+  - Next: Test repeated uses beyond C064 when the reduct requires polymorphism and the proof needs a declaration that fails the exact U test.
 
 - [Q057: Can exact retyping be proved for every list of trailing atomic variables?](../research/questions/Q057.md) (resolved)
   - Owner: unassigned
@@ -517,3 +541,27 @@ No records yet.
 - [Q061: Where do head applications at U→U become sufficient to encode full collapse?](../research/questions/Q061.md) (resolved)
   - Owner: unassigned
   - Next: C063 proves the one-argument case and the two-argument equivalence.
+
+- [Q062: Can one identity declaration support arbitrary repetitions in a simple reduct?](../research/questions/Q062.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C064. The reduct must have the required simple typing. C066 tests the limit on arbitrary lookups.
+
+- [Q063: Can finite-input producers with redexes keep their exact independent scheme?](../research/questions/Q063.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C065. Handle producers whose reductions duplicate other compound terms, or never reach this simple endpoint by these paths.
+
+- [Q064: Can any shared identity declaration serve both an atomic and an asymmetric arrow?](../research/questions/Q064.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C066. The incompatible pair already fails in Fω. Apply the restriction to reconstruct compatible uses in C067.
+
+- [Q065: Can one atomic use recover every first-order lookup of a higher-order identity declaration?](../research/questions/Q065.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C067. Use the proper-kind replay through an entire consumer in C068.
+
+- [Q066: Can a complete consumer eliminate higher-order instantiations at shared identity variables?](../research/questions/Q066.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C068. The case of higher-order instantiation on an arbitrary computed term or an uncertified declaration stays open.
+
+- [Q067: Can normalization decide exactly when a variable at U supplies a given type?](../research/questions/Q067.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C069. A negative result excludes U at the old declaration. Look for a different shared declaration or a different source derivation.
