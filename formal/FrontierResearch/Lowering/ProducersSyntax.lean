@@ -11,7 +11,7 @@ open Problem5 Problem5.Omega
 open FiniteClients (renameDepth liftSubN prefixSub oneSub)
 open ConversionCore (tySR tyRS tyIdentity)
 
-private theorem omega_rename (h : HasKind d t k) {r : Nat → Nat}
+theorem omega_rename (h : HasKind d t k) {r : Nat → Nat}
     (env : ∀ {i j}, d[i]? = some j → e[r i]? = some j) : HasKind e (t.rename r) k := by
   have lift {d e : List Kind} {r : Nat → Nat} {a : Kind}
       (v : ∀ {i j}, d[i]? = some j → e[r i]? = some j) :
