@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.SpliceFirst
 import FrontierResearch.Lowering.AtomicNormal
 
 /-! A single occurrence of the outer projection and one unused binder. -/
@@ -158,5 +159,32 @@ theorem collapse_iff_selected : (∀ m, Omega.Typable m → F1.Typable m) ↔
     intro u a h
     have sc := Nat.eq_zero_of_le_zero (source_scope h)
     exact (canonical_first_iff sc).mpr ((selected_first_iff sc).mp (each h))
+
+/-- The pointwise equivalence includes closed payloads without a source typing. -/
+theorem first_iff (sc : freeWidth u = 0) :
+    F1.HasType [] [] (test u) (.arr W W) ↔ F1.Typable u := by
+  have part := SpliceFirst.first_iff (scoped_test sc)
+  exact ⟨fun h => (selected_first_iff sc).mp (part.mp h).1, fun h =>
+    part.mpr ⟨(selected_first_iff sc).mpr h, ⟨Y,.var rfl (.var rfl)⟩⟩⟩
+
+/-- Testing this family with one projection use, three head arguments and
+one unused binder suffices for the full open-term question in the formal calculus. -/
+theorem collapse_iff_test : (∀ m, Omega.Typable m → F1.Typable m) ↔
+    ∀ {u a}, HasType [] [] u a → F1.HasType [] [] (test u) (.arr W W) := by
+  constructor
+  · intro all u a h
+    exact (first_iff (Nat.eq_zero_of_le_zero (source_scope h))).mpr (all u ⟨[],[],a,by simp,h⟩)
+  · intro each
+    apply collapse_iff_selected.mpr
+    intro u a h
+    have sc := Nat.eq_zero_of_le_zero (source_scope h)
+    exact (selected_first_iff sc).mpr ((first_iff sc).mp (each h))
+
+/-- A normal unconditionally first-order-typable raw operator can still fail
+at the proposed exact type: take the untypable self-application loop as payload. -/
+theorem loop_control : F1.Typable (test (.app Term.selfApp Term.selfApp)) ∧
+    ¬ F1.HasType [] [] (test (.app Term.selfApp Term.selfApp)) (.arr W W) :=
+  ⟨normal_typable (shape (u := .app Term.selfApp Term.selfApp) (by decide)).2.1,
+   fun h => HeadNormalization.loop_not_typable ((first_iff (by decide)).mp h)⟩
 
 end FrontierResearch.Lowering.OneUnusedSplice
