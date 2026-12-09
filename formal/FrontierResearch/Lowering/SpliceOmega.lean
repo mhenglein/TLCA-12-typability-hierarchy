@@ -20,8 +20,24 @@ open SingleRedex
 private theorem w_kind (d : List Kind) : HasKind d W .star :=
   .all (.all (.arr (.var rfl) (.arr (.var rfl) (.var rfl))))
 
+private theorem k_type (d : List Kind) (g : List Ty) : HasType d g K W := by
+  apply HasType.gen
+  apply HasType.gen
+  apply HasType.lam (.var rfl)
+  apply HasType.lam (.var rfl)
+  exact HasType.var (i := 1) rfl (.var rfl)
+
 private theorem w_rename : W.rename Nat.succ = W := by
   rfl
+
+private theorem open_w (h : HasType [] [z] m W) :
+    HasType D [z] m (.arr X (.arr Y X)) := by
+  have lift := PointwiseSource.substitute_types (e := D) (s := Ty.var) h
+    (fun {_ _} look => by simp at look)
+  have lifted : HasType D [z] m W := by
+    simpa [ConversionCore.tyIdentity] using lift
+  exact .inst (.inst lifted (HasKind.var (i := 1) rfl))
+    (HasKind.var (i := 0) rfl)
 
 private def filler : Kind → Ty
   | .star => Rigid.unitTy
@@ -118,26 +134,49 @@ private theorem weaken_tail (h : HasType d g m a) (hk : HasKind d q .star) :
   result type.  The only non-local case is `gen`; a filler for the newly bound
   kind restores the original declarations. -/
 inductive AppChild (u : Term) : Term → Prop where
+  | here : AppChild u u
   | left (f v : Term) : AppChild u f → AppChild u (.app f v)
   | right (f v : Term) : AppChild u v → AppChild u (.app f v)
 
 private theorem child_typing (h : HasType d g m a) (child : AppChild u m) :
     ∃ b, HasType d g u b := by
   induction h generalizing u with
-  | var => cases child
-  | lam => cases child
+  | var look hk =>
+    cases child with
+    | here => exact ⟨_, .var look hk⟩
+  | lam hk hb =>
+    cases child with
+    | here => exact ⟨_, .lam hk hb⟩
   | app hf hu ihf ihu =>
     cases child with
+    | here => exact ⟨_, .app hf hu⟩
     | left _ _ c => exact ihf c
     | right _ _ c => exact ihu c
-  | @gen q d g m b _ ih =>
-    obtain ⟨c, hc⟩ := ih child
-    have restored := PointwiseSource.substitute_types hc
-      (LocalSubstitution.single_valid (filler_kind d q))
-    rw [reopen] at restored
-    exact ⟨_, restored⟩
-  | inst hb hk ih => exact ih child
-  | conv hb cv hk ih => exact ih child
+  | @gen q d g m b hb ih =>
+    cases child with
+    | here => exact ⟨_, .gen hb⟩
+    | left f v c =>
+      obtain ⟨c, hc⟩ := ih (.left f v c)
+      have restored := PointwiseSource.substitute_types hc
+        (LocalSubstitution.single_valid (filler_kind d q))
+      rw [reopen] at restored
+      exact ⟨_, restored⟩
+    | right f v c =>
+      obtain ⟨c, hc⟩ := ih (.right f v c)
+      have restored := PointwiseSource.substitute_types hc
+        (LocalSubstitution.single_valid (filler_kind d q))
+      rw [reopen] at restored
+      exact ⟨_, restored⟩
+  | inst hb hk ih =>
+    cases child with
+    | here => exact ⟨_, .inst hb hk⟩
+    | left f v c => exact ih (.left f v c)
+    | right f v c => exact ih (.right f v c)
+  | conv hb cv hk ih =>
+    cases child with
+    | here => exact ⟨_, .conv hb cv hk⟩
+    | left f v c => exact ih (.left f v c)
+    | right f v c => exact ih (.right f v c)
 
 /- The Fω analogue of the existing F₁ subject-preservation lemma.  It is
   needed only for the two beta steps after replacing `r` by `K`. -/
@@ -308,6 +347,134 @@ private theorem arrow_lambda_kind (h : HasType d g (.lam m) (.arr a b)) :
       (ConversionCore.starToConv lx).trans (ConversionCore.starToConv rx).sym,
       (ConversionCore.starToConv ly).trans (ConversionCore.starToConv ry).sym⟩
 
+private theorem x_kind : HasKind D X .star := .var rfl
+
+private theorem y_kind : HasKind D Y .star := .var rfl
+
+private theorem yx_kind : HasKind D (.arr Y X) .star := .arr y_kind x_kind
+
+private theorem operator_body (s t : Term) (vs : List Term)
+    (h : HasType [] [] (operator s t vs) (.arr W W)) :
+    HasType D [Y, X, W]
+      (apps (.app (.app (.var 2) s) t) vs) X := by
+  change HasType [] []
+    (.lam (.lam (.lam (apps (.app (.app (.var 2) s) t) vs))))
+    (.arr W W) at h
+  obtain ⟨r, b, hr, hb, cr, cb⟩ := arrow_lambda_kind h
+  have hfixed : HasType [] [W]
+      (.lam (.lam (apps (.app (.app (.var 2) s) t) vs))) b := by
+    apply retype_ctx hb [W]
+    intro i q look
+    cases i with
+    | zero => cases look; exact ⟨W, rfl, w_kind [], .sym cr⟩
+    | succ i => simp at look
+  have hopen := open_w (hfixed.conv cb (w_kind []))
+  obtain ⟨x, y, hx, hxy, cx, cy⟩ := arrow_lambda_kind hopen
+  have h1 : HasType D [X, W]
+      (.lam (apps (.app (.app (.var 2) s) t) vs)) y := by
+    apply retype_ctx hxy [X, W]
+    intro i q look
+    cases i with
+    | zero => cases look; exact ⟨X, rfl, x_kind, .sym cx⟩
+    | succ i =>
+      cases i with
+      | zero => cases look; exact ⟨W, rfl, w_kind D, .refl⟩
+      | succ i => simp at look
+  have h1' : HasType D [X, W]
+      (.lam (apps (.app (.app (.var 2) s) t) vs)) (.arr Y X) :=
+    h1.conv cy yx_kind
+  obtain ⟨x', y', hx', hbody, cx', cy'⟩ := arrow_lambda_kind h1'
+  have h2 : HasType D [Y, X, W]
+      (apps (.app (.app (.var 2) s) t) vs) y' := by
+    apply retype_ctx hbody [Y, X, W]
+    intro i q look
+    cases i with
+    | zero => cases look; exact ⟨Y, rfl, y_kind, .sym cx'⟩
+    | succ i =>
+      cases i with
+      | zero => cases look; exact ⟨X, rfl, x_kind, .refl⟩
+      | succ i =>
+        cases i with
+        | zero => cases look; exact ⟨W, rfl, w_kind D, .refl⟩
+        | succ i => simp at look
+  exact h2.conv cy' x_kind
+
+private theorem subst_id_bound (m : Term) (n : Nat) (s : Nat → Term)
+    (scope : freeWidth m ≤ n) (env : ∀ i < n, s i = .var i) :
+    Subject.subst s m = m := by
+  induction m generalizing n s with
+  | var i =>
+    have hi : i < n := by
+      change i + 1 ≤ n at scope
+      omega
+    simpa [Subject.subst] using env i hi
+  | lam m ih =>
+    simp only [Subject.subst]
+    congr 1
+    apply ih (n := n + 1) (s := Subject.lift s)
+    · simp only [freeWidth] at scope
+      omega
+    · intro i hi
+      cases i with
+      | zero => rfl
+      | succ i =>
+        simp only [Subject.lift]
+        rw [env i]
+        simp [Subject.rename]
+        omega
+  | app f u ihf ihu =>
+    have sf : freeWidth f ≤ n := by
+      simp only [freeWidth] at scope
+      omega
+    have su : freeWidth u ≤ n := by
+      simp only [freeWidth] at scope
+      omega
+    simp only [Subject.subst]
+    rw [ihf (s := s) (n := n) sf env, ihu (s := s) (n := n) su env]
+
+private theorem apps_subst (σ : Nat → Term) (f : Term) (vs : List Term)
+    (env : ∀ v ∈ vs, Subject.subst σ v = v) :
+    Subject.subst σ (apps f vs) = apps (Subject.subst σ f) vs := by
+  induction vs generalizing f with
+  | nil => rfl
+  | cons v vs ih =>
+    have hv : Subject.subst σ v = v := env v (by simp)
+    have tail : ∀ u ∈ vs, Subject.subst σ u = u := by
+      intro u hu
+      exact env u (by simp [hu])
+    have next := ih (f := .app f v) tail
+    simpa [apps, Subject.subst, hv] using next
+
+private def selectSub : Nat → Term
+  | 0 => .var 0
+  | 1 => .var 1
+  | 2 => K
+  | i + 3 => .var (i + 2)
+
+private theorem selectSub_id (i : Nat) (hi : i < 2) :
+    selectSub i = .var i := by
+  have cases : i = 0 ∨ i = 1 := by omega
+  rcases cases with rfl | rfl <;> rfl
+
+private theorem selected_subst
+    (s t : Term) (vs : List Term)
+    (hs : freeWidth s ≤ 2) (ht : freeWidth t ≤ 2)
+    (hv : ∀ v ∈ vs, freeWidth v ≤ 2) :
+    Subject.subst selectSub
+        (apps (.app (.app (.var 2) s) t) vs) =
+      apps (.app (.app K s) t) vs := by
+  have env : ∀ i < 2, selectSub i = .var i := selectSub_id
+  have hs' := subst_id_bound s 2 selectSub hs env
+  have ht' := subst_id_bound t 2 selectSub ht env
+  have base : Subject.subst selectSub (.app (.app (.var 2) s) t) =
+      .app (.app K s) t := by
+    simp only [Subject.subst, selectSub]
+    rw [hs', ht']
+  have fixed : ∀ v ∈ vs, Subject.subst selectSub v = v := by
+    intro v hmem
+    exact subst_id_bound v 2 selectSub (hv v hmem) env
+  rw [apps_subst selectSub _ _ fixed, base]
+
 private theorem typing_step (h : HasType d g m a) (wf : WellFormed d g)
     (step : Subject.Step m n) : HasType d g n a := by
   induction h generalizing n with
@@ -356,6 +523,18 @@ private theorem replace_apps (r : Replace s new f f') :
   | cons v vs ih =>
     simp only [apps, List.foldl_cons]
     exact ih (.app r)
+
+private theorem child_apps (h : AppChild u f) (vs : List Term) :
+    AppChild u (apps f vs) := by
+  induction vs generalizing f with
+  | nil => exact h
+  | cons v vs ih =>
+    simp only [apps, List.foldl_cons]
+    exact ih (.left _ _ h)
+
+private theorem child_t (s t : Term) (vs : List Term) :
+    AppChild t (apps (.app (.app (.var 2) s) t) vs) :=
+  child_apps (.right _ _ .here) vs
 
 private theorem selected_typing
     (hr : HasType d g (.var 2) W)
@@ -462,5 +641,103 @@ private theorem steps_apps (h : Subject.Steps f u) (vs : List Term) :
 private theorem selected_reduces (s t : Term) (vs : List Term) :
     Subject.Steps (apps (.app (.app K s) t) vs) (apps s vs) :=
   steps_apps (selected_reduces_head s t) vs
+
+private theorem selected_of_operator
+    (hscope : Scoped s t vs)
+    (h : HasType [] [] (operator s t vs) (.arr W W)) :
+    HasType D G (apps s vs) X := by
+  obtain ⟨hsScope, htScope, hvsScope⟩ := hscope
+  have body := operator_body s t vs h
+  have wf3 : WellFormed D [Y, X, W] := by
+    intro q hq
+    simp at hq
+    rcases hq with rfl | rfl | rfl
+    · exact y_kind
+    · exact x_kind
+    · exact w_kind D
+  have sub : TypedSub D [Y, X, W] [Y, X] selectSub := by
+    intro i q look
+    cases i with
+    | zero => cases look; exact .var rfl y_kind
+    | succ i =>
+      cases i with
+      | zero => cases look; exact .var rfl x_kind
+      | succ i =>
+        cases i with
+        | zero => cases look; simpa [selectSub] using k_type D [Y, X]
+        | succ i => simp at look
+  have typed := typing_subst body wf3 sub
+  rw [selected_subst s t vs hsScope htScope hvsScope] at typed
+  have wf2 : WellFormed D [Y, X] := by
+    intro q hq
+    simp at hq
+    rcases hq with rfl | rfl
+    · exact y_kind
+    · exact x_kind
+  exact typing_steps typed wf2 (selected_reduces s t vs)
+
+private theorem argument_of_operator
+    (hscope : Scoped s t vs)
+    (h : HasType [] [] (operator s t vs) (.arr W W)) :
+    ∃ a, HasType D G t a := by
+  obtain ⟨_, htScope, _⟩ := hscope
+  have body := operator_body s t vs h
+  obtain ⟨a, ht⟩ := child_typing body (child_t s t vs)
+  exact ⟨a, by simpa using take_context ht htScope⟩
+
+private theorem close_body (m : Term)
+    (h : HasType D [W] m (.arr X (.arr Y X))) :
+    HasType [] [W] m W := by
+  change HasType [] [W] m
+    (.all .star (.all .star (.arr X (.arr Y X))))
+  have h1 : HasType [.star] [W] m
+      (.all .star (.arr X (.arr Y X))) := by
+    apply HasType.gen
+    simpa [w_rename] using h
+  apply HasType.gen
+  simpa only [List.map_cons, List.map_nil, w_rename] using h1
+
+private theorem operator_of_selected
+    (hs : HasType D G (apps s vs) X)
+    (ht : HasType D G t a) :
+    HasType [] [] (operator s t vs) (.arr W W) := by
+  have hs3 := weaken_tail hs (w_kind D)
+  have ht3 := weaken_tail ht (w_kind D)
+  have hr : HasType D [Y, X, W] (.var 2) W :=
+    .var rfl (w_kind D)
+  have replaced : Replace s (.app (.app (.var 2) s) t)
+      (apps s vs) (apps (.app (.app (.var 2) s) t) vs) :=
+    replace_apps .base
+  have body := replace_typing hs3 replaced hr ht3
+  have lamY : HasType D [X, W]
+      (.lam (apps (.app (.app (.var 2) s) t) vs)) (.arr Y X) :=
+    .lam y_kind body
+  have lamX : HasType D [W]
+      (.lam (.lam (apps (.app (.app (.var 2) s) t) vs)))
+      (.arr X (.arr Y X)) :=
+    .lam x_kind lamY
+  have closed : HasType [] [W]
+      (.lam (.lam (apps (.app (.app (.var 2) s) t) vs))) W :=
+    close_body _ lamX
+  exact .lam (w_kind []) closed
+
+theorem omega_iff (hscope : Scoped s t vs) :
+    HasType [] [] (operator s t vs) (.arr W W) ↔
+      (HasType D G (apps s vs) X ∧ ∃ a, HasType D G t a) := by
+  constructor
+  · intro h
+    exact ⟨selected_of_operator hscope h, argument_of_operator hscope h⟩
+  · rintro ⟨hs, ⟨a, ht⟩⟩
+    exact operator_of_selected hs ht
+
+theorem positive_control :
+    HasType [] []
+      (operator (.var 1) (.var 0) []) (.arr W W) := by
+  have scope : Scoped (.var 1) (.var 0) [] := by
+    simp [Scoped, freeWidth]
+  apply (omega_iff scope).2
+  refine ⟨?_, ?_⟩
+  · exact .var rfl x_kind
+  · exact ⟨Y, .var rfl y_kind⟩
 
 end FrontierResearch.Lowering.SpliceOmega
