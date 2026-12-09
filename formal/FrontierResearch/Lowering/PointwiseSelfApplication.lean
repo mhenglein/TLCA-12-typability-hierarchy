@@ -146,4 +146,10 @@ theorem shared_declaration_implies_omega
   refine ⟨pConstU, ?_⟩
   exact .app hs' delta_generalized
 
+theorem shared_declaration_implies_omega_typable
+    (h : F1.HasType [] [] delta carrier) :
+    F1.Typable omega := by
+  obtain ⟨t, ht⟩ := shared_declaration_implies_omega h
+  exact ⟨[], [], t, trivial, (by intro a h; cases h), ht⟩
+
 end FrontierResearch.Lowering.PointwiseSelfApplication
