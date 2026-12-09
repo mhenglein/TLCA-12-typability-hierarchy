@@ -861,7 +861,9 @@
         "formal/FrontierResearch/Lowering/LocalSubstitution.lean",
         "formal/FrontierResearch/Lowering/LocalOrdinary.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-local-lowering.md"
+      ]
     },
     {
       "id": "Q028",
@@ -877,12 +879,14 @@
         "formal/FrontierResearch/Lowering/LocalCuts.lean",
         "formal/FrontierResearch/Lowering/LocalResidual.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-local-lowering.md"
+      ]
     },
     {
       "id": "C021",
       "title": "A source proof can choose a replacement at each instantiation",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C021.md",
       "owner": "",
       "next_step": "Extend the one-variable test to several observed inputs.",
@@ -897,12 +901,14 @@
         "formal/FrontierResearch/Lowering/LocalClasses.lean",
         "formal/FrontierResearch/Lowering/LocalGrowth.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-local-lowering.md"
+      ]
     },
     {
       "id": "C022",
       "title": "Every first-order instantiation commutes with projection up to conversion",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C022.md",
       "owner": "",
       "next_step": "Focus high-order analysis on the remaining eliminations.",
@@ -916,12 +922,14 @@
         "formal/FrontierResearch/Lowering/LocalOrdinaryExample.lean",
         "formal/FrontierResearch/Lowering/LocalReduction.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-local-lowering.md"
+      ]
     },
     {
       "id": "C023",
       "title": "Independent columns can specialize outputs with no first-order representative",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C023.md",
       "owner": "",
       "next_step": "Recover the required multi-column scheme from a raw derivation.",
@@ -935,12 +943,14 @@
         "formal/FrontierResearch/Lowering/LocalColumnsExample.lean",
         "formal/FrontierResearch/Lowering/LocalConflict.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-local-lowering.md"
+      ]
     },
     {
       "id": "C024",
       "title": "A higher-order introduction followed by elimination can be removed",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C024.md",
       "owner": "",
       "next_step": "Handle high eliminations whose subject is a variable or a computed scheme.",
@@ -954,12 +964,14 @@
         "formal/FrontierResearch/Lowering/LocalCutsExample.lean",
         "formal/FrontierResearch/Lowering/LocalResidual.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-local-lowering.md"
+      ]
     },
     {
       "id": "C025",
       "title": "A computed higher-order scheme can be carried through ordinary polymorphic code",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C025.md",
       "owner": "",
       "next_step": "Handle a transported scheme with different output rows.",
@@ -970,12 +982,14 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/CarriedSchemes.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-local-lowering.md"
+      ]
     },
     {
       "id": "C026",
       "title": "A shared declaration can use different finite outputs at each lookup",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C026.md",
       "owner": "",
       "next_step": "Track an intact multi-column scheme across an ordinary function call.",
@@ -988,7 +1002,9 @@
         "formal/FrontierResearch/Lowering/LocalShared.lean",
         "formal/FrontierResearch/Lowering/LocalSharedExample.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-09-local-lowering.md"
+      ]
     }
   ]
 }

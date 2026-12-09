@@ -100,27 +100,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Allow a computed or passed high scheme at the marked uses.
 
-- [C021: A source proof can choose a replacement at each instantiation](../research/claims/C021.md) (supported)
+- [C021: A source proof can choose a replacement at each instantiation](../research/claims/C021.md) (established)
   - Owner: unassigned
   - Next: Extend the one-variable test to several observed inputs.
 
-- [C022: Every first-order instantiation commutes with projection up to conversion](../research/claims/C022.md) (supported)
+- [C022: Every first-order instantiation commutes with projection up to conversion](../research/claims/C022.md) (established)
   - Owner: unassigned
   - Next: Focus high-order analysis on the remaining eliminations.
 
-- [C023: Independent columns can specialize outputs with no first-order representative](../research/claims/C023.md) (supported)
+- [C023: Independent columns can specialize outputs with no first-order representative](../research/claims/C023.md) (established)
   - Owner: unassigned
   - Next: Recover the required multi-column scheme from a raw derivation.
 
-- [C024: A higher-order introduction followed by elimination can be removed](../research/claims/C024.md) (supported)
+- [C024: A higher-order introduction followed by elimination can be removed](../research/claims/C024.md) (established)
   - Owner: unassigned
   - Next: Handle high eliminations whose subject is a variable or a computed scheme.
 
-- [C025: A computed higher-order scheme can be carried through ordinary polymorphic code](../research/claims/C025.md) (supported)
+- [C025: A computed higher-order scheme can be carried through ordinary polymorphic code](../research/claims/C025.md) (established)
   - Owner: unassigned
   - Next: Handle a transported scheme with different output rows.
 
-- [C026: A shared declaration can use different finite outputs at each lookup](../research/claims/C026.md) (supported)
+- [C026: A shared declaration can use different finite outputs at each lookup](../research/claims/C026.md) (established)
   - Owner: unassigned
   - Next: Track an intact multi-column scheme across an ordinary function call.
 
