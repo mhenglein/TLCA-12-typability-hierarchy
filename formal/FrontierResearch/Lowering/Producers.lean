@@ -85,10 +85,11 @@ private theorem generalize_many (n : Nat)
     apply F1.HasType.gen
     simpa [List.replicate_succ, List.map_map, Function.comp_def, renameDepth] using h
 
-private theorem source_step (i : Instance w b) (a : Code (b :: w))
-    (h : HasType (kinds .source w) ctx m ((Code.all b a).realize .source)) :
-    HasType (kinds .source w) ctx m ((a.substitute (assign i.output)).realize .source) := by
-  apply HasType.conv (HasType.inst h i.kind) _ (a.substitute (assign i.output)).kinding.1
+/-- Substituting an instance in a structural source type agrees with the
+original Fω constructor instantiation, even beneath nested quantifiers. -/
+theorem Instance.source_subst (i : Instance w b) (a : Code (b :: w)) :
+    Conv (instantiate (a.realize .source) i.fn)
+      ((a.substitute (assign i.output)).realize .source) := by
   apply realize_substitute a .source (assign i.output) (oneSub i.fn)
   intro col
   cases col with
@@ -101,6 +102,11 @@ private theorem source_step (i : Instance w b) (a : Code (b :: w))
     change Conv ((renameDepth [i.fn].length (j.realize .source)).subst (oneSub i.fn)) (j.realize .source)
     rw [same, undo_prefix]
     exact .refl
+
+private theorem source_step (i : Instance w b) (a : Code (b :: w))
+    (h : HasType (kinds .source w) ctx m ((Code.all b a).realize .source)) :
+    HasType (kinds .source w) ctx m ((a.substitute (assign i.output)).realize .source) := by
+  exact HasType.conv (HasType.inst h i.kind) (i.source_subst a) (a.substitute (assign i.output)).kinding.1
 
 private theorem target_step (i : Instance w b) (a : Code (b :: w))
     (h : F1.HasType (kinds .target w) ctx m ((Code.all b a).realize .target)) :
