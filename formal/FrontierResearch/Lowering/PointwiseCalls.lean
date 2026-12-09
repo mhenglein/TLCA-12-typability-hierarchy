@@ -113,4 +113,55 @@ theorem call {xs : List Ty} {v : Fin xs.length → Ty}
   rw [scheme_sub, scheme_sub] at use
   exact ⟨.app use ps, apply_grouped _ a b ft pt⟩
 
+/-- Compute g (f p) on each branch, bind each shared function once, and
+supply the first projection as the final continuation. -/
+def program (f g p₀ p₁ : Term) : Term :=
+  let branch := fun p => Term.app (.var 1) (.app (.var 2) p)
+  let client := Term.lam (.lam (.lam (.app (.app (.var 0) (branch p₀)) (branch p₁))))
+  .app (.app (.app client f) g) Term.kestrel
+
+abbrev sourceDecl {xs : List Ty} (q : Kind) (v : Fin xs.length → Ty) (a b : SlotExpr xs) :=
+  Ty.all q (.arr (scheme v a) (scheme v b))
+
+private theorem program_typed {xs : List Ty} {v : Fin xs.length → Ty}
+    (hv : ∀ i, HasKind [q] (v i) Finite.unaryKind) (hx : HasKind [] x q) (hy : HasKind [] y q)
+    (a b c : SlotExpr xs)
+    (fs : HasType [] [] f (sourceDecl q v a b)) (ft : F1.HasType [] [] f (carrierScheme xs.length a b))
+    (gs : HasType [] [] g (sourceDecl q v b c)) (gt : F1.HasType [] [] g (carrierScheme xs.length b c))
+    (p₀ok : checkProducer (fun i => kind_inst (hv i) hx) a p₀ = true)
+    (p₁ok : checkProducer (fun i => kind_inst (hv i) hy) a p₁ = true) :
+    HasType [] [] (program f g p₀ p₁) (scheme (fun i => instantiate (v i) x) c) ∧
+    F1.HasType [] [] (program f g p₀ p₁) (grouped (fun i => kind_inst (hv i) hx) c) := by
+  let sx := scheme (fun i => instantiate (v i) x) c
+  let sy := scheme (fun i => instantiate (v i) y) c
+  let tx := grouped (fun i => kind_inst (hv i) hx) c
+  let ty := grouped (fun i => kind_inst (hv i) hy) c
+  let sk := Ty.arr sx (.arr sy sx)
+  let tk := Ty.arr tx (.arr ty tx)
+  let src := [sk, sourceDecl q v b c, sourceDecl q v a b]
+  let dst := [tk, carrierScheme xs.length b c, carrierScheme xs.length a b]
+  have fs' : HasType [] src (.var 2) (sourceDecl q v a b) := .var rfl (proper fs)
+  have gs' : HasType [] src (.var 1) (sourceDecl q v b c) := .var rfl (proper gs)
+  have ft' : F1.HasType [] dst (.var 2) (carrierScheme xs.length a b) := .var rfl (F1.Boundary.typing_is_proper ft)
+  have gt' : F1.HasType [] dst (.var 1) (carrierScheme xs.length b c) := .var rfl (F1.Boundary.typing_is_proper gt)
+  have p := producer (g := src) (G := dst) _ a p₀ok
+  have r := producer (g := src) (G := dst) _ a p₁ok
+  have fx := call hv hx a b fs' ft' p.1 p.2
+  have fy := call hv hy a b fs' ft' r.1 r.2
+  have gx := call hv hx b c gs' gt' fx.1 fx.2
+  have gy := call hv hy b c gs' gt' fy.1 fy.2
+  have xk := proper gx.1
+  have yk := proper gy.1
+  have xt := F1.Boundary.typing_is_proper gx.2
+  have yt := F1.Boundary.typing_is_proper gy.2
+  have ksrc : HasKind [] sk .star := .arr xk (.arr yk xk)
+  have kdst : F1.HasKind [] tk .star := .arr xt (.arr yt xt)
+  have ks : HasType [] [] Term.kestrel sk := .lam xk (.lam yk (.var rfl xk))
+  have kt : F1.HasType [] [] Term.kestrel tk := .lam xt (.lam yt (.var rfl xt))
+  have bs := HasType.app (HasType.app (HasType.var (g := src) (i := 0) rfl ksrc) gx.1) gy.1
+  have bt := F1.HasType.app (F1.HasType.app (F1.HasType.var (g := dst) (i := 0) rfl kdst) gx.2) gy.2
+  exact ⟨.app (.app (.app (.lam (proper fs) (.lam (proper gs) (.lam ksrc bs))) fs) gs) ks,
+    .app (.app (.app (.lam (F1.Boundary.typing_is_proper ft)
+      (.lam (F1.Boundary.typing_is_proper gt) (.lam kdst bt))) ft) gt) kt⟩
+
 end FrontierResearch.Lowering.PointwiseCalls

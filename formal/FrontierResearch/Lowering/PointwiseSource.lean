@@ -215,6 +215,40 @@ theorem recover_sound (ha : HasKind d a .star) (hb : HasKind d b .star)
   obtain ⟨i, o⟩ := readPair_sound hit
   exact ⟨i ▸ (ConversionKeys.key ha).property.2, o ▸ (ConversionKeys.key hb).property.2⟩
 
+/-- The joint reader accepts exactly pairs of source schemes with a common
+finite list of external unary inputs, up to constructor β-conversion. The
+list may be reordered, contain repeats, or include unused columns. -/
+theorem recover_iff (ha : HasKind d a .star) (hb : HasKind d b .star) :
+    (recoverInterface ha hb).isSome = true ↔
+      ∃ z : Interface d, Conv a (scheme z.inputs.get z.domain) ∧
+        Conv b (scheme z.inputs.get z.result) := by
+  constructor
+  · intro accepted
+    obtain ⟨z, ok⟩ := Option.isSome_iff_exists.mp accepted
+    exact ⟨z, recover_sound ha hb ok⟩
+  · rintro ⟨z, ca, cb⟩
+    let la := LocalTrace.unAll (scheme_kind z.kind z.domain)
+    let lb := LocalTrace.unAll (scheme_kind z.kind z.result)
+    have ka := (ConversionKeys.key_eq_iff ha (HasKind.all la)).mpr ca
+    have kb := (ConversionKeys.key_eq_iff hb (HasKind.all lb)).mpr cb
+    rw [key_all la] at ka
+    rw [key_all lb] at kb
+    let both := HasKind.all (HasKind.arr la lb)
+    let family : TransportFamilyRead.Family d := ⟨z.inputs, z.kind, .arr z.domain z.result⟩
+    have ok : (TransportFamilyRead.recover both).isSome = true :=
+      (TransportFamilyRead.recover_iff both).mpr ⟨family, .refl⟩
+    obtain ⟨w, hw⟩ := Option.isSome_iff_exists.mp ok
+    change TransportFamilyRead.read d (ConversionKeys.key (HasKind.all (HasKind.arr la lb))).val = some w at hw
+    rw [key_all (HasKind.arr la lb), key_arr la lb] at hw
+    have shape := (Ty.all.inj (TransportFamilyRead.read_sound hw)).2
+    unfold recoverInterface
+    rw [ka, kb]
+    simp only [readPair, bne_self_eq_false, Bool.false_or, Bool.false_eq_true, ↓reduceIte, hw]
+    obtain ⟨xs, hxs, pat⟩ := w
+    cases pat with
+    | slot | all => contradiction
+    | arr => rfl
+
 /-- Convert the source conclusion back to the two types given to the reader. -/
 theorem source_from_read (ha : HasKind d a .star) (hb : HasKind d b .star)
     (hit : recoverInterface ha hb = some z) (ok : checkBody z.domain z.result m = true) :
