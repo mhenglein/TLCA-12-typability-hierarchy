@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.FiniteProducer
 import FrontierResearch.Problem5.F1
 import FrontierResearch.Problem5.F1.Q010
 import FrontierResearch.Problem5.F1.Embedding
@@ -50,5 +51,3 @@ theorem infrastructure_smoke (p : Prop) : p → p := by
   exact hp
 
 end FrontierResearch
-
-import FrontierResearch.Lowering.FiniteProducer
