@@ -198,7 +198,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C045: Independent quantification strengthens a two-input declaration and cannot be recovered from a fixed lookup](../research/claims/C045.md) (established)
   - Owner: unassigned
-  - Next: For Q044, test closed producers at S and W, starting with beta-normal terms.
+  - Next: Use the fixed-variable obstruction and C046 to distinguish open assumptions from closed producers.
+
+- [C046: Closed producers of the two-input scheme take two independent types in Fω](../research/claims/C046.md) (established)
+  - Owner: unassigned
+  - Next: Test a finite family of distinct monomorphic unary inputs in Q047.
+
+- [C047: Closed one-step expansions of K at either fixed type suffice to test collapse](../research/claims/C047.md) (established)
+  - Owner: unassigned
+  - Next: Compare direct head evaluation with the recovery path in C048.
+
+- [C048: A closed single redex with the identity argument and three head steps to K suffices to test collapse](../research/claims/C048.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether the Fω typing can be replaced on this class, or use Q048 to avoid dead arguments.
 
 ## Experiments
 
@@ -228,7 +240,7 @@ No records yet.
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Compare the best positive and negative routes after the numeral control.
+  - Next: Determine F₁ typability of the source-typable one-redex test from C048.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -336,7 +348,7 @@ No records yet.
 
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
-  - Next: Choose a replacement for a producer that also realizes the stronger assumptions needed by all its consumers.
+  - Next: Preserve the shared body and every caller in a first-order typing; C046 gives closed exchange only in Fω.
 
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
@@ -372,8 +384,24 @@ No records yet.
 
 - [Q043: Can a raw variable exchange a two-input source scheme for independent quantifiers in a fixed context?](../research/questions/Q043.md) (resolved)
   - Owner: unassigned
-  - Next: For Q044, decide whether every closed producer can take the stronger type W.
+  - Next: Use the fixed-variable obstruction and C046 to distinguish open assumptions from closed producers.
 
-- [Q044: Does every closed producer of the two-input scheme type at independent quantifiers?](../research/questions/Q044.md) (open)
+- [Q044: Does every closed producer of the two-input scheme type at independent quantifiers?](../research/questions/Q044.md) (resolved)
   - Owner: unassigned
-  - Next: Classify closed beta-normal producers at S, then address the identical unreduced term.
+  - Next: Test three distinct unary constructors in Q047.
+
+- [Q045: Does one root contraction to K at a fixed type suffice to test full collapse?](../research/questions/Q045.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the one-redex strengthening in C048.
+
+- [Q046: Can one syntactic redex with the identity argument carry the full question?](../research/questions/Q046.md) (resolved)
+  - Owner: unassigned
+  - Next: Investigate the remaining F₁ retyping obligation on this class.
+
+- [Q047: Can closed derivations separate each member of a finite family of monomorphic unary constructors?](../research/questions/Q047.md) (open)
+  - Owner: unassigned
+  - Next: Use three distinct arrow trees, then prove substitution and conversion for the classifier.
+
+- [Q048: Does collapse on terms in which every lambda uses its bound variable imply full collapse?](../research/questions/Q048.md) (open)
+  - Owner: unassigned
+  - Next: Test whether a non-erasing context can force a first-projection declaration under F₁ retyping.

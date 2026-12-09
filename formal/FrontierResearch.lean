@@ -32,6 +32,8 @@ import FrontierResearch.Lowering.PointwiseCalls
 import FrontierResearch.Lowering.PointwiseBoundary
 import FrontierResearch.Lowering.ObserverFamily
 import FrontierResearch.Lowering.ObserverVariable
+import FrontierResearch.Lowering.ClosedProducer
+import FrontierResearch.Lowering.SingleRedex
 
 /-!
 # TLCA Problem 12 formal lane

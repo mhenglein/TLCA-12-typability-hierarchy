@@ -87,7 +87,8 @@
         "formal/FrontierResearch/Lowering/SingleObservation.lean",
         "formal/FrontierResearch/Lowering/MonomorphicObserver.lean",
         "formal/FrontierResearch/Lowering/ObserverPairs.lean",
-        "formal/FrontierResearch/Lowering/ObserverFamily.lean"
+        "formal/FrontierResearch/Lowering/ObserverFamily.lean",
+        "formal/FrontierResearch/Lowering/ClosedProducer.lean"
       ],
       "reviews": []
     },
@@ -121,9 +122,12 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Compare the best positive and negative routes after the numeral control.",
+      "next_step": "Determine F\u2081 typability of the source-typable one-redex test from C048.",
       "depends_on": [],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
+        "formal/FrontierResearch/Lowering/SingleRedex.lean"
+      ],
       "reviews": []
     },
     {
@@ -1278,7 +1282,7 @@
       "status": "open",
       "path": "research/questions/Q034.md",
       "owner": "",
-      "next_step": "Choose a replacement for a producer that also realizes the stronger assumptions needed by all its consumers.",
+      "next_step": "Preserve the shared body and every caller in a first-order typing; C046 gives closed exchange only in F\u03c9.",
       "depends_on": [
         "Q026",
         "C034"
@@ -1291,7 +1295,8 @@
         "formal/FrontierResearch/Lowering/PointwiseCalls.lean",
         "formal/FrontierResearch/Lowering/PointwiseBoundary.lean",
         "formal/FrontierResearch/Lowering/ObserverVariable.lean",
-        "formal/FrontierResearch/Lowering/SingleObservation.lean"
+        "formal/FrontierResearch/Lowering/SingleObservation.lean",
+        "formal/FrontierResearch/Lowering/ClosedProducer.lean"
       ],
       "reviews": []
     },
@@ -1638,7 +1643,7 @@
       "status": "resolved",
       "path": "research/questions/Q043.md",
       "owner": "",
-      "next_step": "For Q044, decide whether every closed producer can take the stronger type W.",
+      "next_step": "Use the fixed-variable obstruction and C046 to distinguish open assumptions from closed producers.",
       "depends_on": [
         "Q034",
         "C041",
@@ -1658,7 +1663,7 @@
       "status": "established",
       "path": "research/claims/C045.md",
       "owner": "",
-      "next_step": "For Q044, test closed producers at S and W, starting with beta-normal terms.",
+      "next_step": "Use the fixed-variable obstruction and C046 to distinguish open assumptions from closed producers.",
       "depends_on": [
         "Q043",
         "C041",
@@ -1675,16 +1680,154 @@
     {
       "id": "Q044",
       "title": "Does every closed producer of the two-input scheme type at independent quantifiers?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q044.md",
       "owner": "",
-      "next_step": "Classify closed beta-normal producers at S, then address the identical unreduced term.",
+      "next_step": "Test three distinct unary constructors in Q047.",
       "depends_on": [
         "Q034",
         "C045"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/ObserverVariable.lean"
+        "formal/FrontierResearch/Lowering/ObserverVariable.lean",
+        "formal/FrontierResearch/Lowering/DecoratedSyntax.lean",
+        "formal/FrontierResearch/Lowering/DecoratedTyping.lean",
+        "formal/FrontierResearch/Lowering/ClosedProducer.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-closed-producers.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "Closed producers of the two-input scheme take two independent types in F\u03c9",
+      "status": "established",
+      "path": "research/claims/C046.md",
+      "owner": "",
+      "next_step": "Test a finite family of distinct monomorphic unary inputs in Q047.",
+      "depends_on": [
+        "Q044",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/DecoratedSyntax.lean",
+        "formal/FrontierResearch/Lowering/DecoratedTyping.lean",
+        "formal/FrontierResearch/Lowering/ClosedProducer.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-closed-producers.md"
+      ]
+    },
+    {
+      "id": "Q045",
+      "title": "Does one root contraction to K at a fixed type suffice to test full collapse?",
+      "status": "resolved",
+      "path": "research/questions/Q045.md",
+      "owner": "",
+      "next_step": "Use the one-redex strengthening in C048.",
+      "depends_on": [
+        "Q007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SubjectReductionSyntax.lean",
+        "formal/FrontierResearch/Lowering/FixedResultReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-closed-producers.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "Closed one-step expansions of K at either fixed type suffice to test collapse",
+      "status": "established",
+      "path": "research/claims/C047.md",
+      "owner": "",
+      "next_step": "Compare direct head evaluation with the recovery path in C048.",
+      "depends_on": [
+        "Q045",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SubjectReductionSyntax.lean",
+        "formal/FrontierResearch/Lowering/FixedResultReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-closed-producers.md"
+      ]
+    },
+    {
+      "id": "Q046",
+      "title": "Can one syntactic redex with the identity argument carry the full question?",
+      "status": "resolved",
+      "path": "research/questions/Q046.md",
+      "owner": "",
+      "next_step": "Investigate the remaining F\u2081 retyping obligation on this class.",
+      "depends_on": [
+        "Q045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SingleRedex.lean",
+        "formal/FrontierResearch/Lowering/F1Abstraction.lean",
+        "formal/FrontierResearch/Lowering/SubjectPreservation.lean",
+        "formal/FrontierResearch/Lowering/SubjectReductionSyntax.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-closed-producers.md"
+      ]
+    },
+    {
+      "id": "C048",
+      "title": "A closed single redex with the identity argument and three head steps to K suffices to test collapse",
+      "status": "established",
+      "path": "research/claims/C048.md",
+      "owner": "",
+      "next_step": "Determine whether the F\u03c9 typing can be replaced on this class, or use Q048 to avoid dead arguments.",
+      "depends_on": [
+        "Q046",
+        "C047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SingleRedex.lean",
+        "formal/FrontierResearch/Lowering/F1Abstraction.lean",
+        "formal/FrontierResearch/Lowering/SubjectPreservation.lean",
+        "formal/FrontierResearch/Lowering/SubjectReductionSyntax.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-closed-producers.md"
+      ]
+    },
+    {
+      "id": "Q047",
+      "title": "Can closed derivations separate each member of a finite family of monomorphic unary constructors?",
+      "status": "open",
+      "path": "research/questions/Q047.md",
+      "owner": "",
+      "next_step": "Use three distinct arrow trees, then prove substitution and conversion for the classifier.",
+      "depends_on": [
+        "C046",
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/DecoratedSyntax.lean",
+        "formal/FrontierResearch/Lowering/DecoratedTyping.lean",
+        "formal/FrontierResearch/Lowering/ClosedProducer.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q048",
+      "title": "Does collapse on terms in which every lambda uses its bound variable imply full collapse?",
+      "status": "open",
+      "path": "research/questions/Q048.md",
+      "owner": "",
+      "next_step": "Test whether a non-erasing context can force a first-projection declaration under F\u2081 retyping.",
+      "depends_on": [
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
+        "formal/FrontierResearch/Lowering/SingleRedex.lean",
+        "sources/literature.md"
       ],
       "reviews": []
     }

@@ -114,3 +114,14 @@ The all-width selector obstruction for δ combines a source derivation and alter
 One shared observation can be exchanged for an ordinary quantifier both at the result and inside an assumption in an arbitrary Fω proof. With several closed monomorphic inputs, their output types satisfy a common arrow-erasure invariant. [Exchange theorems](FrontierResearch/Lowering/SingleObservation.lean) · [Observer compatibility](FrontierResearch/Lowering/MonomorphicObserver.lean) · [Complete decision procedure for I and D at ordinary outputs](FrontierResearch/Lowering/ObserverPairs.lean) · [Exact criterion for every finite family](FrontierResearch/Lowering/ObserverFamily.lean)
 
 For I and D, `ObserverVariable.restrict_to_source` converts a typing at independent quantifiers to the two-input declaration. `strengthen_assumption` transports an arbitrary consumer body. `no_exchange_lookup` excludes the opposite direction for a variable declared at the two-input type, at every index and in every context. `K_S` and `K_W` give the same closed inhabitant of both declarations. [Term-typing proofs](FrontierResearch/Lowering/ObserverVariable.lean) · [Ordinary explanation](../research/claims/C045.md)
+
+## Closed producers and a single-redex test for collapse
+
+| Question | Lean entry points |
+|---|---|
+| Can the same closed producer take the two independent proper types? | [`closed_iff` and `reader_order`](FrontierResearch/Lowering/ClosedProducer.lean) · [translation of all typing rules](FrontierResearch/Lowering/DecoratedTyping.lean) |
+| Does a one-step expansion of K at a fixed source type suffice? | [`close_open`, `extract_open`, `collapse_iff_W` and `collapse_iff_S`](FrontierResearch/Lowering/FixedResultReduction.lean) |
+| Does one redex anywhere in the term suffice, with the identity as its argument? | [`normal_typable`, `exactly_one`, `single_typable_iff`, `collapse_iff_fixed_W` and `collapse_iff_fixed_S`](FrontierResearch/Lowering/SingleRedex.lean) |
+| Why does an F₁ typing survive the chosen reductions? | [full lambda inversion](FrontierResearch/Lowering/F1Abstraction.lean) · [substitution and subject reduction](FrontierResearch/Lowering/SubjectPreservation.lean) |
+
+[Worked single-redex proof](../research/claims/C048.md) · [Independent checks](../reviews/2026-12-09-closed-producers.md)
