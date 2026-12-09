@@ -131,16 +131,23 @@ private theorem Exchange.shift (h : Exchange d a b) (q : Kind) :
 private abbrev ContextExchange d (before after : List Ty) :=
   ∀ {i : Nat} {a : Ty}, before[i]? = some a → ∃ b, after[i]? = some b ∧ Exchange d b a
 
-private theorem retype (h : HasType d ctx m a) (env : ContextExchange d ctx out) :
+/-- Rebuild a typing when a relation on declarations survives fresh kind
+binders and can be realized at each term-variable lookup. -/
+private theorem retype_lookups {R : List Kind → Ty → Ty → Prop} (same : ∀ d t, R d t t)
+    (use : ∀ {d a b} {g : List Ty} {i : Nat}, R d a b → g[i]? = some a →
+      HasKind d b .star → HasType d g (.var i) b)
+    (shift : ∀ {d a b}, R d a b → ∀ q, R (q :: d) (a.rename Nat.succ) (b.rename Nat.succ))
+    (h : HasType d ctx m a)
+    (env : ∀ {i : Nat} {t : Ty}, ctx[i]? = some t → ∃ u, out[i]? = some u ∧ R d u t) :
     HasType d out m a := by
   induction h generalizing out with
-  | var look hk => obtain ⟨_, here, use⟩ := env look; exact use.use here hk
+  | var look hk => obtain ⟨_, here, relation⟩ := env look; exact use relation here hk
   | lam hk _ ih =>
     apply HasType.lam hk
     apply ih
     intro i t look
     cases i with
-    | zero => cases look; exact ⟨_, rfl, .same _⟩
+    | zero => cases look; exact ⟨_, rfl, same _ _⟩
     | succ i => exact env look
   | app _ _ f u => exact .app (f env) (u env)
   | @gen q _ _ _ _ _ ih =>
@@ -150,9 +157,38 @@ private theorem retype (h : HasType d ctx m a) (env : ContextExchange d ctx out)
     rw [List.getElem?_map] at look
     obtain ⟨t, ht, rfl⟩ := Option.map_eq_some_iff.mp look
     obtain ⟨b, hb, step⟩ := env ht
-    exact ⟨b.rename Nat.succ, Finite.map_getElem? _ hb, step.shift q⟩
+    exact ⟨b.rename Nat.succ, Finite.map_getElem? _ hb, shift step q⟩
   | inst _ hk ih => exact .inst (ih env) hk
   | conv _ cv hk ih => exact .conv (ih env) cv hk
+
+private theorem retype (h : HasType d ctx m a) (env : ContextExchange d ctx out) :
+    HasType d out m a :=
+  retype_lookups (R := Exchange) (fun _ t => .same t) Exchange.use Exchange.shift h env
+
+/-- A replacement at a single assumption works throughout an arbitrary
+body if its lookup can recover the old declaration in every kind context.
+Both declarations here are invariant under weakening by a new kind binder. -/
+theorem replace_closed_assumption (original replacement : Ty)
+    (ho : original.rename Nat.succ = original) (hr : replacement.rename Nat.succ = replacement)
+    (lookup : ∀ {d : List Kind} {g : List Ty} {i : Nat}, g[i]? = some replacement →
+      HasType d g (.var i) original)
+    (h : HasType d (original :: ctx) m a) : HasType d (replacement :: ctx) m a := by
+  let rel := fun (_ : List Kind) (u t : Ty) => u = t ∨ (u = replacement ∧ t = original)
+  refine retype_lookups (R := rel) (fun _ _ => Or.inl rfl) ?_ ?_ h ?_
+  · intro d u t g i edge hit hk
+    rcases edge with same | ⟨rfl, rfl⟩
+    · exact .var (same ▸ hit) hk
+    · exact lookup hit
+  · intro d u t edge q
+    rcases edge with rfl | ⟨rfl, rfl⟩
+    · exact Or.inl rfl
+    · exact Or.inr ⟨hr, ho⟩
+  · intro i t hit
+    cases i with
+    | zero =>
+      cases hit
+      exact ⟨_, rfl, Or.inr ⟨rfl, rfl⟩⟩
+    | succ i => exact ⟨_, hit, Or.inl rfl⟩
 
 private theorem exchange_head (ex : Exchange d b a) :
     ContextExchange d (a :: ctx) (b :: ctx) := by

@@ -1,12 +1,9 @@
 import FrontierResearch.Lowering.ObserverPairs
+import FrontierResearch.Lowering.SingleObservation
 
-/-! A fixed two-input observer cannot exchange the source declaration
-`S = ∀H.(H I) → (H D) → (H I)` for the independent first-order
-declaration `W = ∀A B.A → B → A` at a variable lookup.
-
-The negative result is deliberately about the source calculus.  It excludes
-arbitrary chains of variable lookup, universal introduction and elimination,
-and constructor conversion; the raw variable itself is held fixed. -/
+/-! Independent quantification can supply every high instance of this
+two-input scheme. Conversely a single variable with the high declaration
+cannot take the two fresh independent types, even across implicit rules. -/
 namespace FrontierResearch
 namespace Lowering
 namespace ObserverVariable
@@ -22,9 +19,9 @@ open ProducersSyntax
 private abbrev unary : Kind := Finite.unaryKind
 private abbrev high : Kind := Finite.highKind
 
-def I : Ty := .abs .star (.var 0)
+abbrev I := MonomorphicObservation.identityConstructor
 
-def D : Ty := .abs .star (.arr (.var 0) (.var 0))
+abbrev D := MonomorphicObservation.doubleArrowConstructor
 
 private def Sbody : Ty :=
   .arr (.app (.var 0) I)
@@ -37,7 +34,7 @@ private def Wbody : Ty :=
 
 def W : Ty := .all .star Wbody
 
-def K : Term := .lam (.lam (.var 1))
+abbrev K := Term.kestrel
 
 theorem I_kind : HasKind [] I unary := by
   exact .abs (.var rfl)
@@ -155,69 +152,24 @@ private theorem inst_reach {d : List Kind} {k : Kind} {b a : Ty}
       refine ⟨c.subst (oneSub a), h'.subst (one_valid ha), ?_⟩
       exact LocalKinding.inst_congr body .refl
 
-private theorem var10_false (h : Conv (.var 1) (.var 0)) : False := by
-  obtain ⟨w, l, r⟩ := convJoin h
-  have e : Ty.var 1 = Ty.var 0 :=
-    (ConversionNormal.normalStarEq .var l).symm.trans
-      (ConversionNormal.normalStarEq .var r)
-  have bad : (1 : Nat) = 0 := Ty.var.inj e
-  omega
-
 private theorem no_shape_arrow {d : List Kind} {t : Ty}
+    (x : d[1]? = some Kind.star) (y : d[0]? = some Kind.star)
     (h : Shape d t)
     (cv : Conv t (.arr (.var 1) (.arr (.var 0) (.var 1)))) : False := by
-  induction h with
-  | source d' =>
-      exact conv_all_arr_false (by simpa [S] using cv)
-  | @used d' h' hk' =>
-      have eq : Conv
-          (.arr (.app h' I) (.arr (.app h' D) (.app h' I)))
-          (.arr (.var 1) (.arr (.var 0) (.var 1))) := by
-        simpa [used] using cv
-      have outer := ObserverPairs.arrow_parts
-        (ht := (ObserverPairs.Ordinary.arr .var (.arr .var .var))) eq
-      obtain ⟨x, y, root, ox, oy, left, right⟩ := outer
-      obtain ⟨rfl, rfl⟩ := Ty.arr.inj root
-      have inner := ObserverPairs.arrow_parts
-        (ht := (ObserverPairs.Ordinary.arr .var .var)) right
-      obtain ⟨x, y, root, ox, oy, leftD, leftI⟩ := inner
-      obtain ⟨rfl, rfl⟩ := Ty.arr.inj root
-      have linked := MonomorphicObserver.compatible .domain
-        (h := h') (g := I) (j := D) I_kind (by simp [I, ForallFree])
-        D_kind (by simp [D, ForallFree]) left leftD
-      have linked' : Conv (.var 1) (.var 0) := by
-        simpa [MonomorphicObserver.erase] using linked
-      exact var10_false linked'
-  | @all d' k' b' h' ih =>
+  cases h with
+  | source =>
       exact conv_all_arr_false cv
-
-private theorem no_shape_Wbody {d : List Kind} {t : Ty}
-    (h : Shape d t) (cv : Conv t Wbody) : False := by
-  induction h with
-  | source d' =>
-      have parts := conv_all_body (by simpa [S, Wbody] using cv)
-      have bad : high = .star := parts.1
-      cases bad
-  | @used d' h' hk' =>
-      exact conv_arr_all_false (by simpa [used, Wbody] using cv)
-  | @all d' k' b' h' ih =>
-      have parts := conv_all_body cv
-      obtain ⟨rfl, body⟩ := parts
-      exact no_shape_arrow h' body
-
-private theorem no_shape_W {d : List Kind} {t : Ty}
-    (h : Shape d t) (cv : Conv t W) : False := by
-  induction h with
-  | source d' =>
-      have parts := conv_all_body (by simpa [S, W] using cv)
-      have bad : high = .star := parts.1
-      cases bad
-  | @used d' h' hk' =>
-      exact conv_arr_all_false (by simpa [used, W] using cv)
-  | @all d' k' b' h' ih =>
-      have parts := conv_all_body cv
-      obtain ⟨rfl, body⟩ := parts
-      exact no_shape_Wbody h' body
+  | used _ observer hk =>
+      obtain ⟨_, _, root, _, _, left, right⟩ :=
+        ObserverPairs.arrow_parts (ObserverPairs.Ordinary.arr .var (.arr .var .var)) cv
+      obtain ⟨rfl, rfl⟩ := Ty.arr.inj root
+      obtain ⟨_, _, root, _, _, middle, _⟩ :=
+        ObserverPairs.arrow_parts (ObserverPairs.Ordinary.arr .var .var) right
+      obtain ⟨rfl, rfl⟩ := Ty.arr.inj root
+      have clash := (MonomorphicObserver.variables_iff (g := I) (j := D)
+        I_kind trivial D_kind ⟨trivial, trivial⟩ x y).mp ⟨observer, hk, left, middle⟩
+      cases clash
+  | all => exact conv_all_arr_false cv
 
 private theorem S_rename : S.rename Nat.succ = S := by
   rfl
@@ -248,18 +200,34 @@ private theorem variable_reach_aux {d : List Kind} {g : List Ty}
       obtain ⟨u, hu, old⟩ := ih i hm look
       exact ⟨u, hu, old.trans cv⟩
 
-/-! The obstruction is context-independent: every lookup of the source
-declaration stays in the `Shape` family, and no member of that family converts
-to the independent `W` scheme. -/
+/-- The negative result holds for every ambient context and index whose
+lookup returns S. Test W at two fresh proper variables in that context. -/
 theorem no_exchange_lookup {d : List Kind} {g : List Ty} {i : Nat}
     (look : g[i]? = some S) : ¬ HasType d g (.var i) W := by
-  intro h
-  obtain ⟨u, hu, cv⟩ := variable_reach_aux h i rfl look
-  exact no_shape_W hu cv
+  intro claimed
+  have fresh := PointwiseSource.under_binder (PointwiseSource.under_binder claimed .star) .star
+  have x : HasKind (.star :: .star :: d) (.var 1) .star := .var rfl
+  have y : HasKind (.star :: .star :: d) (.var 0) .star := .var rfl
+  have atXY := HasType.inst (HasType.inst fresh x) y
+  have twice := Finite.map_getElem? (Ty.rename Nat.succ) (Finite.map_getElem? (Ty.rename Nat.succ) look)
+  obtain ⟨_, shape, cv⟩ := variable_reach_aux atXY i rfl twice
+  exact no_shape_arrow rfl rfl shape cv
 
-theorem no_exchange :
-    ¬ HasType [.star, .star] [S] (.var 0) W := by
-  exact no_exchange_lookup (by rfl)
+theorem no_exchange : ¬ HasType [.star, .star] [S] (.var 0) W :=
+  no_exchange_lookup rfl
+
+/-- Any term with the independent declaration can use the observed one
+by instantiating its two proper variables at H I and H D. -/
+theorem restrict_to_source (h : HasType d g m W) : HasType d g m S := by
+  have a : HasKind (high :: d) (.app (.var 0) I) .star := .app (.var rfl) (.abs (.var rfl))
+  have b : HasKind (high :: d) (.app (.var 0) D) .star := .app (.var rfl) (.abs (.arr (.var rfl) (.var rfl)))
+  exact .gen (.inst (.inst (PointwiseSource.under_binder h high) a) b)
+
+/-- Strengthen the argument declaration in any source body, keeping
+all of its term syntax, its other assumptions and its result type. -/
+theorem strengthen_assumption (h : HasType d (S :: ctx) m a) : HasType d (W :: ctx) m a :=
+  SingleObservation.replace_closed_assumption S W rfl rfl
+    (fun look => restrict_to_source (.var look (ProducersSyntax.omega_closed W_kind))) h
 
 end ObserverVariable
 end Lowering
