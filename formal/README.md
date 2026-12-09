@@ -98,4 +98,7 @@ The [F₁ soundness proof](FrontierResearch/Lowering/Inhabitation.lean) covers e
 | At every pair of iteration counts, a closed term with all values supplied checks at U in both systems. | [`GenericTraceExamples.finished_at_every_depth`](FrontierResearch/Lowering/GenericTraceExamples.lean) |
 | An independently read function domain can produce an empty arrow. A different declaration types the same subject. | [`source_and_empty_image` and `repair`](FrontierResearch/Lowering/GenericTraceBoundary.lean) |
 | A bound consumer and its concrete argument can be retyped from the raw source. The fixed-arrow counterexample succeeds. | [`lower_call` and `repaired_closed_call`](FrontierResearch/Lowering/GenericInterfaceSelectorsSource.lean) |
+| A closed program supplies the function, both producers and both continuations. It admits a single F₁ declaration with different selectors at the two calls. | [`finished_at_U`](FrontierResearch/Lowering/GenericInterfaceSelectorCalls.lean) |
 | Proper-type projections encode exactly the rowwise-compatible groupings. One function can accept differently grouped arguments. | [`table_iff`, `selected_scheme` and `apply_padded_consumer`](FrontierResearch/Lowering/GenericInterfaceSelectors.lean) |
+
+The proper code ∀X.G X detects exactly β-conversion of closed unary constructors. The same module proves an open η counterexample and excludes a closed decoder even for the monomorphic inputs λZ.Z and λZ.Z→Z at U. [`UnaryProbe.closed_code_iff`, `open_high_observer` and `no_monomorphic_decoder`](FrontierResearch/Lowering/UnaryProbe.lean)

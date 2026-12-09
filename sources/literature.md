@@ -228,3 +228,7 @@ search result with stated limits, not a proof that no later paper exists.
    Scholar for records missed by OpenAlex.
 
 The [1993 source audit](ghr93.md) gives the exact quantifiers available from the author, the status of the occurrence restriction, and the comparison with issue 4.
+
+## Finite observations and constructor equality
+
+Srivathsan and Walukiewicz give a finite-model separation theorem for simply typed λ-terms modulo βη. A finite model can tell two inequivalent terms apart. TLCA #12 needs a typing derivation in the target calculus, and the curried constructor rules here use β-conversion. The η distinction is visible at open unary inputs. C036 also proves that an injective proper code for closed inputs need not have a definable type-level evaluator. These are separate requirements for any proposed use of a finite model in lowering. [Srivathsan and Walukiewicz, §§2 and 4](https://www.labri.fr/perso/igw/Papers/igw-statman.pdf) · [C036](../research/claims/C036.md)

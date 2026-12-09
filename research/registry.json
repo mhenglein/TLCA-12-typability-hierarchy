@@ -34,7 +34,7 @@
     },
     {
       "id": "Q001",
-      "title": "Does the restricted rule system embed into Curry-style Fω?",
+      "title": "Does the restricted rule system embed into Curry-style F\u03c9?",
       "status": "resolved",
       "path": "research/questions/Q001.md",
       "owner": "",
@@ -51,11 +51,11 @@
     },
     {
       "id": "Q002",
-      "title": "Does the whole numeral-pair derivation fit F₁?",
+      "title": "Does the whole numeral-pair derivation fit F\u2081?",
       "status": "resolved",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Use the positive family when testing candidate F₁ obstructions.",
+      "next_step": "Use the positive family when testing candidate F\u2081 obstructions.",
       "depends_on": [
         "Q001"
       ],
@@ -93,7 +93,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Construct an Fω typing and vary the candidate F₁ declarations.",
+      "next_step": "Construct an F\u03c9 typing and vary the candidate F\u2081 declarations.",
       "depends_on": [],
       "evidence": [],
       "reviews": []
@@ -113,7 +113,7 @@
     },
     {
       "id": "Q007",
-      "title": "Does Fω typability collapse to F₁ on all pure terms?",
+      "title": "Does F\u03c9 typability collapse to F\u2081 on all pure terms?",
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
@@ -152,7 +152,7 @@
     },
     {
       "id": "C001",
-      "title": "Every pair of Church numerals applied to K has an F₁ typing",
+      "title": "Every pair of Church numerals applied to K has an F\u2081 typing",
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "",
@@ -171,7 +171,7 @@
     },
     {
       "id": "C002",
-      "title": "Every first-order typing embeds into Fω with the same term and type",
+      "title": "Every first-order typing embeds into F\u03c9 with the same term and type",
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "",
@@ -219,7 +219,7 @@
     },
     {
       "id": "Q011",
-      "title": "Can F₁ replay unrestricted conversion between its well-kinded endpoints?",
+      "title": "Can F\u2081 replay unrestricted conversion between its well-kinded endpoints?",
       "status": "resolved",
       "path": "research/questions/Q011.md",
       "owner": "",
@@ -254,7 +254,7 @@
     },
     {
       "id": "C004",
-      "title": "F₁ replays Fω conversion between its well-kinded endpoints",
+      "title": "F\u2081 replays F\u03c9 conversion between its well-kinded endpoints",
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "",
@@ -378,7 +378,7 @@
     },
     {
       "id": "Q015",
-      "title": "Which Fω components have convertible F₁ representatives?",
+      "title": "Which F\u03c9 components have convertible F\u2081 representatives?",
       "status": "resolved",
       "path": "research/questions/Q015.md",
       "owner": "",
@@ -395,7 +395,7 @@
     },
     {
       "id": "C009",
-      "title": "A component has a convertible F₁ representative exactly when its normal form kind-checks",
+      "title": "A component has a convertible F\u2081 representative exactly when its normal form kind-checks",
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "",
@@ -508,7 +508,7 @@
     },
     {
       "id": "Q018",
-      "title": "Does full F₁ consistency rule out the independently quantified producer?",
+      "title": "Does full F\u2081 consistency rule out the independently quantified producer?",
       "status": "resolved",
       "path": "research/questions/Q018.md",
       "owner": "",
@@ -527,7 +527,7 @@
     },
     {
       "id": "Q019",
-      "title": "Can an interacting program consume an output with no convertible F₁ type?",
+      "title": "Can an interacting program consume an output with no convertible F\u2081 type?",
       "status": "resolved",
       "path": "research/questions/Q019.md",
       "owner": "",
@@ -603,7 +603,7 @@
     },
     {
       "id": "C014",
-      "title": "Splitting convertible observations can require an uninhabited F₁ declaration",
+      "title": "Splitting convertible observations can require an uninhabited F\u2081 declaration",
       "status": "established",
       "path": "research/claims/C014.md",
       "owner": "",
@@ -682,7 +682,7 @@
     },
     {
       "id": "Q022",
-      "title": "Can a source-only shape test lower every rule of a raw Fω typing proof?",
+      "title": "Can a source-only shape test lower every rule of a raw F\u03c9 typing proof?",
       "status": "resolved",
       "path": "research/questions/Q022.md",
       "owner": "",
@@ -700,7 +700,7 @@
     },
     {
       "id": "C017",
-      "title": "A finite source shape test lowers a whole raw Fω derivation",
+      "title": "A finite source shape test lowers a whole raw F\u03c9 derivation",
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
@@ -1291,14 +1291,49 @@
       "status": "established",
       "path": "research/claims/C035.md",
       "owner": "",
-      "next_step": "Use the selector representation inside the function and at every call of a source program.",
+      "next_step": "Infer declarations for arbitrary bodies that can return a differently grouped scheme or pass a computed argument onward.",
       "depends_on": [
         "Q034",
         "C030"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/GenericInterfaceSelectors.lean",
-        "formal/FrontierResearch/Lowering/GenericInterfaceSelectorsSource.lean"
+        "formal/FrontierResearch/Lowering/GenericInterfaceSelectorsSource.lean",
+        "formal/FrontierResearch/Lowering/GenericInterfaceSelectorCalls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
+    },
+    {
+      "id": "Q035",
+      "title": "Does the code \u2200X.G X preserve constructor equality and support evaluation?",
+      "status": "resolved",
+      "path": "research/questions/Q035.md",
+      "owner": "",
+      "next_step": "Use explicit observations when a function must evaluate a coded input.",
+      "depends_on": [
+        "Q004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UnaryProbe.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "The fresh-argument code is exact on closed unary constructors but has no uniform evaluator",
+      "status": "established",
+      "path": "research/claims/C036.md",
+      "owner": "",
+      "next_step": "Keep the distinction between deciding input equality and reconstructing a term-level typing.",
+      "depends_on": [
+        "Q035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UnaryProbe.lean"
       ],
       "reviews": [
         "reviews/2026-12-09-generic-functions.md"

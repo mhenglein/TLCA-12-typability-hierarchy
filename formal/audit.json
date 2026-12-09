@@ -2165,6 +2165,126 @@
       "name": "FrontierResearch.Lowering.GenericInterfaceSelectorsSource.repaired_closed_call",
       "module": "FrontierResearch.Lowering.GenericInterfaceSelectorsSource",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GenericInterfaceSelectorCalls.sharedSelectorClient",
+      "module": "FrontierResearch.Lowering.GenericInterfaceSelectorCalls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.GenericInterfaceSelectorCalls.two_call_closed",
+      "module": "FrontierResearch.Lowering.GenericInterfaceSelectorCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GenericInterfaceSelectorCalls.finished",
+      "module": "FrontierResearch.Lowering.GenericInterfaceSelectorCalls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.GenericInterfaceSelectorCalls.finished_at_U",
+      "module": "FrontierResearch.Lowering.GenericInterfaceSelectorCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GenericInterfaceSelectors.carrierScheme",
+      "module": "FrontierResearch.Lowering.GenericInterfaceSelectors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.GenericInterfaceSelectors.apply_carrier",
+      "module": "FrontierResearch.Lowering.GenericInterfaceSelectors",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GenericInterfaceSelectors.carrier_identity",
+      "module": "FrontierResearch.Lowering.GenericInterfaceSelectors",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.probe",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.code",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.ProperOnly",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.probe_kind",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.code_kind",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.probe_congr",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.code_iff",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.closed_code_iff",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.open_eta",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.open_high_observer",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.universal_inputs",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.no_decoder",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.idInput",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.arrowInput",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.monomorphic_inputs",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.no_monomorphic_decoder",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryProbe.no_first_order_decoder",
+      "module": "FrontierResearch.Lowering.UnaryProbe",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

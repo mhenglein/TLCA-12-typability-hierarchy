@@ -158,7 +158,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C035: First-order projections realize exactly the consistent finite column groupings](../research/claims/C035.md) (established)
   - Owner: unassigned
-  - Next: Use the selector representation inside the function and at every call of a source program.
+  - Next: Infer declarations for arbitrary bodies that can return a differently grouped scheme or pass a computed argument onward.
+
+- [C036: The fresh-argument code is exact on closed unary constructors but has no uniform evaluator](../research/claims/C036.md) (established)
+  - Owner: unassigned
+  - Next: Keep the distinction between deciding input equality and reconstructing a term-level typing.
 
 ## Experiments
 
@@ -297,3 +301,7 @@ No records yet.
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
   - Next: Derive the shared interface from an arbitrary source function body and from all its callers.
+
+- [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
+  - Owner: unassigned
+  - Next: Use explicit observations when a function must evaluate a coded input.

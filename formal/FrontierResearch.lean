@@ -23,6 +23,8 @@ import FrontierResearch.Lowering.GenericTraceSource
 import FrontierResearch.Lowering.GenericTraceBoundary
 import FrontierResearch.Lowering.GenericCarrierExample
 import FrontierResearch.Lowering.GenericInterfaceSelectorsSource
+import FrontierResearch.Lowering.GenericInterfaceSelectorCalls
+import FrontierResearch.Lowering.UnaryProbe
 
 /-!
 # TLCA Problem 12 formal lane
