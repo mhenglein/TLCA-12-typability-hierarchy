@@ -51,6 +51,24 @@ theorem target_types_distinct :
   have right := ConversionNormal.normalStarEq (.arr unit unit) r
   cases left.symm.trans right
 
+/-- Drop an unused outer universal in any F₁ contexts. The shifted body
+may use variables from the old context. The term stays exactly the same. -/
+theorem forget_vacuous (h : F1.HasType d g m (.all k (a.rename Nat.succ)))
+    (hr : F1.HasKind d r k) : F1.HasType d g m a := by
+  have undo : instantiate (a.rename Nat.succ) r = a := by
+    unfold instantiate
+    rw [ConversionCore.tySR]
+    exact ConversionCore.tyIdentity a
+  exact undo ▸ F1.HasType.inst h hr
+
+/-- Start with the very derivation which uses H D internally. An extra F₁
+instantiation recovers the result-only target below the outer λq. -/
+theorem recover_from_wider_derivation :
+    F1.HasType [] [] program (.arr Rigid.unitTy Rigid.unitTy) := by
+  have unit : F1.HasKind [] Rigid.unitTy .star := .all (.arr (.var rfl) (.var rfl))
+  have two := (at_two_slots twoInputs 0 1).both.2
+  exact .lam unit (forget_vacuous (k := .star) (a := Rigid.unitTy) two unit)
+
 /-- Reading only the source result sees I; it returns the one-column type. -/
 theorem conclusion_recovers_one :
     (ProducersReadback.recover [] ((result (w := []) twoInputs 0).kinding.1)).map
