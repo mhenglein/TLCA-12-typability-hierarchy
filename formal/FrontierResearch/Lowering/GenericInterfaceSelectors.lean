@@ -74,14 +74,14 @@ theorem selects (i : Fin n) (v : Fin n → Ty) (h : ∀ j, F1.HasKind d (v j) .s
     rwa [atIndex_eq] at eq
 
 private def representative (part : Fin m → Fin n) (b : Fin n) :=
-  (List.finRange m).find? (fun i => part i == b)
+  (List.finRange m).find? (fun i => decide (part i = b))
 
 private theorem representative_hit (part : Fin m → Fin n) (i : Fin m) :
     ∃ j, representative part (part i) = some j ∧ part j = part i := by
   have existsHit : (representative part (part i)).isSome = true :=
-    List.find?_isSome.mpr ⟨i,List.mem_finRange _,by simp⟩
+    List.find?_isSome.mpr ⟨i,List.mem_finRange _,decide_eq_true rfl⟩
   obtain ⟨j,h⟩ := Option.isSome_iff_exists.mp existsHit
-  exact ⟨j,h,eq_of_beq (List.find?_some (p := fun j => part j == part i) h)⟩
+  exact ⟨j,h,of_decide_eq_true (List.find?_some (p := fun j => decide (part j = part i)) h)⟩
 
 /-- An unused position receives the closed polymorphic identity type. -/
 def rowValues (part : Fin m → Fin n) (a : Fin m → Ty) (j : Fin n) : Ty :=
@@ -111,7 +111,10 @@ theorem table_iff {R : Type} (d : R → List Kind) (part : Fin m → Fin n) (a :
     intro s i
     have use := selects (part i) _ (row_kind part (h s))
     obtain ⟨j,mem,eq⟩ := representative_hit part i
-    have val : rowValues part (a s) (part i) = a s j := by simp [rowValues, mem]
+    have val : rowValues part (a s) (part i) = a s j := by
+      unfold rowValues
+      rw [mem]
+      rfl
     exact use.trans (val ▸ same s j i eq)
 
 private theorem lift_conv (c : F1.Conv d .star a b) (n : Nat) :
