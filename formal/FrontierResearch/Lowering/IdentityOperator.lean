@@ -140,22 +140,24 @@ def oneArg (s : Term) : Term := .lam (.app (.var 0) (Subject.rename Nat.succ s))
 /-- At zero arguments λr.r already has the prescribed type. -/
 theorem zero_args : F1.HasType [] [] Term.identity (.arr U U) := .lam (uk []) (.var rfl (uk []))
 
-/-- Every admitted normal one-argument head use retains the prescribed U→U. -/
-theorem one_arg (norm : redexes s = 0) (src : HasType [] [] (oneArg s) (.arr U U)) :
-    F1.HasType [] [] (oneArg s) (.arr U U) := by
+/-- The single normal argument is forced to be the literal identity. -/
+theorem one_arg_rigid (norm : redexes s = 0) (src : HasType [] [] (oneArg s) (.arr U U)) :
+    s = Term.identity := by
   have path : Subject.Steps (.app (oneArg s) Term.identity) s := by
     apply Subject.Steps.cons (.beta _ _)
     change Subject.Steps (.app Term.identity (Subject.inst (Subject.rename Nat.succ s) Term.identity)) s
     rw [SpliceOmega.inst_rename]
     exact .cons (.beta _ _) (.refl _)
   have hs : HasType [] [] s U := SpliceOmega.typing_steps (.app src (F1.Embedding.hasType_embed (id_first _ _))) (by simp) path
-  let e := Ty.arr (.var 0) (.var 0)
-  have he : HasKind [.star] e .star := .arr (.var rfl) (.var rfl)
-  have target : F1.HasType [] [] s U :=
-    (NormalProducer.independent_iff (n := 1) (e := e) norm (.arr .var .var) he).mp hs
+  exact NormalProducer.normal_at_identity hs norm
+
+/-- Every admitted normal one-argument head use retains the prescribed U→U. -/
+theorem one_arg (norm : redexes s = 0) (src : HasType [] [] (oneArg s) (.arr U U)) :
+    F1.HasType [] [] (oneArg s) (.arr U U) := by
+  rw [one_arg_rigid norm src]
   have r : F1.HasType [] [U] (.var 0) U := .var rfl (uk _)
   have atU : F1.HasType [] [U] (.var 0) (.arr U U) := .inst r (uk _)
-  exact .lam (uk _) (.app atU (SubjectPreservation.typing_weaken_head target U))
+  exact .lam (uk _) (.app atU (id_first _ _))
 
 /-- Normality gives some typing even for the loop payload, but its exact U→U
 judgment would type that same untypable loop. -/
