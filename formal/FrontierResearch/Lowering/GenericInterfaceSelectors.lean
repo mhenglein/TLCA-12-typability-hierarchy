@@ -198,7 +198,7 @@ theorem selected_scheme {xs ys : List Ty} (part : Fin xs.length → Fin ys.lengt
   apply close_conv
   exact (TransportBoundaryMap.fill_vars part e 0) ▸ fill_congr h e 0
 
-private def bindKinds (q : Kind) : Nat → Ty → Ty
+def bindKinds (q : Kind) : Nat → Ty → Ty
   | 0, t => t
   | n+1, t => bindKinds q n (.all q t)
 
