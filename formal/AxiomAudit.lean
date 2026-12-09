@@ -163,3 +163,4 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.OrdinaryClient.lower
 #print axioms FrontierResearch.Lowering.OrdinaryClient.close_shared
 #print axioms FrontierResearch.Lowering.OrdinaryClientExamples.repeated
+#print axioms FrontierResearch.Lowering.OrdinaryClient.close_typable

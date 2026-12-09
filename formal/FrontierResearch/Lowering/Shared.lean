@@ -20,7 +20,7 @@ theorem Pattern.kind (p : Pattern) (h : F1.HasKind d t .star) :
   | hole => exact h
   | arr _ _ ia ib => exact .arr ia ib
 
-private theorem Pattern.omegaKind (p : Pattern) (h : HasKind d t .star) :
+theorem Pattern.omegaKind (p : Pattern) (h : HasKind d t .star) :
     HasKind d (p.fill t) .star := by
   induction p with
   | hole => exact h

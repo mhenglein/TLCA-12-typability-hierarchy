@@ -100,4 +100,15 @@ theorem close_shared (hg : HasKind [] g Rigid.unary) {t : Trace d (highScheme g 
     (h : Matches g p 0 t) : F1.HasType d ctx (.lam m) (.arr (lowScheme p) a) :=
   .lam (low_kind p) (lower hg h)
 
+/-- With well-formed ordinary starting declarations, the open-subject
+typability judgment follows as well as the original source judgment. -/
+theorem close_typable (hg : HasKind [] g Rigid.unary) (hd : F1.FirstContext d)
+    (ordinary : ∀ x ∈ ctx, inferKind d x = some .star)
+    {t : Trace d (highScheme g p :: ctx) m a} (h : Matches g p 0 t) :
+    HasType d ctx (.lam m) (.arr (highScheme g p) a) ∧ F1.Typable (.lam m) := by
+  have use : HasKind (Rigid.high :: d) (.app (.var 0) g) .star :=
+    .app (.var rfl) (ProducersSyntax.omega_closed hg)
+  exact ⟨.lam (.all (p.omegaKind use)) t.typing,
+    ⟨d, ctx, _, hd, fun x hx => infer_iff.mp (ordinary x hx), close_shared hg h⟩⟩
+
 end FrontierResearch.Lowering.OrdinaryClient

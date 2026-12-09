@@ -810,6 +810,11 @@
       "name": "FrontierResearch.Lowering.OrdinaryClientExamples.repeated",
       "module": "FrontierResearch.Lowering.OrdinaryClientExamples",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.OrdinaryClient.close_typable",
+      "module": "FrontierResearch.Lowering.OrdinaryClient",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
