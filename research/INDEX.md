@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Compare recovered types across elimination of a raw source universal in Q021.
 
-- [C016: The source conclusion can omit an observation, and successful local type recoveries can disagree at elimination](../research/claims/C016.md) (supported)
+- [C016: The source conclusion can omit an observation, and successful local type recoveries can disagree at elimination](../research/claims/C016.md) (established)
   - Owner: unassigned
   - Next: Test a whole-derivation criterion in Q021 against both examples.
 

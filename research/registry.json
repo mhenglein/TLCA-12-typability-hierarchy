@@ -663,7 +663,7 @@
     {
       "id": "C016",
       "title": "The source conclusion can omit an observation, and successful local type recoveries can disagree at elimination",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
       "next_step": "Test a whole-derivation criterion in Q021 against both examples.",
