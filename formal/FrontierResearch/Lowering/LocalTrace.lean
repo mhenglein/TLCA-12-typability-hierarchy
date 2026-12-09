@@ -31,6 +31,16 @@ theorem stepOK_iff (hb : HasKind (q :: d) b .star) (ha : HasKind d a q) :
       Conv (instantiate (project hb) (project ha)) (project (kind_inst hb ha)) := by
   simp only [stepOK, Bool.or_eq_true, LocalMatch.pick_iff, beq_iff_eq, key_eq_iff]
 
+theorem lower_step (hb : HasKind (q :: d) b .star) (ha : HasKind d a q)
+    (ok : stepOK hb ha = true) (fn : F1.HasType (d.map cut) e m (.all (cut q) (project hb))) :
+    F1.HasType (d.map cut) e m (project (kind_inst hb ha)) := by
+  rcases (stepOK_iff hb ha).mp ok with ⟨w, hw, he⟩ | hc
+  · rw [← he]
+    exact .inst fn hw
+  · exact .conv (.inst fn (project_kind ha))
+      (ConversionReflection.reflect_conv (instTarget hb ha) (project_kind (kind_inst hb ha)) hc)
+      (project_kind (kind_inst hb ha))
+
 def accepts (t : Trace d g m a) : Bool :=
   match t with
   | .var _ _ => true
@@ -85,12 +95,7 @@ theorem lower (t : Trace d g m a) (ok : accepts t = true) (env : Env d g e) :
     let hb := unAll (proper t.typing)
     have fn := ih okt env
     rw [project_all hb] at fn
-    rcases (stepOK_iff hb ha).mp oks with ⟨w, hw, he⟩ | hc
-    · rw [← he]
-      exact .inst fn hw
-    · exact .conv (.inst fn (project_kind ha))
-        (ConversionReflection.reflect_conv (instTarget hb ha) (project_kind (kind_inst hb ha)) hc)
-        (project_kind (kind_inst hb ha))
+    exact lower_step hb ha oks fn
   | conv t c hb ih =>
     rw [← project_conv (proper t.typing) hb c]
     exact ih ok env
