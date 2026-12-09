@@ -3065,6 +3065,96 @@
       "name": "FrontierResearch.Lowering.ObserverFamily.controls",
       "module": "FrontierResearch.Lowering.ObserverFamily",
       "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.I",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.D",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.S",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.W",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.K",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.I_kind",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.D_kind",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.S_kind",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.W_kind",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.K_S",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.K_W",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.lookup_S",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.lookup_W",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.no_exchange_lookup",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.no_exchange",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.restrict_to_source",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ObserverVariable.strengthen_assumption",
+      "module": "FrontierResearch.Lowering.ObserverVariable",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SingleObservation.replace_closed_assumption",
+      "module": "FrontierResearch.Lowering.SingleObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

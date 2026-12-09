@@ -194,7 +194,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C044: An executable grammar decides all ordinary outputs of any finite closed monomorphic input family](../research/claims/C044.md) (established)
   - Owner: unassigned
-  - Next: Apply joint realizability to raw variable occurrences and to a common F₁ function declaration.
+  - Next: Use possible rows to constrain the producer and its clients in Q034. C045 identifies the fixed-assumption obstacle.
+
+- [C045: Independent quantification strengthens a two-input declaration and cannot be recovered from a fixed lookup](../research/claims/C045.md) (established)
+  - Owner: unassigned
+  - Next: For Q044, test closed producers at S and W, starting with beta-normal terms.
 
 ## Experiments
 
@@ -332,7 +336,7 @@ No records yet.
 
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
-  - Next: Handle bodies that choose their own observers and keep one declaration across every call.
+  - Next: Choose a replacement for a producer that also realizes the stronger assumptions needed by all its consumers.
 
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
@@ -366,6 +370,10 @@ No records yet.
   - Owner: unassigned
   - Next: Use the exact possible rows in a fixed raw-term test of a shared declaration.
 
-- [Q043: Can a raw variable exchange a two-input source scheme for independent quantifiers in a fixed context?](../research/questions/Q043.md) (open)
+- [Q043: Can a raw variable exchange a two-input source scheme for independent quantifiers in a fixed context?](../research/questions/Q043.md) (resolved)
   - Owner: unassigned
-  - Next: Invert every implicit typing of the same variable and verify both declarations have a common closed inhabitant.
+  - Next: For Q044, decide whether every closed producer can take the stronger type W.
+
+- [Q044: Does every closed producer of the two-input scheme type at independent quantifiers?](../research/questions/Q044.md) (open)
+  - Owner: unassigned
+  - Next: Classify closed beta-normal producers at S, then address the identical unreduced term.

@@ -1278,7 +1278,7 @@
       "status": "open",
       "path": "research/questions/Q034.md",
       "owner": "",
-      "next_step": "Handle bodies that choose their own observers and keep one declaration across every call.",
+      "next_step": "Choose a replacement for a producer that also realizes the stronger assumptions needed by all its consumers.",
       "depends_on": [
         "Q026",
         "C034"
@@ -1289,7 +1289,9 @@
         "formal/FrontierResearch/Lowering/PointwiseSource.lean",
         "formal/FrontierResearch/Lowering/PointwiseCarrier.lean",
         "formal/FrontierResearch/Lowering/PointwiseCalls.lean",
-        "formal/FrontierResearch/Lowering/PointwiseBoundary.lean"
+        "formal/FrontierResearch/Lowering/PointwiseBoundary.lean",
+        "formal/FrontierResearch/Lowering/ObserverVariable.lean",
+        "formal/FrontierResearch/Lowering/SingleObservation.lean"
       ],
       "reviews": []
     },
@@ -1617,7 +1619,7 @@
       "status": "established",
       "path": "research/claims/C044.md",
       "owner": "",
-      "next_step": "Apply joint realizability to raw variable occurrences and to a common F\u2081 function declaration.",
+      "next_step": "Use possible rows to constrain the producer and its clients in Q034. C045 identifies the fixed-assumption obstacle.",
       "depends_on": [
         "Q042",
         "C037",
@@ -1633,17 +1635,56 @@
     {
       "id": "Q043",
       "title": "Can a raw variable exchange a two-input source scheme for independent quantifiers in a fixed context?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q043.md",
       "owner": "",
-      "next_step": "Invert every implicit typing of the same variable and verify both declarations have a common closed inhabitant.",
+      "next_step": "For Q044, decide whether every closed producer can take the stronger type W.",
       "depends_on": [
         "Q034",
         "C041",
         "C044"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/ObserverFamily.lean"
+        "formal/FrontierResearch/Lowering/ObserverVariable.lean",
+        "formal/FrontierResearch/Lowering/SingleObservation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Independent quantification strengthens a two-input declaration and cannot be recovered from a fixed lookup",
+      "status": "established",
+      "path": "research/claims/C045.md",
+      "owner": "",
+      "next_step": "For Q044, test closed producers at S and W, starting with beta-normal terms.",
+      "depends_on": [
+        "Q043",
+        "C041",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ObserverVariable.lean",
+        "formal/FrontierResearch/Lowering/SingleObservation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "Q044",
+      "title": "Does every closed producer of the two-input scheme type at independent quantifiers?",
+      "status": "open",
+      "path": "research/questions/Q044.md",
+      "owner": "",
+      "next_step": "Classify closed beta-normal producers at S, then address the identical unreduced term.",
+      "depends_on": [
+        "Q034",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ObserverVariable.lean"
       ],
       "reviews": []
     }

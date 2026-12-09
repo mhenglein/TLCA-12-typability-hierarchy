@@ -4,6 +4,8 @@
 
 For one observed input G, ∀H.E(H G) and ∀A.E(A) are interchangeable at the result or a bound argument of any Fω body. For any finite family of closed monomorphic unary inputs, a verified test decides exactly which tuples of ordinary arrow types one Fω observer can return. A source-based checker types a class of shared functions in F₁. Self-application shows why that declaration fails on other bodies. [Single observation](research/claims/C041.md) · [Finite-family decision procedure](research/claims/C044.md) · [Checked functions](research/claims/C039.md) · [Self-application](research/claims/C040.md)
 
+For two inputs, a consumer can use a declaration with independent choices. A variable keeping its original declaration cannot take that stronger type. Whether every closed producer can take it is open. [Proof and example](research/claims/C045.md) · [Closed-producer question](research/questions/Q044.md)
+
 A finite list of type observations has an exact limit. A closed type function can recover G B from G A₁,…,G Aₙ for every closed unary G exactly when B is already in the list up to β-conversion. Every finite list misses a type inhabited by the identity. A lowering procedure can still choose observations from the source proof. [Finite observation theorem](research/claims/C038.md)
 
 **Every Church numeral pair from TLCA #5 fits F₁.** Lean checks the same unreduced term `(Nₘ Nₙ) K` for all natural numbers `m,n`, including zero. Its result has exactly `n^m` extra arguments of one fixed type. [Read the proof](research/claims/C001.md) · [Open the Lean theorem](formal/FrontierResearch/Problem5/F1/Q010.lean) · [Read the independent review](reviews/2026-12-08-first-order.md)
