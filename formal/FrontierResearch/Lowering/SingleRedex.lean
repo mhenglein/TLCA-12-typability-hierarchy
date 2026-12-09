@@ -241,6 +241,32 @@ theorem collapse_iff_fixed_S :
   obtain ⟨b, norm, _, hs, steps, reflect⟩ := hard_instance hm
   exact reflect (test b norm hs steps)
 
+
+/-- The free-variable count also certifies closedness without consulting a typing. -/
+theorem source_scope (h : HasType d g m a) : freeWidth m ≤ g.length := by
+  induction h with
+  | var look _ => exact (List.getElem?_eq_some_iff.mp look).1
+  | lam _ _ ih =>
+    simp only [List.length_cons] at ih
+    simp only [freeWidth]
+    omega
+  | app _ _ ihf ihu => exact Nat.max_le.mpr ⟨ihf, ihu⟩
+  | gen _ ih => simpa only [List.length_map] using ih
+  | inst _ _ ih => exact ih
+  | conv _ _ _ ih => exact ih
+
+/-- Relocate a failure of TLCA #12, certifying raw closedness, the unique
+redex, both fixed source typings and the exact head evaluation. -/
+theorem relocate_counterexample (hm : Omega.Typable m) (failure : ¬ F1.Typable m) :
+    ∃ body, let t := Term.app (.lam body) Term.identity
+      freeWidth t = 0 ∧ redexes body = 0 ∧ redexes t = 1 ∧
+      HasType [] [] t ObserverVariable.W ∧ HasType [] [] t ObserverVariable.S ∧
+      threeHead t = some ObserverVariable.K ∧ ¬ F1.Typable t := by
+  obtain ⟨b, norm, hw, hs, steps, reflect⟩ := hard_instance hm
+  exact ⟨b, Nat.eq_zero_of_le_zero (source_scope hw), norm,
+    by simp [redexes, rootWeight, Term.identity, norm],
+    hw, hs, steps, fun typed => failure (reflect typed)⟩
+
 /-- A three-step head evaluation and one syntactic redex alone cannot give
 an F₁ typing. This diagnostic hides the untypable self-application. -/
 theorem untypable_fast_control :
