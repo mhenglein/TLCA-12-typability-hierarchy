@@ -141,4 +141,22 @@ theorem quantified_carried_return_both :
         (.all Kind.star quantifiedReturnType.target) := by
   exact ordinary_quantifier (computed_return_use quantifiedG_kind quantifiedBody_kind)
 
+def literalLowScheme : Ty :=
+  .all Kind.star (.arr (.var 0) (.var 0))
+
+def literalTarget : Ty :=
+  .all Kind.star
+    (.arr literalLowScheme
+      (.arr (.arr literalLowScheme literalLowScheme)
+        (.arr (.app (.var 1) (.var 0)) (.app (.var 1) (.var 0)))))
+
+theorem quantified_target_literal :
+    (.all Kind.star quantifiedReturnType.target) = literalTarget := by
+  rfl
+
+theorem quantified_literal_f1 :
+    F1.HasType [Rigid.unary] [] Interfaces.returnedScheme literalTarget := by
+  rw [← quantified_target_literal]
+  exact (quantified_carried_return_both).2
+
 end FrontierResearch.Lowering.CarriedSchemes
