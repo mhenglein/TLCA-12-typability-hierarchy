@@ -104,6 +104,14 @@ private theorem at_fixed (kr : ∀ a, HasType [] [a] K r) :
 private theorem kestrel_under (a : Ty) : HasType [] [a] K W :=
   .gen (.gen (.lam (.var rfl) (.lam (.var rfl) (.var (i := 1) rfl (.var rfl)))))
 
+/-- Wrap any closed Fω term at the ordinary first-projection declaration. -/
+theorem wrap_W (h : HasType [] [] m a) : HasType [] [] (wrap m) W :=
+  .app (.lam (LocalKinding.proper h) (kestrel_under a)) h
+
+/-- The very same wrapper also has the two-observation declaration. -/
+theorem wrap_S (h : HasType [] [] m a) : HasType [] [] (wrap m) S :=
+  restrict_to_source (wrap_W h)
+
 /-- The fixed source declaration uses only ordinary System F quantifiers. -/
 theorem collapse_iff_W : (∀ m, Omega.Typable m → F1.Typable m) ↔ ClosedTest W :=
   at_fixed kestrel_under

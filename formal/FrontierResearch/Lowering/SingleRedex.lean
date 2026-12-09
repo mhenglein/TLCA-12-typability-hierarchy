@@ -139,4 +139,25 @@ theorem single_source (h : HasType d g m a) : HasType d g (single m) a := by
   exact .app (.lam id_kind (guard_typing h 0 Nat.succ (ctx := idType :: g) rfl
     (fun {_ _} look => look))) identity
 
+/-- Take one leftmost weak-head step. Evaluation stops at an outer lambda. -/
+def headStep : Term → Option Term
+  | .app (.lam body) arg => some (Subject.inst body arg)
+  | .app f arg => (headStep f).map (.app · arg)
+  | _ => none
+
+/-- All three steps have to take place for this call to return a term. -/
+def threeHead (m : Term) : Option Term := ((headStep m).bind headStep).bind headStep
+
+/-- The hard term sits in the discarded argument. Even its size cannot
+change the three head steps: open the guard, apply the identity, discard. -/
+theorem three_to_first (u : Term) : threeHead (single (wrap u)) = some ObserverVariable.K := rfl
+
+/-- Each member is closed in the source, has exactly one syntactic redex,
+uses identity as its argument and evaluates to K in three head steps. -/
+def FixedIdentityTest (r : Ty) : Prop :=
+  ∀ body, redexes body = 0 →
+    HasType [] [] (.app (.lam body) Term.identity) r →
+    threeHead (.app (.lam body) Term.identity) = some ObserverVariable.K →
+    F1.Typable (.app (.lam body) Term.identity)
+
 end FrontierResearch.Lowering.SingleRedex
