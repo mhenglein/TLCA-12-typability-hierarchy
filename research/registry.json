@@ -701,7 +701,7 @@
     {
       "id": "C017",
       "title": "A finite source shape test lowers a whole raw Fω derivation",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
       "next_step": "Extend coverage beyond tables shared by all binders of a kind.",
@@ -739,7 +739,7 @@
     {
       "id": "C018",
       "title": "A closed identity proof defeats every finite table shared by constructor kind",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C018.md",
       "owner": "",
       "next_step": "Use the two one-entry tables as a positive control for Q025.",
@@ -775,7 +775,7 @@
     {
       "id": "C019",
       "title": "A closed input at the high variable still allows ordinary applications outside the table grammar",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
       "next_step": "Retain this raw proof and its ordinary declaration in proposed extensions.",
@@ -793,7 +793,7 @@
     {
       "id": "C020",
       "title": "A shared high declaration can be specialized throughout an ordinary polymorphic client",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C020.md",
       "owner": "",
       "next_step": "Allow a computed or passed high scheme at the marked uses.",

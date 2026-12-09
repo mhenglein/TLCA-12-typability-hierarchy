@@ -84,19 +84,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the hidden-use control when testing a wider raw-proof condition.
 
-- [C017: A finite source shape test lowers a whole raw Fω derivation](../research/claims/C017.md) (supported)
+- [C017: A finite source shape test lowers a whole raw Fω derivation](../research/claims/C017.md) (established)
   - Owner: unassigned
   - Next: Extend coverage beyond tables shared by all binders of a kind.
 
-- [C018: A closed identity proof defeats every finite table shared by constructor kind](../research/claims/C018.md) (supported)
+- [C018: A closed identity proof defeats every finite table shared by constructor kind](../research/claims/C018.md) (established)
   - Owner: unassigned
   - Next: Use the two one-entry tables as a positive control for Q025.
 
-- [C019: A closed input at the high variable still allows ordinary applications outside the table grammar](../research/claims/C019.md) (supported)
+- [C019: A closed input at the high variable still allows ordinary applications outside the table grammar](../research/claims/C019.md) (established)
   - Owner: unassigned
   - Next: Retain this raw proof and its ordinary declaration in proposed extensions.
 
-- [C020: A shared high declaration can be specialized throughout an ordinary polymorphic client](../research/claims/C020.md) (supported)
+- [C020: A shared high declaration can be specialized throughout an ordinary polymorphic client](../research/claims/C020.md) (established)
   - Owner: unassigned
   - Next: Allow a computed or passed high scheme at the marked uses.
 
