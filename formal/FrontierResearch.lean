@@ -1,3 +1,5 @@
+import FrontierResearch.Lowering.LinearNormal
+import FrontierResearch.Lowering.IdentityOperator
 import FrontierResearch.Lowering.OneUnusedSplice
 import FrontierResearch.Lowering.RelevantSupport
 import FrontierResearch.Lowering.VariableSpine
