@@ -34,6 +34,7 @@ For proof work, start with the [literature guide](literature.md). Its sections m
 | MAL97 | [Malecki, Proofs in system Fomega can be done in system Fomega-one](https://doi.org/10.1007/3-540-63172-0_46) | DOI metadata and abstract mirrors. The Springer chapter was not inspected in full. |
 | GHR93 | [Giannini, Honsell, and Ronchi Della Rocca, Type inference](https://doi.org/10.3233/FI-1993-191-205) | The author’s announcement gives the conditional result. [Source recovery and comparison with issue 4](ghr93.md). |
 | URZ93 | [Urzyczyn, Type reconstruction in Fω is undecidable](https://doi.org/10.1007/BFb0037122) | Conference version, pp. 418–432. |
+| GRR91 | [Giannini and Ronchi Della Rocca, TACS 1991](https://doi.org/10.1007/3-540-54415-1_39) | Defines a stratification inside System F. [Comparison with the 1993 restriction](ghr93.md#two-other-uses-of-the-word-hierarchy). |
 | GRR88 | [Giannini and Ronchi Della Rocca, Characterization of typings in polymorphic type discipline](https://doi.org/10.1109/LICS.1988.5101) | Urzyczyn's 1991 letter points to this earlier System F example. |
 
 ## Status and discovery pages

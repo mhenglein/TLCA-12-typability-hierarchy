@@ -148,6 +148,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Propagate consistent open declarations through arbitrary function and quantifier rules.
 
+- [C033: Shared polymorphic calls lower on a checked class of whole source proofs](../research/claims/C033.md) (established)
+  - Owner: unassigned
+  - Next: Expand source coverage for function domains and computed producers.
+
+- [C034: A closed identity argument makes the fixed generic function image uninhabited](../research/claims/C034.md) (established)
+  - Owner: unassigned
+  - Next: Test one declaration that can adjust to the caller and be implemented by the function body.
+
+- [C035: First-order projections realize exactly the consistent finite column groupings](../research/claims/C035.md) (established)
+  - Owner: unassigned
+  - Next: Use the selector representation inside the function and at every call of a source program.
+
 ## Experiments
 
 No records yet.
@@ -278,6 +290,10 @@ No records yet.
   - Owner: unassigned
   - Next: See C031 and C032 for the finite case and Q033 for whole-proof propagation.
 
-- [Q033: Can independently recovered open declarations agree across an entire function proof?](../research/questions/Q033.md) (open)
+- [Q033: Can independently recovered open declarations agree across an entire function proof?](../research/questions/Q033.md) (resolved)
   - Owner: unassigned
-  - Next: Type two computed uses of the same polymorphic carrier, then seek a source-only rule across function applications.
+  - Next: Use the checked sufficient condition and the empty-arrow counterexample to test a function declaration inferred from both sides of an application.
+
+- [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
+  - Owner: unassigned
+  - Next: Derive the shared interface from an arbitrary source function body and from all its callers.

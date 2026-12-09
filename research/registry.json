@@ -34,7 +34,7 @@
     },
     {
       "id": "Q001",
-      "title": "Does the restricted rule system embed into Curry-style F\u03c9?",
+      "title": "Does the restricted rule system embed into Curry-style Fω?",
       "status": "resolved",
       "path": "research/questions/Q001.md",
       "owner": "",
@@ -51,11 +51,11 @@
     },
     {
       "id": "Q002",
-      "title": "Does the whole numeral-pair derivation fit F\u2081?",
+      "title": "Does the whole numeral-pair derivation fit F₁?",
       "status": "resolved",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Use the positive family when testing candidate F\u2081 obstructions.",
+      "next_step": "Use the positive family when testing candidate F₁ obstructions.",
       "depends_on": [
         "Q001"
       ],
@@ -93,7 +93,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Construct an F\u03c9 typing and vary the candidate F\u2081 declarations.",
+      "next_step": "Construct an Fω typing and vary the candidate F₁ declarations.",
       "depends_on": [],
       "evidence": [],
       "reviews": []
@@ -113,7 +113,7 @@
     },
     {
       "id": "Q007",
-      "title": "Does F\u03c9 typability collapse to F\u2081 on all pure terms?",
+      "title": "Does Fω typability collapse to F₁ on all pure terms?",
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
@@ -152,7 +152,7 @@
     },
     {
       "id": "C001",
-      "title": "Every pair of Church numerals applied to K has an F\u2081 typing",
+      "title": "Every pair of Church numerals applied to K has an F₁ typing",
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "",
@@ -171,7 +171,7 @@
     },
     {
       "id": "C002",
-      "title": "Every first-order typing embeds into F\u03c9 with the same term and type",
+      "title": "Every first-order typing embeds into Fω with the same term and type",
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "",
@@ -219,7 +219,7 @@
     },
     {
       "id": "Q011",
-      "title": "Can F\u2081 replay unrestricted conversion between its well-kinded endpoints?",
+      "title": "Can F₁ replay unrestricted conversion between its well-kinded endpoints?",
       "status": "resolved",
       "path": "research/questions/Q011.md",
       "owner": "",
@@ -254,7 +254,7 @@
     },
     {
       "id": "C004",
-      "title": "F\u2081 replays F\u03c9 conversion between its well-kinded endpoints",
+      "title": "F₁ replays Fω conversion between its well-kinded endpoints",
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "",
@@ -378,7 +378,7 @@
     },
     {
       "id": "Q015",
-      "title": "Which F\u03c9 components have convertible F\u2081 representatives?",
+      "title": "Which Fω components have convertible F₁ representatives?",
       "status": "resolved",
       "path": "research/questions/Q015.md",
       "owner": "",
@@ -395,7 +395,7 @@
     },
     {
       "id": "C009",
-      "title": "A component has a convertible F\u2081 representative exactly when its normal form kind-checks",
+      "title": "A component has a convertible F₁ representative exactly when its normal form kind-checks",
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "",
@@ -508,7 +508,7 @@
     },
     {
       "id": "Q018",
-      "title": "Does full F\u2081 consistency rule out the independently quantified producer?",
+      "title": "Does full F₁ consistency rule out the independently quantified producer?",
       "status": "resolved",
       "path": "research/questions/Q018.md",
       "owner": "",
@@ -527,7 +527,7 @@
     },
     {
       "id": "Q019",
-      "title": "Can an interacting program consume an output with no convertible F\u2081 type?",
+      "title": "Can an interacting program consume an output with no convertible F₁ type?",
       "status": "resolved",
       "path": "research/questions/Q019.md",
       "owner": "",
@@ -603,7 +603,7 @@
     },
     {
       "id": "C014",
-      "title": "Splitting convertible observations can require an uninhabited F\u2081 declaration",
+      "title": "Splitting convertible observations can require an uninhabited F₁ declaration",
       "status": "established",
       "path": "research/claims/C014.md",
       "owner": "",
@@ -682,7 +682,7 @@
     },
     {
       "id": "Q022",
-      "title": "Can a source-only shape test lower every rule of a raw F\u03c9 typing proof?",
+      "title": "Can a source-only shape test lower every rule of a raw Fω typing proof?",
       "status": "resolved",
       "path": "research/questions/Q022.md",
       "owner": "",
@@ -700,7 +700,7 @@
     },
     {
       "id": "C017",
-      "title": "A finite source shape test lowers a whole raw F\u03c9 derivation",
+      "title": "A finite source shape test lowers a whole raw Fω derivation",
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
@@ -1208,20 +1208,101 @@
     {
       "id": "Q033",
       "title": "Can independently recovered open declarations agree across an entire function proof?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q033.md",
       "owner": "",
-      "next_step": "Type two computed uses of the same polymorphic carrier, then seek a source-only rule across function applications.",
+      "next_step": "Use the checked sufficient condition and the empty-arrow counterexample to test a function declaration inferred from both sides of an application.",
       "depends_on": [
         "Q026",
         "C031",
         "C032"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/TransportFamilyRead.lean",
-        "formal/FrontierResearch/Lowering/TransportFamilyUses.lean"
+        "formal/FrontierResearch/Lowering/GenericTrace.lean",
+        "formal/FrontierResearch/Lowering/GenericTraceBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "Shared polymorphic calls lower on a checked class of whole source proofs",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "",
+      "next_step": "Expand source coverage for function domains and computed producers.",
+      "depends_on": [
+        "Q033",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/GenericInterface.lean",
+        "formal/FrontierResearch/Lowering/GenericTrace.lean",
+        "formal/FrontierResearch/Lowering/GenericTraceSource.lean",
+        "formal/FrontierResearch/Lowering/GenericTraceExamples.lean",
+        "formal/FrontierResearch/Lowering/GenericCarrier.lean",
+        "formal/FrontierResearch/Lowering/GenericCarrierExample.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "A closed identity argument makes the fixed generic function image uninhabited",
+      "status": "established",
+      "path": "research/claims/C034.md",
+      "owner": "",
+      "next_step": "Test one declaration that can adjust to the caller and be implemented by the function body.",
+      "depends_on": [
+        "Q033",
+        "C033",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/GenericTraceBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
+    },
+    {
+      "id": "Q034",
+      "title": "Can one function declaration serve both the uses and the implementation of its polymorphic argument?",
+      "status": "open",
+      "path": "research/questions/Q034.md",
+      "owner": "",
+      "next_step": "Derive the shared interface from an arbitrary source function body and from all its callers.",
+      "depends_on": [
+        "Q026",
+        "C034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/GenericTraceBoundary.lean",
+        "formal/FrontierResearch/Lowering/GenericInterfaceSelectors.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C035",
+      "title": "First-order projections realize exactly the consistent finite column groupings",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "",
+      "next_step": "Use the selector representation inside the function and at every call of a source program.",
+      "depends_on": [
+        "Q034",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/GenericInterfaceSelectors.lean",
+        "formal/FrontierResearch/Lowering/GenericInterfaceSelectorsSource.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-generic-functions.md"
+      ]
     }
   ]
 }

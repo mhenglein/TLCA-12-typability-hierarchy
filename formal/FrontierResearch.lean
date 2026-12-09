@@ -19,6 +19,10 @@ import FrontierResearch.Lowering.LocalReduction
 import FrontierResearch.Lowering.TransportCertified
 import FrontierResearch.Lowering.TransportFamilyExample
 import FrontierResearch.Lowering.TransportFamilyRead
+import FrontierResearch.Lowering.GenericTraceSource
+import FrontierResearch.Lowering.GenericTraceBoundary
+import FrontierResearch.Lowering.GenericCarrierExample
+import FrontierResearch.Lowering.GenericInterfaceSelectorsSource
 
 /-!
 # TLCA Problem 12 formal lane

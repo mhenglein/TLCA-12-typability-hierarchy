@@ -88,3 +88,14 @@ The [F₁ soundness proof](FrontierResearch/Lowering/Inhabitation.lean) covers e
 | Can two calls vary both the ordinary parameter and the high constructor? | [`regroup` and `same_column_iff`](FrontierResearch/Lowering/TransportFamily.lean) · [`two_uses`](FrontierResearch/Lowering/TransportFamilyUses.lean) · [Closed example](FrontierResearch/Lowering/TransportFamilyExample.lean) |
 | Can a source type reveal its open input family before the parameter is known? | [`TransportFamilyRead.recover_iff`, `two_uses`, and the three scope tests](FrontierResearch/Lowering/TransportFamilyRead.lean) |
 | What exactly remains of TLCA #12? | [`typable_iff_ordinary_proof` and `collapse_iff`](FrontierResearch/Lowering/LocalReduction.lean) |
+
+## Shared functions and finite groupings
+
+| Statement | Lean entry |
+|---|---|
+| Each successful run on a raw Fω tree types the same term in F₁. | [`GenericTrace.lower` and `typable`](FrontierResearch/Lowering/GenericTrace.lean) |
+| The source type carried by a successful result agrees up to β-conversion with the input judgment. | [`GenericTraceSource.check_source`](FrontierResearch/Lowering/GenericTraceSource.lean) |
+| At every pair of iteration counts, a closed term with all values supplied checks at U in both systems. | [`GenericTraceExamples.finished_at_every_depth`](FrontierResearch/Lowering/GenericTraceExamples.lean) |
+| An independently read function domain can produce an empty arrow. A different declaration types the same subject. | [`source_and_empty_image` and `repair`](FrontierResearch/Lowering/GenericTraceBoundary.lean) |
+| A bound consumer and its concrete argument can be retyped from the raw source. The fixed-arrow counterexample succeeds. | [`lower_call` and `repaired_closed_call`](FrontierResearch/Lowering/GenericInterfaceSelectorsSource.lean) |
+| Proper-type projections encode exactly the rowwise-compatible groupings. One function can accept differently grouped arguments. | [`table_iff`, `selected_scheme` and `apply_padded_consumer`](FrontierResearch/Lowering/GenericInterfaceSelectors.lean) |
