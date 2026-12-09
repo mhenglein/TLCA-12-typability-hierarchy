@@ -847,3 +847,15 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.SchemeObservation.open_independent
 #print axioms FrontierResearch.Lowering.PointwiseSource.substitute_types
 #print axioms FrontierResearch.Lowering.NormalProducer.Simple.result_ordinary
+#print axioms FrontierResearch.Lowering.NormalInversion.arrow_lambda
+#print axioms FrontierResearch.Lowering.NormalSpine.Headed
+#print axioms FrontierResearch.Lowering.NormalSpine.atomic_head
+#print axioms FrontierResearch.Lowering.OneUseSpine.headArity
+#print axioms FrontierResearch.Lowering.OneUseSpine.OuterHead
+#print axioms FrontierResearch.Lowering.OneUseSpine.outer_head
+#print axioms FrontierResearch.Lowering.OneUseSpine.CleanArgs
+#print axioms FrontierResearch.Lowering.OneUseSpine.clean_args
+#print axioms FrontierResearch.Lowering.OneUseSpine.one_use_shape
+#print axioms FrontierResearch.Lowering.OneUseSpine.chain
+#print axioms FrontierResearch.Lowering.OneUseSpine.longOperator
+#print axioms FrontierResearch.Lowering.OneUseSpine.unbounded
