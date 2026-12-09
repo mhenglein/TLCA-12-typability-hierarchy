@@ -15,7 +15,7 @@ def subterms (depth : Nat) (out : Ty) : List Ty :=
     | .arr a b | .app a b => subterms depth a ++ subterms depth b
     | .all _ b | .abs _ b => subterms (depth + 1) b)
 
-private theorem unshift (depth : Nat) (t : Ty) :
+theorem unshift (depth : Nat) (t : Ty) :
     (renameDepth depth t).rename (fun i => i - depth) = t := by
   induction depth with
   | zero =>

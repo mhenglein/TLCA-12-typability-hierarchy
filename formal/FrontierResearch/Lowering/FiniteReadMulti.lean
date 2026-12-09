@@ -16,7 +16,7 @@ def observations (depth : Nat) : Ty → List Ty
 private def indexOf (xs : List Ty) (g : Ty) (h : g ∈ xs) : Fin xs.length :=
   ⟨xs.idxOf g, List.idxOf_lt_length_of_mem h⟩
 
-private def parse (xs : List Ty) (depth : Nat) : Ty → Option (SlotExpr xs)
+def parse (xs : List Ty) (depth : Nat) : Ty → Option (SlotExpr xs)
   | .arr a b => do return .arr (← parse xs depth a) (← parse xs depth b)
   | .all .star b => (parse xs (depth + 1) b).map .all
   | .app (.var i) g =>
@@ -72,7 +72,7 @@ theorem readNormal_sound {n : Ty} {z : Spec} (ok : readNormal n = some z) : n = 
 theorem readNormal_inputs (ok : readNormal (.all k b) = some z) :
     z.inputs = (observations 0 b).eraseDups := (read_body k b ok).2
 
-private theorem observed_mem {xs : List Ty} (e : SlotExpr xs) (n : Nat) :
+theorem observed_mem {xs : List Ty} (e : SlotExpr xs) (n : Nat) :
     ∀ g ∈ observations n (e.omega xs n), g ∈ xs := by
   induction e generalizing n with
   | slot i =>
@@ -84,7 +84,7 @@ private theorem observed_mem {xs : List Ty} (e : SlotExpr xs) (n : Nat) :
     exact (List.mem_append.mp hg).elim (ia n g) (ib n g)
   | all b ih => exact ih (n+1)
 
-private theorem parse_covered {orig : List Ty} (xs : List Ty) (e : SlotExpr orig) (n : Nat)
+theorem parse_covered {orig : List Ty} (xs : List Ty) (e : SlotExpr orig) (n : Nat)
     (covers : ∀ g ∈ observations n (e.omega orig n), g ∈ xs) :
     ∃ p, parse xs n (e.omega orig n) = some p ∧ p.omega xs n = e.omega orig n := by
   induction e generalizing n with
