@@ -53,16 +53,7 @@ private theorem Equiv.converts (h : Equiv a b) (s : Side) :
   | trans _ _ ih ij => exact ih.trans ij
   | fixed eq => exact eq
   | arr _ _ ia ib => exact .arr ia ib
-  | @all w b a A _ ih =>
-    cases s with
-    | source => exact .all ih
-    | target =>
-      change Conv (Finite.closeSlots b.count _) (Finite.closeSlots b.count _)
-      have wrap {x y} (n : Nat) (c : Conv x y) : Conv (Finite.closeSlots n x) (Finite.closeSlots n y) := by
-        induction n generalizing x y with
-        | zero => exact c
-        | succ n ih => exact ih (.all c)
-      exact wrap b.count ih
+  | @all _ b _ _ _ ih => exact wrap_conv b s ih
 
 /-- These rules never ask for an F₁ term judgment. A fresh source constructor
 is absent from the old term context: gen weakens every old declaration. -/

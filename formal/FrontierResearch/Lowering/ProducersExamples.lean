@@ -97,4 +97,41 @@ theorem selector_inputs :
     Deriv (w := []) [] (.lam (.lam (.var 0))) (chooseCode scalar 0) :=
   ⟨.gen (.lam (.lam (.var rfl))), .gen (.lam (.lam (.var rfl)))⟩
 
+/-- Observe both I and the unary constructor D z = z → z. -/
+abbrev twoInputs : Binder :=
+  ⟨Rigid.high, 2, fun i => if i.val = 0 then
+    .arg FiniteClients.observationZero (F1.Embedding.hasKind_embed (FiniteClients.observationZero_kind [])) .done
+  else
+    .arg FiniteClients.observationOne (F1.Embedding.hasKind_embed (FiniteClients.observationOne_kind [])) .done⟩
+
+def twoInputScheme : Code w :=
+  let x : Code (twoInputs :: w) := .var (.here 0)
+  let y : Code (twoInputs :: w) := .var (.here 1)
+  .all twoInputs (.arr x (.arr y (.arr (.arr x (.arr y x)) x)))
+
+/-- λx y k. k (q x) (q y). The single live q is instantiated at each
+distinct observation while the two-column declaration is produced. -/
+def twoInputProducer : Term :=
+  .lam (.lam (.lam (.app (.app (.var 0) (.app (.var 3) (.var 2)))
+    (.app (.var 3) (.var 1)))))
+
+theorem live_two_columns : Deriv (w := []) [unitCode] twoInputProducer twoInputScheme := by
+  apply Deriv.gen
+  apply Deriv.lam
+  apply Deriv.lam
+  apply Deriv.lam
+  let x : Code [twoInputs] := .var (.here 0)
+  let y : Code [twoInputs] := .var (.here 1)
+  have q : Deriv [.arr x (.arr y x), y, x, unitCode] (.var 3) unitCode := .var rfl
+  exact .app (.app (.var rfl) (.app (.inst q (ordinary x)) (.var rfl)))
+    (.app (.inst q (ordinary y)) (.var rfl))
+
+/-- A vacuous high binder adds no target quantifier. The old term
+assumption remains usable through introduction on both sides. -/
+theorem empty_table_under_assumption :
+    ∃ s : Code [], s.realize .source = .all Rigid.high Rigid.unitTy ∧
+      s.realize .target = Rigid.unitTy ∧ Deriv [unitCode] (.var 0) s := by
+  let unused : Binder := ⟨Rigid.high, 0, Fin.elim0⟩
+  exact ⟨.all unused unitCode, rfl, rfl, .gen (.var rfl)⟩
+
 end FrontierResearch.Lowering.ProducersExamples

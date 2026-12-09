@@ -220,7 +220,7 @@ theorem realize_weaken (a : Code u) (s : Side) (b : Binder) :
     (shift_sub t (b.width s) Ty.var).symm.trans (tyIdentity _)
   exact (realize_rename a s Column.there _ (fun i => wk (i.realize s))).symm.trans (wk _)
 
-private theorem wrap_conv (b : Binder) (s : Side) (h : Conv a c) :
+theorem wrap_conv (b : Binder) (s : Side) (h : Conv a c) :
     Conv (b.wrap s a) (b.wrap s c) := by
   cases s with
   | source => exact .all h
