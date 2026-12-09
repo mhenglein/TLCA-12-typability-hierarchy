@@ -133,7 +133,7 @@ private abbrev ContextExchange d (before after : List Ty) :=
 
 /-- Rebuild a typing when a relation on declarations survives fresh kind
 binders and can be realized at each term-variable lookup. -/
-private theorem retype_lookups {R : List Kind → Ty → Ty → Prop} (same : ∀ d t, R d t t)
+theorem retype_lookups {R : List Kind → Ty → Ty → Prop} (same : ∀ d t, R d t t)
     (use : ∀ {d a b} {g : List Ty} {i : Nat}, R d a b → g[i]? = some a →
       HasKind d b .star → HasType d g (.var i) b)
     (shift : ∀ {d a b}, R d a b → ∀ q, R (q :: d) (a.rename Nat.succ) (b.rename Nat.succ))

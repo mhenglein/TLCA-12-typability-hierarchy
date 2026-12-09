@@ -1,4 +1,7 @@
 import FrontierResearch.Lowering.NormalProducer
+import FrontierResearch.Lowering.ConversionReflection
+import FrontierResearch.Lowering.SingleObservation
+import FrontierResearch.Lowering.LocalReduction
 
 /-! One declaration for the identity must keep one restriction on the outer
 arrow at every use, even if the declaration quantifies over higher kinds. -/
@@ -6,6 +9,8 @@ namespace FrontierResearch.Lowering.IdentitySchemes
 
 open Problem5 Problem5.Omega ConversionCore NormalSpine NormalInversion
 open FiniteClients (oneSub)
+open OmegaTrace (Trace)
+open LocalReduction (firstOnly)
 
 private def Quantified (t : Ty) := ∃ k b, Conv (.all k b) t
 
@@ -156,19 +161,23 @@ private theorem atom_not_quantified : ¬ Quantified (.var x) := by
   rintro ⟨k,b,cv⟩
   exact ObserverPairs.all_disjoint .var cv
 
+private theorem anchored (producer : HasType d g Term.identity p)
+    (look₁ : g₁[i]? = some p) (call₁ : HasType d₁ g₁ (.var i) (.arr (.var x) (.var x))) :
+    Shape .equal p := by
+  obtain ⟨mode,shape⟩ := classify producer rfl
+  have first := (lookup_shape call₁ i rfl p look₁ shape).ends
+  cases mode with
+  | equal => exact shape
+  | domain => exact (atom_not_quantified first).elim
+  | result => exact (atom_not_quantified first).elim
+
 /-- If one declaration of the raw identity serves any A → A with A a type
 variable, every arrow served by that same declaration has convertible ends.
 Each use may have its own context and Fω derivation. -/
 theorem shared_endpoints (producer : HasType d g Term.identity p)
     (look₁ : g₁[i]? = some p) (call₁ : HasType d₁ g₁ (.var i) (.arr (.var x) (.var x)))
-    (look₂ : g₂[j]? = some p) (call₂ : HasType d₂ g₂ (.var j) (.arr a b)) : Conv a b := by
-  obtain ⟨mode,shape⟩ := classify producer rfl
-  have first := (lookup_shape call₁ i rfl p look₁ shape).ends
-  have second := (lookup_shape call₂ j rfl p look₂ shape).ends
-  cases mode with
-  | equal => exact second
-  | domain => exact (atom_not_quantified first).elim
-  | result => exact (atom_not_quantified first).elim
+    (look₂ : g₂[j]? = some p) (call₂ : HasType d₂ g₂ (.var j) (.arr a b)) : Conv a b :=
+  (lookup_shape call₂ j rfl p look₂ (anchored producer look₁ call₁)).ends
 
 /-- A single polymorphic-identity declaration admits only equal endpoints
 up to conversion, even if its use has arbitrary Fω order. -/
@@ -176,6 +185,122 @@ theorem unit_endpoints (look : g[i]? = some Rigid.unitTy)
     (h : HasType d g (.var i) (.arr a b)) : Conv a b := by
   have shape : Shape .equal Rigid.unitTy := .all (.arr Conv.refl .refl) .refl
   exact (lookup_shape h i rfl _ look shape).ends
+
+/-- Normalizing a type supplied by an equal-endpoint declaration leaves
+a prefix of universals followed by two literally identical arrow endpoints. -/
+private inductive NormalScheme : Ty → Prop where
+  | arr (a : Ty) : NormalScheme (.arr a a)
+  | all : NormalScheme b → NormalScheme (.all k b)
+
+private theorem normal_scheme (h : Shape .equal s) (eq : Conv s t)
+    (hn : ConversionNormal.BetaNormal t) : NormalScheme t := by
+  induction h generalizing t with
+  | arr law cv =>
+    obtain ⟨_, l, r⟩ := convJoin (cv.trans eq)
+    obtain rfl := ConversionNormal.normalStarEq hn r
+    obtain ⟨_,_,rfl,left,right⟩ := TraceLowering.star_arrow l
+    cases hn with
+    | arr ha hb =>
+      obtain rfl := ObserverPairs.same_normal ha hb
+        ((starToConv left).sym.trans (Conv.trans law (starToConv right)))
+      exact .arr _
+  | all body cv ih =>
+    obtain ⟨_, l, r⟩ := convJoin (cv.trans eq)
+    obtain rfl := ConversionNormal.normalStarEq hn r
+    obtain ⟨_,rfl,sub⟩ := TraceLowering.star_all l
+    cases hn with
+    | all hb => exact .all (ih (starToConv sub) hb)
+
+private theorem NormalScheme.first (h : NormalScheme t) (kt : F1.HasKind d t .star)
+    (look : g[i]? = some Rigid.unitTy) : F1.HasType d g (.var i) t := by
+  induction h generalizing d g with
+  | arr a =>
+    cases kt with
+    | arr ka _ =>
+      have atU : F1.HasType d g (.var i) Rigid.unitTy :=
+        .var look (.all (.arr (.var rfl) (.var rfl)))
+      exact .inst atU ka
+  | all _ ih =>
+    cases kt with
+    | all kb => exact .gen (ih kb (Finite.map_getElem? (Ty.rename Nat.succ) look))
+
+private theorem NormalScheme.trace (h : NormalScheme t) (kt : HasKind d t .star)
+    (look : g[i]? = some Rigid.unitTy) : ∃ tr : Trace d g (.var i) t, firstOnly tr = true := by
+  induction h generalizing d g with
+  | arr a =>
+    cases kt with
+    | arr ka _ =>
+      let atU : Trace d g (.var i) Rigid.unitTy :=
+        .var look (.all (.arr (.var rfl) (.var rfl)))
+      exact ⟨.inst atU ka, rfl⟩
+  | all _ ih =>
+    cases kt with
+    | all kb =>
+      obtain ⟨tr,ok⟩ := ih kb (Finite.map_getElem? (Ty.rename Nat.succ) look)
+      exact ⟨.gen tr,ok⟩
+
+private theorem realize_first (shape : Shape .equal t) (kt : F1.HasKind d t .star)
+    (look : g[i]? = some Rigid.unitTy) : F1.HasType d g (.var i) t := by
+  let out := ConversionKeys.key (F1.Embedding.hasKind_embed kt)
+  have cv := ConversionReflection.key_in_f1 kt
+  have scheme := normal_scheme shape out.property.2 out.property.1
+  exact .conv (scheme.first (F1.conv_wellKinded cv).2 look) cv.sym kt
+
+private theorem realize_trace (shape : Shape .equal t) (kt : HasKind d t .star)
+    (look : g[i]? = some Rigid.unitTy) : ∃ tr : Trace d g (.var i) t, firstOnly tr = true := by
+  let out := ConversionKeys.key kt
+  have scheme := normal_scheme shape out.property.2 out.property.1
+  obtain ⟨tr,ok⟩ := scheme.trace (LocalKinding.key_kind kt) look
+  exact ⟨.conv tr out.property.2.sym kt,ok⟩
+
+/-- A certificate that the type of a shared identity variable can be replayed
+from U. An observed atomic endofunction use is sufficient to obtain it. -/
+def Anchor (p : Ty) : Prop := Shape .equal p
+
+theorem of_atomic_use (producer : HasType d g Term.identity p) (look : g₁[i]? = some p)
+    (use : HasType d₁ g₁ (.var i) (.arr (.var x) (.var x))) : Anchor p :=
+  anchored producer look use
+
+theorem Anchor.shift (cert : Anchor p) : Anchor (p.rename Nat.succ) := by
+  rw [← ConversionNormal.substVarRename]
+  exact Shape.sub cert _
+
+/-- Every marked lookup has a replacement trace at the exact original type.
+Only proper-kind instantiation is needed to realize the normalized arrow. -/
+theorem Anchor.trace_lookup (cert : Anchor p) (fromP : g[j]? = some p)
+    (use : HasType d g (.var j) t) (fromU : out[z]? = some Rigid.unitTy) :
+    ∃ tr : Trace d out (.var z) t, firstOnly tr = true :=
+  realize_trace (lookup_shape use j rfl p fromP cert) (LocalKinding.proper use) fromU
+
+/-- In any Fω consumer of P, U can replace its declaration while preserving
+the raw term, the exact result and every other declaration. -/
+theorem Anchor.consumer (cert : Anchor p) (h : HasType d (p :: g) m t) :
+    HasType d (Rigid.unitTy :: g) m t := by
+  let R := fun (_ : List Kind) (new old : Ty) => new = old ∨ new = Rigid.unitTy ∧ Anchor old
+  apply SingleObservation.retype_lookups (R := R) (fun _ _ => Or.inl rfl) _ _ h
+  · intro i a look
+    cases i with
+    | zero => cases look; exact ⟨_,rfl,Or.inr ⟨rfl,cert⟩⟩
+    | succ i => exact ⟨_,look,Or.inl rfl⟩
+  · intro d new old g i rel look kind
+    rcases rel with rfl | ⟨rfl,shape⟩
+    · exact .var look kind
+    · obtain ⟨tr,_⟩ := realize_trace shape kind look
+      exact tr.typing
+  · intro d new old rel k
+    rcases rel with rfl | ⟨rfl,shape⟩
+    · exact Or.inl rfl
+    · exact Or.inr ⟨rfl,shape.shift⟩
+
+/-- An atomic endofunction use fixes a single replacement U. All other
+lookups at first-order-well-kinded results can be replayed at the exact type.
+The source kind context and its derivation can still use arbitrary orders. -/
+theorem first_lookup (producer : HasType dp gp Term.identity p)
+    (hasP : g₁[i]? = some p) (atom : HasType d₁ g₁ (.var i) (.arr (.var x) (.var x)))
+    (fromP : g₂[j]? = some p) (use : HasType d₂ g₂ (.var j) t)
+    (kt : F1.HasKind d t .star) (fromU : out[z]? = some Rigid.unitTy) :
+    F1.HasType d out (.var z) t :=
+  realize_first (lookup_shape use j rfl p fromP (anchored producer hasP atom)) kt fromU
 
 /-- No declaration inhabited by the identity can serve both of these demands.
 The raw identity inhabits each demanded arrow separately. -/
