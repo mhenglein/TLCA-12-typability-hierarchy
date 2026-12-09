@@ -1,5 +1,5 @@
 import FrontierResearch.Lowering.F1Abstraction
-import FrontierResearch.Lowering.SubjectReductionSyntax
+import FrontierResearch.Lowering.Subject
 
 /-! Subject-level substitution and one-step preservation for the F₁ rules.
 

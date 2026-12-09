@@ -1,5 +1,5 @@
 import FrontierResearch.Lowering.ObserverVariable
-import FrontierResearch.Lowering.SubjectReductionSyntax
+import FrontierResearch.Lowering.Subject
 
 /-! The whole collapse question reduces to closed one-step expansions of
 the first projection at a single fixed source type. -/

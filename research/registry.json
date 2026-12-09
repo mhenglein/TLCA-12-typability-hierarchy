@@ -1690,7 +1690,7 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/ObserverVariable.lean",
-        "formal/FrontierResearch/Lowering/DecoratedSyntax.lean",
+        "formal/FrontierResearch/Lowering/Decorated.lean",
         "formal/FrontierResearch/Lowering/DecoratedTyping.lean",
         "formal/FrontierResearch/Lowering/ClosedProducer.lean"
       ],
@@ -1710,7 +1710,7 @@
         "C045"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/DecoratedSyntax.lean",
+        "formal/FrontierResearch/Lowering/Decorated.lean",
         "formal/FrontierResearch/Lowering/DecoratedTyping.lean",
         "formal/FrontierResearch/Lowering/ClosedProducer.lean"
       ],
@@ -1729,7 +1729,7 @@
         "Q007"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/SubjectReductionSyntax.lean",
+        "formal/FrontierResearch/Lowering/Subject.lean",
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean"
       ],
       "reviews": [
@@ -1748,7 +1748,7 @@
         "C045"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/SubjectReductionSyntax.lean",
+        "formal/FrontierResearch/Lowering/Subject.lean",
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean"
       ],
       "reviews": [
@@ -1769,7 +1769,7 @@
         "formal/FrontierResearch/Lowering/SingleRedex.lean",
         "formal/FrontierResearch/Lowering/F1Abstraction.lean",
         "formal/FrontierResearch/Lowering/SubjectPreservation.lean",
-        "formal/FrontierResearch/Lowering/SubjectReductionSyntax.lean"
+        "formal/FrontierResearch/Lowering/Subject.lean"
       ],
       "reviews": [
         "reviews/2026-12-09-closed-producers.md"
@@ -1790,7 +1790,7 @@
         "formal/FrontierResearch/Lowering/SingleRedex.lean",
         "formal/FrontierResearch/Lowering/F1Abstraction.lean",
         "formal/FrontierResearch/Lowering/SubjectPreservation.lean",
-        "formal/FrontierResearch/Lowering/SubjectReductionSyntax.lean"
+        "formal/FrontierResearch/Lowering/Subject.lean"
       ],
       "reviews": [
         "reviews/2026-12-09-closed-producers.md"
@@ -1808,7 +1808,7 @@
         "C044"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/DecoratedSyntax.lean",
+        "formal/FrontierResearch/Lowering/Decorated.lean",
         "formal/FrontierResearch/Lowering/DecoratedTyping.lean",
         "formal/FrontierResearch/Lowering/ClosedProducer.lean"
       ],

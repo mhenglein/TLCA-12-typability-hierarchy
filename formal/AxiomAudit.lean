@@ -644,11 +644,11 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.Decorated.tr_rename
 #print axioms FrontierResearch.Lowering.Decorated.tr_instantiate
 #print axioms FrontierResearch.Lowering.Decorated.tr_conv
-#print axioms FrontierResearch.Lowering.Decorated.pair_kind
-#print axioms FrontierResearch.Lowering.Decorated.value_kind
-#print axioms FrontierResearch.Lowering.Decorated.tag_kind
-#print axioms FrontierResearch.Lowering.Decorated.tr_kind
-#print axioms FrontierResearch.Lowering.Decorated.tr_typing
+#print axioms FrontierResearch.Lowering.DecoratedTyping.pair_kind
+#print axioms FrontierResearch.Lowering.DecoratedTyping.value_kind
+#print axioms FrontierResearch.Lowering.DecoratedTyping.tag_kind
+#print axioms FrontierResearch.Lowering.DecoratedTyping.tr_kind
+#print axioms FrontierResearch.Lowering.DecoratedTyping.tr_typing
 #print axioms FrontierResearch.Lowering.ClosedProducer.lift_order
 #print axioms FrontierResearch.Lowering.ClosedProducer.reader_order
 #print axioms FrontierResearch.Lowering.ClosedProducer.read_two

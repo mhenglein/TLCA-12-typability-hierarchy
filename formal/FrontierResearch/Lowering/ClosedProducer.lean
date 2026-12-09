@@ -73,7 +73,7 @@ theorem read_two (h : HasType target [] m (value (tr (.var 0) S))) :
 quantified proper types. The derivation may contain arbitrary redexes. -/
 theorem closed_to_independent (h : HasType [] [] m S) : HasType [] [] m W := by
   apply read_two
-  exact Decorated.tr_typing (e := [Kind.star, Kind.star]) (marker := Ty.var 0) h (.var rfl)
+  exact DecoratedTyping.tr_typing (e := [Kind.star, Kind.star]) (marker := Ty.var 0) h (.var rfl)
 
 /-- Closed producers have the same extension at the two schemes in Fω. -/
 theorem closed_iff : HasType [] [] m S ↔ HasType [] [] m W :=

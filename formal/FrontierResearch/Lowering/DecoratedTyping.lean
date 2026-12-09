@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.DecoratedSyntax
+import FrontierResearch.Lowering.Decorated
 
 /-! Kinding infrastructure for the whole-derivation decoration.
 
@@ -6,10 +6,10 @@ The translated version of a proper type is a selector carrying two proper
 types.  value reads the first component, while tag reads the second one.
 The marker remains an ordinary type in the target kind context.
 -/
-namespace FrontierResearch.Lowering.Decorated
+namespace FrontierResearch.Lowering.DecoratedTyping
 
 open Problem5 Problem5.Omega
-open ProducersSyntax
+open Decorated ProducersSyntax
 open Finite
 
 private def first : Ty :=
@@ -163,4 +163,4 @@ theorem tr_typing (h : HasType d g m a)
       exact HasType.conv (ih hm) (Conv.app (tr_conv marker cv) .refl)
         (target_kind hm hk)
 
-end FrontierResearch.Lowering.Decorated
+end FrontierResearch.Lowering.DecoratedTyping
