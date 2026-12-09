@@ -47,7 +47,8 @@ private theorem first_payload (h : F1.HasType [] [] u a) : F1.HasType D G (paylo
       SubjectPreservation.typing_rename empty id (g' := G) (fun {_ _} look => by simp at look)
   exact .app (.lam (F1.Boundary.typing_is_proper typed) (.var (i := 2) rfl (.var rfl))) typed
 
-private theorem no_far_use (m : Term) (i : Nat) (bound : freeWidth m ≤ i) :
+/-- An index outside the free-variable width has no occurrences. -/
+theorem no_far_use (m : Term) (i : Nat) (bound : freeWidth m ≤ i) :
     occurrences i m = 0 := by
   induction m generalizing i with
   | var j =>
@@ -72,7 +73,8 @@ private theorem yx_first (t : Ty) (mem : t ∈ G) : F1.HasKind D t .star := by
   simp only [G, List.mem_cons, List.not_mem_nil, or_false] at mem
   rcases mem with rfl | rfl <;> exact .var rfl
 
-private theorem guard_scope (m : Term) (r : Nat) (ren : Nat → Nat) (bound : r < n)
+/-- The projection guard is well scoped when its index and all renamed variables are. -/
+theorem guard_scope (m : Term) (r : Nat) (ren : Nat → Nat) (bound : r < n)
     (good : ∀ i, i < freeWidth m → ren i < n) : freeWidth (ProjectionGuard.guard r ren m) ≤ n := by
   induction m generalizing n r ren with
   | var i =>

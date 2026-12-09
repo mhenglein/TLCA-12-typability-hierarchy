@@ -186,7 +186,8 @@ private abbrev WellFormed (d : List Kind) (g : List Ty) :=
 private abbrev TypedSub (d : List Kind) (g g' : List Ty) (s : Nat → Term) :=
   ∀ {i t}, g[i]? = some t → HasType d g' (s i) t
 
-private theorem typing_rename (h : HasType d g m a) (r : Nat → Nat)
+/-- Transport a source typing through a renaming that preserves its variable lookups. -/
+theorem typing_rename (h : HasType d g m a) (r : Nat → Nat)
     {g' : List Ty}
     (env : ∀ {i t}, g[i]? = some t → g'[r i]? = some t) :
     HasType d g' (Subject.rename r m) a := by
@@ -613,7 +614,8 @@ private theorem subst_rename_by (m : Term) (r : Nat → Nat) (s : Nat → Term)
       simp only [Subject.rename, Subject.subst]
       rw [ihf r s hv, ihu r s hv]
 
-private theorem inst_rename (m u : Term) :
+/-- Opening a term shifted past the new binder leaves that term unchanged. -/
+theorem inst_rename (m u : Term) :
     Subject.inst (Subject.rename Nat.succ m) u = m := by
   exact subst_rename_by m Nat.succ (Subject.one u) (by
     intro i
