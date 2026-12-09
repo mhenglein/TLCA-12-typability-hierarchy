@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.RelevantIdentity
 import FrontierResearch.Lowering.LinearNormal
 import FrontierResearch.Lowering.IdentityOperator
 import FrontierResearch.Lowering.OneUnusedSplice

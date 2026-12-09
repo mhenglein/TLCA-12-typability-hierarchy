@@ -4760,6 +4760,156 @@
       "name": "FrontierResearch.Lowering.SpliceOmega.inst_rename",
       "module": "FrontierResearch.Lowering.SpliceOmega",
       "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityHead",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityHead_scope",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityTest",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityTest_eq_single",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityHead_normal",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityHead_nonErasing",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityTest_one_redex",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityTest_nonErasing",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityTest_reduces",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityTest_first_iff",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityTest_source",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.ExactNonErasingAt",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.ExactIdentityTestAt",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.exactNonErasing_iff_identityTest",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.Q056ExactAt",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.Q056IdentityTestAt",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.q056ExactAt_iff_identityTest",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.IdentityHeadAt",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.q056ExactAt_implies_identityHeadAt",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.exactNonErasing_iff_identityHeadAt",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.q056ExactAt_iff_identityHeadAt",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.canonical_nonErasing",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.canonical_normal",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.canonical_source",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.canonical_first",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityOperator",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityOperator_source",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityOperator_first_iff",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityOperator_nonErasing",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RelevantIdentity.identityOperator_normal",
+      "module": "FrontierResearch.Lowering.RelevantIdentity",
+      "allowed_axioms": ["propext"]
     }
   ]
 }
