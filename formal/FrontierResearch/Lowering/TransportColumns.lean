@@ -20,7 +20,7 @@ private theorem translate_lift (R : Reader) (h : HasKind d t k) (n : Nat) :
       (e := .star :: under d n) (fun {_ _} hv => hv) (fun _ => rfl), ih]
     rfl
 
-private theorem translate_fill (R : Reader) {slots : List Ty} (v : Fin slots.length → Ty)
+theorem translate_fill (R : Reader) {slots : List Ty} (v : Fin slots.length → Ty)
     (hv : ∀ i, HasKind d (v i) .star) (n : Nat) (e : Finite.SlotExpr slots) :
     translate R (filled_kind v hv n e) = fill (atIndex (fun i => translate R (hv i))) n e := by
   induction e generalizing n with

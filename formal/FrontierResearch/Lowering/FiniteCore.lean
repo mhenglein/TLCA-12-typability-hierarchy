@@ -195,7 +195,8 @@ theorem omega_kind (slots : List Ty) (hSlots : OmegaSlotFamily slots)
       simpa [SlotExpr.omega, Nat.add_comm, Nat.add_left_comm, Nat.add_assoc] using
         (Omega.HasKind.all (ih (depth + 1)))
 
-theorem first_kind (slots : List Ty) (_hSlots : FirstSlotFamily slots)
+/-- The target body uses slot indices only. Its kinding is independent of the source inputs. -/
+theorem first_kind_of_shape (slots : List Ty)
     (depth : Nat) (e : SlotExpr slots) :
     F1.HasKind (List.replicate depth (.star : Kind) ++ List.replicate slots.length .star)
       (e.first slots depth) .star := by
@@ -207,6 +208,11 @@ theorem first_kind (slots : List Ty) (_hSlots : FirstSlotFamily slots)
   | all b ih =>
       simpa [SlotExpr.first, Nat.add_comm, Nat.add_left_comm, Nat.add_assoc] using
         (F1.HasKind.all (ih (depth + 1)))
+
+theorem first_kind (slots : List Ty) (_hSlots : FirstSlotFamily slots)
+    (depth : Nat) (e : SlotExpr slots) :
+    F1.HasKind (List.replicate depth (.star : Kind) ++ List.replicate slots.length .star)
+      (e.first slots depth) .star := first_kind_of_shape slots depth e
 
 theorem omega_slotTyping {slots : List Ty} (hSlots : OmegaSlotFamily slots)
     {ctx : List (SlotExpr slots)} {m : Term} {a : SlotExpr slots}

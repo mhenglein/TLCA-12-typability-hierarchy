@@ -68,12 +68,15 @@ private theorem fill_vars {xs ys : List Ty} (f : Fin xs.length → Fin ys.length
 
 /-- Each old column may choose any new variable. Repetitions identify
 columns, permutations change their order, and unused new variables are allowed. -/
-theorem reindex (z : Spec) {ys : List Ty} (f : Fin z.inputs.length → Fin ys.length)
-    (h : F1.HasType d g m z.target) : F1.HasType d g m (lowScheme ys (relabel f z.body)) := by
+theorem reindex {xs ys : List Ty} (body : SlotExpr xs) (f : Fin xs.length → Fin ys.length)
+    (h : F1.HasType d g m (lowScheme xs body)) : F1.HasType d g m (lowScheme ys (relabel f body)) := by
   let n := ys.length
   let vals := List.ofFn (fun i => Ty.var (f i).val)
   have wk := lift_typing h n
-  rw [closed_renameDepth (Shared.closed_sub (z.target_kind (d := [])))] at wk
+  have closed : F1.HasKind [] (lowScheme xs body) .star := by
+    apply closeSlots_kind
+    simpa using first_kind_of_shape xs 0 body
+  rw [closed_renameDepth (Shared.closed_sub closed)] at wk
   have hv : ∀ a ∈ vals, F1.HasKind (List.replicate n .star ++ d) a .star := by
     intro a mem
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp mem
@@ -82,7 +85,7 @@ theorem reindex (z : Spec) {ys : List Ty} (f : Fin z.inputs.length → Fin ys.le
     simp [List.getElem?_append, hi]
   have used := closeSlots_inst wk vals (by simp [vals]) hv
   apply Producers.generalize_many
-  exact (fill_vars f z.body 0) ▸ (first_subst_fill_at z.body (prefixSub vals) 0) ▸ used
+  exact (fill_vars f body 0) ▸ (first_subst_fill_at body (prefixSub vals) 0) ▸ used
 
 /-- The converse of column identification fails even for an inhabited
 one-column type. Independent outputs would include a proof of False. -/
