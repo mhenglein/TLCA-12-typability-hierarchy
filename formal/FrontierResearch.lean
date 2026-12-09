@@ -28,6 +28,9 @@ import FrontierResearch.Lowering.UnaryProbe
 import FrontierResearch.Lowering.MonomorphicObservation
 import FrontierResearch.Lowering.ClosedObservationDecoder
 import FrontierResearch.Lowering.FiniteObservationDecoder
+import FrontierResearch.Lowering.PointwiseCalls
+import FrontierResearch.Lowering.PointwiseBoundary
+import FrontierResearch.Lowering.ObserverPairs
 
 /-!
 # TLCA Problem 12 formal lane

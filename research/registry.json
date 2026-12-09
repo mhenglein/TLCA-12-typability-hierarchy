@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Recover multi-column schemes at variable and computed high uses.",
+      "next_step": "Determine how all admissible tuples for several observed inputs can be carried by a first-order declaration.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -83,7 +83,10 @@
         "research/claims/C007.md",
         "research/claims/C012.md",
         "research/claims/C013.md",
-        "research/claims/C015.md"
+        "research/claims/C015.md",
+        "formal/FrontierResearch/Lowering/SingleObservation.lean",
+        "formal/FrontierResearch/Lowering/MonomorphicObserver.lean",
+        "formal/FrontierResearch/Lowering/ObserverPairs.lean"
       ],
       "reviews": []
     },
@@ -1274,14 +1277,18 @@
       "status": "open",
       "path": "research/questions/Q034.md",
       "owner": "",
-      "next_step": "Derive the shared interface from an arbitrary source function body and from all its callers.",
+      "next_step": "Handle bodies that choose their own observers and keep one declaration across every call.",
       "depends_on": [
         "Q026",
         "C034"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/GenericTraceBoundary.lean",
-        "formal/FrontierResearch/Lowering/GenericInterfaceSelectors.lean"
+        "formal/FrontierResearch/Lowering/GenericInterfaceSelectors.lean",
+        "formal/FrontierResearch/Lowering/PointwiseSource.lean",
+        "formal/FrontierResearch/Lowering/PointwiseCarrier.lean",
+        "formal/FrontierResearch/Lowering/PointwiseCalls.lean",
+        "formal/FrontierResearch/Lowering/PointwiseBoundary.lean"
       ],
       "reviews": []
     },
@@ -1291,7 +1298,7 @@
       "status": "established",
       "path": "research/claims/C035.md",
       "owner": "",
-      "next_step": "Infer declarations for arbitrary bodies that can return a differently grouped scheme or pass a computed argument onward.",
+      "next_step": "Use C039 for checked pointwise implementations and C040 to test the limits of the declaration.",
       "depends_on": [
         "Q034",
         "C030"
@@ -1414,6 +1421,192 @@
       "reviews": [
         "reviews/2026-12-09-generic-functions.md"
       ]
+    },
+    {
+      "id": "C039",
+      "title": "Inferring one shared declaration for pointwise functions",
+      "status": "established",
+      "path": "research/claims/C039.md",
+      "owner": "",
+      "next_step": "Allow a function to use its argument at several observations of its own choosing.",
+      "depends_on": [
+        "Q034",
+        "C035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PointwiseSource.lean",
+        "formal/FrontierResearch/Lowering/PointwiseCarrier.lean",
+        "formal/FrontierResearch/Lowering/PointwiseCalls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "Q038",
+      "title": "Can a shared selector declaration type self-application?",
+      "status": "resolved",
+      "path": "research/questions/Q038.md",
+      "owner": "",
+      "next_step": "Use the all-width counterexample when testing candidate declarations.",
+      "depends_on": [
+        "Q034",
+        "C035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/HeadNormalization.lean",
+        "formal/FrontierResearch/Lowering/PointwiseSelfApplication.lean",
+        "formal/FrontierResearch/Lowering/PointwiseBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "Self-application refutes the proposed declaration at every selector width",
+      "status": "established",
+      "path": "research/claims/C040.md",
+      "owner": "",
+      "next_step": "Test alternative declarations that preserve the ordinary typing of self-application.",
+      "depends_on": [
+        "Q038",
+        "C035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PointwiseSelfApplication.lean",
+        "formal/FrontierResearch/Lowering/PointwiseBoundary.lean",
+        "formal/FrontierResearch/Lowering/HeadNormalization.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "Q039",
+      "title": "Can one observed quantifier be replaced in both directions?",
+      "status": "resolved",
+      "path": "research/questions/Q039.md",
+      "owner": "",
+      "next_step": "Determine which dependencies between two observations can be preserved in both directions.",
+      "depends_on": [
+        "Q004",
+        "Q038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SingleObservation.lean",
+        "formal/FrontierResearch/Lowering/PointwiseBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "One observed quantifier can be exchanged in arbitrary source contexts",
+      "status": "established",
+      "path": "research/claims/C041.md",
+      "owner": "",
+      "next_step": "Identify the constraints that replace independent quantification for several observed inputs.",
+      "depends_on": [
+        "Q039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SingleObservation.lean",
+        "formal/FrontierResearch/Lowering/PointwiseBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "Q040",
+      "title": "Can one observer realize independent outputs on distinct monomorphic inputs?",
+      "status": "resolved",
+      "path": "research/questions/Q040.md",
+      "owner": "",
+      "next_step": "Determine the realizable output pairs for identity and diagonal inputs.",
+      "depends_on": [
+        "Q004",
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MonomorphicObserver.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "Outputs of one observer on closed monomorphic inputs obey both arrow erasures",
+      "status": "established",
+      "path": "research/claims/C042.md",
+      "owner": "",
+      "next_step": "Use C043 for the exact ordinary-output criterion on the identity and diagonal inputs.",
+      "depends_on": [
+        "Q040",
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MonomorphicObserver.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "Q041",
+      "title": "Which pairs of arrow types can one observer produce at the identity and diagonal inputs?",
+      "status": "resolved",
+      "path": "research/questions/Q041.md",
+      "owner": "",
+      "next_step": "Generalize the criterion to every nonempty finite monomorphic family in Q042.",
+      "depends_on": [
+        "Q004",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ObserverPairs.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "An executable grammar decides exactly which ordinary output pairs one observer realizes at I and D",
+      "status": "established",
+      "path": "research/claims/C043.md",
+      "owner": "",
+      "next_step": "Use this case to track which source demands must survive in a first-order function declaration.",
+      "depends_on": [
+        "Q041",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ObserverPairs.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-09-pointwise.md"
+      ]
+    },
+    {
+      "id": "Q042",
+      "title": "Which ordinary output tuples can one observer produce on any finite monomorphic family?",
+      "status": "open",
+      "path": "research/questions/Q042.md",
+      "owner": "",
+      "next_step": "Check both directions of the grammar on finite tuples and separate identity-only coordinates from growing coordinates.",
+      "depends_on": [
+        "Q004",
+        "C037",
+        "C043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ObserverPairs.lean"
+      ],
+      "reviews": []
     }
   ]
 }

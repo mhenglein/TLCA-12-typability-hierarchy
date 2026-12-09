@@ -158,7 +158,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C035: First-order projections realize exactly the consistent finite column groupings](../research/claims/C035.md) (established)
   - Owner: unassigned
-  - Next: Infer declarations for arbitrary bodies that can return a differently grouped scheme or pass a computed argument onward.
+  - Next: Use C039 for checked pointwise implementations and C040 to test the limits of the declaration.
 
 - [C036: The fresh-argument code is exact on closed unary constructors but has no uniform evaluator](../research/claims/C036.md) (established)
   - Owner: unassigned
@@ -171,6 +171,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C038: Uniform finite observation tables compute precisely the test points already present](../research/claims/C038.md) (established)
   - Owner: unassigned
   - Next: Use this obstruction to distinguish a missing point from a conflict among points already in a source proof.
+
+- [C039: Inferring one shared declaration for pointwise functions](../research/claims/C039.md) (established)
+  - Owner: unassigned
+  - Next: Allow a function to use its argument at several observations of its own choosing.
+
+- [C040: Self-application refutes the proposed declaration at every selector width](../research/claims/C040.md) (established)
+  - Owner: unassigned
+  - Next: Test alternative declarations that preserve the ordinary typing of self-application.
+
+- [C041: One observed quantifier can be exchanged in arbitrary source contexts](../research/claims/C041.md) (established)
+  - Owner: unassigned
+  - Next: Identify the constraints that replace independent quantification for several observed inputs.
+
+- [C042: Outputs of one observer on closed monomorphic inputs obey both arrow erasures](../research/claims/C042.md) (established)
+  - Owner: unassigned
+  - Next: Use C043 for the exact ordinary-output criterion on the identity and diagonal inputs.
+
+- [C043: An executable grammar decides exactly which ordinary output pairs one observer realizes at I and D](../research/claims/C043.md) (established)
+  - Owner: unassigned
+  - Next: Use this case to track which source demands must survive in a first-order function declaration.
 
 ## Experiments
 
@@ -188,7 +208,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Recover multi-column schemes at variable and computed high uses.
+  - Next: Determine how all admissible tuples for several observed inputs can be carried by a first-order declaration.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -308,7 +328,7 @@ No records yet.
 
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
-  - Next: Derive the shared interface from an arbitrary source function body and from all its callers.
+  - Next: Handle bodies that choose their own observers and keep one declaration across every call.
 
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
@@ -321,3 +341,23 @@ No records yet.
 - [Q037: Which additional observations can a closed function recover from a fixed finite tuple?](../research/questions/Q037.md) (resolved)
   - Owner: unassigned
   - Next: Read demands from the source before committing to a finite family of points.
+
+- [Q038: Can a shared selector declaration type self-application?](../research/questions/Q038.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the all-width counterexample when testing candidate declarations.
+
+- [Q039: Can one observed quantifier be replaced in both directions?](../research/questions/Q039.md) (resolved)
+  - Owner: unassigned
+  - Next: Determine which dependencies between two observations can be preserved in both directions.
+
+- [Q040: Can one observer realize independent outputs on distinct monomorphic inputs?](../research/questions/Q040.md) (resolved)
+  - Owner: unassigned
+  - Next: Determine the realizable output pairs for identity and diagonal inputs.
+
+- [Q041: Which pairs of arrow types can one observer produce at the identity and diagonal inputs?](../research/questions/Q041.md) (resolved)
+  - Owner: unassigned
+  - Next: Generalize the criterion to every nonempty finite monomorphic family in Q042.
+
+- [Q042: Which ordinary output tuples can one observer produce on any finite monomorphic family?](../research/questions/Q042.md) (open)
+  - Owner: unassigned
+  - Next: Check both directions of the grammar on finite tuples and separate identity-only coordinates from growing coordinates.

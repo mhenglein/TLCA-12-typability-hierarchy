@@ -106,3 +106,9 @@ The proper code ∀X.G X detects exactly β-conversion of closed unary construct
 On closed monomorphic constructors a single observation at U preserves and reflects β-conversion. The normal arrow tree can be read back from the observation. [Arrow-tree recognition and conversion](FrontierResearch/Lowering/MonomorphicObservation.lean)
 
 For the alternative observation G A, the one-place and finite-place theorems identify exactly when a closed type function can recover G B. Every finite list misses a type inhabited by the identity. [`ClosedObservationDecoder.two_tests_iff`](FrontierResearch/Lowering/ClosedObservationDecoder.lean) · [`FiniteObservationDecoder.all_closed_iff` and `fresh_inhabited_test`](FrontierResearch/Lowering/FiniteObservationDecoder.lean)
+
+The joint source reader characterizes recognizable input and output patterns; the application construction checks an actual function implementation and two uses of its result. [Source reader](FrontierResearch/Lowering/PointwiseSource.lean) · [Calls and examples](FrontierResearch/Lowering/PointwiseCalls.lean)
+
+The all-width selector obstruction for δ combines a source derivation and alternative F₁ typing with a proof that Ω cannot finish on the weak-head machine. [Both implementations](FrontierResearch/Lowering/PointwiseSelfApplication.lean) · [Machine and typing soundness](FrontierResearch/Lowering/HeadNormalization.lean) · [Combined boundary](FrontierResearch/Lowering/PointwiseBoundary.lean)
+
+One shared observation can be exchanged for an ordinary quantifier both at the result and inside an assumption in an arbitrary Fω proof. With several closed monomorphic inputs, their output types satisfy a common arrow-erasure invariant. [Exchange theorems](FrontierResearch/Lowering/SingleObservation.lean) · [Observer compatibility](FrontierResearch/Lowering/MonomorphicObserver.lean) · [Complete decision procedure for I and D at ordinary outputs](FrontierResearch/Lowering/ObserverPairs.lean)

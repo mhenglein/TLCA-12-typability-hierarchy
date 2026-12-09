@@ -19,6 +19,7 @@ For proof work, start with the [literature guide](literature.md). Its sections m
 | Q010 | [Pinned #5 Lean artifact](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/512e7fe7ff105e71fcb361ee328d7f988ece6deb/formal/Problem5/Work/Q010.lean) | Commit-pinned positive control. Q010 checks the numeral-family derivation for `(m-bar n-bar) K` for all natural `m,n`; its displayed Fomega proof uses constructor kinds `star` and `star -> star`. It does not prove TLCA12. |
 | SW12 | [Srivathsan and Walukiewicz on finite completeness](https://www.labri.fr/perso/igw/Papers/igw-statman.pdf) | Sections 2 and 4 use βη-equivalence and finite models. [Comparison with the unary code test](../research/claims/C036.md). |
 | MAL93 | [Małecki, restricted System F](https://www.persee.fr/doc/cras_0764-4442_1993_num_316_11_57180) | Page 1111 gives the grammar for F′. The paper addresses second-order typability. |
+| KRI07 | [Krivine, A call-by-name lambda-calculus machine](https://www.irif.fr/~krivine/articles/lazymach.pdf) | The introduction and machine rules give the operational background for the F₁ weak-head check. |
 
 ## Historical correspondence inspected
 
