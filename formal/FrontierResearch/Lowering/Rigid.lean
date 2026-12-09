@@ -129,7 +129,7 @@ private theorem Env.shift (env : Env d g G) :
         (a.subst (plug d.length)).rename Nat.succ := by rw [tySR, tyRS]; rfl
     exact .cons ⟨kind_shift rp.1, e ▸ ConversionNormal.convRename rp.2 Nat.succ⟩ ih
 
-private theorem raw_sub {a b : Ty} (h : Conv a b) (s : Nat → Ty) :
+theorem raw_sub {a b : Ty} (h : Conv a b) (s : Nat → Ty) :
     Conv (a.subst s) (b.subst s) := by
   obtain ⟨w, haw, hbw⟩ := convJoin h
   have each {t u : Ty} (h : Star t u) : Star (t.subst s) (u.subst s) := by

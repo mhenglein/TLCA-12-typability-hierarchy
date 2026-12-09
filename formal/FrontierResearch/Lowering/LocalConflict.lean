@@ -41,7 +41,7 @@ private theorem projected_body :
   rw [project_arr (obsk 0) (HasKind.arr (obsk 1) (obsk 0)), project_arr (obsk 1) (obsk 0), project_head (GrowingObservations.input_kind 0),
     project_head (GrowingObservations.input_kind 1)]
 
-private theorem projected_result : project (kind_inst body_kind inspect_kind) = result := by
+theorem projected_result : project (kind_inst body_kind inspect_kind) = result := by
   rw [project_conv _ (F1.Embedding.hasKind_embed result_kind) inspect_outputs, project_first result_kind,
     key_of_normal _ result_normal .refl]
 
