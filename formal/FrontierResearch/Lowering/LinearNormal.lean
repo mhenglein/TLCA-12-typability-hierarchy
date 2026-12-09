@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.LinearExpansion
 import FrontierResearch.Lowering.RelevantSupport
 import FrontierResearch.Lowering.NormalProducer
 
@@ -133,5 +134,71 @@ theorem capture_control :
     Subject.Step (.app (.lam (.lam (.app (.var 1) (.var 0)))) (.var 0))
       (.lam (.app (.var 1) (.var 0))) := by
   exact ⟨by simp [Linear, occurrences], .beta _ _⟩
+
+/-- A beta step on a linearly bound input must contract a once-used parameter,
+including when the redex sits beneath other term constructors. -/
+private theorem once_step (h : Linear m) (e : Subject.Step m n) : LinearExpansion.LinearStep m n := by
+  induction e with
+  | beta b u => exact .beta b u h.1.1
+  | lam e ih => exact .lam (ih h.2)
+  | left e ih => exact .left (ih h.1)
+  | right e ih => exact .right (ih h.2)
+
+/-- All contractions on a path from this syntax are single-use. -/
+theorem once_path (h : Linear m) (es : Subject.Steps m n) : LinearExpansion.LinearSteps m n := by
+  induction es with
+  | refl m => exact .refl _
+  | cons e _ ih => exact .cons (once_step h e) (ih (step e h).1)
+
+/-- At any ordinary result in a fixed context of ordinary, well-kinded
+declarations, full Fω gives the original linearly bound program a simple typing. -/
+theorem ordinary (h : Linear m) (og : NormalSpine.OrdinaryCtx g)
+    (kg : NormalSpine.ProperCtx d g) (src : HasType d g m a)
+    (oa : ObserverPairs.Ordinary a) : NormalProducer.Simple d g m a := by
+  obtain ⟨n, path, norm⟩ := normalize m h
+  have typed := SpliceOmega.typing_steps src kg path
+  have target := NormalProducer.ordinary norm og kg typed oa
+  exact LinearExpansion.simple_linear_steps target (once_path h path)
+
+/-- This decides the exact selected-argument requirement whenever each lambda
+in that computation uses its own parameter exactly once. -/
+theorem selected (h : Linear m) (src : HasType Splice.D Splice.G m Splice.X) :
+    NormalProducer.Simple Splice.D Splice.G m Splice.X := by
+  apply ordinary h _ _ src .var
+  · intro a mem
+    simp only [Splice.G, List.mem_cons, List.not_mem_nil, or_false] at mem
+    rcases mem with rfl | rfl <;> exact .var
+  · intro a mem
+    simp only [Splice.G, List.mem_cons, List.not_mem_nil, or_false] at mem
+    rcases mem with rfl | rfl <;> exact .var rfl
+
+/-- The discarded term may be any normal term, and the trailing arguments
+may be compound. Only the selected computation has the linear restriction. -/
+theorem operator (sc : Splice.Scoped s t vs) (nt : redexes t = 0)
+    (lin : Linear (Splice.apps s vs))
+    (src : HasType [] [] (Splice.operator s t vs) (.arr ObserverVariable.W ObserverVariable.W)) :
+    F1.HasType [] [] (Splice.operator s t vs) (.arr ObserverVariable.W ObserverVariable.W) := by
+  exact (SelectedBranch.lower_iff sc nt src).mpr (selected lin ((SpliceOmega.omega_iff sc).mp src).1).first
+
+/-- A closed functional operand is passed at type A→A, with a free occurrence
+of x in the recipient. This produces the original closed judgment at W→W. -/
+theorem compound_operator :
+    F1.HasType [] [] (Splice.operator (.lam (.app (.var 0) (.var 2))) (.var 0) [Term.identity])
+      (.arr ObserverVariable.W ObserverVariable.W) := by
+  have kx : HasKind Splice.D Splice.X .star := .var rfl
+  have id : HasType Splice.D Splice.G Term.identity (.arr Splice.X Splice.X) :=
+    .lam kx (.var rfl kx)
+  have selectedSource : HasType Splice.D Splice.G
+      (.app (.lam (.app (.var 0) (.var 2))) Term.identity) Splice.X :=
+    .app (.lam (.arr kx kx) (.app (.var rfl (.arr kx kx)) (.var rfl kx))) id
+  have sc : Splice.Scoped (.lam (.app (.var 0) (.var 2))) (.var 0) [Term.identity] := by
+    refine ⟨by decide, by decide, ?_⟩
+    intro v hv
+    obtain rfl := List.mem_singleton.mp hv
+    decide
+  apply operator sc rfl
+  · change Linear (.app (.lam (.app (.var 0) (.var 2))) Term.identity)
+    simp [Linear, occurrences, Term.identity]
+  · exact (SpliceOmega.omega_iff sc).mpr ⟨selectedSource, ⟨Splice.Y, .var rfl (.var rfl)⟩⟩
 
 end FrontierResearch.Lowering.LinearNormal
