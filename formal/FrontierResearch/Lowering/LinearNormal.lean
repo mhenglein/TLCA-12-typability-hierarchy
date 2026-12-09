@@ -28,7 +28,7 @@ private theorem linear_rename (m : Term) (h : Linear m) (r : Nat → Nat) :
   | app f u hf hu => exact ⟨hf h.1 _, hu h.2 _⟩
   | lam b ih => exact ⟨(occurrences_upRen b r).trans h.1, ih h.2 _⟩
 
-private theorem linear_subst (m : Term) (h : Linear m) (s : Nat → Term)
+theorem linear_subst (m : Term) (h : Linear m) (s : Nat → Term)
     (hs : ∀ i, Linear (s i)) : Linear (Subject.subst s m) := by
   induction m generalizing s with
   | var i => exact hs i

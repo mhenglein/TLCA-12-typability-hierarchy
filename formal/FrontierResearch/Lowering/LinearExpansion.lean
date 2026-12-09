@@ -211,7 +211,7 @@ private theorem simple_insert {m : Term} (h : Simple d g
       exact .app (ihf (k := k) (g := g) (t := _) hf nof bound)
         (ihu (k := k) (g := g) (t := _) hu nou bound)
 
-private theorem simple_unrename (m : Term) {r : Nat → Nat} {g ctx : List Ty}
+theorem simple_unrename (m : Term) {r : Nat → Nat} {g ctx : List Ty}
     (same : ∀ i, ctx[i]? = g[r i]?)
     (h : Simple d g (Subject.rename r m) t) : Simple d ctx m t := by
   induction m generalizing r g ctx t with
