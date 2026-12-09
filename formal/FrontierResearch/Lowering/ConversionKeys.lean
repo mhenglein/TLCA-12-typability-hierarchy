@@ -43,6 +43,12 @@ def passes : Nat → Ty → Ty
   | 0, t => t
   | n+1, t => develop (passes n t)
 
+/-- Every finite prefix of the deterministic normalization procedure preserves conversion. -/
+theorem passes_conv (n : Nat) (t : Ty) : Conv t (passes n t) := by
+  induction n with
+  | zero => exact .refl
+  | succ n ih => exact ih.trans (parToConv (triangle (parRefl _)))
+
 private theorem cofinal {t u : Ty} (steps : Star t u) :
     ∃ n, Star u (passes n t) := by
   induction steps with
