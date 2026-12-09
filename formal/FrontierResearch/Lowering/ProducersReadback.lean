@@ -122,6 +122,18 @@ def recover (w : List Binder) (ht : HasKind (kinds .source w) t .star) :
   let key := ConversionKeys.key ht
   (describe w key.val).map (fun a => ⟨a.val, key.property.2.trans a.property⟩)
 
+/-- Convertible source types give exactly the same optional code in one
+world. This includes agreement on failure and on every binder's slot order. -/
+theorem recover_conv (w : List Binder)
+    (ha : HasKind (kinds .source w) a .star) (hb : HasKind (kinds .source w) b .star)
+    (eq : Conv a b) :
+    (recover w ha).map Subtype.val = (recover w hb).map Subtype.val := by
+  let readCode := fun nf : Ty => (describe w nf).map Subtype.val
+  have at_key {t} (h : HasKind (kinds .source w) t .star) :
+      (recover w h).map Subtype.val = readCode (ConversionKeys.key h).val := by
+    simp [recover, readCode, Option.map_map, Function.comp_def]
+  exact (at_key ha).trans ((congrArg readCode ((ConversionKeys.key_eq_iff ha hb).mpr eq)).trans (at_key hb).symm)
+
 private def readTarget (w : List Binder) (nf : Ty) : Option Ty :=
   (describe w nf).map (fun a => a.val.realize .target)
 
