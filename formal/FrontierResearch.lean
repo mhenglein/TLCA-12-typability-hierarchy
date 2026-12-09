@@ -1,4 +1,5 @@
-import FrontierResearch.Lowering.FiniteProducer
+import FrontierResearch.Lowering.NormalProducer
+import FrontierResearch.Lowering.FixedOperator
 import FrontierResearch.Problem5.F1
 import FrontierResearch.Problem5.F1.Q010
 import FrontierResearch.Problem5.F1.Embedding

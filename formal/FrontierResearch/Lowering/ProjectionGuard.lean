@@ -158,16 +158,16 @@ private theorem remove_projection (m : Term) (r : Nat) (ren out : Nat → Nat)
         (Steps.refl (Term.var (out i)))
   | lam b ih =>
       apply Steps.under_lam
-      simp only [guard, Subject.subst]
+      simp only [Subject.subst]
       have hshift : Subject.lift s (r + 1) = K := by
-        simpa [Subject.lift, hr, Subject.rename, Term.kestrel, upRen]
+        simp [Subject.lift, hr, Subject.rename, Term.kestrel, upRen]
       rw [hshift]
       have inner := projection_lambda
         (Subject.subst (Subject.lift s) (guard (r + 1) (upRen ren) b))
         (.var 0)
       exact inner.trans (ih (r := r + 1) (ren := upRen ren) (out := upRen out)
         (s := Subject.lift s) (by
-          simpa [Subject.lift, hr, Subject.rename, Term.kestrel, upRen]) (by
+          simp [Subject.lift, hr, Subject.rename, Term.kestrel, upRen]) (by
           intro i
           cases i with
           | zero => rfl
