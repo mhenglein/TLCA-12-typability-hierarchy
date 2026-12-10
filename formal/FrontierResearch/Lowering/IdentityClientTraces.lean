@@ -42,8 +42,7 @@ theorem demands {v : Trace d g m t} (cover : Covered i v requests)
   | use tr kt =>
     intro r hr
     obtain rfl := List.mem_singleton.mp hr
-    have lookup := SharedLookup.applyUse (LookupNormalForm.of_hasType tr.typing rfl slot)
-      (HasType.var (i := 0) (g := [a]) rfl (ProducersSyntax.omega_closed ka))
+    have lookup := (SharedLookup.slot_iff (ProducersSyntax.omega_closed ka) slot).mp tr.typing
     exact ⟨BinderMaps.quant_kind ctx (by simpa using kt), close_over ka lookup⟩
   | var => simp
   | lam _ _ _ ih => exact ih ctx slot
