@@ -330,7 +330,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C078: One projected or exchanged declaration types the supplier and all eligible first-order demands](../research/claims/C078.md) (established)
   - Owner: unassigned
-  - Next: Settle two incomparable demands from one common identity declaration with distinct observations.
+  - Next: Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.
+
+- [C079: One independent first-order declaration serves every client at finitely many distinct monomorphic observations](../research/claims/C079.md) (established)
+  - Owner: unassigned
+  - Next: Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.
 
 ## Experiments
 
@@ -468,7 +472,7 @@ No records yet.
 
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
-  - Next: Q075 isolates two exact demands from a common identity declaration. C078 covers one observed input. Settle the case of distinct observations with incomparable demands.
+  - Next: Q075 isolates two exact demands from a common identity declaration. C079 covers finite closed monomorphic observations. Investigate binder-dependent inputs.
 
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
@@ -632,4 +636,4 @@ No records yet.
 
 - [Q075: Do two first-order clients of one identity supplier always have a common first-order declaration?](../research/questions/Q075.md) (open)
   - Owner: unassigned
-  - Next: Settle two incomparable demands from one common identity declaration with distinct observations.
+  - Next: Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.

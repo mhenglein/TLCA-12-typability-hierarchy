@@ -1282,7 +1282,7 @@
       "status": "open",
       "path": "research/questions/Q034.md",
       "owner": "",
-      "next_step": "Q075 isolates two exact demands from a common identity declaration. C078 covers one observed input. Settle the case of distinct observations with incomparable demands.",
+      "next_step": "Q075 isolates two exact demands from a common identity declaration. C079 covers finite closed monomorphic observations. Investigate binder-dependent inputs.",
       "depends_on": [
         "Q026",
         "C034"
@@ -2944,7 +2944,7 @@
       "status": "open",
       "path": "research/questions/Q075.md",
       "owner": "",
-      "next_step": "Settle two incomparable demands from one common identity declaration with distinct observations.",
+      "next_step": "Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.",
       "depends_on": [
         "C075",
         "C076",
@@ -2965,7 +2965,7 @@
       "status": "established",
       "path": "research/claims/C078.md",
       "owner": "",
-      "next_step": "Settle two incomparable demands from one common identity declaration with distinct observations.",
+      "next_step": "Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.",
       "depends_on": [
         "Q075",
         "C075",
@@ -2973,6 +2973,29 @@
         "C041"
       ],
       "evidence": [
+        "formal/FrontierResearch/Lowering/SharedLookup.lean",
+        "formal/FrontierResearch/Lowering/SharedLookupExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-exact-lookup.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "One independent first-order declaration serves every client at finitely many distinct monomorphic observations",
+      "status": "established",
+      "path": "research/claims/C079.md",
+      "owner": "",
+      "next_step": "Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.",
+      "depends_on": [
+        "Q075",
+        "C050",
+        "C052",
+        "C065",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SchemeObservation.lean",
         "formal/FrontierResearch/Lowering/SharedLookup.lean",
         "formal/FrontierResearch/Lowering/SharedLookupExamples.lean"
       ],

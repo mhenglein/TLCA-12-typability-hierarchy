@@ -6230,6 +6230,26 @@
       "name": "FrontierResearch.Lowering.PrefixObstruction.low_then_high_prefix_obstruction",
       "module": "FrontierResearch.Lowering.PrefixObstruction",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SchemeObservation.specialize_in",
+      "module": "FrontierResearch.Lowering.SchemeObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SharedLookup.finite_clients",
+      "module": "FrontierResearch.Lowering.SharedLookup",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SharedLookup.finite_normal",
+      "module": "FrontierResearch.Lowering.SharedLookup",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SharedLookupExamples.two_observation_client",
+      "module": "FrontierResearch.Lowering.SharedLookupExamples",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

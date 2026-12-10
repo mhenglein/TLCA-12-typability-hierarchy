@@ -4,7 +4,7 @@
 
 For any variable with a first-order declaration, Fω and F₁ agree on every exact first-order result. The same holds for the identity and closed application trees of identities. [Exact endpoint theorems](research/claims/C075.md) · [Proof handoff](notes/2026-12-10-exact-lookup.md) · [1993 source audit](sources/ghr93.md)
 
-For a local identity supplier whose higher-order constructor is observed at one input, one first-order declaration now serves every first-order client. Two checked clients are incomparable: neither requested type can supply the other, even in Fω. [Shared-declaration proof and example](research/claims/C078.md) · [Open two-client problem](research/questions/Q075.md)
+A supplier can also change its declaration once for every first-order client. This works for the identity at one observed input, even with two incomparable client types. It also works for any closed β-normal supplier at finitely many distinct closed monomorphic unary inputs in an arrow-and-variable template. One checked client observes both α and α→α and keeps its exact result in F₁. [One-input proof](research/claims/C078.md) · [Finite-input proof and example](research/claims/C079.md) · [Open two-client problem](research/questions/Q075.md)
 
 If collapse fails, a smallest counterexample has no redex using its parameter once and no erasing redex with a closed operand. Yet a single closed redex with two uses, `(λz.((z z) p) K) I`, already tests the full question as p varies. I is the identity and K is the first projection. With zero uses of z and a normal body b, every (λz.b) I is F₁-typable. [Why reductions preserve the typing](research/claims/C070.md) · [Smallest-counterexample theorem](research/claims/C072.md) · [Sharp boundary](research/claims/C073.md)
 

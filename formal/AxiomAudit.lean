@@ -1247,3 +1247,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.PrefixObstruction.uniform_iff
 #print axioms FrontierResearch.Lowering.PrefixObstruction.high_prefix_obstruction
 #print axioms FrontierResearch.Lowering.PrefixObstruction.low_then_high_prefix_obstruction
+#print axioms FrontierResearch.Lowering.SchemeObservation.specialize_in
+#print axioms FrontierResearch.Lowering.SharedLookup.finite_clients
+#print axioms FrontierResearch.Lowering.SharedLookup.finite_normal
+#print axioms FrontierResearch.Lowering.SharedLookupExamples.two_observation_client
