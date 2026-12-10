@@ -233,7 +233,7 @@ private theorem closedTreeTrace_ok (d : List Kind) (out : List Ty)
     apply Bool.and_eq_true_iff.mpr
     exact ⟨Bool.and_eq_true_iff.mpr ⟨ihFn, rfl⟩, ihArg⟩
 
-private def closedTreeF1 : (tree : ClosedTree) → F1.HasType [] [] tree.term U
+private theorem closedTreeF1 : (tree : ClosedTree) → F1.HasType [] [] tree.term U
   | .identity => F1.polymorphicIdentity
   | .app fn arg =>
       .app (.inst (closedTreeF1 fn) (unit_kind_f1 [])) (closedTreeF1 arg)
