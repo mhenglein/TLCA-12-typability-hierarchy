@@ -21,4 +21,6 @@ A separate reader rebuilt [237ec6b](https://github.com/mhenglein/TLCA-12-typabil
 
 Use the pinned Lean 4.33.1 toolchain. From a clean checkout run `python3.12 scripts/reproduce.py --formal --output /tmp/tlca12-finite-identity` with a fresh output directory. The receipt identifies the revision. The formal checker builds the full library, verifies the axiom set for every audited declaration and invokes `leanchecker`. The main finite theorem and whole-program theorem use only `propext`, `Classical.choice` and `Quot.sound`. [Audit manifest](../formal/audit.json) · [Formal checker](../scripts/check_formal.py)
 
+A full clean-clone reproduction at [709fead](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/709feadf6336a5285c37ffe71bae2b8c9074e974) passed all 36 repository tests. The local kernel replay passed for 1,463 audited declarations. The experiment registry scheduled zero bounded experiments. The evidence for C088–C092 is the Lean proof and the checks above.
+
 Arbitrary shared suppliers and higher-order interfaces outside the marked lookup remain open. The printed occurrence predicate from the 1993 paper also remains unverified. [Next supplier](../research/questions/Q086.md) · [Shared functions](../research/questions/Q034.md) · [Historical evidence](../sources/ghr93.md)
