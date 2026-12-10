@@ -293,7 +293,8 @@ private theorem quantify_kind_f1 {qs : List Kind} {d : List Kind} {t : Ty}
         exact first k (by simp [hk])
       · exact .all ht
 
-private theorem generalize_prefix_omega {qs : List Kind} {d : List Kind}
+/-- Close a prefix of fresh type variables over the correspondingly weakened assumptions. -/
+theorem generalize_prefix_omega {qs : List Kind} {d : List Kind}
     {g : List Ty} {m : Term} {b : Ty}
     (h : HasType (qs ++ d) (g.map (renameDepth qs.length)) m b) :
     HasType d g m (quantify qs b) := by

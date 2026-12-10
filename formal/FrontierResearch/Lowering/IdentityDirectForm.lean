@@ -49,4 +49,26 @@ theorem from_identity (src : HasType [] [] Term.identity a) :
       exact quantify_conv outer (.arr .refl (quantify_conv rs matchResult.sym))
   · exact (stop q u .refl).elim
 
+/-- Conversely, the argument variable can be instantiated at the recorded
+inputs after the result variables are opened. Closing both prefixes gives
+an actual typing of the same raw identity. -/
+theorem build (kb : HasKind (as ++ d) b .star) (args : Arguments (rs ++ d) as vs) :
+    HasType d [] Term.identity (resultBody as rs b vs) := by
+  apply HasType.lam (quant_omega kb)
+  apply IdentityDomain.generalize_prefix_omega
+  change HasType (rs ++ d) [renameDepth rs.length (quantify as b)] (.var 0) _
+  rw [shifted_quantify]
+  exact args.apply (.var rfl (quant_omega (shiftPast_omega kb)))
+
+/-- Exact characterization of all closed Fω types inhabited by λx.x. -/
+theorem declaration_iff (ka : HasKind [] a .star) :
+    HasType [] [] Term.identity a ↔
+    ∃ outer as rs b vs, HasKind (as ++ outer) b .star ∧
+      Arguments (rs ++ outer) as vs ∧ Conv a (quantify outer (resultBody as rs b vs)) := by
+  refine ⟨from_identity, ?_⟩
+  rintro ⟨outer,as,rs,b,vs,kb,args,cv⟩
+  apply HasType.conv _ cv.sym ka
+  apply IdentityDomain.generalize_prefix_omega (d := []) (g := [])
+  simpa using build kb args
+
 end FrontierResearch.Lowering.IdentityDirectForm
