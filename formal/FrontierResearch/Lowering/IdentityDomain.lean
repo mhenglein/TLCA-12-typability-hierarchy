@@ -345,7 +345,7 @@ theorem padded_identity {qs : List Kind}
   exact (IdentityLookup.identity_iff (ctx := (show F1.FirstContext [] from trivial))
     (well := by simp) (padded_kind first)).mp source
 
-private theorem quantify_subst {qs : List Kind} {t : Ty} {s : Nat → Ty} :
+theorem quantify_subst {qs : List Kind} {t : Ty} {s : Nat → Ty} :
     (quantify qs t).subst s = quantify qs (t.subst (liftSubN qs.length s)) := by
   induction qs generalizing t s with
   | nil => rfl

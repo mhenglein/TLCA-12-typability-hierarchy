@@ -34,7 +34,7 @@ private theorem closed_shift (hp : HasKind [] p .star) : p.rename Nat.succ = p :
   exact Shared.closed_omega_sub hp _
 
 /-- The open proof uses the same closed assumption at every prefix depth. -/
-private theorem close_over (hp : HasKind [] p .star)
+theorem close_over (hp : HasKind [] p .star)
     (h : HasType ks [p] m b) : HasType [] [p] m (quantify ks b) := by
   induction ks generalizing b with
   | nil => exact h
