@@ -157,7 +157,8 @@ private theorem compose_sub (w h : Ty) :
     | zero => exact StateTransition.drop_rename w h
     | succ i => rfl
 
-private theorem arrow_parts_f1 {d : List Kind} {a b c : Ty}
+/-- An unrestricted arrow convertible to a proper F₁ endpoint has two first-order components. -/
+theorem arrow_parts_f1 {d : List Kind} {a b c : Ty}
     (hc : F1.HasKind d c .star) (cv : Conv (.arr a b) c) :
     ∃ x y, F1.HasKind d x .star ∧ F1.HasKind d y .star ∧
       Conv a x ∧ Conv b y := by

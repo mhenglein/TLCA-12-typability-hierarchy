@@ -19,7 +19,8 @@ structure Row (as rs : List Kind) (t : Ty) where
   inputKinds : FirstArguments (rs ++ context) as inputs
   endpoint : Conv (quantify context (resultBody as rs body inputs)) t
 
-private theorem outer_valid (args : Arguments d ks xs) :
+/-- Actual arguments to an outer prefix give a substitution for all its variables. -/
+theorem outer_valid (args : Arguments d ks xs) :
     LocalSubstitution.Valid ks d (prefixSub xs) := by
   intro i k h
   apply SimultaneousInputs.valid args
