@@ -32,7 +32,7 @@ theorem first_valid (args : FirstArguments d ks xs) (h : (ks ++ d)[i]? = some k)
     | zero => cases h; exact kx
     | succ i => exact ih h hk
 
-private theorem project_args (args : Arguments d ks xs)
+theorem project_args (args : Arguments d ks xs)
     (low : F1.FirstContext ks) (ctx : F1.FirstContext d) :
     ∃ vs, FirstArguments d ks vs ∧
       ∀ {b}, (hb : HasKind (ks ++ d) b .star) →
