@@ -84,6 +84,15 @@ private theorem well_shift (q : Kind) (well : WellFormed d g) :
   exact ProducersSyntax.omega_rename (well u source)
     (fun {_ _} look => look)
 
+/-- Invert an identity at an arrow and move its variable typing to the exact
+domain and result. The two endpoints may be unrestricted Fω types. -/
+theorem body_lookup (source : Omega.HasType d g Term.identity (.arr a b))
+    (well : ∀ t ∈ g, Omega.HasKind d t .star)
+    (ka : Omega.HasKind d a .star) (kb : Omega.HasKind d b .star) :
+    Omega.HasType d (a :: g) (.var 0) b := by
+  obtain ⟨x,y,body,cx,cy⟩ := NormalInversion.arrow_lambda source
+  exact .conv (transport body (align_head cx) (well_head ka well)) cy kb
+
 private theorem identity_normal (ctx : F1.FirstContext d) (well : WellFormed d g)
     {t : Ty} (kt : F1.HasKind d t .star)
     (hn : ConversionNormal.BetaNormal t)
@@ -96,12 +105,9 @@ private theorem identity_normal (ctx : F1.FirstContext d) (well : WellFormed d g
   | arr hna hnb =>
     cases kt with
     | arr ka kb =>
-      obtain ⟨x, y, body, cx, cy⟩ := NormalInversion.arrow_lambda source
-      have moved := transport body (align_head cx)
-        (well_head (F1.Embedding.hasKind_embed ka) well)
-      have bodyAt := Omega.HasType.conv moved cy
+      have bodyAt := body_lookup source well (F1.Embedding.hasKind_embed ka)
         (F1.Embedding.hasKind_embed kb)
-      have bodyF := ExactLookup.variable_iff ctx (by rfl) ka kb |>.mp bodyAt
+      have bodyF := (ExactLookup.variable_iff ctx rfl ka kb).mp bodyAt
       exact .lam ka bodyF
   | @all b k hnb ih =>
     cases kt with

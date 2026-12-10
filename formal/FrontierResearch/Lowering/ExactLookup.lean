@@ -123,7 +123,7 @@ private theorem Progress.convert (p : Progress d g m u) (cv : Conv u t) : Progre
   · exact .inl bot
   · exact .inr ⟨ks,b,xs,fk,kb,nb,args,bv.trans cv,rest⟩
 
-private theorem context_cut (ctx : F1.FirstContext d) : d.map LocalProjection.cut = d := by
+theorem context_cut (ctx : F1.FirstContext d) : d.map LocalProjection.cut = d := by
   induction d with
   | nil => rfl
   | cons k d ih =>
@@ -155,15 +155,15 @@ private theorem first_env (wf : SubjectPreservation.WellFormed d g) :
         obtain ⟨y,orig,eq⟩ := slots look
         exact ⟨y,orig,eq⟩
 
-/-- Ordinary replay preserves the complete judgment when its external context
-and result already belong to F₁. Intermediate proof types remain unrestricted. -/
-theorem Ordinary.exact_typing (h : Ordinary d g m t) (ctx : F1.FirstContext d)
-    (wf : SubjectPreservation.WellFormed d g) (kt : F1.HasKind d t .star) :
-    F1.HasType d g m t := by
+/-- A first-order external context can keep all its declarations while an
+arbitrary proper result is projected into F₁. -/
+theorem Ordinary.project_typing (h : Ordinary d g m t) (ctx : F1.FirstContext d)
+    (wf : SubjectPreservation.WellFormed d g) (kt : HasKind d t .star) :
+    F1.HasType d g m (LocalProjection.project kt) := by
   obtain ⟨v, ok⟩ := h
   obtain ⟨e,env,ew,slots⟩ := first_env wf
   have low := LocalTrace.lower v (LocalClasses.covered_accepts v (firstOnly_covered v ok)) env
-  rw [context_cut ctx, LocalClasses.project_first kt] at low
+  rw [context_cut ctx] at low
   have subs : SubjectPreservation.TypedSub d e g (fun i => Term.var (id i)) := by
     intro i x look
     obtain ⟨y,orig,cv⟩ := slots look
@@ -171,7 +171,16 @@ theorem Ordinary.exact_typing (h : Ordinary d g m t) (ctx : F1.FirstContext d)
     exact .conv (.var orig ky) cv kx
   have restored := SubjectPreservation.typing_subst low ew subs
   rw [VariableSpine.subst_vars, Subject.rename_id] at restored
-  exact .conv restored (ConversionReflection.key_in_f1 kt).sym kt
+  exact restored
+
+/-- Ordinary replay preserves the complete judgment when its external context
+and result already belong to F₁. Intermediate proof types remain unrestricted. -/
+theorem Ordinary.exact_typing (h : Ordinary d g m t) (ctx : F1.FirstContext d)
+    (wf : SubjectPreservation.WellFormed d g) (kt : F1.HasKind d t .star) :
+    F1.HasType d g m t := by
+  have low := h.project_typing ctx wf (F1.Embedding.hasKind_embed kt)
+  rw [LocalClasses.project_first kt] at low
+  exact .conv low (ConversionReflection.key_in_f1 kt).sym kt
 
 private theorem exact_slot (ctx : F1.FirstContext d)
     (ka : F1.HasKind d a .star) (kt : F1.HasKind d t .star) (slot : g[i]? = some a)
