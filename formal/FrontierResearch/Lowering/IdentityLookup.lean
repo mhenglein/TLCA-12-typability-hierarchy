@@ -139,21 +139,18 @@ theorem identity_iff (ctx : F1.FirstContext d)
 /-! C071 supplies the reduction equivalence for every finite application tree
 whose leaves are identities.  Combining it with the bare-identity theorem
 extends exact retyping from one identity to the whole unbounded tree family. -/
+theorem closed_tree_iff_in (tree : ComputedInstances.ClosedTree)
+    (ctx : F1.FirstContext d) (wf : SubjectPreservation.WellFormed d g)
+    (kt : F1.HasKind d t .star) :
+    Omega.HasType d g tree.term t ↔ F1.HasType d g tree.term t := by
+  have well : WellFormed d g := fun a ha => F1.Embedding.hasKind_embed (wf a ha)
+  exact (ComputedInstances.closedTree_iff_identity_omega_in tree well t).trans
+    ((identity_iff ctx well kt).trans (ComputedInstances.closedTree_iff_identity_f1_in tree wf t).symm)
+
 theorem closed_tree_iff (tree : ComputedInstances.ClosedTree) (T : Ty)
     (kt : F1.HasKind [] T .star) :
-    Omega.HasType [] [] tree.term T ↔ F1.HasType [] [] tree.term T := by
-  have ctx : F1.FirstContext [] := trivial
-  have well : WellFormed [] [] := by
-    intro t mem
-    simp at mem
-  have idExact := identity_iff (d := []) (g := []) (t := T) ctx well kt
-  constructor
-  · intro source
-    exact (ComputedInstances.closedTree_iff_identity_f1 tree T).mpr
-      (idExact.mp ((ComputedInstances.closedTree_iff_identity_omega tree T).mp source))
-  · intro target
-    exact (ComputedInstances.closedTree_iff_identity_omega tree T).mpr
-      (idExact.mpr ((ComputedInstances.closedTree_iff_identity_f1 tree T).mp target))
+    Omega.HasType [] [] tree.term T ↔ F1.HasType [] [] tree.term T :=
+  closed_tree_iff_in tree trivial (by simp [SubjectPreservation.WellFormed]) kt
 
 private abbrev U : Ty := Rigid.unitTy
 private abbrev Unary : Kind := .arr .star .star
