@@ -70,6 +70,63 @@ theorem of_typing (h : HasType d g (.app f u) t) :
 
 end ApplicationView
 
+/-! A variable-specialised application path.  Unlike `core_of_view`, this
+certificate keeps the two lookup proofs at its leaf while retaining every
+result operation around that leaf. -/
+inductive VariableApplicationView (i j : Nat) : List Kind → List Ty → Ty → Prop where
+  | apply (fn : HasType d g (.var i) (.arr a b))
+      (arg : HasType d g (.var j) a) :
+      VariableApplicationView i j d g b
+  | gen (inner : VariableApplicationView i j (q :: d)
+      (g.map (Ty.rename Nat.succ)) b) :
+      VariableApplicationView i j d g (.all q b)
+  | inst (inner : VariableApplicationView i j d g (.all q b))
+      (ha : HasKind d a q) :
+      VariableApplicationView i j d g (instantiate b a)
+  | conv (inner : VariableApplicationView i j d g a) (cv : Conv a b)
+      (hb : HasKind d b .star) :
+      VariableApplicationView i j d g b
+
+namespace VariableApplicationView
+
+theorem typing (h : VariableApplicationView i j d g t) :
+    HasType d g (.app (.var i) (.var j)) t := by
+  induction h with
+  | apply fn arg => exact .app fn arg
+  | gen inner ih => exact .gen ih
+  | inst inner ha ih => exact .inst ih ha
+  | conv inner cv hb ih => exact .conv ih cv hb
+
+theorem from_application
+    (h : ApplicationView (.var i) (.var j) d g t) :
+    VariableApplicationView i j d g t := by
+  induction h with
+  | apply fn arg => exact .apply fn arg
+  | gen inner ih => exact .gen ih
+  | inst inner ha ih => exact .inst ih ha
+  | conv inner cv hb ih => exact .conv ih cv hb
+
+theorem to_application
+    (h : VariableApplicationView i j d g t) :
+    ApplicationView (.var i) (.var j) d g t := by
+  induction h with
+  | apply fn arg => exact .apply fn arg
+  | gen inner ih => exact .gen ih
+  | inst inner ha ih => exact .inst ih ha
+  | conv inner cv hb ih => exact .conv ih cv hb
+
+theorem of_typing
+    (h : HasType d g (.app (.var i) (.var j)) t) :
+    VariableApplicationView i j d g t :=
+  from_application (ApplicationView.of_typing h)
+
+theorem iff :
+    HasType d g (.app (.var i) (.var j)) t ↔
+      VariableApplicationView i j d g t := by
+  exact ⟨of_typing, typing⟩
+
+end VariableApplicationView
+
 /-- Exact iff/reconstruction form of application inversion.  The left-to-right
 direction is a genuine inversion: one shared domain and both operand proofs
 are returned at the actual application site. -/
@@ -86,77 +143,6 @@ theorem application_rename
     (env : ∀ {i : Nat} {a : Ty}, g[i]? = some a → g'[r i]? = some a) :
     HasType d g' (.app (Subject.rename r f) (Subject.rename r u)) t := by
   simpa only [Subject.rename] using SpliceOmega.typing_rename source r env
-
-/-! ## A reusable lambda-opening view -/
-
-/- The lambda view is deliberately smaller than a full typing derivation.  It
-keeps only the lambda rule and the result operations around it. -/
-inductive LambdaView (body : Term) : List Kind → List Ty → Ty → Prop where
-  | lam (hk : HasKind d a .star) (inner : HasType d (a :: g) body b) :
-      LambdaView body d g (.arr a b)
-  | gen (inner : LambdaView body (q :: d) (g.map (Ty.rename Nat.succ)) b) :
-      LambdaView body d g (.all q b)
-  | inst (inner : LambdaView body d g (.all q b)) (ha : HasKind d a q) :
-      LambdaView body d g (instantiate b a)
-  | conv (inner : LambdaView body d g a) (cv : Conv a b)
-      (hb : HasKind d b .star) : LambdaView body d g b
-
-namespace LambdaView
-
-theorem typing (h : LambdaView body d g t) :
-    HasType d g (.lam body) t := by
-  induction h with
-  | lam hk inner => exact .lam hk inner
-  | gen inner ih => exact .gen ih
-  | inst inner ha ih => exact .inst ih ha
-  | conv inner cv hb ih => exact .conv ih cv hb
-
-theorem of_typing (h : HasType d g (.lam body) t) :
-    LambdaView body d g t := by
-  have aux : ∀ {m : Term} {d : List Kind} {g : List Ty} {t : Ty},
-      HasType d g m t → ∀ body, m = .lam body → LambdaView body d g t := by
-    intro m d g t h
-    induction h with
-    | var look hk =>
-        intro body eq
-        cases eq
-    | lam ha hb =>
-        intro body eq
-        cases eq
-        exact .lam ha hb
-    | app fn arg =>
-        intro body eq
-        cases eq
-    | gen inner ih =>
-        intro body eq
-        exact .gen (ih body eq)
-    | inst inner ha ih =>
-        intro body eq
-        exact .inst (ih body eq) ha
-    | conv inner cv hb ih =>
-        intro body eq
-        exact .conv (ih body eq) cv hb
-  exact aux h body rfl
-
-end LambdaView
-
-theorem lambda_iff :
-    HasType d g (.lam body) t ↔ LambdaView body d g t := by
-  exact ⟨LambdaView.of_typing, LambdaView.typing⟩
-
-/-- A lambda view whose body is itself an application can be opened one level
-further while retaining the result operations around the inner lambda. -/
-theorem lambda_body_application
-    (view : LambdaView (.app f u) d g t) :
-    ∃ (e : List Kind) (h : List Ty) (result : Ty),
-      HasType e h (.app f u) result ∧
-      ApplicationView f u e h result := by
-  induction view with
-  | lam hk inner =>
-      exact ⟨_, _, _, inner, ApplicationView.of_typing inner⟩
-  | gen inner ih => exact ih
-  | inst inner ha ih => exact ih
-  | conv inner cv hb ih => exact ih
 
 /-! ## Variable-headed applications -/
 
@@ -202,10 +188,125 @@ theorem first_order_variable_core
 def numeralOne : Term := .lam (.lam (.app (.var 1) (.var 0)))
 def numeralOneBody : Term := .lam (.app (.var 1) (.var 0))
 
-theorem numeral_one_view_iff :
-    HasType d g numeralOne t ↔ LambdaView numeralOneBody d g t := by
-  simpa [numeralOne, numeralOneBody] using
-    (lambda_iff (d := d) (g := g) (body := numeralOneBody) (t := t))
+/-! The nested source certificate for E.  Its two `lam` constructors open the
+term binders.  The innermost variable path carries the shared application
+domain and both lookup proofs; its `gen`/`inst`/`conv` constructors preserve
+the operations that lead from the application result to the requested type. -/
+inductive NumeralOneBodyView : List Kind → List Ty → Ty → Prop where
+  | lam (hk : HasKind d a .star)
+      (inner : VariableApplicationView 1 0 d (a :: g) b) :
+      NumeralOneBodyView d g (.arr a b)
+  | gen (inner : NumeralOneBodyView (q :: d)
+      (g.map (Ty.rename Nat.succ)) b) :
+      NumeralOneBodyView d g (.all q b)
+  | inst (inner : NumeralOneBodyView d g (.all q b))
+      (ha : HasKind d a q) :
+      NumeralOneBodyView d g (instantiate b a)
+  | conv (inner : NumeralOneBodyView d g a) (cv : Conv a b)
+      (hb : HasKind d b .star) :
+      NumeralOneBodyView d g b
+
+namespace NumeralOneBodyView
+
+theorem typing (h : NumeralOneBodyView d g t) :
+    HasType d g numeralOneBody t := by
+  induction h with
+  | lam hk inner =>
+      exact .lam hk inner.typing
+  | gen inner ih => exact .gen ih
+  | inst inner ha ih => exact .inst ih ha
+  | conv inner cv hb ih => exact .conv ih cv hb
+
+theorem of_typing (h : HasType d g numeralOneBody t) :
+    NumeralOneBodyView d g t := by
+  have aux : ∀ {m : Term} {d : List Kind} {g : List Ty} {t : Ty},
+      HasType d g m t → m = numeralOneBody → NumeralOneBodyView d g t := by
+    intro m d g t h
+    induction h with
+    | var look hk =>
+        intro eq
+        cases eq
+    | lam ha hb =>
+        intro eq
+        cases eq
+        exact .lam ha (VariableApplicationView.of_typing hb)
+    | app fn arg =>
+        intro eq
+        cases eq
+    | gen inner ih =>
+        intro eq
+        exact .gen (ih eq)
+    | inst inner ha ih =>
+        intro eq
+        exact .inst (ih eq) ha
+    | conv inner cv hb ih =>
+        intro eq
+        exact .conv (ih eq) cv hb
+  exact aux h rfl
+
+end NumeralOneBodyView
+
+inductive NumeralOneView : List Kind → List Ty → Ty → Prop where
+  | lam (hk : HasKind d a .star)
+      (inner : NumeralOneBodyView d (a :: g) b) :
+      NumeralOneView d g (.arr a b)
+  | gen (inner : NumeralOneView (q :: d)
+      (g.map (Ty.rename Nat.succ)) b) :
+      NumeralOneView d g (.all q b)
+  | inst (inner : NumeralOneView d g (.all q b))
+      (ha : HasKind d a q) :
+      NumeralOneView d g (instantiate b a)
+  | conv (inner : NumeralOneView d g a) (cv : Conv a b)
+      (hb : HasKind d b .star) :
+      NumeralOneView d g b
+
+namespace NumeralOneView
+
+theorem typing (h : NumeralOneView d g t) :
+    HasType d g numeralOne t := by
+  induction h with
+  | lam hk inner => exact .lam hk inner.typing
+  | gen inner ih => exact .gen ih
+  | inst inner ha ih => exact .inst ih ha
+  | conv inner cv hb ih => exact .conv ih cv hb
+
+theorem of_typing (h : HasType d g numeralOne t) :
+    NumeralOneView d g t := by
+  have aux : ∀ {m : Term} {d : List Kind} {g : List Ty} {t : Ty},
+      HasType d g m t → m = numeralOne → NumeralOneView d g t := by
+    intro m d g t h
+    induction h with
+    | var look hk =>
+        intro eq
+        cases eq
+    | lam ha hb =>
+        intro eq
+        cases eq
+        exact .lam ha (NumeralOneBodyView.of_typing hb)
+    | app fn arg =>
+        intro eq
+        cases eq
+    | gen inner ih =>
+        intro eq
+        exact .gen (ih eq)
+    | inst inner ha ih =>
+        intro eq
+        exact .inst (ih eq) ha
+    | conv inner cv hb ih =>
+        intro eq
+        exact .conv (ih eq) cv hb
+  exact aux h rfl
+
+end NumeralOneView
+
+theorem numeral_one_trace_iff :
+    HasType d g numeralOne t ↔ NumeralOneView d g t := by
+  exact ⟨NumeralOneView.of_typing, NumeralOneView.typing⟩
+
+theorem numeral_one_source_trace
+    (source : HasType d g numeralOne t) :
+    Nonempty (NumeralOneView d g t) :=
+  ⟨numeral_one_trace_iff.mp source⟩
 
 /-! The next theorem is the useful specialization once both term lambdas have
 been opened.  It leaves all result operations visible in the
@@ -217,44 +318,6 @@ theorem numeral_one_body
       HasType e h (.var 1) (.arr domain result) ∧
       HasType e h (.var 0) domain :=
   variable_core_of_view view
-
-private theorem numeral_one_core_view
-    (view : LambdaView numeralOneBody d g t) :
-    ∃ (e : List Kind) (h : List Ty) (domain result : Ty),
-      HasType e h (.var 1) (.arr domain result) ∧
-      HasType e h (.var 0) domain ∧
-      ∃ (e₀ : List Kind) (h₀ : List Ty) (result₀ : Ty),
-        ApplicationView (.var 1) (.var 0) e₀ h₀ result₀ := by
-  induction view with
-  | lam hk inner =>
-      have second := LambdaView.of_typing inner
-      obtain ⟨e', h', result', _, appView⟩ := lambda_body_application second
-      obtain ⟨e'', h'', domain, result, fn, arg⟩ := core_of_view appView
-      exact ⟨e'', h'', domain, result, fn, arg, e', h', result', appView⟩
-  | gen inner ih => exact ih
-  | inst inner ha ih => exact ih
-  | conv inner cv hb ih => exact ih
-
-structure NumeralOneSource (d : List Kind) (g : List Ty) (t : Ty) where
-  view : LambdaView numeralOneBody d g t
-  context : List Kind
-  terms : List Ty
-  domain : Ty
-  result : Ty
-  appContext : List Kind
-  appTerms : List Ty
-  appResult : Ty
-  appView : ApplicationView (.var 1) (.var 0) appContext appTerms appResult
-  function : HasType context terms (.var 1) (.arr domain result)
-  argument : HasType context terms (.var 0) domain
-
-theorem numeral_one_source
-    (source : HasType d g numeralOne t) : Nonempty (NumeralOneSource d g t) := by
-  have outer : LambdaView numeralOneBody d g t :=
-    numeral_one_view_iff.mp source
-  obtain ⟨e, h, domain, result, fn, arg, e₀, h₀, result₀, appView⟩ :=
-    numeral_one_core_view outer
-  exact ⟨⟨outer, e, h, domain, result, e₀, h₀, result₀, appView, fn, arg⟩⟩
 
 /-! A direct closed test at a polymorphic result. -/
 
