@@ -7,9 +7,8 @@ import FrontierResearch.Lowering.Shared
     application spine whose head is a constructor variable.  The head kind is
     recorded separately from the residual result kind.  This makes the result
     useful after a mixed substitution: a variable head stays a rigid spine,
-    while a first-order constant head contracts every spine application to the
-    same target at the residual kind.  Spine arguments are deliberately
-    unrestricted apart from their proper F₁ kind.
+    while a curried constant contracts every spine application. Arguments
+    at any constructor kind are allowed.
 -/
 namespace FrontierResearch.Lowering.LookupHeads
 
@@ -24,14 +23,18 @@ substitution supplies a curried constant for the original declaration.
 -/
 inductive HeadSpine (d : List Kind) (i : Nat) (head : Kind) : Kind → Ty → Prop where
   | var (look : d[i]? = some head) : HeadSpine d i head head (.var i)
-  | app {j f a} : HeadSpine d i head (.arr .star j) f →
-      F1.HasKind d a .star → HeadSpine d i head j (.app f a)
+  | applied {q j f a} : HeadSpine d i head (.arr q j) f →
+      HasKind d a q → HeadSpine d i head j (.app f a)
+
+/-- The earlier first-order spine constructor. -/
+theorem HeadSpine.app (f : HeadSpine d i h (.arr .star j) t) (a : F1.HasKind d s .star) :
+    HeadSpine d i h j (.app t s) := .applied f (F1.Embedding.hasKind_embed a)
 
 theorem HeadSpine.lookup {d i h k t} (sp : HeadSpine d i h k t) :
     d[i]? = some h := by
   induction sp with
   | var look => exact look
-  | app _ _ ih => exact ih
+  | applied _ _ ih => exact ih
 
 inductive Rigid : Ty → Prop where
   | var : Rigid (.var i)
@@ -40,7 +43,7 @@ inductive Rigid : Ty → Prop where
 private theorem HeadSpine.rigid {d i h k t} (hs : HeadSpine d i h k t) : Rigid t := by
   induction hs with
   | var => exact .var
-  | app _ _ ih => exact .app ih
+  | applied _ _ ih => exact .app ih
 
 private theorem rigid_no_abs (h : Rigid t) : ∀ k b, t ≠ .abs k b := by
   induction h with
@@ -72,10 +75,10 @@ private theorem rigid_not_all {t : Ty} (h : Rigid t) (cv : Conv t (.all k b)) : 
   exact rigid_no_all rw _ _ eq
 
 /-! A normal arrow has either a lambda at the head or a variable-headed spine. -/
-theorem head_or_abs {d : List Kind} {t : Ty} {j : Kind}
-    (hn : BetaNormal t) (hk : F1.HasKind d t (.arr .star j)) :
-    (∃ q b, t = .abs q b) ∨ ∃ i h, HeadSpine d i h (.arr .star j) t := by
-  induction hn generalizing d j with
+theorem omega_head_or_abs {d : List Kind} {t : Ty} {q j : Kind}
+    (hn : BetaNormal t) (hk : HasKind d t (.arr q j)) :
+    (∃ q b, t = .abs q b) ∨ ∃ i h, HeadSpine d i h (.arr q j) t := by
+  induction hn generalizing d q j with
   | var =>
     cases hk with
     | var look => exact Or.inr ⟨_, _, .var look⟩
@@ -89,12 +92,12 @@ theorem head_or_abs {d : List Kind} {t : Ty} {j : Kind}
       · obtain ⟨k, b, rfl⟩ := abs
         exact (noAbs k b rfl).elim
       · obtain ⟨i, h, sp⟩ := spine
-        exact Or.inr ⟨i, h, .app sp ha⟩
+        exact Or.inr ⟨i, h, .applied sp ha⟩
 
 /-! Proper normal types have the three outer shapes needed by the lowering
 argument: universal, arrow, or variable-headed application spine. -/
-theorem normal_proper_cases {d : List Kind} {t : Ty}
-    (hn : BetaNormal t) (hk : F1.HasKind d t .star) :
+theorem omega_proper_cases {d : List Kind} {t : Ty}
+    (hn : BetaNormal t) (hk : HasKind d t .star) :
     (∃ q b, t = .all q b) ∨
       (∃ a b, t = .arr a b) ∨
       ∃ i h, HeadSpine d i h .star t := by
@@ -108,11 +111,49 @@ theorem normal_proper_cases {d : List Kind} {t : Ty}
   | app hnf _ noAbs ihf _ =>
     cases hk with
     | app hf ha =>
-      obtain abs | spine := head_or_abs hnf hf
+      obtain abs | spine := omega_head_or_abs hnf hf
       · obtain ⟨k, b, rfl⟩ := abs
         exact (noAbs k b rfl).elim
       · obtain ⟨i, h, sp⟩ := spine
-        exact Or.inr (Or.inr ⟨i, h, .app sp ha⟩)
+        exact Or.inr (Or.inr ⟨i, h, .applied sp ha⟩)
+
+theorem head_or_abs (hn : BetaNormal t) (hk : F1.HasKind d t (.arr .star j)) :
+    (∃ q b, t = .abs q b) ∨ ∃ i h, HeadSpine d i h (.arr .star j) t :=
+  omega_head_or_abs hn (F1.Embedding.hasKind_embed hk)
+
+theorem normal_proper_cases (hn : BetaNormal t) (hk : F1.HasKind d t .star) :
+    (∃ q b, t = .all q b) ∨ (∃ a b, t = .arr a b) ∨ ∃ i h, HeadSpine d i h .star t :=
+  omega_proper_cases hn (F1.Embedding.hasKind_embed hk)
+
+/-- A constant at any constructor kind, with one abstraction for each argument. -/
+def constantAt : Kind → Ty → Ty
+  | .star, t => t
+  | .arr q k, t => .abs q (constantAt k t)
+
+theorem constantAt_kind (k : Kind) (hT : F1.HasKind [] T .star) :
+    HasKind d (constantAt k T) k := by
+  induction k generalizing d with
+  | star => exact F1.Embedding.hasKind_embed (Shared.closed_kind hT)
+  | arr q k _ ih => exact .abs (ih (d := q :: d))
+
+theorem HeadSpine.sub_constant_any (sp : HeadSpine d i h k t)
+    (s : Nat → Ty) (head : s i = constantAt h T) (hT : F1.HasKind [] T .star) :
+    Conv (t.subst s) (constantAt k T) := by
+  induction sp with
+  | var => simp only [Ty.subst, head]; exact .refl
+  | @applied q j f a _ _ ih =>
+    apply (Conv.app ih (.refl (a := a.subst s))).trans
+    have closed := Shared.closed_omega_sub (constantAt_kind (d := []) j hT)
+      (FiniteClients.oneSub (a.subst s))
+    have beta : Conv (.app (.abs q (constantAt j T)) (a.subst s))
+        (instantiate (constantAt j T) (a.subst s)) := .beta
+    change instantiate (constantAt j T) (a.subst s) = constantAt j T at closed
+    rw [closed] at beta
+    exact beta
+
+theorem HeadSpine.sub_constant_any_proper (sp : HeadSpine d i h .star t)
+    (s : Nat → Ty) (head : s i = constantAt h T) (hT : F1.HasKind [] T .star) :
+    Conv (t.subst s) T := sp.sub_constant_any s head hT
 
 /-- The curried constant with result `T` at a first-order kind. -/
 def firstConstant (k : Kind) (T : Ty) : Ty :=
@@ -133,48 +174,30 @@ theorem firstConstant_kind {d : List Kind} {k : Kind} {T : Ty}
       exact .abs (ihcod (d := .star :: d) hcod)
     | arr _ _ => cases hk.ok
 
-/-! A constant body is closed, so each application contracts without any
-assumption on the argument. -/
-private theorem firstConstant_app {j : Kind} {T a : Ty}
-    (hT : F1.HasKind [] T .star) (hj : F1.FirstKind j) :
-    Conv (.app (firstConstant (.arr .star j) T) a) (firstConstant j T) := by
-  have bodyKind : HasKind [] (firstConstant j T) j :=
-    F1.Embedding.hasKind_embed (firstConstant_kind (d := []) hT hj)
-  have eq : instantiate (firstConstant j T) a = firstConstant j T := by
-    unfold instantiate
-    exact Shared.closed_omega_sub bodyKind _
-  change Conv (.app (.abs .star (firstConstant j T)) a) (firstConstant j T)
-  have beta : Conv (.app (.abs .star (firstConstant j T)) a)
-      (instantiate (firstConstant j T) a) := .beta
-  rw [eq] at beta
-  exact beta
+private theorem constant_first (k : Kind) (hk : F1.FirstKind k) (T : Ty) :
+    constantAt k T = firstConstant k T := by
+  induction k with
+  | star => rfl
+  | arr q k _ ih =>
+    cases q with
+    | star => exact congrArg (Ty.abs .star) (ih ⟨by simpa [F1.firstKind] using hk.ok⟩)
+    | arr => cases hk.ok
 
-theorem HeadSpine.firstKind {d i h k t} (sp : HeadSpine d i h k t)
-    (hh : F1.FirstKind h) : F1.FirstKind k := by
-  revert hh
+theorem HeadSpine.firstKind (sp : HeadSpine d i h k t) (hh : F1.FirstKind h) :
+    F1.FirstKind k := by
   induction sp with
-  | var => intro hh; exact hh
-  | app _ _ ih =>
-    intro hh
-    have hk : F1.FirstKind (.arr .star _) := ih hh
-    exact ⟨by simpa [F1.firstKind] using hk.ok⟩
+  | var => exact hh
+  | @applied q j f a sp _ ih =>
+    cases q with
+    | star => exact ⟨by simpa [F1.firstKind] using ih.ok⟩
+    | arr => cases ih.ok
 
-/-- Replacing the original head by its curried first-order constant reduces the
-whole spine to the same constant at its residual kind.  The argument types are
-only required by the source spine; they need not be closed or normal. -/
-theorem HeadSpine.sub_constant {d i h k t T} (sp : HeadSpine d i h k t)
-    (s : Nat → Ty) (head : s i = firstConstant h T)
-    (hT : F1.HasKind [] T .star) (hh : F1.FirstKind h) :
+theorem HeadSpine.sub_constant (sp : HeadSpine d i h k t) (s : Nat → Ty)
+    (head : s i = firstConstant h T) (hT : F1.HasKind [] T .star) (hh : F1.FirstKind h) :
     Conv (t.subst s) (firstConstant k T) := by
-  induction sp generalizing s with
-  | var look =>
-    simpa [Ty.subst, head] using
-      (Conv.refl : Conv (firstConstant h T) (firstConstant h T))
-  | app sp _ ih =>
-    have ih' := ih s head
-    have hsp : F1.FirstKind (.arr .star _) := sp.firstKind hh
-    have hj : F1.FirstKind _ := ⟨by simpa [F1.firstKind] using hsp.ok⟩
-    exact (Conv.app ih' (.refl)).trans (firstConstant_app hT hj)
+  rw [← constant_first h hh] at head
+  rw [← constant_first k (sp.firstKind hh)]
+  exact sp.sub_constant_any s head hT
 
 theorem HeadSpine.sub_constant_proper {d i h t T} (sp : HeadSpine d i h .star t)
     (s : Nat → Ty) (head : s i = firstConstant h T)
@@ -188,7 +211,7 @@ theorem HeadSpine.sub_variable {d i h k t j} (sp : HeadSpine d i h k t)
   induction sp with
   | var look =>
     simpa [Ty.subst, head] using (Rigid.var (i := j))
-  | app _ _ ih => exact .app ih
+  | applied _ _ ih => exact .app ih
 
 /-- A variable-headed spine cannot convert to an outer universal after a
 variable substitution. -/
