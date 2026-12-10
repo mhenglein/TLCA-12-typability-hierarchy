@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.ConstantConstructorJoin
 import FrontierResearch.Lowering.ConstructorProgram
 import FrontierResearch.Lowering.ConstructorBoundary
 import FrontierResearch.Lowering.ApplicationExamples
