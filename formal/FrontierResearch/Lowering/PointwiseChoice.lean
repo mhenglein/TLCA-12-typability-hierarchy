@@ -244,6 +244,35 @@ private theorem fundamental (h : F1.HasKind d m k) {s t : Nat → Ty}
   | app _ _ f u =>
       exact (f env) (u env)
 
+private theorem column_env (low : F1.FirstContext ks) (ctx : F1.FirstContext d)
+    (v : Fin ks.length → Fin n → Ty) (i : Fin n) :
+    RelEnv (ks ++ d)
+      (prefixSub (List.ofFn (fun j => choose (ks.get j) (projection i) (v j))))
+      (prefixSub (List.ofFn (fun j => v j i))) := by
+  induction ks with
+  | nil =>
+    intro ρ j k look
+    exact obsRel_conv k (Inhabitation.first_context_kind ctx look) .refl
+  | cons k ks ih =>
+    intro ρ j q look
+    simp only [List.ofFn_succ]
+    cases j with
+    | zero =>
+      obtain rfl := Option.some.inj look
+      have picked := choose_obs k low.1 (fun l => (v 0 l).rename ρ) i
+      simpa [prefixSub, choose_rename, projection_rename] using picked
+    | succ j =>
+      exact ih low.2 (fun l => v l.succ) ρ look
+
+/-- One selector chooses a whole row of constructor inputs. After simultaneous
+substitution, every proper first-order body observes the chosen row, including
+a body that uses the same position several times. -/
+theorem observes_columns (low : F1.FirstContext ks) (ctx : F1.FirstContext d)
+    (v : Fin ks.length → Fin n → Ty) (i : Fin n) (hb : F1.HasKind (ks ++ d) b .star) :
+    Conv (b.subst (prefixSub (List.ofFn (fun j => choose (ks.get j) (projection i) (v j)))))
+      (b.subst (prefixSub (List.ofFn (fun j => v j i)))) :=
+  fundamental hb (column_env low ctx v i)
+
 private theorem choose_kind_of (k : Kind) (first : F1.FirstKind k)
     (sel : Ty) (v : Fin n → Ty)
     (selKind : F1.HasKind d sel (arrows n .star))
