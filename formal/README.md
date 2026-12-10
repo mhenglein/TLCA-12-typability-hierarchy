@@ -11,6 +11,18 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 | Does the syntax enforce the numerical bound? | `firstKind_iff_order_le_one`, `kind_instantiate` and `typing_is_proper` | [Order, substitution and boundary tests](FrontierResearch/Problem5/F1/Boundary.lean) |
 | Do these rules preserve Fω typability? | `hasKind_embed`, `conv_embed`, `hasType_embed` and `typable_embed` | [Inclusion into Fω](FrontierResearch/Problem5/F1/Embedding.lean) |
 
+## Shared declarations for an application
+
+For E = λf.λx.f x, lookups of f and x meet at a common type. Their source types can contain different local quantifiers.
+
+| Question | Lean declaration | Evidence |
+|---|---|---|
+| Which typing steps lead to f x at an arbitrary source type? | `ApplicationInversion.numeral_one_trace_iff` | [Nested certificate](FrontierResearch/Lowering/ApplicationInversion.lean) |
+| When can one first-order declaration serve a finite family of exact requests? | `FiniteApplication.direct_family`, `open_family`, `application` | [Source restrictions](FrontierResearch/Lowering/FiniteApplication.lean) · [Unreduced two-use program](FrontierResearch/Lowering/ApplicationExamples.lean) |
+| How can two source argument lists preserve equality at a type with no first-order representative? | `ApplicationInterface.uniform_pairs`, `ApplicationMiddle.no_f1_middle`, `positive_application` | [Uniform projection for one caller](FrontierResearch/Lowering/ApplicationInterface.lean) · [Typed test](FrontierResearch/Lowering/ApplicationMiddle.lean) |
+| Does equality at each caller suffice inside a shared declaration? | `ApplicationDependency.independent_choices_fail`, `linked_projection` | [Two caller projections and a third substitution](FrontierResearch/Lowering/ApplicationDependency.lean) |
+| When the operand determines the operator's input, can one fixed declaration serve every caller? | `ApplicationFactorization.uniform`, `higher_order_calls` | [Two quantified arguments and a dependent result](FrontierResearch/Lowering/ApplicationFactorization.lean) |
+
 ## Shared declarations for the identity
 
 | Question | Lean declaration | Evidence |

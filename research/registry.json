@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "C076 decides all exact variable uses from a fixed declaration. C077 handles some local computed calls. Find a replacement for a rejected prefix that fits both the producer and every use; compare the historical restrictions only after obtaining their text.",
+      "next_step": "C097 handles a genuine application with two distinct closed monomorphic inputs to one H. Try to preserve a source-only application equality in Q089; the 1993 predicate still needs the printed text.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -88,7 +88,8 @@
         "formal/FrontierResearch/Lowering/MonomorphicObserver.lean",
         "formal/FrontierResearch/Lowering/ObserverPairs.lean",
         "formal/FrontierResearch/Lowering/ObserverFamily.lean",
-        "formal/FrontierResearch/Lowering/ClosedProducer.lean"
+        "formal/FrontierResearch/Lowering/ClosedProducer.lean",
+        "research/claims/C097.md"
       ],
       "reviews": []
     },
@@ -136,7 +137,7 @@
       "status": "open",
       "path": "research/questions/Q008.md",
       "owner": "",
-      "next_step": "Obtain the theorem pages from the verified print holdings or an author copy and compare the four stated tests.",
+      "next_step": "The first author\u2019s exact institutional record 11579/3309 contains metadata only. Recover the theorem pages and compare the whole-derivation condition with the C097 two-input example.",
       "depends_on": [
         "A002"
       ],
@@ -1282,7 +1283,7 @@
       "status": "open",
       "path": "research/questions/Q034.md",
       "owner": "",
-      "next_step": "Finite sharing holds for I and K. Test a genuine application inside the supplier in Q087 and higher-order interfaces elsewhere in the client.",
+      "next_step": "Finite sharing holds for I and K. C097 covers the direct application class; C099 identifies when two polymorphic arguments can share a computed input. Q087 and Q089 remain open.",
       "depends_on": [
         "Q026",
         "C034"
@@ -1296,7 +1297,9 @@
         "formal/FrontierResearch/Lowering/PointwiseBoundary.lean",
         "formal/FrontierResearch/Lowering/ObserverVariable.lean",
         "formal/FrontierResearch/Lowering/SingleObservation.lean",
-        "formal/FrontierResearch/Lowering/ClosedProducer.lean"
+        "formal/FrontierResearch/Lowering/ClosedProducer.lean",
+        "research/claims/C097.md",
+        "research/claims/C099.md"
       ],
       "reviews": []
     },
@@ -3593,7 +3596,7 @@
       "status": "open",
       "path": "research/questions/Q087.md",
       "owner": "",
-      "next_step": "Extract the internal application type from each caller and look for a common first-order choice.",
+      "next_step": "Derive a shared constructor dependency from an arbitrary numeral-one source trace and retain it before caller selection in Q089.",
       "depends_on": [
         "C094",
         "C095",
@@ -3601,7 +3604,124 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/AppliedIdentityBoundary.lean",
-        "formal/FrontierResearch/Lowering/FiniteProjection.lean"
+        "formal/FrontierResearch/Lowering/FiniteProjection.lean",
+        "research/claims/C096.md",
+        "research/claims/C097.md",
+        "research/claims/C099.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C096",
+      "title": "Every typing of Church numeral one exposes its actual shared application type",
+      "status": "established",
+      "path": "research/claims/C096.md",
+      "owner": "",
+      "next_step": "Use the full certificate to recover linked first-order witnesses for Q087.",
+      "depends_on": [
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ApplicationInversion.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-application.md"
+      ]
+    },
+    {
+      "id": "C097",
+      "title": "Finite sharing for an application with polymorphic input and output",
+      "status": "established",
+      "path": "research/claims/C097.md",
+      "owner": "",
+      "next_step": "Extend the source shape to more operators with their own quantified inputs.",
+      "depends_on": [
+        "C091",
+        "C094"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ApplicationForm.lean",
+        "formal/FrontierResearch/Lowering/ApplicationRows.lean",
+        "formal/FrontierResearch/Lowering/ApplicationFamilies.lean",
+        "formal/FrontierResearch/Lowering/FiniteApplication.lean",
+        "formal/FrontierResearch/Lowering/ApplicationExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-application.md"
+      ]
+    },
+    {
+      "id": "C098",
+      "title": "Two argument projections preserve every proper template equality in one caller context",
+      "status": "established",
+      "path": "research/claims/C098.md",
+      "owner": "",
+      "next_step": "Use the projected equalities to construct a shared declaration in Q089.",
+      "depends_on": [
+        "C075",
+        "C087"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ApplicationInterface.lean",
+        "formal/FrontierResearch/Lowering/ApplicationMiddle.lean",
+        "formal/FrontierResearch/Lowering/SimultaneousInputs.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-application.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "Independent caller choices can break a shared type equality; linked choices cover two source classes",
+      "status": "established",
+      "path": "research/claims/C099.md",
+      "owner": "",
+      "next_step": "Recover a dependency between two general source instances that is valid before caller selection.",
+      "depends_on": [
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ApplicationDependency.lean",
+        "formal/FrontierResearch/Lowering/ApplicationFactorization.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-application.md"
+      ]
+    },
+    {
+      "id": "Q088",
+      "title": "Can two projections preserve an intermediate type that has no first-order representative?",
+      "status": "resolved",
+      "path": "research/questions/Q088.md",
+      "owner": "",
+      "next_step": "C098 proves the simultaneous result for all first-order templates in one context. Several callers are tracked in Q089.",
+      "depends_on": [
+        "C098"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ApplicationInterface.lean",
+        "formal/FrontierResearch/Lowering/ApplicationMiddle.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-application.md"
+      ]
+    },
+    {
+      "id": "Q089",
+      "title": "Can one family of constructor choices retain the dependency at f x?",
+      "status": "open",
+      "path": "research/questions/Q089.md",
+      "owner": "",
+      "next_step": "Find a source equation that cannot be factored through one shared unary input, then test other possible first-order declarations.",
+      "depends_on": [
+        "C096",
+        "C097",
+        "C098",
+        "C099"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ApplicationDependency.lean",
+        "formal/FrontierResearch/Lowering/ApplicationFactorization.lean"
       ],
       "reviews": []
     }

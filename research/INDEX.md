@@ -400,6 +400,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the application interface when attacking Q087.
 
+- [C096: Every typing of Church numeral one exposes its actual shared application type](../research/claims/C096.md) (established)
+  - Owner: unassigned
+  - Next: Use the full certificate to recover linked first-order witnesses for Q087.
+
+- [C097: Finite sharing for an application with polymorphic input and output](../research/claims/C097.md) (established)
+  - Owner: unassigned
+  - Next: Extend the source shape to more operators with their own quantified inputs.
+
+- [C098: Two argument projections preserve every proper template equality in one caller context](../research/claims/C098.md) (established)
+  - Owner: unassigned
+  - Next: Use the projected equalities to construct a shared declaration in Q089.
+
+- [C099: Independent caller choices can break a shared type equality; linked choices cover two source classes](../research/claims/C099.md) (established)
+  - Owner: unassigned
+  - Next: Recover a dependency between two general source instances that is valid before caller selection.
+
 ## Experiments
 
 No records yet.
@@ -416,7 +432,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: C076 decides all exact variable uses from a fixed declaration. C077 handles some local computed calls. Find a replacement for a rejected prefix that fits both the producer and every use; compare the historical restrictions only after obtaining their text.
+  - Next: C097 handles a genuine application with two distinct closed monomorphic inputs to one H. Try to preserve a source-only application equality in Q089; the 1993 predicate still needs the printed text.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -432,7 +448,7 @@ No records yet.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
-  - Next: Obtain the theorem pages from the verified print holdings or an author copy and compare the four stated tests.
+  - Next: The first author’s exact institutional record 11579/3309 contains metadata only. Recover the theorem pages and compare the whole-derivation condition with the C097 two-input example.
 
 - [Q009: Can the saturated and curried rules be related on the same pure term?](../research/questions/Q009.md) (open)
   - Owner: unassigned
@@ -536,7 +552,7 @@ No records yet.
 
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
-  - Next: Finite sharing holds for I and K. Test a genuine application inside the supplier in Q087 and higher-order interfaces elsewhere in the client.
+  - Next: Finite sharing holds for I and K. C097 covers the direct application class; C099 identifies when two polymorphic arguments can share a computed input. Q087 and Q089 remain open.
 
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
@@ -748,4 +764,12 @@ No records yet.
 
 - [Q087: Can one first-order declaration serve all finite callers of Church numeral one?](../research/questions/Q087.md) (open)
   - Owner: unassigned
-  - Next: Extract the internal application type from each caller and look for a common first-order choice.
+  - Next: Derive a shared constructor dependency from an arbitrary numeral-one source trace and retain it before caller selection in Q089.
+
+- [Q088: Can two projections preserve an intermediate type that has no first-order representative?](../research/questions/Q088.md) (resolved)
+  - Owner: unassigned
+  - Next: C098 proves the simultaneous result for all first-order templates in one context. Several callers are tracked in Q089.
+
+- [Q089: Can one family of constructor choices retain the dependency at f x?](../research/questions/Q089.md) (open)
+  - Owner: unassigned
+  - Next: Find a source equation that cannot be factored through one shared unary input, then test other possible first-order declarations.

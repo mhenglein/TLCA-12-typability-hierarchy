@@ -1,3 +1,8 @@
+import FrontierResearch.Lowering.ApplicationExamples
+import FrontierResearch.Lowering.ApplicationFactorization
+import FrontierResearch.Lowering.ApplicationInversion
+import FrontierResearch.Lowering.ApplicationMiddle
+import FrontierResearch.Lowering.ApplicationInterface
 import FrontierResearch.Lowering.ProjectionExamples
 import FrontierResearch.Lowering.AppliedIdentityBoundary
 import FrontierResearch.Lowering.IdentityFamilyExamples
