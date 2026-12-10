@@ -86,10 +86,17 @@ private theorem bad_inst {q : Kind} (hq : F1.FirstKind q) {b a : Ty}
       exact hbody
 
 private theorem bad_all (q : Kind) (h : Bad t) : Bad (.all q t) := by
-  by_cases hq : F1.FirstKind q
-  · obtain ⟨ks, r, b, hks, hr, cv⟩ := h
-    exact ⟨q :: ks, r, b, ⟨hq, hks⟩, hr, .all cv⟩
-  · exact ⟨[], q, t, trivial, hq, .refl⟩
+  cases order : F1.firstKind q with
+  | true =>
+    obtain ⟨ks, r, b, hks, hr, cv⟩ := h
+    exact ⟨q :: ks, r, b, ⟨⟨order⟩, hks⟩, hr, .all cv⟩
+  | false =>
+    have high : ¬ F1.FirstKind q := by
+      intro hk
+      have low := hk.ok
+      rw [order] at low
+      cases low
+    exact ⟨[], q, t, trivial, high, .refl⟩
 
 private theorem bad_to_universal (h : Bad t) : ∃ q b, Conv t (.all q b) := by
   obtain ⟨ks, q, b, _, _, cv⟩ := h
