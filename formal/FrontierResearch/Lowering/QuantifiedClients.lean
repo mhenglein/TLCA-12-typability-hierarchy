@@ -116,8 +116,32 @@ private theorem retract_kind {big l ds r : List Kind} (block : big = l ++ ds ++ 
     simpa [List.getElem?_append, lt, Nat.not_lt.mpr inBlock.1, mid] using look
   next => rw [look]; exact LookupHeads.firstConstant_kind (.all (.arr (.var rfl) (.var rfl))) hq
 
+/-- Embedding a client context into the shared prefix, and the substitution
+which restores its variables when this client is selected. -/
+structure ContextBlock (d big : List Kind) where
+  index : Nat → Nat
+  value : Nat → Ty
+  index_kind : ∀ i q, d[i]? = some q → big[index i]? = some q
+  value_kind : ∀ j q, big[j]? = some q → F1.FirstKind q → F1.HasKind d (value j) q
+  restore : ∀ i q, d[i]? = some q → value (index i) = .var i
+
+/-- The same prefix can store every context in a finite family. The other
+clients' variables receive closed constants of their required kinds. -/
+theorem common_blocks (ds : Fin n → List Kind) (first : ∀ i, F1.FirstContext (ds i)) :
+    ∃ big, F1.FirstContext big ∧ ∀ i, Nonempty (ContextBlock (ds i) big) := by
+  obtain ⟨big, ctx, blocks⟩ := common_context ds first
+  refine ⟨big, ctx, ?_⟩
+  intro i
+  obtain ⟨l, r, eq⟩ := blocks i
+  refine ⟨⟨fun j => l.length + j, retract big l.length (ds i).length,
+    fun j q h => eq ▸ block_lookup l (ds i) r j h,
+    fun j _ look hq => retract_kind eq j look hq, ?_⟩⟩
+  intro j q look
+  have lt := List.getElem?_eq_some_iff.mp look |>.1
+  simp [retract, lt]
+
 /-- Instantiate an arbitrary kinded prefix with values in the client's context. -/
-private theorem specialize_prefix (first : F1.FirstContext ks) (kt : F1.HasKind ks t .star) (s : Nat → Ty)
+theorem specialize_prefix (first : F1.FirstContext ks) (kt : F1.HasKind ks t .star) (s : Nat → Ty)
     (values : ∀ i k, ks[i]? = some k → F1.FirstKind k → F1.HasKind d (s i) k)
     (h : F1.HasType d g m (quantify ks t)) : F1.HasType d g m (t.subst s) := by
   induction ks generalizing t s with
@@ -137,7 +161,7 @@ private theorem specialize_prefix (first : F1.FirstContext ks) (kt : F1.HasKind 
       | succ j => exact StateTransition.drop_rename (tail j) (s 0)
     rwa [comp] at res
 
-private theorem close_supplier (ctx : F1.FirstContext d) (h : F1.HasType d [] m t) :
+theorem close_supplier (ctx : F1.FirstContext d) (h : F1.HasType d [] m t) :
     F1.HasType [] [] m (quantify d t) := by
   induction d generalizing t with
   | nil => exact h
