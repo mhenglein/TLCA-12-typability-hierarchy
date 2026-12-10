@@ -113,6 +113,62 @@ theorem fillAt_injective {t s x : Ty} (ht : ArrowTree t) (hs : ArrowTree s)
           cases tr
           rfl
 
+/- The same mass argument also handles two different markers when their
+normal forms have equal mass. -/
+theorem fillAt_equal_mass {t s x y : Ty} (ht : ArrowTree t) (hs : ArrowTree s)
+    (hx : BetaNormal x) (hy : BetaNormal y) (argMass : mass x = mass y)
+    (same : fillAt t x = fillAt s y) : t = s := by
+  induction ht generalizing s x y with
+  | var =>
+      cases hs with
+      | var => rfl
+      | @arr a b l r =>
+          have hm := congrArg mass same
+          rw [mass_fillAt (x := x) (ArrowTree.var),
+            mass_fillAt (x := y) (ArrowTree.arr l r)] at hm
+          simp only [leaves, Nat.one_mul] at hm
+          have lp := leaves_pos l
+          have rp := leaves_pos r
+          have positive := mass_pos y
+          have hmul (n : Nat) (hn : 0 < n) : mass y ≤ n * mass y := by
+            obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn)
+            simp only [Nat.succ_mul]
+            omega
+          have hsum : mass y + mass y ≤ (leaves a + leaves b) * mass y := by
+            rw [Nat.add_mul]
+            exact Nat.add_le_add (hmul _ lp) (hmul _ rp)
+          have hm' : mass y = (leaves a + leaves b) * mass y :=
+            argMass.symm.trans hm
+          omega
+  | @arr a b l r il ir =>
+      cases hs with
+      | var =>
+          have hm := congrArg mass same
+          rw [mass_fillAt (x := x) (ArrowTree.arr l r),
+            mass_fillAt (x := y) (ArrowTree.var)] at hm
+          simp only [leaves, Nat.one_mul] at hm
+          have lp := leaves_pos l
+          have rp := leaves_pos r
+          have positive := mass_pos y
+          have hmul (n : Nat) (hn : 0 < n) : mass y ≤ n * mass y := by
+            obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn)
+            simp only [Nat.succ_mul]
+            omega
+          have hsum : mass y + mass y ≤ (leaves a + leaves b) * mass y := by
+            rw [Nat.add_mul]
+            exact Nat.add_le_add (hmul _ lp) (hmul _ rp)
+          have hm' : (leaves a + leaves b) * mass y = mass y :=
+            (congrArg (fun n => (leaves a + leaves b) * n) argMass).symm.trans hm
+          omega
+      | @arr a' b' l' r' =>
+          simp only [fillAt, instantiate, Ty.subst] at same
+          obtain ⟨hl, hr⟩ := Ty.arr.inj same
+          have tl := il l' hx hy argMass hl
+          have tr := ir r' hx hy argMass hr
+          cases tl
+          cases tr
+          rfl
+
 theorem closed_arrow_observation_iff_normal {g j : Ty}
     (hg : ClosedArrowConstructor g) (hj : ClosedArrowConstructor j)
     (hs : BetaNormal s) :
