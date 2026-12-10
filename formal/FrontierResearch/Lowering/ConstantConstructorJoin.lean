@@ -88,7 +88,7 @@ theorem applied_identities (ha : F1.HasKind [] a .star) (hb : F1.HasKind [] b .s
     .gen (.lam (pair_kind ha hb) (.var rfl (pair_kind ha hb)))
   have kg : F1.HasKind [Rigid.unary] (.var 0) Rigid.unary := .var rfl
   have z : F1.HasKind [Rigid.unary] (.app (.var 0) (c.rename Nat.succ)) .star :=
-    F1.HasKind.app kg (F1.Boundary.kind_rename hc (fun h => by simpa using h))
+    F1.HasKind.app kg (F1.Boundary.kind_rename hc (fun h => by simp at h))
   have idx : F1.HasType [] [] Term.identity (arg c c) := .gen (.lam z (.var rfl z))
   exact ⟨idf,idx,.app (.app (build ha hb hc hc ha hb ht) idf) idx⟩
 

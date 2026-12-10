@@ -7870,6 +7870,391 @@
       "name": "FrontierResearch.Lowering.IdentityClientTraces.two_uses",
       "module": "FrontierResearch.Lowering.IdentityClientTraces",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ApplicationResultRead.at_nonuniversal",
+      "module": "FrontierResearch.Lowering.ApplicationResultRead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ApplicationResultRead.at_arrow",
+      "module": "FrontierResearch.Lowering.ApplicationResultRead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ApplicationResultRead.at_any_result",
+      "module": "FrontierResearch.Lowering.ApplicationResultRead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ApplicationResultRead.operands",
+      "module": "FrontierResearch.Lowering.ApplicationResultRead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorForm.body",
+      "module": "FrontierResearch.Lowering.ConstructorForm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorForm.body_sub",
+      "module": "FrontierResearch.Lowering.ConstructorForm",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorForm.build",
+      "module": "FrontierResearch.Lowering.ConstructorForm",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorSource.read_operator",
+      "module": "FrontierResearch.Lowering.ConstructorSource",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorSource.recover",
+      "module": "FrontierResearch.Lowering.ConstructorSource",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorSource.factor",
+      "module": "FrontierResearch.Lowering.ConstructorSource",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorWitness.operator",
+      "module": "FrontierResearch.Lowering.ConstructorWitness",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorWitness.arrow_parts",
+      "module": "FrontierResearch.Lowering.ConstructorWitness",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorWitness.arrow_input",
+      "module": "FrontierResearch.Lowering.ConstructorWitness",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorWitness.operator_lookup",
+      "module": "FrontierResearch.Lowering.ConstructorWitness",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorWitness.operator_lookup_parts",
+      "module": "FrontierResearch.Lowering.ConstructorWitness",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryInterface.pair",
+      "module": "FrontierResearch.Lowering.UnaryInterface",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryInterface.operator",
+      "module": "FrontierResearch.Lowering.UnaryInterface",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryInterface.requested",
+      "module": "FrontierResearch.Lowering.UnaryInterface",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryInterface.atConstructor",
+      "module": "FrontierResearch.Lowering.UnaryInterface",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryInterface.declaration",
+      "module": "FrontierResearch.Lowering.UnaryInterface",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryInterface.supplier",
+      "module": "FrontierResearch.Lowering.UnaryInterface",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryInterface.original_lookup",
+      "module": "FrontierResearch.Lowering.UnaryInterface",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryInterface.all_clients",
+      "module": "FrontierResearch.Lowering.UnaryInterface",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInput.from_numeral",
+      "module": "FrontierResearch.Lowering.ConstructorInput",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInput.unary_iff",
+      "module": "FrontierResearch.Lowering.ConstructorInput",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInput.uniform_from_typing",
+      "module": "FrontierResearch.Lowering.ConstructorInput",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.U",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.V",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.U_kind",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.V_kind",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.U_first_kind",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.V_first_kind",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.mixed_heads_identity",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.mixed_heads_identity_reverse",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.identity_at",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.mixed_head_interpolation_iff",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.mixed_head_interpolation_iff_reverse",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.no_closed_swap",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.no_first_order_swap",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.operatorType",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.operandType",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorInterpolation.inhabited_controls",
+      "module": "FrontierResearch.Lowering.ConstructorInterpolation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorBoundary.two_fits_do_not_compose",
+      "module": "FrontierResearch.Lowering.ConstructorBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorBoundary.swapped_call_impossible",
+      "module": "FrontierResearch.Lowering.ConstructorBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorFamily.join_rows",
+      "module": "FrontierResearch.Lowering.ConstructorFamily",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorFamily.empty_family",
+      "module": "FrontierResearch.Lowering.ConstructorFamily",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorRows.Row",
+      "module": "FrontierResearch.Lowering.ConstructorRows",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorRows.from_lookup",
+      "module": "FrontierResearch.Lowering.ConstructorRows",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteConstructor.direct_family",
+      "module": "FrontierResearch.Lowering.FiniteConstructor",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteConstructor.open_family",
+      "module": "FrontierResearch.Lowering.FiniteConstructor",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteConstructor.of_arrow_source",
+      "module": "FrontierResearch.Lowering.FiniteConstructor",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteConstructor.application",
+      "module": "FrontierResearch.Lowering.FiniteConstructor",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.U",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.square",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.V",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.W",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.opType",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.scheme",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.demand",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.demand_kind",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.source",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.caller",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorExamples.inhabited_and_incomparable",
+      "module": "FrontierResearch.Lowering.ConstructorExamples",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorProgram.family",
+      "module": "FrontierResearch.Lowering.ConstructorProgram",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstructorProgram.whole_program",
+      "module": "FrontierResearch.Lowering.ConstructorProgram",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.VectorFamilies.select_inputs",
+      "module": "FrontierResearch.Lowering.VectorFamilies",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowRequests.eliminate_arrow",
+      "module": "FrontierResearch.Lowering.ArrowRequests",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RigidAtoms.conv_arr_parts",
+      "module": "FrontierResearch.Lowering.RigidAtoms",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.pair",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.op",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.arg",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.body",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.build",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.declaration",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.supplier",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.uniform",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantConstructorJoin.applied_identities",
+      "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

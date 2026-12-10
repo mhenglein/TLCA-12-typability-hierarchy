@@ -34,7 +34,7 @@
     },
     {
       "id": "Q001",
-      "title": "Does the restricted rule system embed into Curry-style F\u03c9?",
+      "title": "Does the restricted rule system embed into Curry-style Fω?",
       "status": "resolved",
       "path": "research/questions/Q001.md",
       "owner": "",
@@ -51,11 +51,11 @@
     },
     {
       "id": "Q002",
-      "title": "Does the whole numeral-pair derivation fit F\u2081?",
+      "title": "Does the whole numeral-pair derivation fit F₁?",
       "status": "resolved",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Use the positive family when testing candidate F\u2081 obstructions.",
+      "next_step": "Use the positive family when testing candidate F₁ obstructions.",
       "depends_on": [
         "Q001"
       ],
@@ -99,7 +99,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Construct an F\u03c9 typing and vary the candidate F\u2081 declarations.",
+      "next_step": "Construct an Fω typing and vary the candidate F₁ declarations.",
       "depends_on": [],
       "evidence": [],
       "reviews": []
@@ -119,11 +119,11 @@
     },
     {
       "id": "Q007",
-      "title": "Does F\u03c9 typability collapse to F\u2081 on all pure terms?",
+      "title": "Does Fω typability collapse to F₁ on all pure terms?",
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "C070 and C072 reduce the search to terms without single-use redexes or closed erasures. C073 tests the full question at one root redex with exactly two uses. Prove that existential F\u2081 typing or find a counterexample.",
+      "next_step": "C070 and C072 reduce the search to terms without single-use redexes or closed erasures. C073 tests the full question at one root redex with exactly two uses. Prove that existential F₁ typing or find a counterexample.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -137,7 +137,7 @@
       "status": "open",
       "path": "research/questions/Q008.md",
       "owner": "",
-      "next_step": "The first author\u2019s exact institutional record 11579/3309 contains metadata only. Recover the theorem pages and compare the whole-derivation condition with the C097 two-input example.",
+      "next_step": "Verify the derivation-wide occurrence condition on the original theorem pages and test it against the two-input, three-probe source in C103.",
       "depends_on": [
         "A002"
       ],
@@ -161,7 +161,7 @@
     },
     {
       "id": "C001",
-      "title": "Every pair of Church numerals applied to K has an F\u2081 typing",
+      "title": "Every pair of Church numerals applied to K has an F₁ typing",
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "",
@@ -180,7 +180,7 @@
     },
     {
       "id": "C002",
-      "title": "Every first-order typing embeds into F\u03c9 with the same term and type",
+      "title": "Every first-order typing embeds into Fω with the same term and type",
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "",
@@ -228,7 +228,7 @@
     },
     {
       "id": "Q011",
-      "title": "Can F\u2081 replay unrestricted conversion between its well-kinded endpoints?",
+      "title": "Can F₁ replay unrestricted conversion between its well-kinded endpoints?",
       "status": "resolved",
       "path": "research/questions/Q011.md",
       "owner": "",
@@ -263,7 +263,7 @@
     },
     {
       "id": "C004",
-      "title": "F\u2081 replays F\u03c9 conversion between its well-kinded endpoints",
+      "title": "F₁ replays Fω conversion between its well-kinded endpoints",
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "",
@@ -387,7 +387,7 @@
     },
     {
       "id": "Q015",
-      "title": "Which F\u03c9 components have convertible F\u2081 representatives?",
+      "title": "Which Fω components have convertible F₁ representatives?",
       "status": "resolved",
       "path": "research/questions/Q015.md",
       "owner": "",
@@ -404,7 +404,7 @@
     },
     {
       "id": "C009",
-      "title": "A component has a convertible F\u2081 representative exactly when its normal form kind-checks",
+      "title": "A component has a convertible F₁ representative exactly when its normal form kind-checks",
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "",
@@ -517,7 +517,7 @@
     },
     {
       "id": "Q018",
-      "title": "Does full F\u2081 consistency rule out the independently quantified producer?",
+      "title": "Does full F₁ consistency rule out the independently quantified producer?",
       "status": "resolved",
       "path": "research/questions/Q018.md",
       "owner": "",
@@ -536,7 +536,7 @@
     },
     {
       "id": "Q019",
-      "title": "Can an interacting program consume an output with no convertible F\u2081 type?",
+      "title": "Can an interacting program consume an output with no convertible F₁ type?",
       "status": "resolved",
       "path": "research/questions/Q019.md",
       "owner": "",
@@ -612,7 +612,7 @@
     },
     {
       "id": "C014",
-      "title": "Splitting convertible observations can require an uninhabited F\u2081 declaration",
+      "title": "Splitting convertible observations can require an uninhabited F₁ declaration",
       "status": "established",
       "path": "research/claims/C014.md",
       "owner": "",
@@ -691,7 +691,7 @@
     },
     {
       "id": "Q022",
-      "title": "Can a source-only shape test lower every rule of a raw F\u03c9 typing proof?",
+      "title": "Can a source-only shape test lower every rule of a raw Fω typing proof?",
       "status": "resolved",
       "path": "research/questions/Q022.md",
       "owner": "",
@@ -709,7 +709,7 @@
     },
     {
       "id": "C017",
-      "title": "A finite source shape test lowers a whole raw F\u03c9 derivation",
+      "title": "A finite source shape test lowers a whole raw Fω derivation",
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
@@ -1325,7 +1325,7 @@
     },
     {
       "id": "Q035",
-      "title": "Does the code \u2200X.G X preserve constructor equality and support evaluation?",
+      "title": "Does the code ∀X.G X preserve constructor equality and support evaluation?",
       "status": "resolved",
       "path": "research/questions/Q035.md",
       "owner": "",
@@ -1703,11 +1703,11 @@
     },
     {
       "id": "C046",
-      "title": "Closed producers of the two-input scheme take two independent types in F\u03c9",
+      "title": "Closed producers of the two-input scheme take two independent types in Fω",
       "status": "established",
       "path": "research/claims/C046.md",
       "owner": "",
-      "next_step": "See C050 for all finite families and C052 for exact F\u2081 typing on normal subjects.",
+      "next_step": "See C050 for all finite families and C052 for exact F₁ typing on normal subjects.",
       "depends_on": [
         "Q044",
         "C045"
@@ -1764,7 +1764,7 @@
       "status": "resolved",
       "path": "research/questions/Q046.md",
       "owner": "",
-      "next_step": "Investigate the remaining F\u2081 retyping obligation on this class.",
+      "next_step": "Investigate the remaining F₁ retyping obligation on this class.",
       "depends_on": [
         "Q045"
       ],
@@ -1784,7 +1784,7 @@
       "status": "established",
       "path": "research/claims/C048.md",
       "owner": "",
-      "next_step": "Determine whether the F\u03c9 typing can be replaced on this class, or use Q048 to avoid dead arguments.",
+      "next_step": "Determine whether the Fω typing can be replaced on this class, or use Q048 to avoid dead arguments.",
       "depends_on": [
         "Q046",
         "C047"
@@ -1805,7 +1805,7 @@
       "status": "resolved",
       "path": "research/questions/Q047.md",
       "owner": "",
-      "next_step": "Use C052 for the exact F\u2081 result on normal subjects. Extend that result to a controlled class containing redexes.",
+      "next_step": "Use C052 for the exact F₁ result on normal subjects. Extend that result to a controlled class containing redexes.",
       "depends_on": [
         "C046",
         "C044"
@@ -1831,7 +1831,7 @@
       "status": "open",
       "path": "research/questions/Q048.md",
       "owner": "",
-      "next_step": "Find a complete non-erasing subject whose existential F\u2081 typability reflects the input. C051 confines the only unused binder to K.",
+      "next_step": "Find a complete non-erasing subject whose existential F₁ typability reflects the input. C051 confines the only unused binder to K.",
       "depends_on": [
         "C048"
       ],
@@ -1863,7 +1863,7 @@
     },
     {
       "id": "C050",
-      "title": "A closed producer can separate any finite family of distinct monomorphic unary inputs in F\u03c9",
+      "title": "A closed producer can separate any finite family of distinct monomorphic unary inputs in Fω",
       "status": "established",
       "path": "research/claims/C050.md",
       "owner": "",
@@ -1890,11 +1890,11 @@
     },
     {
       "id": "Q050",
-      "title": "Can a normal closed producer keep its exact prenex arrow result in F\u2081?",
+      "title": "Can a normal closed producer keep its exact prenex arrow result in F₁?",
       "status": "resolved",
       "path": "research/questions/Q050.md",
       "owner": "",
-      "next_step": "Use C052 for normal programs at ordinary prenex results. Test one polymorphic input at W\u2192W in Q052.",
+      "next_step": "Use C052 for normal programs at ordinary prenex results. Test one polymorphic input at W→W in Q052.",
       "depends_on": [
         "C050",
         "C048"
@@ -1952,7 +1952,7 @@
     },
     {
       "id": "C052",
-      "title": "Normal terms keep their exact ordinary prenex types in F\u2081",
+      "title": "Normal terms keep their exact ordinary prenex types in F₁",
       "status": "established",
       "path": "research/claims/C052.md",
       "owner": "",
@@ -1994,7 +1994,7 @@
     },
     {
       "id": "C053",
-      "title": "Collapse is equivalent to exact retyping of canonical normal operators at W\u2192W",
+      "title": "Collapse is equivalent to exact retyping of canonical normal operators at W→W",
       "status": "established",
       "path": "research/claims/C053.md",
       "owner": "",
@@ -2015,7 +2015,7 @@
     },
     {
       "id": "Q052",
-      "title": "Does a single use of W suffice for exact F\u2081 retyping at W\u2192W?",
+      "title": "Does a single use of W suffice for exact F₁ retyping at W→W?",
       "status": "open",
       "path": "research/questions/Q052.md",
       "owner": "",
@@ -2035,7 +2035,7 @@
     },
     {
       "id": "C054",
-      "title": "A used input heads every normal W\u2192W operator, and a single use can have any arity",
+      "title": "A used input heads every normal W→W operator, and a single use can have any arity",
       "status": "established",
       "path": "research/claims/C054.md",
       "owner": "",
@@ -2096,7 +2096,7 @@
     },
     {
       "id": "C055",
-      "title": "Normal terms keep fixed atomic assumptions at some F\u2081 result type",
+      "title": "Normal terms keep fixed atomic assumptions at some F₁ result type",
       "status": "established",
       "path": "research/claims/C055.md",
       "owner": "",
@@ -2365,7 +2365,7 @@
     },
     {
       "id": "Q061",
-      "title": "Where do head applications at U\u2192U become sufficient to encode full collapse?",
+      "title": "Where do head applications at U→U become sufficient to encode full collapse?",
       "status": "resolved",
       "path": "research/questions/Q061.md",
       "owner": "",
@@ -2385,7 +2385,7 @@
     },
     {
       "id": "C063",
-      "title": "At U\u2192U one head argument is rigid and two suffice to test full collapse",
+      "title": "At U→U one head argument is rigid and two suffice to test full collapse",
       "status": "established",
       "path": "research/claims/C063.md",
       "owner": "",
@@ -2468,7 +2468,7 @@
     },
     {
       "id": "C065",
-      "title": "Unreduced finite-input producers keep their exact independent F\u2081 scheme along the checked paths",
+      "title": "Unreduced finite-input producers keep their exact independent F₁ scheme along the checked paths",
       "status": "established",
       "path": "research/claims/C065.md",
       "owner": "",
@@ -2493,7 +2493,7 @@
       "status": "resolved",
       "path": "research/questions/Q064.md",
       "owner": "",
-      "next_step": "Resolved by C066. The incompatible pair already fails in F\u03c9. Apply the restriction to reconstruct compatible uses in C067.",
+      "next_step": "Resolved by C066. The incompatible pair already fails in Fω. Apply the restriction to reconstruct compatible uses in C067.",
       "depends_on": [
         "Q034",
         "C064"
@@ -2512,7 +2512,7 @@
       "status": "established",
       "path": "research/claims/C066.md",
       "owner": "",
-      "next_step": "The incompatible pair already fails in F\u03c9. Apply the restriction to reconstruct compatible uses in C067.",
+      "next_step": "The incompatible pair already fails in Fω. Apply the restriction to reconstruct compatible uses in C067.",
       "depends_on": [
         "Q064",
         "C064"
@@ -2629,7 +2629,7 @@
     },
     {
       "id": "C069",
-      "title": "Normalization decides exact lookup from the polymorphic identity declaration in F\u03c9 and F\u2081",
+      "title": "Normalization decides exact lookup from the polymorphic identity declaration in Fω and F₁",
       "status": "established",
       "path": "research/claims/C069.md",
       "owner": "",
@@ -2649,7 +2649,7 @@
     },
     {
       "id": "Q068",
-      "title": "Can single-use contractions be reversed at every F\u2081 result?",
+      "title": "Can single-use contractions be reversed at every F₁ result?",
       "status": "resolved",
       "path": "research/questions/Q068.md",
       "owner": "",
@@ -2668,7 +2668,7 @@
     },
     {
       "id": "C070",
-      "title": "Single-use reduction preserves and reflects all F\u2081 judgments",
+      "title": "Single-use reduction preserves and reflects all F₁ judgments",
       "status": "established",
       "path": "research/claims/C070.md",
       "owner": "",
@@ -3401,7 +3401,7 @@
     },
     {
       "id": "C089",
-      "title": "All closed F\u03c9 declarations of the identity have a direct form",
+      "title": "All closed Fω declarations of the identity have a direct form",
       "status": "established",
       "path": "research/claims/C089.md",
       "owner": "",
@@ -3527,7 +3527,7 @@
     },
     {
       "id": "C093",
-      "title": "All closed F\u03c9 types of the first projection have a two-arrow form",
+      "title": "All closed Fω types of the first projection have a two-arrow form",
       "status": "established",
       "path": "research/claims/C093.md",
       "owner": "",
@@ -3596,7 +3596,7 @@
       "status": "open",
       "path": "research/questions/Q087.md",
       "owner": "",
-      "next_step": "Derive a shared constructor dependency from an arbitrary numeral-one source trace and retain it before caller selection in Q089.",
+      "next_step": "Extend C103 to genuinely independent operator and operand instantiations in Q093.",
       "depends_on": [
         "C094",
         "C095",
@@ -3712,7 +3712,7 @@
       "status": "open",
       "path": "research/questions/Q089.md",
       "owner": "",
-      "next_step": "Find a source equation that cannot be factored through one shared unary input, then test other possible first-order declarations.",
+      "next_step": "Q093 studies compatibility when both operands carry independently quantified templates.",
       "depends_on": [
         "C096",
         "C097",
@@ -3724,6 +3724,189 @@
         "formal/FrontierResearch/Lowering/ApplicationFactorization.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C100",
+      "title": "A raw application at any proper result reduces to three linked judgments",
+      "status": "established",
+      "path": "research/claims/C100.md",
+      "owner": "",
+      "next_step": "Use the three judgments at normalized endpoints in Q093.",
+      "depends_on": [
+        "C096"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ApplicationResultRead.lean",
+        "formal/FrontierResearch/Lowering/ConstructorSource.lean",
+        "formal/FrontierResearch/Lowering/ConstructorInput.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "One fixed first-order declaration serves every caller in the two-test unary case",
+      "status": "established",
+      "path": "research/claims/C101.md",
+      "owner": "",
+      "next_step": "Test independently quantified operands in Q093.",
+      "depends_on": [
+        "C075",
+        "C100"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UnaryInterface.lean",
+        "formal/FrontierResearch/Lowering/ConstructorInput.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "C102",
+      "title": "Separate constructor choices can prescribe an impossible application type",
+      "status": "established",
+      "path": "research/claims/C102.md",
+      "owner": "",
+      "next_step": "Use the inhabited incompatibility control to test proposed joins in Q093.",
+      "depends_on": [
+        "C038",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ConstructorInterpolation.lean",
+        "formal/FrontierResearch/Lowering/ConstructorBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "C103",
+      "title": "One shared constructor list suffices for every call in a finite family",
+      "status": "established",
+      "path": "research/claims/C103.md",
+      "owner": "",
+      "next_step": "Remove the common-list premise when both operand declarations are quantified independently.",
+      "depends_on": [
+        "C087",
+        "C091",
+        "C100"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ConstructorForm.lean",
+        "formal/FrontierResearch/Lowering/ConstructorSource.lean",
+        "formal/FrontierResearch/Lowering/ConstructorRows.lean",
+        "formal/FrontierResearch/Lowering/ConstructorFamily.lean",
+        "formal/FrontierResearch/Lowering/FiniteConstructor.lean",
+        "formal/FrontierResearch/Lowering/ConstructorExamples.lean",
+        "formal/FrontierResearch/Lowering/ConstructorProgram.lean",
+        "formal/FrontierResearch/Lowering/VectorFamilies.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "Q090",
+      "title": "Can the original application recover one constructor for both ends of its operand?",
+      "status": "resolved",
+      "path": "research/questions/Q090.md",
+      "owner": "",
+      "next_step": "C100 and C101 settle the source inversion and the uniform two-test case.",
+      "depends_on": [
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ConstructorWitness.lean",
+        "formal/FrontierResearch/Lowering/ConstructorInput.lean",
+        "formal/FrontierResearch/Lowering/ConstructorSource.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "Q091",
+      "title": "Which different outer shapes can one closed unary constructor produce?",
+      "status": "resolved",
+      "path": "research/questions/Q091.md",
+      "owner": "",
+      "next_step": "C102 settles the mixed-head interpolation test and rejects the proposed action on U and V.",
+      "depends_on": [
+        "C038",
+        "C102"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ConstructorInterpolation.lean",
+        "formal/FrontierResearch/Lowering/ConstructorBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "Q092",
+      "title": "Can one list of constructor arguments select both ends of every call in a finite family?",
+      "status": "resolved",
+      "path": "research/questions/Q092.md",
+      "owner": "",
+      "next_step": "C103 proves the finite-family and whole-program statements for this source class.",
+      "depends_on": [
+        "C103"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ConstructorRows.lean",
+        "formal/FrontierResearch/Lowering/ConstructorFamily.lean",
+        "formal/FrontierResearch/Lowering/FiniteConstructor.lean",
+        "formal/FrontierResearch/Lowering/ConstructorProgram.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "Q093",
+      "title": "Can two independently quantified operands meet at one type before picking a caller?",
+      "status": "open",
+      "path": "research/questions/Q093.md",
+      "owner": "",
+      "next_step": "Require a nonconstant observation and start from two real requests to one source with separately quantified operands.",
+      "depends_on": [
+        "C098",
+        "C099",
+        "C100",
+        "C101",
+        "C102",
+        "C103",
+        "C104"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ApplicationResultRead.lean",
+        "formal/FrontierResearch/Lowering/ConstructorInput.lean",
+        "formal/FrontierResearch/Lowering/FiniteConstructor.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C104",
+      "title": "Two independently quantified operands can meet at an endofunction type",
+      "status": "established",
+      "path": "research/claims/C104.md",
+      "owner": "",
+      "next_step": "Track unequal output endpoints in Q093, where the constant constructor may no longer suffice.",
+      "depends_on": [
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ConstantConstructorJoin.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
     }
   ]
 }

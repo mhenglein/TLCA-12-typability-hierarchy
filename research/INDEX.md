@@ -416,6 +416,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Recover a dependency between two general source instances that is valid before caller selection.
 
+- [C100: A raw application at any proper result reduces to three linked judgments](../research/claims/C100.md) (established)
+  - Owner: unassigned
+  - Next: Use the three judgments at normalized endpoints in Q093.
+
+- [C101: One fixed first-order declaration serves every caller in the two-test unary case](../research/claims/C101.md) (established)
+  - Owner: unassigned
+  - Next: Test independently quantified operands in Q093.
+
+- [C102: Separate constructor choices can prescribe an impossible application type](../research/claims/C102.md) (established)
+  - Owner: unassigned
+  - Next: Use the inhabited incompatibility control to test proposed joins in Q093.
+
+- [C103: One shared constructor list suffices for every call in a finite family](../research/claims/C103.md) (established)
+  - Owner: unassigned
+  - Next: Remove the common-list premise when both operand declarations are quantified independently.
+
+- [C104: Two independently quantified operands can meet at an endofunction type](../research/claims/C104.md) (established)
+  - Owner: unassigned
+  - Next: Track unequal output endpoints in Q093, where the constant constructor may no longer suffice.
+
 ## Experiments
 
 No records yet.
@@ -448,7 +468,7 @@ No records yet.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
-  - Next: The first author’s exact institutional record 11579/3309 contains metadata only. Recover the theorem pages and compare the whole-derivation condition with the C097 two-input example.
+  - Next: Verify the derivation-wide occurrence condition on the original theorem pages and test it against the two-input, three-probe source in C103.
 
 - [Q009: Can the saturated and curried rules be related on the same pure term?](../research/questions/Q009.md) (open)
   - Owner: unassigned
@@ -764,7 +784,7 @@ No records yet.
 
 - [Q087: Can one first-order declaration serve all finite callers of Church numeral one?](../research/questions/Q087.md) (open)
   - Owner: unassigned
-  - Next: Derive a shared constructor dependency from an arbitrary numeral-one source trace and retain it before caller selection in Q089.
+  - Next: Extend C103 to genuinely independent operator and operand instantiations in Q093.
 
 - [Q088: Can two projections preserve an intermediate type that has no first-order representative?](../research/questions/Q088.md) (resolved)
   - Owner: unassigned
@@ -772,4 +792,20 @@ No records yet.
 
 - [Q089: Can one family of constructor choices retain the dependency at f x?](../research/questions/Q089.md) (open)
   - Owner: unassigned
-  - Next: Find a source equation that cannot be factored through one shared unary input, then test other possible first-order declarations.
+  - Next: Q093 studies compatibility when both operands carry independently quantified templates.
+
+- [Q090: Can the original application recover one constructor for both ends of its operand?](../research/questions/Q090.md) (resolved)
+  - Owner: unassigned
+  - Next: C100 and C101 settle the source inversion and the uniform two-test case.
+
+- [Q091: Which different outer shapes can one closed unary constructor produce?](../research/questions/Q091.md) (resolved)
+  - Owner: unassigned
+  - Next: C102 settles the mixed-head interpolation test and rejects the proposed action on U and V.
+
+- [Q092: Can one list of constructor arguments select both ends of every call in a finite family?](../research/questions/Q092.md) (resolved)
+  - Owner: unassigned
+  - Next: C103 proves the finite-family and whole-program statements for this source class.
+
+- [Q093: Can two independently quantified operands meet at one type before picking a caller?](../research/questions/Q093.md) (open)
+  - Owner: unassigned
+  - Next: Require a nonconstant observation and start from two real requests to one source with separately quantified operands.
