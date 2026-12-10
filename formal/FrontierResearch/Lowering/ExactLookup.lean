@@ -4,9 +4,12 @@ import FrontierResearch.Lowering.Representability
 import FrontierResearch.Lowering.LookupNormalForm
 import FrontierResearch.Lowering.LookupHeads
 
-/-! Exact variable lookup with a first-order declaration. The proof follows
-the leading quantifiers of the declaration, with freedom to reselect any
-of the constructor arguments already supplied. -/
+/-! Exact replay of implicit type operations.
+
+Normalize the declaration and inspect its leading universal binders. If every
+one has order at most one, every lookup can keep the original declaration and
+result using only ordinary term-level instantiations. Types below an arrow and
+arguments of a variable-headed application spine are unrestricted. -/
 namespace FrontierResearch.Lowering.ExactLookup
 
 open Problem5 Problem5.Omega OmegaTrace LocalReduction
@@ -15,6 +18,24 @@ open FiniteClients (prefixSub instantiate_prefix prefixSub_map_get)
 
 abbrev Ordinary (d : List Kind) (g : List Ty) (m : Term) (a : Ty) : Prop :=
   ∃ h : Trace d g m a, firstOnly h = true
+
+/-- Inspect only consecutive outer universal binders. Use `prefixOK` on a
+well-kinded declaration to normalize constructor redexes before this test. -/
+def lowPrefix : Ty → Bool
+  | .all k b => F1.firstKind k && lowPrefix b
+  | _ => true
+
+def prefixOK (ka : HasKind d a .star) : Bool := lowPrefix (key ka).val
+
+theorem lowPrefix_rename (t : Ty) (r : Nat → Nat) : lowPrefix (t.rename r) = lowPrefix t := by
+  induction t generalizing r with
+  | all k b ih => simp only [Ty.rename, lowPrefix, ih]
+  | _ => rfl
+
+theorem lowPrefix_first (ht : F1.HasKind d t k) : lowPrefix t = true := by
+  induction ht with
+  | all _ ih => simp only [lowPrefix, F1.FirstKind.ok, ih, Bool.and_self]
+  | _ => rfl
 
 /-- Constructor arguments for the already-consumed prefix, youngest first. -/
 private inductive Arguments (d : List Kind) : List Kind → List Ty → Prop where
@@ -46,22 +67,19 @@ private theorem prefix_tail (xs : List Ty) (i : Nat) :
 declaration. Every earlier argument may be chosen again in the same context. -/
 private def PrefixUse (d : List Kind) (g : List Ty) (m : Term) (t : Ty) : Prop :=
   ∃ (ks : List Kind) (b : Ty) (xs : List Ty),
-    F1.FirstContext ks ∧ F1.HasKind (ks ++ d) b .star ∧ BetaNormal b ∧ Arguments d ks xs ∧
+    HasKind (ks ++ d) b .star ∧ lowPrefix b = true ∧ BetaNormal b ∧ Arguments d ks xs ∧
     Conv (b.subst (prefixSub xs)) t ∧
     ∀ ys, Arguments d ks ys → Ordinary d g m (b.subst (prefixSub ys))
 
-private theorem start {p : Ty} (hp : F1.HasKind d p .star)
-    (eq : Conv a p) (base : Ordinary d g m a) : PrefixUse d g m a := by
-  let n := key (F1.Embedding.hasKind_embed hp)
-  have cv := eq.trans n.property.2
-  have kn := (F1.conv_wellKinded (ConversionReflection.key_in_f1 hp)).2
-  refine ⟨[], n.val, [], trivial, kn, n.property.1, .nil, ?_, ?_⟩
+private theorem start (hp : HasKind d p .star) (np : BetaNormal p) (low : lowPrefix p = true)
+    (cv : Conv a p) (base : Ordinary d g m a) : PrefixUse d g m a := by
+  refine ⟨[], p, [], hp, low, np, .nil, ?_, ?_⟩
   · simpa only [prefixSub, tyIdentity] using cv.sym
   · intro ys args
     cases args
     obtain ⟨v, good⟩ := base
     simpa only [prefixSub, tyIdentity] using
-      (show Ordinary d g m n.val from ⟨.conv v cv (F1.Embedding.hasKind_embed kn), good⟩)
+      (show Ordinary d g m p from ⟨.conv v cv hp, good⟩)
 
 private theorem finish (p : PrefixUse d g m t) (kt : HasKind d t .star) :
     Ordinary d g m t := by
@@ -76,16 +94,17 @@ private theorem from_bottom (base : Ordinary d g m FreeHeadLowering.bottom)
 
 /-- An original leading quantifier consumes its actual argument, while the
 proof for the remaining suffix retains every alternative choice. -/
-private theorem consume_all (kinds : F1.FirstContext ks)
-    (kind : F1.HasKind (ks ++ d) (.all k b) .star) (normal : BetaNormal (.all k b))
+private theorem consume_all (kind : HasKind (ks ++ d) (.all k b) .star)
+    (low : lowPrefix (.all k b) = true) (normal : BetaNormal (.all k b))
     (args : Arguments d ks xs) (cv : Conv ((Ty.all k b).subst (prefixSub xs)) (.all q c))
     (rebuild : ∀ ys, Arguments d ks ys → Ordinary d g m ((Ty.all k b).subst (prefixSub ys)))
     (ka : HasKind d a q) : PrefixUse d g m (instantiate c a) := by
   obtain ⟨rfl, bodies⟩ := NormalInversion.all_parts cv
+  obtain ⟨ordinary, tailLow⟩ := Bool.and_eq_true_iff.mp low
   cases kind with
   | all kb =>
     have nb : BetaNormal b := by cases normal; assumption
-    refine ⟨k :: ks, b, a :: xs, ⟨inferInstance, kinds⟩, kb, nb, .cons ka args, ?_, ?_⟩
+    refine ⟨k :: ks, b, a :: xs, kb, tailLow, nb, .cons ka args, ?_, ?_⟩
     · rw [← instantiate_prefix]
       exact Rigid.raw_sub bodies (FiniteClients.oneSub a)
     · intro ys typed
@@ -93,7 +112,7 @@ private theorem consume_all (kinds : F1.FirstContext ks)
       | @cons x _ _ tail hx ht =>
         obtain ⟨v, good⟩ := rebuild tail ht
         rw [← instantiate_prefix]
-        exact ⟨.inst v hx, Bool.and_eq_true_iff.mpr ⟨good, F1.FirstKind.ok⟩⟩
+        exact ⟨.inst v hx, Bool.and_eq_true_iff.mpr ⟨good, ordinary⟩⟩
 
 private def Progress (d : List Kind) (g : List Ty) (m : Term) (t : Ty) : Prop :=
   Ordinary d g m FreeHeadLowering.bottom ∨ PrefixUse d g m t
@@ -140,24 +159,13 @@ private theorem elim_kind (chain : LookupNormalForm.Elim d a t) (ka : HasKind d 
 private theorem bottom_first : F1.HasKind d FreeHeadLowering.bottom .star := .all (.var rfl)
 
 private def constantArgs (ks : List Kind) : List Ty :=
-  ks.map (fun k => LookupHeads.firstConstant k FreeHeadLowering.bottom)
+  ks.map (fun k => LookupHeads.constantAt k FreeHeadLowering.bottom)
 
-private theorem constants_typed (d : List Kind) (kinds : F1.FirstContext ks) :
+private theorem constants_typed (d : List Kind) (ks : List Kind) :
     Arguments d ks (constantArgs ks) := by
   induction ks with
   | nil => exact .nil
-  | cons k ks ih =>
-    exact .cons (F1.Embedding.hasKind_embed (LookupHeads.firstConstant_kind bottom_first kinds.1))
-      (ih kinds.2)
-
-private theorem first_at {j : Nat} (ctx : F1.FirstContext ks) (look : ks[j]? = some k) :
-    F1.FirstKind k := by
-  induction ks generalizing j with
-  | nil => simp at look
-  | cons q qs ih =>
-    cases j with
-    | zero => cases Option.some.inj look; exact ctx.1
-    | succ i => exact ih ctx.2 look
+  | cons k ks ih => exact .cons (LookupHeads.constantAt_kind k bottom_first) ih
 
 /-- At a high call the head is either an original leading binder, an arrow,
 or a constructor variable. A variable in the consumed prefix can be set to
@@ -165,23 +173,22 @@ a constant returning ∀X.X. A variable from the ambient kind context is
 rigid and cannot expose a universal quantifier. -/
 private theorem advance (p : PrefixUse d g m (.all q c)) (ka : HasKind d a q) :
     Progress d g m (instantiate c a) := by
-  obtain ⟨ks, body, xs, first, kind, normal, args, cv, rebuild⟩ := p
-  rcases LookupHeads.normal_proper_cases normal kind with ⟨j,b,rfl⟩ | ⟨u,v,rfl⟩ | ⟨i,k,spine⟩
-  · exact .inr (consume_all first kind normal args cv rebuild ka)
+  obtain ⟨ks, body, xs, kind, low, normal, args, cv, rebuild⟩ := p
+  rcases LookupHeads.omega_proper_cases normal kind with ⟨j,b,rfl⟩ | ⟨u,v,rfl⟩ | ⟨i,k,spine⟩
+  · exact .inr (consume_all kind low normal args cv rebuild ka)
   · exact (NormalInversion.arrow_not_all cv).elim
   · by_cases localHead : i < ks.length
     · have slot := spine.lookup
       rw [List.getElem?_append_left localHead] at slot
-      have hk := first_at first slot
       have index : ks.get ⟨i,localHead⟩ = k := by
         rw [List.getElem?_eq_getElem localHead] at slot
         exact Option.some.inj slot
       have headChoice : prefixSub (constantArgs ks) i =
-          LookupHeads.firstConstant k FreeHeadLowering.bottom := by
+          LookupHeads.constantAt k FreeHeadLowering.bottom := by
         exact (prefixSub_map_get _ ks ⟨i,localHead⟩).trans
-          (congrArg (fun j => LookupHeads.firstConstant j FreeHeadLowering.bottom) index)
-      obtain ⟨value, good⟩ := rebuild _ (constants_typed d first)
-      have eq := spine.sub_constant_proper _ headChoice (bottom_first (d := [])) hk
+          (congrArg (fun j => LookupHeads.constantAt j FreeHeadLowering.bottom) index)
+      obtain ⟨value, good⟩ := rebuild _ (constants_typed d ks)
+      have eq := spine.sub_constant_any_proper _ headChoice (bottom_first (d := []))
       exact .inl ⟨.conv value eq (F1.Embedding.hasKind_embed bottom_first), good⟩
     · have hlen := args.length_eq
       have atTail := prefix_tail xs (i - xs.length)
@@ -191,10 +198,11 @@ private theorem advance (p : PrefixUse d g m (.all q c)) (ka : HasKind d a q) :
 
 
 private theorem elim_replay (chain : LookupNormalForm.Elim d a t) (base : Ordinary d g m a)
-    (hp : F1.HasKind d p .star) (cv : Conv a p) : Ordinary d g m t := by
+    (hp : HasKind d p .star) (np : BetaNormal p) (low : lowPrefix p = true)
+    (cv : Conv a p) : Ordinary d g m t := by
   have ready : Progress d g m t := by
     induction chain with
-    | base => exact .inr (start hp cv base)
+    | base => exact .inr (start hp np low cv base)
     | inst _ hk ih =>
       rcases ih with bot | rest
       · exact .inl bot
@@ -204,20 +212,38 @@ private theorem elim_replay (chain : LookupNormalForm.Elim d a t) (base : Ordina
   have kt := elim_kind chain (proper h.typing)
   exact ready.elim (fun bot => from_bottom bot kt) (fun rest => finish rest kt)
 
-/-- Replay an arbitrary implicit type-rule chain from a first-order representable
-declaration. The subject can be any term already supplied at the declaration
-with an ordinary proof. The result may still contain higher-order constructors. -/
-theorem replay (chain : LookupNormalForm.NormalUse d a t) (base : Ordinary d g m a)
-    (hp : F1.HasKind d p .star) (cv : Conv a p) : Ordinary d g m t := by
+private theorem replay_normal (chain : LookupNormalForm.NormalUse d a t) (base : Ordinary d g m a)
+    (hp : HasKind d p .star) (np : BetaNormal p) (low : lowPrefix p = true)
+    (cv : Conv a p) : Ordinary d g m t := by
   induction chain generalizing g p with
-  | elim e => exact elim_replay e base hp cv
+  | elim e => exact elim_replay e base hp np low cv
   | @gen q d b t A inner eq hk ih =>
     obtain ⟨v, ok⟩ := base
     have shifted := LocalReduction.under_kind v ok q
-    have kp : F1.HasKind (q :: d) (p.rename Nat.succ) .star :=
-      F1.Boundary.kind_rename (r := Nat.succ) hp (fun {_ _} look => look)
-    obtain ⟨body, good⟩ := ih shifted kp (convRename cv Nat.succ)
+    have kp : HasKind (q :: d) (p.rename Nat.succ) .star :=
+      ProducersSyntax.omega_rename (r := Nat.succ) hp (fun {_ _} look => look)
+    obtain ⟨body, good⟩ := ih shifted kp (normalRename np _) ((lowPrefix_rename _ _).trans low)
+      (convRename cv Nat.succ)
     exact ⟨.conv (.gen body) eq hk, good⟩
+
+/-- Any ordinarily typed subject at a declaration with a low leading prefix
+can replay every normalized chain, at the exact same output type. -/
+theorem replay_prefix (chain : LookupNormalForm.NormalUse d a t) (base : Ordinary d g m a)
+    (ka : HasKind d a .star) (ok : prefixOK ka = true) : Ordinary d g m t :=
+  replay_normal chain base (key_kind ka) (key ka).property.1 ok (key ka).property.2
+
+/-- The check applies to every lookup, including locally bound variables. -/
+theorem variable_prefix_replay (source : HasType d g (.var i) t) (slot : g[i]? = some a)
+    (ka : HasKind d a .star) (ok : prefixOK ka = true) : Ordinary d g (.var i) t :=
+  replay_prefix (LookupNormalForm.of_hasType source rfl slot) ⟨.var slot ka, rfl⟩ ka ok
+
+/-- A declaration with a first-order representative always admits exact replay. -/
+theorem replay (chain : LookupNormalForm.NormalUse d a t) (base : Ordinary d g m a)
+    (hp : F1.HasKind d p .star) (cv : Conv a p) : Ordinary d g m t := by
+  let n := key (F1.Embedding.hasKind_embed hp)
+  have kn := (F1.conv_wellKinded (ConversionReflection.key_in_f1 hp)).2
+  exact replay_normal chain base (F1.Embedding.hasKind_embed kn) n.property.1 (lowPrefix_first kn)
+    (cv.trans n.property.2)
 
 theorem variable_ordinary (source : HasType d g (.var i) t) (slot : g[i]? = some a)
     (ka : HasKind d a .star) (ok : Representability.canRepresent ka = true) :
