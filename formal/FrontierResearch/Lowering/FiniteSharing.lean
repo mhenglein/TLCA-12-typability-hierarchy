@@ -1,6 +1,7 @@
 import FrontierResearch.Lowering.BinderMaps
 import FrontierResearch.Lowering.QuantifiedClients
 import FrontierResearch.Lowering.ExactLookup
+import FrontierResearch.Lowering.PolymorphicExpansion
 
 /-! A finite-family proof for a supplier can be reused with independently
 open callers and with higher-order parameters supplied by those callers. -/
@@ -44,5 +45,15 @@ theorem specialized_family (src : HasType outer [] m a) (family : Serves m (quan
   have start := HasType.var (i := 0) (g := [quantify outer a]) (d := ds i) rfl
     (ProducersSyntax.omega_closed (LocalKinding.proper closed))
   exact SharedLookup.applyUse (LookupNormalForm.of_hasType (use i) rfl rfl) ((values i).apply start)
+
+/-- A reduction may contract redexes anywhere if each contracted term
+binder occurs exactly once. Lower at the endpoint, then restore the very
+same declaration to the original unreduced supplier. -/
+theorem along_linear_path (path : LinearExpansion.LinearSteps m v) (src : HasType [] [] m a)
+    (atEnd : HasType [] [] v a → Serves v a) : Serves m a := by
+  have endpoint := SpliceOmega.typing_steps src (by simp) (LinearExpansion.subject_steps_of_linear path)
+  intro n t kt use
+  obtain ⟨p,prod,calls⟩ := atEnd endpoint t kt use
+  exact ⟨p,PolymorphicExpansion.reverse_steps path prod (by simp [SubjectPreservation.WellFormed]),calls⟩
 
 end FrontierResearch.Lowering.FiniteSharing
