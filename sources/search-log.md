@@ -68,3 +68,5 @@ The UK catalogue check used title and ISSN queries plus readback by catalogue re
 We checked the text of all 175 messages linked by the public 1993 TYPES index. Kucan’s question and the coauthor’s reply are the two relevant matches. The reply refers readers to the paper for the condition. The original theorem page, its exact hypothesis and coverage of #4 remain unverified. [Archive check and source links](ghr93.md#the-1993-types-exchange)
 
 On 10 December we checked both ISSNs against HathiTrust's digitized-volume inventory. The print record lists 41 items, with a gap at the volume containing GHR93. The coauthors’ UPO and Udine institutional search pages returned HTTP 403 in this session, so they give no negative evidence about deposits. [Volume-level evidence and print leads](ghr93.md#hathitrusts-digitized-serial-holdings)
+
+The AMS public lookup identifies the contemporary Mathematical Reviews entry as MR1270348 (95f:03024) and names its reviewer. The full review required institutional sign-in. Its public metadata confirm the article identity. The exact printed restriction remains open. [Search details and links](ghr93.md#the-mathematical-reviews-entry)

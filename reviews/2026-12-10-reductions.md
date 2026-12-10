@@ -12,9 +12,13 @@ The integrator built a fresh source archive of [a4d3828](https://github.com/mhen
 
 The rule for an arbitrary computed subject still asks for an ordinary proof at U. The syntax check constructs this proof only for the stated application trees and marked variable declarations. The type U is different from the free-head declaration ∀X.X. The checked asymmetric example shows that a closed identity tree can have a type rejected by the U lookup test. [Computed-site rule and syntax check](../formal/FrontierResearch/Lowering/ComputedInstances.lean)
 
+A second reader rebuilt [f339d25](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/f339d2579a4124f303370d5712d7571eaff5b299) from a fresh archive. Their client used a mixed tree in kind context [★] with two U declarations, then removed one to check rejection. In both calculi they tested the closed-tree equivalence at the open result α→α in term context [α]. They also checked the two actual high arguments, the empty replacement context, and the inhabited asymmetric result above. The client used only `propext` and `Quot.sound`.
+
 ## A smaller counterexample after a closed erasure
 
 The proof author established the two exclusions for minimal terms at [e5dfb7a](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/e5dfb7a575e44daebf87e6fedba605fe8313a570). The integrator compiled a separate client of the stronger split at [df13033](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/df130338413611d69143b01860e7602e4202ad6e). It places an actual closed erasure below a lambda in an argument, supplies independent empty-context typings, and recovers a typing of the entire original term. It checks the impossibility of a closed-erasure certificate when the discarded operand is an ambient variable. The F₁ equivalence uses `propext` and `Quot.sound`. The reduction to residual terms also uses `Classical.choice`. [C072](../research/claims/C072.md)
+
+The second reader also tested the split on λx.((λz.x) I), which reduces to λx.x, and tested a separate rejected step whose discarded operand was an open variable. These uses passed with `propext` and `Quot.sound`.
 
 ## Free heads and the limit at lambdas
 
