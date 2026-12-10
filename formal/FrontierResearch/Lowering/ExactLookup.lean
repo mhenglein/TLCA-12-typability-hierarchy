@@ -1,6 +1,7 @@
 import FrontierResearch.Lowering.ComputedInstances
 import FrontierResearch.Lowering.FreeHeadLowering
 import FrontierResearch.Lowering.Representability
+import FrontierResearch.Lowering.VariableSpine
 import FrontierResearch.Lowering.LookupNormalForm
 import FrontierResearch.Lowering.LookupHeads
 
@@ -129,25 +130,61 @@ private theorem context_cut (ctx : F1.FirstContext d) : d.map LocalProjection.cu
     letI : F1.FirstKind k := ctx.1
     simp only [List.map_cons, LocalClasses.cut_first, ih ctx.2]
 
+/-- A first-order context is projected by normalizing each declaration. Keep
+the original slot alongside its F₁ conversion, to restore all declarations. -/
+private theorem first_env (wf : SubjectPreservation.WellFormed d g) :
+    ∃ e, LocalTrace.Env d g e ∧ SubjectPreservation.WellFormed d e ∧
+      ∀ {i : Nat} {x : Ty}, e[i]? = some x → ∃ y, g[i]? = some y ∧ F1.Conv d .star y x := by
+  induction g with
+  | nil => exact ⟨[], .nil, by simp [SubjectPreservation.WellFormed], by simp⟩
+  | cons a g ih =>
+    have ka := wf a (.head _)
+    have cv := ConversionReflection.key_in_f1 ka
+    obtain ⟨e, env, ew, slots⟩ := ih (fun t ht => wf t (.tail _ ht))
+    have step := LocalTrace.Env.cons (F1.Embedding.hasKind_embed ka) env
+    rw [LocalClasses.project_first ka] at step
+    refine ⟨_,step,?_,?_⟩
+    · intro t ht
+      rcases List.mem_cons.mp ht with rfl | ht
+      · exact (F1.conv_wellKinded cv).2
+      · exact ew t ht
+    · intro i x look
+      cases i with
+      | zero => cases Option.some.inj look; exact ⟨_,rfl,cv⟩
+      | succ j =>
+        obtain ⟨y,orig,eq⟩ := slots look
+        exact ⟨y,orig,eq⟩
+
+/-- Ordinary replay preserves the complete judgment when its external context
+and result already belong to F₁. Intermediate proof types remain unrestricted. -/
+theorem Ordinary.exact_typing (h : Ordinary d g m t) (ctx : F1.FirstContext d)
+    (wf : SubjectPreservation.WellFormed d g) (kt : F1.HasKind d t .star) :
+    F1.HasType d g m t := by
+  obtain ⟨v, ok⟩ := h
+  obtain ⟨e,env,ew,slots⟩ := first_env wf
+  have low := LocalTrace.lower v (LocalClasses.covered_accepts v (firstOnly_covered v ok)) env
+  rw [context_cut ctx, LocalClasses.project_first kt] at low
+  have subs : SubjectPreservation.TypedSub d e g (fun i => Term.var (id i)) := by
+    intro i x look
+    obtain ⟨y,orig,cv⟩ := slots look
+    have ⟨ky,kx⟩ := F1.conv_wellKinded cv
+    exact .conv (.var orig ky) cv kx
+  have restored := SubjectPreservation.typing_subst low ew subs
+  rw [VariableSpine.subst_vars, Subject.rename_id] at restored
+  exact .conv restored (ConversionReflection.key_in_f1 kt).sym kt
+
 private theorem exact_slot (ctx : F1.FirstContext d)
     (ka : F1.HasKind d a .star) (kt : F1.HasKind d t .star) (slot : g[i]? = some a)
     (ord : Ordinary d [a] (.var 0) t) : F1.HasType d g (.var i) t := by
-  obtain ⟨h, good⟩ := ord
-  have lowered := LocalTrace.lower h (LocalClasses.covered_accepts h (firstOnly_covered h good))
-    (.cons (F1.Embedding.hasKind_embed ka) .nil)
-  rw [context_cut ctx, LocalClasses.project_first ka, LocalClasses.project_first kt] at lowered
-  have ca := ConversionReflection.key_in_f1 ka
-  have ct := ConversionReflection.key_in_f1 kt
-  have kn := (F1.conv_wellKinded ca).2
-  have old := F1.HasType.conv (F1.HasType.var slot ka) ca kn
-  have subst := SubjectPreservation.typing_subst lowered
-    (by simpa [SubjectPreservation.WellFormed] using kn) (g' := g) (s := fun _ => .var i)
-  have lookup : SubjectPreservation.TypedSub d [(key (F1.Embedding.hasKind_embed ka)).val] g (fun _ => .var i) := by
+  have wf : SubjectPreservation.WellFormed d [a] := by simpa [SubjectPreservation.WellFormed] using ka
+  have lowered := ord.exact_typing ctx wf kt
+  have subst := SubjectPreservation.typing_subst lowered wf (g' := g) (s := fun _ => .var i)
+  have lookup : SubjectPreservation.TypedSub d [a] g (fun _ => .var i) := by
     intro j b here
     cases j with
-    | zero => cases Option.some.inj here; exact old
+    | zero => cases Option.some.inj here; exact .var slot ka
     | succ j => simp at here
-  exact .conv (subst lookup) ct.sym kt
+  exact subst lookup
 
 private theorem elim_kind (chain : LookupNormalForm.Elim d a t) (ka : HasKind d a .star) :
     HasKind d t .star := by
