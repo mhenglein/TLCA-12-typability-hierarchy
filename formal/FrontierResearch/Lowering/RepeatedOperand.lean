@@ -9,7 +9,7 @@ namespace FrontierResearch.Lowering.RepeatedOperand
 open Problem5 Problem5.Omega FiniteClients OpenObservations DomainHeads
 open ConstantConstructorJoin
 
-private theorem fill_pair (k a b : Ty) :
+theorem fill_pair (k a b : Ty) :
     (pair a b).subst (prefixSub [k]) = .arr (.app k a) (.app k b) := by
   have sub : prefixSub [k] = oneSub k := by funext i; cases i <;> rfl
   rw [sub]
@@ -17,12 +17,14 @@ private theorem fill_pair (k a b : Ty) :
     (.app k ((b.rename Nat.succ).subst (oneSub k))) = _
   rw [StateTransition.drop_rename,StateTransition.drop_rename]
 
-/-- The operand can quantify an arbitrary number of arbitrary kinds, with
-any template B on both sides of its arrow. An actual typing of E forces one
-unary G to merge A,B and simultaneously realize its two prescribed outputs. -/
-theorem observations (src : HasType d [] (F1.Q010.numeral 1)
-    (.arr (op a b p q) (.arr (quantify ys (.arr v v)) (.arr x z)))) :
-    ∃ k, HasKind d k Rigid.unary ∧ Conv (.app k a) (.app k b) ∧
+/-- Recover the operator's unary constructor and the operand's full list
+of arguments from a single typing. Each list is chosen once for both ends
+of its arrow. The operator also fixes both ends of the result. -/
+theorem operand_instances (src : HasType d [] (F1.Q010.numeral 1)
+    (.arr (op a b p q) (.arr (quantify ys (.arr v w)) (.arr x z)))) :
+    ∃ k vs, HasKind d k Rigid.unary ∧ Arguments d ys vs ∧
+      Conv (.app k a) (v.subst (prefixSub vs)) ∧
+      Conv (.app k b) (w.subst (prefixSub vs)) ∧
       Conv (.app k p) x ∧ Conv (.app k q) z := by
   have allk := LocalKinding.proper src
   have kf := LocalTrace.left allk
@@ -46,13 +48,22 @@ theorem observations (src : HasType d [] (F1.Q010.numeral 1)
     change HasKind d ((pair p q).subst (prefixSub [k])) .star at kr
     rw [fill_pair] at dom cod kd kr
     have argument := HasType.conv operand dom.sym kd
-    obtain ⟨_,_,left,right⟩ := ConstructorSource.read_operator (ks := ys) (dom := v) (cod := v)
+    obtain ⟨vs,av,left,right⟩ := ConstructorSource.read_operator (ks := ys) (dom := v) (cod := w)
       (by rfl) argument
     have core := HasType.conv (HasType.var (i := 0) (g := [Ty.arr (.app k p) (.app k q)]) rfl kr)
       cod (LocalTrace.right (LocalKinding.proper fn))
     have result := SharedLookup.applyUse (LookupNormalForm.of_hasType read rfl rfl) core
     obtain ⟨outL,outR⟩ := RigidAtoms.conv_arr_parts (SharedLookupExamples.arrow_lookup result)
-    exact ⟨k,kk,left.sym.trans right,outL,outR⟩
+    exact ⟨k,vs,kk,av,left.sym,right.sym,outL,outR⟩
+
+/-- For an operand with a repeated body, the operator's two input probes
+must agree, whatever argument list the operand uses. -/
+theorem observations (src : HasType d [] (F1.Q010.numeral 1)
+    (.arr (op a b p q) (.arr (quantify ys (.arr v v)) (.arr x z)))) :
+    ∃ k, HasKind d k Rigid.unary ∧ Conv (.app k a) (.app k b) ∧
+      Conv (.app k p) x ∧ Conv (.app k q) z := by
+  obtain ⟨k,_,kk,_,left,right,outL,outR⟩ := operand_instances src
+  exact ⟨k,kk,left.trans right.sym,outL,outR⟩
 
 /-- Distinct observed outputs force the two operator input probes to agree.
 This holds in the original context even when higher-order variables are free. -/
@@ -91,7 +102,7 @@ theorem independently_inhabited_rejection :
 
 /-- An occurrence of the bound unary variable at a test forces that test
 to be a proper type already in the surrounding unshifted context. -/
-private theorem test_kind (h : HasKind (Rigid.unary :: d)
+theorem test_kind (h : HasKind (Rigid.unary :: d)
     (.app (.var 0) (a.rename Nat.succ)) .star) : HasKind d a .star := by
   cases h with
   | app fn arg =>

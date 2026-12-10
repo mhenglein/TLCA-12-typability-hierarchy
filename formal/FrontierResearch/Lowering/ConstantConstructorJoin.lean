@@ -14,7 +14,7 @@ def op (a b e f : Ty) := Ty.all Rigid.unary (.arr (pair a b) (pair e f))
 def arg (c d : Ty) := Ty.all Rigid.unary (pair c d)
 def body (a b c d e f t : Ty) := Ty.arr (op a b e f) (.arr (arg c d) (.arr t t))
 
-private theorem pair_kind (ha : F1.HasKind d a .star) (hb : F1.HasKind d b .star) :
+theorem pair_kind (ha : F1.HasKind d a .star) (hb : F1.HasKind d b .star) :
     F1.HasKind (Rigid.unary :: d) (pair a b) .star := by
   have g : F1.HasKind (Rigid.unary :: d) (.var 0) Rigid.unary := .var rfl
   exact .arr (.app g (F1.Boundary.kind_rename ha (fun h => by simpa using h)))
@@ -61,6 +61,17 @@ theorem supplier : F1.HasType [] [] (F1.Q010.numeral 1) declaration := by
   iterate 7 apply F1.HasType.gen
   exact build (.var rfl) (.var rfl) (.var rfl) (.var rfl) (.var rfl) (.var rfl) (.var rfl)
 
+/-- Instantiate the closed constant-choice declaration to all six probes. -/
+theorem original_lookup (ha : HasKind outer a .star) (hb : HasKind outer b .star)
+    (hc : HasKind outer c .star) (hj : HasKind outer j .star)
+    (he : HasKind outer e .star) (hf : HasKind outer f .star) (ht : HasKind outer t .star) :
+    HasType [] [declaration] (.var 0) (quantify outer (body a b c j e f t)) := by
+  have kp := F1.Embedding.hasKind_embed (F1.Boundary.typing_is_proper supplier)
+  apply close_over kp
+  have vs : Arguments outer params [a,b,c,j,e,f,t] :=
+    .cons ha (.cons hb (.cons hc (.cons hj (.cons he (.cons hf (.cons ht .nil))))))
+  exact vs.apply (b := template) (.var (i := 0) (g := [declaration]) rfl (ProducersSyntax.omega_closed kp))
+
 /-- The same closed declaration specializes to arbitrary Fω tests and T
 under arbitrary outer kinds. It therefore serves all proper first-order callers. -/
 theorem uniform (ha : HasKind outer a .star) (hb : HasKind outer b .star)
@@ -69,13 +80,8 @@ theorem uniform (ha : HasKind outer a .star) (hb : HasKind outer b .star)
     HasType [] [] (F1.Q010.numeral 1) (quantify outer (body a b c j e f t)) ∧
       ∀ {d u}, F1.FirstContext d → F1.HasKind d u .star →
         HasType d [quantify outer (body a b c j e f t)] (.var 0) u →
-        F1.HasType d [declaration] (.var 0) u := by
-  apply ApplicationDependency.of_lookup supplier
-  have kp := F1.Embedding.hasKind_embed (F1.Boundary.typing_is_proper supplier)
-  apply close_over kp
-  have vs : Arguments outer params [a,b,c,j,e,f,t] :=
-    .cons ha (.cons hb (.cons hc (.cons hj (.cons he (.cons hf (.cons ht .nil))))))
-  exact vs.apply (b := template) (.var (i := 0) (g := [declaration]) rfl (ProducersSyntax.omega_closed kp))
+        F1.HasType d [declaration] (.var 0) u :=
+  ApplicationDependency.of_lookup supplier (original_lookup ha hb hc hj he hf ht)
 
 /-- Both term operands are used. The operator returns its input, and the
 operand supplies an identity on a third test type. Applying E to both keeps
