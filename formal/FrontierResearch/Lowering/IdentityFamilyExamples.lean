@@ -1,5 +1,5 @@
 import FrontierResearch.Lowering.BoundHeadSource
-import FrontierResearch.Lowering.IdentityDirectForm
+import FrontierResearch.Lowering.IdentityClientTraces
 import FrontierResearch.Lowering.SharedLookupExamples
 
 /-! Two concrete higher-order sources. One interchanges two live result
@@ -116,5 +116,50 @@ theorem bound_binary : HasType [] [] Term.identity headSource ∧
     (both (P := fun t => HasType [] [headSource] (.var 0) t) head_calls.1 head_calls.2)
   exact ⟨head_supplier,head_calls.1,head_calls.2,fun eq => NormalInversion.arrow_not_all eq.sym,
     p,prod,calls 0,calls 1⟩
+
+/-- The complete family theorem derives one declaration from the two actual
+lookups in two_by_two. Its two closed endpoints are incomparable. -/
+theorem shared_two_by_two : ∃ p, F1.HasType [] [] Term.identity p ∧
+    F1.HasType [] [p] (.var 0) directL ∧ F1.HasType [] [p] (.var 0) directR := by
+  obtain ⟨p,prod,calls⟩ := FiniteIdentity.all_finite supplier (pair directL directR)
+    (both (P := fun t => F1.HasKind [] t .star) directL_kind directR_kind)
+    (both (P := fun t => HasType [] [source] (.var 0) t) direct_calls.1 direct_calls.2)
+  exact ⟨p,prod,calls 0,calls 1⟩
+
+private abbrev continuation := Ty.arr directL (.arr directR V)
+private abbrev client := Term.lam (.app (.app (.var 0) (.var 1)) (.var 1))
+private abbrev tree := ComputedInstances.ClosedTree.app .identity .identity
+
+/-- The term is (λf.λk.k f f) (I I). It retains both applications of k
+and the supplier redex, and it handles two incomparable demands from one f. -/
+theorem whole_program :
+    ∃ p, F1.HasType [] [] tree.term p ∧ F1.HasType [] [p] client (.arr continuation V) ∧
+      F1.HasType [] [] (.app (.lam client) tree.term) (.arr continuation V) := by
+  have kc : F1.HasKind [] continuation .star := .arr directL_kind (.arr directR_kind kV)
+  let provider := HasType.var (i := 1) (g := [continuation,source]) rfl (LocalKinding.proper supplier)
+  have make (t : Ty) (use : HasType [] [source] (.var 0) t) :=
+    SharedLookup.applyUse (LookupNormalForm.of_hasType use rfl rfl) provider
+  obtain ⟨l⟩ := OmegaTrace.trace_iff.mpr (make directL direct_calls.1)
+  obtain ⟨r⟩ := OmegaTrace.trace_iff.mpr (make directR direct_calls.2)
+  let k := OmegaTrace.Trace.var (i := 0) (g := [continuation,source]) rfl (F1.Embedding.hasKind_embed kc)
+  let body := OmegaTrace.Trace.lam (F1.Embedding.hasKind_embed kc) (.app (.app k l) r)
+  have covered : IdentityClientTraces.Covered 0 body [directL,directR] := by
+    exact .lam _ kc (.app (.app (.var rfl _ (by decide) kc) (.use l directL_kind)) (.use r directR_kind))
+  exact IdentityClientTraces.application tree ((ComputedInstances.closedTree_iff_identity_omega tree source).mpr supplier)
+    body covered trivial
+
+/-- A marked lookup may end below a live type generalization. The result
+quantifies that variable again in the unreduced application (λf.f) I. -/
+theorem live_type_binder :
+    ∃ p, F1.HasType [] [] Term.identity p ∧ F1.HasType [] [p] (.var 0) requestX ∧
+      F1.HasType [] [] (.app (.lam (.var 0)) Term.identity) requestX := by
+  have base := HasType.var (i := 0) (d := [.star]) (g := [headSource]) rfl
+    (ProducersSyntax.omega_closed (LocalKinding.proper head_supplier))
+  have observed := HasType.conv (.inst (.inst base (HasKind.var (i := 0) rfl)) kkeep)
+    (passes_conv 5 _) (F1.Embedding.hasKind_embed kXV)
+  obtain ⟨tr⟩ := OmegaTrace.trace_iff.mpr observed
+  let body : OmegaTrace.Trace [] [headSource] (.var 0) requestX := .gen tr
+  have cover : IdentityClientTraces.Covered 0 body [requestX] := .gen (.use tr kXV)
+  exact IdentityClientTraces.application .identity head_supplier body cover trivial
 
 end FrontierResearch.Lowering.IdentityFamilyExamples

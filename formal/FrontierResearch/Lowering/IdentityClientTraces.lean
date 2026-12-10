@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.BinderMaps
+import FrontierResearch.Lowering.FiniteIdentity
 import FrontierResearch.Lowering.QuantifiedClients
 
 /-! Read the requests to one shared variable from an actual Fω proof.
@@ -95,5 +95,33 @@ theorem replay {v : Trace d g m t} (cover : Covered i v requests)
   | conv cv _ kt _ ih =>
     have before := ih ctx slot others calls
     exact .conv before (ConversionReflection.reflect_conv (F1.Boundary.typing_is_proper before) kt cv) kt
+
+private theorem closed_in (value : F1.HasType [] [] m p) : F1.HasType d g m p := by
+  have loose := F1Abstraction.type_subst (e := d) (s := Ty.var) value (by simp)
+  have empty : F1.HasType d [] m p := by simpa only [List.map_nil, ConversionCore.tyIdentity] using loose
+  have move := SubjectPreservation.typing_rename empty id (g' := g) (by simp)
+  simpa only [Subject.rename_id] using move
+
+/-- Rebuild the complete unreduced application at its original result. The
+finite list of demands is read from its supplied source trace. The same
+freshly inferred declaration types the actual supplier and the body. -/
+theorem application (tree : ComputedInstances.ClosedTree) (source : HasType [] [] tree.term a)
+    (v : Trace d (a :: g) m t) (cover : Covered 0 v requests) (ctx : F1.FirstContext d) :
+    ∃ p, F1.HasType [] [] tree.term p ∧ F1.HasType d (p :: g) m t ∧
+      F1.HasType d g (.app (.lam m) tree.term) t := by
+  have actual := demands cover (LocalKinding.proper source) ctx (by rfl)
+  let target (j : Fin requests.length) := requests.get j
+  obtain ⟨p,prod,each⟩ := FiniteIdentity.tree_family tree source target
+    (fun j => (actual _ (List.get_mem requests j)).1) (fun j => (actual _ (List.get_mem requests j)).2)
+  have can (r : Ty) (hr : r ∈ requests) : F1.HasType [] [p] (.var 0) r := by
+    obtain ⟨j,rfl⟩ := List.mem_iff_get.mp hr
+    exact each j
+  have kp := F1.Boundary.typing_is_proper prod
+  have body : F1.HasType d (p :: g) m t := replay cover kp ctx rfl (by
+    intro j b ne h
+    cases j with
+    | zero => exact (ne rfl).elim
+    | succ j => exact h) can
+  exact ⟨p,prod,body,.app (.lam (Shared.closed_kind kp) body) (closed_in prod)⟩
 
 end FrontierResearch.Lowering.IdentityClientTraces
