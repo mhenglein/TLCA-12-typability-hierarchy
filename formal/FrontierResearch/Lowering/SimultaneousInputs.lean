@@ -1,5 +1,4 @@
 import FrontierResearch.Lowering.DomainHeads
-import FrontierResearch.Lowering.DependentExtraction
 
 /-! A list of unrestricted constructor inputs at first-order kinds can be
 projected once, before choosing a proper observation. -/
