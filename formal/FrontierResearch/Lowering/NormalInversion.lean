@@ -76,6 +76,38 @@ private theorem reach (h : HasType d g m t) : ∀ body, m = .lam body → Reach 
     obtain ⟨u, v, cv'⟩ := ih b eq
     exact ⟨_, v, cv'.trans cv⟩
 
+private theorem View.typing (v : View body d g t) : HasType d g (.lam body) t := by
+  induction v with
+  | arrow hk hb => exact .lam hk hb
+  | all _ ih => exact .gen ih
+
+/-! These wrappers expose the two shape facts used by clients without
+exporting the private proof-level `View` representation. -/
+
+theorem lambda_normal_shape (h : HasType d g (.lam m) t)
+    (hn : ConversionNormal.BetaNormal t) :
+    (∃ a b, t = .arr a b) ∨ ∃ k b, t = .all k b := by
+  obtain ⟨u, v, cv⟩ := reach h m rfl
+  obtain ⟨w, left, right⟩ := convJoin cv
+  obtain rfl := ConversionNormal.normalStarEq hn right
+  cases v with
+  | arrow =>
+    obtain ⟨a, b, root, _, _⟩ := TraceLowering.star_arrow left
+    exact Or.inl ⟨a, b, root⟩
+  | all =>
+    obtain ⟨b, root, _⟩ := TraceLowering.star_all left
+    exact Or.inr ⟨_, b, root⟩
+
+theorem lambda_all (h : HasType d g (.lam m) (.all k b)) :
+    HasType (k :: d) (g.map (Ty.rename Nat.succ)) (.lam m) b := by
+  obtain ⟨u, v, cv⟩ := reach h m rfl
+  cases v with
+  | arrow => exact (arrow_not_all cv).elim
+  | all inner =>
+    obtain ⟨rfl, bodies⟩ := all_parts cv
+    cases LocalKinding.proper h with
+    | all hb => exact .conv inner.typing bodies hb
+
 /-- Inverting a lambda at an arbitrary arrow also covers polymorphic domains. -/
 theorem arrow_lambda (h : HasType d g (.lam m) (.arr a b)) :
     ∃ x y, HasType d (x :: g) m y ∧ Conv x a ∧ Conv y b := by
