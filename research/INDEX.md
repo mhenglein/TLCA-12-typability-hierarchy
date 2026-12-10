@@ -673,3 +673,11 @@ No records yet.
 - [Q080: Can clients share a constructor input that depends on a fresh result binder?](../research/questions/Q080.md) (open)
   - Owner: unassigned
   - Next: Two live dependent clients share one declaration. Decide whether arbitrary clients admit jointly usable first-order inputs under the result binder.
+
+- [Q081: Can clients share several inputs under several fresh result binders?](../research/questions/Q081.md) (open)
+  - Owner: unassigned
+  - Next: Check simultaneous first-order observations for two inputs and one live result variable.
+
+- [Q082: When can a variable lookup expose a new outer universal after consuming its domain prefix?](../research/questions/Q082.md) (open)
+  - Owner: unassigned
+  - Next: Classify normal argument bodies by the head that remains after their own binders are removed.

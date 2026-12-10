@@ -3202,6 +3202,36 @@
       "reviews": [
         "reviews/2026-12-10-open-observations.md"
       ]
+    },
+    {
+      "id": "Q081",
+      "title": "Can clients share several inputs under several fresh result binders?",
+      "status": "open",
+      "path": "research/questions/Q081.md",
+      "owner": "",
+      "next_step": "Check simultaneous first-order observations for two inputs and one live result variable.",
+      "depends_on": [
+        "Q075",
+        "Q080"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentitySourceSchemas.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q082",
+      "title": "When can a variable lookup expose a new outer universal after consuming its domain prefix?",
+      "status": "open",
+      "path": "research/questions/Q082.md",
+      "owner": "",
+      "next_step": "Classify normal argument bodies by the head that remains after their own binders are removed.",
+      "depends_on": [
+        "Q075",
+        "C081"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
