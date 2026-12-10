@@ -68,7 +68,8 @@ theorem shared (ks qs : List Kind) (src : HasType [] [] Term.identity a)
     intro d t _ kt use
     exact (no_low_demand ks qs first shape use rfl kt).elim
 
-private theorem quantify_append (l r : List Kind) (b : Ty) :
+/-- Close two adjacent lists of universal binders in de Bruijn context order. -/
+theorem quantify_append (l r : List Kind) (b : Ty) :
     quantify (l ++ r) b = quantify r (quantify l b) := by
   induction l generalizing b with
   | nil => rfl
@@ -82,7 +83,9 @@ private theorem normal_no (n : ConversionNormal.BetaNormal b) (head : ∀ q u, b
   obtain ⟨u', eq, _⟩ := TraceLowering.star_all r
   exact head q u' eq
 
-private theorem strip (kt : HasKind d t .star) (nt : ConversionNormal.BetaNormal t) :
+/-- Open all the leading universals of a proper normal type, retaining the
+ambient context and the fact that the residual body cannot expose another. -/
+theorem strip (kt : HasKind d t .star) (nt : ConversionNormal.BetaNormal t) :
     ∃ ks b, t = quantify ks b ∧ HasKind (ks ++ d) b .star ∧
       ConversionNormal.BetaNormal b ∧ NoUniversal b := by
   induction t generalizing d with
