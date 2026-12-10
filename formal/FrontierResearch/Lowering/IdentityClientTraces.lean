@@ -122,6 +122,28 @@ theorem application_of_family (ka : HasKind [] a .star) (family : FiniteSharing.
     | succ j => exact h) can
   exact ⟨p,prod,body,.app (.lam (Shared.closed_kind kp) body) (closed_in prod)⟩
 
+/-- A continuation takes the same locally bound function at two requested types. -/
+abbrev twoUseBody := Term.lam (.app (.app (.var 0) (.var 1)) (.var 1))
+
+/-- Construct the source trace and its coverage proof from two actual lookups.
+The continuation is the other variable, with type left → right → result. -/
+theorem two_uses (ka : HasKind [] a .star)
+    (kl : F1.HasKind [] left .star) (kr : F1.HasKind [] right .star)
+    (kt : F1.HasKind [] result .star)
+    (hl : HasType [] [a] (.var 0) left) (hr : HasType [] [a] (.var 0) right) :
+    ∃ v : Trace [] [a] twoUseBody (.arr (.arr left (.arr right result)) result),
+      Covered 0 v [left,right] := by
+  let continuation := Ty.arr left (.arr right result)
+  have kc : F1.HasKind [] continuation .star := .arr kl (.arr kr kt)
+  let marked := HasType.var (i := 1) (g := [continuation,a]) rfl ka
+  have underBinder {t : Ty} (use : HasType [] [a] (.var 0) t) :=
+    SharedLookup.applyUse (LookupNormalForm.of_hasType use rfl rfl) marked
+  obtain ⟨l⟩ := OmegaTrace.trace_iff.mpr (underBinder hl)
+  obtain ⟨r⟩ := OmegaTrace.trace_iff.mpr (underBinder hr)
+  let k := Trace.var (i := 0) (g := [continuation,a]) rfl (F1.Embedding.hasKind_embed kc)
+  exact ⟨.lam (F1.Embedding.hasKind_embed kc) (.app (.app k l) r),
+    .lam _ kc (.app (.app (.var rfl _ (by decide) kc) (.use l kl)) (.use r kr))⟩
+
 /-- Rebuild the complete unreduced application at its original result. The
 finite list of demands is read from its supplied source trace. The same
 freshly inferred declaration types the actual supplier and the body. -/

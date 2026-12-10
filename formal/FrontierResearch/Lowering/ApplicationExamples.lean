@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.ApplicationRows
+import FrontierResearch.Lowering.FiniteApplication
 import FrontierResearch.Lowering.AppliedIdentityBoundary
 
 /-! An actual order-two operator is read at two different closed monomorphic
@@ -75,5 +75,29 @@ theorem two_calls :
   exact ⟨at_call ku,at_call kv,constant ku,constant kv,
     F1.polymorphicIdentity,fun v => different (SharedLookupExamples.arrow_lookup v),
     fun v => different (SharedLookupExamples.arrow_lookup v).sym⟩
+
+/-- The source of these requests meets the direct-family hypothesis. -/
+theorem finite_calls : FiniteSharing.Serves (F1.Q010.numeral 1) scheme := by
+  intro n
+  exact FiniteApplication.direct_family (LocalKinding.proper source) (outer := [Rigid.high])
+    (.refl (a := scheme)) input output
+
+private abbrev computed := Term.app Term.identity (F1.Q010.numeral 1)
+private abbrev client := IdentityClientTraces.twoUseBody
+private abbrev result := Ty.arr (.arr (demand U) (.arr (demand V) V)) V
+
+/-- The unreduced program (λe.λk.k e e) (I (λf.λx.f x)) keeps its result
+type. The two occurrences of e get different types from the same declaration. -/
+theorem whole_program : ∃ p, F1.HasType [] [] computed p ∧
+    F1.HasType [] [p] client result ∧ F1.HasType [] [] (.app (.lam client) computed) result := by
+  have ka := LocalKinding.proper source
+  have cp : HasType [] [] computed scheme := .app (.lam ka (.var rfl ka)) source
+  have path : LinearExpansion.LinearSteps computed (F1.Q010.numeral 1) :=
+    .cons (.beta (.var 0) _ (by decide)) (.refl _)
+  have kv := F1.HasKind.arr (d := []) kU kU
+  obtain ⟨v,cover⟩ := IdentityClientTraces.two_uses ka (kDemand kU) (kDemand kv) kv
+    two_calls.1 two_calls.2.1
+  exact FiniteApplication.application path cp (outer := [Rigid.high]) (.refl (a := scheme))
+    input output v cover trivial
 
 end FrontierResearch.Lowering.ApplicationExamples

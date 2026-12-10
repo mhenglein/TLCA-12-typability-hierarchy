@@ -191,22 +191,11 @@ private def argPair (l r : Ty) (i : Fin 2) : List Ty := [pair l r i]
 private def rowB (i : Fin 2) : Ty :=
   pair (.var 0) (.arr (.var 0) (.var 0)) i
 
-private def rowC (i : Fin 2) : Ty :=
-  pair (.var 0) (.arr (.var 0) (.var 0)) i
-
 private def rowV (i : Fin 2) : List Ty := argPair U V i
-private def rowW (i : Fin 2) : List Ty := argPair U V i
 
 private theorem rowBKind (i : Fin 2) :
     F1.HasKind [.star] (rowB i) .star := by
   unfold rowB pair
-  split
-  · exact .var (by simp)
-  · exact .arr (.var (by simp)) (.var (by simp))
-
-private theorem rowCKind (i : Fin 2) :
-    F1.HasKind [.star] (rowC i) .star := by
-  unfold rowC pair
   split
   · exact .var (by simp)
   · exact .arr (.var (by simp)) (.var (by simp))
@@ -218,26 +207,20 @@ private theorem rowVArgs (i : Fin 2) :
   · exact .cons uKind .nil
   · exact .cons vKind .nil
 
-private theorem rowWArgs (i : Fin 2) :
-    FirstArguments [] [.star] (rowW i) := by
-  exact rowVArgs i
-
-private theorem rowContext (i : Fin 2) : F1.FirstContext [] := trivial
-
 /-! Two rows differ both in their quantified bodies and in the constructor
 arguments selected for those bodies. -/
 theorem different_rows :
     ∃ p, F1.HasType [] [] (F1.Q010.numeral 1) p ∧
       F1.HasType [] [p] (.var 0)
-        (ApplicationForm.body [.star] [.star] (rowB 0) (rowC 0) (rowV 0) (rowW 0)) ∧
+        (ApplicationForm.body [.star] [.star] (rowB 0) (rowB 0) (rowV 0) (rowV 0)) ∧
       F1.HasType [] [p] (.var 0)
-        (ApplicationForm.body [.star] [.star] (rowB 1) (rowC 1) (rowV 1) (rowW 1)) := by
+        (ApplicationForm.body [.star] [.star] (rowB 1) (rowB 1) (rowV 1) (rowV 1)) := by
   obtain ⟨p, hp, look⟩ := join_rows (n := 2) [.star] [.star]
     (⟨inferInstance, trivial⟩) (⟨inferInstance, trivial⟩)
-    (fun _ : Fin 2 => []) rowB rowC rowV rowW rowContext
+    (fun _ : Fin 2 => []) rowB rowB rowV rowV (fun _ => trivial)
     (fun i => by simpa using rowBKind i)
-    (fun i => by simpa using rowCKind i)
-    rowVArgs rowWArgs
+    (fun i => by simpa using rowBKind i)
+    rowVArgs rowVArgs
   exact ⟨p, hp, look 0, look 1⟩
 
 end FrontierResearch.Lowering.ApplicationFamilies

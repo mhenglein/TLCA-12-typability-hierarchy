@@ -102,16 +102,7 @@ theorem whole_program : ∃ p, F1.HasType [] [] computed p ∧
   have cp : HasType [] [] computed source := .app (.lam ks (.var rfl ks)) src
   have path : LinearExpansion.LinearSteps computed Term.kestrel :=
     .cons (.beta (.var 0) Term.kestrel (by decide)) (.refl _)
-  have kc : F1.HasKind [] continuation .star := .arr (kDemand kU) (.arr (kDemand kV) kV)
-  let marked := HasType.var (i := 1) (g := [continuation,source]) rfl ks
-  have localUse (t : Ty) (h : HasType [] [source] (.var 0) t) :=
-    SharedLookup.applyUse (LookupNormalForm.of_hasType h rfl rfl) marked
-  obtain ⟨l⟩ := OmegaTrace.trace_iff.mpr (localUse _ calls.1)
-  obtain ⟨r⟩ := OmegaTrace.trace_iff.mpr (localUse _ calls.2)
-  let k := OmegaTrace.Trace.var (i := 0) (g := [continuation,source]) rfl (F1.Embedding.hasKind_embed kc)
-  let tr := OmegaTrace.Trace.lam (F1.Embedding.hasKind_embed kc) (.app (.app k l) r)
-  have covered : IdentityClientTraces.Covered 0 tr [demand U,demand V] :=
-    .lam _ kc (.app (.app (.var rfl _ (by decide) kc) (.use l (kDemand kU))) (.use r (kDemand kV)))
+  obtain ⟨tr,covered⟩ := IdentityClientTraces.two_uses ks (kDemand kU) (kDemand kV) kV calls.1 calls.2
   exact FiniteProjection.application path cp tr covered trivial
 
 end FrontierResearch.Lowering.ProjectionExamples

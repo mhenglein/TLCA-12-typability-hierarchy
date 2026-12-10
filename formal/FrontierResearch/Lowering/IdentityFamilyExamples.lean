@@ -135,16 +135,8 @@ and the supplier redex, and it handles two incomparable demands from one f. -/
 theorem whole_program :
     ∃ p, F1.HasType [] [] tree.term p ∧ F1.HasType [] [p] client (.arr continuation V) ∧
       F1.HasType [] [] (.app (.lam client) tree.term) (.arr continuation V) := by
-  have kc : F1.HasKind [] continuation .star := .arr directL_kind (.arr directR_kind kV)
-  let provider := HasType.var (i := 1) (g := [continuation,source]) rfl (LocalKinding.proper supplier)
-  have make (t : Ty) (use : HasType [] [source] (.var 0) t) :=
-    SharedLookup.applyUse (LookupNormalForm.of_hasType use rfl rfl) provider
-  obtain ⟨l⟩ := OmegaTrace.trace_iff.mpr (make directL direct_calls.1)
-  obtain ⟨r⟩ := OmegaTrace.trace_iff.mpr (make directR direct_calls.2)
-  let k := OmegaTrace.Trace.var (i := 0) (g := [continuation,source]) rfl (F1.Embedding.hasKind_embed kc)
-  let body := OmegaTrace.Trace.lam (F1.Embedding.hasKind_embed kc) (.app (.app k l) r)
-  have covered : IdentityClientTraces.Covered 0 body [directL,directR] := by
-    exact .lam _ kc (.app (.app (.var rfl _ (by decide) kc) (.use l directL_kind)) (.use r directR_kind))
+  obtain ⟨body,covered⟩ := IdentityClientTraces.two_uses (LocalKinding.proper supplier)
+    directL_kind directR_kind kV direct_calls.1 direct_calls.2
   exact IdentityClientTraces.application tree ((ComputedInstances.closedTree_iff_identity_omega tree source).mpr supplier)
     body covered trivial
 
