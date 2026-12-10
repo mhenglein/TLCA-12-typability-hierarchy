@@ -13,25 +13,22 @@ open Problem5 Problem5.Omega ConversionCore ConversionNormal ConversionKeys
 open FiniteClients OpenObservations DomainHeads LocalKinding LocalProjection LocalClasses
   SimultaneousInputs
 
-/-- Independently project two input lists before comparing their templates.
-
-The premise `eq` is an unrestricted Fω conversion between the two original
-instances.  The conversion path may pass through types with no F₁-convertible
-representative; only the two resulting proper endpoints are reflected into
-F₁. -/
-theorem project_pair
+/-- For two actual argument lists, one pair of first-order replacements
+preserves every equality of proper instances of first-order templates.
+Both replacements are fixed before the templates are chosen. -/
+theorem uniform_pairs
     (args₁ : Arguments d ks xs) (args₂ : Arguments d ls ys)
     (low₁ : F1.FirstContext ks) (low₂ : F1.FirstContext ls)
-    (ctx : F1.FirstContext d)
-    (b : Ty) (c : Ty)
-    (hb : F1.HasKind (ks ++ d) b .star)
-    (hc : F1.HasKind (ls ++ d) c .star)
-    (eq : Conv (b.subst (prefixSub xs)) (c.subst (prefixSub ys))) :
+    (ctx : F1.FirstContext d) :
     ∃ vs ws, FirstArguments d ks vs ∧ FirstArguments d ls ws ∧
-      F1.Conv d .star
-        (b.subst (prefixSub vs)) (c.subst (prefixSub ws)) := by
+      ∀ {b c : Ty}, F1.HasKind (ks ++ d) b .star →
+        F1.HasKind (ls ++ d) c .star →
+        Conv (b.subst (prefixSub xs)) (c.subst (prefixSub ys)) →
+        F1.Conv d .star (b.subst (prefixSub vs)) (c.subst (prefixSub ws)) := by
   obtain ⟨vs, kv, observeB⟩ := project_args args₁ low₁ ctx
   obtain ⟨ws, kw, observeC⟩ := project_args args₂ low₂ ctx
+  refine ⟨vs, ws, kv, kw, ?_⟩
+  intro b c hb hc eq
   have kb : F1.HasKind d (b.subst (prefixSub vs)) .star :=
     F1.Boundary.kind_subst hb (fun {i k} h hk => first_valid kv h hk)
   have kc : F1.HasKind d (c.subst (prefixSub ws)) .star :=
@@ -61,9 +58,23 @@ theorem project_pair
         ((project cΩ).subst (prefixSub ws)) := by
     rw [LocalClasses.project_first hc]
     exact Rigid.raw_sub (key cΩ).property.2 (prefixSub ws)
-  refine ⟨vs, ws, kv, kw, ?_⟩
   apply ConversionReflection.reflect_conv kb kc
   exact restoreB.trans (projectedInstances.trans restoreC.sym)
+
+/-- Apply the uniform projections to a specified pair of templates. -/
+theorem project_pair
+    (args₁ : Arguments d ks xs) (args₂ : Arguments d ls ys)
+    (low₁ : F1.FirstContext ks) (low₂ : F1.FirstContext ls)
+    (ctx : F1.FirstContext d)
+    (b : Ty) (c : Ty)
+    (hb : F1.HasKind (ks ++ d) b .star)
+    (hc : F1.HasKind (ls ++ d) c .star)
+    (eq : Conv (b.subst (prefixSub xs)) (c.subst (prefixSub ys))) :
+    ∃ vs ws, FirstArguments d ks vs ∧ FirstArguments d ls ws ∧
+      F1.Conv d .star
+        (b.subst (prefixSub vs)) (c.subst (prefixSub ws)) := by
+  obtain ⟨vs, ws, kv, kw, all⟩ := uniform_pairs args₁ args₂ low₁ low₂ ctx
+  exact ⟨vs, ws, kv, kw, all hb hc eq⟩
 
 /-- The same result with the unrestricted common intermediate made explicit.
 No kinding or F₁ endpoint is required for `middle`; it is used only to form
