@@ -1,5 +1,7 @@
 import FrontierResearch.Lowering.ApplicationInversion
 import FrontierResearch.Lowering.SharedLookup
+import FrontierResearch.Lowering.BinderMaps
+import FrontierResearch.Lowering.IdentityDomainClass
 
 /-! Invert an application while retaining the type operations performed on
 its result. A visible arrow cannot be a final type generalization. -/
@@ -72,5 +74,30 @@ theorem at_arrow :
       ∃ a b, HasType d g f (.arr a b) ∧ HasType d g x a ∧
         HasType d [b] (.var 0) (.arr u v) :=
   at_nonuniversal (fun _ _ eq => arrow_not_all eq)
+
+
+/-- Every proper result type has a normal outer universal prefix. Opening
+exactly that prefix reduces typability of the *same* application to three
+judgments. The contexts of its children depend only on that prefix and
+the original assumptions. No arbitrary context is guessed. -/
+theorem at_any_result (kt : HasKind d t .star) :
+    ∃ qs body, Conv t (OpenObservations.quantify qs body) ∧
+      HasKind (qs ++ d) body .star ∧ ConversionNormal.BetaNormal body ∧
+      IdentityDomain.NoUniversal body ∧
+      (HasType d g (.app f x) t ↔ ∃ a b,
+        HasType (qs ++ d) (g.map (renameDepth qs.length)) f (.arr a b) ∧
+        HasType (qs ++ d) (g.map (renameDepth qs.length)) x a ∧
+        HasType (qs ++ d) [b] (.var 0) body) := by
+  let nf := ConversionKeys.key kt
+  obtain ⟨qs,body,shape,kBody,normal,noAll⟩ := IdentityDomainClass.strip
+    (LocalKinding.key_kind kt) nf.property.1
+  have eq : Conv t (OpenObservations.quantify qs body) := shape ▸ nf.property.2
+  refine ⟨qs,body,eq,kBody,normal,noAll,?_,?_⟩
+  · intro h
+    have kq := BinderMaps.quant_omega kBody
+    exact (at_nonuniversal noAll).mp (IdentityDomainPrefix.open_under (.conv h eq kq))
+  · intro h
+    have opened := (at_nonuniversal noAll).mpr h
+    exact .conv (IdentityDomain.generalize_prefix_omega opened) eq.sym kt
 
 end FrontierResearch.Lowering.ApplicationResultRead
