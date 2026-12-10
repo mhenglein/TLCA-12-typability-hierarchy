@@ -39,7 +39,8 @@ private theorem arrow_elim (e : Elim d (.arr a b) t) : Conv (.arr a b) t := by
   | inst _ _ ih => exact (NormalInversion.arrow_not_all ih).elim
   | conv _ cv _ ih => exact ih.trans cv
 
-private theorem arrow_lookup (use : HasType d [Ty.arr a b] (.var 0) (.arr s t)) :
+/-- Between two arrow types a variable lookup can only convert the given type. -/
+theorem arrow_lookup (use : HasType d [Ty.arr a b] (.var 0) (.arr s t)) :
     Conv (.arr a b) (.arr s t) := by
   cases of_hasType use rfl (by rfl) with
   | elim e => exact arrow_elim e
