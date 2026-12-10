@@ -334,7 +334,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C079: One independent first-order declaration serves every client at finitely many distinct monomorphic observations](../research/claims/C079.md) (established)
   - Owner: unassigned
-  - Next: Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.
+  - Next: C080 covers open or polymorphic inputs at rigid leaves. Investigate shared sources with universal domains.
+
+- [C080: A normal supplier and all its exact first-order variable clients share the source-inferred arrow scheme](../research/claims/C080.md) (established)
+  - Owner: unassigned
+  - Next: Extend the domain syntax while retaining a shared supplier. The single-step unrestricted extension already tests collapse.
+
+- [C081: A non-universal identity domain forces vacuity of an arbitrary result prefix](../research/claims/C081.md) (established)
+  - Owner: unassigned
+  - Next: Test a domain that can itself be instantiated.
+
+- [C082: Every finite family of closed first-order clients of the fixed-input polymorphic-domain identity has one declaration](../research/claims/C082.md) (established)
+  - Owner: unassigned
+  - Next: C083 permits independently chosen inputs. Q080 adds dependence on a result-side variable.
+
+- [C083: Every finite family of closed first-order clients can choose different unrestricted input constructors](../research/claims/C083.md) (established)
+  - Owner: unassigned
+  - Next: Allow the input to depend on a variable introduced inside the result arrow.
 
 ## Experiments
 
@@ -636,4 +652,24 @@ No records yet.
 
 - [Q075: Do two first-order clients of one identity supplier always have a common first-order declaration?](../research/questions/Q075.md) (open)
   - Owner: unassigned
-  - Next: Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.
+  - Next: Test a chosen input depending on a variable first generalized inside the result of the arrow.
+
+- [Q076: Can normal suppliers separate observations under outer binders?](../research/questions/Q076.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the source classifier for arbitrary variable clients and study nested domains separately.
+
+- [Q077: Can every client of the identity use one scheme after opening a non-universal domain?](../research/questions/Q077.md) (resolved)
+  - Owner: unassigned
+  - Next: Every possible obstruction must have a universal domain in normal form. Study Q080 and other such domains.
+
+- [Q078: Can finite clients share one declaration across a polymorphic domain?](../research/questions/Q078.md) (resolved)
+  - Owner: unassigned
+  - Next: C083 handles independently chosen inputs. Q080 tests a fresh result binder.
+
+- [Q079: Can one declaration serve clients that choose different instantiation inputs?](../research/questions/Q079.md) (resolved)
+  - Owner: unassigned
+  - Next: C083 settles independent inputs. Test the fresh result binder in Q080.
+
+- [Q080: Can clients share a constructor input that depends on a fresh result binder?](../research/questions/Q080.md) (open)
+  - Owner: unassigned
+  - Next: Two live dependent clients share one declaration. Decide whether arbitrary clients admit jointly usable first-order inputs under the result binder.

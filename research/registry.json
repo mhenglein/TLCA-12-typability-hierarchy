@@ -2944,7 +2944,7 @@
       "status": "open",
       "path": "research/questions/Q075.md",
       "owner": "",
-      "next_step": "Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.",
+      "next_step": "Test a chosen input depending on a variable first generalized inside the result of the arrow.",
       "depends_on": [
         "C075",
         "C076",
@@ -2953,10 +2953,16 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/SharedLookup.lean",
-        "formal/FrontierResearch/Lowering/SharedLookupExamples.lean"
+        "formal/FrontierResearch/Lowering/SharedLookupExamples.lean",
+        "formal/FrontierResearch/Lowering/ObservationLowering.lean",
+        "formal/FrontierResearch/Lowering/OpenObservationExamples.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedDomain.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedClients.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedExamples.lean"
       ],
       "reviews": [
-        "reviews/2026-12-10-exact-lookup.md"
+        "reviews/2026-12-10-exact-lookup.md",
+        "reviews/2026-12-10-open-observations.md"
       ]
     },
     {
@@ -2986,7 +2992,7 @@
       "status": "established",
       "path": "research/claims/C079.md",
       "owner": "",
-      "next_step": "Settle two incomparable demands from a common identity declaration when distinct observed inputs depend on a binder or contain universals.",
+      "next_step": "C080 covers open or polymorphic inputs at rigid leaves. Investigate shared sources with universal domains.",
       "depends_on": [
         "Q075",
         "C050",
@@ -3001,6 +3007,200 @@
       ],
       "reviews": [
         "reviews/2026-12-10-exact-lookup.md"
+      ]
+    },
+    {
+      "id": "Q076",
+      "title": "Can normal suppliers separate observations under outer binders?",
+      "status": "resolved",
+      "path": "research/questions/Q076.md",
+      "owner": "",
+      "next_step": "Use the source classifier for arbitrary variable clients and study nested domains separately.",
+      "depends_on": [
+        "Q075",
+        "C079"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OpenObservations.lean",
+        "formal/FrontierResearch/Lowering/ObservationBody.lean",
+        "formal/FrontierResearch/Lowering/RigidAtoms.lean",
+        "formal/FrontierResearch/Lowering/ObservationLowering.lean",
+        "formal/FrontierResearch/Lowering/OpenObservationExamples.lean",
+        "formal/FrontierResearch/Lowering/ObservationBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
+      ]
+    },
+    {
+      "id": "C080",
+      "title": "A normal supplier and all its exact first-order variable clients share the source-inferred arrow scheme",
+      "status": "established",
+      "path": "research/claims/C080.md",
+      "owner": "",
+      "next_step": "Extend the domain syntax while retaining a shared supplier. The single-step unrestricted extension already tests collapse.",
+      "depends_on": [
+        "Q076",
+        "C075",
+        "C047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/OpenObservations.lean",
+        "formal/FrontierResearch/Lowering/ObservationBody.lean",
+        "formal/FrontierResearch/Lowering/RigidAtoms.lean",
+        "formal/FrontierResearch/Lowering/ObservationLowering.lean",
+        "formal/FrontierResearch/Lowering/OpenObservationExamples.lean",
+        "formal/FrontierResearch/Lowering/ObservationBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
+      ]
+    },
+    {
+      "id": "Q077",
+      "title": "Can every client of the identity use one scheme after opening a non-universal domain?",
+      "status": "resolved",
+      "path": "research/questions/Q077.md",
+      "owner": "",
+      "next_step": "Every possible obstruction must have a universal domain in normal form. Study Q080 and other such domains.",
+      "depends_on": [
+        "Q075",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentityDomain.lean",
+        "formal/FrontierResearch/Lowering/IdentityDomainPrefix.lean",
+        "formal/FrontierResearch/Lowering/IdentityHighResult.lean",
+        "formal/FrontierResearch/Lowering/IdentityDomainClass.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "A non-universal identity domain forces vacuity of an arbitrary result prefix",
+      "status": "established",
+      "path": "research/claims/C081.md",
+      "owner": "",
+      "next_step": "Test a domain that can itself be instantiated.",
+      "depends_on": [
+        "Q077",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentityDomain.lean",
+        "formal/FrontierResearch/Lowering/IdentityDomainPrefix.lean",
+        "formal/FrontierResearch/Lowering/IdentityHighResult.lean",
+        "formal/FrontierResearch/Lowering/IdentityDomainClass.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
+      ]
+    },
+    {
+      "id": "Q078",
+      "title": "Can finite clients share one declaration across a polymorphic domain?",
+      "status": "resolved",
+      "path": "research/questions/Q078.md",
+      "owner": "",
+      "next_step": "C083 handles independently chosen inputs. Q080 tests a fresh result binder.",
+      "depends_on": [
+        "Q075",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/QuantifiedDomain.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedClients.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedExamples.lean",
+        "formal/FrontierResearch/Lowering/VaryingInput.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "Every finite family of closed first-order clients of the fixed-input polymorphic-domain identity has one declaration",
+      "status": "established",
+      "path": "research/claims/C082.md",
+      "owner": "",
+      "next_step": "C083 permits independently chosen inputs. Q080 adds dependence on a result-side variable.",
+      "depends_on": [
+        "Q078",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/QuantifiedDomain.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedClients.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedExamples.lean",
+        "formal/FrontierResearch/Lowering/VaryingInput.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
+      ]
+    },
+    {
+      "id": "Q079",
+      "title": "Can one declaration serve clients that choose different instantiation inputs?",
+      "status": "resolved",
+      "path": "research/questions/Q079.md",
+      "owner": "",
+      "next_step": "C083 settles independent inputs. Test the fresh result binder in Q080.",
+      "depends_on": [
+        "Q075",
+        "C082"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/VaryingInput.lean",
+        "formal/FrontierResearch/Lowering/VaryingInputExamples.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedClients.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
+      ]
+    },
+    {
+      "id": "C083",
+      "title": "Every finite family of closed first-order clients can choose different unrestricted input constructors",
+      "status": "established",
+      "path": "research/claims/C083.md",
+      "owner": "",
+      "next_step": "Allow the input to depend on a variable introduced inside the result arrow.",
+      "depends_on": [
+        "Q079",
+        "C082",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/VaryingInput.lean",
+        "formal/FrontierResearch/Lowering/VaryingInputExamples.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedClients.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
+      ]
+    },
+    {
+      "id": "Q080",
+      "title": "Can clients share a constructor input that depends on a fresh result binder?",
+      "status": "open",
+      "path": "research/questions/Q080.md",
+      "owner": "",
+      "next_step": "Two live dependent clients share one declaration. Decide whether arbitrary clients admit jointly usable first-order inputs under the result binder.",
+      "depends_on": [
+        "Q075",
+        "C081",
+        "C083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/VaryingInput.lean",
+        "formal/FrontierResearch/Lowering/VaryingInputExamples.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedClients.lean",
+        "formal/FrontierResearch/Lowering/ResultDependentExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-open-observations.md"
       ]
     }
   ]

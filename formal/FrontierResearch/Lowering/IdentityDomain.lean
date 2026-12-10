@@ -219,8 +219,7 @@ theorem paddedOne_replaces_closed_clients [F1.FirstKind q]
 
 The positive control uses one vacuous first-order result binder.  The second
 one puts the polymorphic type `U` *inside* the arrow domain, so the endpoint
-theorem is genuinely a root-shape statement and does not forbid inner
-polymorphism. -/
+result concerns the head of the domain and allows inner polymorphism. -/
 
 theorem paddedOne_positive_control :
     F1.HasType [] [] Term.identity (paddedOne .star) ∧

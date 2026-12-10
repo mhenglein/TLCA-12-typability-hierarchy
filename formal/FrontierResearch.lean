@@ -1,3 +1,10 @@
+import FrontierResearch.Lowering.IdentityDomainClass
+import FrontierResearch.Lowering.OpenObservationExamples
+import FrontierResearch.Lowering.ObservationLowering
+import FrontierResearch.Lowering.ObservationBoundary
+import FrontierResearch.Lowering.QuantifiedExamples
+import FrontierResearch.Lowering.VaryingInputExamples
+import FrontierResearch.Lowering.ResultDependentExamples
 import FrontierResearch.Lowering.ComputedInstanceControls
 import FrontierResearch.Lowering.FreeHeadLowering
 import FrontierResearch.Lowering.SmallestWitness
