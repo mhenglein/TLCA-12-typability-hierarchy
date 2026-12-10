@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.RepeatedOperandCriterion
 import FrontierResearch.Lowering.ConstantConstructorJoin
 import FrontierResearch.Lowering.ConstructorProgram
 import FrontierResearch.Lowering.ConstructorBoundary
