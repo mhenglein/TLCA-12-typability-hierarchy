@@ -14,16 +14,16 @@ open Problem5 Problem5.Omega
 open Subject SingleRedex FixedOperator NormalProducer ObserverPairs
 open Splice ObserverVariable
 
-private def eraseRen : Nat → Nat → Nat
+def eraseRen : Nat → Nat → Nat
   | 0, 0 => 0
   | 0, i + 1 => i
   | _ + 1, 0 => 0
   | k + 1, i + 1 => eraseRen k i + 1
 
-private def eraseSub (k : Nat) (v : Term) (i : Nat) : Term :=
+def eraseSub (k : Nat) (v : Term) (i : Nat) : Term :=
   if i = k then v else .var (eraseRen k i)
 
-private def insertAt : Nat → Ty → List Ty → List Ty
+def insertAt : Nat → Ty → List Ty → List Ty
   | 0, a, g => a :: g
   | _ + 1, _, [] => []
   | k + 1, a, x :: g => x :: insertAt k a g
@@ -67,11 +67,11 @@ private theorem eraseRen_gt (k i : Nat) (h : k < i) : eraseRen k i = i - 1 := by
         omega
       · omega
 
-private theorem eraseSub_zero (v : Term) : eraseSub 0 v = Subject.one v := by
+theorem eraseSub_zero (v : Term) : eraseSub 0 v = Subject.one v := by
   funext i
   cases i <;> rfl
 
-private theorem eraseSub_lift (k : Nat) (v : Term) :
+theorem eraseSub_lift (k : Nat) (v : Term) :
     Subject.lift (eraseSub k v) = eraseSub (k + 1) (Subject.rename Nat.succ v) := by
   funext i
   cases i with
@@ -143,7 +143,11 @@ private theorem subst_erase (m : Term) (k : Nat) (s : Nat → Term)
     rw [ihf (k := k) (s := s) outside nof,
       ihu (k := k) (s := s) outside nou]
 
-private theorem insert_lookup {k : Nat} {a : Ty} {g : List Ty} {i : Nat}
+theorem subst_unused (b w : Term) (k : Nat) (no : occurrences k b = 0) :
+    Subject.subst (eraseSub k w) b = Subject.rename (eraseRen k) b :=
+  subst_erase b k _ (outside_eraseSub k w) no
+
+theorem insert_lookup {k : Nat} {a : Ty} {g : List Ty} {i : Nat}
     (look : g[eraseRen k i]? = some t) (neq : i ≠ k) :
     (insertAt k a g)[i]? = some t := by
   induction k generalizing g i with
@@ -165,7 +169,7 @@ private theorem insert_lookup {k : Nat} {a : Ty} {g : List Ty} {i : Nat}
           apply neq
           simp [bad]
 
-private theorem insert_self {k : Nat} {a : Ty} {g : List Ty}
+theorem insert_self {k : Nat} {a : Ty} {g : List Ty}
     (bound : k ≤ g.length) : (insertAt k a g)[k]? = some a := by
   induction k generalizing g with
   | zero => rfl
@@ -314,6 +318,18 @@ inductive LinearStep : Term → Term → Prop where
 inductive LinearSteps : Term → Term → Prop where
   | refl (m : Term) : LinearSteps m m
   | cons : LinearStep m n → LinearSteps n u → LinearSteps m u
+
+theorem subject_step_of_linear {m n : Term} :
+    LinearStep m n → Subject.Step m n
+  | .beta b v _ => .beta b v
+  | .lam h => .lam (subject_step_of_linear h)
+  | .left h => .left (subject_step_of_linear h)
+  | .right h => .right (subject_step_of_linear h)
+
+theorem subject_steps_of_linear {m n : Term} :
+    LinearSteps m n → Subject.Steps m n
+  | .refl m => .refl m
+  | .cons h hs => .cons (subject_step_of_linear h) (subject_steps_of_linear hs)
 
 theorem simple_linear_step (h : Simple d g n t) (step : LinearStep m n) :
     Simple d g m t := by

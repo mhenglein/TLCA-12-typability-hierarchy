@@ -13,7 +13,7 @@ private def dropAt (i : Nat) : Nat → Nat
   | 0 => i
   | j+1 => j
 
-private theorem subst_vars (m : Term) (r : Nat → Nat) :
+theorem subst_vars (m : Term) (r : Nat → Nat) :
     Subject.subst (fun i => .var (r i)) m = Subject.rename r m := by
   induction m generalizing r with
   | var => rfl
@@ -32,7 +32,7 @@ private theorem inst_var (b : Term) (i : Nat) :
   funext j
   cases j <;> rfl
 
-private theorem redexes_rename (m : Term) (r : Nat → Nat) :
+theorem redexes_rename (m : Term) (r : Nat → Nat) :
     redexes (Subject.rename r m) = redexes m := by
   induction m generalizing r with
   | var => rfl

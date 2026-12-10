@@ -93,7 +93,7 @@ private theorem Entry.shift (h : Entry d actual wanted) (q : Kind) :
       rw [instRename]
       exact .inst ih (shift_kind_under hb q) (shift_kind hv q)
 
-private theorem instantiate_fresh (b : Ty) :
+theorem instantiate_fresh (b : Ty) :
     instantiate (b.rename (upRen Nat.succ)) (.var 0) = b := by
   unfold instantiate
   rw [tySR]

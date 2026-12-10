@@ -20,10 +20,10 @@ private theorem uk (d : List Kind) : F1.HasKind d U .star :=
 private theorem wk (d : List Kind) : F1.HasKind d W .star :=
   .all (.all (.arr (.var rfl) (.arr (.var rfl) (.var rfl))))
 
-private theorem id_first (d : List Kind) (g : List Ty) : F1.HasType d g Term.identity U :=
+theorem id_first (d : List Kind) (g : List Ty) : F1.HasType d g Term.identity U :=
   .gen (.lam (.var rfl) (.var rfl (.var rfl)))
 
-private theorem k_first (d : List Kind) (g : List Ty) : F1.HasType d g K W :=
+theorem k_first (d : List Kind) (g : List Ty) : F1.HasType d g K W :=
   .gen (.gen (.lam (.var rfl) (.lam (.var rfl) (.var (i := 1) rfl (.var rfl)))))
 
 private def payload (u : Term) : Term := .app (.lam Term.identity) u
@@ -40,7 +40,7 @@ private theorem source_payload (h : HasType [] [] u a) : HasType [] [] (payload 
 private theorem first_payload (h : F1.HasType [] [] u a) : F1.HasType [] [] (payload u) U :=
   .app (.lam (F1.Boundary.typing_is_proper h) (id_first _ _)) h
 
-private theorem ren_same (m : Term) (r : Nat → Nat) (h : ∀ i, i < freeWidth m → r i = i) :
+theorem ren_same (m : Term) (r : Nat → Nat) (h : ∀ i, i < freeWidth m → r i = i) :
     Subject.rename r m = m := by
   induction m generalizing r with
   | var i => exact congrArg Term.var (h i (Nat.lt_succ_self i))
