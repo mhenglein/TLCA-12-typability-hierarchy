@@ -18,7 +18,8 @@ private theorem relabel_twice {xs ys zs : List Ty}
   | arr _ _ l u => simp only [relabel, l, u]
   | all _ ih => exact congrArg SlotExpr.all ih
 
-private theorem distinct_keys (xs : List Ty) : xs.eraseDups.Nodup := by
+/-- Taking first occurrences gives a list without duplicate constructors. -/
+theorem distinct_keys (xs : List Ty) : xs.eraseDups.Nodup := by
   cases xs with
   | nil => exact .nil
   | cons t ts =>

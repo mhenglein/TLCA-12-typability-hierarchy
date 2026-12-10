@@ -62,22 +62,27 @@ theorem specialize {v : Fin n → Ty} (hv : ∀ i, HasKind ks (v i) .star)
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
     exact hv i
 
+/-- A single closed lookup at the original type justifies replacing its
+assumption in every Fω client, including clients with other free variables. -/
+theorem replace_from_closed (kp : HasKind [] p .star)
+    (lookup : HasType [] [p] (.var 0) a) (source : HasType d (a :: ctx) m t) :
+    HasType d (p :: ctx) m t := by
+  apply SingleObservation.replace_closed_assumption _ _ (closed_shift (LocalKinding.proper lookup))
+    (closed_shift kp) _ source
+  intro d g i look
+  apply SpliceOmega.typing_rename (weaken_closed (d := d) lookup) (fun _ => i)
+  intro j b hj
+  cases j with
+  | zero => cases hj; exact look
+  | succ j => simp at hj
+
 /-- Replace the observed declaration throughout an arbitrary Fω client.
 The subject, output and remaining term assumptions are unchanged. -/
 theorem replace_in_omega {v : Fin n → Ty} (hv : ∀ i, HasKind ks (v i) .star)
     (kp : HasKind [] (independent n e) .star)
     (source : HasType d (quantify ks (e.subst (atIndex v)) :: ctx) m t) :
-    HasType d (independent n e :: ctx) m t := by
-  have ko := LocalKinding.proper (specialize (d := []) hv kp)
-  apply SingleObservation.replace_closed_assumption _ _ (closed_shift ko) (closed_shift kp) _ source
-  intro d g i look
-  have fromSlot := specialize (d := d) hv kp
-  have moved := SpliceOmega.typing_rename fromSlot (fun _ => i) (g' := g) (by
-    intro j a hj
-    cases j with
-    | zero => cases hj; exact look
-    | succ j => simp at hj)
-  exact moved
+    HasType d (independent n e :: ctx) m t :=
+  replace_from_closed kp (specialize hv kp) source
 
 /-- Every variable request at an F₁ type is served in F₁ by the same
 independent declaration. No condition on the equality of the observations
