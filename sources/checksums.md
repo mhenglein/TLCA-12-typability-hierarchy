@@ -7,6 +7,7 @@ future fetch may differ if the host replaces a file.
 
 | Key | URL | Bytes | SHA-256 | Inspected locator |
 | --- | --- | ---: | --- | --- |
+| BAKEL94 | [Imperial author copy](https://www.doc.ic.ac.uk/~svb/Research/Papers/LFCS94.pdf) | 368904 | `21682875a944ff2fe64fb537ee8f9bb58e70ed9683e01b9d340e380101dd6032` | PDF p. 8, proof of Theorem 2.8, and p. 13, reference 10. |
 | WEL93 | [Boston University preliminary draft](https://open.bu.edu/server/api/core/bitstreams/8c90af75-0d6e-49c7-b6bd-4de13d0b53e9/content) | 244814 | `8a5c90649bd445225cfe80fb66b6ba37ac250d604ec32624b3e8229addca27ed` | PDF p. 19, reference 3. [University record](https://hdl.handle.net/2144/1474) |
 | BAKEL97 | [Imperial author copy](https://www.doc.ic.ac.uk/~svb/Research/Papers/APAL97.pdf) | 807674 | `938a94f97a1d8526d1cbf80ba9b37f829211cc493501983f35aa425c5bab4703` | Type-assignment rules and cube, pages 267–303. |
 | PISTONE15 | [Author PDF](https://perso.ens-lyon.fr/paolo.pistone/thesis.pdf) | 2026157 | `0edb60c37105d1530cb93b226fbdff2e2d03e53bad22da7cbb0fa3db07a3e43d` | Chapter 2, §2.4.1, printed pages 51–54; bibliography entries for URZ97 and MAL97. |

@@ -247,7 +247,7 @@ Wells reduces type checking to typability in Curry-style System F and studies te
 
 Finite completeness for the simply typed lambda calculus gives models separating inequivalent terms. For Q047 the extra requirement is to express the finite classifier by constructors and transport a Curry typing with its exact subject. [Statman and Dowek](https://arxiv.org/abs/2309.03602) · [Finite-family hypothesis](../research/questions/Q047.md)
 
-For GHR93, Liquori’s 1996 thesis and the 1997 cube paper explicitly identify Theorem 2.2.1 as dependency erasure. The source audit gives the exact pages and distinguishes the separate conditional lowering announcement. [Thesis and article locators](ghr93.md#theorem-221-can-be-identified)
+The 1994 conference paper *Comparing Cubes*, Liquori’s 1996 thesis, and the 1997 journal paper all identify GHR93 Theorem 2.2.1 as dependency erasure. The occurrence condition for the separate lowering result is still missing. [Conference, thesis and journal locators](ghr93.md#theorem-221-can-be-identified)
 
 ### Finite selectors and the limits of the cube comparison
 
