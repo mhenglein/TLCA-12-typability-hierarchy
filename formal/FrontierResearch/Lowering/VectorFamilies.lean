@@ -68,6 +68,16 @@ private theorem close_prefix (rs : List Kind) (first : F1.FirstContext rs)
     rw [decl] at h
     exact ih (first := first.2) (F1.HasType.gen h)
 
+private theorem projection_closed (i : Fin n) (m : Nat) :
+    renameDepth m (projection i) = projection i := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    change (renameDepth m (projection i)).rename Nat.succ = projection i
+    rw [ih, ← ConversionNormal.substVarRename]
+    exact Shared.closed_omega_sub
+      (F1.Embedding.hasKind_embed (projection_kind (d := []) i)) _
+
 theorem specialize_prefix_dep {ks d : List Kind} {xs : List Ty}
     (first : F1.FirstContext ks) (args : FirstArguments d ks xs)
     (kt : F1.HasKind (ks ++ d) t .star)
@@ -91,36 +101,47 @@ theorem specialize_prefix_dep {ks d : List Kind} {xs : List Ty}
       rw [instantiate_prefix] at inst
       exact inst
 
-/-! The full finite-row join chooses one shared selector for the result body,
-    then one pointwise selector for each argument binder. -/
-
-theorem join_rows (as rs : List Kind)
+/-! The selector calculation is shared by identity and first-projection
+families.  The caller supplies fixed context blocks; the result includes the
+selected first-order input vector and both conversions needed by consumers. -/
+theorem select_rows {big : List Kind} (as rs : List Kind)
     (asFirst : F1.FirstContext as) (rsFirst : F1.FirstContext rs)
     (ds : Fin n → List Kind) (b : Fin n → Ty) (vs : Fin n → List Ty)
     (ctx : ∀ i, F1.FirstContext (ds i))
+    (blocks : ∀ i, ContextBlock (ds i) big)
     (kb : ∀ i, F1.HasKind (as ++ ds i) (b i) .star)
     (kv : ∀ i, FirstArguments (rs ++ ds i) as (vs i)) :
-    ∃ p, F1.HasType [] [] Term.identity p ∧
-      ∀ i, F1.HasType [] [p] (.var 0)
-        (quantify (ds i) (resultBody as rs (b i) (vs i))) := by
-  obtain ⟨big, firstBig, blocks⟩ := common_blocks ds ctx
-  let block (i : Fin n) := Classical.choice (blocks i)
+    ∃ body selectedInputs,
+      F1.HasKind (as ++ (arrows n .star :: big)) body .star ∧
+      FirstArguments (rs ++ (arrows n .star :: big)) as selectedInputs ∧
+      F1.HasKind (rs ++ (arrows n .star :: big))
+        ((shiftPast as rs body).subst (prefixSub selectedInputs)) .star ∧
+      (∀ i, Conv (body.subst
+          (liftSubN as.length (chosen (blocks i) i).value)) (b i)) ∧
+      (∀ i, Conv (((shiftPast as rs body).subst (prefixSub selectedInputs)).subst
+          (liftSubN rs.length (chosen (blocks i) i).value))
+        ((shiftPast as rs (b i)).subst (prefixSub (vs i)))) ∧
+      (∀ i, Conv
+        ((shiftPast as rs
+          (body.subst (liftSubN as.length (chosen (blocks i) i).value))).subst
+          (prefixSub (selectedInputs.map
+            (fun x => x.subst (liftSubN rs.length (chosen (blocks i) i).value)))))
+        ((shiftPast as rs (b i)).subst (prefixSub (vs i)))) := by
   let allKs := arrows n .star :: big
-  let body := combined as block b
+  let body := combined as blocks b
   have bodyKind : F1.HasKind (as ++ allKs) body .star :=
-    combined_kind as block b kb
+    combined_kind as blocks b kb
 
   let inputAt (j : Fin as.length) (i : Fin n) : Ty :=
     (vs i).get ⟨j.val, by rw [first_arguments_length (kv i)]; exact j.isLt⟩
   let inputRow (j : Fin as.length) (i : Fin n) : Ty :=
-    (inputAt j i).rename (under rs (chosen (block i) i)).index
+    (inputAt j i).rename (under rs (chosen (blocks i) i)).index
   have inputRowKind (j : Fin as.length) (i : Fin n) :
       F1.HasKind (rs ++ allKs) (inputRow j i) (as.get j) := by
-    exact place_kind (under rs (chosen (block i) i)) (first_arg_kind (kv i) j)
+    exact place_kind (under rs (chosen (blocks i) i)) (first_arg_kind (kv i) j)
 
   let selector : Ty := .var rs.length
-  have selectorKind :
-      F1.HasKind (rs ++ allKs) selector (arrows n .star) := by
+  have selectorKind : F1.HasKind (rs ++ allKs) selector (arrows n .star) := by
     dsimp [selector, allKs]
     exact .var (by simp)
 
@@ -150,6 +171,107 @@ theorem join_rows (as rs : List Kind)
         ((shiftPast as rs body).subst (prefixSub selectedInputs)) .star :=
     F1.Boundary.kind_subst shiftedBodyKind
       (fun h hk => first_valid selectedArgs h hk)
+
+  have bodySelect (i : Fin n) :
+      Conv (body.subst (liftSubN as.length (chosen (blocks i) i).value)) (b i) := by
+    exact combined_select as blocks b kb i
+
+  have resultSelect (i : Fin n) :
+      Conv (((shiftPast as rs body).subst (prefixSub selectedInputs)).subst
+          (liftSubN rs.length (chosen (blocks i) i).value))
+        ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
+    let selected := chosen (blocks i) i
+    let s : Nat → Ty := selected.value
+    let srs : Nat → Ty := liftSubN rs.length s
+    have selectorSub : selector.subst srs = projection i := by
+      dsimp [selector, srs, s]
+      change liftSubN rs.length selected.value (rs.length + 0) = projection i
+      rw [liftSubN_at]
+      exact projection_closed _ _
+    have inputRestore (j : Fin as.length) :
+        (inputRow j i).subst srs = inputAt j i := by
+      dsimp [inputRow, srs, s]
+      rw [← under_value]
+      exact restore (under rs selected) (first_arg_kind (kv i) j)
+    have inputChoiceSub (j : Fin as.length) :
+        (inputChoice j).subst srs =
+          choose (as.get j) (projection i)
+            (fun h => (inputRow j h).subst srs) := by
+      dsimp [inputChoice]
+      rw [choose_sub, selectorSub]
+    let chosenInputsAt : List Ty :=
+      List.ofFn (fun j => choose (as.get j) (projection i)
+        (fun h => (inputRow j h).subst srs))
+    have selectedMap :
+        selectedInputs.map (fun x => x.subst srs) = chosenInputsAt := by
+      dsimp [selectedInputs]
+      rw [List.map_ofFn]
+      dsimp [chosenInputsAt]
+      congr 1
+      funext j
+      exact inputChoiceSub j
+    have inputAtList : List.ofFn (fun j => inputAt j i) = vs i := by
+      apply List.ext_getElem
+      · simp [first_arguments_length (kv i)]
+      · intro j h₁ h₂
+        simp [inputAt]
+    have selectedBody :
+        Conv (((shiftPast as rs body).subst (prefixSub selectedInputs)).subst srs)
+          ((shiftPast as rs (b i)).subst (prefixSub chosenInputsAt)) := by
+      rw [subst_prefix]
+      rw [first_arguments_length selectedArgs, selectedMap]
+      rw [shift_subst]
+      exact Rigid.raw_sub
+        (convRename (bodySelect i)
+          (liftRenN as.length (fun j => rs.length + j))) _
+    have columns := observes_columns asFirst (first_append rsFirst (ctx i))
+      (fun j h => (inputRow j h).subst srs) i (shiftPast_kind (kb i))
+    have columnsRow :
+        Conv ((shiftPast as rs (b i)).subst (prefixSub chosenInputsAt))
+          ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
+      have columns' := columns
+      simp only [inputRestore] at columns'
+      rw [inputAtList] at columns'
+      simpa [chosenInputsAt] using columns'
+    exact selectedBody.trans columnsRow
+
+  have resultSelectLifted (i : Fin n) :
+      Conv
+        ((shiftPast as rs
+          (body.subst (liftSubN as.length (chosen (blocks i) i).value))).subst
+          (prefixSub (selectedInputs.map
+            (fun x => x.subst (liftSubN rs.length (chosen (blocks i) i).value)))))
+        ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
+    have h := resultSelect i
+    rw [subst_prefix] at h
+    rw [first_arguments_length selectedArgs] at h
+    rw [shift_subst] at h
+    exact h
+
+  exact ⟨body, selectedInputs, bodyKind, selectedArgs, resultInnerKind,
+    bodySelect, resultSelect, resultSelectLifted⟩
+
+/-! The full finite-row join chooses one shared selector for the result body,
+    then one pointwise selector for each argument binder. -/
+
+theorem join_rows (as rs : List Kind)
+    (asFirst : F1.FirstContext as) (rsFirst : F1.FirstContext rs)
+    (ds : Fin n → List Kind) (b : Fin n → Ty) (vs : Fin n → List Ty)
+    (ctx : ∀ i, F1.FirstContext (ds i))
+    (kb : ∀ i, F1.HasKind (as ++ ds i) (b i) .star)
+    (kv : ∀ i, FirstArguments (rs ++ ds i) as (vs i)) :
+    ∃ p, F1.HasType [] [] Term.identity p ∧
+      ∀ i, F1.HasType [] [p] (.var 0)
+        (quantify (ds i) (resultBody as rs (b i) (vs i))) := by
+  obtain ⟨big, firstBig, blocks⟩ := common_blocks ds ctx
+  let block (i : Fin n) := Classical.choice (blocks i)
+  let allKs := arrows n .star :: big
+  obtain ⟨body, selectedInputs, bodyKind, selectedArgs, resultInnerKind,
+      bodySelect, resultSelect, resultSelectLifted⟩ :=
+    select_rows as rs asFirst rsFirst ds b vs ctx block kb kv
+  have shiftedBodyKind :
+      F1.HasKind (as ++ (rs ++ allKs)) (shiftPast as rs body) .star :=
+    shiftPast_kind bodyKind
   have domainKind : F1.HasKind allKs (quantify as body) .star :=
     quant_kind asFirst bodyKind
   have resultKind :
@@ -189,88 +311,18 @@ theorem join_rows (as rs : List Kind)
   have select (i : Fin n) :
       Conv (sharedType.subst (chosen (block i) i).value)
         (resultBody as rs (b i) (vs i)) := by
-    let selected := chosen (block i) i
-    let s : Nat → Ty := selected.value
-    let srs : Nat → Ty := liftSubN rs.length s
-    have bodySelect : Conv (body.subst (liftSubN as.length s)) (b i) := by
-      simpa only [body, selected, s] using (combined_select as block b kb i)
-    have projectionClosed (m : Nat) : renameDepth m (projection i) = projection i := by
-      induction m with
-      | zero => rfl
-      | succ m ih =>
-        change (renameDepth m (projection i)).rename Nat.succ = projection i
-        rw [ih, ← ConversionNormal.substVarRename]
-        exact Shared.closed_omega_sub
-          (F1.Embedding.hasKind_embed (projection_kind (d := []) i)) _
-    have selectorSub : selector.subst srs = projection i := by
-      dsimp [selector, srs, s]
-      change liftSubN rs.length selected.value (rs.length + 0) = projection i
-      rw [liftSubN_at]
-      exact projectionClosed _
-    have inputRestore (j : Fin as.length) :
-        (inputRow j i).subst srs = inputAt j i := by
-      dsimp [inputRow, srs, s]
-      rw [← under_value]
-      exact restore (under rs selected)
-        (first_arg_kind (kv i) j)
-    have inputChoiceSub (j : Fin as.length) :
-        (inputChoice j).subst srs =
-          choose (as.get j) (projection i)
-            (fun h => (inputRow j h).subst srs) := by
-      dsimp [inputChoice]
-      rw [choose_sub, selectorSub]
-    let chosenInputsAt : List Ty :=
-      List.ofFn (fun j => choose (as.get j) (projection i)
-        (fun h => (inputRow j h).subst srs))
-    have selectedMap :
-        selectedInputs.map (fun x => x.subst srs) =
-          chosenInputsAt := by
-      dsimp [selectedInputs]
-      rw [List.map_ofFn]
-      dsimp [chosenInputsAt]
-      congr 1
-      funext j
-      exact inputChoiceSub j
-    have inputAtList : List.ofFn (fun j => inputAt j i) = vs i := by
-      apply List.ext_getElem
-      · simp [first_arguments_length (kv i)]
-      · intro j h₁ h₂
-        simp [inputAt]
-    have selectedBody :
-        Conv (((shiftPast as rs body).subst (prefixSub selectedInputs)).subst srs)
-          ((shiftPast as rs (b i)).subst
-            (prefixSub chosenInputsAt)) := by
-      rw [subst_prefix]
-      rw [first_arguments_length selectedArgs, selectedMap]
-      rw [shift_subst]
-      exact Rigid.raw_sub
-        (convRename bodySelect (liftRenN as.length (fun j => rs.length + j))) _
-    have columns := observes_columns asFirst
-      (first_append rsFirst (ctx i))
-      (fun j h => (inputRow j h).subst srs) i
-      (shiftPast_kind (kb i))
-    have columnsRow :
-        Conv ((shiftPast as rs (b i)).subst (prefixSub chosenInputsAt))
-          ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
-      have columns' := columns
-      simp only [inputRestore] at columns'
-      rw [inputAtList] at columns'
-      simpa [chosenInputsAt] using columns'
-    have resultSub :
-        Conv (sharedType.subst s)
-          (resultBody as rs (b i) (vs i)) := by
-      dsimp [sharedType, resultBody]
-      simp only [Ty.subst]
-      change Conv
-        (.arr ((quantify as body).subst s)
-          ((quantify rs ((shiftPast as rs body).subst (prefixSub selectedInputs))).subst
-            s))
-        (.arr (quantify as (b i))
-          (quantify rs ((shiftPast as rs (b i)).subst (prefixSub (vs i)))))
-      rw [IdentityDomain.quantify_subst, IdentityDomain.quantify_subst]
-      exact .arr (quantify_conv as bodySelect)
-        (quantify_conv rs (selectedBody.trans columnsRow))
-    exact resultSub
+    let s := (chosen (block i) i).value
+    dsimp [sharedType, resultBody]
+    simp only [Ty.subst]
+    change Conv
+      (.arr ((quantify as body).subst s)
+        ((quantify rs ((shiftPast as rs body).subst (prefixSub selectedInputs))).subst
+          s))
+      (.arr (quantify as (b i))
+        (quantify rs ((shiftPast as rs (b i)).subst (prefixSub (vs i)))))
+    rw [IdentityDomain.quantify_subst, IdentityDomain.quantify_subst]
+    exact .arr (quantify_conv as (bodySelect i))
+      (quantify_conv rs (resultSelect i))
 
   obtain ⟨p, prodClosed, look⟩ := close_family ctx firstBig block prod
     (fun i => resultBody as rs (b i) (vs i)) rowKind select
