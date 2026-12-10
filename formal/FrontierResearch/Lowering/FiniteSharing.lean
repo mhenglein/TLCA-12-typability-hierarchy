@@ -16,6 +16,18 @@ def Serves (supplier : Term) (a : Ty) : Prop :=
     (∀ i, HasType [] [a] (.var 0) (t i)) →
     ∃ p, F1.HasType [] [] supplier p ∧ ∀ i, F1.HasType [] [p] (.var 0) (t i)
 
+/-- Equality of finite observations for a supplier. The reverse direction
+embeds the same closed declaration and all its lookups into Fω. -/
+theorem observations_iff (lower : ∀ {a}, HasType [] [] m a → Serves m a)
+    (t : Fin n → Ty) (kt : ∀ i, F1.HasKind [] (t i) .star) :
+    (∃ a, HasType [] [] m a ∧ ∀ i, HasType [] [a] (.var 0) (t i)) ↔
+    (∃ p, F1.HasType [] [] m p ∧ ∀ i, F1.HasType [] [p] (.var 0) (t i)) := by
+  constructor
+  · rintro ⟨a,src,use⟩
+    exact lower src t kt use
+  · rintro ⟨p,prod,use⟩
+    exact ⟨p,F1.Embedding.hasType_embed prod,fun i => F1.Embedding.hasType_embed (use i)⟩
+
 /-- Close each exact request over its own variables, join the family once,
 then reopen each request at its original variables. -/
 theorem open_family (ka : HasKind [] a .star) (family : Serves m a)
