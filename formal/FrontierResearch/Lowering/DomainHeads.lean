@@ -141,7 +141,8 @@ theorem direct (normal : BetaNormal b) (kb : HasKind (ks ++ d) b .star)
 head it can supply every proper result. Otherwise every terminal lookup is
 a single simultaneous substitution into its normal body. -/
 theorem classify (ka : HasKind d a .star) :
-    ∃ ks b, Conv a (quantify ks b) ∧
+    ∃ ks b, Conv a (quantify ks b) ∧ HasKind (ks ++ d) b .star ∧
+      BetaNormal b ∧ IdentityDomain.NoUniversal b ∧
       ((BoundHead ks d b ∧ ∀ {r}, HasKind d r .star → HasType d [a] (.var 0) r) ∨
        (¬ BoundHead ks d b ∧ ∀ {r}, HasType d [a] (.var 0) r →
         IdentityDomain.NoUniversal r →
@@ -150,7 +151,7 @@ theorem classify (ka : HasKind d a .star) :
   obtain ⟨ks, b, shape, kb, normal, terminal⟩ :=
     IdentityDomainClass.strip (LocalKinding.key_kind ka) nf.property.1
   have decl : Conv a (quantify ks b) := shape ▸ nf.property.2
-  refine ⟨ks, b, decl, ?_⟩
+  refine ⟨ks, b, decl, kb, normal, terminal, ?_⟩
   by_cases head : BoundHead ks d b
   · refine Or.inl ⟨head, ?_⟩
     intro r kr
