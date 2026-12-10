@@ -342,15 +342,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C081: A non-universal identity domain forces vacuity of an arbitrary result prefix](../research/claims/C081.md) (established)
   - Owner: unassigned
-  - Next: Test a domain that can itself be instantiated.
+  - Next: C086 classifies the remaining quantified argument domains. Join direct clients in Q081 and bound-head clients in Q083.
 
 - [C082: Every finite family of closed first-order clients of the fixed-input polymorphic-domain identity has one declaration](../research/claims/C082.md) (established)
   - Owner: unassigned
-  - Next: C083 permits independently chosen inputs. Q080 adds dependence on a result-side variable.
+  - Next: C084 handles an input under a fresh result binder. C085 covers one direct instantiation. Q081 asks about several.
 
 - [C083: Every finite family of closed first-order clients can choose different unrestricted input constructors](../research/claims/C083.md) (established)
   - Owner: unassigned
-  - Next: Allow the input to depend on a variable introduced inside the result arrow.
+  - Next: C084 handles an input under a fresh result binder. C085 covers one direct instantiation. Q081 asks about several.
+
+- [C084: Finite callers can share an identity input computed from a fresh result variable](../research/claims/C084.md) (established)
+  - Owner: unassigned
+  - Next: Combine more than one argument or result binder in Q081.
+
+- [C085: One generic declaration covers all direct one-input identity schemas](../research/claims/C085.md) (established)
+  - Owner: unassigned
+  - Next: Allow any fixed lists of argument and result binders.
+
+- [C086: An instantiated domain exposes a new universal exactly when its normal body has a bound head](../research/claims/C086.md) (established)
+  - Owner: unassigned
+  - Next: Construct a common bound-head declaration for all the clients in Q083.
+
+- [C087: One list of first-order inputs preserves every proper joint observation](../research/claims/C087.md) (established)
+  - Owner: unassigned
+  - Next: Use the joint projection to join several callers in Q081.
 
 ## Experiments
 
@@ -652,7 +668,7 @@ No records yet.
 
 - [Q075: Do two first-order clients of one identity supplier always have a common first-order declaration?](../research/questions/Q075.md) (open)
   - Owner: unassigned
-  - Next: Test a chosen input depending on a variable first generalized inside the result of the arrow.
+  - Next: Use the two cases of C086. Q081 handles several direct instantiations. Q083 handles a bound head.
 
 - [Q076: Can normal suppliers separate observations under outer binders?](../research/questions/Q076.md) (resolved)
   - Owner: unassigned
@@ -660,24 +676,28 @@ No records yet.
 
 - [Q077: Can every client of the identity use one scheme after opening a non-universal domain?](../research/questions/Q077.md) (resolved)
   - Owner: unassigned
-  - Next: Every possible obstruction must have a universal domain in normal form. Study Q080 and other such domains.
+  - Next: C086 classifies the remaining quantified argument domains. Join direct clients in Q081 and bound-head clients in Q083.
 
 - [Q078: Can finite clients share one declaration across a polymorphic domain?](../research/questions/Q078.md) (resolved)
   - Owner: unassigned
-  - Next: C083 handles independently chosen inputs. Q080 tests a fresh result binder.
+  - Next: C084 handles an input under a fresh result binder. C085 covers one direct instantiation. Q081 asks about several.
 
 - [Q079: Can one declaration serve clients that choose different instantiation inputs?](../research/questions/Q079.md) (resolved)
   - Owner: unassigned
-  - Next: C083 settles independent inputs. Test the fresh result binder in Q080.
+  - Next: C084 handles an input under a fresh result binder. C085 covers one direct instantiation. Q081 asks about several.
 
-- [Q080: Can clients share a constructor input that depends on a fresh result binder?](../research/questions/Q080.md) (open)
+- [Q080: Can clients share a constructor input that depends on a fresh result binder?](../research/questions/Q080.md) (resolved)
   - Owner: unassigned
-  - Next: Two live dependent clients share one declaration. Decide whether arbitrary clients admit jointly usable first-order inputs under the result binder.
+  - Next: C084 proves every finite family at the displayed source. Extend the number of argument and result binders in Q081.
 
 - [Q081: Can clients share several inputs under several fresh result binders?](../research/questions/Q081.md) (open)
   - Owner: unassigned
-  - Next: Check simultaneous first-order observations for two inputs and one live result variable.
+  - Next: C085 proves one direct instantiation and C087 preserves all of one caller's joint observations. Extract and combine several binders across different clients.
 
-- [Q082: When can a variable lookup expose a new outer universal after consuming its domain prefix?](../research/questions/Q082.md) (open)
+- [Q082: When can a variable lookup expose a new outer universal after consuming its domain prefix?](../research/questions/Q082.md) (resolved)
   - Owner: unassigned
-  - Next: Classify normal argument bodies by the head that remains after their own binders are removed.
+  - Next: C086 proves both alternatives for any proper domain. Q083 asks how to join several clients in the bound-head case.
+
+- [Q083: Can finite clients share a declaration for an identity whose argument has a bound head?](../research/questions/Q083.md) (open)
+  - Owner: unassigned
+  - Next: Keep the bound head and join its proper arguments with a common selector, checking different client prefixes.

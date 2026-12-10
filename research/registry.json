@@ -2944,7 +2944,7 @@
       "status": "open",
       "path": "research/questions/Q075.md",
       "owner": "",
-      "next_step": "Test a chosen input depending on a variable first generalized inside the result of the arrow.",
+      "next_step": "Use the two cases of C086. Q081 handles several direct instantiations. Q083 handles a bound head.",
       "depends_on": [
         "C075",
         "C076",
@@ -2958,11 +2958,15 @@
         "formal/FrontierResearch/Lowering/OpenObservationExamples.lean",
         "formal/FrontierResearch/Lowering/QuantifiedDomain.lean",
         "formal/FrontierResearch/Lowering/QuantifiedClients.lean",
-        "formal/FrontierResearch/Lowering/QuantifiedExamples.lean"
+        "formal/FrontierResearch/Lowering/QuantifiedExamples.lean",
+        "formal/FrontierResearch/Lowering/DomainHeads.lean",
+        "formal/FrontierResearch/Lowering/SimultaneousInputs.lean",
+        "formal/FrontierResearch/Lowering/DependentFamilies.lean"
       ],
       "reviews": [
         "reviews/2026-12-10-exact-lookup.md",
-        "reviews/2026-12-10-open-observations.md"
+        "reviews/2026-12-10-open-observations.md",
+        "reviews/2026-12-10-dependent-inputs.md"
       ]
     },
     {
@@ -3062,7 +3066,7 @@
       "status": "resolved",
       "path": "research/questions/Q077.md",
       "owner": "",
-      "next_step": "Every possible obstruction must have a universal domain in normal form. Study Q080 and other such domains.",
+      "next_step": "C086 classifies the remaining quantified argument domains. Join direct clients in Q081 and bound-head clients in Q083.",
       "depends_on": [
         "Q075",
         "C075"
@@ -3083,7 +3087,7 @@
       "status": "established",
       "path": "research/claims/C081.md",
       "owner": "",
-      "next_step": "Test a domain that can itself be instantiated.",
+      "next_step": "C086 classifies the remaining quantified argument domains. Join direct clients in Q081 and bound-head clients in Q083.",
       "depends_on": [
         "Q077",
         "C075"
@@ -3104,7 +3108,7 @@
       "status": "resolved",
       "path": "research/questions/Q078.md",
       "owner": "",
-      "next_step": "C083 handles independently chosen inputs. Q080 tests a fresh result binder.",
+      "next_step": "C084 handles an input under a fresh result binder. C085 covers one direct instantiation. Q081 asks about several.",
       "depends_on": [
         "Q075",
         "C075"
@@ -3125,7 +3129,7 @@
       "status": "established",
       "path": "research/claims/C082.md",
       "owner": "",
-      "next_step": "C083 permits independently chosen inputs. Q080 adds dependence on a result-side variable.",
+      "next_step": "C084 handles an input under a fresh result binder. C085 covers one direct instantiation. Q081 asks about several.",
       "depends_on": [
         "Q078",
         "C075"
@@ -3146,7 +3150,7 @@
       "status": "resolved",
       "path": "research/questions/Q079.md",
       "owner": "",
-      "next_step": "C083 settles independent inputs. Test the fresh result binder in Q080.",
+      "next_step": "C084 handles an input under a fresh result binder. C085 covers one direct instantiation. Q081 asks about several.",
       "depends_on": [
         "Q075",
         "C082"
@@ -3166,7 +3170,7 @@
       "status": "established",
       "path": "research/claims/C083.md",
       "owner": "",
-      "next_step": "Allow the input to depend on a variable introduced inside the result arrow.",
+      "next_step": "C084 handles an input under a fresh result binder. C085 covers one direct instantiation. Q081 asks about several.",
       "depends_on": [
         "Q079",
         "C082",
@@ -3184,10 +3188,10 @@
     {
       "id": "Q080",
       "title": "Can clients share a constructor input that depends on a fresh result binder?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q080.md",
       "owner": "",
-      "next_step": "Two live dependent clients share one declaration. Decide whether arbitrary clients admit jointly usable first-order inputs under the result binder.",
+      "next_step": "C084 proves every finite family at the displayed source. Extend the number of argument and result binders in Q081.",
       "depends_on": [
         "Q075",
         "C081",
@@ -3197,10 +3201,15 @@
         "formal/FrontierResearch/Lowering/VaryingInput.lean",
         "formal/FrontierResearch/Lowering/VaryingInputExamples.lean",
         "formal/FrontierResearch/Lowering/QuantifiedClients.lean",
-        "formal/FrontierResearch/Lowering/ResultDependentExamples.lean"
+        "formal/FrontierResearch/Lowering/ResultDependentExamples.lean",
+        "formal/FrontierResearch/Lowering/DependentFamilies.lean",
+        "formal/FrontierResearch/Lowering/DependentExtraction.lean",
+        "formal/FrontierResearch/Lowering/PointwiseChoice.lean",
+        "formal/FrontierResearch/Lowering/DependentFamilyExamples.lean"
       ],
       "reviews": [
-        "reviews/2026-12-10-open-observations.md"
+        "reviews/2026-12-10-open-observations.md",
+        "reviews/2026-12-10-dependent-inputs.md"
       ]
     },
     {
@@ -3209,28 +3218,136 @@
       "status": "open",
       "path": "research/questions/Q081.md",
       "owner": "",
-      "next_step": "Check simultaneous first-order observations for two inputs and one live result variable.",
+      "next_step": "C085 proves one direct instantiation and C087 preserves all of one caller's joint observations. Extract and combine several binders across different clients.",
       "depends_on": [
         "Q075",
         "Q080"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/IdentitySourceSchemas.lean"
+        "formal/FrontierResearch/Lowering/IdentitySourceSchemas.lean",
+        "formal/FrontierResearch/Lowering/DependentFamilyExamples.lean",
+        "formal/FrontierResearch/Lowering/SimultaneousInputs.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-10-dependent-inputs.md"
+      ]
     },
     {
       "id": "Q082",
       "title": "When can a variable lookup expose a new outer universal after consuming its domain prefix?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q082.md",
       "owner": "",
-      "next_step": "Classify normal argument bodies by the head that remains after their own binders are removed.",
+      "next_step": "C086 proves both alternatives for any proper domain. Q083 asks how to join several clients in the bound-head case.",
       "depends_on": [
         "Q075",
         "C081"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/DomainHeads.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-dependent-inputs.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "Finite callers can share an identity input computed from a fresh result variable",
+      "status": "established",
+      "path": "research/claims/C084.md",
+      "owner": "",
+      "next_step": "Combine more than one argument or result binder in Q081.",
+      "depends_on": [
+        "Q080",
+        "C083",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/DependentFamilies.lean",
+        "formal/FrontierResearch/Lowering/DependentExtraction.lean",
+        "formal/FrontierResearch/Lowering/PointwiseChoice.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedClients.lean",
+        "formal/FrontierResearch/Lowering/DependentFamilyExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-dependent-inputs.md"
+      ]
+    },
+    {
+      "id": "C085",
+      "title": "One generic declaration covers all direct one-input identity schemas",
+      "status": "established",
+      "path": "research/claims/C085.md",
+      "owner": "",
+      "next_step": "Allow any fixed lists of argument and result binders.",
+      "depends_on": [
+        "Q081",
+        "C084"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentitySourceSchemas.lean",
+        "formal/FrontierResearch/Lowering/DependentFamilies.lean",
+        "formal/FrontierResearch/Lowering/DependentFamilyExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-dependent-inputs.md"
+      ]
+    },
+    {
+      "id": "C086",
+      "title": "An instantiated domain exposes a new universal exactly when its normal body has a bound head",
+      "status": "established",
+      "path": "research/claims/C086.md",
+      "owner": "",
+      "next_step": "Construct a common bound-head declaration for all the clients in Q083.",
+      "depends_on": [
+        "Q082",
+        "C081",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/DomainHeads.lean",
+        "formal/FrontierResearch/Lowering/IdentityDomainClass.lean",
+        "formal/FrontierResearch/Lowering/LookupHeads.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-dependent-inputs.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "One list of first-order inputs preserves every proper joint observation",
+      "status": "established",
+      "path": "research/claims/C087.md",
+      "owner": "",
+      "next_step": "Use the joint projection to join several callers in Q081.",
+      "depends_on": [
+        "Q081",
+        "C086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SimultaneousInputs.lean",
+        "formal/FrontierResearch/Lowering/DomainHeads.lean",
+        "formal/FrontierResearch/Lowering/LocalOrdinary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-dependent-inputs.md"
+      ]
+    },
+    {
+      "id": "Q083",
+      "title": "Can finite clients share a declaration for an identity whose argument has a bound head?",
+      "status": "open",
+      "path": "research/questions/Q083.md",
+      "owner": "",
+      "next_step": "Keep the bound head and join its proper arguments with a common selector, checking different client prefixes.",
+      "depends_on": [
+        "Q075",
+        "C086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/DomainHeads.lean"
+      ],
       "reviews": []
     }
   ]

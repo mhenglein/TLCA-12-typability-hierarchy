@@ -11,6 +11,15 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 | Does the syntax enforce the numerical bound? | `firstKind_iff_order_le_one`, `kind_instantiate` and `typing_is_proper` | [Order, substitution and boundary tests](FrontierResearch/Problem5/F1/Boundary.lean) |
 | Do these rules preserve Fω typability? | `hasKind_embed`, `conv_embed`, `hasType_embed` and `typable_embed` | [Inclusion into Fω](FrontierResearch/Problem5/F1/Embedding.lean) |
 
+## Shared declarations for the identity
+
+| Question | Lean declaration | Evidence |
+|---|---|---|
+| Can finite callers use an input computed from a fresh result variable? | `DependentFamilies.all_finite` | [Construction](FrontierResearch/Lowering/DependentFamilies.lean) · [Arbitrary source lookups](FrontierResearch/Lowering/DependentExtraction.lean) |
+| Which other sources does this cover? | `IdentitySourceSchemas.direct_family` | [One direct instantiation under a result binder](FrontierResearch/Lowering/IdentitySourceSchemas.lean) · [Two incomparable binary calls](FrontierResearch/Lowering/DependentFamilyExamples.lean) |
+| Which quantified domains can reveal another universal? | `DomainHeads.exposes_iff`, `DomainHeads.classify` | [Both directions and the lambda-operand obstruction](FrontierResearch/Lowering/DomainHeads.lean) |
+| Can one input list preserve all observations that combine its entries? | `SimultaneousInputs.all_observations` | [First-order list for one caller](FrontierResearch/Lowering/SimultaneousInputs.lean) |
+
 ## Numeral family
 
 The theorem `FrontierResearch.Problem5.F1.Q010.numeralPairKTyping` takes two natural numbers and no hypotheses. Its subject is `(Nₘ Nₙ) K` in empty contexts. Its result is `∀a. a → A_{n^m}(a)`, where `A₀(a) = a` and `A_{j+1}(a) = P → Aⱼ(a)` for `P = ∀X. X → X`. [Lean proof](FrontierResearch/Problem5/F1/Q010.lean) · [Ordinary proof](../research/claims/C001.md)

@@ -17,5 +17,6 @@ future fetch may differ if the host replaces a file.
 | DUD24 | [ITRS workshop PDF](https://itrs2024.di.unito.it/ITRS24_paper_2.pdf) | 497574 | `8f0d2445fbe82627657f1ed26f36ed1eb9a24e9f80c06564e31a6a625b32c445` | Definition 4 and Definition 5 on p. 2, Lemma 10 and Theorem 13 on p. 3, and the Coq locators on p. 4. |
 | KAN10 | [Author copy](https://makotokanazawa.ws.hosei.ac.jp/publications/soacgahrg_jolli.pdf) | 575259 | `a52f20115b5120280423c8387f69932af0e4f5d83fffab4896a44fee6921f936` | Page 4, Subject Expansion Theorem and definitions of non-erasing and non-duplicating reduction. |
 | REMYSF25 | [INRIA course notes, chapter 4](https://pauillac.inria.fr/~remy/mpri/cours-sf.pdf) | 614556 | `804386337fdaf1eccce44d727ae2f1046035c12a04a3af0e5b90d5cfed46f5d4` | §4.4, printed p. 69 (PDF p. 27). Incomparable System F typings for the identity. |
+| GW94 | [Geuvers and Werner, LICS 1994](https://www.cs.ru.nl/~herman/PUBS/LICS94_FixCR.pdf) | 277629 | `38943722cccf51788bc946fcb087f2fae052a65a396936f8f474443fb4d0832b` | PDF p. 5, footnote 3, and PDF p. 10, two distinct 1993 references. |
 
 Girard's appendix was read in the indexed publisher copy. The page locators were checked there. The hashes above cover the files retrieved directly. [Source index](README.md)
