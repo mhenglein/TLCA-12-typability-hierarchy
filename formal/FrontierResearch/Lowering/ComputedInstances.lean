@@ -1,4 +1,5 @@
 import FrontierResearch.Lowering.AnchoredConsumer
+import FrontierResearch.Lowering.SpliceOmega
 
 /-! Whole-consumer replay when a higher-order instantiation acts on a
 computed subject.
@@ -16,6 +17,7 @@ open Problem5 Problem5.Omega OmegaTrace
 open IdentitySchemes LocalReduction
 open AnchoredConsumer
 open ProducersSyntax
+open ConversionCore LocalKinding LocalSubstitution
 
 abbrev U : Ty := Rigid.unitTy
 
@@ -48,30 +50,72 @@ private theorem ctx_gen {g out : List Ty} (h : AnchoredConsumer.CtxRel g out) :
   obtain ⟨new, hnew, relation⟩ := h hold
   exact ⟨new.rename Nat.succ, Finite.map_getElem? _ hnew, rel_shift relation⟩
 
-/-! An ordinary provider is a kind- and context-stable witness for the same
-term at `U`.  This is the explicit side condition needed when a lookup trace
-passes under implicit kind binders.  Concrete closed identity trees satisfy it
-by the syntax-directed traces below; open uses may provide the smaller family
-of contexts needed by their consumer. -/
-abbrev OrdinaryProvider (m : Term) (z : Nat) : Prop :=
-  ∀ {d : List Kind} {out : List Ty},
-    out[z]? = some U → ∃ tr : Trace d out m U, firstOnly tr = true
+/-! First-order traces can be lifted through a kind binder without changing
+the subject.  This local copy keeps #69 self-contained; the same theorem is
+also exposed from `LocalReduction` for later consumers. -/
+private theorem local_shift_subst_map (g : List Ty) (s : Nat → Ty) :
+    (g.map (Ty.rename Nat.succ)).map (Ty.subst (liftSub s)) =
+      (g.map (Ty.subst s)).map (Ty.rename Nat.succ) := by
+  induction g with
+  | nil => rfl
+  | cons a g ih =>
+    simp only [List.map_cons, ih, List.cons.injEq, and_true]
+    rw [tySR, tyRS]
+    rfl
+
+private theorem local_substitute (tr : Trace d g m a) (ok : firstOnly tr = true)
+    {s : Nat → Ty} (vs : Valid d e s) :
+    ∃ v : Trace e (g.map (Ty.subst s)) m (a.subst s), firstOnly v = true := by
+  induction tr generalizing e s with
+  | var here hk =>
+    exact ⟨.var (Finite.map_getElem? _ here) (kind_subst hk vs), rfl⟩
+  | lam hk body ih =>
+    obtain ⟨b, good⟩ := ih ok vs
+    exact ⟨.lam (kind_subst hk vs) b, good⟩
+  | app f u hf hu =>
+    obtain ⟨ofn, fx⟩ := hf (Bool.and_eq_true_iff.mp ok).1 vs
+    obtain ⟨arg, ux⟩ := hu (Bool.and_eq_true_iff.mp ok).2 vs
+    exact ⟨.app ofn arg, Bool.and_eq_true_iff.mpr ⟨fx, ux⟩⟩
+  | @gen k d g m b body ih =>
+    have hb := ih ok (LocalSubstitution.lift_valid (q := k) vs)
+    rw [local_shift_subst_map] at hb
+    obtain ⟨v, good⟩ := hb
+    exact ⟨.gen v, good⟩
+  | inst body ha ih =>
+    have ⟨f, k⟩ := Bool.and_eq_true_iff.mp ok
+    obtain ⟨v, good⟩ := ih f vs
+    rw [instSub]
+    exact ⟨.inst v (kind_subst ha vs), Bool.and_eq_true_iff.mpr ⟨good, k⟩⟩
+  | conv body cv hk ih =>
+    obtain ⟨v, good⟩ := ih ok vs
+    exact ⟨.conv v (Rigid.raw_sub cv s) (kind_subst hk vs), good⟩
+
+private theorem local_under_kind (tr : Trace d g m a) (ok : firstOnly tr = true)
+    (q : Kind) :
+    ∃ v : Trace (q :: d) (g.map (Ty.rename Nat.succ)) m (a.rename Nat.succ),
+      firstOnly v = true := by
+  have h := local_substitute (e := q :: d) (s := fun i => Ty.var (i + 1)) tr ok
+    (fun {i k} look => HasKind.var (i := i + 1) (by simpa using look))
+  have same : Ty.subst (fun i => Ty.var (i + 1)) = Ty.rename Nat.succ :=
+    funext (fun t => ConversionNormal.substVarRename t Nat.succ)
+  rw [← same]
+  exact h
 
 /-! Replace the leaf variable in an ordinary lookup trace by an arbitrary
-ordinary proof of `m : U`.  The provider is queried at the exact kind and term
-contexts created by each enclosing generalisation. -/
+ordinary proof of `m : U`.  `local_under_kind` lifts that one proof through
+each enclosing kind generalisation. -/
 private theorem splice_aux
-    {d : List Kind} {out : List Ty} {z : Nat} {m : Term} {s : Term} {t : Ty}
-    (ordinary : OrdinaryProvider m z)
-    (lookup : Trace d out s t) (hs : s = .var z)
+    {d : List Kind} {out dummy : List Ty} {z : Nat} {m : Term} {s : Term} {t : Ty}
+    (base : Trace d out m U) (base_ok : firstOnly base = true)
+    (lookup : Trace d dummy s t) (hs : s = .var z)
     (lookup_ok : firstOnly lookup = true)
-    (fromU : out[z]? = some U) :
+    (fromU : dummy[z]? = some U) :
     ∃ result : Trace d out m t, firstOnly result = true := by
-  induction lookup generalizing z with
+  induction lookup generalizing z out with
   | var look hk =>
     cases hs
     obtain rfl := Option.some.inj (look.symm.trans fromU)
-    exact ordinary fromU
+    exact ⟨base, base_ok⟩
   | lam hk body ih =>
     cases hs
   | app fn arg ihFn ihArg =>
@@ -80,29 +124,37 @@ private theorem splice_aux
     have mapped : (List.map (Ty.rename Nat.succ) g)[z]? = some U := by
       rw [List.getElem?_map]
       exact Option.map_eq_some_iff.mpr ⟨U, fromU, by rfl⟩
-    obtain ⟨result, good⟩ := ih ordinary hs
+    have lifted :
+        ∃ v : Trace (k :: d) (List.map (Ty.rename Nat.succ) out) m U,
+          firstOnly v = true := by
+      have hU : U.rename Nat.succ = U := by rfl
+      obtain ⟨baseLift, base_ok'⟩ := local_under_kind base base_ok k
+      cases hU
+      exact ⟨baseLift, base_ok'⟩
+    obtain ⟨base', base_ok'⟩ := lifted
+    obtain ⟨result, good⟩ := ih base' base_ok' hs
       (by simpa [firstOnly] using lookup_ok) mapped
     exact ⟨.gen result, good⟩
   | inst body ha ih =>
     have pieces := Bool.and_eq_true_iff.mp lookup_ok
-    obtain ⟨result, good⟩ := ih ordinary hs pieces.1 fromU
+    obtain ⟨result, good⟩ := ih base base_ok hs pieces.1 fromU
     exact ⟨.inst result ha, by simp [firstOnly, good, pieces.2]⟩
   | conv body cv hk ih =>
-    obtain ⟨result, good⟩ := ih ordinary hs
+    obtain ⟨result, good⟩ := ih base base_ok hs
       (by simpa [firstOnly] using lookup_ok) fromU
     exact ⟨.conv result cv hk, good⟩
 
 private theorem splice_lookup
-    {d : List Kind} {out : List Ty} {z : Nat} {m : Term} {t : Ty}
-    (ordinary : OrdinaryProvider m z)
-    (lookup : Trace d out (.var z) t) (lookup_ok : firstOnly lookup = true)
-    (fromU : out[z]? = some U) :
+    {d : List Kind} {out dummy : List Ty} {z : Nat} {m : Term} {t : Ty}
+    (base : Trace d out m U) (base_ok : firstOnly base = true)
+    (lookup : Trace d dummy (.var z) t) (lookup_ok : firstOnly lookup = true)
+    (fromU : dummy[z]? = some U) :
     ∃ result : Trace d out m t, firstOnly result = true :=
-  splice_aux ordinary lookup rfl lookup_ok fromU
+  splice_aux base base_ok lookup rfl lookup_ok fromU
 
 /-! `ComputedAdmissible` is the source-side contract.  Ordinary and
 first-order instantiations are structural.  A high instantiation at a
-computed subject carries an ordinary target trace at `U`, an exact target
+computed subject carries one ordinary target trace at `U`, an exact target
 kind, and `accepts = true`; it does not assume the target is F₁-well-kinded. -/
 set_option linter.unusedVariables false in
 inductive ComputedAdmissible :
@@ -133,13 +185,12 @@ inductive ComputedAdmissible :
       (fromP : g[i]? = some p) (fromU : out[i]? = some U) :
       ComputedAdmissible (out := out) (.inst body ha)
   | inst_computed {d : List Kind} {g out : List Ty} {m : Term}
-      {q : Kind} {b a : Ty} {z : Nat}
+      {q : Kind} {b a : Ty}
       {body : Trace d g m (.all q b)} (ha : HasKind d a q)
       (hq : F1.firstKind q = false)
       (target_kind : HasKind d (instantiate b a) .star)
       (accepted : accepts target_kind = true)
-      (fromU : out[z]? = some U)
-      (ordinary : OrdinaryProvider m z) :
+      (ordinary : Trace d out m U) (ordinary_ok : firstOnly ordinary = true) :
       ComputedAdmissible (out := out) (.inst body ha)
   | conv {d g out m a b} {body : Trace d g m a}
       (cv : Conv a b) (hk : HasKind d b .star) :
@@ -176,11 +227,15 @@ private theorem replay
   | @inst_marked d g out q b a i p body ha hq cert fromP fromU =>
     obtain ⟨tr, good⟩ := cert.trace_lookup fromP (Trace.inst body ha).typing fromU
     exact ⟨tr, good⟩
-  | @inst_computed d g out m q b a z body ha hq target_kind accepted fromU ordinary =>
-    have exact_lookup : HasType d out (.var z) (instantiate b a) :=
-      (accepts_iff_lookup target_kind fromU).mp accepted
-    obtain ⟨lookup, lookup_ok⟩ := unit_anchor.trace_lookup fromU exact_lookup fromU
-    obtain ⟨result, result_ok⟩ := splice_lookup ordinary lookup lookup_ok fromU
+  | @inst_computed d g out m q b a body ha hq target_kind accepted ordinary ordinary_ok =>
+    have exact_lookup : HasType d [U] (.var 0) (instantiate b a) :=
+      (accepts_iff_lookup (g := [U]) (i := 0) target_kind rfl).mp accepted
+    obtain ⟨lookup, lookup_ok⟩ :=
+      unit_anchor.trace_lookup (g := [U]) (j := 0) (d := d) (out := [U]) (z := 0)
+        (show [U][0]? = some U from rfl) exact_lookup
+        (show [U][0]? = some U from rfl)
+    obtain ⟨result, result_ok⟩ :=
+      splice_lookup ordinary ordinary_ok lookup lookup_ok rfl
     exact ⟨result, result_ok⟩
   | @conv d g out m a b body cv hk ok ih =>
     obtain ⟨tr, good⟩ := ih env
@@ -238,10 +293,56 @@ private theorem closedTreeF1 : (tree : ClosedTree) → F1.HasType [] [] tree.ter
   | .app fn arg =>
       .app (.inst (closedTreeF1 fn) (unit_kind_f1 [])) (closedTreeF1 arg)
 
-theorem closedTree_provider (tree : ClosedTree) :
-    OrdinaryProvider tree.term 0 := by
-  intro d out fromU
-  exact ⟨closedTreeTrace d out tree, closedTreeTrace_ok d out tree⟩
+private theorem closedTree_steps (tree : ClosedTree) :
+    Subject.Steps tree.term Term.identity := by
+  induction tree with
+  | identity => exact .refl _
+  | app fn arg ihFn ihArg =>
+    have toPair : Subject.Steps (.app fn.term arg.term)
+        (.app Term.identity Term.identity) :=
+      Subject.Steps.under_app ihFn ihArg
+    exact toPair.trans (.cons (.beta (.var 0) Term.identity) (.refl _))
+
+/-! The unbounded provider has no hidden type-specific behaviour: a closed
+identity tree has exactly the same types as `I`.  The forward direction is
+subject reduction to `I`; the reverse direction uses `I : T` to obtain
+`I : T → T` at the proper type `T`, then applies the induction hypotheses to
+the function and argument subtrees. -/
+theorem closedTree_iff_identity_f1 (tree : ClosedTree) (T : Ty) :
+    F1.HasType [] [] tree.term T ↔ F1.HasType [] [] Term.identity T := by
+  induction tree generalizing T with
+  | identity => exact Iff.rfl
+  | app fn arg ihFn ihArg =>
+    constructor
+    · intro h
+      exact SubjectPreservation.typing_steps h (by
+        intro t ht
+        cases ht) (closedTree_steps (.app fn arg))
+    · intro h
+      have kt : F1.HasKind [] T .star := F1.Boundary.typing_is_proper h
+      have iTT : F1.HasType [] [] Term.identity (.arr T T) :=
+        .inst F1.polymorphicIdentity kt
+      have fnT : F1.HasType [] [] fn.term (.arr T T) := (ihFn (.arr T T)).mpr iTT
+      have argT : F1.HasType [] [] arg.term T := (ihArg T).mpr h
+      exact F1.HasType.app fnT argT
+
+theorem closedTree_iff_identity_omega (tree : ClosedTree) (T : Ty) :
+    HasType [] [] tree.term T ↔ HasType [] [] Term.identity T := by
+  induction tree generalizing T with
+  | identity => exact Iff.rfl
+  | app fn arg ihFn ihArg =>
+    constructor
+    · intro h
+      exact SpliceOmega.typing_steps h (by
+        intro t ht
+        cases ht) (closedTree_steps (.app fn arg))
+    · intro h
+      have kt : HasKind [] T .star := LocalKinding.proper h
+      have iTT : HasType [] [] Term.identity (.arr T T) :=
+        .inst Problem5.Omega.polymorphicIdentity kt
+      have fnT : HasType [] [] fn.term (.arr T T) := (ihFn (.arr T T)).mpr iTT
+      have argT : HasType [] [] arg.term T := (ihArg T).mpr h
+      exact HasType.app fnT argT
 
 /-! A computed open subject.  It is a beta-redex whose argument is the marked
 declaration, so it is not the variable-only boundary in C066. -/
@@ -252,10 +353,6 @@ private def openComputedTrace (d : List Kind) (out : List Ty)
     Trace d out openComputed U := by
   exact .app (.lam (unit_kind d) (.var (i := 0) rfl (unit_kind d)))
     (.var fromU (unit_kind d))
-
-theorem openComputed_provider : OrdinaryProvider openComputed 0 := by
-  intro d out fromU
-  exact ⟨openComputedTrace d out fromU, rfl⟩
 
 private def highBody : Ty :=
   .arr (.app (.var 0) AnchoredConsumer.inputTy)
@@ -317,13 +414,22 @@ private theorem computedHighAccepted :
     computedHighTargetVar
 
 private theorem computedHighAdmissible :
-    ComputedAdmissible (out := [U]) computedHighTrace := by
+    ComputedAdmissible (out := []) computedHighTrace := by
   exact .inst_computed highConstantUKind (by decide) computedHighTargetKind
-    computedHighAccepted rfl (closedTree_provider (.app .identity .identity))
+    computedHighAccepted (closedTreeTrace [] [] (.app .identity .identity))
+    (closedTreeTrace_ok [] [] (.app .identity .identity))
 
 private theorem empty_to_unit : AnchoredConsumer.CtxRel [] [U] := by
   intro i a look
   simp at look
+
+private theorem empty_to_empty : AnchoredConsumer.CtxRel [] [] := by
+  intro i a look
+  simp at look
+
+private theorem empty_context_wf : ∀ x ∈ ([] : List Ty), HasKind [] x .star := by
+  intro x hx
+  simp at hx
 
 private theorem unit_context_wf : ∀ x ∈ ([U] : List Ty), HasKind [] x .star := by
   intro x hx
@@ -333,10 +439,10 @@ private theorem unit_context_wf : ∀ x ∈ ([U] : List Ty), HasKind [] x .star 
 
 /-! This is the first genuinely computed high-site control: the selected
 high instantiation acts on `I I`, not on a variable.  The `[U]` context is an
-internal lookup scaffold; the public conclusion is closed typability, and the
-existing exact empty-context judgment is recorded separately below. -/
+internal lookup scaffold only; the public judgment and ordinary proof use
+`out = []`. -/
 theorem computed_high_typable : F1.Typable AnchoredConsumer.badHigh := by
-  exact typable computedHighTrace computedHighAdmissible empty_to_unit unit_context_wf
+  exact typable computedHighTrace computedHighAdmissible empty_to_empty empty_context_wf
 
 theorem computed_high_exact_empty :
     F1.HasType [] [] AnchoredConsumer.badHigh U :=
@@ -377,12 +483,12 @@ private theorem p_to_unit_context : AnchoredConsumer.CtxRel
   | succ i => simp at look
 
 /-! The open control uses the same computed high-site constructor, with the
-source variable hidden inside a beta-redex.  Its target provider is explicit,
-so the proof does not assume a target type for that high instantiation. -/
+source variable hidden inside a beta-redex.  Its ordinary target proof is
+explicit, so the proof does not assume a target type for that high site. -/
 private theorem openHighAdmissible :
     ComputedAdmissible (out := [U]) openHighTrace := by
   exact .inst_computed highConstantUKind (by decide) computedHighTargetKind
-    computedHighAccepted rfl openComputed_provider
+    computedHighAccepted (openComputedTrace [] [U] rfl) rfl
 
 theorem computed_open_typable : F1.Typable openComputed := by
   exact typable openHighTrace openHighAdmissible p_to_unit_context unit_context_wf
