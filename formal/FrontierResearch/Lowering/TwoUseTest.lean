@@ -108,6 +108,37 @@ theorem zero_uses (normal : redexes b = 0) (no : occurrences 0 b = 0) :
   have identity := id_first d g
   exact ⟨d,g,t,ctx,wf,.app (.lam (F1.Boundary.typing_is_proper identity) typed) identity⟩
 
+/-- The original typability implication restricted only by raw syntax. Each
+input is a closed root application to I, with a normal body and k occurrences
+of its parameter. There are no hypotheses on a separately typed operator. -/
+def RootCase (k : Nat) : Prop :=
+  ∀ b, freeWidth (.lam b) = 0 → redexes b = 0 → occurrences 0 b = k →
+    Omega.Typable (.app (.lam b) Term.identity) → F1.Typable (.app (.lam b) Term.identity)
+
+/-- Exact threshold for the syntactic class. The zero-use case always holds.
+For each positive count it is equivalent to collapse for every open term. -/
+theorem root_cases (k : Nat) :
+    RootCase k ↔ k = 0 ∨ (∀ m, Omega.Typable m → F1.Typable m) := by
+  cases k with
+  | zero => exact ⟨fun _ => Or.inl rfl, fun _ b _ normal no _ => zero_uses normal no⟩
+  | succ n =>
+    constructor
+    · intro restricted
+      apply Or.inr
+      apply (collapse_iff n).mpr
+      intro p closed normal _ op
+      obtain ⟨scope, one, count⟩ := shape n closed normal
+      have bodyClosed : freeWidth (.lam (body n p)) = 0 := by
+        change max (freeWidth (.lam (body n p))) 0 = 0 at scope
+        simpa using scope
+      have bodyNormal : redexes (body n p) = 0 := by
+        change 1 + redexes (body n p) + 0 = 1 at one
+        omega
+      exact restricted _ bodyClosed bodyNormal count ⟨[],[],W,by simp,source n op⟩
+    · rintro (impossible | all)
+      · cases impossible
+      · exact fun b _ _ _ h => all _ h
+
 private theorem step_positive (e : Subject.Step m u) : 0 < redexes m := by
   induction e with
   | beta b v => change 0 < 1 + redexes b + redexes v; omega
