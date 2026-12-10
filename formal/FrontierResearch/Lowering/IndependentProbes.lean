@@ -190,4 +190,24 @@ theorem lookup_of_aligned (direction : Orientation)
     HasType [] [declaration direction] (.var 0) (quantify outer s) :=
   .conv (aligned_lookup direction ha hb hp hq hj hk) (quantify_conv outer eq) (quantify_kind ks)
 
+/-- Formation in Fω only requires proper probes. The surrounding kinds are unrestricted. -/
+theorem source_kind (ha : HasKind ctx a .star) (hb : HasKind ctx b .star)
+    (hc : HasKind ctx c .star) (hd : HasKind ctx d .star) (hp : HasKind ctx p .star)
+    (hq : HasKind ctx q .star) (hx : HasKind ctx x .star) (hz : HasKind ctx z .star) :
+    HasKind ctx (source a b c d p q x z) .star := by
+  have fk : HasKind (Rigid.unary :: ctx) (.var 0) Rigid.unary := .var rfl
+  have pairK {u v : Ty} (hu : HasKind ctx u .star) (hv : HasKind ctx v .star) :
+      HasKind (Rigid.unary :: ctx) (pair u v) .star :=
+    .arr (.app fk (ProducersSyntax.omega_rename hu (fun h => by simpa using h)))
+      (.app fk (ProducersSyntax.omega_rename hv (fun h => by simpa using h)))
+  exact .arr (.all (.arr (pairK ha hb) (pairK hp hq))) (.arr (.all (pairK hc hd)) (.arr hx hz))
+
+theorem source_first_kind (ha : F1.HasKind ctx a .star) (hb : F1.HasKind ctx b .star)
+    (hc : F1.HasKind ctx c .star) (hd : F1.HasKind ctx d .star)
+    (hp : F1.HasKind ctx p .star) (hq : F1.HasKind ctx q .star)
+    (hx : F1.HasKind ctx x .star) (hz : F1.HasKind ctx z .star) :
+    F1.HasKind ctx (source a b c d p q x z) .star :=
+  .arr (.all (.arr (ConstantConstructorJoin.pair_kind ha hb) (ConstantConstructorJoin.pair_kind hp hq)))
+    (.arr (.all (ConstantConstructorJoin.pair_kind hc hd)) (.arr hx hz))
+
 end FrontierResearch.Lowering.IndependentProbes
