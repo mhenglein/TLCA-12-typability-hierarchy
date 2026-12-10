@@ -154,4 +154,16 @@ theorem all_finite [F1.FirstKind k] (t : Fin n → Ty) (kt : ∀ i, F1.HasKind [
   exact .conv result (ConversionReflection.reflect_conv (F1.Boundary.typing_is_proper result)
     (kt i) (c i).closeConv) (kt i)
 
+/-- A fixed closed input needs only its unrestricted kind. Specializing the
+outer quantifier transfers every client to the variable-input theorem. -/
+theorem fixed_omega_input [F1.FirstKind k] (kv : HasKind [] v k)
+    (t : Fin n → Ty) (kt : ∀ i, F1.HasKind [] (t i) .star)
+    (use : ∀ i, HasType [] [highSource k v] (.var 0) (t i)) :
+    ∃ p, F1.HasType [] [] Term.identity p ∧ ∀ i, F1.HasType [] [p] (.var 0) (t i) := by
+  have ka := LocalKinding.proper (source_identity k)
+  have pick := HasType.inst (HasType.var (i := 0) (g := [source k]) rfl ka) kv
+  change HasType [] [source k] (.var 0) (highSource k (v.rename Nat.succ)) at pick
+  rw [← ConversionNormal.substVarRename, Shared.closed_omega_sub kv] at pick
+  exact all_finite t kt (fun i => OpenObservations.replace_from_closed ka pick (use i))
+
 end FrontierResearch.Lowering.VaryingInput
