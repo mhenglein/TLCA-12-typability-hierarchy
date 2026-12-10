@@ -35,6 +35,12 @@ def expand (n : Nat) (tree : Ty) : Ty → Ty
   | .app f x => if f = .var n then instantiate tree (expand n tree x)
     else .app (expand n tree f) (expand n tree x)
 
+theorem expand_here (t : ArrowTree tree) (n : Nat) :
+    expand n tree (.var n) = .abs .star tree := at_slot t n
+
+theorem expand_away {n i : Nat} (off : i ≠ n) :
+    ∃ j, ∀ t, expand n t (.var i) = .var j := away off
+
 theorem correct (ht : ArrowTree t) (b : Ty) (n : Nat) :
     Conv (b.subst (setting n t)) (expand n t b) := by
   induction b generalizing n with
