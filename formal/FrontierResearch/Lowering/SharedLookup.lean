@@ -127,6 +127,38 @@ theorem single_observation (ctx : F1.FirstContext d) (wf : ∀ x ∈ g, HasKind 
     (g := [.all .star e]) rfl (.all body))
   exact via_first ctx wf (.all template) prod forward back
 
+/-- The independent scheme serves every first-order client of the finite
+observed scheme, as soon as the independent scheme is well-kinded in F₁.
+This direction requires neither distinctness nor monomorphic inputs. -/
+theorem finite_clients {v : Fin n → Ty} (inputs : ∀ i, HasKind [] (v i) Finite.unaryKind)
+    (kp : F1.HasKind [] (SchemeObservation.independent n e) .star)
+    (ctx : F1.FirstContext d) (kt : F1.HasKind d t .star)
+    (request : HasType d [SchemeObservation.source v e] (.var 0) t) :
+    F1.HasType d [SchemeObservation.independent n e] (.var 0) t := by
+  have localKind : F1.HasKind d (SchemeObservation.independent n e) .star := Shared.closed_kind kp
+  have supplied := SchemeObservation.specialize_in inputs (F1.Embedding.hasKind_embed kp)
+    (HasType.var (i := 0) (g := [SchemeObservation.independent n e]) rfl
+      (F1.Embedding.hasKind_embed localKind))
+  have moved := applyUse (LookupNormalForm.of_hasType request rfl rfl) supplied
+  exact (variable_iff (g := [SchemeObservation.independent n e]) (i := 0)
+    ctx rfl localKind kt).mp moved
+
+/-- A closed normal supplier at finitely many distinct closed monomorphic
+unary observations shares one F₁ declaration with all of its first-order
+clients. The observation bound n and the number of clients are independent. -/
+theorem finite_normal {v : Fin n → Ty} (inputs : ∀ i, HasKind [] (v i) Finite.unaryKind)
+    (mono : ∀ i, MonomorphicObservation.ForallFree (v i))
+    (distinct : ∀ i j, Conv (v i) (v j) → i = j)
+    (shape : ObserverPairs.Ordinary e) (kind : HasKind (List.replicate n .star) e .star)
+    (normal : SingleRedex.redexes m = 0) (producer : HasType [] [] m (SchemeObservation.source v e)) :
+    F1.HasType [] [] m (SchemeObservation.independent n e) ∧
+      ∀ {d t}, F1.FirstContext d → F1.HasKind d t .star →
+        HasType d [SchemeObservation.source v e] (.var 0) t →
+          F1.HasType d [SchemeObservation.independent n e] (.var 0) t := by
+  have supplier := (NormalProducer.lower_producer inputs mono distinct shape kind normal).mp producer
+  exact ⟨supplier,fun ctx kt request =>
+    finite_clients inputs (F1.Boundary.typing_is_proper supplier) ctx kt request⟩
+
 /-- A single requested first-order type can itself be the common declaration
 for the identity, regardless of the source declaration. -/
 theorem one_identity (kt : F1.HasKind [] t .star) (producer : HasType [] [] Term.identity a)

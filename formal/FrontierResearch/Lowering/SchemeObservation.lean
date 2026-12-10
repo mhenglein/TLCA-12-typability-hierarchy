@@ -63,19 +63,24 @@ private theorem instantiate_slots {args : List Ty} (h : HasType d ctx m (indepen
     change HasType d ctx m (instantiate (e.subst (liftSub (prefixSub xs))) x) at one
     rwa [instantiate_prefix] at one
 
-/-- Any closed proof at the independent scheme specializes to the source.
-The stored inputs may repeat and may contain constructor redexes. -/
-theorem specialize {g : Fin n → Ty} (hg : ∀ i, HasKind [] (g i) Finite.unaryKind)
-    (h : HasType [] [] m (independent n e)) : HasType [] [] m (source g e) := by
-  have closed := Shared.closed_omega_sub (LocalKinding.proper h) (fun i => Ty.var (Nat.succ i))
+/-- A closed independent scheme specializes back to the observed scheme in
+arbitrary kind and term contexts. Inputs may repeat or contain redexes. -/
+theorem specialize_in {g : Fin n → Ty} (hg : ∀ i, HasKind [] (g i) Finite.unaryKind)
+    (kp : HasKind [] (independent n e) .star)
+    (h : HasType d ctx m (independent n e)) : HasType d ctx m (source g e) := by
+  have closed := Shared.closed_omega_sub kp (fun i => Ty.var (Nat.succ i))
   have weak := PointwiseSource.under_binder h Finite.highKind
   rw [← ConversionNormal.substVarRename, closed] at weak
-  apply HasType.gen (g := [])
+  apply HasType.gen (g := ctx)
   apply instantiate_slots (args := List.ofFn (inputs g))
   · simpa using weak
   · intro x hx
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
-    exact inputs_kind hg i
+    exact HasKind.app (.var rfl) (ProducersSyntax.omega_closed (hg i))
+
+theorem specialize {g : Fin n → Ty} (hg : ∀ i, HasKind [] (g i) Finite.unaryKind)
+    (h : HasType [] [] m (independent n e)) : HasType [] [] m (source g e) :=
+  specialize_in hg (LocalKinding.proper h) h
 
 private theorem read_body (a : Algebra) {g answers : Fin n → Ty}
     (pre : ∀ i, HasKind [] (tr a (g i)) (lift a Finite.unaryKind))
