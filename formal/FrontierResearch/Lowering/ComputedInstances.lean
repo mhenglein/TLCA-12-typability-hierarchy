@@ -1,4 +1,5 @@
 import FrontierResearch.Lowering.AnchoredConsumer
+import FrontierResearch.Lowering.SpliceOmega
 
 /-! Whole-consumer replay when a higher-order instantiation acts on a
 computed subject.
@@ -291,6 +292,57 @@ private theorem closedTreeF1 : (tree : ClosedTree) → F1.HasType [] [] tree.ter
   | .identity => F1.polymorphicIdentity
   | .app fn arg =>
       .app (.inst (closedTreeF1 fn) (unit_kind_f1 [])) (closedTreeF1 arg)
+
+private theorem closedTree_steps (tree : ClosedTree) :
+    Subject.Steps tree.term Term.identity := by
+  induction tree with
+  | identity => exact .refl _
+  | app fn arg ihFn ihArg =>
+    have toPair : Subject.Steps (.app fn.term arg.term)
+        (.app Term.identity Term.identity) :=
+      Subject.Steps.under_app ihFn ihArg
+    exact toPair.trans (.cons (.beta (.var 0) Term.identity) (.refl _))
+
+/-! The unbounded provider has no hidden type-specific behaviour: a closed
+identity tree has exactly the same types as `I`.  The forward direction is
+subject reduction to `I`; the reverse direction uses `I : T` to obtain
+`I : T → T` at the proper type `T`, then applies the induction hypotheses to
+the function and argument subtrees. -/
+theorem closedTree_iff_identity_f1 (tree : ClosedTree) (T : Ty) :
+    F1.HasType [] [] tree.term T ↔ F1.HasType [] [] Term.identity T := by
+  induction tree generalizing T with
+  | identity => exact Iff.rfl
+  | app fn arg ihFn ihArg =>
+    constructor
+    · intro h
+      exact SubjectPreservation.typing_steps h (by
+        intro t ht
+        cases ht) (closedTree_steps (.app fn arg))
+    · intro h
+      have kt : F1.HasKind [] T .star := F1.Boundary.typing_is_proper h
+      have iTT : F1.HasType [] [] Term.identity (.arr T T) :=
+        .inst F1.polymorphicIdentity kt
+      have fnT : F1.HasType [] [] fn.term (.arr T T) := (ihFn (.arr T T)).mpr iTT
+      have argT : F1.HasType [] [] arg.term T := (ihArg T).mpr h
+      exact F1.HasType.app fnT argT
+
+theorem closedTree_iff_identity_omega (tree : ClosedTree) (T : Ty) :
+    HasType [] [] tree.term T ↔ HasType [] [] Term.identity T := by
+  induction tree generalizing T with
+  | identity => exact Iff.rfl
+  | app fn arg ihFn ihArg =>
+    constructor
+    · intro h
+      exact SpliceOmega.typing_steps h (by
+        intro t ht
+        cases ht) (closedTree_steps (.app fn arg))
+    · intro h
+      have kt : HasKind [] T .star := LocalKinding.proper h
+      have iTT : HasType [] [] Term.identity (.arr T T) :=
+        .inst Problem5.Omega.polymorphicIdentity kt
+      have fnT : HasType [] [] fn.term (.arr T T) := (ihFn (.arr T T)).mpr iTT
+      have argT : HasType [] [] arg.term T := (ihArg T).mpr h
+      exact HasType.app fnT argT
 
 /-! A computed open subject.  It is a beta-redex whose argument is the marked
 declaration, so it is not the variable-only boundary in C066. -/
