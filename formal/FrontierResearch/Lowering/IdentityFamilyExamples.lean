@@ -162,4 +162,24 @@ theorem live_type_binder :
   have cover : IdentityClientTraces.Covered 0 body [requestX] := .gen (.use tr kXV)
   exact IdentityClientTraces.application .identity head_supplier body cover trivial
 
+/-- A higher-order binder that remains visible inside an arrow domain
+precludes every first-order request. The empty-family result still applies. -/
+theorem high_inner_boundary :
+    let D := Ty.all high U
+    HasType [] [] Term.identity (.arr D D) ∧
+    (∀ t, F1.HasKind [] t .star → ¬ HasType [] [.arr D D] (.var 0) t) ∧
+    ∃ p, F1.HasType [] [] Term.identity p ∧ ∀ _i : Fin 0, F1.HasType [] [p] (.var 0) U := by
+  dsimp only
+  have kD : HasKind [] (.all high U) .star := .all (F1.Embedding.hasKind_embed kU)
+  have src := HasType.lam (g := []) kD (HasType.var (i := 0) rfl kD)
+  refine ⟨src,?_,FiniteIdentity.all_finite src (fun _ : Fin 0 => U) (fun _ => kU) (fun i => i.elim0)⟩
+  intro t kt lookup
+  obtain ⟨ds,xs,dom,cod,_,args,kd,_,cv,_,_⟩ := ArrowRequests.extract (LocalKinding.proper src)
+    (outer := []) (domain := .all high U) (result := .all high U) .refl lookup kt
+  cases args
+  have visible : Conv (quantify [high] U) dom := by
+    simpa only [quantify,FiniteClients.prefixSub,ConversionCore.tyIdentity] using cv
+  have invalid := (ArrowRequests.first_prefix kd visible).1.1.ok
+  simp [F1.firstKind] at invalid
+
 end FrontierResearch.Lowering.IdentityFamilyExamples

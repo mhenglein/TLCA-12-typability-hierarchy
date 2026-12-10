@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.IdentityFamilyExamples
 import FrontierResearch.Lowering.DependentFamilyExamples
 import FrontierResearch.Lowering.SimultaneousInputs
 import FrontierResearch.Lowering.IdentityDomainClass
