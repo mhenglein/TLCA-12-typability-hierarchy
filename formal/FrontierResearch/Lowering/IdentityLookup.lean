@@ -84,14 +84,22 @@ private theorem well_shift (q : Kind) (well : WellFormed d g) :
   exact ProducersSyntax.omega_rename (well u source)
     (fun {_ _} look => look)
 
+/-- Inverting a lambda at a known arrow permits its body to use the exact
+domain and result, even when its original derivation used conversion. -/
+theorem body_at_arrow (source : Omega.HasType d g (.lam m) (.arr a b))
+    (well : ∀ t ∈ g, Omega.HasKind d t .star)
+    (ka : Omega.HasKind d a .star) (kb : Omega.HasKind d b .star) :
+    Omega.HasType d (a :: g) m b := by
+  obtain ⟨x,y,body,cx,cy⟩ := NormalInversion.arrow_lambda source
+  exact .conv (transport body (align_head cx) (well_head ka well)) cy kb
+
 /-- Invert an identity at an arrow and move its variable typing to the exact
 domain and result. The two endpoints may be unrestricted Fω types. -/
 theorem body_lookup (source : Omega.HasType d g Term.identity (.arr a b))
     (well : ∀ t ∈ g, Omega.HasKind d t .star)
     (ka : Omega.HasKind d a .star) (kb : Omega.HasKind d b .star) :
-    Omega.HasType d (a :: g) (.var 0) b := by
-  obtain ⟨x,y,body,cx,cy⟩ := NormalInversion.arrow_lambda source
-  exact .conv (transport body (align_head cx) (well_head ka well)) cy kb
+    Omega.HasType d (a :: g) (.var 0) b :=
+  body_at_arrow source well ka kb
 
 private theorem identity_normal (ctx : F1.FirstContext d) (well : WellFormed d g)
     {t : Ty} (kt : F1.HasKind d t .star)
