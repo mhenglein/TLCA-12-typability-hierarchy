@@ -3924,7 +3924,8 @@
         "formal/FrontierResearch/Lowering/LocalSubstitution.lean"
       ],
       "reviews": [
-        "reviews/2026-12-10-constructor.md"
+        "reviews/2026-12-10-constructor.md",
+        "reviews/2026-12-10-repeated-operand-client.lean"
       ]
     },
     {
@@ -3981,7 +3982,8 @@
         "formal/FrontierResearch/Lowering/RepeatedOperandCriterion.lean"
       ],
       "reviews": [
-        "reviews/2026-12-10-constructor.md"
+        "reviews/2026-12-10-constructor.md",
+        "reviews/2026-12-10-repeated-operand-client.lean"
       ]
     }
   ]
