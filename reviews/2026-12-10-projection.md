@@ -17,3 +17,9 @@ The integrator built the public modules from a clean archive of [fb682bd](https:
 - For Church numeral one, the argument domains in [C095](../research/claims/C095.md) have closed F₁ inhabitants. The same-type contraction fails in Fω by inversion at two distinct normal arrows.
 
 `#print axioms` for `FiniteProjection.all_finite` and `FiniteProjection.application` returned `propext`, `Classical.choice` and `Quot.sound`. [Permanent controls](../formal/FrontierResearch/Lowering/ProjectionExamples.lean) · [Church numeral one](../formal/FrontierResearch/Lowering/AppliedIdentityBoundary.lean)
+
+## Combined proof and audit
+
+The final source inversion uses the existing lambda and variable lookup lemmas for both arrows. Identity and K now use the same finite selector construction. K applies it beneath the middle binders and uses the same selector for the ignored argument. After combining these changes, `lake build` passed all 197 jobs and the outside client passed again. [Combined proof](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/048ab2fd3f9c5387f0c965e57df9d29bfb6834a6) · [Shared selector](../formal/FrontierResearch/Lowering/VectorFamilies.lean)
+
+From a clean checkout at [e4b3634](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/e4b36342beeb592a8d3e52365f12ee60ff00f06a), `python3.12 scripts/reproduce.py --formal --output <new-directory>` passed all 36 infrastructure tests. Lean 4.33.1 checked the exact axiom lists for 1,500 declarations. Its fresh kernel replay passed. The experiment registry contained no runnable bounded search for this proof.
