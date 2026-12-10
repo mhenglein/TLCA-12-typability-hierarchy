@@ -39,16 +39,16 @@ private theorem open_w (h : HasType [] [z] m W) :
   exact .inst (.inst lifted (HasKind.var (i := 1) rfl))
     (HasKind.var (i := 0) rfl)
 
-private def filler : Kind → Ty
+def filler : Kind → Ty
   | .star => Rigid.unitTy
   | .arr k j => .abs k (filler j)
 
-private theorem filler_kind (d : List Kind) (k : Kind) : HasKind d (filler k) k := by
+theorem filler_kind (d : List Kind) (k : Kind) : HasKind d (filler k) k := by
   induction k generalizing d with
   | star => exact .all (.arr (.var rfl) (.var rfl))
   | arr k j ihk ihj => exact .abs (ihj (k :: d))
 
-private theorem reopen (g : List Ty) (a : Ty) :
+theorem reopen (g : List Ty) (a : Ty) :
     (g.map (Ty.rename Nat.succ)).map (Ty.subst (oneSub a)) = g := by
   induction g with
   | nil => rfl
