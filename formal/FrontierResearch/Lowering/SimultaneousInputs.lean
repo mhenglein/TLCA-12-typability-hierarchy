@@ -12,7 +12,8 @@ inductive FirstArguments (d : List Kind) : List Kind → List Ty → Prop where
   | nil : FirstArguments d [] []
   | cons : F1.HasKind d x k → FirstArguments d ks xs → FirstArguments d (k :: ks) (x :: xs)
 
-private theorem valid (args : Arguments d ks xs) : Valid (ks ++ d) d (prefixSub xs) := by
+/-- The simultaneous unrestricted inputs form a well-kinded substitution. -/
+theorem valid (args : Arguments d ks xs) : Valid (ks ++ d) d (prefixSub xs) := by
   induction args with
   | nil => exact fun h => .var h
   | cons kx _ ih =>
@@ -21,7 +22,8 @@ private theorem valid (args : Arguments d ks xs) : Valid (ks ++ d) d (prefixSub 
     | zero => cases hi; exact kx
     | succ i => exact ih hi
 
-private theorem first_valid (args : FirstArguments d ks xs) (h : (ks ++ d)[i]? = some k)
+/-- First-order inputs give a first-order substitution at each valid slot. -/
+theorem first_valid (args : FirstArguments d ks xs) (h : (ks ++ d)[i]? = some k)
     (hk : F1.FirstKind k) : F1.HasKind d (prefixSub xs i) k := by
   induction args generalizing i k with
   | nil => exact .var h
