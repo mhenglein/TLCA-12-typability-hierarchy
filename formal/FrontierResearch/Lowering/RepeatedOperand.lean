@@ -88,4 +88,35 @@ theorem independently_inhabited_rejection :
   exact separate (distinct_outputs (F1.Embedding.hasKind_embed ku) (F1.Embedding.hasKind_embed kv)
     separate (ys := [Rigid.unary]) h).1
 
+
+/-- An occurrence of the bound unary variable at a test forces that test
+to be a proper type already in the surrounding unshifted context. -/
+private theorem test_kind (h : HasKind (Rigid.unary :: d)
+    (.app (.var 0) (a.rename Nat.succ)) .star) : HasKind d a .star := by
+  cases h with
+  | app fn arg =>
+    cases fn with
+    | var atZero =>
+      cases atZero
+      have ident : HasKind d (.abs .star (.var 0)) Rigid.unary := .abs (.var rfl)
+      have raw := LocalKinding.kind_subst arg (LocalSubstitution.single_valid ident)
+      rwa [StateTransition.drop_rename] at raw
+
+/-- The seven kinding premises for the two-quantifier criterion can all be
+recovered from the original source typing. -/
+theorem source_kinds (src : HasType d [] (F1.Q010.numeral 1)
+    (.arr (op a b p q) (.arr (arg c c) (.arr x z)))) :
+    HasKind d a .star ∧ HasKind d b .star ∧ HasKind d c .star ∧
+    HasKind d p .star ∧ HasKind d q .star ∧ HasKind d x .star ∧ HasKind d z .star := by
+  have kh := LocalKinding.proper src
+  have kf := LocalTrace.unAll (LocalTrace.left kh)
+  have kin := LocalTrace.left kf
+  have kout := LocalTrace.right kf
+  have rest := LocalTrace.right kh
+  have ky := LocalTrace.unAll (LocalTrace.left rest)
+  have kr := LocalTrace.right rest
+  exact ⟨test_kind (LocalTrace.left kin),test_kind (LocalTrace.right kin),
+    test_kind (LocalTrace.left ky),test_kind (LocalTrace.left kout),
+    test_kind (LocalTrace.right kout),LocalTrace.left kr,LocalTrace.right kr⟩
+
 end FrontierResearch.Lowering.RepeatedOperand
