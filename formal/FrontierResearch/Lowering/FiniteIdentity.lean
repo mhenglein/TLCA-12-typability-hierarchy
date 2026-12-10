@@ -1,5 +1,6 @@
 import FrontierResearch.Lowering.DirectFamilyRows
 import FrontierResearch.Lowering.VectorFamilies
+import FrontierResearch.Lowering.FiniteSharing
 
 /-! Finite sharing for the raw identity. The unrestricted typing of the
 supplier fixes one declaration. Each caller supplies its own actual lookup.
@@ -43,11 +44,7 @@ theorem open_family (src : HasType [] [] Term.identity a)
     (kt : ∀ i, F1.HasKind (ds i) (t i) .star)
     (use : ∀ i, HasType (ds i) [a] (.var 0) (t i)) :
     ∃ p, F1.HasType [] [] Term.identity p ∧ ∀ i, F1.HasType (ds i) [p] (.var 0) (t i) := by
-  obtain ⟨p,prod,calls⟩ := all_finite src (fun i => quantify (ds i) (t i))
-    (fun i => quant_kind (ctx i) (by simpa using kt i)) (fun i => close_over (LocalKinding.proper src) (use i))
-  have kp := F1.Boundary.typing_is_proper prod
-  refine ⟨p,prod,fun i => (ExactLookup.variable_iff (ctx i) rfl (Shared.closed_kind kp) (kt i)).mp ?_⟩
-  exact QuantifiedClients.open_at (F1.Embedding.hasKind_embed kp) (F1.Embedding.hasType_embed (calls i))
+  exact FiniteSharing.open_family (LocalKinding.proper src) (fun {_} => all_finite src) ds ctx t kt use
 
 /-- The original identity declaration can depend on unrestricted external
 constructors. Each caller supplies its own well-kinded values for all of them. -/
@@ -57,14 +54,11 @@ theorem specialized_family (src : HasType outer [] Term.identity a)
     (values : ∀ i, Arguments (ds i) outer (xs i))
     (use : ∀ i, HasType (ds i) [a.subst (prefixSub (xs i))] (.var 0) (t i)) :
     ∃ p, F1.HasType [] [] Term.identity p ∧ ∀ i, F1.HasType (ds i) [p] (.var 0) (t i) := by
-  have closed : HasType [] [] Term.identity (quantify outer a) := by
-    apply IdentityDomain.generalize_prefix_omega
-    simpa using src
-  apply open_family closed ds ctx t kt
-  intro i
-  have start := HasType.var (i := 0) (g := [quantify outer a]) (d := ds i) rfl
-    (ProducersSyntax.omega_closed (LocalKinding.proper closed))
-  exact SharedLookup.applyUse (LookupNormalForm.of_hasType (use i) rfl rfl) ((values i).apply start)
+  apply FiniteSharing.specialized_family src _ ds ctx t kt xs values use
+  intro n
+  apply all_finite
+  apply IdentityDomain.generalize_prefix_omega
+  simpa using src
 
 /-- The supplier may be any unreduced, finite application tree of identities.
 Re-use the exact equivalence in each calculus at its own declaration. -/

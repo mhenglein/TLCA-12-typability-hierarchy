@@ -102,16 +102,15 @@ private theorem closed_in (value : F1.HasType [] [] m p) : F1.HasType d g m p :=
   have move := SubjectPreservation.typing_rename empty id (g' := g) (by simp)
   simpa only [Subject.rename_id] using move
 
-/-- Rebuild the complete unreduced application at its original result. The
-finite list of demands is read from its supplied source trace. The same
-freshly inferred declaration types the actual supplier and the body. -/
-theorem application (tree : ComputedInstances.ClosedTree) (source : HasType [] [] tree.term a)
+/-- Any supplier that shares finite observations can be put back into the
+original application. Its body provides the observed list through the trace. -/
+theorem application_of_family (ka : HasKind [] a .star) (family : FiniteSharing.Serves supplier a)
     (v : Trace d (a :: g) m t) (cover : Covered 0 v requests) (ctx : F1.FirstContext d) :
-    ∃ p, F1.HasType [] [] tree.term p ∧ F1.HasType d (p :: g) m t ∧
-      F1.HasType d g (.app (.lam m) tree.term) t := by
-  have actual := demands cover (LocalKinding.proper source) ctx (by rfl)
+    ∃ p, F1.HasType [] [] supplier p ∧ F1.HasType d (p :: g) m t ∧
+      F1.HasType d g (.app (.lam m) supplier) t := by
+  have actual := demands cover ka ctx (by rfl)
   let target (j : Fin requests.length) := requests.get j
-  obtain ⟨p,prod,each⟩ := FiniteIdentity.tree_family tree source target
+  obtain ⟨p,prod,each⟩ := family target
     (fun j => (actual _ (List.get_mem requests j)).1) (fun j => (actual _ (List.get_mem requests j)).2)
   have can (r : Ty) (hr : r ∈ requests) : F1.HasType [] [p] (.var 0) r := by
     obtain ⟨j,rfl⟩ := List.mem_iff_get.mp hr
@@ -123,5 +122,14 @@ theorem application (tree : ComputedInstances.ClosedTree) (source : HasType [] [
     | zero => exact (ne rfl).elim
     | succ j => exact h) can
   exact ⟨p,prod,body,.app (.lam (Shared.closed_kind kp) body) (closed_in prod)⟩
+
+/-- Rebuild the complete unreduced application at its original result. The
+finite list of demands is read from its supplied source trace. The same
+freshly inferred declaration types the actual supplier and the body. -/
+theorem application (tree : ComputedInstances.ClosedTree) (source : HasType [] [] tree.term a)
+    (v : Trace d (a :: g) m t) (cover : Covered 0 v requests) (ctx : F1.FirstContext d) :
+    ∃ p, F1.HasType [] [] tree.term p ∧ F1.HasType d (p :: g) m t ∧
+      F1.HasType d g (.app (.lam m) tree.term) t :=
+  application_of_family (LocalKinding.proper source) (fun {_} => FiniteIdentity.tree_family tree source) v cover ctx
 
 end FrontierResearch.Lowering.IdentityClientTraces
