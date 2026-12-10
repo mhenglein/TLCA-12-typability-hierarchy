@@ -12,3 +12,9 @@ The original question ranges over all pure lambda terms. The new results concern
 The two-quantifier extension chooses both unary constructors as λ_.T. It permits arbitrary tests in all six positions, and gives the specific result T→T. The closed control applies E to two identities and checks their independent local declarations. [Constant choice and control](../formal/FrontierResearch/Lowering/ConstantConstructorJoin.lean)
 
 The proofs use the repository’s Curry-style Fω and F₁. A general solution would still need to handle the remaining source shapes and justify the required correspondence with the historical formulation. The exact GHR93 side condition remains unknown. [Open problem](../research/problem.md) · [Next case](../research/questions/Q093.md) · [Historical source audit](../sources/ghr93.md)
+
+## Independent replay
+
+A fresh reviewer read the [original TLCA statement](https://tlca.di.unito.it/opltlca/opltlcasu19.html) and built separate Git archives. Their [external client](2026-12-10-constructor-client.lean) exercised actual source and caller proofs, extraction of a first-order row, open and finite sharing, the exact unreduced program, and the constant-constructor case. It passed with Lean 4.33.1 at [cb273f3](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/cb273f38fd0c685b579524544c296594d1efeeb9). The reviewer found no mathematical gap in C100–C104. The external call needed explicit outer and inner kind lists when an abbreviation hid them, and the Fω inputs to the constant theorem needed Fω kinding evidence.
+
+The same commit passed 36 repository tests and a clean kernel replay of 1,651 audited declarations. The finite row chooser uses classical choice. The exact two-test source criterion and constant-choice construction use only the Lean axioms listed in the manifest. To run the external client, from `formal/` use `lake build` followed by `lake env lean ../reviews/2026-12-10-constructor-client.lean`.
