@@ -200,7 +200,8 @@ theorem linear_beta (once : occurrences 0 b = 1) (h : F1.HasType d g (Subject.in
     (Nat.zero_le _) wf
   exact .app (.lam (F1.Boundary.typing_is_proper arg) body) arg
 
-private def Restores (original reduct : Term) : Prop :=
+/-- Every typing of the reduct can be restored in the same well-kinded context. -/
+def Restores (original reduct : Term) : Prop :=
   ∀ {d g t}, WellFormed d g → F1.HasType d g reduct t → F1.HasType d g original t
 
 private def SameChildren : Term → Term → Prop
@@ -231,12 +232,21 @@ private theorem rebuild (h : F1.HasType d g n t) :
   | inst h hk ih => exact fun m rel wf => .inst (ih m rel wf) hk
   | conv h cv hk ih => exact fun m rel wf => .conv (ih m rel wf) cv hk
 
+theorem Restores.lam (h : Restores m n) : Restores (.lam m) (.lam n) :=
+  fun wf typed => rebuild typed _ h wf
+
+theorem Restores.left (h : Restores m n) : Restores (.app m u) (.app n u) :=
+  fun wf typed => rebuild typed _ ⟨h, fun _ self => self⟩ wf
+
+theorem Restores.right (h : Restores m n) : Restores (.app f m) (.app f n) :=
+  fun wf typed => rebuild typed _ ⟨fun _ self => self, h⟩ wf
+
 private theorem restores_step (e : LinearStep m n) : Restores m n := by
   induction e with
   | beta b u once => exact fun wf h => linear_beta once h wf
-  | lam inner ih => exact fun wf h => rebuild h _ ih wf
-  | left inner ih => exact fun wf h => rebuild h _ ⟨ih, fun _ u => u⟩ wf
-  | right inner ih => exact fun wf h => rebuild h _ ⟨fun _ f => f, ih⟩ wf
+  | lam _ ih => exact ih.lam
+  | left _ ih => exact ih.left
+  | right _ ih => exact ih.right
 
 /-- The contracted redex may occur beneath lambdas, in operands, or in
 function position under any of the implicit type rules. -/

@@ -43,6 +43,7 @@ theorem close_open (h : Omega.Typable m) :
 
 private inductive Child : Term → Term → Prop where
   | body (m : Term) : Child m (.lam m)
+  | function (f u : Term) : Child f (.app f u)
   | argument (f u : Term) : Child u (.app f u)
 
 private theorem child_of_derivation (h : F1.HasType d g m a) :
@@ -60,8 +61,9 @@ private theorem child_of_derivation (h : F1.HasType d g m a) :
     · exact wf _ tail
   | app hf hu _ _ =>
     intro hd wf u child
-    cases child
-    exact ⟨_, _, _, hd, wf, hu⟩
+    cases child with
+    | function => exact ⟨_, _, _, hd, wf, hf⟩
+    | argument => exact ⟨_, _, _, hd, wf, hu⟩
   | @gen k d g m b fk hb ih =>
     intro hd wf u child
     apply ih ⟨fk, hd⟩ _ child
@@ -79,6 +81,12 @@ private theorem child_typable (h : F1.Typable m) (c : Child u m) : F1.Typable u 
 outer derivation uses implicit type rules. -/
 theorem argument_typable (h : F1.Typable (.app f u)) : F1.Typable u :=
   child_typable h (.argument f u)
+
+theorem function_typable (h : F1.Typable (.app f u)) : F1.Typable f :=
+  child_typable h (.function f u)
+
+theorem body_typable (h : F1.Typable (.lam b)) : F1.Typable b :=
+  child_typable h (.body b)
 
 private theorem open_binders (h : F1.Typable (abstractTerm n m)) : F1.Typable m := by
   induction n generalizing m with

@@ -125,12 +125,9 @@ theorem minimal_bad_avoids_once
 
 /-! ## Closed erasing steps
 
-The operand is carried by the relation.  Thus `ErasingStep v m n` says that
-the same closed operand `v` is discarded by one beta redex somewhere in `m`.
-The `ErasingExpansion` premise is the exact ambient-context statement still
-needed for the open-term case: from an F₁ typing of the reduct and an
-independent F₁ typing of closed `v`, reinsert the erased redex without
-changing the enclosing `(d,g,t)` judgment or its well-formedness witness.
+The relation names the closed operand discarded at one beta redex, including
+beneath lambdas and in either part of an application. If the entire term is
+source-typable, both the reduct and the discarded operand have source typings.
 -/
 
 inductive ErasingStep (v : Term) : Term → Term → Prop where
@@ -243,55 +240,14 @@ private theorem erasing_operand_closed {v m n : Term}
 
 def ClosedFirst (v : Term) : Prop := ∃ a, F1.HasType [] [] v a
 
-private theorem rename_bounded (m : Term) (depth : Nat)
-    (scope : freeWidth m ≤ depth) (r : Nat → Nat)
-    (fixed : ∀ i, i < depth → r i = i) :
-    Subject.rename r m = m := by
-  induction m generalizing depth r with
-  | var i =>
-    have hi : i < depth := by
-      change i + 1 ≤ depth at scope
-      omega
-    simp [Subject.rename, fixed i hi]
-  | app f u ihf ihu =>
-    have parts := Nat.max_le.mp scope
-    simp [Subject.rename, ihf depth parts.1 r fixed, ihu depth parts.2 r fixed]
-  | lam b ih =>
-    apply congrArg Term.lam
-    apply ih (depth := depth + 1) (r := upRen r)
-    · simp only [freeWidth] at scope
-      omega
-    · intro i hi
-      cases i with
-      | zero => rfl
-      | succ i =>
-        simp only [upRen]
-        simpa using congrArg Nat.succ (fixed i (by omega))
-
-private theorem rename_closed (m : Term) (scope : freeWidth m = 0) :
-    Subject.rename Nat.succ m = m := by
-  apply rename_bounded m 0 (by simpa using scope) Nat.succ
-  intro i hi
-  omega
-
-private theorem weaken_closed_context {d : List Kind} {v : Term} {a : Ty}
-    (h : F1.HasType d [] v a) (closed : freeWidth v = 0) :
-    ∀ g, F1.HasType d g v a := by
-  intro g
-  induction g with
-  | nil => exact h
-  | cons q g ih =>
-    have weakened := SubjectPreservation.typing_weaken_head ih q
-    simpa [rename_closed v closed] using weakened
-
-private theorem closed_typing_in_context {v : Term}
-    (closedFirst : ClosedFirst v) (closed : freeWidth v = 0)
+private theorem closed_typing_in_context (closedFirst : ClosedFirst v)
     (d : List Kind) (g : List Ty) : ∃ a, F1.HasType d g v a := by
   obtain ⟨a, h⟩ := closedFirst
-  have lifted : F1.HasType d [] v (a.subst (fun _ => .var 0)) :=
-    F1Abstraction.type_subst h (e := d) (s := fun _ => .var 0)
-      (by intro i k look; cases look)
-  exact ⟨_, weaken_closed_context lifted closed g⟩
+  have lifted : F1.HasType d [] v a := by
+    simpa [ConversionCore.tyIdentity] using F1Abstraction.type_subst h (e := d) (s := Ty.var)
+      (fun {_ _} look => by simp at look)
+  exact ⟨a, by simpa only [Subject.rename_id] using
+    SubjectPreservation.typing_rename lifted id (g' := g) (fun {_ _} look => by simp at look)⟩
 
 def ErasingExpansion : Prop :=
   ∀ {v m n d g t}, ErasingStep v m n → ClosedFirst v →
@@ -299,12 +255,11 @@ def ErasingExpansion : Prop :=
       F1.HasType d g m t
 
 private theorem erase_beta_root {b v d g t : _}
-    (unused : occurrences 0 b = 0) (closed : freeWidth v = 0)
+    (unused : occurrences 0 b = 0)
     (closedFirst : ClosedFirst v)
-    (h : F1.HasType d g (Subject.inst b v) t)
-    (_wf : SubjectPreservation.WellFormed d g) :
+    (h : F1.HasType d g (Subject.inst b v) t) :
     F1.HasType d g (.app (.lam b) v) t := by
-  obtain ⟨p, hv⟩ := closed_typing_in_context closedFirst closed d g
+  obtain ⟨p, hv⟩ := closed_typing_in_context closedFirst d g
   have hsub : F1.HasType d g
       (Subject.subst (LinearExpansion.eraseSub 0 v) b) t := by
     simpa [Subject.inst, LinearExpansion.eraseSub_zero] using h
@@ -314,66 +269,13 @@ private theorem erase_beta_root {b v d g t : _}
     simpa [LinearExpansion.insertAt] using body
   exact .app (.lam (F1.Boundary.typing_is_proper hv) body') hv
 
-private theorem erase_well_cons (hk : F1.HasKind d t .star)
-    (wf : SubjectPreservation.WellFormed d g) :
-    SubjectPreservation.WellFormed d (t :: g) := by
-  intro u hu
-  rcases List.mem_cons.mp hu with rfl | hu
-  · exact hk
-  · exact wf _ hu
-
-private theorem erase_well_shift (wf : SubjectPreservation.WellFormed d g)
-    (q : Kind) : SubjectPreservation.WellFormed (q :: d)
-      (g.map (Ty.rename Nat.succ)) := by
-  intro u hu
-  obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hu
-  exact F1.Boundary.kind_rename (wf _ ha)
-    (fun {_ _} look => by simpa using look)
-
-private def EraseRestores (original reduct : Term) : Prop :=
-  ∀ {d g t}, SubjectPreservation.WellFormed d g →
-    F1.HasType d g reduct t → F1.HasType d g original t
-
-private def EraseSameChildren : Term → Term → Prop
-  | .var i, .var j => i = j
-  | .lam a, .lam b => EraseRestores a b
-  | .app f u, .app g v => EraseRestores f g ∧ EraseRestores u v
-  | _, _ => False
-
-private theorem erase_rebuild (h : F1.HasType d g n t) :
-    ∀ m, EraseSameChildren m n → SubjectPreservation.WellFormed d g →
-      F1.HasType d g m t := by
-  induction h with
-  | var look hk =>
-    intro m rel wf
-    cases m with
-    | var i => cases rel; exact .var look hk
-    | lam | app => exact False.elim rel
-  | lam hk body _ =>
-    intro m rel wf
-    cases m with
-    | lam b => exact .lam hk (rel (erase_well_cons hk wf) body)
-    | var | app => exact False.elim rel
-  | app hf hu _ _ =>
-    intro m rel wf
-    cases m with
-    | app f u => exact .app (rel.1 wf hf) (rel.2 wf hu)
-    | var | lam => exact False.elim rel
-  | gen h ih => exact fun m rel wf => .gen (ih m rel (erase_well_shift wf _))
-  | inst h hk ih => exact fun m rel wf => .inst (ih m rel wf) hk
-  | conv h cv hk ih => exact fun m rel wf => .conv (ih m rel wf) cv hk
-
-private theorem erase_restores_step {v m n : Term}
-    (closedFirst : ClosedFirst v) (e : ErasingStep v m n) :
-    EraseRestores m n := by
+private theorem erase_restores_step (closedFirst : ClosedFirst v) (e : ErasingStep v m n) :
+    PolymorphicExpansion.Restores m n := by
   induction e with
-  | beta b unused closed =>
-    exact fun wf h => erase_beta_root unused closed closedFirst h wf
-  | lam inner ih => exact fun wf h => erase_rebuild h _ ih wf
-  | left inner ih =>
-    exact fun wf h => erase_rebuild h _ ⟨ih, fun _ h => h⟩ wf
-  | right inner ih =>
-    exact fun wf h => erase_rebuild h _ ⟨fun _ h => h, ih⟩ wf
+  | beta b unused _ => exact fun _ h => erase_beta_root unused closedFirst h
+  | lam _ ih => exact ih.lam
+  | left _ ih => exact ih.left
+  | right _ ih => exact ih.right
 
 /-- Closed erasing beta steps also reverse at every impredicative F₁ type.
 The operand is typed independently in the empty context, then weakened to
@@ -382,32 +284,39 @@ theorem erasing_expansion : ErasingExpansion := by
   intro v m n d g t e closedFirst h wf
   exact erase_restores_step closedFirst e wf h
 
-theorem minimal_bad_avoids_closed_erasure
-    {m : Term} (minimal : MinimalBad m) :
+private theorem first_descendant (path : Descendant u m) : F1.Typable m → F1.Typable u := by
+  induction path with
+  | here => exact id
+  | lam _ ih => exact fun h => ih (FixedResultReduction.body_typable h)
+  | left _ ih => exact fun h => ih (FixedResultReduction.function_typable h)
+  | right _ ih => exact fun h => ih (FixedResultReduction.argument_typable h)
+
+/-- A closed erasure splits F₁ typability into two strictly smaller questions.
+The two typings on the right can have different contexts and results. -/
+theorem erasing_iff (step : ErasingStep v m n) :
+    F1.Typable m ↔ F1.Typable n ∧ F1.Typable v := by
+  constructor
+  · intro h
+    have operand := first_descendant (erasing_operand_descendant step) h
+    obtain ⟨d,g,t,ctx,wf,typed⟩ := h
+    exact ⟨⟨d,g,t,ctx,wf,SubjectPreservation.typing_step typed wf (subject_step_of_erasing step)⟩,operand⟩
+  · rintro ⟨⟨d,g,t,ctx,wf,typed⟩,hv⟩
+    have operand := FixedOperator.closed_first hv (erasing_operand_closed step)
+    exact ⟨d,g,t,ctx,wf,erasing_expansion step operand typed wf⟩
+
+theorem minimal_bad_avoids_closed_erasure {m : Term} (minimal : MinimalBad m) :
     ∀ {v n}, ¬ ErasingStep v m n := by
   intro v n step
-  rcases minimal.1.1 with ⟨d, g, a, source_wf, source⟩
-  have reduced_source : Omega.HasType d g n a :=
-    omega_step source source_wf (subject_step_of_erasing step)
-  have operand_typable : F1.Typable v := by
-    by_cases first : F1.Typable v
-    · exact first
-    · have operand_bad : Bad v :=
-        ⟨omega_child_typable minimal.1.1 (erasing_operand_descendant step), first⟩
-      have le := minimal.2 v operand_bad
-      have strict := erasing_operand_size step
-      omega
-  have operand_closed_first : ClosedFirst v :=
-    FixedOperator.closed_first operand_typable (erasing_operand_closed step)
-  have reduced_bad : Bad n := by
-    refine ⟨⟨d, g, a, source_wf, reduced_source⟩, ?_⟩
-    intro reduced_first
-    rcases reduced_first with ⟨d', g', t, first_ctx, wf, typed⟩
-    have restored := erasing_expansion step operand_closed_first typed wf
-    exact minimal.1.2 ⟨d', g', t, first_ctx, wf, restored⟩
-  have le := minimal.2 n reduced_bad
-  have strict := erasing_step_size step
-  omega
+  have smaller (u : Term) (lt : constructors u < constructors m) (src : Omega.Typable u) :
+      F1.Typable u := by
+    apply Classical.byContradiction
+    intro no
+    exact (Nat.not_le_of_gt lt) (minimal.2 u ⟨src,no⟩)
+  obtain ⟨d,g,t,wf,source⟩ := minimal.1.1
+  have hn : Omega.Typable n := ⟨d,g,t,wf,omega_step source wf (subject_step_of_erasing step)⟩
+  have hv := omega_child_typable minimal.1.1 (erasing_operand_descendant step)
+  exact minimal.1.2 ((erasing_iff step).mpr
+    ⟨smaller n (erasing_step_size step) hn, smaller v (erasing_operand_size step) hv⟩)
 
 /-! The promised global form for a least counterexample. -/
 theorem minimal_bad_avoids_both {m : Term} (minimal : MinimalBad m) :
@@ -427,6 +336,19 @@ theorem exists_minimal_bad_avoiding_both
   obtain ⟨m, minimal⟩ := exists_minimal_bad_of_not_collapse h
   exact ⟨m, minimal, (minimal_bad_avoids_both minimal).1,
     (minimal_bad_avoids_both minimal).2⟩
+
+/-- It suffices to lower source-typable terms containing neither forbidden step. -/
+theorem collapse_iff_residual :
+    (∀ m, Omega.Typable m → F1.Typable m) ↔
+    ∀ m, (∀ n, ¬ LinearExpansion.LinearStep m n) → (∀ v n, ¬ ErasingStep v m n) →
+      Omega.Typable m → F1.Typable m := by
+  constructor
+  · exact fun all m _ _ => all m
+  · intro residual
+    apply Classical.byContradiction
+    intro no
+    obtain ⟨m,minimal,once,erase⟩ := exists_minimal_bad_avoiding_both no
+    exact minimal.1.2 (residual m once erase minimal.1.1)
 
 /-! ## Inhabited controls and the nonclosed boundary -/
 
