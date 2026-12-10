@@ -13,7 +13,7 @@ namespace FrontierResearch.Lowering.PointwiseChoice
 open Problem5 Problem5.Omega
 open GenericInterfaceSelectors
 open FiniteClients
-open ConversionCore
+open ConversionCore ConversionNormal
 
 /-- Select one of finitely many constructors pointwise at a first-order kind.
 The recursive branch weakens the selector and every input below the newly
@@ -92,44 +92,6 @@ private theorem choose_rename (k : Kind) (sel : Ty) (v : Fin n → Ty)
       · funext i
         simp [Ty.rename, tyRR, upRen]
 
-private theorem pointSub_lookup (p j : Nat) (x : Ty) :
-    liftSubN p (oneSub x) j =
-      if h : j < p then .var j
-      else if h : j = p then renameDepth p x
-      else .var (j - 1) := by
-  induction p generalizing j with
-  | zero =>
-      cases j <;> simp [liftSubN, oneSub, renameDepth]
-  | succ p ih =>
-      cases j with
-      | zero => rfl
-      | succ j =>
-          change (liftSubN p (oneSub x) j).rename Nat.succ = _
-          by_cases h : j < p
-          · have ih' : liftSubN p (oneSub x) j = .var j := by
-              simpa [h] using ih j
-            rw [ih']
-            have hs : Nat.succ j < Nat.succ p := Nat.succ_lt_succ h
-            rw [dif_pos hs]
-            rfl
-          · by_cases e : j = p
-            · subst j
-              rw [ih p]
-              simp [h, renameDepth]
-            · have ih' := ih j
-              have ih'' : liftSubN p (oneSub x) j = .var (j - 1) := by
-                simpa [h, e] using ih j
-              rw [ih'']
-              have hs : ¬ Nat.succ j < Nat.succ p := by omega
-              have he : ¬ Nat.succ j = Nat.succ p := by
-                intro eq
-                exact e (Nat.succ.inj eq)
-              rw [dif_neg hs, dif_neg he]
-              have hj : j = (j - 1) + 1 := by omega
-              change Ty.var (Nat.succ (j - 1)) = Ty.var j
-              congr 1
-              omega
-
 private def ObsRel : Kind → Ty → Ty → Prop
   | .star, a, b => Conv a b
   | .arr q r, a, b => ∀ {x y}, ObsRel q x y → ObsRel r (.app a x) (.app b y)
@@ -168,14 +130,6 @@ private theorem obsRel_conv (k : Kind) (first : F1.FirstKind k)
       intro x y xy
       exact ihr hr (.app h xy)
 
-private theorem closed_rename_inst (sel : Ty) (closed : ∀ s, sel.subst s = sel)
-    (x : Ty) : (sel.rename Nat.succ).subst (oneSub x) = sel := by
-  rw [tySR]
-  have vars : (fun i => oneSub x (Nat.succ i)) = Ty.var := by
-    funext i
-    rfl
-  rw [vars, tyIdentity]
-
 private theorem rename_oneSub (t x : Ty) :
     (t.rename Nat.succ).subst (oneSub x) = t := by
   rw [tySR]
@@ -184,8 +138,7 @@ private theorem rename_oneSub (t x : Ty) :
     rfl
   rw [vars, tyIdentity]
 
-private theorem choose_app_beta (r : Kind) (sel : Ty) (v : Fin n → Ty)
-    (closed : ∀ s, sel.subst s = sel) (x : Ty) :
+private theorem choose_app_beta (r : Kind) (sel : Ty) (v : Fin n → Ty) (x : Ty) :
     Conv (.app (choose (.arr .star r) sel v) x)
       (choose r sel (fun i => .app (v i) x)) := by
   have beta : Conv
@@ -202,7 +155,7 @@ private theorem choose_app_beta (r : Kind) (sel : Ty) (v : Fin n → Ty)
     unfold instantiate
     rw [choose_sub]
     congr 1
-    · exact closed_rename_inst sel closed x
+    · exact rename_oneSub sel x
     · funext i
       change Ty.app (((v i).rename Nat.succ).subst (oneSub x)) x = Ty.app (v i) x
       rw [rename_oneSub]
@@ -216,11 +169,80 @@ private theorem choose_obs (k : Kind) (first : F1.FirstKind k)
   | arr q r ihq ihr =>
       obtain ⟨rfl, hr⟩ := first_parts first
       intro x y xy
-      have closed : ∀ s, (projection i).subst s = projection i :=
-        Shared.closed_sub (projection_kind (d := []) i)
-      exact obsRel_pre r hr (choose_app_beta r (projection i) v closed x)
+      exact obsRel_pre r hr (choose_app_beta r (projection i) v x)
         (obsRel_post r hr (ihr hr (fun j => .app (v j) x) i)
           (.app .refl xy))
+
+private abbrev RelEnv (d : List Kind) (s t : Nat → Ty) :=
+  ∀ (ρ : Nat → Nat) {i k}, d[i]? = some k →
+    ObsRel k ((s i).rename ρ) ((t i).rename ρ)
+
+private theorem projection_rename (i : Fin n) (ρ : Nat → Nat) :
+    (projection i).rename ρ = projection i := by
+  calc
+    (projection i).rename ρ =
+        (projection i).subst (fun j => .var (ρ j)) :=
+      (ConversionNormal.substVarRename (projection i) ρ).symm
+    _ = projection i := Shared.closed_sub (projection_kind (d := []) i) _
+
+private theorem env_lift (q : Kind) [F1.FirstKind q]
+    (env : RelEnv d s t) :
+    RelEnv (q :: d) (liftSub s) (liftSub t) := by
+  intro ρ i k entry
+  cases i with
+  | zero =>
+      cases Option.some.inj entry
+      simpa [liftSub] using
+        (obsRel_conv q inferInstance (convRename (.refl : Conv (.var 0) (.var 0)) ρ))
+  | succ i =>
+      have tail := env (fun j => ρ (Nat.succ j)) (i := i) entry
+      simpa [liftSub, tyRR] using tail
+
+private theorem initial_env (ctx : F1.FirstContext d) (k : Kind) [F1.FirstKind k]
+    (v : Fin n → Ty) (i : Fin n) :
+    RelEnv (k :: d) (oneSub (choose k (projection i) v)) (oneSub (v i)) := by
+  intro ρ j q entry
+  cases j with
+  | zero =>
+      cases Option.some.inj entry
+      have picked := choose_obs k inferInstance (fun j => (v j).rename ρ) i
+      simpa [oneSub, choose_rename, projection_rename] using picked
+  | succ j =>
+      have look : d[j]? = some q := by simpa using entry
+      have first := Inhabitation.first_context_kind ctx look
+      exact obsRel_conv q first (ConversionNormal.convRename .refl ρ)
+
+private theorem beta_sub (b : Ty) (s : Nat → Ty) (x : Ty) :
+    Conv (.app (.abs .star (b.subst (liftSub s))) x)
+      (b.subst (pushSub s id x)) := by
+  rw [← instantiateAbsSub]
+  have h : upRen id = id := by funext i; cases i <;> rfl
+  rw [h, renameId]
+  exact .beta
+
+private theorem fundamental (h : F1.HasKind d m k) {s t : Nat → Ty}
+    (env : RelEnv d s t) :
+    ObsRel k (m.subst s) (m.subst t) := by
+  induction h generalizing s t with
+  | var look =>
+      simpa [Ty.subst, renameId] using env id look
+  | arr _ _ l r => exact .arr (l env) (r env)
+  | all _ ih =>
+      simpa only [Ty.subst] using (.all (ih (env_lift _ env)))
+  | @abs q d b _ hb ih =>
+      intro x y related
+      have ext : RelEnv (.star :: d) (pushSub s id x) (pushSub t id y) := by
+        intro ρ i j entry
+        cases i with
+        | zero =>
+            cases Option.some.inj entry
+            exact obsRel_conv .star inferInstance (convRename related ρ)
+        | succ i =>
+            simpa [pushSub, renameId] using env ρ entry
+      exact obsRel_pre _ inferInstance (beta_sub b s x)
+        (obsRel_post _ inferInstance (ih ext) (beta_sub b t y).sym)
+  | app _ _ f u =>
+      exact (f env) (u env)
 
 private theorem choose_kind_of (k : Kind) (first : F1.FirstKind k)
     (sel : Ty) (v : Fin n → Ty)
@@ -248,5 +270,34 @@ theorem choose_kind (k : Kind) [F1.FirstKind k]
     (vKind : ∀ i, F1.HasKind d (v i) k) :
     F1.HasKind d (choose k sel v) k :=
   choose_kind_of k inferInstance sel v selKind vKind
+
+/-! The logical relation above is the whole observational argument: at
+    `★` it is ordinary constructor conversion, while at an arrow it permits
+    related arguments on the two sides.  The explicit first-order context is
+    needed only to justify the untouched variables of the body. -/
+
+/-- A first-order body cannot distinguish the pointwise-selected input. -/
+theorem observes (ctx : F1.FirstContext d) (k : Kind) [F1.FirstKind k]
+    (v : Fin n → Ty) (vKind : ∀ j, F1.HasKind d (v j) k)
+    (b : Ty) (hb : F1.HasKind (k :: d) b .star) (i : Fin n) :
+    Conv (instantiate b (choose k (projection i) v))
+      (instantiate b (v i)) := by
+  have picked : F1.HasKind d (choose k (projection i) v) k :=
+    choose_kind k (projection i) v (projection_kind (d := d) i) vKind
+  change Conv (b.subst (oneSub (choose k (projection i) v)))
+    (b.subst (oneSub (v i)))
+  exact fundamental hb (initial_env ctx k v i)
+
+/-- The same observation replayed as a kernel-checked F₁ conversion. -/
+theorem observes_f1 (ctx : F1.FirstContext d) (k : Kind) [F1.FirstKind k]
+    (v : Fin n → Ty) (vKind : ∀ j, F1.HasKind d (v j) k)
+    (b : Ty) (hb : F1.HasKind (k :: d) b .star) (i : Fin n) :
+    F1.Conv d .star (instantiate b (choose k (projection i) v))
+      (instantiate b (v i)) := by
+  apply ConversionReflection.reflect_conv
+    (F1.Boundary.kind_instantiate hb
+      (choose_kind k (projection i) v (projection_kind (d := d) i) vKind))
+    (F1.Boundary.kind_instantiate hb (vKind i))
+  exact observes ctx k v vKind b hb i
 
 end FrontierResearch.Lowering.PointwiseChoice
