@@ -53,7 +53,8 @@ theorem generalize_slots {n : Nat} (h : HasType (List.replicate n .star) [] m b)
     apply HasType.gen (g := [])
     simpa only [List.replicate_succ, List.map_nil] using h
 
-private theorem instantiate_slots {args : List Ty} (h : HasType d ctx m (independent args.length e))
+/-- Instantiate the proper slots at arbitrary well-kinded Fω types. -/
+theorem instantiate_slots {args : List Ty} (h : HasType d ctx m (independent args.length e))
     (hk : ∀ x ∈ args, HasKind d x .star) : HasType d ctx m (e.subst (prefixSub args)) := by
   induction args generalizing e with
   | nil => simpa [independent, Finite.closeSlots, prefixSub, ConversionCore.tyIdentity] using h
