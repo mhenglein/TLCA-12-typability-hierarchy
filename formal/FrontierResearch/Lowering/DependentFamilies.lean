@@ -159,6 +159,7 @@ private theorem join_with [F1.FirstKind δ] [F1.FirstKind κ]
   have wanted := F1.Boundary.typing_is_proper (identity_at (kb i) (kv i))
   exact close_lookup (ctx i) kp (.conv applied
     (ConversionReflection.reflect_conv (F1.Boundary.typing_is_proper applied) wanted cv) wanted)
+
 /-- For a proper input kind, an ordinary type projection chooses the input. -/
 theorem join_proper_rows [F1.FirstKind δ]
     (ds : Fin n → List Kind) (b v : Fin n → Ty)
@@ -168,5 +169,32 @@ theorem join_proper_rows [F1.FirstKind δ]
       ∀ i, F1.HasType [] [p] (.var 0) (quantify (ds i) (request δ .star (b i) (v i))) :=
   join_with applyVector vector_kind StateTransition.vector_sub
     (fun i v _ _ _ => LocalKinding.inst_congr .refl (selects_raw i v)) ds b v ctx kb kv
+
+private structure Client (δ κ : Kind) (t : Ty) where
+  context : List Kind
+  row : Ty
+  input : Ty
+  first : F1.FirstContext context
+  rowKind : F1.HasKind (κ :: context) row .star
+  inputKind : F1.HasKind (δ :: context) input κ
+  endpoint : Conv (quantify context (request δ κ row input)) t
+
+/-- Each demand is an actual unrestricted lookup. Its outer prefix, body
+and input may differ from those of every other demand in the family. -/
+theorem all_finite_proper [F1.FirstKind δ] (t : Fin n → Ty)
+    (kt : ∀ i, F1.HasKind [] (t i) .star)
+    (use : ∀ i, HasType [] [source δ .star] (.var 0) (t i)) :
+    ∃ p, F1.HasType [] [] Term.identity p ∧ ∀ i, F1.HasType [] [p] (.var 0) (t i) := by
+  have hasRow (i : Fin n) : Nonempty (Client δ .star (t i)) := by
+    obtain ⟨ds, b, v, first, kb, kv, back⟩ := DependentExtraction.extract (t i) (kt i) (use i)
+    exact ⟨⟨ds, b, v, first, kb, kv, back⟩⟩
+  let c i := Classical.choice (hasRow i)
+  obtain ⟨p, prod, look⟩ := join_proper_rows (fun i => (c i).context)
+    (fun i => (c i).row) (fun i => (c i).input) (fun i => (c i).first)
+    (fun i => (c i).rowKind) (fun i => (c i).inputKind)
+  refine ⟨p, prod, ?_⟩
+  intro i
+  exact .conv (look i) (ConversionReflection.reflect_conv
+    (F1.Boundary.typing_is_proper (look i)) (kt i) (c i).endpoint) (kt i)
 
 end FrontierResearch.Lowering.DependentFamilies
