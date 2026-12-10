@@ -358,15 +358,35 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C085: One generic declaration covers all direct one-input identity schemas](../research/claims/C085.md) (established)
   - Owner: unassigned
-  - Next: Allow any fixed lists of argument and result binders.
+  - Next: C089 and C091 extend one binder on each side to arbitrary lists and arbitrary source declarations.
 
 - [C086: An instantiated domain exposes a new universal exactly when its normal body has a bound head](../research/claims/C086.md) (established)
   - Owner: unassigned
-  - Next: Construct a common bound-head declaration for all the clients in Q083.
+  - Next: C088 constructs open terminal results directly. C090 retains the bound head when joining many callers.
 
 - [C087: One list of first-order inputs preserves every proper joint observation](../research/claims/C087.md) (established)
   - Owner: unassigned
-  - Next: Use the joint projection to join several callers in Q081.
+  - Next: C091 uses simultaneous projection to join the rows of all actual finite callers.
+
+- [C088: Terminal lookups use one list of simultaneous inputs](../research/claims/C088.md) (established)
+  - Owner: unassigned
+  - Next: Use the direct terminal instantiation inside the identity declaration of C089.
+
+- [C089: All closed Fω declarations of the identity have a direct form](../research/claims/C089.md) (established)
+  - Owner: unassigned
+  - Next: Use the same kind of two-way inversion on the two term binders of the first projection.
+
+- [C090: Finite callers can retain a bound head inside the argument](../research/claims/C090.md) (established)
+  - Owner: unassigned
+  - Next: Track the scopes of additional term arguments for more general suppliers.
+
+- [C091: One first-order identity declaration serves any finite family of actual callers](../research/claims/C091.md) (established)
+  - Owner: unassigned
+  - Next: Try finite sharing for K in Q086 and higher-order interfaces outside the marked variable in Q034.
+
+- [C092: A shared identity can be retyped inside a complete unreduced program](../research/claims/C092.md) (established)
+  - Owner: unassigned
+  - Next: Handle higher-order intermediate types outside the marked variable and a different shared supplier.
 
 ## Experiments
 
@@ -504,7 +524,7 @@ No records yet.
 
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
-  - Next: Q075 isolates two exact demands from a common identity declaration. C079 covers finite closed monomorphic observations. Investigate binder-dependent inputs.
+  - Next: C091 and C092 settle finite first-order requests for the identity. Extend to other suppliers and higher-order interfaces.
 
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
@@ -666,9 +686,9 @@ No records yet.
   - Owner: unassigned
   - Next: Resolved by C076 for variables. C077 gives a sufficient whole-proof test. Compare the actual high sites with GHR93 when its text is recovered.
 
-- [Q075: Do two first-order clients of one identity supplier always have a common first-order declaration?](../research/questions/Q075.md) (open)
+- [Q075: Do two first-order clients of one identity supplier always have a common first-order declaration?](../research/questions/Q075.md) (resolved)
   - Owner: unassigned
-  - Next: Use the two cases of C086. Q081 handles several direct instantiations. Q083 handles a bound head.
+  - Next: C091 proves all finite families, including families in distinct open kind contexts. Q086 asks about K.
 
 - [Q076: Can normal suppliers separate observations under outer binders?](../research/questions/Q076.md) (resolved)
   - Owner: unassigned
@@ -690,14 +710,26 @@ No records yet.
   - Owner: unassigned
   - Next: C084 proves every finite family at the displayed source. Extend the number of argument and result binders in Q081.
 
-- [Q081: Can clients share several inputs under several fresh result binders?](../research/questions/Q081.md) (open)
+- [Q081: Can clients share several inputs under several fresh result binders?](../research/questions/Q081.md) (resolved)
   - Owner: unassigned
-  - Next: C085 proves one direct instantiation and C087 preserves all of one caller's joint observations. Extract and combine several binders across different clients.
+  - Next: C091 joins all rows with one selector. The two-by-two test uses both fresh variables.
 
 - [Q082: When can a variable lookup expose a new outer universal after consuming its domain prefix?](../research/questions/Q082.md) (resolved)
   - Owner: unassigned
-  - Next: C086 proves both alternatives for any proper domain. Q083 asks how to join several clients in the bound-head case.
+  - Next: C088 gives the full terminal equivalence. C090 and C091 solve finite identity sharing in both cases.
 
-- [Q083: Can finite clients share a declaration for an identity whose argument has a bound head?](../research/questions/Q083.md) (open)
+- [Q083: Can finite clients share a declaration for an identity whose argument has a bound head?](../research/questions/Q083.md) (resolved)
   - Owner: unassigned
-  - Next: Keep the bound head and join its proper arguments with a common selector, checking different client prefixes.
+  - Next: C090 retains the bound head and a fixed arity for every caller.
+
+- [Q084: Can every terminal variable lookup use one simultaneous instantiation?](../research/questions/Q084.md) (resolved)
+  - Owner: unassigned
+  - Next: C088 gives both directions, including the open bound-head case.
+
+- [Q085: Can one inferred identity declaration type all the marked uses in a program?](../research/questions/Q085.md) (resolved)
+  - Owner: unassigned
+  - Next: C092 reconstructs the complete unreduced program under the stated trace conditions.
+
+- [Q086: Do all finite callers of the first projection share one first-order declaration?](../research/questions/Q086.md) (open)
+  - Owner: unassigned
+  - Next: Invert both term lambdas, track the middle quantifiers and test two incomparable actual demands.

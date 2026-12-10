@@ -15,6 +15,10 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 
 | Question | Lean declaration | Evidence |
 |---|---|---|
+| Which types can the raw identity have? | `TerminalInputs.from_declaration`, `IdentityDirectForm.declaration_iff` | [Terminal lookups](FrontierResearch/Lowering/TerminalInputs.lean) · [Both directions for the supplier](FrontierResearch/Lowering/IdentityDirectForm.lean) |
+| Can every actual finite family of first-order identity calls share one type? | `FiniteIdentity.all_finite`, `open_family`, `specialized_family`, `tree_family` | [Theorems](FrontierResearch/Lowering/FiniteIdentity.lean) · [Joining the caller rows](FrontierResearch/Lowering/VectorFamilies.lean) |
+| Can a shared declaration retain a binary head bound in the argument? | `BoundHeadSource.family` | [Source-to-family proof](FrontierResearch/Lowering/BoundHeadSource.lean) · [Binary example](FrontierResearch/Lowering/IdentityFamilyExamples.lean) |
+| When can the surrounding program be retyped? | `IdentityClientTraces.application` | [Trace conditions and replay](FrontierResearch/Lowering/IdentityClientTraces.lean) · [Two calls and a live binder](FrontierResearch/Lowering/IdentityFamilyExamples.lean) |
 | Can finite callers use an input computed from a fresh result variable? | `DependentFamilies.all_finite` | [Construction](FrontierResearch/Lowering/DependentFamilies.lean) · [Arbitrary source lookups](FrontierResearch/Lowering/DependentExtraction.lean) |
 | Which other sources does this cover? | `IdentitySourceSchemas.direct_family` | [One direct instantiation under a result binder](FrontierResearch/Lowering/IdentitySourceSchemas.lean) · [Two incomparable binary calls](FrontierResearch/Lowering/DependentFamilyExamples.lean) |
 | Which quantified domains can reveal another universal? | `DomainHeads.exposes_iff`, `DomainHeads.classify` | [Both directions and the lambda-operand obstruction](FrontierResearch/Lowering/DomainHeads.lean) |

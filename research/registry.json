@@ -1282,7 +1282,7 @@
       "status": "open",
       "path": "research/questions/Q034.md",
       "owner": "",
-      "next_step": "Q075 isolates two exact demands from a common identity declaration. C079 covers finite closed monomorphic observations. Investigate binder-dependent inputs.",
+      "next_step": "C091 and C092 settle finite first-order requests for the identity. Extend to other suppliers and higher-order interfaces.",
       "depends_on": [
         "Q026",
         "C034"
@@ -2941,10 +2941,10 @@
     {
       "id": "Q075",
       "title": "Do two first-order clients of one identity supplier always have a common first-order declaration?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q075.md",
       "owner": "",
-      "next_step": "Use the two cases of C086. Q081 handles several direct instantiations. Q083 handles a bound head.",
+      "next_step": "C091 proves all finite families, including families in distinct open kind contexts. Q086 asks about K.",
       "depends_on": [
         "C075",
         "C076",
@@ -2961,12 +2961,15 @@
         "formal/FrontierResearch/Lowering/QuantifiedExamples.lean",
         "formal/FrontierResearch/Lowering/DomainHeads.lean",
         "formal/FrontierResearch/Lowering/SimultaneousInputs.lean",
-        "formal/FrontierResearch/Lowering/DependentFamilies.lean"
+        "formal/FrontierResearch/Lowering/DependentFamilies.lean",
+        "formal/FrontierResearch/Lowering/FiniteIdentity.lean",
+        "formal/FrontierResearch/Lowering/IdentityClientTraces.lean"
       ],
       "reviews": [
         "reviews/2026-12-10-exact-lookup.md",
         "reviews/2026-12-10-open-observations.md",
-        "reviews/2026-12-10-dependent-inputs.md"
+        "reviews/2026-12-10-dependent-inputs.md",
+        "reviews/2026-12-10-general-identity.md"
       ]
     },
     {
@@ -3215,10 +3218,10 @@
     {
       "id": "Q081",
       "title": "Can clients share several inputs under several fresh result binders?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q081.md",
       "owner": "",
-      "next_step": "C085 proves one direct instantiation and C087 preserves all of one caller's joint observations. Extract and combine several binders across different clients.",
+      "next_step": "C091 joins all rows with one selector. The two-by-two test uses both fresh variables.",
       "depends_on": [
         "Q075",
         "Q080"
@@ -3226,10 +3229,14 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/IdentitySourceSchemas.lean",
         "formal/FrontierResearch/Lowering/DependentFamilyExamples.lean",
-        "formal/FrontierResearch/Lowering/SimultaneousInputs.lean"
+        "formal/FrontierResearch/Lowering/SimultaneousInputs.lean",
+        "formal/FrontierResearch/Lowering/FiniteIdentity.lean",
+        "formal/FrontierResearch/Lowering/VectorFamilies.lean",
+        "formal/FrontierResearch/Lowering/IdentityFamilyExamples.lean"
       ],
       "reviews": [
-        "reviews/2026-12-10-dependent-inputs.md"
+        "reviews/2026-12-10-dependent-inputs.md",
+        "reviews/2026-12-10-general-identity.md"
       ]
     },
     {
@@ -3238,7 +3245,7 @@
       "status": "resolved",
       "path": "research/questions/Q082.md",
       "owner": "",
-      "next_step": "C086 proves both alternatives for any proper domain. Q083 asks how to join several clients in the bound-head case.",
+      "next_step": "C088 gives the full terminal equivalence. C090 and C091 solve finite identity sharing in both cases.",
       "depends_on": [
         "Q075",
         "C081"
@@ -3279,7 +3286,7 @@
       "status": "established",
       "path": "research/claims/C085.md",
       "owner": "",
-      "next_step": "Allow any fixed lists of argument and result binders.",
+      "next_step": "C089 and C091 extend one binder on each side to arbitrary lists and arbitrary source declarations.",
       "depends_on": [
         "Q081",
         "C084"
@@ -3299,7 +3306,7 @@
       "status": "established",
       "path": "research/claims/C086.md",
       "owner": "",
-      "next_step": "Construct a common bound-head declaration for all the clients in Q083.",
+      "next_step": "C088 constructs open terminal results directly. C090 retains the bound head when joining many callers.",
       "depends_on": [
         "Q082",
         "C081",
@@ -3320,7 +3327,7 @@
       "status": "established",
       "path": "research/claims/C087.md",
       "owner": "",
-      "next_step": "Use the joint projection to join several callers in Q081.",
+      "next_step": "C091 uses simultaneous projection to join the rows of all actual finite callers.",
       "depends_on": [
         "Q081",
         "C086"
@@ -3337,16 +3344,177 @@
     {
       "id": "Q083",
       "title": "Can finite clients share a declaration for an identity whose argument has a bound head?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q083.md",
       "owner": "",
-      "next_step": "Keep the bound head and join its proper arguments with a common selector, checking different client prefixes.",
+      "next_step": "C090 retains the bound head and a fixed arity for every caller.",
       "depends_on": [
         "Q075",
         "C086"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/DomainHeads.lean"
+        "formal/FrontierResearch/Lowering/DomainHeads.lean",
+        "formal/FrontierResearch/Lowering/BoundHeadSource.lean",
+        "formal/FrontierResearch/Lowering/IdentityFamilyExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-general-identity.md"
+      ]
+    },
+    {
+      "id": "Q084",
+      "title": "Can every terminal variable lookup use one simultaneous instantiation?",
+      "status": "resolved",
+      "path": "research/questions/Q084.md",
+      "owner": "",
+      "next_step": "C088 gives both directions, including the open bound-head case.",
+      "depends_on": [
+        "C086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TerminalInputs.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-general-identity.md"
+      ]
+    },
+    {
+      "id": "C088",
+      "title": "Terminal lookups use one list of simultaneous inputs",
+      "status": "established",
+      "path": "research/claims/C088.md",
+      "owner": "",
+      "next_step": "Use the direct terminal instantiation inside the identity declaration of C089.",
+      "depends_on": [
+        "Q084",
+        "C086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TerminalInputs.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-general-identity.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "All closed F\u03c9 declarations of the identity have a direct form",
+      "status": "established",
+      "path": "research/claims/C089.md",
+      "owner": "",
+      "next_step": "Use the same kind of two-way inversion on the two term binders of the first projection.",
+      "depends_on": [
+        "C088",
+        "C087",
+        "Q075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentityDirectForm.lean",
+        "formal/FrontierResearch/Lowering/BinderMaps.lean",
+        "formal/FrontierResearch/Lowering/ArrowRequests.lean",
+        "formal/FrontierResearch/Lowering/DirectFamilyRows.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-general-identity.md"
+      ]
+    },
+    {
+      "id": "C090",
+      "title": "Finite callers can retain a bound head inside the argument",
+      "status": "established",
+      "path": "research/claims/C090.md",
+      "owner": "",
+      "next_step": "Track the scopes of additional term arguments for more general suppliers.",
+      "depends_on": [
+        "C086",
+        "Q083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BoundHeadFamilies.lean",
+        "formal/FrontierResearch/Lowering/BoundHeadSource.lean",
+        "formal/FrontierResearch/Lowering/FamilyContexts.lean",
+        "formal/FrontierResearch/Lowering/IdentityFamilyExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-general-identity.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "One first-order identity declaration serves any finite family of actual callers",
+      "status": "established",
+      "path": "research/claims/C091.md",
+      "owner": "",
+      "next_step": "Try finite sharing for K in Q086 and higher-order interfaces outside the marked variable in Q034.",
+      "depends_on": [
+        "C089",
+        "C087",
+        "Q075",
+        "Q081"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteIdentity.lean",
+        "formal/FrontierResearch/Lowering/VectorFamilies.lean",
+        "formal/FrontierResearch/Lowering/FamilyContexts.lean",
+        "formal/FrontierResearch/Lowering/PointwiseChoice.lean",
+        "formal/FrontierResearch/Lowering/IdentityFamilyExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-general-identity.md"
+      ]
+    },
+    {
+      "id": "Q085",
+      "title": "Can one inferred identity declaration type all the marked uses in a program?",
+      "status": "resolved",
+      "path": "research/questions/Q085.md",
+      "owner": "",
+      "next_step": "C092 reconstructs the complete unreduced program under the stated trace conditions.",
+      "depends_on": [
+        "C091",
+        "Q034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentityClientTraces.lean",
+        "formal/FrontierResearch/Lowering/IdentityFamilyExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-general-identity.md"
+      ]
+    },
+    {
+      "id": "C092",
+      "title": "A shared identity can be retyped inside a complete unreduced program",
+      "status": "established",
+      "path": "research/claims/C092.md",
+      "owner": "",
+      "next_step": "Handle higher-order intermediate types outside the marked variable and a different shared supplier.",
+      "depends_on": [
+        "Q085",
+        "C091",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IdentityClientTraces.lean",
+        "formal/FrontierResearch/Lowering/IdentityFamilyExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-general-identity.md"
+      ]
+    },
+    {
+      "id": "Q086",
+      "title": "Do all finite callers of the first projection share one first-order declaration?",
+      "status": "open",
+      "path": "research/questions/Q086.md",
+      "owner": "",
+      "next_step": "Invert both term lambdas, track the middle quantifiers and test two incomparable actual demands.",
+      "depends_on": [
+        "C091",
+        "Q034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteIdentity.lean"
       ],
       "reviews": []
     }
