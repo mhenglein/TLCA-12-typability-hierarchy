@@ -266,7 +266,7 @@ private theorem image_rename (v : Fin n → Ty)
       · exact left ka
       · exact right kb
 
-private theorem conv_arr_parts {a b x y : Ty}
+theorem conv_arr_parts {a b x y : Ty}
     (cv : Conv (.arr a b) (.arr x y)) : Conv a x ∧ Conv b y := by
   obtain ⟨z, left, right⟩ := convJoin cv
   obtain ⟨a', b', rootLeft, la, lb⟩ := star_arrow left

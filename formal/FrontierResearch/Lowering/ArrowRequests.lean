@@ -92,7 +92,7 @@ private theorem star_arr_inv {a b c : Ty} (h : Star (.arr a b) c) :
     | arr leftStep rightStep =>
       exact ⟨_, _, rfl, .tail left leftStep, .tail right rightStep⟩
 
-private theorem eliminate_arrow {d ks : List Kind} {a t x y : Ty}
+theorem eliminate_arrow {d ks : List Kind} {a t x y : Ty}
     (decl : Conv (quantify ks (.arr x y)) a)
     (look : LookupNormalForm.Elim d a t) :
     ∃ keep done xs,
