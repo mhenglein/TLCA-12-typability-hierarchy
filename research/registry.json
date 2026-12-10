@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "C071 covers computed applications with an ordinary identity typing and an accepted exact result. C074 handles every high call headed by a globally free variable, including asymmetric results. Determine a common declaration for other computed or locally bound producers. Compare with GHR93 when its printed predicate is available.",
+      "next_step": "C076 decides all exact variable uses from a fixed declaration. C077 handles some local computed calls. Find a replacement for a rejected prefix that fits both the producer and every use; compare the historical restrictions only after obtaining their text.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -1282,7 +1282,7 @@
       "status": "open",
       "path": "research/questions/Q034.md",
       "owner": "",
-      "next_step": "Preserve the shared body and every caller in a first-order typing; C046 gives closed exchange only in F\u03c9.",
+      "next_step": "Q075 isolates two exact demands from a common identity declaration. C078 covers one observed input. Settle the case of distinct observations with incomparable demands.",
       "depends_on": [
         "Q026",
         "C034"
@@ -2833,6 +2833,151 @@
       ],
       "reviews": [
         "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "Q073",
+      "title": "Can a variable keep its first-order declaration and exact result?",
+      "status": "resolved",
+      "path": "research/questions/Q073.md",
+      "owner": "",
+      "next_step": "Resolved by C075. Check whether the supplied function and all its uses admit one common declaration.",
+      "depends_on": [
+        "Q034",
+        "C071"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LookupNormalForm.lean",
+        "formal/FrontierResearch/Lowering/ExactLookup.lean",
+        "formal/FrontierResearch/Lowering/IdentityLookup.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-exact-lookup.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "Variables, the identity and closed identity trees preserve exact first-order endpoints",
+      "status": "established",
+      "path": "research/claims/C075.md",
+      "owner": "",
+      "next_step": "Construct a common declaration when the source uses a higher-order binder in its leading prefix.",
+      "depends_on": [
+        "Q073",
+        "C022",
+        "C071"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LookupNormalForm.lean",
+        "formal/FrontierResearch/Lowering/ExactLookup.lean",
+        "formal/FrontierResearch/Lowering/IdentityLookup.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-exact-lookup.md"
+      ]
+    },
+    {
+      "id": "Q074",
+      "title": "Which fixed declarations support ordinary replay of every variable use?",
+      "status": "resolved",
+      "path": "research/questions/Q074.md",
+      "owner": "",
+      "next_step": "Resolved by C076 for variables. C077 gives a sufficient whole-proof test. Compare the actual high sites with GHR93 when its text is recovered.",
+      "depends_on": [
+        "C075",
+        "Q004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ExactLookup.lean",
+        "formal/FrontierResearch/Lowering/PrefixObstruction.lean",
+        "formal/FrontierResearch/Lowering/PrefixWitness.lean",
+        "formal/FrontierResearch/Lowering/PrefixExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-exact-lookup.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "The leading universal kinds exactly decide uniform replay from a fixed declaration",
+      "status": "established",
+      "path": "research/claims/C076.md",
+      "owner": "",
+      "next_step": "Find a compatible replacement for a high-prefix declaration when the producer and several demands are both fixed.",
+      "depends_on": [
+        "Q074",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ExactLookup.lean",
+        "formal/FrontierResearch/Lowering/PrefixObstruction.lean",
+        "formal/FrontierResearch/Lowering/PrefixWitness.lean",
+        "formal/FrontierResearch/Lowering/PrefixExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-exact-lookup.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "A source-proof check lowers locally bound and computed calls with their declarations intact",
+      "status": "established",
+      "path": "research/claims/C077.md",
+      "owner": "",
+      "next_step": "Determine when a local producer at a rejected higher-order declaration can be retyped for all recorded uses.",
+      "depends_on": [
+        "C076",
+        "C022",
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PrefixLowering.lean",
+        "formal/FrontierResearch/Lowering/PrefixExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-exact-lookup.md"
+      ]
+    },
+    {
+      "id": "Q075",
+      "title": "Do two first-order clients of one identity supplier always have a common first-order declaration?",
+      "status": "open",
+      "path": "research/questions/Q075.md",
+      "owner": "",
+      "next_step": "Settle two incomparable demands from one common identity declaration with distinct observations.",
+      "depends_on": [
+        "C075",
+        "C076",
+        "Q034",
+        "C066"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SharedLookup.lean",
+        "formal/FrontierResearch/Lowering/SharedLookupExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-exact-lookup.md"
+      ]
+    },
+    {
+      "id": "C078",
+      "title": "One projected or exchanged declaration types the supplier and all eligible first-order demands",
+      "status": "established",
+      "path": "research/claims/C078.md",
+      "owner": "",
+      "next_step": "Settle two incomparable demands from one common identity declaration with distinct observations.",
+      "depends_on": [
+        "Q075",
+        "C075",
+        "C076",
+        "C041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SharedLookup.lean",
+        "formal/FrontierResearch/Lowering/SharedLookupExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-exact-lookup.md"
       ]
     }
   ]

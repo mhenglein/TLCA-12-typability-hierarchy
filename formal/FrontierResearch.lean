@@ -48,6 +48,11 @@ import FrontierResearch.Lowering.ObserverFamily
 import FrontierResearch.Lowering.ObserverVariable
 import FrontierResearch.Lowering.ClosedProducer
 import FrontierResearch.Lowering.SingleRedex
+import FrontierResearch.Lowering.IdentityLookup
+import FrontierResearch.Lowering.PrefixExamples
+import FrontierResearch.Lowering.SharedLookupExamples
+import FrontierResearch.Lowering.PrefixObstruction
+import FrontierResearch.Lowering.PrefixWitness
 import FrontierResearch.Lowering.NonErasingControl
 
 /-!

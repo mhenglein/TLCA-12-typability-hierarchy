@@ -1,0 +1,11 @@
+# What remains after exact lookup
+
+**The shared declaration is the decision.** Once a first-order common declaration has been found, a variable occurrence can keep any first-order result it had in Fω. Higher-order intermediate arguments in that occurrence add no further obligation. The same conclusion holds for its supplier when the supplier is I or a closed application tree of identities. [Exact lookups and identity suppliers](../research/claims/C075.md)
+
+A source proof can also keep certain declarations that contain higher-order constructors. Normalize the declaration and inspect its consecutive outer universal binders. If they pass the order-one test, the declaration supports every exact lookup using ordinary instantiations. When this succeeds at the returned type of a computed application, the subsequent chain of type operations can be replayed there too. [Declaration criterion](../research/claims/C076.md) · [Whole-program criterion and two-call example](../research/claims/C077.md)
+
+For [#34](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/34), distinguish these obligations. Find one declaration that the supplied value can inhabit. Then show its occurrences can obtain their possibly different demanded types from it. C075 settles the second obligation when the source already uses that declaration and both endpoints belong to F₁. Changing the declaration requires a new argument relating the old and new demands. A failed fixed-declaration test leaves that possibility open.
+
+For [#8](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/8), check the author’s published occurrence condition on the two actual high instances in C077. The 1993 announcement speaks about the entire derivation. Our test inspects local source proofs and normalized declarations. Only a recovered theorem statement can establish a relation. [Source audit](../sources/ghr93.md)
+
+[Q075](../research/questions/Q075.md) isolates the first unresolved finite case for the identity. [C078](../research/claims/C078.md) gives a common declaration for every first-order request under a single-observation hypothesis and checks two incomparable clients. To falsify Q075, supply their common Fω declaration as well as the two requests; independent typings of I at those requests do not suffice.

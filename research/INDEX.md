@@ -316,6 +316,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Find a source-guided declaration for locally bound producers that also fits the values supplied to them.
 
+- [C075: Variables, the identity and closed identity trees preserve exact first-order endpoints](../research/claims/C075.md) (established)
+  - Owner: unassigned
+  - Next: Construct a common declaration when the source uses a higher-order binder in its leading prefix.
+
+- [C076: The leading universal kinds exactly decide uniform replay from a fixed declaration](../research/claims/C076.md) (established)
+  - Owner: unassigned
+  - Next: Find a compatible replacement for a high-prefix declaration when the producer and several demands are both fixed.
+
+- [C077: A source-proof check lowers locally bound and computed calls with their declarations intact](../research/claims/C077.md) (established)
+  - Owner: unassigned
+  - Next: Determine when a local producer at a rejected higher-order declaration can be retyped for all recorded uses.
+
+- [C078: One projected or exchanged declaration types the supplier and all eligible first-order demands](../research/claims/C078.md) (established)
+  - Owner: unassigned
+  - Next: Settle two incomparable demands from one common identity declaration with distinct observations.
+
 ## Experiments
 
 No records yet.
@@ -332,7 +348,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: C071 covers computed applications with an ordinary identity typing and an accepted exact result. C074 handles every high call headed by a globally free variable, including asymmetric results. Determine a common declaration for other computed or locally bound producers. Compare with GHR93 when its printed predicate is available.
+  - Next: C076 decides all exact variable uses from a fixed declaration. C077 handles some local computed calls. Find a replacement for a rejected prefix that fits both the producer and every use; compare the historical restrictions only after obtaining their text.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -452,7 +468,7 @@ No records yet.
 
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
-  - Next: Preserve the shared body and every caller in a first-order typing; C046 gives closed exchange only in Fω.
+  - Next: Q075 isolates two exact demands from a common identity declaration. C078 covers one observed input. Settle the case of distinct observations with incomparable demands.
 
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
@@ -605,3 +621,15 @@ No records yet.
 - [Q072: Can an arbitrary globally free application head supply every high instance?](../research/questions/Q072.md) (resolved)
   - Owner: unassigned
   - Next: Resolved by C074. Find a source-guided declaration for locally bound producers that also fits the values supplied to them.
+
+- [Q073: Can a variable keep its first-order declaration and exact result?](../research/questions/Q073.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C075. Check whether the supplied function and all its uses admit one common declaration.
+
+- [Q074: Which fixed declarations support ordinary replay of every variable use?](../research/questions/Q074.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C076 for variables. C077 gives a sufficient whole-proof test. Compare the actual high sites with GHR93 when its text is recovered.
+
+- [Q075: Do two first-order clients of one identity supplier always have a common first-order declaration?](../research/questions/Q075.md) (open)
+  - Owner: unassigned
+  - Next: Settle two incomparable demands from one common identity declaration with distinct observations.
