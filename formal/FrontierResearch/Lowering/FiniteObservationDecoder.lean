@@ -8,13 +8,13 @@ namespace FrontierResearch.Lowering.FiniteObservationDecoder
 open Problem5 Problem5.Omega ConversionNormal ConversionKeys LocalKinding
 open UnaryProbe GenericInterfaceSelectors LocalColumns
 
-private theorem proper_context (n : Nat) : ProperOnly (List.replicate n .star) := by
+theorem proper_context (n : Nat) : ProperOnly (List.replicate n .star) := by
   intro i k h
   obtain ⟨lt, eq⟩ := List.getElem?_eq_some_iff.mp h
   simpa using eq.symm
 
 /-- Read the final body of a beta-normal closed n-argument type function. -/
-private theorem normal_body (n : Nat) (hk : HasKind [] t (arrows n k)) (hn : BetaNormal t) :
+theorem normal_body (n : Nat) (hk : HasKind [] t (arrows n k)) (hn : BetaNormal t) :
     ∃ b, t = abstractArgs n b ∧ HasKind (List.replicate n .star) b k ∧ BetaNormal b := by
   induction n generalizing k with
   | zero => exact ⟨t,rfl,hk,hn⟩
@@ -26,7 +26,7 @@ private theorem normal_body (n : Nat) (hk : HasKind [] t (arrows n k)) (hn : Bet
       cases nf with
       | abs nb => exact ⟨b, eq, by simpa [List.replicate_succ] using kb, nb⟩
 
-private theorem apply_congr (c : Conv t u) (args : List Ty) :
+theorem apply_congr (c : Conv t u) (args : List Ty) :
     Conv (applyArgs t args) (applyArgs u args) := by
   induction args with
   | nil => exact c
