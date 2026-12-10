@@ -151,6 +151,22 @@ theorem exact_result (tr : Trace d g m a) (ok : admissible 0 tr = true)
   rw [first_context_cut ctx, LocalClasses.project_first ka] at low
   exact .conv low (ConversionReflection.key_in_f1 ka).sym ka
 
+/-- The replacement for a globally free lookup cannot be supplied by any
+lambda value, even in unrestricted Fω and even in an open context. -/
+theorem lambda_not_bottom : ¬ HasType d g (.lam b) bottom := by
+  intro h
+  have shifted := PointwiseSource.under_binder h Kind.star
+  have atom : HasType (.star :: d) (g.map (Ty.rename Nat.succ)) (.lam b) (.var 0) :=
+    .inst shifted (HasKind.var (i := 0) rfl)
+  obtain ⟨_,_,_,_,bad,_⟩ := NormalInversion.ordinary_lambda atom .var
+  cases bad
+
+/-- The same obstruction applies to a computed producer which reduces to a lambda. -/
+theorem lambda_endpoint_not_bottom (steps : Subject.Steps m (.lam b))
+    (wf : ∀ t ∈ g, HasKind d t .star) : ¬ HasType d g m bottom := by
+  intro h
+  exact lambda_not_bottom (SpliceOmega.typing_steps h wf steps)
+
 private abbrev U := Rigid.unitTy
 private abbrev asym := Ty.arr U (.arr U U)
 private abbrev input := AnchoredConsumer.inputTy
