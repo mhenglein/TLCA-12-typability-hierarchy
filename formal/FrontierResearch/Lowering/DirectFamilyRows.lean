@@ -55,4 +55,15 @@ theorem of_arrow {outer as rs ds : List Kind} {vs xs : List Ty} {b dom cod t : T
   · exact (quantify_conv as bodyEq.sym).trans dcv
   · exact (quantify_conv rs (restores.trans resultEq.sym)).trans rcv
 
+/-- The normalized arrow and its fresh local context come from the caller's
+lookup derivation. Hence the first-order restrictions on the two inner
+prefixes are conclusions even when the original declaration is unrestricted. -/
+theorem from_lookup (ka : HasKind [] a .star)
+    (shape : Conv a (quantify outer (resultBody as rs b vs)))
+    (values : Arguments (rs ++ outer) as vs)
+    (use : HasType [] [a] (.var 0) t) (kt : F1.HasKind [] t .star) :
+    F1.FirstContext as ∧ F1.FirstContext rs ∧ Nonempty (Row as rs t) := by
+  obtain ⟨ds,xs,D,R,ctx,args,kd,kr,cd,cr,back⟩ := ArrowRequests.extract ka shape use kt
+  exact of_arrow values args ctx kd kr cd cr back
+
 end FrontierResearch.Lowering.DirectFamilyRows
