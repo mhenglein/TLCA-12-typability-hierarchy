@@ -134,6 +134,21 @@ private theorem elim_shape (hv : HasKind [] v k) (chain : LookupNormalForm.Elim 
       exact cv
     · exact (NormalInversion.arrow_not_all impossible).elim
 
+/-- If a template instance has a first-order result, its domain's normal
+form supplies a first-order body even when its input has higher-order syntax. -/
+theorem first_row (kv : HasKind d v k) (kb : HasKind (k :: d) b .star)
+    (ht : F1.HasKind d t .star) (cv : Conv (requestType k b v) t) :
+    ∃ row, F1.HasKind (k :: d) row .star ∧ Conv (requestType k row v) t := by
+  let bn := ConversionKeys.key kb
+  let rn := ConversionKeys.key (LocalKinding.kind_inst kb kv)
+  have normalized := LocalKinding.key_of_normal (F1.Embedding.hasKind_embed ht)
+    (.arr (.all bn.property.1) rn.property.1) (cv.sym.trans (.arr (.all bn.property.2) rn.property.2))
+  have first := (F1.conv_wellKinded (ConversionReflection.key_in_f1 ht)).2
+  rw [normalized] at first
+  cases first with | arr dom _ =>
+    cases dom with | all kind =>
+      exact ⟨bn.val, kind, (request_congr bn.property.2).sym.trans cv⟩
+
 /-- Read an F₁ template off the domain of a genuine arbitrary lookup.
 The demanded type may be convertible to an arrow through any constructor
 redexes. Only a leading universal on its normal form is excluded. -/
@@ -145,15 +160,7 @@ theorem extract_row [F1.FirstKind k] (hv : F1.HasKind [] v k) (ht : F1.HasKind d
   | elim chain =>
     rcases elim_shape (F1.Embedding.hasKind_embed hv) chain with same | ⟨b, kb, cv⟩
     · exact (noAll _ _ same).elim
-    · let bn := ConversionKeys.key kb
-      let rn := ConversionKeys.key (LocalKinding.kind_inst kb (ProducersSyntax.omega_closed (F1.Embedding.hasKind_embed hv)))
-      have normalized := LocalKinding.key_of_normal (F1.Embedding.hasKind_embed ht)
-        (.arr (.all bn.property.1) rn.property.1) (cv.sym.trans (.arr (.all bn.property.2) rn.property.2))
-      have first := (F1.conv_wellKinded (ConversionReflection.key_in_f1 ht)).2
-      rw [normalized] at first
-      cases first with | arr dom _ =>
-        cases dom with | all kind =>
-          exact ⟨bn.val, kind, (request_congr bn.property.2).sym.trans cv⟩
+    · exact first_row (ProducersSyntax.omega_closed (F1.Embedding.hasKind_embed hv)) kb ht cv
 
 /-- For any finite family of closed first-order demands with no leading
 universal after conversion, the source derivations supply the templates.

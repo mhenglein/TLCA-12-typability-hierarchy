@@ -12,7 +12,7 @@ open OpenObservations QuantifiedDomain GenericInterfaceSelectors FiniteClients
 private theorem closed_shift (ka : HasKind [] a k) : a.rename Nat.succ = a := by
   rw [← substVarRename, Shared.closed_omega_sub ka]
 
-private theorem open_at (ka : HasKind [] a .star)
+theorem open_at (ka : HasKind [] a .star)
     (h : HasType [] [a] (.var 0) (quantify ks t)) : HasType ks [a] (.var 0) t := by
   induction ks generalizing t with
   | nil => exact h
@@ -30,20 +30,20 @@ private theorem first_peel (kt : F1.HasKind d t .star) (ctx : F1.FirstContext d)
     cases kt with | all hb => exact ih hb ⟨inferInstance, ctx⟩
   | var | arr | abs | app => exact ⟨ctx, kt, by intros k b h; cases h⟩
 
-/-- Each closed first-order client determines a finite prefix of its own
-and a first-order body under its bound variables. -/
-theorem extract [F1.FirstKind k] (hv : F1.HasKind [] v k) (kt : F1.HasKind [] t .star)
-    (use : HasType [] [highSource k v] (.var 0) t) :
-    ∃ ds b, F1.FirstContext ds ∧ F1.HasKind (k :: ds) b .star ∧
-      Conv (quantify ds (requestType k b v)) t := by
+/-- Normalize a closed demand, open its quantifiers at fresh variables,
+and preserve its original declaration and the exact conversion back. -/
+theorem open_request (ka : HasKind [] a .star) (kt : F1.HasKind [] t .star)
+    (use : HasType [] [a] (.var 0) t) :
+    ∃ ds c, F1.FirstContext ds ∧ F1.HasKind ds c .star ∧
+      (∀ q u, ¬ Conv (.all q u) c) ∧ HasType ds [a] (.var 0) c ∧ Conv (quantify ds c) t := by
   let nt := key (F1.Embedding.hasKind_embed kt)
   have info := ObservationBody.peel_spec (LocalKinding.key_kind (F1.Embedding.hasKind_embed kt)) nt.property.1
   have low := first_peel (F1.conv_wellKinded (ConversionReflection.key_in_f1 kt)).2 trivial
   let ds := (ObservationBody.peel [] nt.val).1
   let core := (ObservationBody.peel [] nt.val).2
   have typ := HasType.conv use nt.property.2 (LocalKinding.key_kind (F1.Embedding.hasKind_embed kt))
-  have opened : HasType ds [highSource k v] (.var 0) core := by
-    apply open_at (LocalKinding.proper (high_identity (F1.Embedding.hasKind_embed hv)))
+  have opened : HasType ds [a] (.var 0) core := by
+    apply open_at ka
     rw [info.2.2]
     exact typ
   have noAll (q : Kind) (u : Ty) (cv : Conv (.all q u) core) : False := by
@@ -51,12 +51,17 @@ theorem extract [F1.FirstKind k] (hv : F1.HasKind [] v k) (kt : F1.HasKind [] t 
     obtain rfl := normalStarEq info.2.1 right
     obtain ⟨u', eq, _⟩ := TraceLowering.star_all left
     exact low.2.2 q u' eq
-  obtain ⟨b, kb, cv⟩ := extract_row hv low.2.1 noAll opened
-  have wrap (xs : List Kind) {s t : Ty} (c : Conv s t) : Conv (quantify xs s) (quantify xs t) := by
-    induction xs generalizing s t with
-    | nil => exact c
-    | cons _ _ ih => exact ih (.all c)
-  exact ⟨ds, b, low.1, kb, (wrap ds cv).trans (info.2.2.symm ▸ nt.property.2.sym)⟩
+  exact ⟨ds, core, low.1, low.2.1, noAll, opened, info.2.2.symm ▸ nt.property.2.sym⟩
+
+/-- Each closed client determines a finite prefix and a first-order template. -/
+theorem extract [F1.FirstKind k] (hv : F1.HasKind [] v k) (kt : F1.HasKind [] t .star)
+    (use : HasType [] [highSource k v] (.var 0) t) :
+    ∃ ds b, F1.FirstContext ds ∧ F1.HasKind (k :: ds) b .star ∧
+      Conv (quantify ds (requestType k b v)) t := by
+  obtain ⟨ds, _, ctx, kc, noAll, opened, back⟩ := open_request
+    (LocalKinding.proper (high_identity (F1.Embedding.hasKind_embed hv))) kt use
+  obtain ⟨b, kb, cv⟩ := extract_row hv kc noAll opened
+  exact ⟨ds, b, ctx, kb, (quantify_conv ds cv).trans back⟩
 
 private theorem first_append (a : F1.FirstContext ds) (b : F1.FirstContext es) :
     F1.FirstContext (ds ++ es) := by
@@ -140,7 +145,7 @@ private theorem close_supplier (ctx : F1.FirstContext d) (h : F1.HasType d [] m 
     haveI : F1.FirstKind q := ctx.1
     exact ih ctx.2 (.gen (g := []) h)
 
-private theorem close_lookup (ctx : F1.FirstContext d) (kp : F1.HasKind [] p .star)
+theorem close_lookup (ctx : F1.FirstContext d) (kp : F1.HasKind [] p .star)
     (h : F1.HasType d [p] (.var 0) t) : F1.HasType [] [p] (.var 0) (quantify d t) := by
   induction d generalizing t with
   | nil => exact h
@@ -150,22 +155,26 @@ private theorem close_lookup (ctx : F1.FirstContext d) (kp : F1.HasKind [] p .st
     apply F1.HasType.gen
     simpa only [List.map_cons, List.map_nil, closed_shift (F1.Embedding.hasKind_embed kp)] using h
 
-private def embed (offset i : Nat) : Nat := (offset + i) + 1
+private def embed (offset i : Nat) : Nat := (offset + i) + 2
 
-private def env (i : Fin n) (big : List Kind) (offset width : Nat) : Nat → Ty
+private def env (i : Fin n) (v : Ty) (big : List Kind) (offset width : Nat) : Nat → Ty
   | 0 => projection i
-  | j+1 => retract big offset width j
+  | 1 => v
+  | j+2 => retract big offset width j
 
-private theorem env_kind (i : Fin n) (block : big = l ++ ds ++ r) (j : Nat)
-    (hj : (arrows n .star :: big)[j]? = some q) (hq : F1.FirstKind q) :
-    F1.HasKind ds (env i big l.length ds.length j) q := by
+private theorem env_kind (i : Fin n) (hv : F1.HasKind ds v k) (block : big = l ++ ds ++ r) (j : Nat)
+    (hj : (arrows n .star :: k :: big)[j]? = some q) (hq : F1.FirstKind q) :
+    F1.HasKind ds (env i v big l.length ds.length j) q := by
   cases j with
   | zero => obtain rfl := Option.some.inj hj; exact projection_kind i
-  | succ j => exact retract_kind block j hj hq
+  | succ j =>
+    cases j with
+    | zero => obtain rfl := Option.some.inj hj; exact hv
+    | succ j => exact retract_kind block j hj hq
 
 private theorem restored (kb : F1.HasKind (k :: ds) b .star) (i : Fin n)
-    (big : List Kind) (off : Nat) :
-    (b.rename (upRen (embed off))).subst (liftSub (env i big off ds.length)) = b := by
+    (v : Ty) (big : List Kind) (off : Nat) :
+    (b.rename (upRen (embed off))).subst (liftSub (env i v big off ds.length)) = b := by
   rw [tySR]
   refine Eq.trans ?_ (tyIdentity b)
   apply Shared.scoped_sub (F1.Embedding.hasKind_embed kb)
@@ -178,16 +187,18 @@ private theorem restored (kb : F1.HasKind (k :: ds) b .star) (i : Fin n)
     have inside : off ≤ off+j ∧ off+j < off+ds.length := by omega
     simp [upRen, embed, liftSub, env, retract, inside, Ty.rename]
 
-private theorem join [F1.FirstKind k] (hv : F1.HasKind [] v k)
-    (ds : Fin n → List Kind) (b : Fin n → Ty)
-    (ctx : ∀ i, F1.FirstContext (ds i)) (kb : ∀ i, F1.HasKind (k :: ds i) (b i) .star) :
+/-- Join templates with separate contexts and separate first-order inputs.
+The common declaration binds both the input and the selector. -/
+theorem join_rows [F1.FirstKind k] (ds : Fin n → List Kind) (b v : Fin n → Ty)
+    (ctx : ∀ i, F1.FirstContext (ds i)) (kb : ∀ i, F1.HasKind (k :: ds i) (b i) .star)
+    (kv : ∀ i, F1.HasKind (ds i) (v i) k) :
     ∃ p, F1.HasType [] [] Term.identity p ∧
-      ∀ i, F1.HasType [] [p] (.var 0) (quantify (ds i) (requestType k (b i) v)) := by
+      ∀ i, F1.HasType [] [p] (.var 0) (quantify (ds i) (requestType k (b i) (v i))) := by
   obtain ⟨big, first, blocks⟩ := common_context ds ctx
   let left (i : Fin n) := (blocks i).choose
   let right (i : Fin n) := (blocks i).choose_spec.choose
   have block (i : Fin n) : big = left i ++ ds i ++ right i := (blocks i).choose_spec.choose_spec
-  let allKs := arrows n .star :: big
+  let allKs := arrows n .star :: k :: big
   let rows (i : Fin n) := (b i).rename (upRen (embed (left i).length))
   let joined := applyVector (.var 1) rows
   have kind (i : Fin n) : F1.HasKind (k :: allKs) (rows i) .star := by
@@ -202,30 +213,30 @@ private theorem join [F1.FirstKind k] (hv : F1.HasKind [] v k)
     intro t ht
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp ht
     exact kind i
-  have allFirst : F1.FirstContext allKs := ⟨inferInstance, first⟩
-  have ident : F1.HasType allKs [] Term.identity (requestType k joined v) :=
-    .lam (.all full) (.inst (.var rfl (.all full)) (Shared.closed_kind hv))
-  let p := quantify allKs (requestType k joined v)
+  have allFirst : F1.FirstContext allKs := ⟨inferInstance, inferInstance, first⟩
+  have ident : F1.HasType allKs [] Term.identity (requestType k joined (.var 1)) :=
+    .lam (.all full) (.inst (.var rfl (.all full)) (F1.HasKind.var (i := 1) rfl))
+  let p := quantify allKs (requestType k joined (.var 1))
   have prod : F1.HasType [] [] Term.identity p := close_supplier allFirst ident
   have kp := F1.Boundary.typing_is_proper prod
   refine ⟨p, prod, ?_⟩
   intro i
-  let s := env i big (left i).length (ds i).length
+  let s := env i (v i) big (left i).length (ds i).length
   have start := F1.HasType.var (i := 0) (d := ds i) (g := [p]) rfl (Shared.closed_kind kp)
-  have applied := specialize_prefix allFirst (F1.Boundary.typing_is_proper ident) s (fun j _ => env_kind i (block i) j) start
+  have applied := specialize_prefix allFirst (F1.Boundary.typing_is_proper ident) s (fun j _ => env_kind i (kv i) (block i) j) start
   have selected : Conv (joined.subst (liftSub s)) (b i) := by
     dsimp only [joined]
     rw [StateTransition.vector_sub]
     change Conv (applyVector ((projection i).rename Nat.succ) _) _
     rw [closed_shift (F1.Embedding.hasKind_embed (projection_kind (d := []) i))]
     apply (selects_raw i _).trans
-    rw [show (rows i).subst (liftSub s) = b i from restored (kb i) i big _]
+    rw [show (rows i).subst (liftSub s) = b i from restored (kb i) i (v i) big _]
     exact .refl
-  have cv : Conv ((requestType k joined v).subst s) (requestType k (b i) v) := by
-    change Conv (.arr (.all k _) ((instantiate joined v).subst s)) _
-    rw [instSub, Shared.closed_sub hv]
+  have cv : Conv ((requestType k joined (.var 1)).subst s) (requestType k (b i) (v i)) := by
+    change Conv (.arr (.all k _) ((instantiate joined (.var 1)).subst s)) _
+    rw [instSub]
     exact .arr (.all selected) (LocalKinding.inst_congr selected .refl)
-  have wanted := F1.HasKind.arr (.all (kb i)) (F1.Boundary.kind_instantiate (kb i) (Shared.closed_kind hv))
+  have wanted := F1.HasKind.arr (.all (kb i)) (F1.Boundary.kind_instantiate (kb i) (kv i))
   exact close_lookup (ctx i) kp (.conv applied
     (ConversionReflection.reflect_conv (F1.Boundary.typing_is_proper applied) wanted cv) wanted)
 
@@ -240,7 +251,8 @@ theorem all_finite [F1.FirstKind k] (hv : F1.HasKind [] v k)
   let ds i := (rows i).choose
   let b i := (rows i).choose_spec.choose
   have spec (i : Fin n) := (rows i).choose_spec.choose_spec
-  obtain ⟨p, prod, useP⟩ := join hv ds b (fun i => (spec i).1) (fun i => (spec i).2.1)
+  obtain ⟨p, prod, useP⟩ := join_rows ds b (fun _ => v) (fun i => (spec i).1)
+    (fun i => (spec i).2.1) (fun _ => Shared.closed_kind hv)
   exact ⟨p, prod, fun i => .conv (useP i) (ConversionReflection.reflect_conv
     (F1.Boundary.typing_is_proper (useP i)) (kt i) (spec i).2.2) (kt i)⟩
 

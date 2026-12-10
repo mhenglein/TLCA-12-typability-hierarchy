@@ -13,6 +13,11 @@ def quantify : List Kind → Ty → Ty
   | [], a => a
   | k :: ks, a => quantify ks (.all k a)
 
+theorem quantify_conv (ks : List Kind) (cv : Conv a b) : Conv (quantify ks a) (quantify ks b) := by
+  induction ks generalizing a b with
+  | nil => exact cv
+  | cons _ _ ih => exact ih (.all cv)
+
 theorem quantify_kind (ka : HasKind ks a .star) : HasKind [] (quantify ks a) .star := by
   induction ks generalizing a with
   | nil => exact ka

@@ -41,12 +41,6 @@ theorem vacuity (src : HasType d [] Term.identity (.arr a (quantify qs b)))
   have opened := open_under use
   apply lookup_conv_of_no_universal opened rfl (shifted_no_universal dom _) body
 
-private theorem quantify_conv (qs : List Kind) (cv : Conv a b) :
-    Conv (quantify qs a) (quantify qs b) := by
-  induction qs generalizing a b with
-  | nil => exact cv
-  | cons _ _ ih => exact ih (.all cv)
-
 private theorem padded_use (ks qs : List Kind) (first : ∀ q ∈ qs, F1.FirstKind q)
     (src : HasType [] [] Term.identity (quantify ks (.arr a (quantify qs b))))
     (dom : NoUniversal a) (body : NoUniversal b) :
