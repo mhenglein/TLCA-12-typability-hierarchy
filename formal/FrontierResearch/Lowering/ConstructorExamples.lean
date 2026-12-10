@@ -37,7 +37,7 @@ private theorem kop : F1.HasKind d opType .star := by
 private theorem ka (kz : F1.HasKind d z .star) : F1.HasKind d (argument z) .star :=
   .arr (.arr ku kz) (.arr kv kz)
 
-private theorem kd (kt : F1.HasKind d t .star) : F1.HasKind d (demand t) .star := by
+theorem demand_kind (kt : F1.HasKind d t .star) : F1.HasKind d (demand t) .star := by
   let kz := F1.HasKind.arr kt (.arr kt kt)
   exact .arr kop (.arr (ka kz) (.arr (.arr kw kz) (.arr kw kz)))
 
@@ -75,7 +75,7 @@ theorem caller (kt : F1.HasKind [] t .star) : HasType [] [scheme] (.var 0) (dema
   have cf := Conv.arr (Conv.arr (a := U) .refl z) (Conv.arr (a := V) .refl z)
   have cr := Conv.arr (Conv.arr (a := W) .refl z) (Conv.arr (a := W) .refl z)
   exact .conv (.inst (.var (i := 0) rfl (LocalKinding.proper source)) kh)
-    (.arr .refl (.arr cf cr)) (F1.Embedding.hasKind_embed (kd kt))
+    (.arr .refl (.arr cf cr)) (F1.Embedding.hasKind_embed (demand_kind kt))
 
 /-- The quantified function and both supplied inputs have closed inhabitants.
 The complete requests are incomparable even under unrestricted variable lookup. -/

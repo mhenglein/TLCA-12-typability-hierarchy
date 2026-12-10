@@ -101,9 +101,9 @@ theorem no_first_order_swap :
   exact no_closed_swap ⟨G, F1.Embedding.hasKind_embed hG,
     F1.Embedding.conv_embed hU, F1.Embedding.conv_embed hV⟩
 
-/-! Closed F1 term controls for the operator and operand shapes appearing in
-Q091.  The operator can ignore its argument and return U.  The operand type
-V → U has the closed constant-I inhabitant λ_.I. -/
+/-! Basic closed term controls for a function that can ignore any proper
+argument and for the proposed operand V → U. The two-test operator whose
+binder has unary kind is checked in ConstructorBoundary.swapped_call_impossible. -/
 def operatorType : Ty := .all .star (.arr (.var 0) U)
 
 def operandType : Ty := .arr V U

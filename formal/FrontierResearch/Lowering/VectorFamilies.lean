@@ -256,129 +256,15 @@ theorem select_rows {big : List Kind} (as rs : List Kind)
           (prefixSub (selectedInputs.map
             (fun x => x.subst (liftSubN rs.length (chosen (blocks i) i).value)))))
         ((shiftPast as rs (b i)).subst (prefixSub (vs i)))) := by
-  let allKs := arrows n .star :: big
   let body := combined as blocks b
-  have bodyKind : F1.HasKind (as ++ allKs) body .star :=
-    combined_kind as blocks b kb
-
-  let inputAt (j : Fin as.length) (i : Fin n) : Ty :=
-    (vs i).get ⟨j.val, by rw [first_arguments_length (kv i)]; exact j.isLt⟩
-  let inputRow (j : Fin as.length) (i : Fin n) : Ty :=
-    (inputAt j i).rename (under rs (chosen (blocks i) i)).index
-  have inputRowKind (j : Fin as.length) (i : Fin n) :
-      F1.HasKind (rs ++ allKs) (inputRow j i) (as.get j) := by
-    exact place_kind (under rs (chosen (blocks i) i)) (first_arg_kind (kv i) j)
-
-  let selector : Ty := .var rs.length
-  have selectorKind : F1.HasKind (rs ++ allKs) selector (arrows n .star) := by
-    dsimp [selector, allKs]
-    exact .var (by simp)
-
-  have argFirst (j : Fin as.length) : F1.FirstKind (as.get j) := by
-    have look : as[j.val]? = some (as.get j) := List.getElem?_eq_getElem j.isLt
-    exact Inhabitation.first_context_kind asFirst look
-
-  let inputChoice (j : Fin as.length) : Ty :=
-    choose (as.get j) selector (fun i => inputRow j i)
-  have inputChoiceKind (j : Fin as.length) :
-      F1.HasKind (rs ++ allKs) (inputChoice j) (as.get j) := by
-    letI : F1.FirstKind (as.get j) := argFirst j
-    dsimp [inputChoice]
-    exact choose_kind (as.get j) selector (fun i => inputRow j i)
-      selectorKind (inputRowKind j)
-
-  let selectedInputs : List Ty := List.ofFn inputChoice
-  have selectedArgs : FirstArguments (rs ++ allKs) as selectedInputs := by
-    dsimp [selectedInputs]
-    exact first_arguments_ofFn (v := inputChoice) inputChoiceKind
-
-  have shiftedBodyKind :
-      F1.HasKind (as ++ (rs ++ allKs)) (shiftPast as rs body) .star :=
-    shiftPast_kind bodyKind
-  have resultInnerKind :
-      F1.HasKind (rs ++ allKs)
-        ((shiftPast as rs body).subst (prefixSub selectedInputs)) .star :=
-    F1.Boundary.kind_subst shiftedBodyKind
-      (fun h hk => first_valid selectedArgs h hk)
-
-  have bodySelect (i : Fin n) :
-      Conv (body.subst (liftSubN as.length (chosen (blocks i) i).value)) (b i) := by
-    exact combined_select as blocks b kb i
-
-  have resultSelect (i : Fin n) :
-      Conv (((shiftPast as rs body).subst (prefixSub selectedInputs)).subst
-          (liftSubN rs.length (chosen (blocks i) i).value))
-        ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
-    let selected := chosen (blocks i) i
-    let s : Nat → Ty := selected.value
-    let srs : Nat → Ty := liftSubN rs.length s
-    have selectorSub : selector.subst srs = projection i := by
-      dsimp [selector, srs, s]
-      change liftSubN rs.length selected.value (rs.length + 0) = projection i
-      rw [liftSubN_at]
-      exact projection_closed _ _
-    have inputRestore (j : Fin as.length) :
-        (inputRow j i).subst srs = inputAt j i := by
-      dsimp [inputRow, srs, s]
-      rw [← under_value]
-      exact restore (under rs selected) (first_arg_kind (kv i) j)
-    have inputChoiceSub (j : Fin as.length) :
-        (inputChoice j).subst srs =
-          choose (as.get j) (projection i)
-            (fun h => (inputRow j h).subst srs) := by
-      dsimp [inputChoice]
-      rw [choose_sub, selectorSub]
-    let chosenInputsAt : List Ty :=
-      List.ofFn (fun j => choose (as.get j) (projection i)
-        (fun h => (inputRow j h).subst srs))
-    have selectedMap :
-        selectedInputs.map (fun x => x.subst srs) = chosenInputsAt := by
-      dsimp [selectedInputs]
-      rw [List.map_ofFn]
-      dsimp [chosenInputsAt]
-      congr 1
-      funext j
-      exact inputChoiceSub j
-    have inputAtList : List.ofFn (fun j => inputAt j i) = vs i := by
-      apply List.ext_getElem
-      · simp [first_arguments_length (kv i)]
-      · intro j h₁ h₂
-        simp [inputAt]
-    have selectedBody :
-        Conv (((shiftPast as rs body).subst (prefixSub selectedInputs)).subst srs)
-          ((shiftPast as rs (b i)).subst (prefixSub chosenInputsAt)) := by
-      rw [subst_prefix]
-      rw [first_arguments_length selectedArgs, selectedMap]
-      rw [shift_subst]
-      exact Rigid.raw_sub
-        (convRename (bodySelect i)
-          (liftRenN as.length (fun j => rs.length + j))) _
-    have columns := observes_columns asFirst (first_append rsFirst (ctx i))
-      (fun j h => (inputRow j h).subst srs) i (shiftPast_kind (kb i))
-    have columnsRow :
-        Conv ((shiftPast as rs (b i)).subst (prefixSub chosenInputsAt))
-          ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
-      have columns' := columns
-      simp only [inputRestore] at columns'
-      rw [inputAtList] at columns'
-      simpa [chosenInputsAt] using columns'
-    exact selectedBody.trans columnsRow
-
-  have resultSelectLifted (i : Fin n) :
-      Conv
-        ((shiftPast as rs
-          (body.subst (liftSubN as.length (chosen (blocks i) i).value))).subst
-          (prefixSub (selectedInputs.map
-            (fun x => x.subst (liftSubN rs.length (chosen (blocks i) i).value)))))
-        ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
-    have h := resultSelect i
-    rw [subst_prefix] at h
-    rw [first_arguments_length selectedArgs] at h
-    rw [shift_subst] at h
-    exact h
-
-  exact ⟨body, selectedInputs, bodyKind, selectedArgs, resultInnerKind,
-    bodySelect, resultSelect, resultSelectLifted⟩
+  have kb' := combined_kind as blocks b kb
+  obtain ⟨vs',args,select⟩ := select_inputs as rs asFirst rsFirst ds vs ctx blocks kv
+  have kr := F1.Boundary.kind_subst (shiftPast_kind (rs := rs) kb')
+    (fun h hk => first_valid args h hk)
+  refine ⟨body,vs',kb',args,kr,combined_select as blocks b kb,?_,select b kb⟩
+  intro i
+  rw [subst_prefix,first_arguments_length args,shift_subst]
+  exact select b kb i
 
 /-! The full finite-row join chooses one shared selector for the result body,
     then one pointwise selector for each argument binder. -/
