@@ -20,7 +20,7 @@ theorem first_arguments_length {d : List Kind} {ks : List Kind} {xs : List Ty}
     (args : FirstArguments d ks xs) : xs.length = ks.length := by
   induction args <;> simp_all
 
-private theorem first_arg_kind {d ks : List Kind} {xs : List Ty}
+theorem first_arg_kind {d ks : List Kind} {xs : List Ty}
     (args : FirstArguments d ks xs) (j : Fin ks.length) :
     F1.HasKind d (xs.get ⟨j.val, by rw [first_arguments_length args]; exact j.isLt⟩)
       (ks.get j) := by
@@ -31,7 +31,7 @@ private theorem first_arg_kind {d ks : List Kind} {xs : List Ty}
     · exact hx
     · exact ih j
 
-private theorem first_arguments_ofFn {d : List Kind} {ks : List Kind}
+theorem first_arguments_ofFn {d : List Kind} {ks : List Kind}
     (v : Fin ks.length → Ty)
     (hv : ∀ j, F1.HasKind d (v j) (ks.get j)) :
     FirstArguments d ks (List.ofFn v) := by
@@ -68,7 +68,7 @@ private theorem close_prefix (rs : List Kind) (first : F1.FirstContext rs)
     rw [decl] at h
     exact ih (first := first.2) (F1.HasType.gen h)
 
-private theorem specialize_prefix_dep {ks d : List Kind} {xs : List Ty}
+theorem specialize_prefix_dep {ks d : List Kind} {xs : List Ty}
     (first : F1.FirstContext ks) (args : FirstArguments d ks xs)
     (kt : F1.HasKind (ks ++ d) t .star)
     (h : F1.HasType d g m (quantify ks t)) :
