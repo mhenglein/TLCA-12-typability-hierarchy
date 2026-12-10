@@ -97,6 +97,13 @@ theorem applyUse (h : LookupNormalForm.NormalUse d a t)
     | conv _ cv hk ih => exact .conv ih cv hk
   | gen body cv hk ih => exact .conv (.gen (ih (PointwiseSource.under_binder supplier _))) cv hk
 
+/-- A raw variable can use exactly the same type operations in any
+environment giving its slot the same well-kinded declaration. -/
+theorem slot_iff {i : Nat} (ka : HasKind d a .star) (slot : g[i]? = some a) :
+    HasType d g (.var i) t ↔ HasType d [a] (.var 0) t :=
+  ⟨fun h => applyUse (LookupNormalForm.of_hasType h rfl slot) (.var rfl ka),
+   fun h => applyUse (LookupNormalForm.of_hasType h rfl rfl) (.var slot ka)⟩
+
 /-- An old and new declaration that supply one another have the same clients.
 If the new declaration belongs to F₁, the identity supplier and all first-order
 client types can simultaneously be kept in F₁. -/
