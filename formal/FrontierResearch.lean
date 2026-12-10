@@ -1,3 +1,5 @@
+import FrontierResearch.Lowering.ProjectionExamples
+import FrontierResearch.Lowering.AppliedIdentityBoundary
 import FrontierResearch.Lowering.IdentityFamilyExamples
 import FrontierResearch.Lowering.DependentFamilyExamples
 import FrontierResearch.Lowering.SimultaneousInputs
