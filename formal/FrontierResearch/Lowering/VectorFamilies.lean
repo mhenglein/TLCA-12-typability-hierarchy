@@ -16,25 +16,9 @@ open FiniteClients OpenObservations FamilyContexts QuantifiedClients
   GenericInterfaceSelectors BinderMaps
 open SimultaneousInputs PointwiseChoice
 
-private theorem omega_args {d : List Kind} {ks : List Kind} {xs : List Ty}
-    (args : FirstArguments d ks xs) : DomainHeads.Arguments d ks xs := by
-  induction args with
-  | nil => exact .nil
-  | cons hx tail ih => exact .cons (F1.Embedding.hasKind_embed hx) ih
-
 theorem first_arguments_length {d : List Kind} {ks : List Kind} {xs : List Ty}
     (args : FirstArguments d ks xs) : xs.length = ks.length := by
   induction args <;> simp_all
-
-private theorem first_valid {d ks : List Kind} {xs : List Ty}
-    (args : FirstArguments d ks xs) (h : (ks ++ d)[i]? = some k)
-    (_hk : F1.FirstKind k) : F1.HasKind d (prefixSub xs i) k := by
-  induction args generalizing i k with
-  | nil => exact .var h
-  | cons kx tail ih =>
-    cases i with
-    | zero => cases h; exact kx
-    | succ i => exact ih h inferInstance
 
 private theorem first_arg_kind {d ks : List Kind} {xs : List Ty}
     (args : FirstArguments d ks xs) (j : Fin ks.length) :
@@ -84,18 +68,6 @@ private theorem close_prefix (rs : List Kind) (first : F1.FirstContext rs)
     rw [decl] at h
     exact ih (first := first.2) (F1.HasType.gen h)
 
-private theorem conv_subst (h : Conv a b) (s : Nat → Ty) :
-    Conv (a.subst s) (b.subst s) := by
-  induction h generalizing s with
-  | refl => exact .refl
-  | sym _ ih => exact .sym (ih s)
-  | trans _ _ ih₁ ih₂ => exact .trans (ih₁ s) (ih₂ s)
-  | beta => rw [instSub]; exact .beta
-  | arr _ _ ih₁ ih₂ => exact .arr (ih₁ s) (ih₂ s)
-  | all _ ih => exact .all (ih (liftSub s))
-  | abs _ ih => exact .abs (ih (liftSub s))
-  | app _ _ ih₁ ih₂ => exact .app (ih₁ s) (ih₂ s)
-
 private theorem specialize_prefix_dep {ks d : List Kind} {xs : List Ty}
     (first : F1.FirstContext ks) (args : FirstArguments d ks xs)
     (kt : F1.HasKind (ks ++ d) t .star)
@@ -119,19 +91,8 @@ private theorem specialize_prefix_dep {ks d : List Kind} {xs : List Ty}
       rw [instantiate_prefix] at inst
       exact inst
 
-/-- The simultaneous-input theorem with first-order premises throughout. -/
-theorem replace_inputs {d ks : List Kind} {xs : List Ty}
-    (args : FirstArguments d ks xs) (low : F1.FirstContext ks)
-    (ctx : F1.FirstContext d) :
-    ∃ ys, FirstArguments d ks ys ∧ ∀ {b t},
-      F1.HasKind (ks ++ d) b .star → F1.HasKind d t .star →
-      Conv (b.subst (prefixSub xs)) t →
-      F1.Conv d .star (b.subst (prefixSub ys)) t := by
-  exact all_observations (omega_args args) low ctx
-
-/-! The full finite-row join is kept below the small-input interface.  The
-    proof first chooses one shared selector for the result body, then one
-    pointwise selector for each argument binder. -/
+/-! The full finite-row join chooses one shared selector for the result body,
+    then one pointwise selector for each argument binder. -/
 
 theorem join_rows (as rs : List Kind)
     (asFirst : F1.FirstContext as) (rsFirst : F1.FirstContext rs)
@@ -149,27 +110,13 @@ theorem join_rows (as rs : List Kind)
   have bodyKind : F1.HasKind (as ++ allKs) body .star :=
     combined_kind as block b kb
 
-  let replacement (i : Fin n) :=
-    replace_inputs (kv i) asFirst (first_append rsFirst (ctx i))
-  let ys (i : Fin n) := Classical.choose (replacement i)
-  let yargs (i : Fin n) := (Classical.choose_spec (replacement i)).1
-  have ysArgs (i : Fin n) : FirstArguments (rs ++ ds i) as (ys i) := by
-    exact yargs i
-  have ysObs (i : Fin n) :
-      ∀ {bb tt}, F1.HasKind (as ++ (rs ++ ds i)) bb .star →
-        F1.HasKind (rs ++ ds i) tt .star →
-        Conv (bb.subst (prefixSub (vs i))) tt →
-        F1.Conv (rs ++ ds i) .star
-          (bb.subst (prefixSub (ys i))) tt := by
-    exact (Classical.choose_spec (replacement i)).2
-
   let inputAt (j : Fin as.length) (i : Fin n) : Ty :=
-    (ys i).get ⟨j.val, by rw [first_arguments_length (ysArgs i)]; exact j.isLt⟩
+    (vs i).get ⟨j.val, by rw [first_arguments_length (kv i)]; exact j.isLt⟩
   let inputRow (j : Fin as.length) (i : Fin n) : Ty :=
     (inputAt j i).rename (under rs (chosen (block i) i)).index
   have inputRowKind (j : Fin as.length) (i : Fin n) :
       F1.HasKind (rs ++ allKs) (inputRow j i) (as.get j) := by
-    exact place_kind (under rs (chosen (block i) i)) (first_arg_kind (ysArgs i) j)
+    exact place_kind (under rs (chosen (block i) i)) (first_arg_kind (kv i) j)
 
   let selector : Ty := .var rs.length
   have selectorKind :
@@ -265,7 +212,7 @@ theorem join_rows (as rs : List Kind)
       dsimp [inputRow, srs, s]
       rw [← under_value]
       exact restore (under rs selected)
-        (first_arg_kind (ysArgs i) j)
+        (first_arg_kind (kv i) j)
     have inputChoiceSub (j : Fin as.length) :
         (inputChoice j).subst srs =
           choose (as.get j) (projection i)
@@ -284,9 +231,9 @@ theorem join_rows (as rs : List Kind)
       congr 1
       funext j
       exact inputChoiceSub j
-    have inputAtList : List.ofFn (fun j => inputAt j i) = ys i := by
+    have inputAtList : List.ofFn (fun j => inputAt j i) = vs i := by
       apply List.ext_getElem
-      · simp [first_arguments_length (ysArgs i)]
+      · simp [first_arguments_length (kv i)]
       · intro j h₁ h₂
         simp [inputAt]
     have selectedBody :
@@ -296,30 +243,19 @@ theorem join_rows (as rs : List Kind)
       rw [subst_prefix]
       rw [first_arguments_length selectedArgs, selectedMap]
       rw [shift_subst]
-      apply conv_subst
-      exact convRename bodySelect (liftRenN as.length (fun j => rs.length + j))
+      exact Rigid.raw_sub
+        (convRename bodySelect (liftRenN as.length (fun j => rs.length + j))) _
     have columns := observes_columns asFirst
       (first_append rsFirst (ctx i))
       (fun j h => (inputRow j h).subst srs) i
       (shiftPast_kind (kb i))
     have columnsRow :
         Conv ((shiftPast as rs (b i)).subst (prefixSub chosenInputsAt))
-          ((shiftPast as rs (b i)).subst (prefixSub (ys i))) := by
+          ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
       have columns' := columns
       simp only [inputRestore] at columns'
       rw [inputAtList] at columns'
       simpa [chosenInputsAt] using columns'
-    have originalInnerKind :
-        F1.HasKind (rs ++ ds i)
-          ((shiftPast as rs (b i)).subst (prefixSub (vs i))) .star := by
-      apply F1.Boundary.kind_subst (shiftPast_kind (kb i))
-      intro j k hj hk
-      exact first_valid (kv i) hj hk
-    have replacement :
-        Conv ((shiftPast as rs (b i)).subst (prefixSub (ys i)))
-          ((shiftPast as rs (b i)).subst (prefixSub (vs i))) := by
-      exact F1.Embedding.conv_embed
-        (ysObs i (shiftPast_kind (kb i)) originalInnerKind .refl)
     have resultSub :
         Conv (sharedType.subst s)
           (resultBody as rs (b i) (vs i)) := by
@@ -333,7 +269,7 @@ theorem join_rows (as rs : List Kind)
           (quantify rs ((shiftPast as rs (b i)).subst (prefixSub (vs i)))))
       rw [IdentityDomain.quantify_subst, IdentityDomain.quantify_subst]
       exact .arr (quantify_conv as bodySelect)
-        (quantify_conv rs (selectedBody.trans (columnsRow.trans replacement)))
+        (quantify_conv rs (selectedBody.trans columnsRow))
     exact resultSub
 
   obtain ⟨p, prodClosed, look⟩ := close_family ctx firstBig block prod
