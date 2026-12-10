@@ -159,4 +159,42 @@ theorem typable (tr : Trace d g m a) (ok : admissible 0 tr = true) : F1.Typable 
   obtain ⟨_,_,rfl⟩ := List.mem_map.mp ht
   exact bottom_kind d
 
+private abbrev U := Rigid.unitTy
+private abbrev asym := Ty.arr U (.arr U U)
+private abbrev input := AnchoredConsumer.inputTy
+private abbrev resultBody := Ty.arr (.app (.var 0) input) (.arr U U)
+private abbrev scheme := Ty.all Rigid.high resultBody
+private abbrev declared := Ty.arr U scheme
+private abbrev call := Term.app (.var 1) (.var 0)
+
+private theorem ku (d : List Kind) : HasKind d U .star := .all (.arr (.var rfl) (.var rfl))
+private theorem asym_kind (d : List Kind) : HasKind d asym .star := .arr (ku d) (.arr (ku d) (ku d))
+private theorem declared_kind (d : List Kind) : HasKind d declared .star :=
+  .arr (ku _) (.all (.arr (.app (.var rfl) (.abs (.var rfl))) (.arr (ku _) (ku _))))
+
+/-- In f x the high argument supplies U to a constructor occurrence in the
+domain. After conversion the call returns the asymmetric type U → (U → U). -/
+private def computedCall (d : List Kind) : Trace d [U, declared] call asym := by
+  let result : Trace d [U, declared] call scheme :=
+    .app (.var (i := 1) rfl (declared_kind d)) (.var rfl (ku d))
+  let argument : HasKind d (.abs Rigid.unary U) Rigid.high := .abs (ku _)
+  exact .conv (.inst result argument) (.arr .beta .refl) (asym_kind d)
+
+/-- A second high introduction and elimination sit at the same computed call.
+The free declaration f lies outside the lambda on x. -/
+private def exampleTrace : Trace [] [declared] (.lam call) (.arr U asym) := by
+  let gen : Trace [] [U, declared] call (.all Rigid.high asym) :=
+    .gen (computedCall [Rigid.high])
+  exact .lam (ku []) (.inst gen (SpliceOmega.filler_kind [] Rigid.high))
+
+/-- Both high calls pass under the lambda. The identity lookup test rejects
+the result. Rebinding the formerly free head fails the source check. -/
+theorem computed_control :
+    AnchoredConsumer.highCount exampleTrace = 2 ∧ firstOnly exampleTrace = false ∧
+    admissible 0 exampleTrace = true ∧ IdentitySchemes.accepts (asym_kind []) = false ∧
+    admissible 0 (.lam (declared_kind []) exampleTrace) = false ∧
+    (∃ tr : Trace [] [bottom] (.lam call) (.arr U asym), firstOnly tr = true) ∧
+    F1.Typable (.lam call) :=
+  ⟨rfl,rfl,rfl,IdentitySchemes.rejects_asymmetric _,rfl,replay exampleTrace rfl,typable exampleTrace rfl⟩
+
 end FrontierResearch.Lowering.FreeHeadLowering
