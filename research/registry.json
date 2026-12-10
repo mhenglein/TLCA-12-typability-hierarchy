@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Extend C065 and the shared identity-variable route of C068 to other producers or instantiations of a computed result. Coverage of the 1993 predicate remains unknown.",
+      "next_step": "C071 covers computed applications with an ordinary identity typing and an accepted exact result. C074 handles every high call headed by a globally free variable, including asymmetric results. Determine a common declaration for other computed or locally bound producers. Compare with GHR93 when its printed predicate is available.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -122,7 +122,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Retype the two-argument U\u2192U family of C063 at its prescribed type, or rule out that typing for a source-typed payload.",
+      "next_step": "C070 and C072 reduce the search to terms without single-use redexes or closed erasures. C073 tests the full question at one root redex with exactly two uses. Prove that existential F\u2081 typing or find a counterexample.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -2642,6 +2642,197 @@
       ],
       "reviews": [
         "reviews/2026-12-09-shared-identity.md"
+      ]
+    },
+    {
+      "id": "Q068",
+      "title": "Can single-use contractions be reversed at every F\u2081 result?",
+      "status": "resolved",
+      "path": "research/questions/Q068.md",
+      "owner": "",
+      "next_step": "Resolved by C070. Test the residual class, which permits erasures and duplication.",
+      "depends_on": [
+        "C060",
+        "C061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PolymorphicExpansion.lean",
+        "formal/FrontierResearch/Lowering/SingleUseReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "Single-use reduction preserves and reflects all F\u2081 judgments",
+      "status": "established",
+      "path": "research/claims/C070.md",
+      "owner": "",
+      "next_step": "Test the residual class, which permits erasures and duplication.",
+      "depends_on": [
+        "Q068",
+        "C060",
+        "C061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PolymorphicExpansion.lean",
+        "formal/FrontierResearch/Lowering/SingleUseReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "Q069",
+      "title": "Can high instantiations at computed identity computations be replayed?",
+      "status": "resolved",
+      "path": "research/questions/Q069.md",
+      "owner": "",
+      "next_step": "Resolved by C071. Handle computed outputs outside the accepted identity lookup shapes, including locally bound producers.",
+      "depends_on": [
+        "C068",
+        "C069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ComputedInstances.lean",
+        "formal/FrontierResearch/Lowering/ComputedInstanceControls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "C071",
+      "title": "Computed high instantiations can be replayed at accepted result types",
+      "status": "established",
+      "path": "research/claims/C071.md",
+      "owner": "",
+      "next_step": "Handle computed outputs outside the accepted identity lookup shapes, including locally bound producers.",
+      "depends_on": [
+        "Q069",
+        "C068",
+        "C069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ComputedInstances.lean",
+        "formal/FrontierResearch/Lowering/ComputedInstanceControls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "Q070",
+      "title": "Can a smallest counterexample contain a closed erasure?",
+      "status": "resolved",
+      "path": "research/questions/Q070.md",
+      "owner": "",
+      "next_step": "Resolved by C072. Investigate shared declarations when a discarded operand depends on an enclosing lambda.",
+      "depends_on": [
+        "C070",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SmallestWitness.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "A smallest counterexample avoids closed erasures and single-use redexes",
+      "status": "established",
+      "path": "research/claims/C072.md",
+      "owner": "",
+      "next_step": "Investigate shared declarations when a discarded operand depends on an enclosing lambda.",
+      "depends_on": [
+        "Q070",
+        "C070",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SmallestWitness.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "Q071",
+      "title": "Does one two-use redex with identity operand test the whole conjecture?",
+      "status": "resolved",
+      "path": "research/questions/Q071.md",
+      "owner": "",
+      "next_step": "Resolved by C073. Prove the existential target at a fixed positive count, or give a source-typed counterexample.",
+      "depends_on": [
+        "C070",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TwoUseTest.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "C073",
+      "title": "The single-redex identity-operand question is equivalent to collapse at every positive use count",
+      "status": "established",
+      "path": "research/claims/C073.md",
+      "owner": "",
+      "next_step": "Prove the existential target at a fixed positive count, or give a source-typed counterexample.",
+      "depends_on": [
+        "Q071",
+        "C070",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/TwoUseTest.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "Q072",
+      "title": "Can an arbitrary globally free application head supply every high instance?",
+      "status": "resolved",
+      "path": "research/questions/Q072.md",
+      "owner": "",
+      "next_step": "Resolved by C074. Find a source-guided declaration for locally bound producers that also fits the values supplied to them.",
+      "depends_on": [
+        "C022",
+        "Q004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreeHeadLowering.lean",
+        "formal/FrontierResearch/Lowering/LocalReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "The source-only free-head test lowers all admitted traces and preserves first-order results",
+      "status": "established",
+      "path": "research/claims/C074.md",
+      "owner": "",
+      "next_step": "Find a source-guided declaration for locally bound producers that also fits the values supplied to them.",
+      "depends_on": [
+        "Q072",
+        "C022",
+        "Q004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreeHeadLowering.lean",
+        "formal/FrontierResearch/Lowering/LocalReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-reductions.md"
       ]
     }
   ]

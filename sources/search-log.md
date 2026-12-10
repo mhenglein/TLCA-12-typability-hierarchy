@@ -66,3 +66,5 @@ On 9 December 2026 we read the in-text GHR93 citations in the Edinburgh copy of 
 The UK catalogue check used title and ISSN queries plus readback by catalogue record ID. Oxford distinguishes the pre-1992 series from the continuation. The named UK online collections start in 1999. [Four catalogue records and their dates](ghr93.md#the-title-change-in-the-uk-serial-catalogues)
 
 We checked the text of all 175 messages linked by the public 1993 TYPES index. Kucan’s question and the coauthor’s reply are the two relevant matches. The reply refers readers to the paper for the condition. The original theorem page, its exact hypothesis and coverage of #4 remain unverified. [Archive check and source links](ghr93.md#the-1993-types-exchange)
+
+On 10 December we checked both ISSNs against HathiTrust's digitized-volume inventory. The print record lists 41 items, with a gap at the volume containing GHR93. The coauthors’ UPO and Udine institutional search pages returned HTTP 403 in this session, so they give no negative evidence about deposits. [Volume-level evidence and print leads](ghr93.md#hathitrusts-digitized-serial-holdings)

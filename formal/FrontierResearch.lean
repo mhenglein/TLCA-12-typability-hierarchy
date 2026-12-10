@@ -1,3 +1,7 @@
+import FrontierResearch.Lowering.ComputedInstanceControls
+import FrontierResearch.Lowering.FreeHeadLowering
+import FrontierResearch.Lowering.SmallestWitness
+import FrontierResearch.Lowering.TwoUseTest
 import FrontierResearch.Lowering.AnchoredConsumer
 import FrontierResearch.Lowering.ProducerExpansion
 import FrontierResearch.Lowering.RelevantIdentity

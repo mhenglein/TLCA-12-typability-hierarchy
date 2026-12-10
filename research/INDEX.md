@@ -296,6 +296,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: A negative result excludes U at the old declaration. Look for a different shared declaration or a different source derivation.
 
+- [C070: Single-use reduction preserves and reflects all F₁ judgments](../research/claims/C070.md) (established)
+  - Owner: unassigned
+  - Next: Test the residual class, which permits erasures and duplication.
+
+- [C071: Computed high instantiations can be replayed at accepted result types](../research/claims/C071.md) (established)
+  - Owner: unassigned
+  - Next: Handle computed outputs outside the accepted identity lookup shapes, including locally bound producers.
+
+- [C072: A smallest counterexample avoids closed erasures and single-use redexes](../research/claims/C072.md) (established)
+  - Owner: unassigned
+  - Next: Investigate shared declarations when a discarded operand depends on an enclosing lambda.
+
+- [C073: The single-redex identity-operand question is equivalent to collapse at every positive use count](../research/claims/C073.md) (established)
+  - Owner: unassigned
+  - Next: Prove the existential target at a fixed positive count, or give a source-typed counterexample.
+
+- [C074: The source-only free-head test lowers all admitted traces and preserves first-order results](../research/claims/C074.md) (established)
+  - Owner: unassigned
+  - Next: Find a source-guided declaration for locally bound producers that also fits the values supplied to them.
+
 ## Experiments
 
 No records yet.
@@ -312,7 +332,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Extend C065 and the shared identity-variable route of C068 to other producers or instantiations of a computed result. Coverage of the 1993 predicate remains unknown.
+  - Next: C071 covers computed applications with an ordinary identity typing and an accepted exact result. C074 handles every high call headed by a globally free variable, including asymmetric results. Determine a common declaration for other computed or locally bound producers. Compare with GHR93 when its printed predicate is available.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -324,7 +344,7 @@ No records yet.
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Retype the two-argument U→U family of C063 at its prescribed type, or rule out that typing for a source-typed payload.
+  - Next: C070 and C072 reduce the search to terms without single-use redexes or closed erasures. C073 tests the full question at one root redex with exactly two uses. Prove that existential F₁ typing or find a counterexample.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -565,3 +585,23 @@ No records yet.
 - [Q067: Can normalization decide exactly when a variable at U supplies a given type?](../research/questions/Q067.md) (resolved)
   - Owner: unassigned
   - Next: Resolved by C069. A negative result excludes U at the old declaration. Look for a different shared declaration or a different source derivation.
+
+- [Q068: Can single-use contractions be reversed at every F₁ result?](../research/questions/Q068.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C070. Test the residual class, which permits erasures and duplication.
+
+- [Q069: Can high instantiations at computed identity computations be replayed?](../research/questions/Q069.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C071. Handle computed outputs outside the accepted identity lookup shapes, including locally bound producers.
+
+- [Q070: Can a smallest counterexample contain a closed erasure?](../research/questions/Q070.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C072. Investigate shared declarations when a discarded operand depends on an enclosing lambda.
+
+- [Q071: Does one two-use redex with identity operand test the whole conjecture?](../research/questions/Q071.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C073. Prove the existential target at a fixed positive count, or give a source-typed counterexample.
+
+- [Q072: Can an arbitrary globally free application head supply every high instance?](../research/questions/Q072.md) (resolved)
+  - Owner: unassigned
+  - Next: Resolved by C074. Find a source-guided declaration for locally bound producers that also fits the values supplied to them.

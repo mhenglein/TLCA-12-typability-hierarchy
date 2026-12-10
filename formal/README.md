@@ -150,3 +150,13 @@ In Γ = [y:B,x:A], exact retyping of every non-erasing computation at A is equiv
 
 - [IdentitySchemes](FrontierResearch/Lowering/IdentitySchemes.lean) also contains the computable `accepts` test. `accepts_iff_lookup` characterizes exact Fω lookup from U. `accepts_iff_first_lookup` covers F₁-well-kinded targets. A negative answer only excludes this replacement.
 - [AnchoredConsumer](FrontierResearch/Lowering/AnchoredConsumer.lean) rebuilds an actual typing trace whose higher-order instantiations occur at variables assigned U in a compatible context. `replay_trace` preserves the exact result in Fω. `typable` gives an F₁ typing for the original term. [Statement and checks](../research/claims/C068.md)
+
+## Computed calls and the remaining redexes
+
+| Question | Main declarations | Evidence |
+|---|---|---|
+| When does a purely source-side test suffice for calls of arbitrary result shape? | `FreeHeadLowering.admissible`, `replay`, `exact_result`, `typable` | [Free heads](FrontierResearch/Lowering/FreeHeadLowering.lean) · [Derivation](../research/claims/C074.md) |
+| When can a computed subject replace the variable declared at the identity type? | `ComputedInstances.replay_trace`, `typable` | [Computed instances](FrontierResearch/Lowering/ComputedInstances.lean) · [Hypotheses and controls](../research/claims/C071.md) |
+| Can a β-step using its parameter once be reversed at an arbitrary F₁ type? | `PolymorphicExpansion.reverse_steps`, `SingleUseReduction.exact_iff`, `collapse_iff` | [Reconstruction](FrontierResearch/Lowering/PolymorphicExpansion.lean) · [Terminating reducer](FrontierResearch/Lowering/SingleUseReduction.lean) |
+| How does a closed erasure affect typability? | `SmallestWitness.erasing_iff`, `erasing_expansion`, `collapse_iff_residual` | [Closed erasures and minimal witnesses](FrontierResearch/Lowering/SmallestWitness.lean) |
+| How many occurrences at the only redex still permit encoding the full question? | `TwoUseTest.zero_uses`, `root_cases`, `stopped` | [Exact threshold](FrontierResearch/Lowering/TwoUseTest.lean) |
