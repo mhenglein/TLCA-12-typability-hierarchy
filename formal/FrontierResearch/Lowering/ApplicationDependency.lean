@@ -41,20 +41,26 @@ theorem original_lookup (ka : HasKind outer a .star) (kb : HasKind outer b .star
   exact actual.apply (b := body (.var 0) (.var 1))
     (.var (i := 0) (g := [declaration]) rfl (ProducersSyntax.omega_closed kp))
 
+/-- Specializing a closed F₁ producer back to its original Fω declaration
+suffices to cover every exact first-order lookup of that declaration. -/
+theorem of_lookup (producer : F1.HasType [] [] m p) (link : HasType [] [p] (.var 0) a) :
+    HasType [] [] m a ∧ ∀ {d t}, F1.FirstContext d → F1.HasKind d t .star →
+      HasType d [a] (.var 0) t → F1.HasType d [p] (.var 0) t := by
+  have kp := F1.Boundary.typing_is_proper producer
+  refine ⟨SharedLookup.applyUse (LookupNormalForm.of_hasType link rfl rfl)
+    (F1.Embedding.hasType_embed producer),?_⟩
+  intro d t ctx kt use
+  apply (ExactLookup.variable_iff ctx rfl (Shared.closed_kind kp) kt).mp
+  exact replace_from_closed (F1.Embedding.hasKind_embed kp) link use
+
 /-- One declaration works for all callers at once, in their own first-order
 contexts. It also supplies a real Fω typing at the given original type. -/
 theorem uniform (ka : HasKind outer a .star) (kb : HasKind outer b .star) :
     HasType [] [] (F1.Q010.numeral 1) (quantify outer (body a b)) ∧
       ∀ {d t}, F1.FirstContext d → F1.HasKind d t .star →
         HasType d [quantify outer (body a b)] (.var 0) t →
-        F1.HasType d [declaration] (.var 0) t := by
-  have link := original_lookup ka kb
-  have kp := F1.Boundary.typing_is_proper supplier
-  refine ⟨SharedLookup.applyUse (LookupNormalForm.of_hasType link rfl rfl)
-    (F1.Embedding.hasType_embed supplier),?_⟩
-  intro d t ctx kt use
-  apply (ExactLookup.variable_iff ctx rfl (Shared.closed_kind kp) kt).mp
-  exact replace_from_closed (F1.Embedding.hasKind_embed kp) link use
+        F1.HasType d [declaration] (.var 0) t :=
+  of_lookup supplier (original_lookup ka kb)
 
 /-- Choose the operand's instantiation first. The operator then receives
 the entire resulting type. This works for any first-order operand template. -/
