@@ -1,4 +1,5 @@
 import FrontierResearch.Lowering.SharedLookup
+import FrontierResearch.Lowering.ProducerExpansion
 
 /-! Two incomparable demands from one higher-order declaration. The
 one-observation exchange supplies a single inhabited first-order replacement. -/
@@ -66,5 +67,48 @@ theorem incomparable_clients :
   exact ⟨rejected,supplier,rfl,rfl,(demand U ku).typing,(demand X kx).typing,
     fun h => ne (arrow_lookup h),fun h => ne (arrow_lookup h).sym,
     val,clients kx (demand U ku).typing,clients (.arr kx kx) (demand X kx).typing⟩
+
+open ProducerExpansion SchemeObservation
+
+private abbrev evaluatedProjection : Ty :=
+  .arr (.var 0) (.arr (.arr (.var 0) (.var 0)) (.var 0))
+
+private theorem eval_kind : F1.HasKind [.star] evaluatedProjection .star := by
+  have k : F1.HasKind [.star] (.var 0) .star := .var rfl
+  exact .arr k (.arr (.arr k k) k)
+
+/-- In a context with a proper variable α, apply each input constructor to α.
+The two observations are α and α→α, and a single use of the high binder
+requests the exact type α→(α→α)→α. -/
+private def evalDemand :
+    Trace [.star] [source twoInput twoExpr] (.var 0) evaluatedProjection := by
+  let eval : Ty := .abs Rigid.unary (.app (.var 0) (.var 1))
+  have keval : HasKind [.star] eval Rigid.high := .abs (.app (.var rfl) (.var rfl))
+  have atI : Conv (.app eval (twoInput 0)) (.var 0) := .trans .beta .beta
+  have atD : Conv (.app eval (twoInput 1)) (.arr (.var 0) (.var 0)) := .trans .beta .beta
+  have schemeKind : HasKind [.star] (source twoInput twoExpr) .star :=
+    ProducersSyntax.omega_closed (LocalKinding.proper normalProjection_source)
+  have inst := Trace.inst (Trace.var (i := 0) (g := [source twoInput twoExpr]) rfl schemeKind) keval
+  exact .conv inst (.arr atI (.arr atD atI)) (F1.Embedding.hasKind_embed eval_kind)
+
+/-- The same non-normal supplier and open client can share the two-slot F₁
+scheme. The source request observes two distinct closed constructors, with
+different results, in a single higher-order instantiation. -/
+theorem two_observation_client :
+    SingleRedex.redexes expandedProducer = 1 ∧
+    HasType [] [] expandedProducer (source twoInput twoExpr) ∧
+    F1.HasType [] [] expandedProducer (independent 2 twoExpr) ∧
+    AnchoredConsumer.highCount evalDemand = 1 ∧
+    HasType [.star] [source twoInput twoExpr] (.var 0) evaluatedProjection ∧
+    F1.HasType [.star] [independent 2 twoExpr] (.var 0) evaluatedProjection := by
+  have kinds (i : Fin 2) : HasKind [] (twoInput i) Finite.unaryKind := by
+    rcases (by omega : i = 0 ∨ i = 1) with rfl | rfl
+    · exact .abs (.var rfl)
+    · exact .abs (.arr (.var rfl) (.var rfl))
+  have request := SharedLookup.finite_clients kinds
+    (F1.Boundary.typing_is_proper expandedProducer_first)
+    (show F1.FirstContext [.star] from ⟨inferInstance, trivial⟩) eval_kind evalDemand.typing
+  exact ⟨expandedProducer_redexes, expandedProducer_source, expandedProducer_first,
+    rfl, evalDemand.typing, request⟩
 
 end FrontierResearch.Lowering.SharedLookupExamples
