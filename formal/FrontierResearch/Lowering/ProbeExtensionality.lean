@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.UnaryProbe
+import FrontierResearch.Lowering.ProbeSamples
 import FrontierResearch.Lowering.FiniteClients
 import FrontierResearch.Lowering.StateTransition
 import FrontierResearch.Lowering.LocalSubstitution
@@ -452,10 +452,6 @@ private theorem subst_pair_injective_at {n : Nat} {a b p q : Ty} (apart : a ≠ 
       obtain ⟨rightF, rightX⟩ := Ty.app.inj right
       rw [ihf leftF rightF, ihx leftX rightX]
 
-private theorem probe_at (g x : Ty) : instantiate (UnaryProbe.probe g) x = .app g x := by
-  change Ty.app ((g.rename Nat.succ).subst (oneSub x)) x = .app g x
-  rw [StateTransition.drop_rename]
-
 /-- Two distinct proper probes determine every unary constructor body.
 
 The body is normalized at the fresh probe variable.  Equality at the two
@@ -469,56 +465,12 @@ theorem two_samples
     (left : Conv (.app g a) (.app y a))
     (right : Conv (.app g b) (.app y b)) :
     Conv (.app g t) (.app y t) := by
-  let pg := UnaryProbe.probe_kind kg
-  let py := UnaryProbe.probe_kind ky
-  let bg := (ConversionKeys.key pg).val
-  let bodyY := (ConversionKeys.key py).val
-  let na := (ConversionKeys.key ka).val
-  let nb := (ConversionKeys.key kb).val
-  have apart' : na ≠ nb := by
-    intro same
-    apply apart
-    exact (ConversionKeys.key_eq_iff ka kb).mp same
-  have evalG {z w : Ty} (eq : Conv z w) :
-      Conv (.app g z) (instantiate bg w) := by
-    rw [← probe_at g z]
-    exact LocalKinding.inst_congr (ConversionKeys.key pg).property.2 eq
-  have evalY {z w : Ty} (eq : Conv z w) :
-      Conv (.app y z) (instantiate bodyY w) := by
-    rw [← probe_at y z]
-    exact LocalKinding.inst_congr (ConversionKeys.key py).property.2 eq
-  have atA : Conv (instantiate bg na) (instantiate bodyY na) := by
-    exact (evalG (ConversionKeys.key ka).property.2).sym.trans
-      (left.trans (evalY (ConversionKeys.key ka).property.2))
-  have atB : Conv (instantiate bg nb) (instantiate bodyY nb) := by
-    exact (evalG (ConversionKeys.key kb).property.2).sym.trans
-      (right.trans (evalY (ConversionKeys.key kb).property.2))
-  have normalG (u : Ty) (hu : HasKind d u .star) :
-      BetaNormal (instantiate bg (ConversionKeys.key hu).val) := by
-    exact LocalSubstitution.proper_inst_normal
-      (LocalKinding.key_kind pg) (ConversionKeys.key pg).property.1
-      (ConversionKeys.key hu).property.1
-  have normalY (u : Ty) (hu : HasKind d u .star) :
-      BetaNormal (instantiate bodyY (ConversionKeys.key hu).val) := by
-    exact LocalSubstitution.proper_inst_normal
-      (LocalKinding.key_kind py) (ConversionKeys.key py).property.1
-      (ConversionKeys.key hu).property.1
-  have rawA : instantiate bg na = instantiate bodyY na :=
-    ObserverPairs.same_normal (normalG a ka) (normalY a ka) atA
-  have rawB : instantiate bg nb = instantiate bodyY nb :=
-    ObserverPairs.same_normal (normalG b kb) (normalY b kb) atB
-  have bodyEq : bg = bodyY := by
-    apply subst_pair_injective_at (n := 0) (a := na) (b := nb) apart'
-    · change instantiate bg na = instantiate bodyY na
-      exact rawA
-    · change instantiate bg nb = instantiate bodyY nb
-      exact rawB
-  have targetEq : instantiate bg (ConversionKeys.key kt).val =
-      instantiate bodyY (ConversionKeys.key kt).val := by
-    exact congrArg (fun z => instantiate z (ConversionKeys.key kt).val) bodyEq
-  have targetConv : Conv (instantiate bg (ConversionKeys.key kt).val)
-      (instantiate bodyY (ConversionKeys.key kt).val) := targetEq ▸ .refl
-  exact (evalG (ConversionKeys.key kt).property.2).trans
-    (targetConv.trans (evalY (ConversionKeys.key kt).property.2).sym)
+  have different := fun same => apart ((ConversionKeys.key_eq_iff ka kb).mp same)
+  have sameA := (ProbeSamples.row_iff kg ky ka ka).mp left
+  have sameB := (ProbeSamples.row_iff kg ky kb kb).mp right
+  have bodies : ProbeSamples.body kg = ProbeSamples.body ky :=
+    subst_pair_injective_at (n := 0) different sameA sameB
+  apply (ProbeSamples.row_iff kg ky kt kt).mpr
+  rw [bodies]
 
 end FrontierResearch.Lowering.ProbeExtensionality

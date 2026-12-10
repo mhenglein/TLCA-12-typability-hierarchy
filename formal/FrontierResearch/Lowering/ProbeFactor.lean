@@ -23,8 +23,8 @@ reverse factor. -/
 private theorem left_variable
     {ctx : List Kind} {ks : List Kind} {kq : Kind} {i : Nat} {q a b c e : Ty}
     (hq : HasKind (ks ++ .star :: ctx) q kq)
-    (ha : HasKind ctx a .star) (hb : HasKind ctx b .star)
-    (hc : HasKind ctx c .star) (he : HasKind ctx e .star)
+    (ha : HasKind ctx a .star) (_hb : HasKind ctx b .star)
+    (hc : HasKind ctx c .star) (_he : HasKind ctx e .star)
     (first : (Ty.var i).subst (ScopeProbe.sample ks a) =
       q.subst (ScopeProbe.sample ks c))
     (second : (Ty.var i).subst (ScopeProbe.sample ks b) =
@@ -51,8 +51,8 @@ forward factor. -/
 private theorem right_variable
     {ctx : List Kind} {ks : List Kind} {kp : Kind} {i : Nat} {p a b c e : Ty}
     (hp : HasKind (ks ++ .star :: ctx) p kp)
-    (ha : HasKind ctx a .star) (hb : HasKind ctx b .star)
-    (hc : HasKind ctx c .star) (he : HasKind ctx e .star)
+    (ha : HasKind ctx a .star) (_hb : HasKind ctx b .star)
+    (hc : HasKind ctx c .star) (_he : HasKind ctx e .star)
     (first : p.subst (ScopeProbe.sample ks a) =
       (Ty.var i).subst (ScopeProbe.sample ks c))
     (second : p.subst (ScopeProbe.sample ks b) =
