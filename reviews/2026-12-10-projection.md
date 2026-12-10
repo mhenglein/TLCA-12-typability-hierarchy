@@ -1,0 +1,19 @@
+# Review of finite sharing for the first projection
+
+## What was checked
+
+TLCA #12 asks about every pure Fω-typable lambda term. The result here fixes K = λx.λy.x and an arbitrary closed Fω declaration A of K. Every request is a lookup from that same A. The existential for the replacement P comes before the quantifier over callers. It can depend on the finite family. An arbitrary higher-order interface inside a program remains outside the result. [Original problem](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Finite sharing](../formal/FrontierResearch/Lowering/FiniteProjection.lean)
+
+The source and finite construction were written in separate worktrees. The source contributor checked both directions of the two-arrow form and an external instance at ∀X.∀Y.X→Y→X. The finite-construction contributor checked different caller contexts, zero callers and a discarded domain that depends on a middle binder. The branches joined at their published module interfaces. [Source theorem](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/9f0517be73f2a53f88beddcb2862d56ad9acf24b) · [Finite construction](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/ffefc30dee9c9f333589e5e74ad3089388ec6a04)
+
+## Clean external client
+
+The integrator built the public modules from a clean archive of [fb682bd](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/fb682bdeacf526ba80af20197e906ed2995f1a49). The target build passed all 146 jobs. An outside Lean client stated the finite theorem directly in terms of the two calculi, without using the project’s definition of finite sharing. It independently checked the converse by embedding the chosen F₁ supplier and its lookups. The same file ran these tests.
+
+- Two callers kept different open kind contexts, [★] and [★,★]. The second request referred to an outer variable below the second universal. Both obtained one shared closed declaration.
+- Two callers assigned different higher-order constructors to a free source parameter H. They applied H to the closed constructor λZ.Z. The resulting types differed, and the automatic specialization theorem preserved both.
+- The empty family is possible at a source with a visible higher-order quantifier in its discarded domain. That source gives a typing of K and the discarded domain has a closed inhabitant. Lean rules out any exact first-order caller there.
+- The program (λf.λk.k f f) (I K) retains its supplier redex. Its two marked lookups are incomparable. The unrestricted operations in those lookups end at proper first-order types. The remaining derivation satisfies the explicit `Covered` conditions.
+- For Church numeral one, the argument domains in [C095](../research/claims/C095.md) have closed F₁ inhabitants. The same-type contraction fails in Fω by inversion at two distinct normal arrows.
+
+`#print axioms` for `FiniteProjection.all_finite` and `FiniteProjection.application` returned `propext`, `Classical.choice` and `Quot.sound`. [Permanent controls](../formal/FrontierResearch/Lowering/ProjectionExamples.lean) · [Church numeral one](../formal/FrontierResearch/Lowering/AppliedIdentityBoundary.lean)

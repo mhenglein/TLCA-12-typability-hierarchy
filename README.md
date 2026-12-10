@@ -1,8 +1,8 @@
 # TLCA 12 · The Fω typability hierarchy
 
-**TLCA #12 remains open.** For the identity I = λx.x, Fω and F₁ can serve precisely the same finite families of first-order calls. If one Fω type of I serves every call in a family, one F₁ type of I serves every call at its exact requested type. The common F₁ type can depend on the family. [Finite-family theorem](research/claims/C091.md)
+**TLCA #12 remains open.** Lean proves finite sharing for the identity I = λx.x and the first projection K = λx.λy.x. If one Fω declaration of either function serves a finite family of first-order calls, one F₁ declaration of the same function serves all those calls at their exact types. The replacement can depend on the family. [Identity theorem](research/claims/C091.md) · [First projection theorem](research/claims/C094.md)
 
-The result applies inside an unreduced program when the higher-order steps occur in lookups of the shared identity and the surrounding typing rules meet first-order conditions. In the checked program (λf.λk.k f f) (I I), the two occurrences of f request incomparable types. The next supplier is K = λx.λy.x. [Whole-program theorem and example](research/claims/C092.md) · [Next question](research/questions/Q086.md)
+K ignores its second argument, yet that argument’s type can depend on a fresh variable between the two arrows. The proof preserves this dependency across callers. In the fully checked program (λf.λk.k f f) (I K), the two uses of f ask for incomparable types. The next case is λf.λx.f x, Church numeral one, where the body applies its first argument to its second. [Source form](research/claims/C093.md) · [Program and trace conditions](research/claims/C094.md) · [Next question](research/questions/Q087.md)
 
 A variable can keep its original declaration for every use without higher-order instantiation exactly when the consecutive outer binders of its normalized type all have kind of order at most one. This also gives a source-proof test for computed calls to a shared local function. [Exact criterion](research/claims/C076.md) · [Closed two-call example](research/claims/C077.md)
 

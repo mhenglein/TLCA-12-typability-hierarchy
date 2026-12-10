@@ -382,11 +382,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C091: One first-order identity declaration serves any finite family of actual callers](../research/claims/C091.md) (established)
   - Owner: unassigned
-  - Next: Try finite sharing for K in Q086 and higher-order interfaces outside the marked variable in Q034.
+  - Next: C094 also covers the first projection. Q087 treats the internal application of Church numeral one.
 
 - [C092: A shared identity can be retyped inside a complete unreduced program](../research/claims/C092.md) (established)
   - Owner: unassigned
-  - Next: Handle higher-order intermediate types outside the marked variable and a different shared supplier.
+  - Next: C094 replays covered traces for projection suppliers. Q034 still permits higher-order intermediate types outside marked lookups.
+
+- [C093: All closed Fω types of the first projection have a two-arrow form](../research/claims/C093.md) (established)
+  - Owner: unassigned
+  - Next: Use the form to recover all three first-order prefixes at an actual call.
+
+- [C094: The first projection serves every finite family of its actual first-order callers](../research/claims/C094.md) (established)
+  - Owner: unassigned
+  - Next: Q087 asks what changes when the retained variable is applied to the other argument.
+
+- [C095: Contracting Church numeral one can lose its exact source type](../research/claims/C095.md) (established)
+  - Owner: unassigned
+  - Next: Keep the application interface when attacking Q087.
 
 ## Experiments
 
@@ -524,7 +536,7 @@ No records yet.
 
 - [Q034: Can one function declaration serve both the uses and the implementation of its polymorphic argument?](../research/questions/Q034.md) (open)
   - Owner: unassigned
-  - Next: C091 and C092 settle finite first-order requests for the identity. Extend to other suppliers and higher-order interfaces.
+  - Next: Finite sharing holds for I and K. Test a genuine application inside the supplier in Q087 and higher-order interfaces elsewhere in the client.
 
 - [Q035: Does the code ∀X.G X preserve constructor equality and support evaluation?](../research/questions/Q035.md) (resolved)
   - Owner: unassigned
@@ -688,7 +700,7 @@ No records yet.
 
 - [Q075: Do two first-order clients of one identity supplier always have a common first-order declaration?](../research/questions/Q075.md) (resolved)
   - Owner: unassigned
-  - Next: C091 proves all finite families, including families in distinct open kind contexts. Q086 asks about K.
+  - Next: C091 resolves the identity; C094 establishes the first projection. Q087 asks about Church numeral one.
 
 - [Q076: Can normal suppliers separate observations under outer binders?](../research/questions/Q076.md) (resolved)
   - Owner: unassigned
@@ -730,6 +742,10 @@ No records yet.
   - Owner: unassigned
   - Next: C092 reconstructs the complete unreduced program under the stated trace conditions.
 
-- [Q086: Do all finite callers of the first projection share one first-order declaration?](../research/questions/Q086.md) (open)
+- [Q086: Do all finite callers of the first projection share one first-order declaration?](../research/questions/Q086.md) (resolved)
   - Owner: unassigned
-  - Next: Invert both term lambdas, track the middle quantifiers and test two incomparable actual demands.
+  - Next: C093 and C094 prove the two-arrow form and finite sharing, including the middle-binder and empty-family tests.
+
+- [Q087: Can one first-order declaration serve all finite callers of Church numeral one?](../research/questions/Q087.md) (open)
+  - Owner: unassigned
+  - Next: Extract the internal application type from each caller and look for a common first-order choice.

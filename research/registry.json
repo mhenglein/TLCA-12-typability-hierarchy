@@ -1282,7 +1282,7 @@
       "status": "open",
       "path": "research/questions/Q034.md",
       "owner": "",
-      "next_step": "C091 and C092 settle finite first-order requests for the identity. Extend to other suppliers and higher-order interfaces.",
+      "next_step": "Finite sharing holds for I and K. Test a genuine application inside the supplier in Q087 and higher-order interfaces elsewhere in the client.",
       "depends_on": [
         "Q026",
         "C034"
@@ -2944,7 +2944,7 @@
       "status": "resolved",
       "path": "research/questions/Q075.md",
       "owner": "",
-      "next_step": "C091 proves all finite families, including families in distinct open kind contexts. Q086 asks about K.",
+      "next_step": "C091 resolves the identity; C094 establishes the first projection. Q087 asks about Church numeral one.",
       "depends_on": [
         "C075",
         "C076",
@@ -3445,7 +3445,7 @@
       "status": "established",
       "path": "research/claims/C091.md",
       "owner": "",
-      "next_step": "Try finite sharing for K in Q086 and higher-order interfaces outside the marked variable in Q034.",
+      "next_step": "C094 also covers the first projection. Q087 treats the internal application of Church numeral one.",
       "depends_on": [
         "C089",
         "C087",
@@ -3488,7 +3488,7 @@
       "status": "established",
       "path": "research/claims/C092.md",
       "owner": "",
-      "next_step": "Handle higher-order intermediate types outside the marked variable and a different shared supplier.",
+      "next_step": "C094 replays covered traces for projection suppliers. Q034 still permits higher-order intermediate types outside marked lookups.",
       "depends_on": [
         "Q085",
         "C091",
@@ -3505,16 +3505,103 @@
     {
       "id": "Q086",
       "title": "Do all finite callers of the first projection share one first-order declaration?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q086.md",
       "owner": "",
-      "next_step": "Invert both term lambdas, track the middle quantifiers and test two incomparable actual demands.",
+      "next_step": "C093 and C094 prove the two-arrow form and finite sharing, including the middle-binder and empty-family tests.",
       "depends_on": [
         "C091",
         "Q034"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/FiniteIdentity.lean"
+        "formal/FrontierResearch/Lowering/ProjectionSource.lean",
+        "formal/FrontierResearch/Lowering/FiniteProjection.lean",
+        "formal/FrontierResearch/Lowering/ProjectionExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-projection.md"
+      ]
+    },
+    {
+      "id": "C093",
+      "title": "All closed F\u03c9 types of the first projection have a two-arrow form",
+      "status": "established",
+      "path": "research/claims/C093.md",
+      "owner": "",
+      "next_step": "Use the form to recover all three first-order prefixes at an actual call.",
+      "depends_on": [
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProjectionForm.lean",
+        "formal/FrontierResearch/Lowering/ProjectionSource.lean",
+        "formal/FrontierResearch/Lowering/IdentityLookup.lean",
+        "formal/FrontierResearch/Lowering/SharedLookup.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-projection.md"
+      ]
+    },
+    {
+      "id": "C094",
+      "title": "The first projection serves every finite family of its actual first-order callers",
+      "status": "established",
+      "path": "research/claims/C094.md",
+      "owner": "",
+      "next_step": "Q087 asks what changes when the retained variable is applied to the other argument.",
+      "depends_on": [
+        "C093",
+        "C091",
+        "C092",
+        "Q086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteProjection.lean",
+        "formal/FrontierResearch/Lowering/ProjectionRows.lean",
+        "formal/FrontierResearch/Lowering/ProjectionFamilies.lean",
+        "formal/FrontierResearch/Lowering/FiniteSharing.lean",
+        "formal/FrontierResearch/Lowering/ProjectionExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-projection.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "Contracting Church numeral one can lose its exact source type",
+      "status": "established",
+      "path": "research/claims/C095.md",
+      "owner": "",
+      "next_step": "Keep the application interface when attacking Q087.",
+      "depends_on": [
+        "C001",
+        "C089"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/AppliedIdentityBoundary.lean",
+        "formal/FrontierResearch/Lowering/IdentityLookup.lean",
+        "formal/FrontierResearch/Lowering/SharedLookupExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-projection.md"
+      ]
+    },
+    {
+      "id": "Q087",
+      "title": "Can one first-order declaration serve all finite callers of Church numeral one?",
+      "status": "open",
+      "path": "research/questions/Q087.md",
+      "owner": "",
+      "next_step": "Extract the internal application type from each caller and look for a common first-order choice.",
+      "depends_on": [
+        "C094",
+        "C095",
+        "Q034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/AppliedIdentityBoundary.lean",
+        "formal/FrontierResearch/Lowering/FiniteProjection.lean"
       ],
       "reviews": []
     }
