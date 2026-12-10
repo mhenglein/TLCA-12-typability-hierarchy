@@ -1,15 +1,16 @@
 import FrontierResearch.Lowering.LinearNormal
 import FrontierResearch.Lowering.SingleRedex
 import FrontierResearch.Lowering.SpliceOmega
+import FrontierResearch.Lowering.PolymorphicExpansion
+import FrontierResearch.Lowering.SingleUseReduction
 
 /-! #70: a minimal-counterexample reduction principle.
 
 The raw term is allowed to be open.  The size used here is the number of
 lambda and application constructors, so variable indices do not affect the
-minimality argument.  The two exclusion theorems deliberately expose their
-local expansion hypotheses.  This keeps the exact remaining mathematical
-gap visible: #68 supplies the first hypothesis, while closed erasing
-redexes still need a general ambient-context expansion theorem.
+minimality argument.  The two exclusion theorems use exact-context
+expansion: #68 handles single-use redexes, and the closed-erasure proof below
+builds the corresponding unused-binder expansion from `unused`.
 -/
 namespace FrontierResearch.Lowering.SmallestWitness
 
@@ -69,69 +70,27 @@ theorem exists_minimal_bad_of_not_collapse
       · exact False.elim (witness ⟨m, hm, first⟩)
   exact exists_minimal_bad hex
 
+/-! A failure of collapse is therefore equivalent to the existence of a
+constructor-minimal bad term.  This is an actual equivalence, not merely a
+choice of a convenient witness. -/
+theorem collapse_iff_no_minimal_bad :
+    (∀ m, Omega.Typable m → F1.Typable m) ↔
+      ¬ ∃ m, MinimalBad m := by
+  constructor
+  · intro all bad
+    rcases bad with ⟨m, minimal⟩
+    exact minimal.1.2 (all m minimal.1.1)
+  · intro no_minimal m source
+    by_cases first : F1.Typable m
+    · exact first
+    · have not_collapse :
+          ¬ (∀ n, Omega.Typable n → F1.Typable n) := by
+        intro all
+        exact first (all m source)
+      obtain ⟨n, minimal⟩ := exists_minimal_bad_of_not_collapse not_collapse
+      exact False.elim (no_minimal ⟨n, minimal⟩)
+
 /-! ## Constructor accounting for contextual beta steps -/
-
-private theorem constructors_rename (m : Term) (r : Nat → Nat) :
-    constructors (Subject.rename r m) = constructors m := by
-  induction m generalizing r with
-  | var => rfl
-  | lam b ih => simp [Subject.rename, constructors, ih]
-  | app f u hf hu => simp [Subject.rename, constructors, hf, hu]
-
-private theorem constructors_subst (m : Term) (s : Nat → Term) :
-    constructors (Subject.subst s m) =
-      constructors m + RelevantSupport.weight (fun i => constructors (s i)) m := by
-  induction m generalizing s with
-  | var i => simp [Subject.subst, constructors, RelevantSupport.weight]
-  | app f u hf hu =>
-    simp only [Subject.subst, constructors, hf, hu, RelevantSupport.weight]
-    omega
-  | lam b ih =>
-    change constructors (Subject.subst (Subject.lift s) b) + 1 =
-      constructors b + 1 + RelevantSupport.weight _ b
-    rw [ih]
-    have env : (fun i => constructors (Subject.lift s i)) =
-        (fun i => match i with | 0 => 0 | j+1 => constructors (s j)) := by
-      funext i
-      cases i with
-      | zero => rfl
-      | succ i => exact constructors_rename _ _
-    rw [env]
-    exact Nat.add_right_comm _ _ _
-
-private theorem constructors_inst (b u : Term) :
-    constructors (Subject.inst b u) =
-      constructors b + constructors u * occurrences 0 b := by
-  rw [Subject.inst, constructors_subst]
-  have env : (fun i => constructors (Subject.one u i)) =
-      fun j => if 0 = j then constructors u else 0 := by
-    funext i
-    cases i <;> rfl
-  rw [env, RelevantSupport.weight_at]
-
-private theorem linear_step_size
-    (e : LinearExpansion.LinearStep m n) :
-    constructors n + 2 = constructors m := by
-  induction e with
-  | beta b v once =>
-    simp only [constructors_inst, once, Nat.mul_one, constructors]
-    omega
-  | lam inner ih =>
-    simp only [constructors]
-    omega
-  | left inner ih =>
-    simp only [constructors]
-    omega
-  | right inner ih =>
-    simp only [constructors]
-    omega
-
-private theorem subject_step_of_linear {m n : Term} :
-    LinearExpansion.LinearStep m n → Subject.Step m n
-  | .beta b v _ => .beta b v
-  | .lam h => .lam (subject_step_of_linear h)
-  | .left h => .left (subject_step_of_linear h)
-  | .right h => .right (subject_step_of_linear h)
 
 private theorem omega_step (h : Omega.HasType d g m a)
     (wf : ∀ t ∈ g, Omega.HasKind d t .star)
@@ -140,34 +99,27 @@ private theorem omega_step (h : Omega.HasType d g m a)
 
 /-! ## Once-used exclusion
 
-`reverse` is intentionally an argument.  The theorem is therefore usable on
-the base checkout and can be instantiated directly with
-`PolymorphicExpansion.reverse_step` after #68 is merged.  Notice that the
-source kind and term contexts are not changed: the only weakening obligation
-is the well-formed-context premise needed by the reverse derivation.
+The source kind and term contexts are not changed: the only weakening
+obligation is the well-formed-context premise needed by the reverse
+derivation from #68.
 -/
 
-def ReverseLinear : Prop :=
-  ∀ {m n d g t}, LinearExpansion.LinearStep m n →
-    F1.HasType d g n t → SubjectPreservation.WellFormed d g →
-      F1.HasType d g m t
-
 theorem minimal_bad_avoids_once
-    (reverse : ReverseLinear) {m : Term} (minimal : MinimalBad m) :
+    {m : Term} (minimal : MinimalBad m) :
     ∀ {n}, ¬ LinearExpansion.LinearStep m n := by
   intro n step
   rcases minimal.1.1 with ⟨d, g, a, source_wf, source⟩
   have reduced_source : Omega.HasType d g n a :=
-    omega_step source source_wf (subject_step_of_linear step)
+    omega_step source source_wf (LinearExpansion.subject_step_of_linear step)
   have reduced_bad : Bad n := by
     refine ⟨⟨d, g, a, source_wf, reduced_source⟩, ?_⟩
     intro reduced_first
     rcases reduced_first with ⟨d', g', t, first_ctx, wf, typed⟩
-    have restored := reverse step typed wf
+    have restored := PolymorphicExpansion.reverse_step step typed wf
     exact minimal.1.2 ⟨d', g', t, first_ctx, wf, restored⟩
   have le := minimal.2 n reduced_bad
   have decrease : constructors n < constructors m := by
-    have exact_size := linear_step_size step
+    have exact_size := SingleUseReduction.size_step step
     omega
   omega
 
@@ -291,14 +243,147 @@ private theorem erasing_operand_closed {v m n : Term}
 
 def ClosedFirst (v : Term) : Prop := ∃ a, F1.HasType [] [] v a
 
+private theorem rename_bounded (m : Term) (depth : Nat)
+    (scope : freeWidth m ≤ depth) (r : Nat → Nat)
+    (fixed : ∀ i, i < depth → r i = i) :
+    Subject.rename r m = m := by
+  induction m generalizing depth r with
+  | var i =>
+    have hi : i < depth := by
+      change i + 1 ≤ depth at scope
+      omega
+    simp [Subject.rename, fixed i hi]
+  | app f u ihf ihu =>
+    have parts := Nat.max_le.mp scope
+    simp [Subject.rename, ihf depth parts.1 r fixed, ihu depth parts.2 r fixed]
+  | lam b ih =>
+    apply congrArg Term.lam
+    apply ih (depth := depth + 1) (r := upRen r)
+    · simp only [freeWidth] at scope
+      omega
+    · intro i hi
+      cases i with
+      | zero => rfl
+      | succ i =>
+        simp only [upRen]
+        simpa using congrArg Nat.succ (fixed i (by omega))
+
+private theorem rename_closed (m : Term) (scope : freeWidth m = 0) :
+    Subject.rename Nat.succ m = m := by
+  apply rename_bounded m 0 (by simpa using scope) Nat.succ
+  intro i hi
+  omega
+
+private theorem weaken_closed_context {d : List Kind} {v : Term} {a : Ty}
+    (h : F1.HasType d [] v a) (closed : freeWidth v = 0) :
+    ∀ g, F1.HasType d g v a := by
+  intro g
+  induction g with
+  | nil => exact h
+  | cons q g ih =>
+    have weakened := SubjectPreservation.typing_weaken_head ih q
+    simpa [rename_closed v closed] using weakened
+
+private theorem closed_typing_in_context {v : Term}
+    (closedFirst : ClosedFirst v) (closed : freeWidth v = 0)
+    (d : List Kind) (g : List Ty) : ∃ a, F1.HasType d g v a := by
+  obtain ⟨a, h⟩ := closedFirst
+  have lifted : F1.HasType d [] v (a.subst (fun _ => .var 0)) :=
+    F1Abstraction.type_subst h (e := d) (s := fun _ => .var 0)
+      (by intro i k look; cases look)
+  exact ⟨_, weaken_closed_context lifted closed g⟩
+
 def ErasingExpansion : Prop :=
   ∀ {v m n d g t}, ErasingStep v m n → ClosedFirst v →
     F1.HasType d g n t → SubjectPreservation.WellFormed d g →
       F1.HasType d g m t
 
+private theorem erase_beta_root {b v d g t : _}
+    (unused : occurrences 0 b = 0) (closed : freeWidth v = 0)
+    (closedFirst : ClosedFirst v)
+    (h : F1.HasType d g (Subject.inst b v) t)
+    (_wf : SubjectPreservation.WellFormed d g) :
+    F1.HasType d g (.app (.lam b) v) t := by
+  obtain ⟨p, hv⟩ := closed_typing_in_context closedFirst closed d g
+  have hsub : F1.HasType d g
+      (Subject.subst (LinearExpansion.eraseSub 0 v) b) t := by
+    simpa [Subject.inst, LinearExpansion.eraseSub_zero] using h
+  have body : F1.HasType d (LinearExpansion.insertAt 0 p g) b t :=
+    PolymorphicExpansion.unused hsub unused p
+  have body' : F1.HasType d (p :: g) b t := by
+    simpa [LinearExpansion.insertAt] using body
+  exact .app (.lam (F1.Boundary.typing_is_proper hv) body') hv
+
+private theorem erase_well_cons (hk : F1.HasKind d t .star)
+    (wf : SubjectPreservation.WellFormed d g) :
+    SubjectPreservation.WellFormed d (t :: g) := by
+  intro u hu
+  rcases List.mem_cons.mp hu with rfl | hu
+  · exact hk
+  · exact wf _ hu
+
+private theorem erase_well_shift (wf : SubjectPreservation.WellFormed d g)
+    (q : Kind) : SubjectPreservation.WellFormed (q :: d)
+      (g.map (Ty.rename Nat.succ)) := by
+  intro u hu
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hu
+  exact F1.Boundary.kind_rename (wf _ ha)
+    (fun {_ _} look => by simpa using look)
+
+private def EraseRestores (original reduct : Term) : Prop :=
+  ∀ {d g t}, SubjectPreservation.WellFormed d g →
+    F1.HasType d g reduct t → F1.HasType d g original t
+
+private def EraseSameChildren : Term → Term → Prop
+  | .var i, .var j => i = j
+  | .lam a, .lam b => EraseRestores a b
+  | .app f u, .app g v => EraseRestores f g ∧ EraseRestores u v
+  | _, _ => False
+
+private theorem erase_rebuild (h : F1.HasType d g n t) :
+    ∀ m, EraseSameChildren m n → SubjectPreservation.WellFormed d g →
+      F1.HasType d g m t := by
+  induction h with
+  | var look hk =>
+    intro m rel wf
+    cases m with
+    | var i => cases rel; exact .var look hk
+    | lam | app => exact False.elim rel
+  | lam hk body _ =>
+    intro m rel wf
+    cases m with
+    | lam b => exact .lam hk (rel (erase_well_cons hk wf) body)
+    | var | app => exact False.elim rel
+  | app hf hu _ _ =>
+    intro m rel wf
+    cases m with
+    | app f u => exact .app (rel.1 wf hf) (rel.2 wf hu)
+    | var | lam => exact False.elim rel
+  | gen h ih => exact fun m rel wf => .gen (ih m rel (erase_well_shift wf _))
+  | inst h hk ih => exact fun m rel wf => .inst (ih m rel wf) hk
+  | conv h cv hk ih => exact fun m rel wf => .conv (ih m rel wf) cv hk
+
+private theorem erase_restores_step {v m n : Term}
+    (closedFirst : ClosedFirst v) (e : ErasingStep v m n) :
+    EraseRestores m n := by
+  induction e with
+  | beta b unused closed =>
+    exact fun wf h => erase_beta_root unused closed closedFirst h wf
+  | lam inner ih => exact fun wf h => erase_rebuild h _ ih wf
+  | left inner ih =>
+    exact fun wf h => erase_rebuild h _ ⟨ih, fun _ h => h⟩ wf
+  | right inner ih =>
+    exact fun wf h => erase_rebuild h _ ⟨fun _ h => h, ih⟩ wf
+
+/-- Closed erasing beta steps also reverse at every impredicative F₁ type.
+The operand is typed independently in the empty context, then weakened to
+the exact ambient context; the result type and all declarations are kept. -/
+theorem erasing_expansion : ErasingExpansion := by
+  intro v m n d g t e closedFirst h wf
+  exact erase_restores_step closedFirst e wf h
+
 theorem minimal_bad_avoids_closed_erasure
-    {m : Term} (expand : ErasingExpansion)
-    (minimal : MinimalBad m) :
+    {m : Term} (minimal : MinimalBad m) :
     ∀ {v n}, ¬ ErasingStep v m n := by
   intro v n step
   rcases minimal.1.1 with ⟨d, g, a, source_wf, source⟩
@@ -318,11 +403,30 @@ theorem minimal_bad_avoids_closed_erasure
     refine ⟨⟨d, g, a, source_wf, reduced_source⟩, ?_⟩
     intro reduced_first
     rcases reduced_first with ⟨d', g', t, first_ctx, wf, typed⟩
-    have restored := expand step operand_closed_first typed wf
+    have restored := erasing_expansion step operand_closed_first typed wf
     exact minimal.1.2 ⟨d', g', t, first_ctx, wf, restored⟩
   have le := minimal.2 n reduced_bad
   have strict := erasing_step_size step
   omega
+
+/-! The promised global form for a least counterexample. -/
+theorem minimal_bad_avoids_both {m : Term} (minimal : MinimalBad m) :
+    (∀ n, ¬ LinearExpansion.LinearStep m n) ∧
+      (∀ v n, ¬ ErasingStep v m n) := by
+  constructor
+  · intro n
+    exact minimal_bad_avoids_once minimal
+  · intro v n
+    exact minimal_bad_avoids_closed_erasure minimal
+
+theorem exists_minimal_bad_avoiding_both
+    (h : ¬ (∀ m, Omega.Typable m → F1.Typable m)) :
+    ∃ m, MinimalBad m ∧
+      (∀ n, ¬ LinearExpansion.LinearStep m n) ∧
+      (∀ v n, ¬ ErasingStep v m n) := by
+  obtain ⟨m, minimal⟩ := exists_minimal_bad_of_not_collapse h
+  exact ⟨m, minimal, (minimal_bad_avoids_both minimal).1,
+    (minimal_bad_avoids_both minimal).2⟩
 
 /-! ## Inhabited controls and the nonclosed boundary -/
 
@@ -331,6 +435,9 @@ theorem identity_first : F1.Typable Term.identity := by
 
 theorem identity_closed_first : ClosedFirst Term.identity :=
   ⟨_, F1.polymorphicIdentity⟩
+
+private abbrev identityTy : Ty :=
+  .all .star (.arr (.var 0) (.var 0))
 
 theorem once_control :
     LinearExpansion.LinearStep
@@ -341,13 +448,27 @@ theorem once_control :
 theorem once_control_size :
     constructors (Subject.inst (.var 0) Term.identity) + 2 =
       constructors (.app (.lam (.var 0)) Term.identity) :=
-  linear_step_size once_control
+  SingleUseReduction.size_step once_control
 
 theorem closed_erasure_control :
     ErasingStep Term.identity
       (.app (.lam (.var 1)) Term.identity)
       (Subject.inst (.var 1) Term.identity) :=
   .beta _ rfl rfl
+
+theorem closed_erasure_typing_control :
+    F1.HasType [] [identityTy]
+      (.app (.lam (.var 1)) Term.identity) identityTy := by
+  have ik : F1.HasKind [] identityTy .star :=
+    F1.Boundary.typing_is_proper F1.polymorphicIdentity
+  have reduct : F1.HasType [] [identityTy] (.var 0) identityTy :=
+    .var rfl ik
+  have wf : SubjectPreservation.WellFormed [] [identityTy] := by
+    intro t ht
+    have eq : t = identityTy := List.mem_singleton.mp ht
+    exact eq ▸ ik
+  simpa [Subject.inst, Subject.subst, Subject.one] using
+    (erasing_expansion closed_erasure_control identity_closed_first reduct wf)
 
 theorem open_operand_not_closed : freeWidth (.var 0) = 1 := rfl
 
