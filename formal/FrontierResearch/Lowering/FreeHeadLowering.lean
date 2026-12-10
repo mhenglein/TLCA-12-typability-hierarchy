@@ -159,6 +159,35 @@ theorem typable (tr : Trace d g m a) (ok : admissible 0 tr = true) : F1.Typable 
   obtain ⟨_,_,rfl⟩ := List.mem_map.mp ht
   exact bottom_kind d
 
+private theorem bottom_env (d : List Kind) (g : List Ty) :
+    LocalTrace.Env d (context 0 g) (context 0 g) := by
+  have same : LocalProjection.project (bottom_kind d) = bottom := by
+    rw [LocalClasses.project_first (show F1.HasKind d bottom .star from .all (.var rfl))]
+    exact key_of_normal _ (.all .var) .refl
+  induction g with
+  | nil => exact .nil
+  | cons a g ih =>
+    have step := LocalTrace.Env.cons (bottom_kind d) ih
+    rwa [same] at step
+
+private theorem first_context_cut (ctx : F1.FirstContext d) : d.map LocalProjection.cut = d := by
+  induction d with
+  | nil => rfl
+  | cons k d ih =>
+    letI : F1.FirstKind k := ctx.1
+    simp only [List.map_cons, LocalClasses.cut_first, ih ctx.2]
+
+/-- When the original result is already well-kinded in a first-order kind
+context, the same result type is recovered in F₁. Free declarations may change. -/
+theorem exact_result (tr : Trace d g m a) (ok : admissible 0 tr = true)
+    (ctx : F1.FirstContext d) (ka : F1.HasKind d a .star) :
+    F1.HasType d (context 0 g) m a := by
+  obtain ⟨v,good⟩ := replay tr ok
+  have low := LocalTrace.lower v (LocalClasses.covered_accepts v (firstOnly_covered v good))
+    (bottom_env d g)
+  rw [first_context_cut ctx, LocalClasses.project_first ka] at low
+  exact .conv low (ConversionReflection.key_in_f1 ka).sym ka
+
 private abbrev U := Rigid.unitTy
 private abbrev asym := Ty.arr U (.arr U U)
 private abbrev input := AnchoredConsumer.inputTy
@@ -194,7 +223,9 @@ theorem computed_control :
     admissible 0 exampleTrace = true ∧ IdentitySchemes.accepts (asym_kind []) = false ∧
     admissible 0 (.lam (declared_kind []) exampleTrace) = false ∧
     (∃ tr : Trace [] [bottom] (.lam call) (.arr U asym), firstOnly tr = true) ∧
-    F1.Typable (.lam call) :=
-  ⟨rfl,rfl,rfl,IdentitySchemes.rejects_asymmetric _,rfl,replay exampleTrace rfl,typable exampleTrace rfl⟩
+    F1.HasType [] [bottom] (.lam call) (.arr U asym) ∧ F1.Typable (.lam call) := by
+  have uk : F1.HasKind [] U .star := .all (.arr (.var rfl) (.var rfl))
+  exact ⟨rfl,rfl,rfl,IdentitySchemes.rejects_asymmetric _,rfl,replay exampleTrace rfl,
+    exact_result exampleTrace rfl trivial (.arr uk (.arr uk (.arr uk uk))),typable exampleTrace rfl⟩
 
 end FrontierResearch.Lowering.FreeHeadLowering
