@@ -1,6 +1,6 @@
 import FrontierResearch.Lowering.ConstructorExamples
 import FrontierResearch.Lowering.ConstructorInterpolation
-import FrontierResearch.Lowering.UnaryInterface
+import FrontierResearch.Lowering.ConstructorInput
 
 /-! Separate fits for a function's input and output do not imply that its
 raw application has the claimed Fω type. -/
@@ -32,5 +32,24 @@ theorem two_fits_do_not_compose :
     cases tail
     have same := ConstructorInterpolation.mixed_heads_identity kg u v
     exact NormalInversion.arrow_not_all ((ConstructorInterpolation.identity_at (T := W) same).sym.trans w)
+
+
+/-- The proposed opposite-order pair cannot be the declared operand of this
+operator in a typing of E. Both the operator and that operand have closed
+first-order inhabitants. -/
+theorem swapped_call_impossible :
+    F1.HasType [] [] (.lam Term.identity) (UnaryInterface.operator U V U) ∧
+      F1.HasType [] [] (.lam Term.identity) (.arr V U) ∧
+      ¬ HasType [] [] (F1.Q010.numeral 1) (UnaryInterface.requested U V U V U) := by
+  have kg : F1.HasKind [Rigid.unary] (.var 0) Rigid.unary := .var rfl
+  have ku := ConstructorInterpolation.U_first_kind
+  have kv := ConstructorInterpolation.V_first_kind
+  have arg := F1.HasKind.arr (.app kg (Shared.closed_kind ku)) (.app kg (Shared.closed_kind kv))
+  have fn : F1.HasType [] [] (.lam Term.identity) (UnaryInterface.operator U V U) :=
+    .gen (.lam arg (.gen (.lam (.var rfl) (.var rfl (.var rfl)))))
+  refine ⟨fn,ConstructorInterpolation.inhabited_controls.2,fun h => ?_⟩
+  exact ConstructorInterpolation.no_closed_swap ((ConstructorInput.unary_iff
+    ConstructorInterpolation.U_kind ConstructorInterpolation.V_kind ConstructorInterpolation.U_kind
+    ConstructorInterpolation.V_kind ConstructorInterpolation.U_kind).mp h)
 
 end FrontierResearch.Lowering.ConstructorBoundary

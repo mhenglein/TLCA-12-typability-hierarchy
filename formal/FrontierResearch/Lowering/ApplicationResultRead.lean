@@ -100,4 +100,25 @@ theorem at_any_result (kt : HasKind d t .star) :
     have opened := (at_nonuniversal noAll).mpr h
     exact .conv (IdentityDomain.generalize_prefix_omega opened) eq.sym kt
 
+
+private theorem View.inputs (h : View f x d g t) :
+    ∃ a b, HasType d g f (.arr a b) ∧ HasType d g x a := by
+  induction h with
+  | core op arg _ => exact ⟨_,_,op,arg⟩
+  | @all q d g _ _ ih =>
+    obtain ⟨a,b,op,arg⟩ := ih
+    have ku : F1.HasKind [] Rigid.unitTy .star := .all (.arr (.var rfl) (.var rfl))
+    have fill := LookupHeads.constantAt_kind (d := d) q ku
+    have op' := PointwiseSource.substitute_types op (single_valid fill)
+    have arg' := PointwiseSource.substitute_types arg (single_valid fill)
+    rw [reopen] at op' arg'
+    exact ⟨_,_,op',arg'⟩
+
+/-- Ignoring the result operations, the two children always meet in the
+original contexts, even when the final result has a universal at its head. -/
+theorem operands (h : HasType d g (.app f x) t) :
+    ∃ a b, HasType d g f (.arr a b) ∧ HasType d g x a := by
+  obtain ⟨_,view,_⟩ := split (ApplicationInversion.application_iff.mp h)
+  exact view.inputs
+
 end FrontierResearch.Lowering.ApplicationResultRead
