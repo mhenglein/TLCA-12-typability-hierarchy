@@ -93,4 +93,38 @@ theorem buried_binder :
   rw [eq]
   exact ⟨rfl,rfl,.lam kscheme (.var rfl kscheme)⟩
 
+private theorem normalScheme : BetaNormal scheme :=
+  .all (.app .var (.abs .var) (by intro _ _ eq; cases eq))
+
+/-- The same high scheme at a free variable crosses the boundary for fixed
+declarations. Changing free declarations, as in C074, can still succeed. -/
+theorem rejected_fixed_call :
+    let arg : HasKind [] (.abs Rigid.unary U) Rigid.high :=
+      .abs (F1.Embedding.hasKind_embed (Shared.closed_kind ku))
+    let site := Trace.inst (Trace.var (g := [scheme]) (i := 0) rfl kscheme) arg
+    prefixOK kscheme = false ∧ PrefixLowering.admissible site = false ∧
+      FreeHeadLowering.admissible 0 site = true := by
+  have same := key_of_normal kscheme normalScheme .refl
+  have bad : prefixOK kscheme = false := by unfold prefixOK; rw [same]; rfl
+  refine ⟨bad,?_,rfl⟩
+  change ((true && (false || prefixOK kscheme || false)) || _) = false
+  rw [bad]
+  -- The remaining source-variable test reads the identical declaration.
+  change prefixOK kscheme = false
+  exact bad
+
+/-- An outer constructor redex can hide a high universal. The test must run
+on the normal form, even when the written type starts with an application. -/
+theorem normalization_matters :
+    let wrapped := Ty.app (.abs .star scheme) U
+    let kd : HasKind [] wrapped .star := .app (.abs (.all (.app (.var rfl) (.abs (.var rfl)))))
+      (F1.Embedding.hasKind_embed ku)
+    lowPrefix wrapped = true ∧ prefixOK kd = false := by
+  dsimp only
+  constructor
+  · rfl
+  · unfold prefixOK
+    rw [key_of_normal _ normalScheme (show Conv (.app (.abs .star scheme) U) scheme from .beta)]
+    rfl
+
 end FrontierResearch.Lowering.PrefixExamples
