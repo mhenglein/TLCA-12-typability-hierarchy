@@ -20,4 +20,6 @@ A second clean-archive client at [a8dd172](https://github.com/mhenglein/TLCA-12-
 
 The integrator repeated both external clients after [4530bf7](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/4530bf7b1f7dad5fbec83295c5e28cd3c7dc070b) changed the kind test to a Boolean case split. All 85 additions now depend on at most `propext` and `Quot.sound`, as read back from the Lean kernel. The 1,161 preceding audit entries are unchanged.
 
+A clean reproduction of [9bfb302](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/9bfb302a4d1e42e9ed3a5015aea7f01961e80a3f) passed all 36 infrastructure tests and replayed 1,246 declarations in the Lean 4.33.1 kernel. The experiment registry had no entries. The mathematical evidence here is the proof replay and the explicit examples.
+
 The public declarations and examples are listed individually in the [kernel audit](../formal/audit.json). The repository reproduction command is `python3.12 scripts/reproduce.py --formal --output /tmp/tlca12-receipt` from a clean checkout. [Reproduction guide](../docs/reproduction.md)
