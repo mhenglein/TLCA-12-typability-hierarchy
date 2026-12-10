@@ -38,7 +38,8 @@ theorem Pattern.sub (p : Pattern) (a : Ty) (s : Nat → Ty) :
   | hole => rfl
   | arr _ _ ia ib => simp only [Pattern.fill, Ty.subst, ia, ib]
 
-private theorem scoped_sub (h : HasKind d t k) {r s : Nat → Ty}
+/-- Substitutions that agree on the kind context agree throughout a well-kinded type. -/
+theorem scoped_sub (h : HasKind d t k) {r s : Nat → Ty}
     (agree : ∀ i q, d[i]? = some q → r i = s i) : t.subst r = t.subst s := by
   have lift {d : List Kind} {q : Kind} {r s : Nat → Ty} (h : ∀ i k, d[i]? = some k → r i = s i) :
       ∀ i k, (q :: d)[i]? = some k → liftSub r i = liftSub s i := by

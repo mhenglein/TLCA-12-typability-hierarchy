@@ -47,11 +47,11 @@ theorem high_identity (hv : HasKind [] v k) : HasType [] [] Term.identity (highS
 
 /-- Every chosen template is an actual Fω lookup at the same source declaration. -/
 theorem high_request [F1.FirstKind k] (hv : F1.HasKind [] v k)
-    (hb : F1.HasKind [k] b .star) : HasType [] [highSource k v] (.var 0) (requestType k b v) := by
-  have kh := LocalKinding.proper (high_identity (F1.Embedding.hasKind_embed hv))
+    (hb : F1.HasKind (k :: d) b .star) : HasType d [highSource k v] (.var 0) (requestType k b v) := by
+  have kh := ProducersSyntax.omega_closed (d := d) (LocalKinding.proper (high_identity (F1.Embedding.hasKind_embed hv)))
   have op := HasKind.abs (F1.Embedding.hasKind_embed hb)
   have src := HasType.inst (HasType.var (i := 0) (g := [highSource k v]) rfl kh) op
-  apply HasType.conv src _ (F1.Embedding.hasKind_embed (request_kind hb hv))
+  apply HasType.conv src _ (F1.Embedding.hasKind_embed (request_kind hb (Shared.closed_kind hv)))
   change Conv (.arr (.all k (.app ((Ty.abs k b).rename Nat.succ) (.var 0)))
     (.app (.abs k b) (v.subst (oneSub (.abs k b))))) (requestType k b v)
   rw [Shared.closed_sub hv]
