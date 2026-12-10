@@ -86,7 +86,8 @@ theorem common_identity (ctx : F1.FirstContext d) (wf : SubjectPreservation.Well
   common_projection ctx wf ka uses (ordinary_identity ka value src
     (fun x hx => F1.Embedding.hasKind_embed (wf x hx)))
 
-private theorem applyUse (h : LookupNormalForm.NormalUse d a t)
+/-- Replay a normalized unrestricted variable lookup at any term of its declaration. -/
+theorem applyUse (h : LookupNormalForm.NormalUse d a t)
     (supplier : HasType d g m a) : HasType d g m t := by
   induction h generalizing g with
   | elim e =>

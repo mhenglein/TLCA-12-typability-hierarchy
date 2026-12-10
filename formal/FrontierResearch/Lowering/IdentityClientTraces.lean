@@ -1,0 +1,99 @@
+import FrontierResearch.Lowering.BinderMaps
+import FrontierResearch.Lowering.QuantifiedClients
+
+/-! Read the requests to one shared variable from an actual Fω proof.
+Its position moves under term binders; its closed declaration stays fixed
+under type binders. Every other step can be replayed in F₁. -/
+namespace FrontierResearch.Lowering.IdentityClientTraces
+
+open Problem5 Problem5.Omega OmegaTrace OpenObservations
+
+/-- A marked variable may take an unrestricted lookup path to a proper
+first-order endpoint. The other six rules record their first-order premises.
+The list records one closed request per use, including repeats. -/
+inductive Covered : {d : List Kind} → {g : List Ty} → {m : Term} → {t : Ty} →
+    Nat → Trace d g m t → List Ty → Prop where
+  | use (v : Trace d g (.var i) t) (kt : F1.HasKind d t .star) :
+      Covered i v [quantify d t]
+  | var (look : g[l]? = some t) (hk : HasKind d t .star)
+      (other : l ≠ i) (kt : F1.HasKind d t .star) : Covered i (.var look hk) []
+  | lam (hk : HasKind d a .star) (kt : F1.HasKind d a .star) {v : Trace d (a :: g) m b} :
+      Covered (i+1) v requests → Covered i (.lam hk v) requests
+  | app {f : Trace d g m (.arr a b)} {u : Trace d g n a} :
+      Covered i f left → Covered i u right → Covered i (.app f u) (left ++ right)
+  | gen [F1.FirstKind k] {g : List Ty} {v : Trace (k :: d) (g.map (Ty.rename Nat.succ)) m b} :
+      Covered i v requests → Covered i (.gen v) requests
+  | inst {v : Trace d g m (.all k b)} (hk : HasKind d a k) (kt : F1.HasKind d a k) :
+      Covered i v requests → Covered i (.inst v hk) requests
+  | conv {v : Trace d g m a} (cv : Conv a b) (hk : HasKind d b .star)
+      (kt : F1.HasKind d b .star) : Covered i v requests → Covered i (.conv v cv hk) requests
+
+private theorem slot_under {g : List Ty} {i : Nat} (ka : HasKind [] a .star) (slot : g[i]? = some a) :
+    (g.map (Ty.rename Nat.succ))[i]? = some a := by
+  have h := Finite.map_getElem? (Ty.rename Nat.succ) slot
+  rwa [← ConversionNormal.substVarRename, Shared.closed_omega_sub ka] at h
+
+/-- Each recorded request really comes from the original shared declaration.
+Closing its local kind context preserves the unrestricted lookup. -/
+theorem demands {v : Trace d g m t} (cover : Covered i v requests)
+    (ka : HasKind [] a .star) (ctx : F1.FirstContext d) (slot : g[i]? = some a) :
+    ∀ r ∈ requests, F1.HasKind [] r .star ∧ HasType [] [a] (.var 0) r := by
+  induction cover with
+  | use tr kt =>
+    intro r hr
+    obtain rfl := List.mem_singleton.mp hr
+    have lookup := SharedLookup.applyUse (LookupNormalForm.of_hasType tr.typing rfl slot)
+      (HasType.var (i := 0) (g := [a]) rfl (ProducersSyntax.omega_closed ka))
+    exact ⟨BinderMaps.quant_kind ctx (by simpa using kt), close_over ka lookup⟩
+  | var => simp
+  | lam _ _ _ ih => exact ih ctx slot
+  | app _ _ l r =>
+    intro x mem
+    exact (List.mem_append.mp mem).elim (l ctx slot x) (r ctx slot x)
+  | gen _ ih => exact ih ⟨inferInstance,ctx⟩ (slot_under ka slot)
+  | inst _ _ _ ih => exact ih ctx slot
+  | conv _ _ _ _ ih => exact ih ctx slot
+
+private abbrev KeepOthers (i : Nat) (g e : List Ty) :=
+  ∀ {j t}, j ≠ i → g[j]? = some t → e[j]? = some t
+
+private theorem keep_cons (others : KeepOthers i g e) : KeepOthers (i+1) (a :: g) (a :: e) := by
+  intro j t ne h
+  cases j with
+  | zero => exact h
+  | succ j => exact others (fun eq => ne (congrArg Nat.succ eq)) h
+
+private theorem keep_map (others : KeepOthers i g e) (f : Ty → Ty) :
+    KeepOthers i (g.map f) (e.map f) := by
+  intro j t ne h
+  rw [List.getElem?_map] at h
+  obtain ⟨b,hb,rfl⟩ := Option.map_eq_some_iff.mp h
+  exact Finite.map_getElem? f (others ne hb)
+
+/-- Replay the original proof at its exact result with one new declaration
+at the marked index. All ordinary slots stay available under both binders. -/
+theorem replay {v : Trace d g m t} (cover : Covered i v requests)
+    (kp : F1.HasKind [] p .star) (ctx : F1.FirstContext d) (slot : e[i]? = some p)
+    (others : ∀ {j b}, j ≠ i → g[j]? = some b → e[j]? = some b)
+    (calls : ∀ r ∈ requests, F1.HasType [] [p] (.var 0) r) : F1.HasType d e m t := by
+  induction cover generalizing e with
+  | use tr kt =>
+    have openCall := QuantifiedClients.open_at (F1.Embedding.hasKind_embed kp)
+      (F1.Embedding.hasType_embed (calls _ (List.mem_cons_self ..)))
+    have source := SharedLookup.applyUse (LookupNormalForm.of_hasType openCall rfl rfl)
+      (HasType.var slot (ProducersSyntax.omega_closed (F1.Embedding.hasKind_embed kp)))
+    exact (ExactLookup.variable_iff ctx slot (Shared.closed_kind kp) kt).mp source
+  | var look _ ne kt => exact .var (others ne look) kt
+  | lam _ kt _ ih => exact .lam kt (ih ctx slot (keep_cons others) calls)
+  | app _ _ left right =>
+    exact .app (left ctx slot others (fun r h => calls r (List.mem_append_left _ h)))
+      (right ctx slot others (fun r h => calls r (List.mem_append_right _ h)))
+  | gen _ ih =>
+    exact .gen (ih ⟨inferInstance,ctx⟩ (slot_under (F1.Embedding.hasKind_embed kp) slot)
+      (keep_map others _) calls)
+  | inst _ kt _ ih => exact .inst (ih ctx slot others calls) kt
+  | conv cv _ kt _ ih =>
+    have before := ih ctx slot others calls
+    exact .conv before (ConversionReflection.reflect_conv (F1.Boundary.typing_is_proper before) kt cv) kt
+
+end FrontierResearch.Lowering.IdentityClientTraces
