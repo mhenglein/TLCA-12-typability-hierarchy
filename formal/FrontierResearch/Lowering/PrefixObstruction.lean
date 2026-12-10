@@ -184,6 +184,29 @@ theorem variable_prefix_obstruction {d : List Kind} {g : List Ty} {i : Nat}
   refine ⟨t, target, noUniversal, ?_⟩
   exact no_firstOnly_of_bad slot (bad_of_prefix ka hbad) noUniversal
 
+/-- Uniform exact replay from one fixed declaration is equivalent to the
+normalized leading-prefix test.  The positive direction is the master replay
+theorem; the negative direction uses one exposed target and the `Bad`
+invariant above. -/
+theorem uniform_iff {d : List Kind} {g : List Ty} {i : Nat}
+    {A : Ty} (slot : g[i]? = some A) (ka : HasKind d A .star) :
+    ExactLookup.prefixOK ka = true ↔
+      ∀ t, HasType d g (.var i) t →
+        ∃ tr : Trace d g (.var i) t, firstOnly tr = true := by
+  constructor
+  · intro ok t source
+    exact ExactLookup.variable_prefix_replay source slot ka ok
+  · intro all
+    cases h : ExactLookup.prefixOK ka with
+    | true => rfl
+    | false =>
+        have bad : ExactLookup.prefixOK ka ≠ true := by simp [h]
+        have source : HasType d g (.var i) A := .var slot ka
+        obtain ⟨t, target, noUniversal, noFirst⟩ :=
+          variable_prefix_obstruction source slot ka bad
+        obtain ⟨tr, good⟩ := all t target
+        exact (noFirst tr good).elim
+
 /-! ## A concrete fixed-declaration control -/
 
 private abbrev U : Ty := Rigid.unitTy
