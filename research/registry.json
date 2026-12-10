@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "C097 handles a genuine application with two distinct closed monomorphic inputs to one H. Try to preserve a source-only application equality in Q089; the 1993 predicate still needs the printed text.",
+      "next_step": "Compare Q004 with the original 1993 predicate; determine what unary rigidity implies for closed monomorphic order-two inputs. The order-two collision control contains a universal.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -3874,7 +3874,7 @@
       "status": "open",
       "path": "research/questions/Q093.md",
       "owner": "",
-      "next_step": "Require a nonconstant observation and start from two real requests to one source with separately quantified operands.",
+      "next_step": "Study two distinct operand probes and unequal output endpoints in Q095. The repeated-probe operand is settled by C106.",
       "depends_on": [
         "C098",
         "C099",
@@ -3882,7 +3882,8 @@
         "C101",
         "C102",
         "C103",
-        "C104"
+        "C104",
+        "C106"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/ApplicationResultRead.lean",
@@ -3903,6 +3904,81 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/ConstantConstructorJoin.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "C105",
+      "title": "Every nonconstant unary constructor is injective on proper types",
+      "status": "established",
+      "path": "research/claims/C105.md",
+      "owner": "",
+      "next_step": "Use injectivity to constrain independently quantified operands in Q093 and compare unary contexts in Q095.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UnaryRigidity.lean",
+        "formal/FrontierResearch/Lowering/LocalSubstitution.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "Q094",
+      "title": "Is every nonconstant unary constructor injective on proper type inputs?",
+      "status": "resolved",
+      "path": "research/questions/Q094.md",
+      "owner": "",
+      "next_step": "C105 settles the unary question in arbitrary ambient contexts. The all-monomorphic order-two test in Q004 remains open.",
+      "depends_on": [
+        "C105"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UnaryRigidity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-constructor.md"
+      ]
+    },
+    {
+      "id": "Q095",
+      "title": "Do two pairs of agreeing unary observations force a factor between the probes?",
+      "status": "open",
+      "path": "research/questions/Q095.md",
+      "owner": "",
+      "next_step": "Test factorization of two distinct pairs on normal arrow trees and track scopes when descending under binders.",
+      "depends_on": [
+        "C105",
+        "C104",
+        "C106"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UnaryRigidity.lean",
+        "formal/FrontierResearch/Lowering/RepeatedOperand.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C106",
+      "title": "An independently quantified operand with equal endpoints has an exact two-case criterion",
+      "status": "established",
+      "path": "research/claims/C106.md",
+      "owner": "",
+      "next_step": "Allow distinct probes in the operand and test the factorization in Q095.",
+      "depends_on": [
+        "C075",
+        "C100",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/RepeatedOperand.lean",
+        "formal/FrontierResearch/Lowering/RepeatedOperandSupplier.lean",
+        "formal/FrontierResearch/Lowering/RepeatedOperandCriterion.lean"
       ],
       "reviews": [
         "reviews/2026-12-10-constructor.md"

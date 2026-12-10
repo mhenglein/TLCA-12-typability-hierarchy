@@ -436,6 +436,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Track unequal output endpoints in Q093, where the constant constructor may no longer suffice.
 
+- [C105: Every nonconstant unary constructor is injective on proper types](../research/claims/C105.md) (established)
+  - Owner: unassigned
+  - Next: Use injectivity to constrain independently quantified operands in Q093 and compare unary contexts in Q095.
+
+- [C106: An independently quantified operand with equal endpoints has an exact two-case criterion](../research/claims/C106.md) (established)
+  - Owner: unassigned
+  - Next: Allow distinct probes in the operand and test the factorization in Q095.
+
 ## Experiments
 
 No records yet.
@@ -452,7 +460,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: C097 handles a genuine application with two distinct closed monomorphic inputs to one H. Try to preserve a source-only application equality in Q089; the 1993 predicate still needs the printed text.
+  - Next: Compare Q004 with the original 1993 predicate; determine what unary rigidity implies for closed monomorphic order-two inputs. The order-two collision control contains a universal.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -808,4 +816,12 @@ No records yet.
 
 - [Q093: Can two independently quantified operands meet at one type before picking a caller?](../research/questions/Q093.md) (open)
   - Owner: unassigned
-  - Next: Require a nonconstant observation and start from two real requests to one source with separately quantified operands.
+  - Next: Study two distinct operand probes and unequal output endpoints in Q095. The repeated-probe operand is settled by C106.
+
+- [Q094: Is every nonconstant unary constructor injective on proper type inputs?](../research/questions/Q094.md) (resolved)
+  - Owner: unassigned
+  - Next: C105 settles the unary question in arbitrary ambient contexts. The all-monomorphic order-two test in Q004 remains open.
+
+- [Q095: Do two pairs of agreeing unary observations force a factor between the probes?](../research/questions/Q095.md) (open)
+  - Owner: unassigned
+  - Next: Test factorization of two distinct pairs on normal arrow trees and track scopes when descending under binders.

@@ -8255,6 +8255,106 @@
       "name": "FrontierResearch.Lowering.ConstantConstructorJoin.applied_identities",
       "module": "FrontierResearch.Lowering.ConstantConstructorJoin",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryRigidity.collision_forces_constant",
+      "module": "FrontierResearch.Lowering.UnaryRigidity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryRigidity.nonconstant_iff_inputs",
+      "module": "FrontierResearch.Lowering.UnaryRigidity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryRigidity.order_two_control",
+      "module": "FrontierResearch.Lowering.UnaryRigidity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperand.observations",
+      "module": "FrontierResearch.Lowering.RepeatedOperand",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperand.distinct_outputs",
+      "module": "FrontierResearch.Lowering.RepeatedOperand",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperand.independently_inhabited_rejection",
+      "module": "FrontierResearch.Lowering.RepeatedOperand",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperand.source_kinds",
+      "module": "FrontierResearch.Lowering.RepeatedOperand",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.sourceType",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.body",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.build",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.declaration",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.supplier",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.original_lookup",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.uniform",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.constantDeclaration",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.constantSupplier",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandSupplier.constant_uniform",
+      "module": "FrontierResearch.Lowering.RepeatedOperandSupplier",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandCriterion.source_iff",
+      "module": "FrontierResearch.Lowering.RepeatedOperandCriterion",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandCriterion.two_fixed",
+      "module": "FrontierResearch.Lowering.RepeatedOperandCriterion",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedOperandCriterion.unequal_source_control",
+      "module": "FrontierResearch.Lowering.RepeatedOperandCriterion",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }
