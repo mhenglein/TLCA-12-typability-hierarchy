@@ -1901,3 +1901,12 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.BinaryCross.crossed_observations
 #print axioms FrontierResearch.Lowering.BinaryCross.crossed_kind
 #print axioms FrontierResearch.Lowering.BinaryCross.shared_supplier
+#print axioms FrontierResearch.Lowering.LocalSubstitution.normal_sub
+#print axioms FrontierResearch.Lowering.BinaryNormalRows.atInputs
+#print axioms FrontierResearch.Lowering.BinaryNormalRows.evaluate
+#print axioms FrontierResearch.Lowering.BinaryNormalRows.normal
+#print axioms FrontierResearch.Lowering.BinaryNormalRows.row_iff
+#print axioms FrontierResearch.Lowering.BinaryNormalRows.result_iff
+#print axioms FrontierResearch.Lowering.BinaryNormalRows.row
+#print axioms FrontierResearch.Lowering.BinaryNormalRows.source_iff
+#print axioms FrontierResearch.Lowering.ProperCut.extract_subst

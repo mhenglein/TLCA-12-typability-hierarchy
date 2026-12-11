@@ -112,6 +112,22 @@ theorem movable_iff (kt : HasKind (ks ++ ctx) t k) :
   rintro ⟨b,_,rfl⟩
   simpa [movable,allFree_rename] using everywhere b
 
+/-- The extracted child itself commutes with an arbitrary outer substitution.
+This lets a recursive decomposition continue with exactly the same child at
+the root of the next operation. -/
+theorem extract_subst (kt : HasKind (ks ++ d) t k) (ok : movable ks.length t = true) (s : Nat → Ty) :
+    (t.subst (liftSubN ks.length s)).subst (ScopeProbe.strip ks) =
+      (t.subst (ScopeProbe.strip ks)).subst s := by
+  obtain ⟨b,_,rfl⟩ := extract kt ok
+  have cut (x : Ty) : (x.rename (ks.length + ·)).subst (ScopeProbe.strip ks) = x := by
+    rw [tySR,show (fun i => ScopeProbe.strip ks (ks.length + i)) = Ty.var from funext (tail ks),tyIdentity]
+  have shift : (b.rename (ks.length + ·)).subst (liftSubN ks.length s) =
+      (b.subst s).rename (ks.length + ·) := by
+    rw [tySR,tyRS]
+    congr 1; funext i
+    rw [liftSubN_at,BinderMaps.shift_eq]
+  rw [shift,cut,cut]
+
 /-- A well-kinded subtree has the same kind and the same eligibility after
 substituting into the outer context. The subtree can have any result kind. -/
 def eligible (locals ambient : List Kind) (t : Ty) :=

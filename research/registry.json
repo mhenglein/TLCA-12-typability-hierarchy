@@ -4264,7 +4264,8 @@
         "C103"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/BinaryProbes.lean"
+        "formal/FrontierResearch/Lowering/BinaryProbes.lean",
+        "formal/FrontierResearch/Lowering/BinaryNormalRows.lean"
       ],
       "reviews": [
         "reviews/2026-12-11-binary-presentations.md",

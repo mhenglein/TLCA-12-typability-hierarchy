@@ -69,7 +69,7 @@ private theorem head_sub (hf : HasKind d f (.arr j k)) (nf : NotAbs f)
   | app => intro j b eq; cases eq
   | abs => exact False.elim (nf _ _ rfl)
 
-private theorem normal_sub (hn : BetaNormal t) (hk : HasKind d t k)
+theorem normal_sub (hn : BetaNormal t) (hk : HasKind d t k)
     (hs : ∀ {i j}, d[i]? = some j → BetaNormal (s i) ∧ (j ≠ .star → NotAbs (s i))) :
     BetaNormal (t.subst s) := by
   have lift {d : List Kind} {q : Kind} {s : Nat → Ty}

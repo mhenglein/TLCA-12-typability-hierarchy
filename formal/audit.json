@@ -9495,6 +9495,51 @@
       "name": "FrontierResearch.Lowering.BinaryCross.shared_supplier",
       "module": "FrontierResearch.Lowering.BinaryCross",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalSubstitution.normal_sub",
+      "module": "FrontierResearch.Lowering.LocalSubstitution",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryNormalRows.atInputs",
+      "module": "FrontierResearch.Lowering.BinaryNormalRows",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryNormalRows.evaluate",
+      "module": "FrontierResearch.Lowering.BinaryNormalRows",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryNormalRows.normal",
+      "module": "FrontierResearch.Lowering.BinaryNormalRows",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryNormalRows.row_iff",
+      "module": "FrontierResearch.Lowering.BinaryNormalRows",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryNormalRows.result_iff",
+      "module": "FrontierResearch.Lowering.BinaryNormalRows",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryNormalRows.row",
+      "module": "FrontierResearch.Lowering.BinaryNormalRows",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryNormalRows.source_iff",
+      "module": "FrontierResearch.Lowering.BinaryNormalRows",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCut.extract_subst",
+      "module": "FrontierResearch.Lowering.ProperCut",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

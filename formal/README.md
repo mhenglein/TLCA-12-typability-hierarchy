@@ -15,7 +15,7 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 
 | Question | Lean declaration | Source |
 |---|---|---|
-| What does the full Fω source force? | `BinaryProbes.source_iff` | [Four equations](FrontierResearch/Lowering/BinaryProbes.lean) |
+| What does the full Fω source force? | `BinaryProbes.source_iff`, `BinaryNormalRows.source_iff` | [Four equations](FrontierResearch/Lowering/BinaryProbes.lean) · [Literal equalities of normal trees](FrontierResearch/Lowering/BinaryNormalRows.lean) |
 | Can both dependencies cross? | `BinaryCross.uniform_agreement`, `BinaryCross.shared_supplier`, `BinaryArrowWitness.from_observations` | [Exact coordinate equations](FrontierResearch/Lowering/BinaryCross.lean) · [Fresh-argument test](FrontierResearch/Lowering/BinaryArrowWitness.lean) |
 | Can one declaration carry an input beneath a quantifier? | `BinaryPresentation.uniform`, `QuantifiedBinaryFrame.family` | [Finite presentation](FrontierResearch/Lowering/BinaryPresentation.lean) · [Quantified family](FrontierResearch/Lowering/QuantifiedBinaryFrame.lean) · [Two actual incomparable calls](../reviews/2026-12-11-binary-scoped-client.lean) |
 | Which proper subtrees can leave their binders? | `ProperCut.movable_iff`, `ProperCut.eligible_subst`, `ScopedShells.runWith_subst` | [Extraction criterion](FrontierResearch/Lowering/ProperCut.lean) · [Substitution inside a supplied shell](FrontierResearch/Lowering/ScopedShells.lean) |
