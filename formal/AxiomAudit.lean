@@ -2537,3 +2537,12 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.passed_typable_iff
 #print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.passed_never_critical
 #print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.exists_unguarded
+#print axioms FrontierResearch.Lowering.FixedConsumer.U
+#print axioms FrontierResearch.Lowering.FixedConsumer.V
+#print axioms FrontierResearch.Lowering.FixedConsumer.H
+#print axioms FrontierResearch.Lowering.FixedConsumer.twice
+#print axioms FrontierResearch.Lowering.FixedConsumer.mixed
+#print axioms FrontierResearch.Lowering.FixedConsumer.twice_rejected
+#print axioms FrontierResearch.Lowering.FixedConsumer.mixed_rejected
+#print axioms FrontierResearch.Lowering.FixedConsumer.fixed_reducts
+#print axioms FrontierResearch.Lowering.FixedConsumer.uniform_originals

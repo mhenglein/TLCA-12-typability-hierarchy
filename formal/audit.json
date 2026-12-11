@@ -12675,6 +12675,51 @@
       "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.exists_unguarded",
       "module": "FrontierResearch.Lowering.SaturatedCalls",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.U",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.V",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.H",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.twice",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.mixed",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.twice_rejected",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.mixed_rejected",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.fixed_reducts",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.uniform_originals",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
