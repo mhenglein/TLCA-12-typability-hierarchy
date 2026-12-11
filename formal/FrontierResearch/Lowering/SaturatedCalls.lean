@@ -329,6 +329,18 @@ private theorem initial_outer (p : Ty) (n : Nat) : Outer 0 (p :: List.replicate 
   | zero => omega
   | succ i => exact (List.mem_replicate.mp (List.mem_of_getElem? (show (List.replicate n bot)[i]? = some a from slot))).2
 
+/-- A free head can take any proper result even below local binders. Its
+arguments keep their typings and the marked variable keeps declaration p. -/
+theorem retype_free_head (free : FreeHeadLowering.freeHead (pre.length + 1) f = true)
+    (typed : F1.HasType d (pre ++ p :: CriticalDemands.context n) f s)
+    (kt : F1.HasKind d t .star) : F1.HasType d (pre ++ p :: CriticalDemands.context n) f t := by
+  have tail : Outer pre.length (pre ++ p :: CriticalDemands.context n) := by
+    clear free typed
+    induction pre with
+    | nil => exact initial_outer p n
+    | cons a rest ih => exact outer_lam ih a
+  exact flexible f free typed tail kt
+
 
 private abbrev Changes (p : Ty) (k : Nat) (m n : Term) : Prop :=
   ∀ {d g t}, WellFormed d g → g[k]? = some p → Outer k g →
