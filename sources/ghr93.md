@@ -16,6 +16,8 @@ Giannini, Honsell and Ronchi Della Rocca published *Type Inference: Some Results
 
 ## Does it cover #4?
 
+The 1993 announcement leaves this comparison undecided. The finite-family theorem checks annotations in the producer and the new consumer theorem checks where higher-order instantiations occur. Either test can be compared with the printed hypothesis if its pages become available. In particular, the client can have a genuine order-two universal in the type of an argument. [Producer predicate](../research/claims/C133.md) · [Client predicate and inhabited intermediate](../research/claims/C135.md)
+
 **Unknown.** Issue #4 fixes one constructor H of kind (★→★)→★ and starts with fully applied occurrences at closed, monomorphic unary arguments. A finite proof has finitely many observed occurrences; that fact supplies no information about the paper’s extra condition. In particular, we cannot infer that it permits repeated use, quantification over H, substituting a different constructor for H, or conversion between equivalent arguments. An abstract describing a restriction of *higher-order semi-unification* concerns the inference reduction; it does not state the hypothesis on D in the lowering theorem. [Issue 4](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) · [Restricted lowering audit](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/8)
 
 | Test to apply to the original proof | Why it matters here |

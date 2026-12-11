@@ -548,6 +548,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the obstruction as a boundary check for extensions of Q109.
 
+- [C133: One declaration covers a finite set of fixed inputs and every constant input](../research/claims/C133.md) (established)
+  - Owner: unassigned
+  - Next: Apply the computed-client rules while testing Q113.
+
+- [C134: Two fixed inputs and a later type choice are used in one closed program](../research/claims/C134.md) (established)
+  - Owner: unassigned
+  - Next: Keep this program and its fixed-constant collision as controls for Q113.
+
+- [C135: Replaced declarations serve higher-order lookups at unrestricted intermediate types](../research/claims/C135.md) (established)
+  - Owner: unassigned
+  - Next: Extend the result beyond variable subjects using C136.
+
+- [C136: Single-use reductions expose more higher-order calls that can be replayed](../research/claims/C136.md) (established)
+  - Owner: unassigned
+  - Next: Use C137 to test nonlinear computations and Q113 for a computed function.
+
+- [C137: A fresh type certifies a forwarding computation and unrestricted erasure contains collapse](../research/claims/C137.md) (established)
+  - Owner: unassigned
+  - Next: Focus Q113 on a computed function with a genuine dependency on its operand.
+
+- [C138: Two distinct higher-order calls on f x share the declarations of both suppliers](../research/claims/C138.md) (established)
+  - Owner: unassigned
+  - Next: Find a source-side restriction on jointly typed suppliers that excludes the erased-payload reduction.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -984,6 +1008,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Generalize the fixed probe in Q109 and separately study higher-order instantiations of shared H in Q004.
 
-- [Q109: Can several fixed monomorphic inputs and every constant input share one declaration?](../research/questions/Q109.md) (open)
+- [Q109: Can several fixed monomorphic inputs and every constant input share one declaration?](../research/questions/Q109.md) (resolved)
   - Owner: unassigned
-  - Next: Test I and the duplicating arrow constructor against the live constant-input family in a single actual supplier.
+  - Next: Study two uses of a returned higher-order scheme in Q113.
+
+- [Q110: Can a shared replacement serve higher-order calls at unrestricted intermediate types?](../research/questions/Q110.md) (resolved)
+  - Owner: unassigned
+  - Next: Test computed sites in Q111.
+
+- [Q111: Can a computed use be restored after reducing linearly to a marked variable?](../research/questions/Q111.md) (resolved)
+  - Owner: unassigned
+  - Next: Separate unrestricted forwarding certificates from automatic site recognition in Q112.
+
+- [Q112: How hard is certifying a shared type for every computed forwarder?](../research/questions/Q112.md) (resolved)
+  - Owner: unassigned
+  - Next: Investigate a genuinely computed higher-order result in Q113.
+
+- [Q113: Can two calls on a function returned by f x share the same lowered suppliers?](../research/questions/Q113.md) (open)
+  - Owner: unassigned
+  - Next: Find a source-side restriction on jointly typed suppliers that excludes the erased-payload reduction.

@@ -1,6 +1,8 @@
 # Current research state
 
-**TLCA #12 remains open.** Lean proves that one F₁ declaration can handle both a fixed input to H and inputs that depend on a locally bound type X. A fresh variable lets the checker tell those uses apart. Every supplier whose source proof passes the check keeps its raw term and serves all its actual first-order requests. One closed program chooses X at two different types after the declaration is fixed. [General theorem and checker](research/claims/C130.md) · [Closed program](research/claims/C131.md) · [Limit of a single substitution](research/claims/C132.md)
+**TLCA #12 remains open.** For one higher-order H, Lean checks a supplier that uses any finite list of closed monomorphic inputs and every constant input λZ.X. It chooses one F₁ declaration before X or any caller is known. Calls through a shared variable can now pass through types with no F₁ representative. The checked examples retain the original raw program. [Finite interface](research/claims/C133.md) · [Two-call program](research/claims/C134.md) · [Shared lookups](research/claims/C135.md)
+
+A computed call can also lower when single-use reductions expose a shared variable. A proof at one fresh type covers some duplicating computations. Extending that guarantee to every erasing wrapper would settle the full conjecture. [Computed calls](research/claims/C136.md) · [Exact boundary](research/claims/C137.md) · [Two calls on f x](research/claims/C138.md)
 
 Earlier results cover a finite table of closed unary inputs and a separate method that checks only the supplier’s result. [Finite observations](research/claims/C127.md) · [Result recovery](research/claims/C128.md)
 
@@ -63,7 +65,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#109 · Several fixed inputs and one open family](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/109) | Can the same H handle a finite list of closed monomorphic inputs and every λZ.X? [First mixed result and test](research/questions/Q109.md) |
+| [#113 · A function returned by f x](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/113) | Find a source condition for arbitrary interacting suppliers that excludes erasing payloads. [Control and boundary](research/claims/C138.md) |
 | [#4 · Specialization](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | For a rejected higher-order declaration, find one replacement that works at its computed uses and at its supplier. [Exact criterion](research/claims/C076.md) · [Checked whole proofs](research/claims/C077.md) |
 | [#21 · Recovering a whole derivation](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/21) | Which additional raw proofs can be retyped when the finite-table test fails? [Checked condition](research/claims/C017.md) |
 | [#26 · Distinct observations](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/26) | Track an input that can depend on the higher-order binder itself, or a family passed through more than one generic function. [Known cases](research/questions/Q026.md) |

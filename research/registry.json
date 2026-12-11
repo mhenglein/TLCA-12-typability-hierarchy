@@ -4811,10 +4811,10 @@
     {
       "id": "Q109",
       "title": "Can several fixed monomorphic inputs and every constant input share one declaration?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q109.md",
       "owner": "",
-      "next_step": "Test I and the duplicating arrow constructor against the live constant-input family in a single actual supplier.",
+      "next_step": "Study two uses of a returned higher-order scheme in Q113.",
       "depends_on": [
         "C111",
         "C130",
@@ -4822,10 +4822,215 @@
         "C132"
       ],
       "evidence": [
-        "research/claims/C111.md",
-        "research/claims/C130.md"
+        "formal/FrontierResearch/Lowering/FiniteMixedMarks.lean",
+        "formal/FrontierResearch/Lowering/FiniteMixedTrace.lean",
+        "formal/FrontierResearch/Lowering/FiniteMixedClients.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-computed-and-finite.lean"
+      ]
+    },
+    {
+      "id": "C133",
+      "title": "One declaration covers a finite set of fixed inputs and every constant input",
+      "status": "established",
+      "path": "research/claims/C133.md",
+      "owner": "",
+      "next_step": "Apply the computed-client rules while testing Q113.",
+      "depends_on": [
+        "C111",
+        "C127",
+        "C130"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MixedProbe.lean",
+        "formal/FrontierResearch/Lowering/FiniteMixedMarks.lean",
+        "formal/FrontierResearch/Lowering/FiniteMixedInterpretation.lean",
+        "formal/FrontierResearch/Lowering/FiniteMixedTrace.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-computed-and-finite.lean"
+      ]
+    },
+    {
+      "id": "C134",
+      "title": "Two fixed inputs and a later type choice are used in one closed program",
+      "status": "established",
+      "path": "research/claims/C134.md",
+      "owner": "",
+      "next_step": "Keep this program and its fixed-constant collision as controls for Q113.",
+      "depends_on": [
+        "C131",
+        "C133"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FiniteMixedClients.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-computed-and-finite.lean"
+      ]
+    },
+    {
+      "id": "C135",
+      "title": "Replaced declarations serve higher-order lookups at unrestricted intermediate types",
+      "status": "established",
+      "path": "research/claims/C135.md",
+      "owner": "",
+      "next_step": "Extend the result beyond variable subjects using C136.",
+      "depends_on": [
+        "C022",
+        "C076",
+        "C092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ReplacementConsumer.lean",
+        "formal/FrontierResearch/Lowering/ReplacementConsumerExample.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-replacement-client.lean"
+      ]
+    },
+    {
+      "id": "C136",
+      "title": "Single-use reductions expose more higher-order calls that can be replayed",
+      "status": "established",
+      "path": "research/claims/C136.md",
+      "owner": "",
+      "next_step": "Use C137 to test nonlinear computations and Q113 for a computed function.",
+      "depends_on": [
+        "C135",
+        "C125"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ComputedReplacement.lean",
+        "formal/FrontierResearch/Lowering/ComputedReplacementExample.lean",
+        "formal/FrontierResearch/Lowering/SingleUseReduction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-computed-and-finite.lean"
+      ]
+    },
+    {
+      "id": "C137",
+      "title": "A fresh type certifies a forwarding computation and unrestricted erasure contains collapse",
+      "status": "established",
+      "path": "research/claims/C137.md",
+      "owner": "",
+      "next_step": "Focus Q113 on a computed function with a genuine dependency on its operand.",
+      "depends_on": [
+        "C063",
+        "C136"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ForwardingBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-forwarding-boundary.lean"
+      ]
+    },
+    {
+      "id": "Q110",
+      "title": "Can a shared replacement serve higher-order calls at unrestricted intermediate types?",
+      "status": "resolved",
+      "path": "research/questions/Q110.md",
+      "owner": "",
+      "next_step": "Test computed sites in Q111.",
+      "depends_on": [
+        "C076",
+        "C130"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ReplacementConsumer.lean",
+        "formal/FrontierResearch/Lowering/ReplacementConsumerExample.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-replacement-client.lean"
+      ]
+    },
+    {
+      "id": "Q111",
+      "title": "Can a computed use be restored after reducing linearly to a marked variable?",
+      "status": "resolved",
+      "path": "research/questions/Q111.md",
+      "owner": "",
+      "next_step": "Separate unrestricted forwarding certificates from automatic site recognition in Q112.",
+      "depends_on": [
+        "C135"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ComputedReplacement.lean",
+        "formal/FrontierResearch/Lowering/ComputedReplacementExample.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-computed-and-finite.lean"
+      ]
+    },
+    {
+      "id": "Q112",
+      "title": "How hard is certifying a shared type for every computed forwarder?",
+      "status": "resolved",
+      "path": "research/questions/Q112.md",
+      "owner": "",
+      "next_step": "Investigate a genuinely computed higher-order result in Q113.",
+      "depends_on": [
+        "C063",
+        "C136"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ForwardingBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-forwarding-boundary.lean"
+      ]
+    },
+    {
+      "id": "Q113",
+      "title": "Can two calls on a function returned by f x share the same lowered suppliers?",
+      "status": "open",
+      "path": "research/questions/Q113.md",
+      "owner": "",
+      "next_step": "Find a source-side restriction on jointly typed suppliers that excludes the erased-payload reduction.",
+      "depends_on": [
+        "C098",
+        "C133",
+        "C135",
+        "C137"
+      ],
+      "evidence": [
+        "research/claims/C138.md",
+        "formal/FrontierResearch/Lowering/ReturnedFunction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-returned-function.lean"
+      ]
+    },
+    {
+      "id": "C138",
+      "title": "Two distinct higher-order calls on f x share the declarations of both suppliers",
+      "status": "established",
+      "path": "research/claims/C138.md",
+      "owner": "",
+      "next_step": "Find a source-side restriction on jointly typed suppliers that excludes the erased-payload reduction.",
+      "depends_on": [
+        "C137",
+        "C098"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ReturnedFunction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-finite-mixed-and-forwarding.md",
+        "reviews/2026-12-11-returned-function.lean"
+      ]
     }
   ]
 }

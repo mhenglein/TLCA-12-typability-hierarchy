@@ -172,6 +172,8 @@ theorem source_trace :
 /-- One finite supplier declaration is enough for both source requests. -/
 theorem whole_program :
     ∃ p, F1.HasType [] [] supplier p ∧
+      F1.HasType [] [p] twoUseBody
+        (.arr (.arr (request U) (.arr (request V) U)) U) ∧
       HasType [] [] (Term.app (.lam twoUseBody) supplier)
         (.arr (.arr (request U) (.arr (request V) U)) U) ∧
       F1.HasType [] [] (Term.app (.lam twoUseBody) supplier)
@@ -179,9 +181,9 @@ theorem whole_program :
       ¬ Conv (request U) (request V) := by
   obtain ⟨p, supply, back⟩ := finite_supplier
   obtain ⟨v, cover⟩ := source_trace
-  obtain ⟨_, higher, lower⟩ :=
+  obtain ⟨bodyLow, higher, lower⟩ :=
     UniformClients.whole supply back v cover trivial
-  refine ⟨p, supply, higher, lower, ?_⟩
+  refine ⟨p, supply, bodyLow, higher, lower, ?_⟩
   intro eq
   exact (by decide : request U ≠ request V)
     (ObserverPairs.same_normal

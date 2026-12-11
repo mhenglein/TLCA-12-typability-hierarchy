@@ -1,6 +1,8 @@
 # TLCA 12 · The Fω typability hierarchy
 
-**TLCA #12 remains open.** Lean proves that one F₁ declaration can handle both a fixed input to H and inputs that depend on a locally bound type X. A fresh variable lets the checker tell those uses apart. Every supplier whose source proof passes the check keeps its raw term and serves all its actual first-order requests. One closed program chooses X at two different types after the declaration is fixed. [General theorem and checker](research/claims/C130.md) · [Closed program](research/claims/C131.md) · [Limit of a single substitution](research/claims/C132.md)
+**TLCA #12 remains open.** For one higher-order H, Lean checks a supplier that uses any finite list of closed monomorphic inputs and every constant input λZ.X. It chooses one F₁ declaration before X or any caller is known. Calls through a shared variable can now pass through types with no F₁ representative. The checked examples retain the original raw program. [Finite interface](research/claims/C133.md) · [Two-call program](research/claims/C134.md) · [Shared lookups](research/claims/C135.md)
+
+A computed call can also lower when single-use reductions expose a shared variable. A proof at one fresh type covers some duplicating computations. Extending that guarantee to every erasing wrapper would settle the full conjecture. [Computed calls](research/claims/C136.md) · [Exact boundary](research/claims/C137.md) · [Two calls on f x](research/claims/C138.md)
 
 Earlier results cover a finite table of closed unary inputs and a separate method that checks only the supplier’s result. [Finite observations](research/claims/C127.md) · [Result recovery](research/claims/C128.md)
 

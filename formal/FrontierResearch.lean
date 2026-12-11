@@ -1,3 +1,5 @@
+import FrontierResearch.Lowering.ReturnedFunction
+import FrontierResearch.Lowering.FiniteMixedClients
 import FrontierResearch.Lowering.ObservedInputs
 import FrontierResearch.Lowering.MixedSchemeTrace
 import FrontierResearch.Lowering.MixedSchemeClients
