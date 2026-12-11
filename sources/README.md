@@ -56,3 +56,5 @@ For proof work, start with the [literature guide](literature.md). Its sections m
 No third-party PDF was added to this repository. The source guide records links,
 access level, exact locators, checksums for locally inspected open PDFs, and the
 remaining verification boundary. See [checksums.md](checksums.md).
+
+The [free-head literature note](literature.md#free-heads-normalization-and-forced-declarations) indexes GLT89, WEL94 and DUD21 by page and lemma. GR88 can be checked in the [LICS conference record](https://lics.siglog.org/1988/GianniniRonchidella-Characterizationoft.html).

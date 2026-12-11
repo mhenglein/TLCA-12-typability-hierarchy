@@ -23,3 +23,6 @@ We inspected these files in temporary directories on 8–11 December 2026. Each 
 
 Girard's appendix was read in the indexed publisher copy. The page locators were checked there. The hashes above cover the files retrieved directly. [Source index](README.md)
 | AK12 | [Journal copy](https://lmcs.episciences.org/847/pdf) | 492714 | `b4ba7ac7acb91c3552523d8151b1b2b7377a091c1c8d8a771403b2b0536150c8` | §4.1, Figure 3, p. 17, the two σ-equations and their variable conditions. |
+| GLT89 | [MPI-hosted book PDF](https://people.mpi-sws.org/~dreyer/tor/papers/girard.pdf) | 947152 | `909424159082d3f31d190c20b1a9b4dd39355b527bc1c680fb0aa763913f56dc` | Printed pp. 42 and 114, PDF pp. 50 and 122. |
+| WEL94 | [Berkeley-hosted conference PDF](https://people.eecs.berkeley.edu/~necula/Papers/WellsSystemFUndecidable.pdf) | 773401 | `f20281605f843d43d0b488da19457c44cb8ed393f3dab7d58ac38895ff76443d` | Lemma 4.6, printed pp. 182–183, PDF pp. 7–8. |
+| DUD21 | [Author PDF](https://www.ps.uni-saarland.de/Publications/documents/Dudenhefner_2021_SystemF.pdf) | 374375 | `ef2d5f67d79ab90c8016b0d48a5c2d4af25dd69f9829b32f2e46a62f4f84c30b` | PDF pp. 3–4, Lemmas 17 and 22 and Remark 23. |
