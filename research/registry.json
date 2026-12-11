@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Test a supplier and all of its computed uses when the body trace fails the two-slot test.",
+      "next_step": "Find one source declaration for actual first-order requests of a supplier with a higher-order input, allowing alternative typings of the body.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -101,7 +101,9 @@
         "research/claims/C124.md",
         "reviews/2026-12-11-two-unary-inputs.lean",
         "research/claims/C125.md",
-        "research/claims/C142.md"
+        "research/claims/C142.md",
+        "research/claims/C146.md",
+        "research/claims/C148.md"
       ],
       "reviews": []
     },
@@ -135,13 +137,18 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Retype a critical duplicating head when each child and each reduct already has an F₁ typing, or rule out every shared declaration for one such term.",
+      "next_step": "Find a compatible typing for a critical I/K supplier with a bare or partial use, or exclude all alternative typings in one raw program.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
         "formal/FrontierResearch/Lowering/SingleRedex.lean",
         "research/claims/C139.md",
-        "research/claims/C143.md"
+        "research/claims/C143.md",
+        "research/claims/C144.md",
+        "research/claims/C145.md",
+        "research/claims/C146.md",
+        "research/claims/C147.md",
+        "research/claims/C148.md"
       ],
       "reviews": []
     },
@@ -5192,7 +5199,7 @@
       "status": "open",
       "path": "research/questions/Q116.md",
       "owner": "",
-      "next_step": "Test binary factorization on a different family. The fixed identity-wrapper family has exactly the typings of its proper reduct and is never critical.",
+      "next_step": "Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.",
       "depends_on": [
         "C073",
         "C143"
@@ -5201,10 +5208,216 @@
         "research/claims/C073.md",
         "research/claims/C143.md",
         "formal/FrontierResearch/Lowering/TwoUseTest.lean",
-        "formal/FrontierResearch/Lowering/CriticalHead.lean"
+        "formal/FrontierResearch/Lowering/CriticalHead.lean",
+        "research/claims/C144.md",
+        "research/claims/C146.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-wrapper.lean"
+      ]
+    },
+    {
+      "id": "C144",
+      "title": "A critical head forces a pair of incompatible operand types",
+      "status": "established",
+      "path": "research/claims/C144.md",
+      "owner": "",
+      "next_step": "Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.",
+      "depends_on": [
+        "C143"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CriticalDemands.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-marked-requests.lean"
+      ]
+    },
+    {
+      "id": "C145",
+      "title": "A critical head contraction leaves another redex",
+      "status": "established",
+      "path": "research/claims/C145.md",
+      "owner": "",
+      "next_step": "Extend the normal contractum argument to developments with newly created redexes.",
+      "depends_on": [
+        "C143"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NormalHead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-normal-head.lean"
+      ]
+    },
+    {
+      "id": "C146",
+      "title": "Source agreement characterizes exact retyping for I and K",
+      "status": "established",
+      "path": "research/claims/C146.md",
+      "owner": "",
+      "next_step": "Choose a compatible marked typing from the source in a body with a mix of fully applied and bare uses.",
+      "depends_on": [
+        "C091",
+        "C094",
+        "C144"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CriticalAlignment.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-source-alignment.lean"
+      ]
+    },
+    {
+      "id": "C147",
+      "title": "One non-erasing parallel development to normal form gives an F₁ typing",
+      "status": "established",
+      "path": "research/claims/C147.md",
+      "owner": "",
+      "next_step": "Characterize restoration when a later round must contract a newly created redex.",
+      "depends_on": [
+        "C145"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NormalHead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-parallel-normal.lean"
+      ]
+    },
+    {
+      "id": "C148",
+      "title": "Fully applied uses of I and K restore the exact F₁ typing",
+      "status": "established",
+      "path": "research/claims/C148.md",
+      "owner": "",
+      "next_step": "Test one fully applied occurrence together with a bare or partially applied occurrence.",
+      "depends_on": [
+        "C070",
+        "C143"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SaturatedCalls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-saturated-calls.lean"
+      ]
+    },
+    {
+      "id": "Q117",
+      "title": "Must a critical head expose two operand types with no common declaration?",
+      "status": "resolved",
+      "path": "research/questions/Q117.md",
+      "owner": "",
+      "next_step": "Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.",
+      "depends_on": [
+        "C144"
+      ],
+      "evidence": [
+        "research/claims/C144.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-marked-requests.lean"
+      ]
+    },
+    {
+      "id": "Q118",
+      "title": "Can a critical head contract directly to a β-normal term?",
+      "status": "resolved",
+      "path": "research/questions/Q118.md",
+      "owner": "",
+      "next_step": "Extend the normal contractum argument to developments with newly created redexes.",
+      "depends_on": [
+        "C145"
+      ],
+      "evidence": [
+        "research/claims/C145.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-normal-head.lean"
+      ]
+    },
+    {
+      "id": "Q119",
+      "title": "Does one non-erasing parallel development to normal form suffice?",
+      "status": "resolved",
+      "path": "research/questions/Q119.md",
+      "owner": "",
+      "next_step": "Characterize restoration when a later round must contract a newly created redex.",
+      "depends_on": [
+        "C147"
+      ],
+      "evidence": [
+        "research/claims/C147.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-parallel-normal.lean"
+      ]
+    },
+    {
+      "id": "Q120",
+      "title": "Can finite-family agreement be tested on actual requests of the contractum?",
+      "status": "resolved",
+      "path": "research/questions/Q120.md",
+      "owner": "",
+      "next_step": "Choose a compatible marked typing from the source in a body with a mix of fully applied and bare uses.",
+      "depends_on": [
+        "C146"
+      ],
+      "evidence": [
+        "research/claims/C146.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-source-alignment.lean"
+      ]
+    },
+    {
+      "id": "Q121",
+      "title": "Can a critical head on I or K always choose compatible source requests?",
+      "status": "open",
+      "path": "research/questions/Q121.md",
+      "owner": "",
+      "next_step": "Test one fully applied occurrence together with a bare or partially applied occurrence.",
+      "depends_on": [
+        "C146",
+        "C148"
+      ],
+      "evidence": [
+        "research/claims/C146.md",
+        "research/claims/C148.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-source-alignment.lean",
+        "reviews/2026-12-11-saturated-calls.lean"
+      ]
+    },
+    {
+      "id": "Q122",
+      "title": "Can all fully applied uses of I or K share its usual polymorphic declaration?",
+      "status": "resolved",
+      "path": "research/questions/Q122.md",
+      "owner": "",
+      "next_step": "Test one fully applied occurrence together with a bare or partially applied occurrence.",
+      "depends_on": [
+        "C148"
+      ],
+      "evidence": [
+        "research/claims/C148.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-saturated-calls.lean"
       ]
     }
   ]

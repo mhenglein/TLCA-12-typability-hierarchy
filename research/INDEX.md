@@ -592,6 +592,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Construct a declaration for a critical duplicating head, or exhibit one that cannot have any F₁ typing.
 
+- [C144: A critical head forces a pair of incompatible operand types](../research/claims/C144.md) (established)
+  - Owner: unassigned
+  - Next: Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.
+
+- [C145: A critical head contraction leaves another redex](../research/claims/C145.md) (established)
+  - Owner: unassigned
+  - Next: Extend the normal contractum argument to developments with newly created redexes.
+
+- [C146: Source agreement characterizes exact retyping for I and K](../research/claims/C146.md) (established)
+  - Owner: unassigned
+  - Next: Choose a compatible marked typing from the source in a body with a mix of fully applied and bare uses.
+
+- [C147: One non-erasing parallel development to normal form gives an F₁ typing](../research/claims/C147.md) (established)
+  - Owner: unassigned
+  - Next: Characterize restoration when a later round must contract a newly created redex.
+
+- [C148: Fully applied uses of I and K restore the exact F₁ typing](../research/claims/C148.md) (established)
+  - Owner: unassigned
+  - Next: Test one fully applied occurrence together with a bare or partially applied occurrence.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -610,7 +630,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Test a supplier and all of its computed uses when the body trace fails the two-slot test.
+  - Next: Find one source declaration for actual first-order requests of a supplier with a higher-order input, allowing alternative typings of the body.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -622,7 +642,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Retype a critical duplicating head when each child and each reduct already has an F₁ typing, or rule out every shared declaration for one such term.
+  - Next: Find a compatible typing for a critical I/K supplier with a bare or partial use, or exclude all alternative typings in one raw program.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -1058,4 +1078,28 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q116: Can a critical counterexample always use its head parameter exactly twice?](../research/questions/Q116.md) (open)
   - Owner: unassigned
-  - Next: Test binary factorization on a different family. The fixed identity-wrapper family has exactly the typings of its proper reduct and is never critical.
+  - Next: Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.
+
+- [Q117: Must a critical head expose two operand types with no common declaration?](../research/questions/Q117.md) (resolved)
+  - Owner: unassigned
+  - Next: Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.
+
+- [Q118: Can a critical head contract directly to a β-normal term?](../research/questions/Q118.md) (resolved)
+  - Owner: unassigned
+  - Next: Extend the normal contractum argument to developments with newly created redexes.
+
+- [Q119: Does one non-erasing parallel development to normal form suffice?](../research/questions/Q119.md) (resolved)
+  - Owner: unassigned
+  - Next: Characterize restoration when a later round must contract a newly created redex.
+
+- [Q120: Can finite-family agreement be tested on actual requests of the contractum?](../research/questions/Q120.md) (resolved)
+  - Owner: unassigned
+  - Next: Choose a compatible marked typing from the source in a body with a mix of fully applied and bare uses.
+
+- [Q121: Can a critical head on I or K always choose compatible source requests?](../research/questions/Q121.md) (open)
+  - Owner: unassigned
+  - Next: Test one fully applied occurrence together with a bare or partially applied occurrence.
+
+- [Q122: Can all fully applied uses of I or K share its usual polymorphic declaration?](../research/questions/Q122.md) (resolved)
+  - Owner: unassigned
+  - Next: Test one fully applied occurrence together with a bare or partially applied occurrence.
