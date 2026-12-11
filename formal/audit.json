@@ -13930,6 +13930,41 @@
       "name": "FrontierResearch.Lowering.FreeHeadConflict.conflict",
       "module": "FrontierResearch.Lowering.FreeHeadConflict",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeInstances.scheme",
+      "module": "FrontierResearch.Lowering.ProbeInstances",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeInstances.universal",
+      "module": "FrontierResearch.Lowering.ProbeInstances",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeInstances.use_at",
+      "module": "FrontierResearch.Lowering.ProbeInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeInstances.Request",
+      "module": "FrontierResearch.Lowering.ProbeInstances",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeInstances.serves",
+      "module": "FrontierResearch.Lowering.ProbeInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeInstances.common",
+      "module": "FrontierResearch.Lowering.ProbeInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeInstances.restore",
+      "module": "FrontierResearch.Lowering.ProbeInstances",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

@@ -2788,3 +2788,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FreeHeadConflict.padded
 #print axioms FrontierResearch.Lowering.FreeHeadConflict.incompatible
 #print axioms FrontierResearch.Lowering.FreeHeadConflict.conflict
+#print axioms FrontierResearch.Lowering.ProbeInstances.scheme
+#print axioms FrontierResearch.Lowering.ProbeInstances.universal
+#print axioms FrontierResearch.Lowering.ProbeInstances.use_at
+#print axioms FrontierResearch.Lowering.ProbeInstances.Request
+#print axioms FrontierResearch.Lowering.ProbeInstances.serves
+#print axioms FrontierResearch.Lowering.ProbeInstances.common
+#print axioms FrontierResearch.Lowering.ProbeInstances.restore
