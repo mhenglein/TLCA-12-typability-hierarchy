@@ -4,6 +4,10 @@
 
 The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
 
+**Two binders are enough, and a fixed receiver can require both.** Given an F₁ typing of a call on a literal lambda, its input can be retyped at any first-order inner list of length at least two. Even a longer list can be replaced. For λy.k y with k expecting ∀A B.A→B, the bound is sharp. One order-two binder can answer two projection queries, but one first-order binder of any arity cannot. Changing k removes the obstruction. [Upper bound](research/claims/C189.md) · [Sharpness](research/claims/C190.md) · [Closed case](research/questions/Q166.md)
+
+**A mixed call with exactly one remaining use is more constrained.** Scan the marked typing of the reduct. Ignore each operator taking a literal lambda, check inside the argument, and ignore direct arguments to free heads. If a critical example with N has one remaining use, its inner list has length at most one in every marked typing. With calls only on Δ = λy.y y, it must be empty. In (λx.λh.h x (x Δ)) N the two systems agree exactly at (A → B → C) → C for first-order A, B and C under z at ⊥. [Retained uses](research/claims/C187.md) · [Self-application](research/claims/C188.md) · [Remaining gap](research/questions/Q162.md)
+
 **Nested calls on N cannot be critical in the following case.** If each use of x in (λx.b) N takes a literal lambda or passes x directly to a free head, the original has an F₁ typing exactly when its head reduct does. Even (λx.x (λy.x I)) N I can be restored from a typing with two incompatible requests. This rules out critical calls of this form, including trailing arguments. [Proof](research/claims/C186.md) · [Nested example](reviews/2026-12-11-probe-nested.lean) · [Mixed case](research/questions/Q162.md)
 
 **For the term N, sharing in Fω and F₁ now agrees on every finite list of closed F₁ requests.** A declaration can serve all of them exactly when every request has the shape below with one common internal list of kinds. If each is a type of N but sharing fails, the first request already conflicts with a later one. This is stronger than the result for arbitrary operands, where one type can summarize several uses. [Exact criterion](research/claims/C181.md) · [Conflict and restoration](research/claims/C182.md) · [Test with an order-two constructor](reviews/2026-12-11-probe-sharing.lean)
@@ -101,7 +105,8 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#162 · One bare use of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | Does one bare use fix an incompatible list when another use is applied to a lambda? [Starting case](research/questions/Q162.md) |
+| [#166 · Closed lambda](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/166) | Can a closed argument force two first-order binders even when all types can change? [Test](research/questions/Q166.md) |
+| [#162 · One bare use of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | Can the bare use require a short, incompatible list in every retyping? [Limits](research/questions/Q162.md) |
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |
 | [#134 · Forced constraint paths](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/134) | Does a conflict that survives every retyping force incompatible constraints at the same address? [Source and test](research/questions/Q134.md) |
 | [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C155.md) |

@@ -6607,7 +6607,7 @@
       "status": "resolved",
       "path": "research/questions/Q152.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C181"
       ],
@@ -6625,7 +6625,7 @@
       "status": "established",
       "path": "research/claims/C177.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C144",
         "C175",
@@ -6645,7 +6645,7 @@
       "status": "resolved",
       "path": "research/questions/Q153.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C177"
       ],
@@ -6663,7 +6663,7 @@
       "status": "resolved",
       "path": "research/questions/Q154.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C178"
       ],
@@ -6681,7 +6681,7 @@
       "status": "established",
       "path": "research/claims/C178.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C175",
         "C176"
@@ -6701,7 +6701,7 @@
       "status": "resolved",
       "path": "research/questions/Q155.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C179"
       ],
@@ -6719,7 +6719,7 @@
       "status": "resolved",
       "path": "research/questions/Q156.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C180"
       ],
@@ -6737,7 +6737,7 @@
       "status": "established",
       "path": "research/claims/C179.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C175",
         "C178"
@@ -6757,7 +6757,7 @@
       "status": "established",
       "path": "research/claims/C180.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C179"
       ],
@@ -6776,7 +6776,7 @@
       "status": "established",
       "path": "research/claims/C181.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C144",
         "C178",
@@ -6798,7 +6798,7 @@
       "status": "established",
       "path": "research/claims/C182.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C144",
         "C181"
@@ -6818,7 +6818,7 @@
       "status": "resolved",
       "path": "research/questions/Q157.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C182"
       ],
@@ -6837,7 +6837,7 @@
       "status": "resolved",
       "path": "research/questions/Q158.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C183"
       ],
@@ -6855,7 +6855,7 @@
       "status": "established",
       "path": "research/claims/C183.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C181"
       ],
@@ -6874,7 +6874,7 @@
       "status": "resolved",
       "path": "research/questions/Q159.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C184"
       ],
@@ -6892,7 +6892,7 @@
       "status": "resolved",
       "path": "research/questions/Q160.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C185"
       ],
@@ -6910,7 +6910,7 @@
       "status": "established",
       "path": "research/claims/C184.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C180"
       ],
@@ -6930,7 +6930,7 @@
       "status": "established",
       "path": "research/claims/C185.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C178",
         "C181",
@@ -6950,7 +6950,7 @@
       "status": "resolved",
       "path": "research/questions/Q161.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C186"
       ],
@@ -6968,7 +6968,7 @@
       "status": "established",
       "path": "research/claims/C186.md",
       "owner": "",
-      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
       "depends_on": [
         "C144",
         "C158",
@@ -6990,13 +6990,177 @@
       "status": "open",
       "path": "research/questions/Q162.md",
       "owner": "",
-      "next_step": "Test whether the empty list permits an input that applies its own parameter to itself.",
+      "next_step": "Relate the bare request across all retypings. Test a closed argument in Q166.",
       "depends_on": [
         "C176",
+        "C186",
+        "C187",
+        "C188",
+        "C189",
+        "C190"
+      ],
+      "evidence": [
+        "research/claims/C187.md",
+        "research/claims/C188.md",
+        "research/claims/C189.md",
+        "research/claims/C190.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-mixed.md",
+        "reviews/2026-12-11-probe-mixed.lean"
+      ]
+    },
+    {
+      "id": "C187",
+      "title": "Mixed clients need agreement only at uses that cannot be retyped by the chosen rule",
+      "status": "established",
+      "path": "research/claims/C187.md",
+      "owner": "",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "depends_on": [
+        "C144",
+        "C181",
+        "C184",
         "C186"
       ],
       "evidence": [
-        "research/claims/C186.md"
+        "formal/FrontierResearch/Lowering/ProbeMixed.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-mixed.md",
+        "reviews/2026-12-11-probe-mixed.lean"
+      ]
+    },
+    {
+      "id": "C188",
+      "title": "A bare use alongside self-application has an exact test at a local receiver",
+      "status": "established",
+      "path": "research/claims/C188.md",
+      "owner": "",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "depends_on": [
+        "C178",
+        "C180",
+        "C187"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeSelfCalls.lean",
+        "formal/FrontierResearch/Lowering/ProbeSelfObstruction.lean",
+        "formal/FrontierResearch/Lowering/ProbeSelfInput.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-mixed.md",
+        "reviews/2026-12-11-probe-mixed.lean"
+      ]
+    },
+    {
+      "id": "Q163",
+      "title": "Exactly which inner prefixes allow N to take the self-application lambda?",
+      "status": "resolved",
+      "path": "research/questions/Q163.md",
+      "owner": "",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "depends_on": [
+        "C188"
+      ],
+      "evidence": [
+        "research/claims/C188.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-mixed.md",
+        "reviews/2026-12-11-probe-mixed.lean"
+      ]
+    },
+    {
+      "id": "C189",
+      "title": "Any two first-order binders can accommodate every literal lambda input to N",
+      "status": "established",
+      "path": "research/claims/C189.md",
+      "owner": "",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "depends_on": [
+        "C184",
+        "C187"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeWide.lean",
+        "formal/FrontierResearch/Lowering/ProbePadding.lean",
+        "formal/FrontierResearch/Lowering/ProbeSelfInput.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-mixed.md",
+        "reviews/2026-12-11-probe-mixed.lean"
+      ]
+    },
+    {
+      "id": "Q164",
+      "title": "Can two inner binders absorb every lambda input to N, regardless of its original prefix?",
+      "status": "resolved",
+      "path": "research/questions/Q164.md",
+      "owner": "",
+      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "depends_on": [
+        "C189"
+      ],
+      "evidence": [
+        "research/claims/C189.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-mixed.md",
+        "reviews/2026-12-11-probe-mixed.lean"
+      ]
+    },
+    {
+      "id": "C190",
+      "title": "Two first-order binders are necessary in a fixed context where one order-two binder suffices",
+      "status": "established",
+      "path": "research/claims/C190.md",
+      "owner": "",
+      "next_step": "Determine whether a closed lambda can require two first-order binders in Q166.",
+      "depends_on": [
+        "C189"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeWidth.lean",
+        "formal/FrontierResearch/Lowering/ProbeTwoSlots.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-width.md",
+        "reviews/2026-12-11-probe-width.lean"
+      ]
+    },
+    {
+      "id": "Q165",
+      "title": "Does a fixed receiver of the universal arrow force two first-order binders?",
+      "status": "resolved",
+      "path": "research/questions/Q165.md",
+      "owner": "",
+      "next_step": "Determine whether a closed lambda can require two first-order binders in Q166.",
+      "depends_on": [
+        "C190"
+      ],
+      "evidence": [
+        "research/claims/C190.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-width.md",
+        "reviews/2026-12-11-probe-width.lean"
+      ]
+    },
+    {
+      "id": "Q166",
+      "title": "Can a closed lambda force two first-order binders without a fixed free receiver?",
+      "status": "open",
+      "path": "research/questions/Q166.md",
+      "owner": "",
+      "next_step": "Test the one-binder claim for closed lambda inputs with a locally bound receiver.",
+      "depends_on": [
+        "C188",
+        "C189",
+        "C190"
+      ],
+      "evidence": [
+        "research/claims/C190.md"
       ],
       "reviews": []
     }

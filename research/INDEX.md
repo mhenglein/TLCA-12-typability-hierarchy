@@ -726,43 +726,59 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C177: One F₁ declaration serves every request with three consecutive arrows down the left side](../research/claims/C177.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C178: Every declaration of N fixes both inner lists of kinds](../research/claims/C178.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C179: N realizes every matching first-order request, including dependent ones](../research/claims/C179.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C180: One binary selector combines two matching requests under different outer prefixes](../research/claims/C180.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C181: Finite sharing on N has an exact first-order criterion](../research/claims/C181.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C182: A failed family on N has a conflicting pair of actual entries](../research/claims/C182.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C183: A covered client of N lowers directly at its original result, even when the declaration is open](../research/claims/C183.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C184: A lambda input of N admits extensions on both sides of its live prefix](../research/claims/C184.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C185: One declaration serves any finite family of applications of N to lambdas](../research/claims/C185.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [C186: Nested calls on lambda arguments cannot give a critical counterexample with N](../research/claims/C186.md) (established)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+
+- [C187: Mixed clients need agreement only at uses that cannot be retyped by the chosen rule](../research/claims/C187.md) (established)
+  - Owner: unassigned
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+
+- [C188: A bare use alongside self-application has an exact test at a local receiver](../research/claims/C188.md) (established)
+  - Owner: unassigned
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+
+- [C189: Any two first-order binders can accommodate every literal lambda input to N](../research/claims/C189.md) (established)
+  - Owner: unassigned
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+
+- [C190: Two first-order binders are necessary in a fixed context where one order-two binder suffices](../research/claims/C190.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether a closed lambda can require two first-order binders in Q166.
 
 ## Experiments
 
@@ -1374,44 +1390,60 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q152: Can the two-round example share any pair of F₁ types that already agree in Fω?](../research/questions/Q152.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q153: Can one F₁ declaration of N serve all requests ((A→B)→C)→D?](../research/questions/Q153.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q154: Do the two inner domain prefixes of N always have identical kinds?](../research/questions/Q154.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q155: Can N realize every pair of matching inner prefixes with dependent payloads?](../research/questions/Q155.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q156: Can any two closed matching requests be combined using one first-order selector?](../research/questions/Q156.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q157: If N cannot serve a finite family, must two actual entries already disagree in Fω?](../research/questions/Q157.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q158: Can the original call with N lower directly from a covered Fω client, even with an open declaration?](../research/questions/Q158.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q159: Can a literal lambda supplied to N accept any extension of its inner kind list?](../research/questions/Q159.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q160: Can one declaration replay a finite family of calls N V with literal lambda arguments?](../research/questions/Q160.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q161: Can nested uses of the shared variable all be restored when each takes a literal lambda?](../research/questions/Q161.md) (resolved)
   - Owner: unassigned
-  - Next: Test a bare request alongside a call on a lambda in Q162.
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
 
 - [Q162: Can a single bare use of N and one call on a lambda force incompatible prefixes?](../research/questions/Q162.md) (open)
   - Owner: unassigned
-  - Next: Test whether the empty list permits an input that applies its own parameter to itself.
+  - Next: Relate the bare request across all retypings. Test a closed argument in Q166.
+
+- [Q163: Exactly which inner prefixes allow N to take the self-application lambda?](../research/questions/Q163.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+
+- [Q164: Can two inner binders absorb every lambda input to N, regardless of its original prefix?](../research/questions/Q164.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+
+- [Q165: Does a fixed receiver of the universal arrow force two first-order binders?](../research/questions/Q165.md) (resolved)
+  - Owner: unassigned
+  - Next: Determine whether a closed lambda can require two first-order binders in Q166.
+
+- [Q166: Can a closed lambda force two first-order binders without a fixed free receiver?](../research/questions/Q166.md) (open)
+  - Owner: unassigned
+  - Next: Test the one-binder claim for closed lambda inputs with a locally bound receiver.
