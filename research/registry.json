@@ -104,7 +104,10 @@
         "research/claims/C142.md",
         "research/claims/C146.md",
         "research/claims/C148.md",
-        "research/claims/C149.md"
+        "research/claims/C149.md",
+        "research/claims/C150.md",
+        "research/claims/C151.md",
+        "research/claims/C152.md"
       ],
       "reviews": []
     },
@@ -138,7 +141,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
+      "next_step": "Analyze a duplicating critical call with at least one use outside the arguments of free functions.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -150,7 +153,10 @@
         "research/claims/C146.md",
         "research/claims/C147.md",
         "research/claims/C148.md",
-        "research/claims/C149.md"
+        "research/claims/C149.md",
+        "research/claims/C150.md",
+        "research/claims/C151.md",
+        "research/claims/C152.md"
       ],
       "reviews": []
     },
@@ -5212,7 +5218,10 @@
         "formal/FrontierResearch/Lowering/TwoUseTest.lean",
         "formal/FrontierResearch/Lowering/CriticalHead.lean",
         "research/claims/C144.md",
-        "research/claims/C146.md"
+        "research/claims/C146.md",
+        "research/claims/C150.md",
+        "research/claims/C151.md",
+        "research/claims/C152.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-wrapper.lean"
@@ -5389,7 +5398,7 @@
       "status": "open",
       "path": "research/questions/Q121.md",
       "owner": "",
-      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
+      "next_step": "Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.",
       "depends_on": [
         "C146",
         "C148",
@@ -5398,7 +5407,10 @@
       "evidence": [
         "research/claims/C146.md",
         "research/claims/C148.md",
-        "research/claims/C149.md"
+        "research/claims/C149.md",
+        "research/claims/C150.md",
+        "research/claims/C151.md",
+        "research/claims/C152.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
@@ -5431,7 +5443,7 @@
       "status": "established",
       "path": "research/claims/C149.md",
       "owner": "",
-      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
+      "next_step": "Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.",
       "depends_on": [
         "C148"
       ],
@@ -5449,7 +5461,7 @@
       "status": "resolved",
       "path": "research/questions/Q123.md",
       "owner": "",
-      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
+      "next_step": "Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.",
       "depends_on": [
         "C149"
       ],
@@ -5459,6 +5471,122 @@
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
         "reviews/2026-12-11-partial-projection.lean"
+      ]
+    },
+    {
+      "id": "C150",
+      "title": "A free variable can accept bare I or K in a mixed call",
+      "status": "established",
+      "path": "research/claims/C150.md",
+      "owner": "",
+      "next_step": "Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.",
+      "depends_on": [
+        "C143",
+        "C149"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SaturatedCalls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-use-review.md",
+        "reviews/2026-12-11-mixed-calls.lean"
+      ]
+    },
+    {
+      "id": "Q124",
+      "title": "Can a free variable accept bare I/K uses alongside calls?",
+      "status": "resolved",
+      "path": "research/questions/Q124.md",
+      "owner": "",
+      "next_step": "Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.",
+      "depends_on": [
+        "C150"
+      ],
+      "evidence": [
+        "research/claims/C150.md",
+        "research/claims/C152.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-use-review.md",
+        "reviews/2026-12-11-mixed-calls.lean"
+      ]
+    },
+    {
+      "id": "C151",
+      "title": "A free function can take every copy of an arbitrary operand",
+      "status": "established",
+      "path": "research/claims/C151.md",
+      "owner": "",
+      "next_step": "Analyze a duplicating critical call with at least one use outside the arguments of free functions.",
+      "depends_on": [
+        "C143",
+        "C144",
+        "C150"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SaturatedCalls.lean",
+        "formal/FrontierResearch/Lowering/CriticalHead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-use-review.md",
+        "reviews/2026-12-11-free-arguments.lean"
+      ]
+    },
+    {
+      "id": "Q125",
+      "title": "Can free functions take all copies of an arbitrary argument?",
+      "status": "resolved",
+      "path": "research/questions/Q125.md",
+      "owner": "",
+      "next_step": "Analyze a duplicating critical call with at least one use outside the arguments of free functions.",
+      "depends_on": [
+        "C151"
+      ],
+      "evidence": [
+        "research/claims/C151.md",
+        "research/claims/C152.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-use-review.md",
+        "reviews/2026-12-11-free-arguments.lean"
+      ]
+    },
+    {
+      "id": "C152",
+      "title": "Two fixed input types can rule out every typing of the original call",
+      "status": "established",
+      "path": "research/claims/C152.md",
+      "owner": "",
+      "next_step": "Try to force conflicting uses under a local consumer while allowing all free declarations to change.",
+      "depends_on": [
+        "C146",
+        "C150",
+        "C151"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FixedConsumer.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-use-review.md",
+        "reviews/2026-12-11-fixed-consumer.lean"
+      ]
+    },
+    {
+      "id": "Q126",
+      "title": "Can fixed input types force incompatible uses in every typing?",
+      "status": "resolved",
+      "path": "research/questions/Q126.md",
+      "owner": "",
+      "next_step": "Try to force conflicting uses under a local consumer while allowing all free declarations to change.",
+      "depends_on": [
+        "C152"
+      ],
+      "evidence": [
+        "research/claims/C152.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-use-review.md",
+        "reviews/2026-12-11-fixed-consumer.lean"
       ]
     }
   ]

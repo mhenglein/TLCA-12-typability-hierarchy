@@ -614,7 +614,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C149: One argument at every use of I or K suffices](../research/claims/C149.md) (established)
   - Owner: unassigned
-  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
+  - Next: Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.
+
+- [C150: A free variable can accept bare I or K in a mixed call](../research/claims/C150.md) (established)
+  - Owner: unassigned
+  - Next: Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.
+
+- [C151: A free function can take every copy of an arbitrary operand](../research/claims/C151.md) (established)
+  - Owner: unassigned
+  - Next: Analyze a duplicating critical call with at least one use outside the arguments of free functions.
+
+- [C152: Two fixed input types can rule out every typing of the original call](../research/claims/C152.md) (established)
+  - Owner: unassigned
+  - Next: Try to force conflicting uses under a local consumer while allowing all free declarations to change.
 
 ## Experiments
 
@@ -646,7 +658,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
+  - Next: Analyze a duplicating critical call with at least one use outside the arguments of free functions.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -1102,7 +1114,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q121: Can a critical head on I or K always choose compatible source requests?](../research/questions/Q121.md) (open)
   - Owner: unassigned
-  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
+  - Next: Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.
 
 - [Q122: Can all fully applied uses of I or K share its usual polymorphic declaration?](../research/questions/Q122.md) (resolved)
   - Owner: unassigned
@@ -1110,4 +1122,16 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q123: Does one argument already suffice for every projection use?](../research/questions/Q123.md) (resolved)
   - Owner: unassigned
-  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
+  - Next: Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.
+
+- [Q124: Can a free variable accept bare I/K uses alongside calls?](../research/questions/Q124.md) (resolved)
+  - Owner: unassigned
+  - Next: Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.
+
+- [Q125: Can free functions take all copies of an arbitrary argument?](../research/questions/Q125.md) (resolved)
+  - Owner: unassigned
+  - Next: Analyze a duplicating critical call with at least one use outside the arguments of free functions.
+
+- [Q126: Can fixed input types force incompatible uses in every typing?](../research/questions/Q126.md) (resolved)
+  - Owner: unassigned
+  - Next: Try to force conflicting uses under a local consumer while allowing all free declarations to change.
