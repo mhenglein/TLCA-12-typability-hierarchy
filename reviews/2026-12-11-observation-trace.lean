@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.NeutralSlotLowering
+import FrontierResearch.Lowering.ObservedInputs
 import FrontierResearch.Lowering.UnaryBinderBoundary
 
 /-! A producer with a locally quantified G and two actual uses of the same
@@ -91,6 +91,8 @@ theorem producer_accepted :
   repeat' apply And.intro
   all_goals first | rfl | exact accept_normal _ _ (by decide) (by decide)
 
+#guard (ObservedInputs.table producer).1 == 2
+#guard ObservedInputs.accepts producer
 #guard SlotRecognition.traceOK (NeutralSlotLowering.reader probes []) [] producer
 
 /-- The complete program uses the same declaration twice. The original

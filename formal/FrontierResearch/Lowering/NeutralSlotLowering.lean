@@ -74,4 +74,37 @@ theorem open_typable (v : Table n) (ctx : F1.FirstContext (pre ++ (basis v tail)
     (env : ∀ a ∈ g, Fits (basis v tail) pre a .star) : F1.Typable m :=
   SlotTrace.open_typable src ((SlotRecognition.traceOK_iff ..).mp ok) ctx env
 
+/-- For an open term, check each original free declaration with the same
+source reader. Its first-order replacement is then shared by all its uses. -/
+theorem checked_open (v : Table n) (ctx : F1.FirstContext (pre ++ (basis v tail).target))
+    (src : Trace (pre ++ (Rigid.high :: tail)) g m a)
+    (ok : SlotRecognition.traceOK (reader v tail) pre src = true)
+    (wf : ∀ x ∈ g, HasKind (pre ++ (Rigid.high :: tail)) x .star)
+    (declarations : ∀ x (mem : x ∈ g), SlotRecognition.accepts (reader v tail) pre (wf x mem) = true) :
+    F1.Typable m :=
+  open_typable v ctx src ok (fun x mem => (SlotRecognition.accepts_iff ..).mp (declarations x mem))
+
+
+/-- A fresh live unary G cannot equal any member of a closed table. Hence the
+source type H G in context G,H,tail has no representative for any such table. -/
+theorem live_unary_outside (v : Table n) (tail : List Kind) :
+    ¬ Fits (basis v tail) [Rigid.unary] (.app (.var 1) (.var 0)) .star := by
+  have absent : ObservationSlots.slotIndex v.value (.var 0) = none := by
+    unfold ObservationSlots.slotIndex
+    apply List.find?_eq_none.mpr
+    intro i _
+    have ne : v.value i ≠ .var 0 := by
+      intro eq
+      have hk := v.kind i
+      rw [eq] at hk
+      cases hk with | var look => simp at look
+    simp [ne]
+  have hk : HasKind (Rigid.unary :: Rigid.high :: tail) (.app (.var 1) (.var 0)) .star :=
+    .app (.var (i := 1) rfl) (.var rfl)
+  intro fit
+  have yes := (SlotRecognition.accepts_iff (reader v tail) [Rigid.unary] hk).mpr fit
+  unfold SlotRecognition.accepts at yes
+  rw [LocalKinding.key_of_normal hk (.app .var .var (fun _ _ h => by cases h)) .refl] at yes
+  simp [reader,ObservationSlots.decode,absent] at yes
+
 end FrontierResearch.Lowering.NeutralSlotLowering
