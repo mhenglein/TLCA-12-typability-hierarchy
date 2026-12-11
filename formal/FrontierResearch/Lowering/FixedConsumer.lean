@@ -44,7 +44,8 @@ private theorem forced (kp : HasKind [] p .star) (h : HasType [] (p :: U :: H ::
     (SharedLookup.slot_iff kp (i := 0) (g := [p,U,H]) rfl).mp
       (.conv second dom2.sym (F1.Embedding.hasKind_embed kv))⟩
 
-private theorem conflict (prod : HasType [] g Term.identity p) (first : HasType [] [p] (.var 0) U)
+/-- No declaration of the identity can supply both bare U and V. -/
+theorem identity_demands_incompatible (prod : HasType [] g Term.identity p) (first : HasType [] [p] (.var 0) U)
     (second : HasType [] [p] (.var 0) V) : False := by
   have opened := QuantifiedClients.open_at (ks := [.star]) (t := .arr (.var 0) (.var 0))
     (LocalKinding.proper prod) first
@@ -65,7 +66,7 @@ private theorem reject (firstTwo : ∀ {p t}, HasType [] [p,U,H] b t →
   have body := IdentityLookup.body_at_arrow op fixedWell (LocalTrace.left kind) (LocalTrace.right kind)
   obtain ⟨_,two⟩ := firstTwo body
   obtain ⟨first,second⟩ := forced (LocalTrace.left kind) two
-  exact conflict prod first second
+  exact identity_demands_incompatible prod first second
 
 /-- The term declarations are closed, so any ambient kind variables can
 be replaced by closed constructors before applying the obstruction. -/

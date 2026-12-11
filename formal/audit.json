@@ -12720,6 +12720,71 @@
       "name": "FrontierResearch.Lowering.FixedConsumer.uniform_originals",
       "module": "FrontierResearch.Lowering.FixedConsumer",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FixedConsumer.identity_demands_incompatible",
+      "module": "FrontierResearch.Lowering.FixedConsumer",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.scheme",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.identity_scheme",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.family",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.asymmetric",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.call",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.restore_call",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.cannot_supply_unit",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.mixedBody",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.mixed_at",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.localBody",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.local_at",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.AppliedIdentity.local_outside",
+      "module": "FrontierResearch.Lowering.AppliedIdentity",
+      "allowed_axioms": []
     }
   ]
 }

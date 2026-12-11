@@ -2546,3 +2546,16 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FixedConsumer.mixed_rejected
 #print axioms FrontierResearch.Lowering.FixedConsumer.fixed_reducts
 #print axioms FrontierResearch.Lowering.FixedConsumer.uniform_originals
+#print axioms FrontierResearch.Lowering.FixedConsumer.identity_demands_incompatible
+#print axioms FrontierResearch.Lowering.AppliedIdentity.scheme
+#print axioms FrontierResearch.Lowering.AppliedIdentity.identity_scheme
+#print axioms FrontierResearch.Lowering.AppliedIdentity.family
+#print axioms FrontierResearch.Lowering.AppliedIdentity.asymmetric
+#print axioms FrontierResearch.Lowering.AppliedIdentity.call
+#print axioms FrontierResearch.Lowering.AppliedIdentity.restore_call
+#print axioms FrontierResearch.Lowering.AppliedIdentity.cannot_supply_unit
+#print axioms FrontierResearch.Lowering.AppliedIdentity.mixedBody
+#print axioms FrontierResearch.Lowering.AppliedIdentity.mixed_at
+#print axioms FrontierResearch.Lowering.AppliedIdentity.localBody
+#print axioms FrontierResearch.Lowering.AppliedIdentity.local_at
+#print axioms FrontierResearch.Lowering.AppliedIdentity.local_outside
