@@ -396,10 +396,10 @@ private theorem ShellTyped.realize
       simp only [ScopedShells.Shell.runWith]
       exact HasKind.app ihf iha
   | all hb ih =>
-      simp only [ScopedShells.Shell.runWith, List.cons_append]
+      simp only [ScopedShells.Shell.runWith]
       exact HasKind.all ih
   | abs hb ih =>
-      simp only [ScopedShells.Shell.runWith, List.cons_append]
+      simp only [ScopedShells.Shell.runWith]
       exact HasKind.abs ih
 
 private theorem ofOperation_typed
@@ -420,14 +420,6 @@ private theorem ofOperation_typed
         (ShellTyped.mapHoles (rightHolesApp _ _) iha)
   | all hb ih => exact ShellTyped.all ih
   | abs hb ih => exact ShellTyped.abs ih
-
-private theorem eligible_star_local
-    {locals ambient : List Kind} {t : Ty} {k : Kind}
-    (kt : HasKind (locals ++ ambient) t k)
-    (h : ProperCut.eligible locals ambient t = true) :
-    HasKind (locals ++ ambient) t .star := by
-  simp only [ProperCut.eligible, Bool.and_eq_true, beq_iff_eq] at h
-  exact ProducersReadback.infer_iff.mp h.1
 
 private theorem eligible_kind_eq_star
     {locals ambient : List Kind} {t : Ty} {k : Kind}
@@ -451,12 +443,12 @@ private theorem extractAt_typed
         subst k
         exact OperationTyped.hole
       · by_cases hl : i < locals.length
-        · rw [CanonicalCuts.extractAt, if_neg hc, dif_pos hl]
+        · rw [CanonicalCuts.extractAt, if_neg hc, if_pos hl]
           cases kt with
           | var h =>
               exact OperationTyped.bound (by
                 simpa [List.getElem?_append, hl] using h)
-        · rw [CanonicalCuts.extractAt, if_neg hc, dif_neg hl]
+        · rw [CanonicalCuts.extractAt, if_neg hc, if_neg hl]
           cases kt with
           | var h =>
               exact OperationTyped.outer (by
