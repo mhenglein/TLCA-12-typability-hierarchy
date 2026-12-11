@@ -45,6 +45,17 @@ def replace (v : Ty) : Nat → Ty
 def forward := replace (forwardHead (.var 0))
 def backward := replace (backwardHead (.var 0))
 
+/-- Opening a recovered interface and projecting again expands S to λX.S X.
+The composite is definable on all constructors, including proper types. -/
+theorem composition (b : Ty) : Conv ((b.subst backward).subst forward)
+    (b.subst (replace (.abs .star (.app (.var 1) (.var 0))))) := by
+  rw [tySS]
+  apply ConversionReflection.subst_congr
+  intro i
+  cases i with
+  | zero => exact ConversionKeys.passes_conv 4 _
+  | succ i => exact .refl
+
 theorem forward_valid (tail : List Kind) :
     LocalSubstitution.Valid (Rigid.high :: tail) (Rigid.unary :: tail) forward := by
   intro i k lookup

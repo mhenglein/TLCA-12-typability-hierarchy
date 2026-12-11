@@ -148,6 +148,24 @@ theorem duplicate_breaks_reflection :
   exact ⟨.var rfl,.var (i := 1) rfl,.refl,
     fun h => (by decide : Ty.var 0 ≠ .var 1) (ObserverPairs.same_normal .var .var h)⟩
 
+theorem empty_table_skips_one_head :
+    let xs : Fin 0 → Ty := Fin.elim0
+    ObservationSlots.sub xs 1 0 = .var 0 ∧ ObservationSlots.sub xs 1 1 = .var 2 ∧
+      ObservationSlots.decode xs 1 (.var 2) = some (.var 1) ∧
+      ObservationSlots.decode xs 1 (.var 1) = none := by decide
+
+/-- A free term variable can also receive a new checked declaration. -/
+theorem open_assumption : F1.Typable (.var 0) := by
+  let t := Ty.app (.var 0) I
+  have hk : HasKind [high] t .star := .app (.var rfl) (kInput false)
+  let trace : Trace [high] [t] (.var 0) t := .var rfl hk
+  have wf : ∀ x ∈ [t], HasKind [high] x .star := fun _ mem => List.mem_singleton.mp mem ▸ hk
+  apply NeutralSlotLowering.checked_open (pre := []) (tail := []) probes
+    (show F1.FirstContext [.star,.star] from ⟨inferInstance,inferInstance,trivial⟩) trace rfl wf
+  intro x mem
+  obtain rfl := List.mem_singleton.mp mem
+  exact accept_normal [] _ (by decide) (by decide)
+
 #guard !(SlotRecognition.accepts (NeutralSlotLowering.reader probes []) [unary] liveKind)
 
 end FrontierResearch.Lowering.SlotTraceAudit

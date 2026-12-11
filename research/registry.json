@@ -4551,7 +4551,8 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/BinaryPrograms.lean",
-        "formal/FrontierResearch/Lowering/IdentityClientTraces.lean"
+        "formal/FrontierResearch/Lowering/IdentityClientTraces.lean",
+        "formal/FrontierResearch/Lowering/UniformClients.lean"
       ],
       "reviews": [
         "reviews/2026-12-11-canonical-presentation.md",
@@ -4578,6 +4579,128 @@
         "reviews/2026-12-11-canonical-presentation.md",
         "reviews/2026-12-11-two-unary-inputs.lean",
         "reviews/2026-12-11-uniform-programs.lean"
+      ]
+    },
+    {
+      "id": "C126",
+      "title": "Distinct closed neutral observations reflect conversion for arbitrary first-order constructors",
+      "status": "established",
+      "path": "research/claims/C126.md",
+      "owner": "",
+      "next_step": "Use this reflection only for the closed-input representation.",
+      "depends_on": [
+        "C003",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ObservationSlots.lean",
+        "formal/FrontierResearch/Lowering/CanonicalSlotTable.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-slot-lowering.md",
+        "reviews/2026-12-11-observation-trace.lean"
+      ]
+    },
+    {
+      "id": "C127",
+      "title": "One shared declaration follows from a source-only finite-observation test on an arbitrary supplier",
+      "status": "established",
+      "path": "research/claims/C127.md",
+      "owner": "",
+      "next_step": "Study higher-order calls within a shared producer or client in Q004.",
+      "depends_on": [
+        "C126",
+        "C076",
+        "C092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SlotTrace.lean",
+        "formal/FrontierResearch/Lowering/SlotRecognition.lean",
+        "formal/FrontierResearch/Lowering/NeutralSlotLowering.lean",
+        "formal/FrontierResearch/Lowering/ObservedInputs.lean",
+        "formal/FrontierResearch/Lowering/UniformClients.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-slot-lowering.md",
+        "reviews/2026-12-11-observation-trace.lean"
+      ]
+    },
+    {
+      "id": "C128",
+      "title": "A result-type round trip suffices for uniform lowering of producers with ordinary instantiations",
+      "status": "established",
+      "path": "research/claims/C128.md",
+      "owner": "",
+      "next_step": "Study simultaneous fixed and open input families and higher-order instantiations.",
+      "depends_on": [
+        "C076",
+        "C092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/EndpointRecovery.lean",
+        "formal/FrontierResearch/Lowering/ConstantQueries.lean",
+        "formal/FrontierResearch/Lowering/UniformClients.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-slot-lowering.md",
+        "reviews/2026-12-11-endpoint-recovery.lean"
+      ]
+    },
+    {
+      "id": "Q105",
+      "title": "Can distinct closed neutral observations reflect conversion across all ordinary binders?",
+      "status": "resolved",
+      "path": "research/questions/Q105.md",
+      "owner": "",
+      "next_step": "Use C126 for source reconstruction.",
+      "depends_on": [
+        "C003",
+        "C004"
+      ],
+      "evidence": [
+        "research/claims/C126.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-slot-lowering.md",
+        "reviews/2026-12-11-observation-trace.lean"
+      ]
+    },
+    {
+      "id": "Q106",
+      "title": "Can finite closed observations lower a checked trace for any raw supplier?",
+      "status": "resolved",
+      "path": "research/questions/Q106.md",
+      "owner": "",
+      "next_step": "Use C127 for covered suppliers and clients. Q004 covers the general problem.",
+      "depends_on": [
+        "C126",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C127.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-slot-lowering.md",
+        "reviews/2026-12-11-observation-trace.lean"
+      ]
+    },
+    {
+      "id": "Q107",
+      "title": "Can recovery of the result alone lower an open family of constant unary observations?",
+      "status": "resolved",
+      "path": "research/questions/Q107.md",
+      "owner": "",
+      "next_step": "Use C128 where the two substitutions recover the complete result.",
+      "depends_on": [
+        "C076",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C128.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-slot-lowering.md",
+        "reviews/2026-12-11-endpoint-recovery.lean"
       ]
     }
   ]

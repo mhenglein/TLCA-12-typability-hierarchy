@@ -520,6 +520,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Investigate client derivations with higher-order steps outside the marked lookups in Q004.
 
+- [C126: Distinct closed neutral observations reflect conversion for arbitrary first-order constructors](../research/claims/C126.md) (established)
+  - Owner: unassigned
+  - Next: Use this reflection only for the closed-input representation.
+
+- [C127: One shared declaration follows from a source-only finite-observation test on an arbitrary supplier](../research/claims/C127.md) (established)
+  - Owner: unassigned
+  - Next: Study higher-order calls within a shared producer or client in Q004.
+
+- [C128: A result-type round trip suffices for uniform lowering of producers with ordinary instantiations](../research/claims/C128.md) (established)
+  - Owner: unassigned
+  - Next: Study simultaneous fixed and open input families and higher-order instantiations.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -939,3 +951,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q104: Can one binary declaration serve every covered client and single-use expansion?](../research/questions/Q104.md) (resolved)
   - Owner: unassigned
   - Next: Use C125 for covered client proofs. The unrestricted whole-term question remains Q004.
+
+- [Q105: Can distinct closed neutral observations reflect conversion across all ordinary binders?](../research/questions/Q105.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C126 for source reconstruction.
+
+- [Q106: Can finite closed observations lower a checked trace for any raw supplier?](../research/questions/Q106.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C127 for covered suppliers and clients. Q004 covers the general problem.
+
+- [Q107: Can recovery of the result alone lower an open family of constant unary observations?](../research/questions/Q107.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C128 where the two substitutions recover the complete result.

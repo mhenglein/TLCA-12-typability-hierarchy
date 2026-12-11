@@ -51,7 +51,7 @@ private theorem lift_congr {s r : Nat → Ty} (h : ∀ i, Conv (s i) (r i)) :
   | 0 => .refl
   | i+1 => ConversionNormal.convRename (h i) Nat.succ
 
-private theorem subst_congr (b : Ty) {s r : Nat → Ty} (h : ∀ i, Conv (s i) (r i)) :
+theorem subst_congr (b : Ty) {s r : Nat → Ty} (h : ∀ i, Conv (s i) (r i)) :
     Conv (b.subst s) (b.subst r) := by
   induction b generalizing s r with
   | var i => exact h i
