@@ -191,14 +191,21 @@ private theorem omega_child_typable (h : Omega.Typable m)
   rcases h with ⟨d, g, a, wf, typed⟩
   exact omega_child_derivation typed wf child
 
-private theorem subject_step_of_erasing {v m n : Term} :
+theorem subject_step_of_erasing {v m n : Term} :
     ErasingStep v m n → Subject.Step m n
   | .beta b _ _ => .beta b v
   | .lam h => .lam (subject_step_of_erasing h)
   | .left h => .left (subject_step_of_erasing h)
   | .right h => .right (subject_step_of_erasing h)
 
-private theorem erasing_step_size {v m n : Term} (e : ErasingStep v m n) :
+/-- Both branches of a closed erasing contraction inherit source typings. -/
+theorem erasing_source_parts (step : ErasingStep v m n) (typed : Omega.Typable m) :
+    Omega.Typable n ∧ Omega.Typable v := by
+  obtain ⟨d,g,t,wf,h⟩ := typed
+  exact ⟨⟨d,g,t,wf,SpliceOmega.typing_steps h wf (.cons (subject_step_of_erasing step) (.refl _))⟩,
+    omega_child_typable ⟨d,g,t,wf,h⟩ (erasing_operand_descendant step)⟩
+
+theorem erasing_step_size {v m n : Term} (e : ErasingStep v m n) :
     constructors n < constructors m := by
   induction e with
   | beta b unused closed =>
@@ -214,7 +221,7 @@ private theorem erasing_step_size {v m n : Term} (e : ErasingStep v m n) :
     simp only [constructors]
     omega
 
-private theorem erasing_operand_size {v m n : Term} (e : ErasingStep v m n) :
+theorem erasing_operand_size {v m n : Term} (e : ErasingStep v m n) :
     constructors v < constructors m := by
   induction e with
   | beta b unused closed =>
@@ -230,7 +237,7 @@ private theorem erasing_operand_size {v m n : Term} (e : ErasingStep v m n) :
     simp only [constructors]
     omega
 
-private theorem erasing_operand_closed {v m n : Term}
+theorem erasing_operand_closed {v m n : Term}
     (e : ErasingStep v m n) : freeWidth v = 0 := by
   induction e with
   | beta b unused closed => exact closed
