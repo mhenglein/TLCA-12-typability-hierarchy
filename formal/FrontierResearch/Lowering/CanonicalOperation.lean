@@ -202,9 +202,9 @@ private theorem extracted_scoped
       · rw [CanonicalCuts.extractAt, if_pos hc]
         simp [CanonicalCuts.Plan.cut, ofOperation, ScopedAt]
       · by_cases hl : i < locals.length
-        · rw [CanonicalCuts.extractAt, if_neg hc, dif_pos hl]
+        · rw [CanonicalCuts.extractAt, if_neg hc, if_pos hl]
           simp [CanonicalCuts.Plan.bound, ofOperation, ScopedAt, hl]
-        · rw [CanonicalCuts.extractAt, if_neg hc, dif_neg hl]
+        · rw [CanonicalCuts.extractAt, if_neg hc, if_neg hl]
           simp [CanonicalCuts.Plan.outer, ofOperation, ScopedAt]
   | arr a b ia ib =>
       by_cases hc : cut = true ∧ ProperCut.eligible locals ambient (.arr a b) = true
