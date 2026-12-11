@@ -40,7 +40,7 @@ private theorem reopen [F1.FirstKind k] (kp : F1.HasKind (k :: e) p .star) :
     cases i <;> rfl
   rwa [tySR,eq,tyIdentity] at use
 
-private theorem generalize [F1.FirstKind k] (kp : F1.HasKind (k :: e) p .star)
+theorem generalize [F1.FirstKind k] (kp : F1.HasKind (k :: e) p .star)
     (use : F1.HasType (k :: e) [p] (.var 0) t) :
     F1.HasType e [.all k p] (.var 0) (.all k t) := by
   apply F1.HasType.gen

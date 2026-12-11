@@ -20,6 +20,8 @@ import FrontierResearch.Lowering.ProbeReflection
 import FrontierResearch.Lowering.ProbeSharing
 import FrontierResearch.Lowering.ProbeFamilies
 import FrontierResearch.Lowering.ProbePrograms
+import FrontierResearch.Lowering.ProbePadding
+import FrontierResearch.Lowering.ProbeCalls
 import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders

@@ -2839,3 +2839,16 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeReflection.close_request
 #print axioms FrontierResearch.Lowering.ProbePrograms.demands
 #print axioms FrontierResearch.Lowering.ProbePrograms.program
+#print axioms FrontierResearch.Lowering.ProbeJoin.generalize
+#print axioms FrontierResearch.Lowering.ProbeReflection.expose
+#print axioms FrontierResearch.Lowering.ProbePadding.Fits
+#print axioms FrontierResearch.Lowering.ProbePadding.extend
+#print axioms FrontierResearch.Lowering.ProbePadding.transport
+#print axioms FrontierResearch.Lowering.ProbePadding.Fits.first
+#print axioms FrontierResearch.Lowering.ProbePadding.pad
+#print axioms FrontierResearch.Lowering.ProbeCalls.operands
+#print axioms FrontierResearch.Lowering.ProbeCalls.input
+#print axioms FrontierResearch.Lowering.ProbeCalls.Call
+#print axioms FrontierResearch.Lowering.ProbeCalls.Valid
+#print axioms FrontierResearch.Lowering.ProbeCalls.Replays
+#print axioms FrontierResearch.Lowering.ProbeCalls.family

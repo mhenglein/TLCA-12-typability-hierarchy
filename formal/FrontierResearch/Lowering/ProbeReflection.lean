@@ -25,7 +25,7 @@ private theorem arrow_parts_f1 {d : List Kind} {a b c : Ty}
   | arr hx hy => exact ⟨x, y, hx, hy, starToConv lx, starToConv ly⟩
 
 /-- Read an F₁ endpoint below a prescribed unrestricted prefix. -/
-private theorem expose {qs d : List Kind} {a b t : Ty}
+theorem expose {qs d : List Kind} {a b t : Ty}
     (kt : F1.HasKind d t .star)
     (cv : Conv t (quantify qs (.arr a b))) :
     F1.FirstContext qs ∧ ∃ x y,

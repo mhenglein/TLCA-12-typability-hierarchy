@@ -726,31 +726,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C177: One F₁ declaration serves every request with three consecutive arrows down the left side](../research/claims/C177.md) (established)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [C178: Every declaration of N fixes both inner lists of kinds](../research/claims/C178.md) (established)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [C179: N realizes every matching first-order request, including dependent ones](../research/claims/C179.md) (established)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [C180: One binary selector combines two matching requests under different outer prefixes](../research/claims/C180.md) (established)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [C181: Finite sharing on N has an exact first-order criterion](../research/claims/C181.md) (established)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [C182: A failed family on N has a conflicting pair of actual entries](../research/claims/C182.md) (established)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [C183: A covered client of N lowers directly at its original result, even when the declaration is open](../research/claims/C183.md) (established)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
+
+- [C184: A lambda input of N admits extensions on both sides of its live prefix](../research/claims/C184.md) (established)
+  - Owner: unassigned
+  - Next: Handle the dependencies of nested arguments in Q161.
+
+- [C185: One declaration serves any finite family of applications of N to lambdas](../research/claims/C185.md) (established)
+  - Owner: unassigned
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 ## Experiments
 
@@ -1362,36 +1370,40 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q152: Can the two-round example share any pair of F₁ types that already agree in Fω?](../research/questions/Q152.md) (resolved)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [Q153: Can one F₁ declaration of N serve all requests ((A→B)→C)→D?](../research/questions/Q153.md) (resolved)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [Q154: Do the two inner domain prefixes of N always have identical kinds?](../research/questions/Q154.md) (resolved)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [Q155: Can N realize every pair of matching inner prefixes with dependent payloads?](../research/questions/Q155.md) (resolved)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [Q156: Can any two closed matching requests be combined using one first-order selector?](../research/questions/Q156.md) (resolved)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [Q157: If N cannot serve a finite family, must two actual entries already disagree in Fω?](../research/questions/Q157.md) (resolved)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
 - [Q158: Can the original call with N lower directly from a covered Fω client, even with an open declaration?](../research/questions/Q158.md) (resolved)
   - Owner: unassigned
-  - Next: Determine when applied uses can share by retyping the arguments in Q159 and Q160.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
-- [Q159: Can a literal lambda supplied to N accept any extension of its inner kind list?](../research/questions/Q159.md) (open)
+- [Q159: Can a literal lambda supplied to N accept any extension of its inner kind list?](../research/questions/Q159.md) (resolved)
   - Owner: unassigned
-  - Next: Insert unused binders on both sides of a live prefix.
+  - Next: Handle the dependencies of nested arguments in Q161.
 
-- [Q160: Can one declaration replay a finite family of calls N V with literal lambda arguments?](../research/questions/Q160.md) (open)
+- [Q160: Can one declaration replay a finite family of calls N V with literal lambda arguments?](../research/questions/Q160.md) (resolved)
   - Owner: unassigned
-  - Next: Obtain one common prefix for all the input lambdas.
+  - Next: Handle the dependencies of nested arguments in Q161.
+
+- [Q161: Can nested uses of the shared variable all be restored when each takes a literal lambda?](../research/questions/Q161.md) (open)
+  - Owner: unassigned
+  - Next: Handle the dependencies of nested arguments in Q161.

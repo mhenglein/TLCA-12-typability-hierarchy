@@ -4,6 +4,8 @@
 
 **For the term N, sharing in Fω and F₁ now agrees on every finite list of closed F₁ requests.** A declaration can serve all of them exactly when they have the same internal list of kinds. If that fails, the first request already conflicts with a later one. This is stronger than the result for arbitrary operands, where one type can summarize several uses. [Exact criterion](research/claims/C181.md) · [Conflict and restoration](research/claims/C182.md) · [Test with an order-two constructor](reviews/2026-12-11-probe-sharing.lean)
 
+**Calling N can remove a conflict.** Two bare requests P and Q fail to share even in Fω. Their two calls on the identity nevertheless share one F₁ declaration and keep both results. The construction works on any finite family of independently typed calls on literal lambdas. [Extending the input](research/claims/C184.md) · [Finite calls and example](research/claims/C185.md)
+
 **An Fω proof of the client can give the F₁ typing directly.** For (λx.b) N, each lookup of x may use arbitrary higher kinds if it ends at a first-order type. The other client rules must admit first-order replay. This keeps the exact result, even when the declaration is open. [Program theorem](research/claims/C183.md) · [Order-two example](reviews/2026-12-11-probe-programs.lean)
 
 **Why the list matters.** N reaches a free head in two parallel rounds. Every Fω type of N has the form ∀q.(∀r.(∀r.A→B)→C)→D up to conversion. The two r lists bind separate variables but agree in kind, length and order. Every lookup preserves r. Conversely, N can take every such F₁ type. A single selector lets several requests share one declaration while keeping their different outer quantifiers and payloads. [Incompatible P and Q](research/claims/C176.md) · [Consecutive arrows](research/claims/C177.md) · [Necessity](research/claims/C178.md) · [Construction](research/claims/C179.md) · [Selector](research/claims/C180.md)
@@ -95,7 +97,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#160 · Calls on lambdas](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/160) | Can direct lambda arguments be retyped to remove a conflict of inner lists? [Padding](research/questions/Q159.md) · [Finite family](research/questions/Q160.md) |
+| [#161 · Nested calls on lambdas](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/161) | Can one declaration also replay calls inside the other argument lambdas? [Question](research/questions/Q161.md) |
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |
 | [#134 · Forced constraint paths](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/134) | Does a conflict that survives every retyping force incompatible constraints at the same address? [Source and test](research/questions/Q134.md) |
 | [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C155.md) |

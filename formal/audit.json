@@ -14185,6 +14185,71 @@
       "name": "FrontierResearch.Lowering.ProbePrograms.program",
       "module": "FrontierResearch.Lowering.ProbePrograms",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeJoin.generalize",
+      "module": "FrontierResearch.Lowering.ProbeJoin",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeReflection.expose",
+      "module": "FrontierResearch.Lowering.ProbeReflection",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePadding.Fits",
+      "module": "FrontierResearch.Lowering.ProbePadding",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePadding.extend",
+      "module": "FrontierResearch.Lowering.ProbePadding",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePadding.transport",
+      "module": "FrontierResearch.Lowering.ProbePadding",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePadding.Fits.first",
+      "module": "FrontierResearch.Lowering.ProbePadding",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePadding.pad",
+      "module": "FrontierResearch.Lowering.ProbePadding",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeCalls.operands",
+      "module": "FrontierResearch.Lowering.ProbeCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeCalls.input",
+      "module": "FrontierResearch.Lowering.ProbeCalls",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeCalls.Call",
+      "module": "FrontierResearch.Lowering.ProbeCalls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeCalls.Valid",
+      "module": "FrontierResearch.Lowering.ProbeCalls",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeCalls.Replays",
+      "module": "FrontierResearch.Lowering.ProbeCalls",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeCalls.family",
+      "module": "FrontierResearch.Lowering.ProbeCalls",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }
