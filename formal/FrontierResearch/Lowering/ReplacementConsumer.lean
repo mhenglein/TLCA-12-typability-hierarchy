@@ -61,21 +61,30 @@ private def markedSubject (marks : Nat → Bool) : Term → Bool
   | .var i => marks i
   | _ => false
 
-/-- Check only the positions of higher-order instantiations. A complete
-lookup at a marked variable consumes its whole chain of type operations. -/
-def check (marks : Nat → Bool) (v : Trace d g m t) : Bool :=
+/-- A source-level test for one complete instantiation site. Scope assumptions
+must be preserved when walking under a term or type binder. -/
+structure Sites where
+  site : (Nat → Bool) → Term → Bool
+  Scope : List Kind → List Ty → Prop
+  lam : ∀ {d g a}, Scope d g → HasKind d a .star → Scope d (a :: g)
+  gen : ∀ {d g q}, Scope d g → Scope (q :: d) (g.map (Ty.rename Nat.succ))
+  resolve : ∀ {d g e marks m t}, Scope d g → Layout marks g e → site marks m = true →
+    HasType d g m t → Ordinary d e m t
+
+/-- Inspect the six term rules. At an accepted site the replacement consumes
+the entire lookup or computation and its final higher-order elimination. -/
+def scan (site : (Nat → Bool) → Term → Bool) (marks : Nat → Bool) (v : Trace d g m t) : Bool :=
   match v with
   | .var _ _ => true
-  | .lam _ v => check (under marks) v
-  | .app f x => check marks f && check marks x
-  | .gen v => check marks v
+  | .lam _ v => scan site (under marks) v
+  | .app f x => scan site marks f && scan site marks x
+  | .gen v => scan site marks v
   | @Trace.inst _ _ subject q _ _ v _ =>
-    markedSubject marks subject || (F1.firstKind q && check marks v)
-  | .conv v _ _ => check marks v
+    site marks subject || (F1.firstKind q && scan site marks v)
+  | .conv v _ _ => scan site marks v
 
-/-- Rebuild the source tree in the replacement context with no higher-order
-term instantiations. All intermediate results stay available in Fω. -/
-theorem replay (trace : Trace d g m t) (ok : check marks trace = true) (lay : Layout marks g e) :
+theorem replay_sites (sites : Sites) (trace : Trace d g m t) (ok : scan sites.site marks trace = true)
+    (scopeOK : sites.Scope d g) (lay : Layout marks g e) :
     Ordinary d e m t := by
   induction trace generalizing marks e with
   | @var _ i a _ old ka =>
@@ -85,36 +94,52 @@ theorem replay (trace : Trace d g m t) (ok : check marks trace = true) (lay : La
       obtain ⟨a',p,slot,fresh,kp,back⟩ := lay.marked i hit
       exact lookup kp back slot fresh (.var old ka)
   | lam ka _ ih =>
-    obtain ⟨v,h⟩ := ih ok (under_lam lay)
+    obtain ⟨v,h⟩ := ih ok (sites.lam scopeOK ka) (under_lam lay)
     exact ⟨.lam ka v,h⟩
   | app _ _ ihf ihx =>
     obtain ⟨ofn,ox⟩ := Bool.and_eq_true_iff.mp ok
-    obtain ⟨f,hf⟩ := ihf ofn lay
-    obtain ⟨x,hx⟩ := ihx ox lay
+    obtain ⟨f,hf⟩ := ihf ofn scopeOK lay
+    obtain ⟨x,hx⟩ := ihx ox scopeOK lay
     exact ⟨.app f x,Bool.and_eq_true_iff.mpr ⟨hf,hx⟩⟩
   | gen _ ih =>
-    obtain ⟨v,h⟩ := ih ok (under_gen lay)
+    obtain ⟨v,h⟩ := ih ok (sites.gen scopeOK) (under_gen lay)
     exact ⟨.gen v,h⟩
   | @inst _ _ subject q _ _ v hk ih =>
     rcases Bool.or_eq_true_iff.mp ok with marked | ordinary
-    · cases subject with
-      | var i =>
-        obtain ⟨a,p,old,fresh,kp,back⟩ := lay.marked i marked
-        exact lookup kp back old fresh (.inst v.typing hk)
-      | lam | app => cases marked
+    · exact sites.resolve scopeOK lay marked (.inst v.typing hk)
     · obtain ⟨first,child⟩ := Bool.and_eq_true_iff.mp ordinary
-      obtain ⟨body,hb⟩ := ih child lay
+      obtain ⟨body,hb⟩ := ih child scopeOK lay
       exact ⟨.inst body hk,Bool.and_eq_true_iff.mpr ⟨hb,first⟩⟩
   | conv _ eq kt ih =>
-    obtain ⟨v,good⟩ := ih ok lay
+    obtain ⟨v,good⟩ := ih ok scopeOK lay
     exact ⟨.conv v eq kt,good⟩
+
+private def variableSites : Sites where
+  site := markedSubject
+  Scope := fun _ _ => True
+  lam _ _ := trivial
+  gen _ := trivial
+  resolve := by
+    intro d g e marks subject t _ lay hit use
+    cases subject with
+    | var i =>
+      obtain ⟨a,p,old,fresh,kp,back⟩ := lay.marked i hit
+      exact lookup kp back old fresh use
+    | lam | app => cases hit
+
+/-- Higher-order instantiations are accepted at a marked variable. -/
+def check (marks : Nat → Bool) (v : Trace d g m t) : Bool := scan markedSubject marks v
+
+theorem replay (trace : Trace d g m t) (ok : check marks trace = true) (lay : Layout marks g e) :
+    Ordinary d e m t :=
+  replay_sites variableSites trace ok trivial lay
 
 /-- Mark the variable bound by the outermost client lambda. -/
 def headOnly : Nat → Bool
   | 0 => true
   | _+1 => false
 
-private theorem head_layout (kp : F1.HasKind [] p .star) (back : HasType [] [p] (.var 0) a) :
+theorem head_layout (kp : F1.HasKind [] p .star) (back : HasType [] [p] (.var 0) a) :
     Layout headOnly (a :: g) (p :: g) where
   marked i h := by
     cases i with
@@ -126,15 +151,20 @@ private theorem head_layout (kp : F1.HasKind [] p .star) (back : HasType [] [p] 
     | zero => cases ok
     | succ => exact look
 
+/-- Put the unchanged supplier back into a replayed body. -/
+theorem reassemble (supplier : F1.HasType [] [] u p) (bodyProof : Ordinary d (p :: g) body t) :
+    Ordinary d g (.app (.lam body) u) t := by
+  obtain ⟨v,hv⟩ := bodyProof
+  obtain ⟨s,hs⟩ := LocalReduction.embed (IdentityClientTraces.closed_in (d := d) (g := g) supplier)
+  have kp := F1.Boundary.typing_is_proper supplier
+  exact ⟨.app (.lam (F1.Embedding.hasKind_embed (Shared.closed_kind kp)) v) s,Bool.and_eq_true_iff.mpr ⟨hv,hs⟩⟩
+
 /-- Restore the original application. The producer is any closed supplier
 of P and every call in the client shares its one declaration. -/
 theorem whole (supplier : F1.HasType [] [] u p) (back : HasType [] [p] (.var 0) a)
     (client : Trace d (a :: g) body t) (ok : check headOnly client = true) :
-    Ordinary d g (.app (.lam body) u) t := by
-  have kp := F1.Boundary.typing_is_proper supplier
-  obtain ⟨v,hv⟩ := replay client ok (head_layout kp back)
-  obtain ⟨s,hs⟩ := LocalReduction.embed (IdentityClientTraces.closed_in (d := d) (g := g) supplier)
-  exact ⟨.app (.lam (F1.Embedding.hasKind_embed (Shared.closed_kind kp)) v) s,Bool.and_eq_true_iff.mpr ⟨hv,hs⟩⟩
+    Ordinary d g (.app (.lam body) u) t :=
+  reassemble supplier (replay client ok (head_layout (F1.Boundary.typing_is_proper supplier) back))
 
 /-- The unrestricted intermediates disappear when the ordinary proof is
 projected. A well-formed external term context suffices for typability. -/

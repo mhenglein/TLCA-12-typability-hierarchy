@@ -96,6 +96,15 @@ decreasing_by have smaller := size_step (next_sound m h); omega
 /-- A computable representative obtained by exhausting once-used contractions. -/
 def normalForm (m : Term) : Term := (reduce m).val
 
+/-- One equation lets a proof check an explicit run of the normalizer. -/
+theorem normalForm_step (m : Term) :
+    normalForm m = match next? m with
+      | none => m
+      | some n => normalForm n := by
+  unfold normalForm
+  rw [reduce]
+  split <;> rename_i h <;> simp only [h]
+
 theorem path (m : Term) : LinearSteps m (normalForm m) := (reduce m).property.1
 
 theorem stopped (m : Term) : next? (normalForm m) = none := (reduce m).property.2
