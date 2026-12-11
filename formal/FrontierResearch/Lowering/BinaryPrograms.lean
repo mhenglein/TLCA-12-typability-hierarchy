@@ -1,5 +1,6 @@
 import FrontierResearch.Lowering.BinaryLowering
 import FrontierResearch.Lowering.IdentityClientTraces
+import FrontierResearch.Lowering.FreeHeadLowering
 
 /-! Use one closed declaration for every covered client of the binary source.
 A single-use expansion may be selected after the declaration, as may the
@@ -43,5 +44,37 @@ theorem uniform_programs {row : Fin 14 → Ty} {outer : List Kind}
     SharedLookup.applyUse (LookupNormalForm.of_hasType backAt rfl rfl) (F1.Embedding.hasType_embed lower)
   exact ⟨body1,.app (.lam (ProducersSyntax.omega_closed ks) v.typing) higher,
     .app (.lam (Shared.closed_kind kp) body1) lower⟩
+
+private theorem admissible_of_first (v : OmegaTrace.Trace d g m t)
+    (only : LocalReduction.firstOnly v = true) (i : Nat) :
+    FreeHeadLowering.admissible i v = true := by
+  induction v generalizing i with
+  | var => rfl
+  | lam _ _ ih => exact ih only (i+1)
+  | app _ _ l r =>
+    obtain ⟨a,b⟩ := Bool.and_eq_true_iff.mp only
+    exact Bool.and_eq_true_iff.mpr ⟨l a i,r b i⟩
+  | gen _ ih => exact ih only i
+  | inst _ _ ih =>
+    obtain ⟨a,b⟩ := Bool.and_eq_true_iff.mp only
+    exact Bool.and_eq_true_iff.mpr ⟨ih a i,Bool.or_eq_true_iff.mpr (.inl b)⟩
+  | conv _ _ _ ih => exact ih only i
+
+/-- The full program has the exact same result in a well-formed first-order
+environment, even if the source lists unused higher-order declarations. -/
+theorem well_formed_program {row : Fin 14 → Ty} {outer : List Kind}
+    (src : HasType [] [] (F1.Q010.numeral 1) (quantify outer (body row)))
+    (path : LinearExpansion.LinearSteps u (F1.Q010.numeral 1))
+    (v : OmegaTrace.Trace d (quantify outer (body row) :: g) m t)
+    (covered : IdentityClientTraces.Covered 0 v requests) (ctx : F1.FirstContext d) :
+    ∃ env, (∀ a ∈ env, F1.HasKind d a .star) ∧ F1.HasType d env (.app (.lam m) u) t := by
+  obtain ⟨_,_,_,every⟩ := uniform_programs src
+  have low := ((every path).2 v covered ctx).2.2
+  obtain ⟨tr,only⟩ := LocalReduction.embed low
+  refine ⟨FreeHeadLowering.context 0 g,?_,FreeHeadLowering.exact_result tr
+    (admissible_of_first tr only 0) ctx (F1.Boundary.typing_is_proper low)⟩
+  intro a ha
+  obtain ⟨_,_,rfl⟩ := List.mem_map.mp ha
+  exact .all (.var rfl)
 
 end FrontierResearch.Lowering.BinaryPrograms

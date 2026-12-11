@@ -16,6 +16,7 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 | Question | Lean declaration | Source |
 |---|---|---|
 | Can one declaration serve every binary source and caller in #99? | `BinaryLowering.uniform` | [Source-to-supplier theorem](FrontierResearch/Lowering/BinaryLowering.lean) |
+| Can the whole program keep its result when both requests occur in the same term? | `BinaryPrograms.uniform_programs`, `well_formed_program` | [Every covered client and single-use expansion](FrontierResearch/Lowering/BinaryPrograms.lean) · [Two incomparable requests in one closed program](../reviews/2026-12-11-two-unary-inputs.lean) |
 | Can a finite system of functions with proper inputs share one signature? | `ProperCode.call`, `ProperCode.encode_iff`, `FiniteProperPresentation.build` | [Substitution and exact equality](FrontierResearch/Lowering/ProperCode.lean) · [Mixed arities and one interpretation](FrontierResearch/Lowering/FiniteProperPresentation.lean) |
 | Why does an actual unary constructor input need further work? | `UnaryBinderBoundary.no_source_template`, `specialize`, `inhabited` | [Two probes under a binder](FrontierResearch/Lowering/UnaryBinderBoundary.lean) |
 | Which unary calls can a first-order binder represent? | `BinderAwareInputs.template_kind`, `specialize_kind`, `specialize_eq` | [Nested calls under a proper binder](FrontierResearch/Lowering/BinderAwareInputs.lean) |

@@ -2066,3 +2066,5 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.NeutralUnaryBoundary.individual
 #print axioms FrontierResearch.Lowering.IdentityClientTraces.closed_in
 #print axioms FrontierResearch.Lowering.BinaryPrograms.uniform_programs
+#print axioms FrontierResearch.Lowering.LocalReduction.embed
+#print axioms FrontierResearch.Lowering.BinaryPrograms.well_formed_program

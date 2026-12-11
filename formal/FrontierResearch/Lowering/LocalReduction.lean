@@ -69,7 +69,8 @@ theorem firstOnly_covered (t : Trace d g m a) (h : firstOnly t = true) : covered
   | app _ _ ih ix => exact ⟨ih (Bool.and_eq_true_iff.mp h).1, ix (Bool.and_eq_true_iff.mp h).2⟩
   | inst _ _ ih => exact ⟨ih (Bool.and_eq_true_iff.mp h).1, .ordinary (Bool.and_eq_true_iff.mp h).2⟩
 
-private theorem embed (h : F1.HasType d g m a) : ∃ t : Trace d g m a, firstOnly t = true := by
+/-- Embed a first-order typing as an unrestricted trace with first-order instantiations. -/
+theorem embed (h : F1.HasType d g m a) : ∃ t : Trace d g m a, firstOnly t = true := by
   induction h with
   | var look hk => exact ⟨.var look (F1.Embedding.hasKind_embed hk), rfl⟩
   | lam hk _ ih => obtain ⟨t, ht⟩ := ih; exact ⟨.lam (F1.Embedding.hasKind_embed hk) t, ht⟩

@@ -49,7 +49,7 @@ private abbrev highDomain : Ty := .all Rigid.high Rigid.unitTy
 private theorem high_kind : HasKind [] highDomain .star :=
   .all (.all (.arr (.var rfl) (.var rfl)))
 
-private theorem outside : ¬ F1.HasKind [] highDomain .star := by
+private theorem outside : ¬ F1.HasKind d highDomain .star := by
   intro h
   cases h
   exact F1.not_firstKind_order_two inferInstance
@@ -75,5 +75,32 @@ example (s : Ty) (rs : List Ty) : ¬ Covered 0 (highLambda s) rs := by
   intro h
   cases result_kind h with
   | arr k _ => exact outside k
+
+private def unusedHigh (s : Ty) :
+    OmegaTrace.Trace [.star] [s,.var 0,highDomain] (.var 1) (.var 0) :=
+  .var rfl (.var rfl)
+
+/-- The actual source context contains the used x:X and one unused higher-order
+declaration. The first-order witness has a well-formed context and still gives
+the unreduced open term the original free result X. -/
+theorem open_result_in_well_formed_context :
+    (∀ a ∈ ([.var 0,highDomain] : List Ty), HasKind [.star] a .star) ∧
+    (¬ ∀ a ∈ ([.var 0,highDomain] : List Ty), F1.HasKind [.star] a .star) ∧
+    ∃ g, (∀ a ∈ g, F1.HasKind [.star] a .star) ∧
+      F1.HasType [.star] g unusedProgram (.var 0) := by
+  have ctx : F1.FirstContext [.star] := ⟨inferInstance,trivial⟩
+  refine ⟨?_,fun h => outside (h highDomain (by simp)),?_⟩
+  · intro a ha
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl
+    · exact .var rfl
+    · exact ProducersSyntax.omega_closed high_kind
+  · apply BinaryPrograms.well_formed_program (row := row) (outer := [Rigid.high])
+      source path (unusedHigh _) (requests := []) _ ctx
+    exact Covered.var rfl _ (by decide) (.var rfl)
+
+example : F1.Typable unusedProgram := by
+  obtain ⟨g, valid, typing⟩ := open_result_in_well_formed_context.2.2
+  exact ⟨[.star],g,.var 0,⟨inferInstance,trivial⟩,valid,typing⟩
 
 end FrontierResearch.Lowering.UniformProgramsClient

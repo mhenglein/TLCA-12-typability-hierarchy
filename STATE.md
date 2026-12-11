@@ -1,6 +1,6 @@
 # Current research state
 
-**TLCA #12 remains open.** For every source in the binary two-probe class, one F₁ declaration types the unchanged term λf.λx.f x and serves all its actual first-order callers. The declaration also recovers the original Fω source. Its two binary type functions may be arbitrary. [Exact theorem](research/claims/C121.md) · [Lean proof](formal/FrontierResearch/Lowering/BinaryLowering.lean)
+**TLCA #12 remains open.** For every source in the binary two-probe class, one F₁ declaration types the unchanged term λf.λx.f x and serves all its actual first-order callers. It also works inside an entire unreduced program when higher-order steps in the client are confined to lookups of that declaration. A checked program makes two incompatible requests of it. [Whole-program theorem and example](research/claims/C125.md) [Exact theorem](research/claims/C121.md) · [Lean proof](formal/FrontierResearch/Lowering/BinaryLowering.lean)
 
 The proof gives one first-order description for a finite family of type functions taking proper types as inputs. It handles functions of different arities and preserves and reflects equality of results. [Finite presentation](research/claims/C120.md)
 

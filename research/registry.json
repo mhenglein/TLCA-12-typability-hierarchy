@@ -99,7 +99,8 @@
         "research/claims/C122.md",
         "research/claims/C123.md",
         "research/claims/C124.md",
-        "reviews/2026-12-11-two-unary-inputs.lean"
+        "reviews/2026-12-11-two-unary-inputs.lean",
+        "research/claims/C125.md"
       ],
       "reviews": []
     },
@@ -4218,7 +4219,8 @@
       "evidence": [
         "research/questions/Q093.md",
         "research/questions/Q101.md",
-        "research/claims/C121.md"
+        "research/claims/C121.md",
+        "research/claims/C125.md"
       ],
       "reviews": []
     },
@@ -4430,7 +4432,8 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/BinaryLowering.lean",
-        "formal/FrontierResearch/Lowering/OperationExpressions.lean"
+        "formal/FrontierResearch/Lowering/OperationExpressions.lean",
+        "research/claims/C125.md"
       ],
       "reviews": [
         "reviews/2026-12-11-canonical-presentation.md",
@@ -4533,6 +4536,48 @@
       "reviews": [
         "reviews/2026-12-11-canonical-presentation.md",
         "reviews/2026-12-11-neutral-projection.lean"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "One binary declaration serves all covered unreduced programs and single-use expansions",
+      "status": "established",
+      "path": "research/claims/C125.md",
+      "owner": "",
+      "next_step": "Investigate client derivations with higher-order steps outside the marked lookups in Q004.",
+      "depends_on": [
+        "C092",
+        "C121"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BinaryPrograms.lean",
+        "formal/FrontierResearch/Lowering/IdentityClientTraces.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-two-unary-inputs.lean",
+        "reviews/2026-12-11-uniform-programs.lean"
+      ]
+    },
+    {
+      "id": "Q104",
+      "title": "Can one binary declaration serve every covered client and single-use expansion?",
+      "status": "resolved",
+      "path": "research/questions/Q104.md",
+      "owner": "",
+      "next_step": "Use C125 for covered client proofs. The unrestricted whole-term question remains Q004.",
+      "depends_on": [
+        "C092",
+        "C121"
+      ],
+      "evidence": [
+        "research/claims/C125.md",
+        "formal/FrontierResearch/Lowering/BinaryPrograms.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-two-unary-inputs.lean",
+        "reviews/2026-12-11-uniform-programs.lean"
       ]
     }
   ]

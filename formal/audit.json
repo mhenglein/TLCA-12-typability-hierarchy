@@ -10320,6 +10320,16 @@
       "name": "FrontierResearch.Lowering.BinaryPrograms.uniform_programs",
       "module": "FrontierResearch.Lowering.BinaryPrograms",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LocalReduction.embed",
+      "module": "FrontierResearch.Lowering.LocalReduction",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryPrograms.well_formed_program",
+      "module": "FrontierResearch.Lowering.BinaryPrograms",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

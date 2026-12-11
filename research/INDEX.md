@@ -516,6 +516,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use this boundary to test translations that can change the supplier and its clients together.
 
+- [C125: One binary declaration serves all covered unreduced programs and single-use expansions](../research/claims/C125.md) (established)
+  - Owner: unassigned
+  - Next: Investigate client derivations with higher-order steps outside the marked lookups in Q004.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -931,3 +935,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q103: Can fixed proper-input operations recover a high variable applied to two unary inputs?](../research/questions/Q103.md) (resolved)
   - Owner: unassigned
   - Next: Use C124 to exclude the fixed proper-input strategy; Q004 permits a new declaration for the whole term.
+
+- [Q104: Can one binary declaration serve every covered client and single-use expansion?](../research/questions/Q104.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C125 for covered client proofs. The unrestricted whole-term question remains Q004.
