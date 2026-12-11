@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders
 import FrontierResearch.Lowering.FreeOperand

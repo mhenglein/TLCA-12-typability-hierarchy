@@ -2634,3 +2634,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FreeOperand.restore_bottom
 #print axioms FrontierResearch.Lowering.FreeOperand.expand_bottom
 #print axioms FrontierResearch.Lowering.FreeOperand.critical_head_no_bottom
+#print axioms FrontierResearch.Lowering.ProjectionDemands.residual
+#print axioms FrontierResearch.Lowering.ProjectionDemands.restore
+#print axioms FrontierResearch.Lowering.ProjectionRequests.count
+#print axioms FrontierResearch.Lowering.ProjectionRequests.contract
+#print axioms FrontierResearch.Lowering.ProjectionRequests.exact_iff
+#print axioms FrontierResearch.Lowering.ProjectionRequests.restore
+#print axioms FrontierResearch.Lowering.ProjectionRequests.critical_two
