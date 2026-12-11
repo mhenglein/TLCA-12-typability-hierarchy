@@ -19,7 +19,7 @@ def strip : List Kind → Nat → Ty
 
 abbrev sample (ks : List Kind) (t : Ty) := liftSubN ks.length (oneSub t)
 
-private theorem strip_valid (ks : List Kind) : LocalSubstitution.Valid (ks ++ ctx) ctx (strip ks) := by
+theorem strip_valid (ks : List Kind) : LocalSubstitution.Valid (ks ++ ctx) ctx (strip ks) := by
   induction ks with
   | nil => exact fun h => .var h
   | cons k ks ih =>
