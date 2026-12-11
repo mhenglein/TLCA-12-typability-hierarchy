@@ -8,4 +8,6 @@ A separate reader compared C114 with the pinned general theorem. They verified t
 
 The integrator's [short replay client](2026-12-11-three-observations-client.lean) takes the targets U,U,V with U = ∀X.X→X and V = ∀Z.U. If all three rows passed with one stored point, that point would be convertible to both U and V. The client also reconstructs every row with two stored points. From `formal/`, build `FrontierResearch.Lowering.RepeatedPackedObservation` and run `lake env lean ../reviews/2026-12-11-three-observations-client.lean`.
 
+An independent [Lean client for the repeated family](2026-12-11-repeated-family-audit.lean) also derives the numerical bound 2 ≤ n for arbitrary storage size n at U,U,V and supplies a two-point decoder for all inputs. Its reviewer ran both modules through `leanchecker --fresh` at the compact witness revision. For `three_rows_iff`, the reported axioms were `propext` and `Quot.sound`. The exact counting theorem also used `Classical.choice`. Replay with `lake env lean ../reviews/2026-12-11-repeated-family-audit.lean` from `formal/`.
+
 The result concerns nonempty right-nested arrows whose leaves are observations at universal types. A different observer shape or arbitrary shared term declarations require further proof.
