@@ -91,6 +91,22 @@ theorem producer_accepted :
   repeat' apply And.intro
   all_goals first | rfl | exact accept_normal _ _ (by decide) (by decide)
 
+private theorem inferred_table : ObservedInputs.table producer = ⟨2,probes⟩ := by
+  simp (disch := decide) only [ObservedInputs.table,producer,ObservedInputs.gather,ObservedInputs.at_normal]
+  change Sigma.mk 2 _ = Sigma.mk 2 probes
+  apply congrArg (Sigma.mk 2)
+  congr 1
+  funext i
+  match i with
+  | ⟨0,_⟩ => rfl
+  | ⟨1,_⟩ => rfl
+  | ⟨j+2,h⟩ => change j+2 < 2 at h; omega
+
+theorem discovered_and_accepted : (ObservedInputs.table producer).1 = 2 ∧ ObservedInputs.accepts producer = true := by
+  unfold ObservedInputs.accepts
+  rw [inferred_table]
+  exact ⟨rfl,producer_accepted⟩
+
 #guard (ObservedInputs.table producer).1 == 2
 #guard ObservedInputs.accepts producer
 #guard SlotRecognition.traceOK (NeutralSlotLowering.reader probes []) [] producer
@@ -105,7 +121,7 @@ theorem whole_program :
       HasType [] [] program target ∧ F1.HasType [] [] program target ∧
       (¬ HasType [] [request false] (.var 0) (request true)) ∧
       ¬ HasType [] [request true] (.var 0) (request false) := by
-  obtain ⟨p,typed,back,calls⟩ := NeutralSlotLowering.uniform (tail := []) probes trivial producer producer_accepted
+  obtain ⟨p,typed,back,calls⟩ := ObservedInputs.uniform (tail := []) trivial producer discovered_and_accepted.2
   obtain ⟨tr,cover⟩ := IdentityClientTraces.two_uses (LocalKinding.proper sourceTyping)
     (requestKind false) (requestKind true) (kU (d := [])) (sourceCall false) (sourceCall true)
   have joint := UniformClients.whole typed back tr cover trivial
