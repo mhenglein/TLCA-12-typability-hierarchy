@@ -52,6 +52,10 @@ private theorem infer_kind {d : List Kind} {t : Ty} {q : Kind}
     (h : HasKind d t q) : infer d t = some q :=
   (infer_iff).mpr h
 
+theorem hasKind_unique {d : List Kind} {t : Ty} {q q' : Kind}
+    (h : HasKind d t q) (h' : HasKind d t q') : q = q' :=
+  Option.some.inj ((infer_kind h).symm.trans (infer_kind h'))
+
 /- Interpret a well-kinded constructor. The final equality argument is the
 executable kind certificate, which makes this definition computational. -/
 def interp (M : Model C) (ρ : KEnv C d) (q : Kind) (t : Ty)
@@ -103,38 +107,232 @@ def interp_of_kind (M : Model C) (ρ : KEnv C d)
     (h : HasKind d t q) : Sem C q :=
   interp M ρ q t (infer_kind h)
 
+theorem interp_var {d : List Kind} {i : Nat} {q : Kind}
+    (ρ : KEnv C d) (h : d[i]? = some q) :
+    interp_of_kind M ρ (.var h) = lookup ρ h := by
+  simp [interp_of_kind, interp]
 
-/-- The semantic equations and conversion laws are packaged explicitly. This
-interface lets a reducibility proof choose its semantic carrier while keeping
-constructor substitution and beta conversion as named obligations. -/
-structure LawfulModel (C : Type) (M : Model C) where
-  interp_var : ∀ {d i q} (ρ : KEnv C d) (h : d[i]? = some q),
-    interp M ρ q (.var i) (by simpa [infer] using h) = lookup ρ h
-  interp_arr : ∀ {d a b} (ρ : KEnv C d)
-    (ha : HasKind d a .star) (hb : HasKind d b .star),
+theorem interp_arr {d : List Kind} {a b : Ty}
+    (ρ : KEnv C d) (ha : HasKind d a .star) (hb : HasKind d b .star) :
     interp_of_kind M ρ (.arr ha hb) =
-      M.arrow (interp_of_kind M ρ ha) (interp_of_kind M ρ hb)
-  interp_all : ∀ {d q b} (ρ : KEnv C d)
-    (h : HasKind (q :: d) b .star),
-    interp_of_kind M ρ (.all h) =
-      M.all q (fun x => interp_of_kind M (.cons x ρ) h)
-  interp_abs : ∀ {d q b j} (ρ : KEnv C d)
-    (h : HasKind (q :: d) b j),
-    interp_of_kind M ρ (.abs h) =
-      (fun x => interp_of_kind M (.cons x ρ) h)
-  interp_app : ∀ {d f a q j} (ρ : KEnv C d)
-    (hf : HasKind d f (.arr q j)) (ha : HasKind d a q),
-    interp_of_kind M ρ (.app hf ha) =
-      interp_of_kind M ρ hf (interp_of_kind M ρ ha)
-  interp_subst : ∀ {d e t q} (h : HasKind d t q) (s : Nat → Ty)
-    (hsk : ∀ {i q}, d[i]? = some q → HasKind e (s i) q)
-    (ρ : KEnv C e) (σ : KEnv C d),
-    (∀ {i q} (hi : d[i]? = some q),
-      interp_of_kind M ρ (hsk hi) = lookup σ hi) →
-    interp_of_kind M ρ (LocalKinding.kind_subst h hsk) =
-      interp_of_kind M σ h
-  interp_conv : ∀ {d t u q} (ht : HasKind d t q) (hu : HasKind d u q)
-    (h : Conv t u) (ρ : KEnv C d),
-    interp_of_kind M ρ ht = interp_of_kind M ρ hu
+      M.arrow (interp_of_kind M ρ ha) (interp_of_kind M ρ hb) := by
+  simp [interp_of_kind, interp]
+  rfl
 
+theorem interp_all {d : List Kind} {q : Kind} {b : Ty}
+    (ρ : KEnv C d) (h : HasKind (q :: d) b .star) :
+    interp_of_kind M ρ (.all h) =
+      M.all q (fun x => interp_of_kind M (.cons x ρ) h) := by
+  simp [interp_of_kind, interp]
+  rfl
+
+theorem interp_abs {d : List Kind} {q j : Kind} {b : Ty}
+    (ρ : KEnv C d) (h : HasKind (q :: d) b j) :
+    interp_of_kind M ρ (.abs h) =
+      (fun x => interp_of_kind M (.cons x ρ) h) := by
+  have hk := infer_kind h
+  unfold interp_of_kind
+  rw [interp]
+  split <;> simp_all <;> subst_vars <;> rfl
+
+theorem interp_app {d : List Kind} {f a : Ty} {q j : Kind}
+    (ρ : KEnv C d) (hf : HasKind d f (.arr q j)) (ha : HasKind d a q) :
+    interp_of_kind M ρ (.app hf ha) =
+      interp_of_kind M ρ hf (interp_of_kind M ρ ha) := by
+  have hkf := infer_kind hf
+  have hka := infer_kind ha
+  unfold interp_of_kind
+  rw [interp]
+  split <;> simp_all
+  all_goals
+    rcases hkf with ⟨rfl, rfl⟩
+    rfl
+
+theorem lookup_zero (x : Sem C q) (ρ : KEnv C d) :
+    lookup (.cons x ρ) (i := 0) (q := q) rfl = x := by
+  rfl
+
+theorem lookup_succ {ρ : KEnv C d} {i : Nat} {q p : Kind}
+    (h : d[i]? = some q) (x : Sem C p) :
+    lookup (.cons x ρ) (i := i + 1) (q := q) (by simpa using h) = lookup ρ h := by
+  cases i <;> rfl
+
+private theorem lookup_extend
+    {p : Kind} {d e : List Kind} {r : Nat → Nat}
+    {ρ : KEnv C d} {σ : KEnv C e} (x : Sem C p)
+    (hr : ∀ {i q}, d[i]? = some q → e[r i]? = some q)
+    (hs : ∀ {i q} (hd : d[i]? = some q),
+      lookup σ (hr hd) = lookup ρ hd)
+    (hr' : ∀ {i q}, (p :: d)[i]? = some q →
+      (p :: e)[upRen r i]? = some q) :
+    ∀ {i q} (hi : (p :: d)[i]? = some q),
+      lookup (.cons x σ) (hr' hi) = lookup (.cons x ρ) hi := by
+  intro i q hi
+  cases i with
+  | zero => rfl
+  | succ i =>
+      have hdi : d[i]? = some q := by simpa using hi
+      have htarget : e[r i]? = some q := hr hdi
+      have htarget' : (p :: e)[upRen r (i + 1)]? = some q := hr' hi
+      have htarget_eq : htarget' = (by simpa [upRen] using htarget) :=
+        Subsingleton.elim _ _
+      calc
+        lookup (.cons x σ) (i := upRen r (i + 1)) (q := q) htarget' =
+            lookup (.cons x σ) (i := r i + 1) (q := q)
+              (by simpa [upRen] using htarget) := by
+              exact congrArg (fun h => lookup (.cons x σ) h) htarget_eq
+        _ = lookup σ htarget := by
+          simpa [upRen] using (lookup_succ (ρ := σ) htarget x)
+        _ = lookup ρ hdi := hs hdi
+        _ = lookup (.cons x ρ) (i := i + 1) (q := q) hi := by
+          have hsource : (p :: d)[i + 1]? = some q := by simpa using hdi
+          have hsource_eq : hi = hsource := Subsingleton.elim _ _
+          rw [hsource_eq]
+          symm
+          simpa using (lookup_succ (ρ := ρ) hdi x)
+
+private theorem interp_rename_kind
+    {d e : List Kind} {t : Ty} {k : Kind}
+    (h : HasKind d t k) (r : Nat → Nat) (h' : HasKind e (t.rename r) k)
+    (ρ : KEnv C d) (σ : KEnv C e)
+    (hr : ∀ {i q}, d[i]? = some q → e[r i]? = some q)
+    (hs : ∀ {i q} (hd : d[i]? = some q),
+      lookup σ (hr hd) = lookup ρ hd) :
+    interp_of_kind M σ h' = interp_of_kind M ρ h := by
+  induction h generalizing e r σ with
+  | var hv =>
+      cases h' with
+      | var hv' =>
+          have heq : hv' = hr hv := Subsingleton.elim _ _
+          have eqv : interp_of_kind M σ (HasKind.var hv') =
+              interp_of_kind M ρ (HasKind.var hv) := by
+            calc
+              interp_of_kind M σ (HasKind.var hv') = lookup σ hv' :=
+                interp_var (M := M) σ hv'
+              _ = lookup σ (hr hv) := by rw [heq]
+              _ = lookup ρ hv := hs hv
+              _ = interp_of_kind M ρ (HasKind.var hv) :=
+                (interp_var (M := M) ρ hv).symm
+          simpa only [Ty.rename] using eqv
+  | arr ha hb iha ihb =>
+      cases h' with
+      | arr ha' hb' =>
+          have eqarr : interp_of_kind M σ (.arr ha' hb') =
+              interp_of_kind M ρ (.arr ha hb) := by
+            have h1 : interp_of_kind M σ (.arr ha' hb') =
+                M.arrow (interp_of_kind M σ ha') (interp_of_kind M σ hb') :=
+              interp_arr (M := M) σ ha' hb'
+            have h2 : M.arrow (interp_of_kind M σ ha') (interp_of_kind M σ hb') =
+                M.arrow (interp_of_kind M ρ ha) (interp_of_kind M ρ hb) :=
+              (congrArg (fun x => M.arrow x (interp_of_kind M σ hb'))
+                (iha r ha' ρ σ hr hs)).trans
+                (congrArg (M.arrow (interp_of_kind M ρ ha))
+                  (ihb r hb' ρ σ hr hs))
+            have h3 : M.arrow (interp_of_kind M ρ ha) (interp_of_kind M ρ hb) =
+                interp_of_kind M ρ (.arr ha hb) :=
+              (interp_arr (M := M) ρ ha hb).symm
+            exact h1.trans (h2.trans h3)
+          simpa only [Ty.rename] using eqarr
+  | all hb ih =>
+      cases h' with
+      | all hb' =>
+          have eqall : interp_of_kind M σ (.all hb') =
+              interp_of_kind M ρ (.all hb) := by
+            have h1 : interp_of_kind M σ (.all hb') =
+                M.all _ (fun x => interp_of_kind M (.cons x σ) hb') :=
+              interp_all (M := M) σ hb'
+            have hfun :
+                (fun x => interp_of_kind M (.cons x σ) hb') =
+                (fun x => interp_of_kind M (.cons x ρ) hb) := by
+              funext x
+              exact ih (upRen r) hb' (.cons x ρ) (.cons x σ)
+                (by
+                  intro i j hi
+                  cases i with
+                  | zero => simpa [upRen] using hi
+                  | succ i => simpa [upRen] using hr hi)
+                (by
+                  intro i j hi
+                  exact lookup_extend x hr hs
+                    (by
+                      intro i j hi
+                      cases i with
+                      | zero => simpa [upRen] using hi
+                      | succ i => simpa [upRen] using hr hi) hi)
+            have h2 : M.all _ (fun x => interp_of_kind M (.cons x σ) hb') =
+                M.all _ (fun x => interp_of_kind M (.cons x ρ) hb) :=
+              congrArg (M.all _) hfun
+            have h3 : M.all _ (fun x => interp_of_kind M (.cons x ρ) hb) =
+                interp_of_kind M ρ (.all hb) :=
+              (interp_all (M := M) ρ hb).symm
+            exact h1.trans (h2.trans h3)
+          simpa only [Ty.rename] using eqall
+  | abs hb ih =>
+      cases h' with
+      | abs hb' =>
+          have eqabs : interp_of_kind M σ (.abs hb') =
+              interp_of_kind M ρ (.abs hb) := by
+            have h1 : interp_of_kind M σ (.abs hb') =
+                (fun x => interp_of_kind M (.cons x σ) hb') :=
+              interp_abs (M := M) σ hb'
+            have hfun :
+                (fun x => interp_of_kind M (.cons x σ) hb') =
+                (fun x => interp_of_kind M (.cons x ρ) hb) := by
+              funext x
+              exact ih (upRen r) hb' (.cons x ρ) (.cons x σ)
+                (by
+                  intro i j hi
+                  cases i with
+                  | zero => simpa [upRen] using hi
+                  | succ i => simpa [upRen] using hr hi)
+                (by
+                  intro i j hi
+                  exact lookup_extend x hr hs
+                    (by
+                      intro i j hi
+                      cases i with
+                      | zero => simpa [upRen] using hi
+                      | succ i => simpa [upRen] using hr hi) hi)
+            have h2 : (fun x => interp_of_kind M (.cons x σ) hb') =
+                (fun x => interp_of_kind M (.cons x ρ) hb) := hfun
+            have h3 : (fun x => interp_of_kind M (.cons x ρ) hb) =
+                interp_of_kind M ρ (.abs hb) :=
+              (interp_abs (M := M) ρ hb).symm
+            exact h1.trans (h2.trans h3)
+          simpa only [Ty.rename] using eqabs
+  | app hf ha ihf iha =>
+      cases h' with
+      | app hf' ha' =>
+          have hfRen : HasKind e (Ty.rename r _) _ :=
+            ProducersSyntax.omega_rename hf hr
+          have hkEq := hasKind_unique hf' hfRen
+          cases hkEq
+          have eqapp : interp_of_kind M σ (.app hf' ha') =
+              interp_of_kind M ρ (.app hf ha) := by
+            calc
+              interp_of_kind M σ (.app hf' ha') =
+                  interp_of_kind M σ hf' (interp_of_kind M σ ha') :=
+                interp_app (M := M) σ hf' ha'
+              _ = interp_of_kind M ρ hf (interp_of_kind M ρ ha) := by
+                calc
+                  interp_of_kind M σ hf' (interp_of_kind M σ ha') =
+                      interp_of_kind M ρ hf (interp_of_kind M σ ha') :=
+                    congrArg (fun f => f (interp_of_kind M σ ha'))
+                      (ihf r hf' ρ σ hr hs)
+                  _ = interp_of_kind M ρ hf (interp_of_kind M ρ ha) :=
+                    congrArg (interp_of_kind M ρ hf)
+                      (iha r ha' ρ σ hr hs)
+              _ = interp_of_kind M ρ (.app hf ha) :=
+                (interp_app (M := M) ρ hf ha).symm
+          simpa only [Ty.rename] using eqapp
+
+theorem interp_rename
+    {d e : List Kind} {t : Ty} {k : Kind}
+    (h : HasKind d t k) (r : Nat → Nat) (ρ : KEnv C d) (σ : KEnv C e)
+    (hr : ∀ {i q}, d[i]? = some q → e[r i]? = some q)
+    (hs : ∀ {i q} (hd : d[i]? = some q),
+      lookup σ (hr hd) = lookup ρ hd) :
+    interp_of_kind M σ (ProducersSyntax.omega_rename h hr) =
+      interp_of_kind M ρ h :=
+  interp_rename_kind h r (ProducersSyntax.omega_rename h hr) ρ σ hr hs
 end FrontierResearch.Lowering.OmegaConstructorModel
