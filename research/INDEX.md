@@ -532,6 +532,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Study simultaneous fixed and open input families and higher-order instantiations.
 
+- [C129: The constant-input interpretation recovers every proper first-order interface and reflects equality](../research/claims/C129.md) (established)
+  - Owner: unassigned
+  - Next: Check whether the same property survives adjoining a distinct slot for H I in Q108.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -963,3 +967,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q107: Can recovery of the result alone lower an open family of constant unary observations?](../research/questions/Q107.md) (resolved)
   - Owner: unassigned
   - Next: Use C128 where the two substitutions recover the complete result.
+
+- [Q108: Can fixed and type-dependent observations share one declaration through ordinary instantiation?](../research/questions/Q108.md) (open)
+  - Owner: unassigned
+  - Next: Test one fixed and one proper-type-dependent observation of the same H against C029.

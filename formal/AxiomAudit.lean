@@ -2185,3 +2185,15 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ConversionReflection.subst_congr
 #print axioms FrontierResearch.Lowering.EndpointRecovery.at_type
 #print axioms FrontierResearch.Lowering.ConstantQueries.composition
+#print axioms FrontierResearch.Lowering.ProperEta.unary
+#print axioms FrontierResearch.Lowering.ProperEta.etaExpansion
+#print axioms FrontierResearch.Lowering.ProperEta.etaSub
+#print axioms FrontierResearch.Lowering.ProperEta.in_place
+#print axioms FrontierResearch.Lowering.ProperEta.in_place_explicit
+#print axioms FrontierResearch.Lowering.ProperEta.bare_s_kind
+#print axioms FrontierResearch.Lowering.ProperEta.eta_bare_s_kind
+#print axioms FrontierResearch.Lowering.ProperEta.bare_s_not_convertible
+#print axioms FrontierResearch.Lowering.ConstantQueryImage.round_trip
+#print axioms FrontierResearch.Lowering.ConstantQueryImage.reflects
+#print axioms FrontierResearch.Lowering.ConstantQueryImage.image_iff
+#print axioms FrontierResearch.Lowering.ConstantQueryImage.uniform

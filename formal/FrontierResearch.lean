@@ -1,5 +1,5 @@
 import FrontierResearch.Lowering.ObservedInputs
-import FrontierResearch.Lowering.ConstantQueries
+import FrontierResearch.Lowering.ConstantQueryImage
 import FrontierResearch.Lowering.FiniteProperPresentation
 import FrontierResearch.Lowering.BinaryPrograms
 import FrontierResearch.Lowering.BinderAwareInputs

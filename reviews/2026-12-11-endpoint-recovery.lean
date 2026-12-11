@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.ConstantQueries
+import FrontierResearch.Lowering.ConstantQueryImage
 
 /-! Two inputs depend on a proper type bound inside the supplier's result.
 A separate inhabited source forwards a live unary G and fails this pair of
@@ -69,6 +69,15 @@ theorem rejected_source_is_inhabited : HasType [] [] Term.identity (.all Rigid.h
   have k : HasKind [Rigid.unary,Rigid.high] (.app (.var 1) (.var 0)) .star :=
     .app (.var (i := 1) rfl) (.var rfl)
   exact ⟨.gen (.gen (.lam k (.var rfl k))),⟨[],[],U,trivial,by simp,F1.polymorphicIdentity⟩⟩
+
+/-- No proper F₁ interface can give this endpoint by interpreting S X as
+H(λZ.X). The term itself still has the first-order identity typing above. -/
+theorem no_interface_for_live_unary :
+    ¬ ∃ t, F1.HasKind [Rigid.unary] t .star ∧ Conv (t.subst backward) passG := by
+  intro candidate
+  have yes := (ConstantQueryImage.image_iff (tail := []) kg).mpr candidate
+  rw [live_unary_rejected] at yes
+  contradiction
 
 #guard EndpointRecovery.test (LocalKinding.proper source.typing) (forward_valid []) (backward_valid [])
 #guard !(EndpointRecovery.test kg (forward_valid []) (backward_valid []))

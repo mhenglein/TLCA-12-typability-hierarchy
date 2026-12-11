@@ -4696,7 +4696,48 @@
         "C092"
       ],
       "evidence": [
+        "research/claims/C128.md",
+        "research/claims/C129.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-slot-lowering.md",
+        "reviews/2026-12-11-endpoint-recovery.lean"
+      ]
+    },
+    {
+      "id": "Q108",
+      "title": "Can fixed and type-dependent observations share one declaration through ordinary instantiation?",
+      "status": "open",
+      "path": "research/questions/Q108.md",
+      "owner": "",
+      "next_step": "Test one fixed and one proper-type-dependent observation of the same H against C029.",
+      "depends_on": [
+        "C029",
+        "C127",
+        "C128",
+        "C129"
+      ],
+      "evidence": [
+        "research/claims/C029.md",
+        "research/claims/C127.md",
         "research/claims/C128.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C129",
+      "title": "The constant-input interpretation recovers every proper first-order interface and reflects equality",
+      "status": "established",
+      "path": "research/claims/C129.md",
+      "owner": "",
+      "next_step": "Check whether the same property survives adjoining a distinct slot for H I in Q108.",
+      "depends_on": [
+        "C128",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProperEta.lean",
+        "formal/FrontierResearch/Lowering/ConstantQueryImage.lean"
       ],
       "reviews": [
         "reviews/2026-12-11-slot-lowering.md",

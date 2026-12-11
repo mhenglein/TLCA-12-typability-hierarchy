@@ -168,4 +168,26 @@ theorem open_assumption : F1.Typable (.var 0) := by
 
 #guard !(SlotRecognition.accepts (NeutralSlotLowering.reader probes []) [unary] liveKind)
 
+private abbrev opaqueHigh := Ty.abs .star (.all high (.var 1))
+private theorem opaqueKind : HasKind [] opaqueHigh unary := .abs (.all (.var (i := 1) rfl))
+private def opaqueTable : NeutralSlotLowering.Table 1 :=
+  ⟨fun _ => opaqueHigh,fun _ => opaqueKind,
+    fun _ => (ConversionKeys.isNormal_iff _).mp (by decide),
+    fun {i j} ne => (ne (Subsingleton.elim i j)).elim⟩
+
+/-- The source can hide genuine high quantification inside a closed input.
+Only the complete proper observation receives a first-order slot. -/
+theorem opaque_argument : ¬ F1.HasKind [] opaqueHigh unary ∧
+    SlotRecognition.accepts (NeutralSlotLowering.reader opaqueTable []) []
+      (HasKind.app (HasKind.var (d := [high]) (i := 0) rfl)
+        (ProducersSyntax.omega_closed opaqueKind)) = true := by
+  constructor
+  · intro h
+    exact (by decide : Representability.inferKind [] opaqueHigh ≠ some unary)
+      (Representability.infer_iff.mpr h)
+  · unfold SlotRecognition.accepts
+    rw [LocalKinding.key_of_normal _ ((ConversionKeys.isNormal_iff _).mp (by decide)) .refl]
+    decide
+
+
 end FrontierResearch.Lowering.SlotTraceAudit

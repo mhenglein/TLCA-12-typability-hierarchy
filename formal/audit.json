@@ -10864,7 +10864,7 @@
     {
       "name": "FrontierResearch.Lowering.ObservedInputs.collect",
       "module": "FrontierResearch.Lowering.ObservedInputs",
-      "allowed_axioms": ["propext"]
+      "allowed_axioms":["propext", "Quot.sound"]
     },
     {
       "name": "FrontierResearch.Lowering.ObservedInputs.gather",
@@ -10914,6 +10914,66 @@
     {
       "name": "FrontierResearch.Lowering.ConstantQueries.composition",
       "module": "FrontierResearch.Lowering.ConstantQueries",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.unary",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.etaExpansion",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.etaSub",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.in_place",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.in_place_explicit",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.bare_s_kind",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.eta_bare_s_kind",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.bare_s_not_convertible",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantQueryImage.round_trip",
+      "module": "FrontierResearch.Lowering.ConstantQueryImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantQueryImage.reflects",
+      "module": "FrontierResearch.Lowering.ConstantQueryImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantQueryImage.image_iff",
+      "module": "FrontierResearch.Lowering.ConstantQueryImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ConstantQueryImage.uniform",
+      "module": "FrontierResearch.Lowering.ConstantQueryImage",
       "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
