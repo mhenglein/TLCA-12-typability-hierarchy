@@ -40,5 +40,28 @@ example : let s : Nat → Ty := fun _ => .arr bottom bottom
     CallDichotomy.Ends ((Ty.var 0).subst s) ∧ ¬ CallDichotomy.Ends (.var 0) :=
   ⟨.arrow trivial .refl,CallDichotomy.no_rigid .var⟩
 
+-- Exercise both substitution regions at a higher kind. The quantified
+-- body is (F R) → X where F : (★ → ★) → ★ and R : ★ → ★.
+private abbrev unary := Kind.arr .star .star
+private abbrev high := Kind.arr unary .star
+private abbrev T := Ty.all .star (.arr (.app (.var 1) (.var 2)) (.var 0))
+private def outside : Nat → Ty
+  | 0 => .abs unary (.app (.var 0) bottom)
+  | i+1 => .var i
+private def inside : Nat → Ty
+  | 0 => .var 0
+  | _+1 => .abs .star (.var 0)
+
+example : CallDichotomy.Ends T := by
+  have k : HasKind [high,unary] T .star :=
+    .all (.arr (.app (.var rfl) (.var rfl)) (.var rfl))
+  apply disjoint k outside inside
+  · intro i
+    cases i with
+    | zero => exact .inr ⟨0,rfl⟩
+    | succ i => exact .inl ⟨i,rfl⟩
+  · exact .all (.arrow trivial .refl) .refl
+  · exact .all (.arrow trivial .refl) .refl
+
 #print axioms no_identity
 end DomainProbeReview

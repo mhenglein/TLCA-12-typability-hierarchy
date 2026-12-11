@@ -666,7 +666,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C162: Some computed operands can be supplied to every typable operator](../research/claims/C162.md) (established)
   - Owner: unassigned
-  - Next: Test a computation with two surviving local demands.
+  - Next: Compare the one-round positive case in C170 with the witness in C173.
 
 - [C163: Only zero- and one-argument uses constrain a shared projection declaration](../research/claims/C163.md) (established)
   - Owner: unassigned
@@ -674,7 +674,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C164: A typed context cannot make an argument diverge if it computes a free head](../research/claims/C164.md) (established)
   - Owner: unassigned
-  - Next: Use a typing obstruction to test Q139.
+  - Next: Compare candidate membership with the negative type judgment in C173.
 
 - [C165: A universal arrow serves every request on a term that computes a lambda](../research/claims/C165.md) (established)
   - Owner: unassigned
@@ -686,19 +686,43 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C167: One β-step settles the bottom typing and restricts every remaining failure](../research/claims/C167.md) (established)
   - Owner: unassigned
-  - Next: Test the function operand with two or more surviving requests.
+  - Next: Use the inhabited failure in C173 as a control for future criteria.
 
 - [C168: Repeated calls can keep a fixed input type and vary their last result](../research/claims/C168.md) (established)
   - Owner: unassigned
-  - Next: Use C169 when the original input belongs to a quantified family.
+  - Next: Compare the erased call in C173 with the fixed-domain family.
 
 - [C169: A lambda can keep a quantified family of input types and change its result](../research/claims/C169.md) (established)
   - Owner: unassigned
-  - Next: Test a call whose result comes from the operand while other copies still require the old declaration.
+  - Next: Use C171 and C173 to distinguish passing a value from tracing an outer name.
 
 - [C170: One parallel round to a free head gives the original term a bottom typing](../research/claims/C170.md) (established)
   - Owner: unassigned
-  - Next: Study a fresh redex that first appears after substitution.
+  - Next: Compare the two-round computation in C175.
+
+- [C171: New identity calls preserve every old use of the shared declaration](../research/claims/C171.md) (established)
+  - Owner: unassigned
+  - Next: Compare the old declaration of the guarded operand in C173.
+
+- [C172: A single bottom call is strictly weaker than passing every argument at its type](../research/claims/C172.md) (established)
+  - Owner: unassigned
+  - Next: Check when the same supplier can also keep an old bare type.
+
+- [C173: A term can compute a free head yet lack bottom in every Fω context](../research/claims/C173.md) (established)
+  - Owner: unassigned
+  - Next: Compare bottom with the exact arrow typing in C174.
+
+- [C174: A universal arrow typing suffices to restore every use of an operand](../research/claims/C174.md) (established)
+  - Owner: unassigned
+  - Next: Test a two-round computation with an argument that calls its input.
+
+- [C175: A free head in two parallel rounds can force an arrow inside the input type](../research/claims/C175.md) (established)
+  - Owner: unassigned
+  - Next: Test the two possible first constructors of the forced domain in C176.
+
+- [C176: Two types of one computed free head can have no common declaration](../research/claims/C176.md) (established)
+  - Owner: unassigned
+  - Next: Test two requests that one Fω declaration of N can already serve, as in Q152.
 
 ## Experiments
 
@@ -1254,32 +1278,60 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q138: Can free-headed arguments be supplied after opening the leading binders?](../research/questions/Q138.md) (resolved)
   - Owner: unassigned
-  - Next: Test computed arguments in Q139.
+  - Next: Compare opening a raw receiver with freezing its two domains in C176.
 
-- [Q139: Can a typable argument that reduces to a free head take the type ∀X.X?](../research/questions/Q139.md) (open)
+- [Q139: Can a typable argument that reduces to a free head take the type ∀X.X?](../research/questions/Q139.md) (resolved)
   - Owner: unassigned
-  - Next: Test a call whose result comes from the operand while other copies still require the old declaration.
+  - Next: Test two requests that one Fω declaration of N can already serve, as in Q152.
 
 - [Q140: Can divergence in a typed context distinguish an argument that reduces to a free head?](../research/questions/Q140.md) (resolved)
   - Owner: unassigned
-  - Next: Use a typing obstruction to test Q139.
+  - Next: Compare the semantic test with the syntactic witness in C173.
 
 - [Q141: Can one declaration serve every use of a function that admits arbitrary input and output types?](../research/questions/Q141.md) (resolved)
   - Owner: unassigned
-  - Next: Retain usable domains when the universal arrow is unavailable.
+  - Next: Use C174 to remove the requirement of a lambda reduct.
 
 - [Q142: Can an outer free result be recovered through nested duplicating redexes?](../research/questions/Q142.md) (resolved)
   - Owner: unassigned
-  - Next: Test heads supplied by actual arguments.
+  - Next: Compare the fresh identity calls in C171 and the two real calls in C173.
 
 - [Q143: Does one ordinary β-step to any free head suffice for a bottom typing?](../research/questions/Q143.md) (resolved)
   - Owner: unassigned
-  - Next: Test the function operand with two or more surviving requests.
+  - Next: Use the explicit failure from C173 to test any proposed extension.
 
-- [Q144: Can the result of a repeated function call change while all original input choices remain available?](../research/questions/Q144.md) (open)
+- [Q144: Can the result of a repeated function call change while all original input choices remain available?](../research/questions/Q144.md) (resolved)
   - Owner: unassigned
-  - Next: Test a call whose result comes from the operand while other copies still require the old declaration.
+  - Next: Test two requests that one Fω declaration of N can already serve, as in Q152.
 
 - [Q145: Does a full parallel beta round exposing a free head suffice for bottom typing?](../research/questions/Q145.md) (resolved)
   - Owner: unassigned
-  - Next: Test the newly created calls in Q146.
+  - Next: Use C175 to test whether an extension crosses the two-round limit.
+
+- [Q146: Can all identity uses share one declaration when its contractum develops a free head?](../research/questions/Q146.md) (resolved)
+  - Owner: unassigned
+  - Next: Compare the old declaration of the guarded operand in C173.
+
+- [Q147: Can one bottom-argument test replace the rule for every argument type?](../research/questions/Q147.md) (resolved)
+  - Owner: unassigned
+  - Next: Compare the two specific old requests in C172 and C173.
+
+- [Q148: Can a shared self-applying identity force every result to end in an arrow?](../research/questions/Q148.md) (resolved)
+  - Owner: unassigned
+  - Next: Compare bottom with the exact arrow typing in C174.
+
+- [Q149: Does the universal arrow alone suffice to restore every use of a duplicated operand?](../research/questions/Q149.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C175 as a negative control for extending the universal arrow test.
+
+- [Q150: Can a two-round free head fail even the universal arrow test?](../research/questions/Q150.md) (resolved)
+  - Owner: unassigned
+  - Next: Test the two possible first constructors of the forced domain in C176.
+
+- [Q151: Can two types of a computed free head lack any common declaration?](../research/questions/Q151.md) (resolved)
+  - Owner: unassigned
+  - Next: Test two requests that one Fω declaration of N can already serve, as in Q152.
+
+- [Q152: Can the two-round example share any pair of F₁ types that already agree in Fω?](../research/questions/Q152.md) (open)
+  - Owner: unassigned
+  - Next: Keep the domain prefix fixed and try to lower the observations made by x x and x I.

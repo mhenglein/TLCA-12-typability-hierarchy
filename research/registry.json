@@ -5993,7 +5993,7 @@
       "status": "established",
       "path": "research/claims/C162.md",
       "owner": "",
-      "next_step": "Test a computation with two surviving local demands.",
+      "next_step": "Compare the one-round positive case in C170 with the witness in C173.",
       "depends_on": [
         "C158",
         "C161"
@@ -6030,7 +6030,7 @@
       "status": "resolved",
       "path": "research/questions/Q138.md",
       "owner": "",
-      "next_step": "Test computed arguments in Q139.",
+      "next_step": "Compare opening a raw receiver with freezing its two domains in C176.",
       "depends_on": [
         "C160",
         "C161"
@@ -6046,15 +6046,20 @@
     {
       "id": "Q139",
       "title": "Can a typable argument that reduces to a free head take the type ∀X.X?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q139.md",
       "owner": "",
-      "next_step": "Test a call whose result comes from the operand while other copies still require the old declaration.",
+      "next_step": "Test two requests that one Fω declaration of N can already serve, as in Q152.",
       "depends_on": [
         "C161",
         "C162",
         "C169",
-        "C170"
+        "C170",
+        "C171",
+        "C173",
+        "C174",
+        "C175",
+        "C176"
       ],
       "evidence": [
         "research/claims/C162.md",
@@ -6064,10 +6069,17 @@
         "research/claims/C167.md",
         "research/claims/C168.md",
         "research/claims/C169.md",
-        "research/claims/C170.md"
+        "research/claims/C170.md",
+        "research/claims/C171.md",
+        "research/claims/C173.md",
+        "research/claims/C174.md",
+        "research/claims/C175.md",
+        "research/claims/C176.md"
       ],
       "reviews": [
-        "reviews/2026-12-11-free-operand.lean"
+        "reviews/2026-12-11-free-operand.lean",
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-bottom-counterexample.lean"
       ]
     },
     {
@@ -6098,7 +6110,7 @@
       "status": "established",
       "path": "research/claims/C164.md",
       "owner": "",
-      "next_step": "Use a typing obstruction to test Q139.",
+      "next_step": "Compare candidate membership with the negative type judgment in C173.",
       "depends_on": [
         "C139",
         "C162"
@@ -6159,7 +6171,7 @@
       "status": "established",
       "path": "research/claims/C167.md",
       "owner": "",
-      "next_step": "Test the function operand with two or more surviving requests.",
+      "next_step": "Use the inhabited failure in C173 as a control for future criteria.",
       "depends_on": [
         "C164",
         "C165",
@@ -6180,7 +6192,7 @@
       "status": "established",
       "path": "research/claims/C168.md",
       "owner": "",
-      "next_step": "Use C169 when the original input belongs to a quantified family.",
+      "next_step": "Compare the erased call in C173 with the fixed-domain family.",
       "depends_on": [
         "C165",
         "C166"
@@ -6199,7 +6211,7 @@
       "status": "established",
       "path": "research/claims/C169.md",
       "owner": "",
-      "next_step": "Test a call whose result comes from the operand while other copies still require the old declaration.",
+      "next_step": "Use C171 and C173 to distinguish passing a value from tracing an outer name.",
       "depends_on": [
         "C165",
         "C166",
@@ -6219,7 +6231,7 @@
       "status": "resolved",
       "path": "research/questions/Q140.md",
       "owner": "",
-      "next_step": "Use a typing obstruction to test Q139.",
+      "next_step": "Compare the semantic test with the syntactic witness in C173.",
       "depends_on": [
         "C164"
       ],
@@ -6237,7 +6249,7 @@
       "status": "resolved",
       "path": "research/questions/Q141.md",
       "owner": "",
-      "next_step": "Retain usable domains when the universal arrow is unavailable.",
+      "next_step": "Use C174 to remove the requirement of a lambda reduct.",
       "depends_on": [
         "C165"
       ],
@@ -6255,7 +6267,7 @@
       "status": "resolved",
       "path": "research/questions/Q142.md",
       "owner": "",
-      "next_step": "Test heads supplied by actual arguments.",
+      "next_step": "Compare the fresh identity calls in C171 and the two real calls in C173.",
       "depends_on": [
         "C166"
       ],
@@ -6273,7 +6285,7 @@
       "status": "resolved",
       "path": "research/questions/Q143.md",
       "owner": "",
-      "next_step": "Test the function operand with two or more surviving requests.",
+      "next_step": "Use the explicit failure from C173 to test any proposed extension.",
       "depends_on": [
         "C167"
       ],
@@ -6288,22 +6300,30 @@
     {
       "id": "Q144",
       "title": "Can the result of a repeated function call change while all original input choices remain available?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q144.md",
       "owner": "",
-      "next_step": "Test a call whose result comes from the operand while other copies still require the old declaration.",
+      "next_step": "Test two requests that one Fω declaration of N can already serve, as in Q152.",
       "depends_on": [
         "C168",
-        "C169"
+        "C169",
+        "C171",
+        "C172",
+        "C173"
       ],
       "evidence": [
         "research/claims/C168.md",
-        "research/claims/C169.md"
+        "research/claims/C169.md",
+        "research/claims/C171.md",
+        "research/claims/C172.md",
+        "research/claims/C173.md"
       ],
       "reviews": [
         "reviews/2026-12-11-computed-free-heads.md",
         "reviews/2026-12-11-universal-arrow.lean",
-        "reviews/2026-12-11-quantified-results.lean"
+        "reviews/2026-12-11-quantified-results.lean",
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-bottom-counterexample.lean"
       ]
     },
     {
@@ -6312,7 +6332,7 @@
       "status": "established",
       "path": "research/claims/C170.md",
       "owner": "",
-      "next_step": "Study a fresh redex that first appears after substitution.",
+      "next_step": "Compare the two-round computation in C175.",
       "depends_on": [
         "C147",
         "C166",
@@ -6332,7 +6352,7 @@
       "status": "resolved",
       "path": "research/questions/Q145.md",
       "owner": "",
-      "next_step": "Test the newly created calls in Q146.",
+      "next_step": "Use C175 to test whether an extension crosses the two-round limit.",
       "depends_on": [
         "C170"
       ],
@@ -6342,6 +6362,264 @@
       "reviews": [
         "reviews/2026-12-11-developed-heads.md",
         "reviews/2026-12-11-parallel-head.lean"
+      ]
+    },
+    {
+      "id": "C171",
+      "title": "New identity calls preserve every old use of the shared declaration",
+      "status": "established",
+      "path": "research/claims/C171.md",
+      "owner": "",
+      "next_step": "Compare the old declaration of the guarded operand in C173.",
+      "depends_on": [
+        "C154",
+        "C170",
+        "C172"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ParallelIdentity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-developed-identity.lean"
+      ]
+    },
+    {
+      "id": "Q146",
+      "title": "Can all identity uses share one declaration when its contractum develops a free head?",
+      "status": "resolved",
+      "path": "research/questions/Q146.md",
+      "owner": "",
+      "next_step": "Compare the old declaration of the guarded operand in C173.",
+      "depends_on": [
+        "C171"
+      ],
+      "evidence": [
+        "research/claims/C171.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-developed-identity.lean"
+      ]
+    },
+    {
+      "id": "C172",
+      "title": "A single bottom call is strictly weaker than passing every argument at its type",
+      "status": "established",
+      "path": "research/claims/C172.md",
+      "owner": "",
+      "next_step": "Check when the same supplier can also keep an old bare type.",
+      "depends_on": [
+        "C154",
+        "C165",
+        "C170"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BottomCalls.lean",
+        "formal/FrontierResearch/Lowering/UniformArrowOperand.lean",
+        "formal/FrontierResearch/Lowering/BottomCounterexample.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-bottom-calls.lean"
+      ]
+    },
+    {
+      "id": "Q147",
+      "title": "Can one bottom-argument test replace the rule for every argument type?",
+      "status": "resolved",
+      "path": "research/questions/Q147.md",
+      "owner": "",
+      "next_step": "Compare the two specific old requests in C172 and C173.",
+      "depends_on": [
+        "C172"
+      ],
+      "evidence": [
+        "research/claims/C172.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-bottom-calls.lean"
+      ]
+    },
+    {
+      "id": "C173",
+      "title": "A term can compute a free head yet lack bottom in every Fω context",
+      "status": "established",
+      "path": "research/claims/C173.md",
+      "owner": "",
+      "next_step": "Compare bottom with the exact arrow typing in C174.",
+      "depends_on": [
+        "C144",
+        "C164",
+        "C167",
+        "C169",
+        "C172"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CallDichotomy.lean",
+        "formal/FrontierResearch/Lowering/BottomCounterexample.lean",
+        "formal/FrontierResearch/Lowering/DomainHeads.lean",
+        "formal/FrontierResearch/Lowering/LookupHeads.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-bottom-counterexample.lean",
+        "reviews/2026-12-11-bottom-calls.lean"
+      ]
+    },
+    {
+      "id": "Q148",
+      "title": "Can a shared self-applying identity force every result to end in an arrow?",
+      "status": "resolved",
+      "path": "research/questions/Q148.md",
+      "owner": "",
+      "next_step": "Compare bottom with the exact arrow typing in C174.",
+      "depends_on": [
+        "C173"
+      ],
+      "evidence": [
+        "research/claims/C173.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-bottom-counterexample.lean",
+        "reviews/2026-12-11-bottom-calls.lean"
+      ]
+    },
+    {
+      "id": "C174",
+      "title": "A universal arrow typing suffices to restore every use of an operand",
+      "status": "established",
+      "path": "research/claims/C174.md",
+      "owner": "",
+      "next_step": "Test a two-round computation with an argument that calls its input.",
+      "depends_on": [
+        "C144",
+        "C165",
+        "C173"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UniversalRequests.lean",
+        "formal/FrontierResearch/Lowering/GuardScheme.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-bottom-counterexample.lean"
+      ]
+    },
+    {
+      "id": "Q149",
+      "title": "Does the universal arrow alone suffice to restore every use of a duplicated operand?",
+      "status": "resolved",
+      "path": "research/questions/Q149.md",
+      "owner": "",
+      "next_step": "Use C175 as a negative control for extending the universal arrow test.",
+      "depends_on": [
+        "C174"
+      ],
+      "evidence": [
+        "research/claims/C174.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-bottom-counterexample.lean"
+      ]
+    },
+    {
+      "id": "C175",
+      "title": "A free head in two parallel rounds can force an arrow inside the input type",
+      "status": "established",
+      "path": "research/claims/C175.md",
+      "owner": "",
+      "next_step": "Test the two possible first constructors of the forced domain in C176.",
+      "depends_on": [
+        "C170",
+        "C173"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CallDichotomy.lean",
+        "formal/FrontierResearch/Lowering/DomainProbe.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-domain-probe.lean"
+      ]
+    },
+    {
+      "id": "Q150",
+      "title": "Can a two-round free head fail even the universal arrow test?",
+      "status": "resolved",
+      "path": "research/questions/Q150.md",
+      "owner": "",
+      "next_step": "Test the two possible first constructors of the forced domain in C176.",
+      "depends_on": [
+        "C175"
+      ],
+      "evidence": [
+        "research/claims/C175.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-domain-probe.lean"
+      ]
+    },
+    {
+      "id": "C176",
+      "title": "Two types of one computed free head can have no common declaration",
+      "status": "established",
+      "path": "research/claims/C176.md",
+      "owner": "",
+      "next_step": "Test two requests that one Fω declaration of N can already serve, as in Q152.",
+      "depends_on": [
+        "C144",
+        "C175"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreeHeadConflict.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-free-head-conflict.lean"
+      ]
+    },
+    {
+      "id": "Q151",
+      "title": "Can two types of a computed free head lack any common declaration?",
+      "status": "resolved",
+      "path": "research/questions/Q151.md",
+      "owner": "",
+      "next_step": "Test two requests that one Fω declaration of N can already serve, as in Q152.",
+      "depends_on": [
+        "C176"
+      ],
+      "evidence": [
+        "research/claims/C176.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-free-head-conflict.lean"
+      ]
+    },
+    {
+      "id": "Q152",
+      "title": "Can the two-round example share any pair of F₁ types that already agree in Fω?",
+      "status": "open",
+      "path": "research/questions/Q152.md",
+      "owner": "",
+      "next_step": "Keep the domain prefix fixed and try to lower the observations made by x x and x I.",
+      "depends_on": [
+        "C144",
+        "C175",
+        "C176"
+      ],
+      "evidence": [
+        "research/claims/C176.md",
+        "formal/FrontierResearch/Lowering/FreeHeadConflict.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-free-head-conflict.lean"
       ]
     }
   ]
