@@ -2527,3 +2527,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.check_iff
 #print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.exact_iff
 #print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.never_critical
+#print axioms FrontierResearch.Lowering.CriticalHead.operand_typable
+#print axioms FrontierResearch.Lowering.CriticalHead.empty_to_kinds
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.Passed
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.onlyPassed
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.onlyPassed_iff
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.passed_exact_iff
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.positive_passed_iff
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.passed_typable_iff
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.passed_never_critical
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Mixed.exists_unguarded

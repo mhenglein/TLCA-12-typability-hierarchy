@@ -223,18 +223,11 @@ theorem positive (use : 0 < occurrences 0 b) (norm : redexes (Splice.apps (inst 
       exact fun t kt _ => .inst (.var (a := bot) (by simp [context,hi]) kb) kt)
   exact fun t kt okay => .app (.lam (proper _) (body t kt okay)) arg
 
-private theorem operand_typable (good : F1.Typable (Splice.apps (.app (.lam b) u) vs)) : F1.Typable u := by
-  have head {f : Term} (vs : List Term) (ht : F1.Typable (Splice.apps f vs)) : F1.Typable f := by
-    induction vs generalizing f with
-    | nil => exact ht
-    | cons v vs ih => exact FixedResultReduction.function_typable (ih ht)
-  exact FixedResultReduction.argument_typable (head vs good)
-
 /-- With a normal head contractum the only remaining obligation is the
 operand itself. This includes an erased, open or nonnormal operand. -/
 theorem typable_iff (norm : redexes (Splice.apps (inst b u) vs) = 0) :
     F1.Typable (Splice.apps (.app (.lam b) u) vs) ↔ F1.Typable u := by
-  refine ⟨operand_typable,?_⟩
+  refine ⟨CriticalHead.operand_typable,?_⟩
   intro arg
   by_cases erased : occurrences 0 b = 0
   · exact CriticalHead.head_erasure erased arg (normal_typable norm)

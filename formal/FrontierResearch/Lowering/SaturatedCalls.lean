@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.CriticalHead
+import FrontierResearch.Lowering.CriticalDemands
 
 /-! Reverse a head contraction when each use of the bound identity or first
 projection supplies all the arguments needed to select its result. -/
@@ -71,21 +71,30 @@ theorem allApplied_iff (b : Term) (k : Nat) : allApplied k b = true ↔ Covered 
       exact .app (ihf k hf) (ihv k hv)
 
 
-private def fill (s : Supplier) (k i : Nat) : Term :=
-  if i = k then s.term else .var i
+private def insertValue (k : Nat) (v : Term) (i : Nat) : Term := if i = k then v else .var i
 
-private theorem fill_lift (s : Supplier) (k : Nat) : lift (fill s k) = fill s (k+1) := by
+private theorem lift_insert (k : Nat) (v : Term) :
+    lift (insertValue k v) = insertValue (k+1) (rename Nat.succ v) := by
   funext i
   cases i with
   | zero => rfl
-  | succ i => by_cases h : i = k <;> cases s <;> simp [lift, fill, h, Supplier.term] <;> rfl
+  | succ i => by_cases h : i = k <;> simp [lift,insertValue,h,rename]
+
+private theorem shift_inst (b u : Term) :
+    rename Nat.succ (inst b u) = subst (insertValue 0 (rename Nat.succ u)) b := by
+  rw [inst,TermCandidates.rename_subst]
+  congr 1
+  funext i
+  cases i <;> rfl
+
+private abbrev fill (s : Supplier) (k : Nat) := insertValue k s.term
+
+private theorem fill_lift (s : Supplier) (k : Nat) : lift (fill s k) = fill s (k+1) := by
+  cases s <;> exact lift_insert _ _
 
 private theorem fill_zero (s : Supplier) (b : Term) :
     rename Nat.succ (inst b s.term) = subst (fill s 0) b := by
-  rw [inst, TermCandidates.rename_subst]
-  congr 1
-  funext i
-  cases i <;> cases s <;> rfl
+  cases s <;> exact shift_inst _ _
 
 private abbrev At (s : Supplier) (k : Nat) (m n : Term) : Prop :=
   ∀ {d g t}, WellFormed d g → g[k]? = some s.scheme →
@@ -162,7 +171,7 @@ private theorem call_at (s : Supplier) (arg : At s k a v) :
 
 private theorem restored (cov : Covered mode k b) (s : Supplier) : At s k b (subst (fill s k) b) := by
   induction cov with
-  | other ne => intro d g t wf look h; simpa [subst, fill, ne] using h
+  | other ne => intro d g t wf look h; simpa [subst, fill, insertValue, ne] using h
   | lam cov ih =>
     intro d g t wf look h
     simp only [subst, fill_lift] at h
@@ -173,11 +182,11 @@ private theorem restored (cov : Covered mode k b) (s : Supplier) : At s k b (sub
   | @idCall k a _ ih =>
     intro d g t wf look h
     apply call_at s ih wf look
-    simpa [subst, fill] using h
+    simpa [subst, fill, insertValue] using h
   | @kCall k a b _ _ iha ihb =>
     intro d g t wf look h
     have call : F1.HasType d g (.app (.app s.term (subst (fill s k) a)) (subst (fill s k) b)) t := by
-      simpa [subst, fill] using h
+      simpa [subst, fill, insertValue] using h
     exact children_at call _ ⟨call_at s iha, ihb⟩ wf look
 
 
@@ -303,17 +312,35 @@ private theorem flexible (f : Term) (free : FreeHeadLowering.freeHead (k+1) f = 
     exact .app (ih free hf (.arr (F1.Boundary.typing_is_proper ha) kt)) ha
   | lam b => cases free
 
-private abbrev Changes (s : Supplier) (k : Nat) (m n : Term) : Prop :=
-  ∀ {d g t}, WellFormed d g → g[k]? = some s.scheme → Outer k g →
+private theorem accept_argument (wf : WellFormed d g) (slot : g[k]? = some p) (tail : Outer k g)
+    (free : FreeHeadLowering.freeHead (k+1) f = true) (fn : F1.HasType d g f v) (kt : F1.HasKind d t .star) :
+    F1.HasType d g (.app f (.var k)) t := by
+  have kp := wf p (List.mem_of_getElem? slot)
+  exact .app (flexible f free fn tail (.arr kp kt)) (.var slot kp)
+
+private theorem uniform_wf (n : Nat) : WellFormed d (List.replicate n bot) := by
+  intro a ha
+  rw [(List.mem_replicate.mp ha).2]
+  exact .all (.var rfl)
+
+private theorem initial_outer (p : Ty) (n : Nat) : Outer 0 (p :: List.replicate n bot) := by
+  intro i a gt slot
+  cases i with
+  | zero => omega
+  | succ i => exact (List.mem_replicate.mp (List.mem_of_getElem? (show (List.replicate n bot)[i]? = some a from slot))).2
+
+
+private abbrev Changes (p : Ty) (k : Nat) (m n : Term) : Prop :=
+  ∀ {d g t}, WellFormed d g → g[k]? = some p → Outer k g →
     F1.HasType d g n t → F1.HasType d g m t
 
-private def Children (s : Supplier) (k : Nat) : Term → Term → Prop
-  | .lam b, .lam v => Changes s (k+1) b v
-  | .app f a, .app h b => Changes s k f h ∧ Changes s k a b
+private def Children (p : Ty) (k : Nat) : Term → Term → Prop
+  | .lam b, .lam v => Changes p (k+1) b v
+  | .app f a, .app h b => Changes p k f h ∧ Changes p k a b
   | _, _ => False
 
-private theorem from_children (typed : F1.HasType d g n t) :
-    ∀ m, Children s k m n → WellFormed d g → g[k]? = some s.scheme → Outer k g → F1.HasType d g m t := by
+private theorem from_children (typed : F1.HasType d g n t) (stable : p.rename Nat.succ = p) :
+    ∀ m, Children p k m n → WellFormed d g → g[k]? = some p → Outer k g → F1.HasType d g m t := by
   induction typed with
   | var => intro m rel; cases m <;> exact False.elim rel
   | lam hk hb _ =>
@@ -330,50 +357,40 @@ private theorem from_children (typed : F1.HasType d g n t) :
     intro m rel wf look tail
     apply F1.HasType.gen (ih m rel (well_shift wf _) ?_ (outer_shift tail))
     rw [List.getElem?_map,look]
-    cases s <;> rfl
+    exact congrArg some stable
   | inst _ hk ih => exact fun m rel wf look tail => .inst (ih m rel wf look tail) hk
   | conv _ cv hk ih => exact fun m rel wf look tail => .conv (ih m rel wf look tail) cv hk
 
-private theorem rebuild (s : Supplier) (covers : Covered k b) : Changes s k b (subst (fill s k) b) := by
+private theorem rebuild (s : Supplier) (covers : Covered k b) : Changes s.scheme k b (subst (fill s k) b) := by
+  have stable : s.scheme.rename Nat.succ = s.scheme := by cases s <;> rfl
   induction covers with
-  | other ne => intro d g t wf slot tail h; simpa [subst,fill,ne] using h
+  | other ne => intro d g t wf slot tail h; simpa [subst, fill, insertValue, ne] using h
   | lam _ ih =>
     intro d g t wf slot tail h
     simp only [subst,fill_lift] at h
-    exact from_children h _ ih wf slot tail
+    exact from_children h stable _ ih wf slot tail
   | app _ _ ihf iha =>
     intro d g t wf slot tail h
-    exact from_children h _ ⟨ihf,iha⟩ wf slot tail
+    exact from_children h stable _ ⟨ihf,iha⟩ wf slot tail
   | @call k a _ ih =>
     intro d g t wf slot tail h
-    have direct : F1.HasType d g (.app s.term (subst (fill s k) a)) t := by simpa [subst,fill] using h
+    have direct : F1.HasType d g (.app s.term (subst (fill s k) a)) t := by simpa [subst, fill, insertValue] using h
     have converted := call_at s (k := k) (a := subst (fill s k) a) (fun _ _ h => h) wf slot direct
-    exact from_children converted _ ⟨fun _ _ _ h => h,ih⟩ wf slot tail
+    exact from_children converted stable _ ⟨fun _ _ _ h => h,ih⟩ wf slot tail
   | @pass k f _ free ih =>
     intro d g t wf slot tail h
     obtain ⟨_,_,typed,_⟩ := SpliceFirst.app_parts h rfl
     have fn := ih wf slot tail typed
-    have scheme := F1.Boundary.typing_is_proper (supplies (d := d) (g := g) s)
-    have arg : F1.HasType d g (.var _) s.scheme := .var slot scheme
-    exact .app (flexible f free fn tail (.arr scheme (F1.Boundary.typing_is_proper h))) arg
+    exact accept_argument wf slot tail free fn (F1.Boundary.typing_is_proper h)
 
 private theorem restore_root (s : Supplier) (covers : Covered 0 b)
     (h : F1.HasType d (List.replicate n bot) (inst b s.term) t) :
     F1.HasType d (List.replicate n bot) (.app (.lam b) s.term) t := by
   have arg : F1.HasType d (List.replicate n bot) s.term s.scheme := supplies s
   have karg := F1.Boundary.typing_is_proper arg
-  have wf : WellFormed d (List.replicate n bot) := by
-    intro a ha
-    rw [(List.mem_replicate.mp ha).2]
-    exact .all (.var rfl)
   have shifted := typing_weaken_head h s.scheme
   rw [fill_zero] at shifted
-  have tail : Outer 0 (s.scheme :: List.replicate n bot) := by
-    intro i p gt slot
-    cases i with
-    | zero => omega
-    | succ i => exact (List.mem_replicate.mp (List.mem_of_getElem? (show (List.replicate n bot)[i]? = some p from slot))).2
-  exact .app (.lam karg (rebuild s covers (well_cons karg wf) rfl tail shifted)) arg
+  exact .app (.lam karg (rebuild s covers (well_cons karg (uniform_wf n)) rfl (initial_outer s.scheme n) shifted)) arg
 
 /-- Every F₁ typing in the standard free context survives, including outer type
 rules and arbitrary trailing arguments. -/
@@ -381,11 +398,7 @@ theorem exact_iff (s : Supplier) (covers : Covered 0 b) :
     F1.HasType d (List.replicate n FreeHeadLowering.bottom) (Splice.apps (.app (.lam b) s.term) vs) t ↔
       F1.HasType d (List.replicate n FreeHeadLowering.bottom) (Splice.apps (inst b s.term) vs) t := by
   constructor
-  · intro h
-    apply typing_step h _ (CriticalHead.beta_spine (.beta _ _) vs)
-    intro a ha
-    rw [(List.mem_replicate.mp ha).2]
-    exact .all (.var rfl)
+  · exact fun h => typing_step h (uniform_wf n) (CriticalHead.beta_spine (.beta _ _) vs)
   · exact CriticalHead.restore_spine vs (fun h => restore_root s covers h)
 
 /-- Critical heads must have a bare occurrence outside direct arguments of free heads. -/
@@ -394,10 +407,119 @@ theorem never_critical (s : Supplier) (covers : Covered 0 b) (vs : List Term) :
   intro c
   have good := c.smaller _ (.step (CriticalHead.beta_spine (.beta _ _) vs))
   obtain ⟨_,typed⟩ := CriticalHead.common_context good (Nat.le_refl _)
-  apply c.fails ⟨[],_,_,trivial,_,(exact_iff s covers).mpr typed⟩
-  intro a ha
-  rw [(List.mem_replicate.mp ha).2]
-  exact .all (.var rfl)
+  exact c.fails ⟨[],_,_,trivial,uniform_wf _,(exact_iff s covers).mpr typed⟩
+
+/-- Every occurrence is a direct argument to a free-headed spine. -/
+inductive Passed : Nat → Term → Prop where
+  | other : i ≠ k → Passed k (.var i)
+  | lam : Passed (k+1) b → Passed k (.lam b)
+  | app : Passed k f → Passed k a → Passed k (.app f a)
+  | pass : Passed k f → FreeHeadLowering.freeHead (k+1) f = true → Passed k (.app f (.var k))
+
+def onlyPassed (k : Nat) : Term → Bool
+  | .var i => i != k
+  | .lam b => onlyPassed (k+1) b
+  | .app f a => onlyPassed k f &&
+      (onlyPassed k a || (FreeHeadLowering.freeHead (k+1) f && decide (a = .var k)))
+
+theorem onlyPassed_iff (k : Nat) (b : Term) : onlyPassed k b = true ↔ Passed k b := by
+  constructor
+  · induction b generalizing k with
+    | var i => intro h; exact .other (by simpa [onlyPassed] using h)
+    | lam b ih => intro h; exact .lam (ih _ h)
+    | app f a ihf iha =>
+      simp only [onlyPassed, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+      rintro ⟨hf,ha | ⟨free,rfl⟩⟩
+      · exact .app (ihf _ hf) (iha _ ha)
+      · exact .pass (ihf _ hf) free
+  · intro c
+    induction c with
+    | other ne => simpa [onlyPassed] using ne
+    | lam _ ih => exact ih
+    | app _ _ ihf iha => simp [onlyPassed,ihf,iha]
+    | pass _ free ih => simp [onlyPassed,free,ih]
+
+private theorem rebuild_passed (c : Passed k b) (v : Term) (stable : p.rename Nat.succ = p) :
+    Changes p k b (subst (insertValue k v) b) := by
+  induction c generalizing v with
+  | other ne => intro d g t wf slot tail h; simpa [subst,insertValue,ne] using h
+  | lam _ ih =>
+    intro d g t wf slot tail h
+    simp only [subst,lift_insert] at h
+    exact from_children h stable _ (ih _) wf slot tail
+  | app _ _ ihf iha =>
+    intro d g t wf slot tail h
+    exact from_children h stable _ ⟨ihf v,iha v⟩ wf slot tail
+  | @pass k f _ free ih =>
+    intro d g t wf slot tail h
+    obtain ⟨_,_,hf,_⟩ := SpliceFirst.app_parts h rfl
+    have fn := ih v wf slot tail hf
+    exact accept_argument wf slot tail free fn (F1.Boundary.typing_is_proper h)
+
+private theorem passed_root (c : Passed 0 b) (arg : F1.HasType [] (List.replicate n bot) u p)
+    (h : F1.HasType d (List.replicate n bot) (inst b u) t) :
+    F1.HasType d (List.replicate n bot) (.app (.lam b) u) t := by
+  have stable : p.rename Nat.succ = p := by
+    rw [← ConversionNormal.substVarRename, Shared.closed_sub (F1.Boundary.typing_is_proper arg)]
+  have openArg := CriticalHead.empty_to_kinds (d := d) arg
+  have kp := F1.Boundary.typing_is_proper openArg
+  have shifted := typing_weaken_head h p
+  rw [shift_inst] at shifted
+  exact .app (.lam kp (rebuild_passed c _ stable (well_cons kp (uniform_wf n)) rfl (initial_outer p n) shifted)) openArg
+
+/-- One independent typing of any open or closed operand suffices to restore
+the exact reduct judgment if all copies go directly to free-headed calls. -/
+theorem passed_exact_iff (c : Passed 0 b) (arg : F1.HasType [] (CriticalDemands.context n) u p) :
+    F1.HasType d (CriticalDemands.context n) (Splice.apps (.app (.lam b) u) vs) t ↔
+      F1.HasType d (CriticalDemands.context n) (Splice.apps (inst b u) vs) t :=
+  ⟨fun h => typing_step h (uniform_wf n) (CriticalHead.beta_spine (.beta _ _) vs),
+    CriticalHead.restore_spine vs (fun h => passed_root c arg h)⟩
+
+/-- A used copy supplies the independent operand typing from the reduct itself. -/
+theorem positive_passed_iff (c : Passed 0 b) (used : 0 < FixedOperator.occurrences 0 b)
+    (first : F1.FirstContext d) :
+    F1.HasType d (CriticalDemands.context n) (Splice.apps (.app (.lam b) u) vs) t ↔
+      F1.HasType d (CriticalDemands.context n) (Splice.apps (inst b u) vs) t := by
+  refine ⟨fun h => typing_step h (uniform_wf n) (CriticalHead.beta_spine (.beta _ _) vs), ?_⟩
+  intro h
+  obtain ⟨xs, read⟩ := CriticalDemands.requests_of_reduct (n := n) h
+  obtain ⟨len,each,_⟩ := read.result first
+  cases xs with
+  | nil => simp at len; omega
+  | cons a rest => exact (passed_exact_iff c (each a (by simp))).mpr h
+
+/-- At arbitrary use count, typability of the whole call is equivalent to
+independent typability of its reduct and operand. Both may be open. -/
+theorem passed_typable_iff (c : Passed 0 b) :
+    F1.Typable (Splice.apps (.app (.lam b) u) vs) ↔
+      F1.Typable (Splice.apps (inst b u) vs) ∧ F1.Typable u := by
+  constructor
+  · intro good
+    have arg := CriticalHead.operand_typable good
+    obtain ⟨d,g,t,first,wf,h⟩ := good
+    exact ⟨⟨d,g,t,first,wf,typing_step h wf (CriticalHead.beta_spine (.beta _ _) vs)⟩,arg⟩
+  · rintro ⟨low,arg⟩
+    let n := max (SingleRedex.freeWidth (Splice.apps (inst b u) vs)) (SingleRedex.freeWidth u)
+    obtain ⟨p,hp⟩ := CriticalHead.common_context (n := n) arg (Nat.le_max_right ..)
+    obtain ⟨t,ht⟩ := CriticalHead.common_context (n := n) low (Nat.le_max_left ..)
+    exact ⟨[],_,t,trivial,uniform_wf n,(passed_exact_iff c hp).mpr ht⟩
+
+theorem passed_never_critical (c : Passed 0 b) (u : Term) (vs : List Term) :
+    ¬ CriticalHead.Critical (Splice.apps (.app (.lam b) u) vs) := by
+  intro h
+  exact h.fails ((passed_typable_iff c).mpr ⟨h.smaller _ (.step (CriticalHead.beta_spine (.beta _ _) vs)),h.operand⟩)
+
+
+/-- If collapse fails, at least one of the duplicate uses in the critical
+call occurs outside the permitted free-headed argument positions. -/
+theorem exists_unguarded (bad : ∃ m, Omega.Typable m ∧ ¬ F1.Typable m) :
+    ∃ b u vs, 2 ≤ FixedOperator.occurrences 0 b ∧ onlyPassed 0 b = false ∧
+      CriticalHead.Critical (Splice.apps (.app (.lam b) u) vs) := by
+  obtain ⟨b,u,vs,count,c⟩ := CriticalHead.exists_critical_head bad
+  refine ⟨b,u,vs,count,?_,c⟩
+  cases eq : onlyPassed 0 b with
+  | false => rfl
+  | true => exact (passed_never_critical ((onlyPassed_iff 0 b).mp eq) u vs c).elim
 
 end Mixed
 

@@ -12625,6 +12625,56 @@
       "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.never_critical",
       "module": "FrontierResearch.Lowering.SaturatedCalls",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CriticalHead.operand_typable",
+      "module": "FrontierResearch.Lowering.CriticalHead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CriticalHead.empty_to_kinds",
+      "module": "FrontierResearch.Lowering.CriticalHead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.Passed",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.onlyPassed",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.onlyPassed_iff",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.passed_exact_iff",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.positive_passed_iff",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.passed_typable_iff",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.passed_never_critical",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Mixed.exists_unguarded",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

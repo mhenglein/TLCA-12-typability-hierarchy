@@ -43,7 +43,7 @@ theorem common_context (typed : F1.Typable m) (scope : freeWidth m ≤ n) :
   rw [VariableSpine.subst_vars,rename_id] at h'
   exact close_kinds h' first
 
-private theorem empty_to_kinds (h : F1.HasType [] (env n) m a) : F1.HasType d (env n) m a := by
+theorem empty_to_kinds (h : F1.HasType [] (env n) m a) : F1.HasType d (env n) m a := by
   have here := F1Abstraction.type_subst (e := d) (s := Ty.var) h (by simp)
   simpa [ConversionCore.tyIdentity] using here
 
@@ -226,6 +226,10 @@ theorem free_spine_at_bottom (good : F1.Typable (Splice.apps (.var i) vs))
     F1.HasType [] (List.replicate n FreeHeadLowering.bottom)
       (Splice.apps (.var i) vs) FreeHeadLowering.bottom :=
   free_spine_bottom i vs (spine_good vs (fun _ sub => sub.first good)).2 fit
+
+/-- The operand of a typable head redex has some first-order typing. -/
+theorem operand_typable (good : F1.Typable (Splice.apps (.app (.lam b) u) vs)) : F1.Typable u :=
+  (spine_good vs (fun _ sub => sub.first good)).1 _ .argument
 
 /-- The argument of the leading redex is always a strict subterm. -/
 theorem Critical.operand (c : Critical (Splice.apps (.app (.lam b) u) vs)) : F1.Typable u :=
