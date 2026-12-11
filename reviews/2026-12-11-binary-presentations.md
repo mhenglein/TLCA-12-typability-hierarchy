@@ -1,0 +1,17 @@
+# Review of binary sources and finite presentations
+
+The full statement of TLCA #12 asks about every raw term typable in Fω. These results concern the displayed application and its stated families. All carrier judgments retain the same Curry term λf.λx.f x.
+
+## Independent archive checks
+
+A separate reader exported commit `96c864e26283e9b5eff7f76cab952bf1531efdc9` with `git archive` and built `BinaryRepresentations` and `BinaryArrowWitness` from scratch with Lean 4.33.1 (165 build jobs). The reader tested a constructor whose first argument occurs under a universal. The fresh arrow test rejected it. Supplying a particular computed proper value as a fixed coefficient did give a first-order declaration. Those are different statements. The archived working client initially used native evaluation for the Boolean check. The permanent client instead proves the symbolic beta reduction, identifies its normal form and decides the resulting syntax in the kernel. [Permanent archive client](2026-12-11-binary-archive-client.lean)
+
+The reader separately exported `acb87c88021a232e1efc48a544245ce8c6f3cd0b`, freshly built `BinaryPresentation` and `QuantifiedBinaryFrame` (167 jobs), and ran a concrete framed client. The same declaration has five parameters: four ordinary types and a unary operation. The unary binder is outermost. The two input equations compare equal expression trees before choosing the operation. Its use beneath a universal survives instantiation. The signatures, expression equations and restoration conversions are substantive premises of `BinaryPresentation.uniform`. The theorem alone cannot produce a presentation for arbitrary witnesses.
+
+## Additional controls on the combined source
+
+The [scoped client](2026-12-11-binary-scoped-client.lean) quantifies an original parameter H of kind (★ → ★) → ★. It uses H at the closed monomorphic identity, and uses the quantified frame K(T) = ∀Z.T → Z. Two choices for H expose different first-order requests. The client proves that the original scheme admits both requests, that neither request supplies the other, and that one fixed F₁ declaration serves both. It separately asks for U and U → U from the very same operator probe. The four-equation inversion correctly rules out that entire source.
+
+The cut controls distinguish a binder internal to a candidate subtree from either surrounding binder. Another control changes the ambient kind of the same variable from unary to proper. Only the proper variable is eligible. During integration the example in the first scoped-shell branch used a proper local variable as an application head. The original scope and normality judgments allowed that raw syntax. We changed the binder to unary and added `scopedExample_kind` to verify kinding for every proper input. The unrestricted-head counterexample is an illustration of a raw beta redex; it does not use a well-kinded proper hole in function position. [Cut criterion](../formal/FrontierResearch/Lowering/ProperCut.lean) · [Corrected kind proof](../formal/FrontierResearch/Lowering/ScopedShells.lean)
+
+From `formal/`, run `lake build`, then `lake env lean ../reviews/2026-12-11-binary-archive-client.lean` and `lake env lean ../reviews/2026-12-11-binary-scoped-client.lean`. The first-order presentation still needs a general extraction proof. The bounded experiment has its own coverage and replay instructions. [Experiment](../experiments/records/E001.md) · [Remaining mathematical question](../research/questions/Q101.md)

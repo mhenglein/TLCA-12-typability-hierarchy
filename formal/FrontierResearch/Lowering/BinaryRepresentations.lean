@@ -41,9 +41,6 @@ private theorem body_congr (h : ∀ i, Conv (v i) (w i)) : Conv (body v) (body w
 private theorem body_kind (h : ∀ i, HasKind ctx (v i) .star) : HasKind ctx (body v) .star := by
   apply BinaryProbes.source_kind <;> apply h
 
-private theorem eval_vector (f : Ty) (v : Fin 14 → Ty) (i j : Fin 14) :
-    GenericInterfaceSelectors.applyVector f (inputs v i j) = BinaryProbes.eval f (v i,v j) := rfl
-
 /-- The declaration is chosen from the source alone. It replays the original
 Fω declaration and serves every F₁ request, in every first-order kind context. -/
 theorem uniform {v : Fin 14 → Ty} (proper : ∀ i, HasKind outer (v i) .star)

@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "experiments": []
+  "experiments": [
+    {
+      "id": "E001",
+      "command": [
+        "{python}",
+        "experiments/scoped_operations.py"
+      ],
+      "timeout_seconds": 30,
+      "mode": "diagnostic"
+    }
+  ]
 }

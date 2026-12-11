@@ -288,7 +288,7 @@ theorem source_first_kind
       (.arr (appK hp hq) (appK hr hs))))
     (.arr (.all (.arr (appK he hf) (appK hi hj))) (.arr hx hz))
 
-/-- First-order construction from the two binary constructors and the six
+/-- First-order construction from the two binary constructors and the four
 displayed conversions. -/
 theorem build_first
     (ha : F1.HasKind ctx a.1 .star) (hb : F1.HasKind ctx a.2 .star)

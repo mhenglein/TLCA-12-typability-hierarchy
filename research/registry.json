@@ -92,7 +92,9 @@
         "research/claims/C097.md",
         "research/claims/C109.md",
         "research/claims/C111.md",
-        "research/claims/C113.md"
+        "research/claims/C113.md",
+        "research/claims/C117.md",
+        "reviews/2026-12-11-binary-scoped-client.lean"
       ],
       "reviews": []
     },
@@ -140,7 +142,7 @@
       "status": "open",
       "path": "research/questions/Q008.md",
       "owner": "",
-      "next_step": "Verify the derivation-wide occurrence condition on the original theorem pages and test it against the two-input, three-probe source in C103.",
+      "next_step": "Locate the occurrence definition in the printed 1993 article or its 1992 preprint and test it on Q004.",
       "depends_on": [
         "A002"
       ],
@@ -4200,13 +4202,16 @@
       "status": "open",
       "path": "research/questions/Q099.md",
       "owner": "",
-      "next_step": "Check the crossed arrow example in Lean, then extract the dependencies from the original binary source.",
+      "next_step": "Derive the finite presentation in Q101 from the unrestricted binary source witnesses in C115.",
       "depends_on": [
         "C108",
-        "C113"
+        "C113",
+        "C116",
+        "C117"
       ],
       "evidence": [
-        "research/questions/Q093.md"
+        "research/questions/Q093.md",
+        "research/questions/Q101.md"
       ],
       "reviews": []
     },
@@ -4244,6 +4249,119 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/PackedObservationFamily.lean",
         "formal/FrontierResearch/Lowering/RepeatedPackedObservation.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C115",
+      "title": "A binary source typing is equivalent to four equations",
+      "status": "established",
+      "path": "research/claims/C115.md",
+      "owner": "",
+      "next_step": "Use this inversion to extract the two unrestricted witnesses in Q099.",
+      "depends_on": [
+        "C100",
+        "C103"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BinaryProbes.lean",
+        "formal/FrontierResearch/Lowering/BinaryNormalRows.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-binary-presentations.md",
+        "reviews/2026-12-11-binary-scoped-client.lean"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "One declaration serves all callers of a crossed binary arrow source",
+      "status": "established",
+      "path": "research/claims/C116.md",
+      "owner": "",
+      "next_step": "Extend beyond the fresh arrow test through the finite presentations of C117.",
+      "depends_on": [
+        "C115"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ArrowObservationAlgebra.lean",
+        "formal/FrontierResearch/Lowering/BinaryRepresentations.lean",
+        "formal/FrontierResearch/Lowering/BinaryArrowWitness.lean",
+        "formal/FrontierResearch/Lowering/BinaryCross.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-binary-presentations.md",
+        "reviews/2026-12-11-binary-archive-client.lean",
+        "reviews/2026-12-11-binary-scoped-client.lean"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "A finite presentation gives one declaration for every interpretation of its operations",
+      "status": "established",
+      "path": "research/claims/C117.md",
+      "owner": "",
+      "next_step": "Construct an expression presentation from arbitrary normalized proper-input witnesses.",
+      "depends_on": [
+        "C115"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BinaryPresentation.lean",
+        "formal/FrontierResearch/Lowering/QuantifiedBinaryFrame.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-binary-presentations.md",
+        "reviews/2026-12-11-binary-archive-client.lean",
+        "reviews/2026-12-11-binary-scoped-client.lean"
+      ]
+    },
+    {
+      "id": "C118",
+      "title": "A proper subtree can be extracted exactly when it ignores the intervening binders",
+      "status": "established",
+      "path": "research/claims/C118.md",
+      "owner": "",
+      "next_step": "Construct the full scoped decomposition and show that it preserves the four equalities in C115.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProperCut.lean",
+        "formal/FrontierResearch/Lowering/ScopedShells.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-binary-presentations.md",
+        "reviews/2026-12-11-binary-scoped-client.lean"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Test whole-tree substitution and recovery under binders",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "",
+      "next_step": "Prove the whole-tree property for unbounded well-kinded inputs in Lean.",
+      "depends_on": [],
+      "evidence": [
+        "experiments/scoped_operations.py",
+        "results/E001.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-binary-presentations.md"
+      ]
+    },
+    {
+      "id": "Q101",
+      "title": "Can finite proper-input computations be represented and recovered in one first-order context?",
+      "status": "open",
+      "path": "research/questions/Q101.md",
+      "owner": "",
+      "next_step": "Construct the total extractor and prove it commutes with substituting proper normal inputs.",
+      "depends_on": [
+        "C117",
+        "C118"
+      ],
+      "evidence": [
+        "experiments/records/E001.md",
+        "formal/FrontierResearch/Lowering/BinaryPresentation.lean",
+        "formal/FrontierResearch/Lowering/ProperCut.lean"
       ],
       "reviews": []
     }

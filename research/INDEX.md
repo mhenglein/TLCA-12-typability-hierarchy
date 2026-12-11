@@ -476,9 +476,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the exact bound to distinguish pointwise reconstruction from same-term lowering in Q004.
 
+- [C115: A binary source typing is equivalent to four equations](../research/claims/C115.md) (established)
+  - Owner: unassigned
+  - Next: Use this inversion to extract the two unrestricted witnesses in Q099.
+
+- [C116: One declaration serves all callers of a crossed binary arrow source](../research/claims/C116.md) (established)
+  - Owner: unassigned
+  - Next: Extend beyond the fresh arrow test through the finite presentations of C117.
+
+- [C117: A finite presentation gives one declaration for every interpretation of its operations](../research/claims/C117.md) (established)
+  - Owner: unassigned
+  - Next: Construct an expression presentation from arbitrary normalized proper-input witnesses.
+
+- [C118: A proper subtree can be extracted exactly when it ignores the intervening binders](../research/claims/C118.md) (established)
+  - Owner: unassigned
+  - Next: Construct the full scoped decomposition and show that it preserves the four equalities in C115.
+
 ## Experiments
 
-No records yet.
+- [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
+  - Owner: unassigned
+  - Next: Prove the whole-tree property for unbounded well-kinded inputs in Lean.
 
 ## Questions
 
@@ -508,7 +526,7 @@ No records yet.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
-  - Next: Verify the derivation-wide occurrence condition on the original theorem pages and test it against the two-input, three-probe source in C103.
+  - Next: Locate the occurrence definition in the printed 1993 article or its 1992 preprint and test it on Q004.
 
 - [Q009: Can the saturated and curried rules be related on the same pure term?](../research/questions/Q009.md) (open)
   - Owner: unassigned
@@ -872,8 +890,12 @@ No records yet.
 
 - [Q099: Can two binary type functions share one application declaration when dependencies run both ways?](../research/questions/Q099.md) (open)
   - Owner: unassigned
-  - Next: Check the crossed arrow example in Lean, then extract the dependencies from the original binary source.
+  - Next: Derive the finite presentation in Q101 from the unrestricted binary source witnesses in C115.
 
 - [Q100: Do three monomorphic tests recover all stored points when targets repeat?](../research/questions/Q100.md) (resolved)
   - Owner: unassigned
   - Next: Use the result on repeated leaves when evaluating first-order encodings in Q004.
+
+- [Q101: Can finite proper-input computations be represented and recovered in one first-order context?](../research/questions/Q101.md) (open)
+  - Owner: unassigned
+  - Next: Construct the total extractor and prove it commutes with substituting proper normal inputs.
