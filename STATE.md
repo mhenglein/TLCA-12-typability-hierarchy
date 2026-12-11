@@ -1,6 +1,8 @@
 # Current research state
 
-**TLCA #12 remains open.** Lean now derives one F₁ declaration for any closed supplier whose source derivation passes the finite-observation test. The checker finds the inputs used by a higher-order constructor H. It reconstructs the same raw term, and every genuine first-order caller can use the same declaration. A separate theorem handles inputs such as λZ.X that depend on a locally bound type X. It only needs to recover the supplier's final type, provided its type instantiations have first-order kinds. [Finite-observation theorem and whole program](research/claims/C127.md) · [Result-type theorem](research/claims/C128.md) · [Exact range of the open family](research/claims/C129.md)
+**TLCA #12 remains open.** Lean proves that one F₁ declaration can handle both a fixed input to H and inputs that depend on a locally bound type X. A fresh variable lets the checker tell those uses apart. Every supplier whose source proof passes the check keeps its raw term and serves all its actual first-order requests. One closed program chooses X at two different types after the declaration is fixed. [General theorem and checker](research/claims/C130.md) · [Closed program](research/claims/C131.md) · [Limit of a single substitution](research/claims/C132.md)
+
+Earlier results cover a finite table of closed unary inputs and a separate method that checks only the supplier’s result. [Finite observations](research/claims/C127.md) · [Result recovery](research/claims/C128.md)
 
 For every source in the binary two-probe class, one F₁ declaration types the unchanged term λf.λx.f x and serves all its actual first-order callers. It also works inside an entire unreduced program when higher-order steps in the client are confined to lookups of that declaration. A checked program makes two incompatible requests of it. [Whole-program theorem and example](research/claims/C125.md) [Exact theorem](research/claims/C121.md) · [Lean proof](formal/FrontierResearch/Lowering/BinaryLowering.lean)
 
@@ -61,7 +63,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#108 · Fixed and open inputs](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/108) | Can the same H see I and λZ.X under a shared declaration that survives X := U? [Concrete test and prior failure](research/questions/Q108.md) |
+| [#109 · Several fixed inputs and one open family](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/109) | Can the same H handle a finite list of closed monomorphic inputs and every λZ.X? [First mixed result and test](research/questions/Q109.md) |
 | [#4 · Specialization](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | For a rejected higher-order declaration, find one replacement that works at its computed uses and at its supplier. [Exact criterion](research/claims/C076.md) · [Checked whole proofs](research/claims/C077.md) |
 | [#21 · Recovering a whole derivation](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/21) | Which additional raw proofs can be retyped when the finite-table test fails? [Checked condition](research/claims/C017.md) |
 | [#26 · Distinct observations](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/26) | Track an input that can depend on the higher-order binder itself, or a family passed through more than one generic function. [Known cases](research/questions/Q026.md) |

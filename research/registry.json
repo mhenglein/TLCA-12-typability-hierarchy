@@ -4631,7 +4631,7 @@
       "status": "established",
       "path": "research/claims/C128.md",
       "owner": "",
-      "next_step": "Study simultaneous fixed and open input families and higher-order instantiations.",
+      "next_step": "Use C130 for mixed fixed and open inputs. Test genuine higher-order instantiations of a shared H in Q004.",
       "depends_on": [
         "C076",
         "C092"
@@ -4707,10 +4707,10 @@
     {
       "id": "Q108",
       "title": "Can fixed and type-dependent observations share one declaration through ordinary instantiation?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q108.md",
       "owner": "",
-      "next_step": "Test one fixed and one proper-type-dependent observation of the same H against C029.",
+      "next_step": "Generalize the fixed probe in Q109 and separately study higher-order instantiations of shared H in Q004.",
       "depends_on": [
         "C029",
         "C127",
@@ -4718,11 +4718,15 @@
         "C129"
       ],
       "evidence": [
-        "research/claims/C029.md",
-        "research/claims/C127.md",
-        "research/claims/C128.md"
+        "formal/FrontierResearch/Lowering/MixedSchemeTrace.lean",
+        "formal/FrontierResearch/Lowering/MixedSchemeTransport.lean",
+        "formal/FrontierResearch/Lowering/MixedSchemeClients.lean",
+        "formal/FrontierResearch/Lowering/MixedConstructorBoundary.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-11-mixed-observations.md",
+        "reviews/2026-12-11-mixed-observations.lean"
+      ]
     },
     {
       "id": "C129",
@@ -4730,7 +4734,7 @@
       "status": "established",
       "path": "research/claims/C129.md",
       "owner": "",
-      "next_step": "Check whether the same property survives adjoining a distinct slot for H I in Q108.",
+      "next_step": "C130 proves proper reflection with a fixed identity slot. Study several fixed slots in Q109.",
       "depends_on": [
         "C128",
         "C004"
@@ -4743,6 +4747,85 @@
         "reviews/2026-12-11-slot-lowering.md",
         "reviews/2026-12-11-endpoint-recovery.lean"
       ]
+    },
+    {
+      "id": "C130",
+      "title": "A fresh probe recognizes mixed interfaces and lowers every passing producer",
+      "status": "established",
+      "path": "research/claims/C130.md",
+      "owner": "",
+      "next_step": "Extend the fixed identity input to several distinct monomorphic unary inputs in Q109.",
+      "depends_on": [
+        "C126",
+        "C127",
+        "C129"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MixedSchemeImage.lean",
+        "formal/FrontierResearch/Lowering/MixedSchemeTrace.lean",
+        "formal/FrontierResearch/Lowering/SlotTrace.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-observations.md",
+        "reviews/2026-12-11-mixed-observations.lean"
+      ]
+    },
+    {
+      "id": "C131",
+      "title": "The same mixed scheme survives outer substitution and serves both calls of a closed program",
+      "status": "established",
+      "path": "research/claims/C131.md",
+      "owner": "",
+      "next_step": "Check which further shared higher-order instantiations preserve one declaration in Q004.",
+      "depends_on": [
+        "C029",
+        "C130"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MixedSchemeTransport.lean",
+        "formal/FrontierResearch/Lowering/MixedSchemeClients.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-observations.md",
+        "reviews/2026-12-11-mixed-observations.lean"
+      ]
+    },
+    {
+      "id": "C132",
+      "title": "One higher-order substitution cannot give independent fixed and constant-input observations",
+      "status": "established",
+      "path": "research/claims/C132.md",
+      "owner": "",
+      "next_step": "Use the obstruction as a boundary check for extensions of Q109.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MixedConstructorBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-observations.md",
+        "reviews/2026-12-11-mixed-observations.lean"
+      ]
+    },
+    {
+      "id": "Q109",
+      "title": "Can several fixed monomorphic inputs and every constant input share one declaration?",
+      "status": "open",
+      "path": "research/questions/Q109.md",
+      "owner": "",
+      "next_step": "Test I and the duplicating arrow constructor against the live constant-input family in a single actual supplier.",
+      "depends_on": [
+        "C111",
+        "C130",
+        "C131",
+        "C132"
+      ],
+      "evidence": [
+        "research/claims/C111.md",
+        "research/claims/C130.md"
+      ],
+      "reviews": []
     }
   ]
 }

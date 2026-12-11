@@ -1,4 +1,6 @@
 import FrontierResearch.Lowering.MixedSchemeTrace
+import FrontierResearch.Lowering.MixedSchemeClients
+import FrontierResearch.Lowering.MixedConstructorBoundary
 import FrontierResearch.Lowering.TransportRead
 
 /-! A check against the same source scheme and raw term as the older
@@ -102,5 +104,40 @@ example : MixedSchemeImage.accepts [un] live = false := by
 
 #guard !MixedSchemeImage.accepts [un] live
 
-end MixedObservationReview
+-- The actual instantiation argument has unary kind. Bare S and its expansion
+-- can encode the same argument, and either suffices in the replayed inst rule.
+private abbrev gu := Ty.app (.var 0) u
+private theorem kgu : HasKind [un,hi] gu .star := .app (.var rfl) (.all (.arr (.var rfl) (.var rfl)))
+private theorem kuArg : HasKind [hi] (ConstantQueries.backwardHead (.var 0)) un :=
+  MixedSchemeTransport.valid [] (i := 0) rfl
+private def unaryCall : OmegaTrace.Trace [hi] [] Term.identity
+    (instantiate (.arr gu gu) (ConstantQueries.backwardHead (.var 0))) :=
+  .inst (.gen (.lam kgu (.var rfl kgu))) kuArg
 
+example : MixedSchemeTrace.check [] [] unaryCall = true := by
+  have atom : SlotTrace.Represents (MixedSchemeTrace.basis []) [un] gu gu .star :=
+    ⟨.app (.var rfl) (.all (.arr (.var rfl) (.var rfl))),.refl⟩
+  have arg : SlotTrace.Represents (MixedSchemeTrace.basis []) [] (.var 0)
+      (ConstantQueries.backwardHead (.var 0)) un := ⟨.var rfl,.refl⟩
+  apply (MixedSchemeTrace.check_iff unaryCall rfl).mpr
+  exact ⟨⟨_,.arr atom.kind atom.kind,.arr atom.compare atom.compare⟩,⟨_,arg⟩,
+    inferInstance,⟨_,atom⟩,trivial⟩
+
+#guard MixedSchemeTrace.check [] [] unaryCall
+
+-- No constructor in any outer context can answer the two probes independently.
+example {t : Ty} {tail : List Kind} (h : HasKind (un :: .star :: tail) t hi) :
+    ¬ (Conv (.app t Conversion.identity) (.var 1) ∧
+      Conv (.app t (.abs .star (.var 2))) (.app (.var 0) (.var 1))) :=
+  MixedConstructorBoundary.no_mixed_with_parameters h
+
+-- The unreduced two-call program has the same proper result in both calculi.
+example :
+    let program := Term.app (.lam IdentityClientTraces.twoUseBody) MixedSchemeClients.supplier
+    let left := MixedSchemeClients.request false
+    let right := MixedSchemeClients.request true
+    let result := Ty.arr (.arr left (.arr right u)) u
+    HasType [] [] program result ∧ F1.HasType [] [] program result ∧ ¬ Conv left right :=
+  MixedSchemeClients.whole_program
+
+end MixedObservationReview

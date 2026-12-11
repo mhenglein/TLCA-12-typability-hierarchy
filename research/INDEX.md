@@ -530,11 +530,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C128: A result-type round trip suffices for uniform lowering of producers with ordinary instantiations](../research/claims/C128.md) (established)
   - Owner: unassigned
-  - Next: Study simultaneous fixed and open input families and higher-order instantiations.
+  - Next: Use C130 for mixed fixed and open inputs. Test genuine higher-order instantiations of a shared H in Q004.
 
 - [C129: The constant-input interpretation recovers every proper first-order interface and reflects equality](../research/claims/C129.md) (established)
   - Owner: unassigned
-  - Next: Check whether the same property survives adjoining a distinct slot for H I in Q108.
+  - Next: C130 proves proper reflection with a fixed identity slot. Study several fixed slots in Q109.
+
+- [C130: A fresh probe recognizes mixed interfaces and lowers every passing producer](../research/claims/C130.md) (established)
+  - Owner: unassigned
+  - Next: Extend the fixed identity input to several distinct monomorphic unary inputs in Q109.
+
+- [C131: The same mixed scheme survives outer substitution and serves both calls of a closed program](../research/claims/C131.md) (established)
+  - Owner: unassigned
+  - Next: Check which further shared higher-order instantiations preserve one declaration in Q004.
+
+- [C132: One higher-order substitution cannot give independent fixed and constant-input observations](../research/claims/C132.md) (established)
+  - Owner: unassigned
+  - Next: Use the obstruction as a boundary check for extensions of Q109.
 
 ## Experiments
 
@@ -968,6 +980,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use C128 where the two substitutions recover the complete result.
 
-- [Q108: Can fixed and type-dependent observations share one declaration through ordinary instantiation?](../research/questions/Q108.md) (open)
+- [Q108: Can fixed and type-dependent observations share one declaration through ordinary instantiation?](../research/questions/Q108.md) (resolved)
   - Owner: unassigned
-  - Next: Test one fixed and one proper-type-dependent observation of the same H against C029.
+  - Next: Generalize the fixed probe in Q109 and separately study higher-order instantiations of shared H in Q004.
+
+- [Q109: Can several fixed monomorphic inputs and every constant input share one declaration?](../research/questions/Q109.md) (open)
+  - Owner: unassigned
+  - Next: Test I and the duplicating arrow constructor against the live constant-input family in a single actual supplier.

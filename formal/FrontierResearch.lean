@@ -1,4 +1,7 @@
 import FrontierResearch.Lowering.ObservedInputs
+import FrontierResearch.Lowering.MixedSchemeTrace
+import FrontierResearch.Lowering.MixedSchemeClients
+import FrontierResearch.Lowering.MixedConstructorBoundary
 import FrontierResearch.Lowering.ConstantQueryImage
 import FrontierResearch.Lowering.FiniteProperPresentation
 import FrontierResearch.Lowering.BinaryPrograms

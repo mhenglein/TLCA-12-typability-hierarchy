@@ -10975,6 +10975,161 @@
       "name": "FrontierResearch.Lowering.ConstantQueryImage.uniform",
       "module": "FrontierResearch.Lowering.ConstantQueryImage",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTransport.interpret",
+      "module": "FrontierResearch.Lowering.MixedSchemeTransport",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTransport.slots",
+      "module": "FrontierResearch.Lowering.MixedSchemeTransport",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTransport.source",
+      "module": "FrontierResearch.Lowering.MixedSchemeTransport",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTransport.valid",
+      "module": "FrontierResearch.Lowering.MixedSchemeTransport",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTransport.unary_collision",
+      "module": "FrontierResearch.Lowering.MixedSchemeTransport",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTransport.source_subst",
+      "module": "FrontierResearch.Lowering.MixedSchemeTransport",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTransport.recover",
+      "module": "FrontierResearch.Lowering.MixedSchemeTransport",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTransport.pass_instance",
+      "module": "FrontierResearch.Lowering.MixedSchemeTransport",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeImage.candidate",
+      "module": "FrontierResearch.Lowering.MixedSchemeImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeImage.recovers",
+      "module": "FrontierResearch.Lowering.MixedSchemeImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeImage.reflects",
+      "module": "FrontierResearch.Lowering.MixedSchemeImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeImage.accepts",
+      "module": "FrontierResearch.Lowering.MixedSchemeImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeImage.candidate_correct",
+      "module": "FrontierResearch.Lowering.MixedSchemeImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeImage.accepts_iff",
+      "module": "FrontierResearch.Lowering.MixedSchemeImage",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTrace.basis",
+      "module": "FrontierResearch.Lowering.MixedSchemeTrace",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTrace.check",
+      "module": "FrontierResearch.Lowering.MixedSchemeTrace",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTrace.check_iff",
+      "module": "FrontierResearch.Lowering.MixedSchemeTrace",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTrace.uniform",
+      "module": "FrontierResearch.Lowering.MixedSchemeTrace",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeTrace.open_typable",
+      "module": "FrontierResearch.Lowering.MixedSchemeTrace",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeClients.supplier",
+      "module": "FrontierResearch.Lowering.MixedSchemeClients",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeClients.declaration",
+      "module": "FrontierResearch.Lowering.MixedSchemeClients",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeClients.original",
+      "module": "FrontierResearch.Lowering.MixedSchemeClients",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeClients.supplier_types",
+      "module": "FrontierResearch.Lowering.MixedSchemeClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeClients.request",
+      "module": "FrontierResearch.Lowering.MixedSchemeClients",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeClients.calls",
+      "module": "FrontierResearch.Lowering.MixedSchemeClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedSchemeClients.whole_program",
+      "module": "FrontierResearch.Lowering.MixedSchemeClients",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedConstructorBoundary.no_mixed_body",
+      "module": "FrontierResearch.Lowering.MixedConstructorBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedConstructorBoundary.no_mixed",
+      "module": "FrontierResearch.Lowering.MixedConstructorBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedConstructorBoundary.no_mixed_with_parameters",
+      "module": "FrontierResearch.Lowering.MixedConstructorBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SlotRecognition.scan",
+      "module": "FrontierResearch.Lowering.SlotRecognition",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperEta.under_prefix",
+      "module": "FrontierResearch.Lowering.ProperEta",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
