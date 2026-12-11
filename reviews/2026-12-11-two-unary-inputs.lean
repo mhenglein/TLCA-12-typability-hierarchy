@@ -238,6 +238,12 @@ private abbrev H1D_expected : Ty :=
   .all .star (.arr (.arr (.var 0) (.var 0))
     (.arr (.var 0) (.var 0)))
 
+private abbrev client : Term := IdentityClientTraces.twoUseBody
+private abbrev target : Ty :=
+  .arr (.arr requestH1 (.arr requestH2 U)) U
+private abbrev wholeProgram : Term :=
+  .app (.lam client) (F1.Q010.numeral 1)
+
 theorem requested_shapes :
     H1I = U ∧ H1D = H1D_expected ∧ H2I = U ∧ H2D = .arr U U := by
   constructor
@@ -253,6 +259,18 @@ private theorem requestH1_call :
 private theorem requestH2_call :
     HasType [] [originalSource] (.var 0) requestH2 :=
   call_at H2 H2I H2D H2_kind H2I_omega H2D_omega H2_at_I H2_at_D
+
+private theorem requestH1_kind : F1.HasKind [] requestH1 .star := by
+  exact BinaryProbes.source_first_kind
+    H1I_kind H1D_kind H1D_kind H1I_kind H1I_kind H1D_kind
+    H1D_kind H1I_kind H1I_kind H1D_kind H1D_kind H1I_kind
+    H1I_kind H1D_kind
+
+private theorem requestH2_kind : F1.HasKind [] requestH2 .star := by
+  exact BinaryProbes.source_first_kind
+    H2I_kind H2D_kind H2D_kind H2I_kind H2I_kind H2D_kind
+    H2D_kind H2I_kind H2I_kind H2D_kind H2D_kind H2I_kind
+    H2I_kind H2D_kind
 
 private theorem request_result_of_conversion
     (eq : Conv requestH1 requestH2) : Conv H1D H2D := by
@@ -297,22 +315,49 @@ theorem one_supplier_two_unary_calls :
       source_for_uniform
   have callH1 := requestH1_call
   have callH2 := requestH2_call
-  have sourceH1 : F1.HasKind [] requestH1 .star := by
-    exact BinaryProbes.source_first_kind
-      H1I_kind H1D_kind H1D_kind H1I_kind H1I_kind H1D_kind
-      H1D_kind H1I_kind H1I_kind H1D_kind H1D_kind H1I_kind
-      H1I_kind H1D_kind
-  have sourceH2 : F1.HasKind [] requestH2 .star := by
-    exact BinaryProbes.source_first_kind
-      H2I_kind H2D_kind H2D_kind H2I_kind H2I_kind H2D_kind
-      H2D_kind H2I_kind H2I_kind H2D_kind H2D_kind H2I_kind
-      H2I_kind H2D_kind
   have firstH1 := allCalls (d := []) (t := requestH1)
-    True.intro sourceH1 callH1
+    True.intro requestH1_kind callH1
   have firstH2 := allCalls (d := []) (t := requestH2)
-    True.intro sourceH2 callH2
+    True.intro requestH2_kind callH2
   rw [sourceValues_body] at highLookup
   exact ⟨p, hp, by simpa [OpenObservations.quantify, originalSource] using highLookup,
     firstH1, firstH2, requests_incomparable.1, requests_incomparable.2⟩
+
+/-! Put the two lookups back into the shared binder.  The original Fω body
+uses one declaration `originalSource` twice.  The replay uses the one `p`
+returned above at both positions, and the outer application remains
+unreduced. -/
+
+theorem joint_use_same_result :
+    ∃ p,
+      HasType [] [] wholeProgram target ∧
+      F1.HasType [] [] wholeProgram target ∧
+      F1.HasType [] [] (F1.Q010.numeral 1) p ∧
+      HasType [] [originalSource] client target ∧
+      F1.HasType [] [p] client target := by
+  obtain ⟨p, hp, _, lowH1, lowH2, _, _⟩ := one_supplier_two_unary_calls
+  obtain ⟨trace, cover⟩ := IdentityClientTraces.two_uses
+    (a := originalSource) (left := requestH1) (right := requestH2)
+    (result := U) originalSource_kind requestH1_kind requestH2_kind U_kind
+    requestH1_call requestH2_call
+  have bodyOmega : HasType [] [originalSource] client target := trace.typing
+  have sourceOmega : HasType [] [] (F1.Q010.numeral 1) originalSource :=
+    original_source_types
+  have bodyF1 : F1.HasType [] [p] client target :=
+    IdentityClientTraces.replay cover (F1.Boundary.typing_is_proper hp)
+      True.intro rfl (by
+        intro j b ne h
+        cases j with
+        | zero => exact (ne rfl).elim
+        | succ j => exact h) (by
+        intro r hr
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact lowH1
+        · exact List.mem_singleton.mp hr ▸ lowH2)
+  have wholeOmega : HasType [] [] wholeProgram target :=
+    .app (.lam originalSource_kind bodyOmega) sourceOmega
+  have wholeF1 : F1.HasType [] [] wholeProgram target :=
+    .app (.lam (F1.Boundary.typing_is_proper hp) bodyF1) hp
+  exact ⟨p, wholeOmega, wholeF1, hp, bodyOmega, bodyF1⟩
 
 end FrontierResearch.Lowering.TwoUnaryInputsAudit
