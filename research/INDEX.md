@@ -478,7 +478,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C115: A binary source typing is equivalent to four equations](../research/claims/C115.md) (established)
   - Owner: unassigned
-  - Next: Use this inversion to extract the two unrestricted witnesses in Q099.
+  - Next: Use the inversion in C121 when varying the source shape.
 
 - [C116: One declaration serves all callers of a crossed binary arrow source](../research/claims/C116.md) (established)
   - Owner: unassigned
@@ -486,21 +486,33 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C117: A finite presentation gives one declaration for every interpretation of its operations](../research/claims/C117.md) (established)
   - Owner: unassigned
-  - Next: Construct an expression presentation from arbitrary normalized proper-input witnesses.
+  - Next: Reuse its supplier theorem for other layouts after establishing the source equations.
 
 - [C118: A proper subtree can be extracted exactly when it ignores the intervening binders](../research/claims/C118.md) (established)
   - Owner: unassigned
-  - Next: Construct the full scoped decomposition and show that it preserves the four equalities in C115.
+  - Next: Use the scoped cut criterion in C119 and the recursive compiler in C120.
 
 - [C119: Canonical cuts preserve ordered holes and proper substitutions](../research/claims/C119.md) (established)
   - Owner: unassigned
-  - Next: Apply the size bound and substitution theorem recursively to compile complete types.
+  - Next: Use its ordered-child and substitution theorems in C120.
+
+- [C120: Finite proper-input computations have one exact first-order presentation](../research/claims/C120.md) (established)
+  - Owner: unassigned
+  - Next: Use on other source interfaces; investigate unary constructor arguments separately.
+
+- [C121: Every source in the binary two-probe class has one F₁ declaration](../research/claims/C121.md) (established)
+  - Owner: unassigned
+  - Next: Extend the supplier construction to other operator and operand interfaces in Q093.
+
+- [C122: A unary constructor call below a universal escapes the fixed-name query grammar](../research/claims/C122.md) (established)
+  - Owner: unassigned
+  - Next: Check a binder-aware form with both an ambient higher-kind operation and a local unary call.
 
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
   - Owner: unassigned
-  - Next: Prove the whole-tree property for unbounded well-kinded inputs in Lean.
+  - Next: Keep this implementation as an independent comparison with C120.
 
 ## Questions
 
@@ -514,7 +526,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Extend shared declarations beyond the independent unary interface of C108. Q099 isolates mixed dependencies at binary inputs.
+  - Next: Treat a unary constructor input under a binder in Q102, then recover a supplier shared by actual callers.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -870,7 +882,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q093: Can two independently quantified operands meet at one type before picking a caller?](../research/questions/Q093.md) (open)
   - Owner: unassigned
-  - Next: Test two binary functions with one dependency in each direction in Q099.
+  - Next: Test quantified operator and operand templates outside the unary and binary two-probe classes.
 
 - [Q094: Is every nonconstant unary constructor injective on proper type inputs?](../research/questions/Q094.md) (resolved)
   - Owner: unassigned
@@ -892,14 +904,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use C113 when assessing decoder-based lowerings in Q004.
 
-- [Q099: Can two binary type functions share one application declaration when dependencies run both ways?](../research/questions/Q099.md) (open)
+- [Q099: Can two binary type functions share one application declaration when dependencies run both ways?](../research/questions/Q099.md) (resolved)
   - Owner: unassigned
-  - Next: Derive the finite presentation in Q101 from the unrestricted binary source witnesses in C115.
+  - Next: Use C121 for the binary interface and retain Q093 for other templates.
 
 - [Q100: Do three monomorphic tests recover all stored points when targets repeat?](../research/questions/Q100.md) (resolved)
   - Owner: unassigned
   - Next: Use the result on repeated leaves when evaluating first-order encodings in Q004.
 
-- [Q101: Can finite proper-input computations be represented and recovered in one first-order context?](../research/questions/Q101.md) (open)
+- [Q101: Can finite proper-input computations be represented and recovered in one first-order context?](../research/questions/Q101.md) (resolved)
   - Owner: unassigned
-  - Next: Construct the total extractor and prove it commutes with substituting proper normal inputs.
+  - Next: Use the general presentation in C120. Test constructor-valued inputs in Q102.
+
+- [Q102: Can a first-order presentation follow a unary constructor call under a binder?](../research/questions/Q102.md) (open)
+  - Owner: unassigned
+  - Next: Identify a larger class of order-two sources admitting one binder-aware expression.

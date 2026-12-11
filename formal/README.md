@@ -15,6 +15,9 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 
 | Question | Lean declaration | Source |
 |---|---|---|
+| Can one declaration serve every binary source and caller in #99? | `BinaryLowering.uniform` | [Source-to-supplier theorem](FrontierResearch/Lowering/BinaryLowering.lean) |
+| Can a finite system of functions with proper inputs share one signature? | `ProperCode.call`, `ProperCode.encode_iff`, `FiniteProperPresentation.build` | [Substitution and exact equality](FrontierResearch/Lowering/ProperCode.lean) · [Mixed arities and one interpretation](FrontierResearch/Lowering/FiniteProperPresentation.lean) |
+| Why does an actual unary constructor input need further work? | `UnaryBinderBoundary.no_source_template`, `specialize`, `inhabited` | [Two probes under a binder](FrontierResearch/Lowering/UnaryBinderBoundary.lean) |
 | What does the full Fω source force? | `BinaryProbes.source_iff`, `BinaryNormalRows.source_iff` | [Four equations](FrontierResearch/Lowering/BinaryProbes.lean) · [Literal equalities of normal trees](FrontierResearch/Lowering/BinaryNormalRows.lean) |
 | Can both dependencies cross? | `BinaryCross.uniform_agreement`, `BinaryCross.shared_supplier`, `BinaryArrowWitness.from_observations` | [Exact coordinate equations](FrontierResearch/Lowering/BinaryCross.lean) · [Fresh-argument test](FrontierResearch/Lowering/BinaryArrowWitness.lean) |
 | Can one declaration carry an input beneath a quantifier? | `BinaryPresentation.uniform`, `QuantifiedBinaryFrame.family` | [Finite presentation](FrontierResearch/Lowering/BinaryPresentation.lean) · [Quantified family](FrontierResearch/Lowering/QuantifiedBinaryFrame.lean) · [Two actual incomparable calls](../reviews/2026-12-11-binary-scoped-client.lean) |

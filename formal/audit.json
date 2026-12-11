@@ -9910,6 +9910,241 @@
       "name": "FrontierResearch.Lowering.ProperInputs.equal_iff",
       "module": "FrontierResearch.Lowering.ProperInputs",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CanonicalOperation.Shell.mapHoles",
+      "module": "FrontierResearch.Lowering.CanonicalOperation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.CanonicalOperation.ofOperation",
+      "module": "FrontierResearch.Lowering.CanonicalOperation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CanonicalOperation.planHoles",
+      "module": "FrontierResearch.Lowering.CanonicalOperation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.CanonicalOperation.Plan.run_agree",
+      "module": "FrontierResearch.Lowering.CanonicalOperation",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CanonicalOperation.meaning",
+      "module": "FrontierResearch.Lowering.CanonicalOperation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CanonicalOperation.extracted_kind",
+      "module": "FrontierResearch.Lowering.CanonicalOperation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CanonicalOperation.extracted_apply",
+      "module": "FrontierResearch.Lowering.CanonicalOperation",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RecursiveCuts.formalContext",
+      "module": "FrontierResearch.Lowering.RecursiveCuts",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RecursiveCuts.compile",
+      "module": "FrontierResearch.Lowering.RecursiveCuts",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RecursiveCuts.compile_ground_node",
+      "module": "FrontierResearch.Lowering.RecursiveCuts",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RecursiveCuts.compile_subst",
+      "module": "FrontierResearch.Lowering.RecursiveCuts",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.meaning",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.TypedNames",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.ground",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.value",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.value_fill",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.value_names",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.encode",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.operator",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.encode_names",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.operator_names",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.restore",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.encode_iff",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProperCode.call",
+      "module": "FrontierResearch.Lowering.ProperCode",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteProperPresentation.FunctionIn",
+      "module": "FrontierResearch.Lowering.FiniteProperPresentation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteProperPresentation.Call",
+      "module": "FrontierResearch.Lowering.FiniteProperPresentation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteProperPresentation.Call.output",
+      "module": "FrontierResearch.Lowering.FiniteProperPresentation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteProperPresentation.Presentation",
+      "module": "FrontierResearch.Lowering.FiniteProperPresentation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FiniteProperPresentation.build",
+      "module": "FrontierResearch.Lowering.FiniteProperPresentation",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryLowering.uniform",
+      "module": "FrontierResearch.Lowering.BinaryLowering",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.input",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.body",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.output",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.input_kind",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.body_kind",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.output_kind",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.specialize",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.source",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.evaluates",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.inhabited",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.outputName",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.output_cut",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.Template",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.Template.run",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.no_template",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.output_code",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UnaryBinderBoundary.no_source_template",
+      "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

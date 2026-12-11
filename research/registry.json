@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Extend shared declarations beyond the independent unary interface of C108. Q099 isolates mixed dependencies at binary inputs.",
+      "next_step": "Treat a unary constructor input under a binder in Q102, then recover a supplier shared by actual callers.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -94,7 +94,9 @@
         "research/claims/C111.md",
         "research/claims/C113.md",
         "research/claims/C117.md",
-        "reviews/2026-12-11-binary-scoped-client.lean"
+        "reviews/2026-12-11-binary-scoped-client.lean",
+        "research/claims/C121.md",
+        "research/claims/C122.md"
       ],
       "reviews": []
     },
@@ -3882,7 +3884,7 @@
       "status": "open",
       "path": "research/questions/Q093.md",
       "owner": "",
-      "next_step": "Test two binary functions with one dependency in each direction in Q099.",
+      "next_step": "Test quantified operator and operand templates outside the unary and binary two-probe classes.",
       "depends_on": [
         "C098",
         "C099",
@@ -3899,7 +3901,8 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/ApplicationResultRead.lean",
         "formal/FrontierResearch/Lowering/ConstructorInput.lean",
-        "formal/FrontierResearch/Lowering/FiniteConstructor.lean"
+        "formal/FrontierResearch/Lowering/FiniteConstructor.lean",
+        "research/claims/C121.md"
       ],
       "reviews": []
     },
@@ -4199,10 +4202,10 @@
     {
       "id": "Q099",
       "title": "Can two binary type functions share one application declaration when dependencies run both ways?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q099.md",
       "owner": "",
-      "next_step": "Derive the finite presentation in Q101 from the unrestricted binary source witnesses in C115.",
+      "next_step": "Use C121 for the binary interface and retain Q093 for other templates.",
       "depends_on": [
         "C108",
         "C113",
@@ -4211,7 +4214,8 @@
       ],
       "evidence": [
         "research/questions/Q093.md",
-        "research/questions/Q101.md"
+        "research/questions/Q101.md",
+        "research/claims/C121.md"
       ],
       "reviews": []
     },
@@ -4258,7 +4262,7 @@
       "status": "established",
       "path": "research/claims/C115.md",
       "owner": "",
-      "next_step": "Use this inversion to extract the two unrestricted witnesses in Q099.",
+      "next_step": "Use the inversion in C121 when varying the source shape.",
       "depends_on": [
         "C100",
         "C103"
@@ -4300,7 +4304,7 @@
       "status": "established",
       "path": "research/claims/C117.md",
       "owner": "",
-      "next_step": "Construct an expression presentation from arbitrary normalized proper-input witnesses.",
+      "next_step": "Reuse its supplier theorem for other layouts after establishing the source equations.",
       "depends_on": [
         "C115"
       ],
@@ -4320,7 +4324,7 @@
       "status": "established",
       "path": "research/claims/C118.md",
       "owner": "",
-      "next_step": "Construct the full scoped decomposition and show that it preserves the four equalities in C115.",
+      "next_step": "Use the scoped cut criterion in C119 and the recursive compiler in C120.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/ProperCut.lean",
@@ -4337,7 +4341,7 @@
       "status": "completed",
       "path": "experiments/records/E001.md",
       "owner": "",
-      "next_step": "Prove the whole-tree property for unbounded well-kinded inputs in Lean.",
+      "next_step": "Keep this implementation as an independent comparison with C120.",
       "depends_on": [],
       "evidence": [
         "experiments/scoped_operations.py",
@@ -4350,10 +4354,10 @@
     {
       "id": "Q101",
       "title": "Can finite proper-input computations be represented and recovered in one first-order context?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q101.md",
       "owner": "",
-      "next_step": "Construct the total extractor and prove it commutes with substituting proper normal inputs.",
+      "next_step": "Use the general presentation in C120. Test constructor-valued inputs in Q102.",
       "depends_on": [
         "C117",
         "C118"
@@ -4361,7 +4365,8 @@
       "evidence": [
         "experiments/records/E001.md",
         "formal/FrontierResearch/Lowering/BinaryPresentation.lean",
-        "formal/FrontierResearch/Lowering/ProperCut.lean"
+        "formal/FrontierResearch/Lowering/ProperCut.lean",
+        "research/claims/C120.md"
       ],
       "reviews": []
     },
@@ -4371,7 +4376,7 @@
       "status": "established",
       "path": "research/claims/C119.md",
       "owner": "",
-      "next_step": "Apply the size bound and substitution theorem recursively to compile complete types.",
+      "next_step": "Use its ordered-child and substitution theorems in C120.",
       "depends_on": [
         "C115",
         "C118"
@@ -4383,6 +4388,83 @@
       ],
       "reviews": [
         "reviews/2026-12-11-canonical-cuts.lean",
+        "reviews/2026-12-11-canonical-presentation.md"
+      ]
+    },
+    {
+      "id": "C120",
+      "title": "Finite proper-input computations have one exact first-order presentation",
+      "status": "established",
+      "path": "research/claims/C120.md",
+      "owner": "",
+      "next_step": "Use on other source interfaces; investigate unary constructor arguments separately.",
+      "depends_on": [
+        "C119"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CanonicalOperation.lean",
+        "formal/FrontierResearch/Lowering/RecursiveCuts.lean",
+        "formal/FrontierResearch/Lowering/ProperCode.lean",
+        "formal/FrontierResearch/Lowering/FiniteProperPresentation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-canonical-cuts.lean"
+      ]
+    },
+    {
+      "id": "C121",
+      "title": "Every source in the binary two-probe class has one F₁ declaration",
+      "status": "established",
+      "path": "research/claims/C121.md",
+      "owner": "",
+      "next_step": "Extend the supplier construction to other operator and operand interfaces in Q093.",
+      "depends_on": [
+        "C115",
+        "C117",
+        "C120"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BinaryLowering.lean",
+        "formal/FrontierResearch/Lowering/OperationExpressions.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-binary-scoped-client.lean"
+      ]
+    },
+    {
+      "id": "C122",
+      "title": "A unary constructor call below a universal escapes the fixed-name query grammar",
+      "status": "established",
+      "path": "research/claims/C122.md",
+      "owner": "",
+      "next_step": "Check a binder-aware form with both an ambient higher-kind operation and a local unary call.",
+      "depends_on": [
+        "C120"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UnaryBinderBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-presentation.md"
+      ]
+    },
+    {
+      "id": "Q102",
+      "title": "Can a first-order presentation follow a unary constructor call under a binder?",
+      "status": "open",
+      "path": "research/questions/Q102.md",
+      "owner": "",
+      "next_step": "Identify a larger class of order-two sources admitting one binder-aware expression.",
+      "depends_on": [
+        "C120",
+        "C122"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UnaryBinderBoundary.lean"
+      ],
+      "reviews": [
         "reviews/2026-12-11-canonical-presentation.md"
       ]
     }
