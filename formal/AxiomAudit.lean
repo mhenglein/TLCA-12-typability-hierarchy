@@ -2687,3 +2687,16 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.QuantifiedCallResult.at_result
 #print axioms FrontierResearch.Lowering.QuantifiedCallResult.strengthen
 #print axioms FrontierResearch.Lowering.QuantifiedCallResult.no_identity
+#print axioms FrontierResearch.Lowering.ParallelHead.Round
+#print axioms FrontierResearch.Lowering.ParallelHead.Round.refl
+#print axioms FrontierResearch.Lowering.ParallelHead.Round.steps
+#print axioms FrontierResearch.Lowering.ParallelHead.headIndex
+#print axioms FrontierResearch.Lowering.ParallelHead.select
+#print axioms FrontierResearch.Lowering.ParallelHead.origin
+#print axioms FrontierResearch.Lowering.ParallelHead.origin_iff
+#print axioms FrontierResearch.Lowering.ParallelHead.cons_wf
+#print axioms FrontierResearch.Lowering.ParallelHead.replace_parameter
+#print axioms FrontierResearch.Lowering.ParallelHead.retype
+#print axioms FrontierResearch.Lowering.ParallelHead.at_bottom
+#print axioms FrontierResearch.Lowering.ParallelHead.critical_children
+#print axioms FrontierResearch.Lowering.ParallelHead.failure

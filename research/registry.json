@@ -6053,7 +6053,8 @@
       "depends_on": [
         "C161",
         "C162",
-        "C169"
+        "C169",
+        "C170"
       ],
       "evidence": [
         "research/claims/C162.md",
@@ -6062,7 +6063,8 @@
         "research/claims/C166.md",
         "research/claims/C167.md",
         "research/claims/C168.md",
-        "research/claims/C169.md"
+        "research/claims/C169.md",
+        "research/claims/C170.md"
       ],
       "reviews": [
         "reviews/2026-12-11-free-operand.lean"
@@ -6302,6 +6304,44 @@
         "reviews/2026-12-11-computed-free-heads.md",
         "reviews/2026-12-11-universal-arrow.lean",
         "reviews/2026-12-11-quantified-results.lean"
+      ]
+    },
+    {
+      "id": "C170",
+      "title": "One parallel round to a free head gives the original term a bottom typing",
+      "status": "established",
+      "path": "research/claims/C170.md",
+      "owner": "",
+      "next_step": "Study a fresh redex that first appears after substitution.",
+      "depends_on": [
+        "C147",
+        "C166",
+        "C167"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ParallelHead.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-parallel-head.lean"
+      ]
+    },
+    {
+      "id": "Q145",
+      "title": "Does a full parallel beta round exposing a free head suffice for bottom typing?",
+      "status": "resolved",
+      "path": "research/questions/Q145.md",
+      "owner": "",
+      "next_step": "Test the newly created calls in Q146.",
+      "depends_on": [
+        "C170"
+      ],
+      "evidence": [
+        "research/claims/C170.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-parallel-head.lean"
       ]
     }
   ]

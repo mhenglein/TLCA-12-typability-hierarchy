@@ -696,6 +696,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test a call whose result comes from the operand while other copies still require the old declaration.
 
+- [C170: One parallel round to a free head gives the original term a bottom typing](../research/claims/C170.md) (established)
+  - Owner: unassigned
+  - Next: Study a fresh redex that first appears after substitution.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1275,3 +1279,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q144: Can the result of a repeated function call change while all original input choices remain available?](../research/questions/Q144.md) (open)
   - Owner: unassigned
   - Next: Test a call whose result comes from the operand while other copies still require the old declaration.
+
+- [Q145: Does a full parallel beta round exposing a free head suffice for bottom typing?](../research/questions/Q145.md) (resolved)
+  - Owner: unassigned
+  - Next: Test the newly created calls in Q146.

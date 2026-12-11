@@ -13425,6 +13425,71 @@
       "name": "FrontierResearch.Lowering.QuantifiedCallResult.no_identity",
       "module": "FrontierResearch.Lowering.QuantifiedCallResult",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.Round",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.Round.refl",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.Round.steps",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.headIndex",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.select",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.origin",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.origin_iff",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.cons_wf",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.replace_parameter",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.retype",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.at_bottom",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.critical_children",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ParallelHead.failure",
+      "module": "FrontierResearch.Lowering.ParallelHead",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
