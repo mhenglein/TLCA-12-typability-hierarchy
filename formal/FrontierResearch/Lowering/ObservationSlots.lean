@@ -482,8 +482,8 @@ theorem twoInputs_pairwise : PairwiseDistinct twoInputs := by
           have cj : j = 0 ∨ j = 1 := by omega
           rcases ci with rfl | rfl <;> rcases cj with rfl | rfl
           · exact False.elim (ne rfl)
-          · simpa [twoInputs] using eq
-          · simpa [twoInputs] using eq
+          · simp [twoInputs] at eq
+          · simp [twoInputs] at eq
           · exact False.elim (ne rfl)
 
 theorem two_slot_reflect {d tail : List Kind} {a b : Ty} {k : Kind}

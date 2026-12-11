@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.SlotRecognition
+import FrontierResearch.Lowering.NeutralSlotLowering
 import FrontierResearch.Lowering.UnaryBinderBoundary
 
 /-! A producer with a locally quantified G and two actual uses of the same
@@ -68,5 +68,68 @@ private theorem incomparable :
         ((ConversionKeys.isNormal_iff _).mp (by decide)) cv)
   exact ⟨fun h => ne (SharedLookupExamples.arrow_lookup h),
     fun h => ne (SharedLookupExamples.arrow_lookup h).sym⟩
+
+
+def probes : NeutralSlotLowering.Table 2 :=
+  ⟨ObservationSlots.twoInputs,ObservationSlots.twoInputs_omega_kind,
+    ObservationSlots.twoInputs_normal,ObservationSlots.twoInputs_pairwise⟩
+
+private theorem accept_normal (pre : List Kind) (h : HasKind d t k)
+    (norm : ConversionKeys.isNormal t = true)
+    (scan : (match ObservationSlots.decode probes.value pre.length t with
+      | none => false
+      | some a => decide (Representability.inferKind (pre ++ [.star,.star]) a = some k ∧
+        a.subst (ObservationSlots.sub probes.value pre.length) = t)) = true) :
+    SlotRecognition.accepts (NeutralSlotLowering.reader probes []) pre h = true := by
+  unfold SlotRecognition.accepts
+  rw [LocalKinding.key_of_normal h ((ConversionKeys.isNormal_iff _).mp norm) .refl]
+  exact scan
+
+theorem producer_accepted :
+    SlotRecognition.traceOK (NeutralSlotLowering.reader probes []) [] producer = true := by
+  simp only [producer,SlotRecognition.traceOK,Bool.and_eq_true,and_true,true_and]
+  repeat' apply And.intro
+  all_goals first | rfl | exact accept_normal _ _ (by decide) (by decide)
+
+#guard SlotRecognition.traceOK (NeutralSlotLowering.reader probes []) [] producer
+
+/-- The complete program uses the same declaration twice. The original
+requests are incomparable even as unrestricted Fω lookups. -/
+theorem whole_program :
+    let target := Ty.arr (.arr (request false) (.arr (request true) U)) U
+    let program := Term.app (.lam IdentityClientTraces.twoUseBody) supplier
+    ∃ p, F1.HasType [] [] supplier p ∧ HasType [] [p] (.var 0) scheme ∧
+      F1.HasType [] [p] (.var 0) (request false) ∧ F1.HasType [] [p] (.var 0) (request true) ∧
+      HasType [] [] program target ∧ F1.HasType [] [] program target ∧
+      (¬ HasType [] [request false] (.var 0) (request true)) ∧
+      ¬ HasType [] [request true] (.var 0) (request false) := by
+  obtain ⟨p,typed,back,calls⟩ := NeutralSlotLowering.uniform (tail := []) probes trivial producer producer_accepted
+  obtain ⟨tr,cover⟩ := IdentityClientTraces.two_uses (LocalKinding.proper sourceTyping)
+    (requestKind false) (requestKind true) (kU (d := [])) (sourceCall false) (sourceCall true)
+  have joint := UniformClients.whole typed back tr cover trivial
+  exact ⟨p,typed,back,calls trivial (requestKind false) (sourceCall false),
+    calls trivial (requestKind true) (sourceCall true),joint.2.1,joint.2.2,incomparable⟩
+
+private theorem liveKind : HasKind [unary,high] (.app (.var 1) (.var 0)) .star :=
+  .app (.var (i := 1) rfl) (.var rfl)
+
+theorem live_input_rejected :
+    SlotRecognition.accepts (NeutralSlotLowering.reader probes []) [unary] liveKind = false := by
+  unfold SlotRecognition.accepts
+  rw [LocalKinding.key_of_normal liveKind (.app .var .var (fun _ _ h => by cases h)) .refl]
+  decide
+
+/-- If two positions store the same input, distinct variables collapse.
+This is precisely the ambiguity removed by canonicalization. -/
+theorem duplicate_breaks_reflection :
+    let xs := fun _ : Fin 2 => I
+    let p := Ty.var 0
+    let q := Ty.var 1
+    F1.HasKind [.star,.star] p .star ∧ F1.HasKind [.star,.star] q .star ∧
+      Conv (p.subst (ObservationSlots.sub xs 0)) (q.subst (ObservationSlots.sub xs 0)) ∧ ¬ Conv p q := by
+  exact ⟨.var rfl,.var (i := 1) rfl,.refl,
+    fun h => (by decide : Ty.var 0 ≠ .var 1) (ObserverPairs.same_normal .var .var h)⟩
+
+#guard !(SlotRecognition.accepts (NeutralSlotLowering.reader probes []) [unary] liveKind)
 
 end FrontierResearch.Lowering.SlotTraceAudit
