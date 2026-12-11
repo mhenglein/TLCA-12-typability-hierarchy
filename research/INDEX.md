@@ -626,7 +626,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C152: Two fixed input types can rule out every typing of the original call](../research/claims/C152.md) (established)
   - Owner: unassigned
-  - Next: Try to force conflicting uses under a local consumer while allowing all free declarations to change.
+  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+
+- [C153: One identity declaration supplies an asymmetric bare type and every actual call](../research/claims/C153.md) (established)
+  - Owner: unassigned
+  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
 
 ## Experiments
 
@@ -1114,7 +1118,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q121: Can a critical head on I or K always choose compatible source requests?](../research/questions/Q121.md) (open)
   - Owner: unassigned
-  - Next: Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.
+  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
 
 - [Q122: Can all fully applied uses of I or K share its usual polymorphic declaration?](../research/questions/Q122.md) (resolved)
   - Owner: unassigned
@@ -1134,4 +1138,12 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q126: Can fixed input types force incompatible uses in every typing?](../research/questions/Q126.md) (resolved)
   - Owner: unassigned
-  - Next: Try to force conflicting uses under a local consumer while allowing all free declarations to change.
+  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+
+- [Q127: Can a bare asymmetric identity type coexist with every actual call?](../research/questions/Q127.md) (resolved)
+  - Owner: unassigned
+  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+
+- [Q128: Can each single bare identity type coexist with all actual calls?](../research/questions/Q128.md) (open)
+  - Owner: unassigned
+  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.

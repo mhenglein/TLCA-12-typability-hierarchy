@@ -35,6 +35,20 @@ example : F1.HasType [] [scheme] (.app (.var 0) Term.identity) U := by
   exact call (.var rfl (F1.Boundary.typing_is_proper id))
     (.gen (.lam (.var rfl) (.var rfl (.var rfl))))
 
-example : ¬ Omega.HasType [] [scheme] (.var 0) U := cannot_supply_unit
+-- Both the declaration and the result U are closed. Ambient kinds cannot rescue this lookup.
+example (d : List Kind) : ¬ Omega.HasType d [scheme] (.var 0) U := by
+  intro typed
+  have ku : F1.HasKind [] U .star := .all (.arr (.var rfl) (.var rfl))
+  have ks := F1.Boundary.typing_is_proper (identity_scheme (d := []) (g := []))
+  let sub := fun i : Nat => LookupHeads.constantAt (d[i]?.getD .star) U
+  have valid : LocalSubstitution.Valid d [] sub := by
+    intro i k look
+    simpa [sub,look] using LookupHeads.constantAt_kind (d := []) k ku
+  apply cannot_supply_unit
+  simpa only [List.map_cons,List.map_nil,Shared.closed_sub ku,Shared.closed_sub ks] using
+    PointwiseSource.substitute_types typed valid
+
+example : F1.HasType [] [] (.app Term.identity Term.identity) V :=
+  call identity_scheme (asymmetric identity_scheme)
 
 end AppliedIdentityReview

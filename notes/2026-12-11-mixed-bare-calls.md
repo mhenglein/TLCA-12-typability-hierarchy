@@ -21,3 +21,7 @@ The new syntax condition applies to uses of a raw term variable. The coauthor de
 For a test that forces actual requests, fix the first two domains of h to the incompatible identity types U and V. The reduced `h I I` has an F₁ typing. Inverting any typing of the original `(λx.h x x) I` forces a single declaration of I to serve both types. This is impossible even in Fω. A third argument `x y` preserves the conflict. Replacing both free declarations by ∀A.A restores the original at the displayed result in each case. [The two fixed judgments](../research/claims/C152.md) · [Review](../reviews/2026-12-11-mixed-use-review.md)
 
 The next open test concerns a local consumer whose declaration is constrained by the rest of the program. A failure with free declarations fixed does not settle it. [Q121](../research/questions/Q121.md)
+
+## A local consumer that does work
+
+For Q127, replace the fixed consumer's two bare requests by one asymmetric bare request V and one actual call at T. Giving the shared identity the type ∀A.∀F.(∀Z.F Z)→F A recovers both judgments. A closed term lets the consumer be bound under x and makes any number of calls. The distinction is visible in Lean because this same declaration cannot supply a bare U. [Proof](../research/claims/C153.md) · [Standalone client](../reviews/2026-12-11-applied-identity.lean) · [Next obligation](../research/questions/Q128.md)

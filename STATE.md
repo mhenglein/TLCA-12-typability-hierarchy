@@ -6,6 +6,8 @@ There is now a test for where a counterexample would have to use its argument. I
 
 Fixing a free function’s input types can force two incompatible uses of I in every Fω typing candidate. Lean checks both the failure with fixed declarations and the successful F₁ typing of the original program after changing them. [Fixed-consumer example](research/claims/C152.md)
 
+The distinction between passing and calling matters even for the identity. One F₁ declaration can satisfy a locally bound function’s asymmetric input type and act as identity on any argument, however many calls the program makes. Passing that same variable at the usual identity type is impossible. [Shared declaration and closed example](research/claims/C153.md) · [One-bare-type question](research/questions/Q128.md)
+
 A second exclusion covers every term that reaches full β-normal form in one non-erasing parallel round. The 1993 authors announced a restricted lowering theorem. Its exact occurrence condition and its coverage of #4 remain unverified. [Parallel check](research/claims/C147.md) · [1993 source audit](sources/ghr93.md)
 
 The proof establishes strong normalization for this repository’s full Curry-style Fω. It also settles which closed terms inhabit ∀Y.Y C→Y D. A separate result gives both suppliers of a two-call program shared F₁ declarations from checks on their source proofs. [Term normalization](research/claims/C139.md) · [Closed inhabitation](research/claims/C140.md) · [Two actual calls](research/claims/C142.md) · [Checking discarded code](research/claims/C141.md)
@@ -75,6 +77,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
+| [#128 · One bare identity type](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/128) | Can every single type at which I is passed coexist with arbitrary genuine calls on the same variable? [Precise target](research/questions/Q128.md) |
 | [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C152.md) |
 | [#116 · Exactly two uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/116) | Can another exactly-two-use head retain typable subterms and reducts? The fixed identity wrapper always shares every typing with its proper reduct. [Hypothesis](research/questions/Q116.md) |
 | [#4 · Specialization](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | For a rejected higher-order declaration, find one replacement that works at its computed uses and at its supplier. [Exact criterion](research/claims/C076.md) · [Checked whole proofs](research/claims/C077.md) |

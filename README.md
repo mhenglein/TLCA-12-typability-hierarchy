@@ -6,6 +6,8 @@ There is now a test for where a counterexample would have to use its argument. I
 
 Fixing a free function’s input types can force two incompatible uses of I in every Fω typing candidate. Lean checks both the failure with fixed declarations and the successful F₁ typing of the original program after changing them. [Fixed-consumer example](research/claims/C152.md)
 
+The distinction between passing and calling matters even for the identity. One F₁ declaration can satisfy a locally bound function’s asymmetric input type and act as identity on any argument, however many calls the program makes. Passing that same variable at the usual identity type is impossible. [Shared declaration and closed example](research/claims/C153.md) · [One-bare-type question](research/questions/Q128.md)
+
 A second exclusion covers every term that reaches full β-normal form in one non-erasing parallel round. The 1993 authors announced a restricted lowering theorem. Its exact occurrence condition and its coverage of #4 remain unverified. [Parallel check](research/claims/C147.md) · [1993 source audit](sources/ghr93.md)
 
 The proof establishes strong normalization for this repository’s full Curry-style Fω. It also settles which closed terms inhabit ∀Y.Y C→Y D. A separate result gives both suppliers of a two-call program shared F₁ declarations from checks on their source proofs. [Term normalization](research/claims/C139.md) · [Closed inhabitation](research/claims/C140.md) · [Two actual calls](research/claims/C142.md) · [Checking discarded code](research/claims/C141.md)

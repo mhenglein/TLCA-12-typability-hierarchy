@@ -107,7 +107,8 @@
         "research/claims/C149.md",
         "research/claims/C150.md",
         "research/claims/C151.md",
-        "research/claims/C152.md"
+        "research/claims/C152.md",
+        "research/claims/C153.md"
       ],
       "reviews": []
     },
@@ -156,7 +157,8 @@
         "research/claims/C149.md",
         "research/claims/C150.md",
         "research/claims/C151.md",
-        "research/claims/C152.md"
+        "research/claims/C152.md",
+        "research/claims/C153.md"
       ],
       "reviews": []
     },
@@ -5398,7 +5400,7 @@
       "status": "open",
       "path": "research/questions/Q121.md",
       "owner": "",
-      "next_step": "Test a bare occurrence under a locally bound consumer, allowing a different declaration and final result.",
+      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
       "depends_on": [
         "C146",
         "C148",
@@ -5410,7 +5412,8 @@
         "research/claims/C149.md",
         "research/claims/C150.md",
         "research/claims/C151.md",
-        "research/claims/C152.md"
+        "research/claims/C152.md",
+        "research/claims/C153.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
@@ -5557,7 +5560,7 @@
       "status": "established",
       "path": "research/claims/C152.md",
       "owner": "",
-      "next_step": "Try to force conflicting uses under a local consumer while allowing all free declarations to change.",
+      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
       "depends_on": [
         "C146",
         "C150",
@@ -5577,17 +5580,71 @@
       "status": "resolved",
       "path": "research/questions/Q126.md",
       "owner": "",
-      "next_step": "Try to force conflicting uses under a local consumer while allowing all free declarations to change.",
+      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
       "depends_on": [
         "C152"
       ],
       "evidence": [
-        "research/claims/C152.md"
+        "research/claims/C152.md",
+        "research/claims/C153.md"
       ],
       "reviews": [
         "reviews/2026-12-11-mixed-use-review.md",
         "reviews/2026-12-11-fixed-consumer.lean"
       ]
+    },
+    {
+      "id": "C153",
+      "title": "One identity declaration supplies an asymmetric bare type and every actual call",
+      "status": "established",
+      "path": "research/claims/C153.md",
+      "owner": "",
+      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "depends_on": [
+        "C149",
+        "C152"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/AppliedIdentity.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-use-review.md",
+        "reviews/2026-12-11-applied-identity.lean"
+      ]
+    },
+    {
+      "id": "Q127",
+      "title": "Can a bare asymmetric identity type coexist with every actual call?",
+      "status": "resolved",
+      "path": "research/questions/Q127.md",
+      "owner": "",
+      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "depends_on": [
+        "C153"
+      ],
+      "evidence": [
+        "research/claims/C153.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-mixed-use-review.md",
+        "reviews/2026-12-11-applied-identity.lean"
+      ]
+    },
+    {
+      "id": "Q128",
+      "title": "Can each single bare identity type coexist with all actual calls?",
+      "status": "open",
+      "path": "research/questions/Q128.md",
+      "owner": "",
+      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "depends_on": [
+        "C153"
+      ],
+      "evidence": [
+        "research/claims/C091.md",
+        "research/claims/C153.md"
+      ],
+      "reviews": []
     }
   ]
 }
