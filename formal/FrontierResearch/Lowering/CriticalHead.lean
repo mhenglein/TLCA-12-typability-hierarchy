@@ -83,6 +83,14 @@ private theorem at_head (h : F1.HasType d g m t) (eg : g = env n)
   | inst _ kind ih => exact .inst (ih eg changeHead) kind
   | conv _ eq kind ih => exact .conv (ih eg changeHead) eq kind
 
+/-- Restore a head at every kind context and result to restore the whole trailing spine. -/
+theorem restore_spine (xs : List Term)
+    (restore : ∀ {d t}, F1.HasType d (List.replicate n FreeHeadLowering.bottom) old t →
+      F1.HasType d (List.replicate n FreeHeadLowering.bottom) new t)
+    (h : F1.HasType d (List.replicate n FreeHeadLowering.bottom) (Splice.apps old xs) t) :
+    F1.HasType d (List.replicate n FreeHeadLowering.bottom) (Splice.apps new xs) t :=
+  at_head h rfl (HeadChange.here.spine xs) restore
+
 /-- At the head of a term a discarded operand may be open. Its free
 variables can be retyped in a common context with the surviving application. -/
 theorem head_erasure (unused : occurrences 0 b = 0) (payload : F1.Typable u)
