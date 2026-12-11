@@ -610,7 +610,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C148: Fully applied uses of I and K restore the exact F₁ typing](../research/claims/C148.md) (established)
   - Owner: unassigned
-  - Next: Test one fully applied occurrence together with a bare or partially applied occurrence.
+  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
+
+- [C149: One argument at every use of I or K suffices](../research/claims/C149.md) (established)
+  - Owner: unassigned
+  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
 
 ## Experiments
 
@@ -642,7 +646,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Find a compatible typing for a critical I/K supplier with a bare or partial use, or exclude all alternative typings in one raw program.
+  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -1098,8 +1102,12 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q121: Can a critical head on I or K always choose compatible source requests?](../research/questions/Q121.md) (open)
   - Owner: unassigned
-  - Next: Test one fully applied occurrence together with a bare or partially applied occurrence.
+  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
 
 - [Q122: Can all fully applied uses of I or K share its usual polymorphic declaration?](../research/questions/Q122.md) (resolved)
   - Owner: unassigned
-  - Next: Test one fully applied occurrence together with a bare or partially applied occurrence.
+  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.
+
+- [Q123: Does one argument already suffice for every projection use?](../research/questions/Q123.md) (resolved)
+  - Owner: unassigned
+  - Next: Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.

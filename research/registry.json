@@ -103,7 +103,8 @@
         "research/claims/C125.md",
         "research/claims/C142.md",
         "research/claims/C146.md",
-        "research/claims/C148.md"
+        "research/claims/C148.md",
+        "research/claims/C149.md"
       ],
       "reviews": []
     },
@@ -137,7 +138,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Find a compatible typing for a critical I/K supplier with a bare or partial use, or exclude all alternative typings in one raw program.",
+      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -148,7 +149,8 @@
         "research/claims/C145.md",
         "research/claims/C146.md",
         "research/claims/C147.md",
-        "research/claims/C148.md"
+        "research/claims/C148.md",
+        "research/claims/C149.md"
       ],
       "reviews": []
     },
@@ -5296,7 +5298,7 @@
       "status": "established",
       "path": "research/claims/C148.md",
       "owner": "",
-      "next_step": "Test one fully applied occurrence together with a bare or partially applied occurrence.",
+      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
       "depends_on": [
         "C070",
         "C143"
@@ -5387,14 +5389,16 @@
       "status": "open",
       "path": "research/questions/Q121.md",
       "owner": "",
-      "next_step": "Test one fully applied occurrence together with a bare or partially applied occurrence.",
+      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
       "depends_on": [
         "C146",
-        "C148"
+        "C148",
+        "C149"
       ],
       "evidence": [
         "research/claims/C146.md",
-        "research/claims/C148.md"
+        "research/claims/C148.md",
+        "research/claims/C149.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
@@ -5408,16 +5412,53 @@
       "status": "resolved",
       "path": "research/questions/Q122.md",
       "owner": "",
-      "next_step": "Test one fully applied occurrence together with a bare or partially applied occurrence.",
+      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
       "depends_on": [
         "C148"
       ],
       "evidence": [
-        "research/claims/C148.md"
+        "research/claims/C148.md",
+        "research/claims/C149.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
         "reviews/2026-12-11-saturated-calls.lean"
+      ]
+    },
+    {
+      "id": "C149",
+      "title": "One argument at every use of I or K suffices",
+      "status": "established",
+      "path": "research/claims/C149.md",
+      "owner": "",
+      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
+      "depends_on": [
+        "C148"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SaturatedCalls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-partial-projection.lean"
+      ]
+    },
+    {
+      "id": "Q123",
+      "title": "Does one argument already suffice for every projection use?",
+      "status": "resolved",
+      "path": "research/questions/Q123.md",
+      "owner": "",
+      "next_step": "Test a mixed body with a bare I or K, allowing fresh choices of its declaration and final result.",
+      "depends_on": [
+        "C149"
+      ],
+      "evidence": [
+        "research/claims/C149.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-critical-demand-review.md",
+        "reviews/2026-12-11-partial-projection.lean"
       ]
     }
   ]
