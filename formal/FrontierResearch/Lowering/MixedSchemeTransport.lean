@@ -98,4 +98,3 @@ theorem pass_instance [F1.FirstKind q]
   · exact .lam (.all low) (.inst (.var rfl (.all low)) kx)
 
 end FrontierResearch.Lowering.MixedSchemeTransport
-
