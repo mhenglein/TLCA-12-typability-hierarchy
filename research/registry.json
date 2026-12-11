@@ -6607,7 +6607,7 @@
       "status": "open",
       "path": "research/questions/Q152.md",
       "owner": "",
-      "next_step": "Handle intervening quantifiers in the two inner domains, starting with Q154.",
+      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
       "depends_on": [
         "C144",
         "C175",
@@ -6630,7 +6630,7 @@
       "status": "established",
       "path": "research/claims/C177.md",
       "owner": "",
-      "next_step": "Test whether the prefix kinds forced by the two inner domains agree in Q154.",
+      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
       "depends_on": [
         "C144",
         "C175",
@@ -6650,7 +6650,7 @@
       "status": "resolved",
       "path": "research/questions/Q153.md",
       "owner": "",
-      "next_step": "Test whether the prefix kinds forced by the two inner domains agree in Q154.",
+      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
       "depends_on": [
         "C177"
       ],
@@ -6665,18 +6665,68 @@
     {
       "id": "Q154",
       "title": "Do the two inner domain prefixes of N always have identical kinds?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q154.md",
       "owner": "",
-      "next_step": "Test whether the prefix kinds forced by the two inner domains agree in Q154.",
+      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
       "depends_on": [
-        "C175",
-        "C176",
-        "C177"
+        "C178"
       ],
       "evidence": [
-        "research/claims/C175.md",
-        "research/claims/C177.md"
+        "research/claims/C178.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-prefixes.md",
+        "reviews/2026-12-11-probe-prefixes.lean"
+      ]
+    },
+    {
+      "id": "C178",
+      "title": "Every declaration of N fixes both inner lists of kinds",
+      "status": "established",
+      "path": "research/claims/C178.md",
+      "owner": "",
+      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
+      "depends_on": [
+        "C175",
+        "C176"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ArrowPrefixes.lean",
+        "formal/FrontierResearch/Lowering/ProbePrefixes.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-prefixes.md",
+        "reviews/2026-12-11-probe-prefixes.lean"
+      ]
+    },
+    {
+      "id": "Q155",
+      "title": "Can N realize every pair of matching inner prefixes with dependent payloads?",
+      "status": "open",
+      "path": "research/questions/Q155.md",
+      "owner": "",
+      "next_step": "Check both calls at the same first-order declaration.",
+      "depends_on": [
+        "C178"
+      ],
+      "evidence": [
+        "research/claims/C178.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q156",
+      "title": "Can any two closed matching requests be combined using one first-order selector?",
+      "status": "open",
+      "path": "research/questions/Q156.md",
+      "owner": "",
+      "next_step": "Check both projections with independent outer prefixes.",
+      "depends_on": [
+        "C178"
+      ],
+      "evidence": [
+        "research/claims/C178.md"
       ],
       "reviews": []
     }

@@ -13965,6 +13965,106 @@
       "name": "FrontierResearch.Lowering.ProbeInstances.restore",
       "module": "FrontierResearch.Lowering.ProbeInstances",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.Has",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.parts",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.Has.unique",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.Has.conv",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.Has.sub",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.Has.ends",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.unpack",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.reflect",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.Input",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.input_stable",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.Pair",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.pair_stable",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.Match",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.match_stable",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.fix",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowPrefixes.describe",
+      "module": "FrontierResearch.Lowering.ArrowPrefixes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePrefixes.result",
+      "module": "FrontierResearch.Lowering.ProbePrefixes",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePrefixes.shape",
+      "module": "FrontierResearch.Lowering.ProbePrefixes",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePrefixes.shared",
+      "module": "FrontierResearch.Lowering.ProbePrefixes",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePrefixes.identify",
+      "module": "FrontierResearch.Lowering.ProbePrefixes",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

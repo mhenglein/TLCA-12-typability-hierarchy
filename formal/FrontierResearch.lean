@@ -11,6 +11,8 @@ import FrontierResearch.Lowering.GuardScheme
 import FrontierResearch.Lowering.DomainProbe
 import FrontierResearch.Lowering.FreeHeadConflict
 import FrontierResearch.Lowering.ProbeInstances
+import FrontierResearch.Lowering.ArrowPrefixes
+import FrontierResearch.Lowering.ProbePrefixes
 import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders

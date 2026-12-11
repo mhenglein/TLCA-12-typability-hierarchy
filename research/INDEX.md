@@ -726,7 +726,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C177: One F₁ declaration serves every request with three consecutive arrows down the left side](../research/claims/C177.md) (established)
   - Owner: unassigned
-  - Next: Test whether the prefix kinds forced by the two inner domains agree in Q154.
+  - Next: Construct and combine matching dependent requests in Q155 and Q156.
+
+- [C178: Every declaration of N fixes both inner lists of kinds](../research/claims/C178.md) (established)
+  - Owner: unassigned
+  - Next: Construct and combine matching dependent requests in Q155 and Q156.
 
 ## Experiments
 
@@ -1338,12 +1342,20 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q152: Can the two-round example share any pair of F₁ types that already agree in Fω?](../research/questions/Q152.md) (open)
   - Owner: unassigned
-  - Next: Handle intervening quantifiers in the two inner domains, starting with Q154.
+  - Next: Construct and combine matching dependent requests in Q155 and Q156.
 
 - [Q153: Can one F₁ declaration of N serve all requests ((A→B)→C)→D?](../research/questions/Q153.md) (resolved)
   - Owner: unassigned
-  - Next: Test whether the prefix kinds forced by the two inner domains agree in Q154.
+  - Next: Construct and combine matching dependent requests in Q155 and Q156.
 
-- [Q154: Do the two inner domain prefixes of N always have identical kinds?](../research/questions/Q154.md) (open)
+- [Q154: Do the two inner domain prefixes of N always have identical kinds?](../research/questions/Q154.md) (resolved)
   - Owner: unassigned
-  - Next: Test whether the prefix kinds forced by the two inner domains agree in Q154.
+  - Next: Construct and combine matching dependent requests in Q155 and Q156.
+
+- [Q155: Can N realize every pair of matching inner prefixes with dependent payloads?](../research/questions/Q155.md) (open)
+  - Owner: unassigned
+  - Next: Check both calls at the same first-order declaration.
+
+- [Q156: Can any two closed matching requests be combined using one first-order selector?](../research/questions/Q156.md) (open)
+  - Owner: unassigned
+  - Next: Check both projections with independent outer prefixes.
