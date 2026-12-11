@@ -164,4 +164,62 @@ theorem two_rows_iff (ps : Fin n → Ty) (ts : Targets)
     obtain ⟨d,kd,run⟩ := all_of_cover avail
     exact ⟨d,F1.Embedding.hasKind_embed kd,run idInput,run arrowInput⟩
 
+private def betaSetoid : Setoid Ty where
+  r := Conv
+  iseqv := ⟨fun _ => .refl,fun h => h.sym,fun h j => h.trans j⟩
+
+/-- Exact number of stored points. Necessity allows any closed Fω decoder.
+The matching upper bound uses the universal targets themselves as the points. -/
+theorem minimum_points (ts : Targets) (distinct : ts.types.Pairwise (fun a b => ¬ Conv a b)) :
+    (∀ {n} (ps : Fin n → Ty) {d}, HasKind [] d (arrows n .star) →
+      Reads d ps ts idInput → Reads d ps ts arrowInput → ts.types.length ≤ n) ∧
+    (∃ d, F1.HasKind [] d (arrows ts.types.length .star) ∧ ∀ f, Reads d ts.types.get ts f) := by
+  constructor
+  · intro n ps d kd l r
+    have cover := (two_rows_iff ps ts distinct).mp ⟨d,kd,l,r⟩
+    let code : Ty → Quotient betaSetoid := Quotient.mk _
+    have nd : (ts.types.map code).Nodup :=
+      List.pairwise_map.mpr (distinct.imp (fun ne same => ne (Quotient.exact same)))
+    have sub : ts.types.map code ⊆ (List.ofFn ps).map code := by
+      intro x hx
+      obtain ⟨a,mem,rfl⟩ := List.mem_map.mp hx
+      obtain ⟨i,eq⟩ := cover a mem
+      exact List.mem_map.mpr ⟨ps i,List.mem_ofFn.mpr ⟨i,rfl⟩,Quotient.sound eq⟩
+    simpa using nd.length_le_of_subset sub
+  · apply all_of_cover
+    intro t mem
+    obtain ⟨i,eq⟩ := List.get_of_mem mem
+    exact ⟨i,eq ▸ .refl⟩
+
+/-- There are examples of every positive size, all tests inhabited by
+the same closed identity. Their observers have kind (★→★)→★. -/
+theorem inhabited_targets (m : Nat) :
+    ∃ ts : Targets, ts.types.length = m+1 ∧ ts.types.Pairwise (fun a b => ¬ Conv a b) ∧
+      (∀ u ∈ ts.types, F1.HasType [] [] Term.identity u) ∧ HasKind [] (observer ts) Rigid.high := by
+  have examples (j : Nat) : ∃ ts : Targets, ts.types.length = j+1 ∧
+      ts.types.Pairwise (fun a b => ¬ Conv a b) ∧ ∀ u ∈ ts.types, F1.HasType [] [] Term.identity u := by
+    induction j with
+    | zero =>
+      refine ⟨.last .star (.arr (.var 0) (.var 0)),rfl,by simp [Targets.types],?_⟩
+      intro u mem
+      simp only [Targets.types,List.mem_singleton] at mem
+      exact mem ▸ F1.polymorphicIdentity
+    | succ j ih =>
+      obtain ⟨ts,len,apart,inh⟩ := ih
+      have ks (i : Fin ts.types.length) := F1.Embedding.hasKind_embed
+        (F1.Boundary.typing_is_proper (inh _ (List.get_mem ts.types i)))
+      obtain ⟨b,new,no⟩ := FiniteObservationDecoder.fresh_inhabited_test ts.types.get ks
+      have fresh : ∀ a ∈ ts.types, ¬ Conv (.all .star b) a := by
+        intro a mem eq
+        obtain ⟨i,hit⟩ := List.get_of_mem mem
+        exact no ((FiniteObservationDecoder.two_tests_iff ts.types.get).mpr ⟨i,hit ▸ eq.sym⟩)
+      refine ⟨.cons .star b ts,by simp [Targets.types,len],List.pairwise_cons.mpr ⟨fresh,apart⟩,?_⟩
+      intro t mem
+      rcases List.mem_cons.mp mem with rfl | old
+      · exact new
+      · exact inh _ old
+  obtain ⟨ts,len,apart,inh⟩ := examples m
+  exact ⟨ts,len,apart,inh,observer_kind (fun t ht =>
+    F1.Embedding.hasKind_embed (F1.Boundary.typing_is_proper (inh t ht)))⟩
+
 end FrontierResearch.Lowering.PackedObservationFamily
