@@ -271,34 +271,34 @@ theorem develop_to_normal_typable (dev : Develop m n) (normal : redexes n = 0) :
   develops every original child redex.  At a source beta head it records the
   developed body and argument, and rejects exactly when the developed body
   erases its binder.  The result carries the `Develop` certificate. -/
-def complete? : (m : Term) → Option { n : Term // Develop m n }
+def completeDevelopment : (m : Term) → Option { n : Term // Develop m n }
   | .var i => some ⟨.var i, .var i⟩
   | .lam b =>
-    match complete? b with
+    match completeDevelopment b with
     | none => none
     | some B => some ⟨.lam B.1, .lam B.2⟩
   | .app (.lam b) u =>
-    match complete? b, complete? u with
+    match completeDevelopment b, completeDevelopment u with
     | some B, some U =>
       if h : 0 < occurrences 0 B.1 then
         some ⟨inst B.1 U.1, .beta B.2 U.2 h⟩
       else none
     | _, _ => none
   | .app f u =>
-    match complete? f, complete? u with
+    match completeDevelopment f, completeDevelopment u with
     | some F, some U => some ⟨.app F.1 U.1, .app F.2 U.2⟩
     | _, _ => none
 
-def completeNormal? (m : Term) : Option Term :=
-  match complete? m with
+def normalDevelopment (m : Term) : Option Term :=
+  match completeDevelopment m with
   | some n => if redexes n.1 = 0 then some n.1 else none
   | none => none
 
-theorem completeNormal?_accepted {m n : Term}
-    (h : completeNormal? m = some n) :
+theorem normalDevelopment_sound {m n : Term}
+    (h : normalDevelopment m = some n) :
     Develop m n ∧ redexes n = 0 := by
-  unfold completeNormal? at h
-  cases hc : complete? m with
+  unfold normalDevelopment at h
+  cases hc : completeDevelopment m with
   | none => simp [hc] at h
   | some c =>
     by_cases normal : redexes c.1 = 0
@@ -307,9 +307,9 @@ theorem completeNormal?_accepted {m n : Term}
       exact ⟨c.2, normal⟩
     · simp [hc, normal] at h
 
-theorem completeNormal?_typable {m n : Term}
-    (h : completeNormal? m = some n) : F1.Typable m := by
-  obtain ⟨cert, normal⟩ := completeNormal?_accepted h
+theorem normalDevelopment_typable {m n : Term}
+    (h : normalDevelopment m = some n) : F1.Typable m := by
+  obtain ⟨cert, normal⟩ := normalDevelopment_sound h
   exact develop_to_normal_typable cert normal
 
 private theorem normal_subst_reflect (m : Term) (s : Nat → Term)
@@ -335,9 +335,9 @@ private theorem normal_subst_reflect (m : Term) (s : Nat → Term)
     | lam b =>
       exact (ne _ rfl).elim
 
-private theorem complete?_complete_aux {m n : Term} (cert : Develop m n)
+private theorem completeDevelopment_complete_aux {m n : Term} (cert : Develop m n)
     (normal : redexes n = 0) :
-    ∃ c, complete? m = some c ∧ c.1 = n := by
+    ∃ c, completeDevelopment m = some c ∧ c.1 = n := by
   induction cert with
   | var i => exact ⟨⟨.var i, .var i⟩, rfl, rfl⟩
   | @lam b B dev ih =>
@@ -345,7 +345,7 @@ private theorem complete?_complete_aux {m n : Term} (cert : Develop m n)
       simpa [redexes] using normal
     obtain ⟨c, hc, eqc⟩ := ih bodyNormal
     refine ⟨⟨.lam c.1, .lam c.2⟩, ?_, ?_⟩
-    · simp [complete?, hc]
+    · simp [completeDevelopment, hc]
     · simp [eqc]
   | @app f F u U left right ihf ihu =>
     obtain ⟨nf, nu, ne⟩ := app_normal normal
@@ -358,13 +358,13 @@ private theorem complete?_complete_aux {m n : Term} (cert : Develop m n)
       obtain ⟨cf, hcf, eqf⟩ := ihf nf
       obtain ⟨cu, hcu, equ⟩ := ihu nu
       refine ⟨⟨.app cf.1 cu.1, .app cf.2 cu.2⟩, ?_, ?_⟩
-      · simp [complete?, hcu, eqf, equ]
+      · simp [completeDevelopment, hcu, eqf, equ]
       · simp [eqf, equ]
     | app f v =>
       obtain ⟨cf, hcf, eqf⟩ := ihf nf
       obtain ⟨cu, hcu, equ⟩ := ihu nu
       refine ⟨⟨.app cf.1 cu.1, .app cf.2 cu.2⟩, ?_, ?_⟩
-      · simp [complete?, hcf, hcu]
+      · simp [completeDevelopment, hcf, hcu]
       · simp [eqf, equ]
   | @beta b B u U body arg positive ihb ihu =>
     have bodyNormal : redexes B = 0 :=
@@ -375,23 +375,23 @@ private theorem complete?_complete_aux {m n : Term} (cert : Develop m n)
     obtain ⟨cu, hcu, equ⟩ := ihu argNormal
     have positive' : 0 < occurrences 0 cb.1 := by simpa [eqb] using positive
     refine ⟨⟨inst cb.1 cu.1, .beta cb.2 cu.2 positive'⟩, ?_, ?_⟩
-    · simp [complete?, hcb, hcu, positive']
+    · simp [completeDevelopment, hcb, hcu, positive']
     · simp [eqb, equ]
 
-theorem completeNormal?_complete {m n : Term} (cert : Develop m n)
-    (normal : redexes n = 0) : completeNormal? m = some n := by
-  obtain ⟨c, hc, eqc⟩ := complete?_complete_aux cert normal
-  unfold completeNormal?
+theorem normalDevelopment_complete {m n : Term} (cert : Develop m n)
+    (normal : redexes n = 0) : normalDevelopment m = some n := by
+  obtain ⟨c, hc, eqc⟩ := completeDevelopment_complete_aux cert normal
+  unfold normalDevelopment
   rw [hc]
   simp [eqc, normal]
 
-theorem completeNormal?_iff {m n : Term} :
-    completeNormal? m = some n ↔ Develop m n ∧ redexes n = 0 := by
+theorem normalDevelopment_iff {m n : Term} :
+    normalDevelopment m = some n ↔ Develop m n ∧ redexes n = 0 := by
   constructor
   · intro accepted
-    obtain ⟨cert, normal⟩ := completeNormal?_accepted accepted
+    obtain ⟨cert, normal⟩ := normalDevelopment_sound accepted
     exact ⟨cert, normal⟩
   · rintro ⟨cert, normal⟩
-    exact completeNormal?_complete cert normal
+    exact normalDevelopment_complete cert normal
 
 end FrontierResearch.Lowering.NormalHead

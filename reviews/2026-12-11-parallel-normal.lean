@@ -24,7 +24,7 @@ theorem nested_duplication_typable : F1.Typable nestedSource :=
   develop_to_normal_typable nested_duplication_develops (by decide)
 
 theorem nested_completeNormal :
-    completeNormal? nestedSource = some nestedTarget := by decide
+    normalDevelopment nestedSource = some nestedTarget := by decide
 
 private abbrev freshRedex : Term :=
   .app (.lam (.app (.var 0) (.var 0))) (.lam (.var 0))
@@ -32,9 +32,9 @@ private abbrev freshRedex : Term :=
 private abbrev erasedControl : Term :=
   .app (.lam (.lam (.var 0))) (.lam (.var 0))
 
-theorem fresh_redex_rejected : completeNormal? freshRedex = none := by decide
+theorem fresh_redex_rejected : normalDevelopment freshRedex = none := by decide
 
-theorem erased_control_rejected : complete? erasedControl = none := by decide
+theorem erased_control_rejected : completeDevelopment erasedControl = none := by decide
 
 private theorem no_step_var (z : Term) : ¬ Step (.var 0) z := by
   intro step

@@ -1,3 +1,7 @@
+import FrontierResearch.Lowering.CriticalDemands
+import FrontierResearch.Lowering.CriticalAlignment
+import FrontierResearch.Lowering.NormalHead
+import FrontierResearch.Lowering.SaturatedCalls
 import FrontierResearch.Lowering.CriticalHead
 import FrontierResearch.Lowering.JointReturned
 import FrontierResearch.Lowering.ReturnedFunction
