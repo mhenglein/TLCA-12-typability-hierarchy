@@ -14,6 +14,9 @@ def reindex (r : Nat → Nat) : Operation → Operation
   | .all k b => .all k (reindex r b)
   | .abs k b => .abs k (reindex r b)
 
+theorem reindex_id (op : Operation) : reindex id op = op := by
+  induction op <;> simp_all [reindex]
+
 theorem reindex_arity (r : Nat → Nat) (op : Operation) : (reindex r op).arity = op.arity := by
   induction op <;> simp_all [reindex,Operation.arity]
 

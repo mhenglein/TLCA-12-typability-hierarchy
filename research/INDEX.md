@@ -492,6 +492,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Construct the full scoped decomposition and show that it preserves the four equalities in C115.
 
+- [C119: Canonical cuts preserve ordered holes and proper substitutions](../research/claims/C119.md) (established)
+  - Owner: unassigned
+  - Next: Apply the size bound and substitution theorem recursively to compile complete types.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
