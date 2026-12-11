@@ -96,7 +96,7 @@ theorem mark_fixed (v : Family) (depth j : Nat) {t : Ty}
       .app (.var depth) (fillAt t (.var (depth + 1))) := by
   rw [mark_at, base_fixed v h, ObservationSlots.renameDepth_app]
   rw [renameDepth_var, renameDepth_fillAt (v.tree t (List.mem_of_getElem? h))]
-  simp [renameDepth_var, Nat.add_assoc]
+  simp [renameDepth_var]
 
 theorem mark_tail (v : Family) (depth j : Nat)
     (h : v.trees[j]? = none) :
@@ -351,26 +351,6 @@ private theorem decodeArg_subst_none (v : Family) (depth : Nat) (a : Ty) :
     obtain ⟨t, ht, hx⟩ := decodeArg_sound v depth j _ hj.symm
     exact (no_filled_subst v depth (v.tree t (List.mem_of_getElem? ht)) hx).elim
 
-private theorem mark_eq_head_iff (v : Family) (depth i : Nat)
-    (h : mark v depth i = .var depth) : i = depth := by
-  by_cases hi : i < depth
-  · rw [mark_local v hi] at h
-    cases h
-    omega
-  · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_gt hi)
-    cases j with
-    | zero => rfl
-    | succ j =>
-        cases ht : v.trees[j]? with
-        | some t =>
-            rw [mark_fixed v depth j ht] at h
-            cases h
-        | none =>
-            rw [mark_tail v depth j ht] at h
-            have hj : v.trees.length ≤ j := List.getElem?_eq_none_iff.mp ht
-            injection h with hindex
-            omega
-
 private theorem unmark_mark_var (v : Family) (depth i : Nat) :
     unmark v depth (mark v depth i) = .var i := by
   by_cases hi : i < depth
@@ -396,100 +376,20 @@ private theorem unmark_mark_var (v : Family) (depth i : Nat) :
             simp [unmark, hnot]
             omega
 
+private theorem unmark_app_of_none (v : Family) (d : Nat) (f x : Ty)
+    (miss : decodeArg v d x = none) :
+    unmark v d (.app f x) = .app (unmark v d f) (unmark v d x) := by
+  cases f <;> simp only [unmark, miss]
+
+/-- Decoding is a left inverse on all raw syntax, including under binders. -/
 theorem unmark_mark (v : Family) (depth : Nat) (b : Ty) :
     unmark v depth (b.subst (mark v depth)) = b := by
   induction b generalizing depth with
   | var i => exact unmark_mark_var v depth i
-  | arr a b ia ib =>
-      simp only [Ty.subst, unmark, ia, ib]
-  | all k b ih =>
-      simp only [Ty.subst, unmark, lift_mark, ih]
-  | abs k b ih =>
-      simp only [Ty.subst, unmark, lift_mark, ih]
-  | app f a ihf iha =>
-      change unmark v depth
-        (.app (f.subst (mark v depth)) (a.subst (mark v depth))) = .app f a
-      cases f with
-      | var i =>
-          by_cases hi : i = depth
-          · subst i
-            have hf := unmark_mark_var v depth depth
-            have ha := iha depth
-            simp only [Ty.subst, hf, decodeArg_subst_none v depth a, unmark]
-            simp [ha]
-          · cases hmark : mark v depth i with
-            | var n =>
-                have hn : n ≠ depth := by
-                  intro hn
-                  have heq : mark v depth i = .var depth := by simpa [hmark, hn]
-                  have hi' := mark_eq_head_iff v depth i heq
-                  exact hi hi'
-                have hf := ihf depth
-                have hfd : unmark v depth (.var n) = .var i := by
-                  simpa [Ty.subst, hmark] using hf
-                have ha := iha depth
-                cases hd : decodeArg v depth (a.subst (mark v depth)) with
-                | none => simp [Ty.subst, hmark, unmark, hn, hfd, ha, hd]
-                | some j => simp [Ty.subst, hmark, unmark, hn, hfd, ha, hd]
-            | arr x y =>
-                have hs := mark_shape v depth i
-                rcases hs with ⟨n, hn⟩ | ⟨g, x, hx⟩
-                · rw [hn] at hmark
-                  cases hmark
-                · rw [hx] at hmark
-                  cases hmark
-            | all q x =>
-                have hs := mark_shape v depth i
-                rcases hs with ⟨n, hn⟩ | ⟨g, x, hx⟩
-                · rw [hn] at hmark
-                  cases hmark
-                · rw [hx] at hmark
-                  cases hmark
-            | abs q x =>
-                have hs := mark_shape v depth i
-                rcases hs with ⟨n, hn⟩ | ⟨g, x, hx⟩
-                · rw [hn] at hmark
-                  cases hmark
-                · rw [hx] at hmark
-                  cases hmark
-            | app x y =>
-                have hf := ihf depth
-                have hfd : unmark v depth (.app x y) = .var i := by
-                  simpa [Ty.subst, hmark] using hf
-                have ha := iha depth
-                simp only [Ty.subst, hmark, unmark, hfd, ha]
-      | arr f g =>
-          change
-            (unmark v depth (Ty.arr (f.subst (mark v depth)) (g.subst (mark v depth)))).app
-              (unmark v depth (a.subst (mark v depth))) = (Ty.arr f g).app a
-          have hf : unmark v depth
-              (Ty.arr (f.subst (mark v depth)) (g.subst (mark v depth))) = Ty.arr f g := by
-            simpa [Ty.subst] using ihf depth
-          rw [hf, iha depth]
-      | all q f =>
-          change
-            (unmark v depth (Ty.all q (f.subst (liftSub (mark v depth))))).app
-              (unmark v depth (a.subst (mark v depth))) = (Ty.all q f).app a
-          have hf : unmark v depth
-              (Ty.all q (f.subst (liftSub (mark v depth)))) = Ty.all q f := by
-            simpa [Ty.subst] using ihf depth
-          rw [hf, iha depth]
-      | abs q f =>
-          change
-            (unmark v depth (Ty.abs q (f.subst (liftSub (mark v depth))))).app
-              (unmark v depth (a.subst (mark v depth))) = (Ty.abs q f).app a
-          have hf : unmark v depth
-              (Ty.abs q (f.subst (liftSub (mark v depth)))) = Ty.abs q f := by
-            simpa [Ty.subst] using ihf depth
-          rw [hf, iha depth]
-      | app f g =>
-          change
-            (unmark v depth (Ty.app (f.subst (mark v depth)) (g.subst (mark v depth)))).app
-              (unmark v depth (a.subst (mark v depth))) = (Ty.app f g).app a
-          have hf : unmark v depth
-              (Ty.app (f.subst (mark v depth)) (g.subst (mark v depth))) = Ty.app f g := by
-            simpa [Ty.subst] using ihf depth
-          rw [hf, iha depth]
+  | arr a b ia ib => simp only [Ty.subst, unmark, ia, ib]
+  | all k b ih | abs k b ih => simp only [Ty.subst, unmark, lift_mark, ih]
+  | app f x ihf ihx =>
+    simp only [Ty.subst, unmark_app_of_none _ _ _ _ (decodeArg_subst_none v depth x), ihf, ihx]
 
 private theorem mark_normal (v : Family) (depth i : Nat) :
     BetaNormal (mark v depth i) := by
