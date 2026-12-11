@@ -33,7 +33,8 @@ private theorem star_quantify (as : List Kind) (b n : Ty)
     refine ⟨c', ?_, tail⟩
     exact eqn.trans (eqc ▸ rfl)
 
-private theorem f1_quantify_inv (as : List Kind) {d : List Kind} {b : Ty}
+/-- Recover the first-order kinds and the open body of a well-kinded prefix. -/
+theorem f1_quantify_inv (as : List Kind) {d : List Kind} {b : Ty}
     (h : F1.HasKind d (quantify as b) .star) :
     F1.FirstContext as ∧ F1.HasKind (as ++ d) b .star := by
   induction as generalizing d b with

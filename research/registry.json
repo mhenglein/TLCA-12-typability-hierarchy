@@ -6049,10 +6049,11 @@
       "status": "open",
       "path": "research/questions/Q139.md",
       "owner": "",
-      "next_step": "Test a lambda-producing operand with incompatible demand domains after the one-step exclusion. See Q144.",
+      "next_step": "Test a call whose result comes from the operand while other copies still require the old declaration.",
       "depends_on": [
         "C161",
-        "C162"
+        "C162",
+        "C169"
       ],
       "evidence": [
         "research/claims/C162.md",
@@ -6060,7 +6061,8 @@
         "research/claims/C165.md",
         "research/claims/C166.md",
         "research/claims/C167.md",
-        "research/claims/C168.md"
+        "research/claims/C168.md",
+        "research/claims/C169.md"
       ],
       "reviews": [
         "reviews/2026-12-11-free-operand.lean"
@@ -6176,7 +6178,7 @@
       "status": "established",
       "path": "research/claims/C168.md",
       "owner": "",
-      "next_step": "Try to keep several original input types in Q144.",
+      "next_step": "Use C169 when the original input belongs to a quantified family.",
       "depends_on": [
         "C165",
         "C166"
@@ -6187,6 +6189,26 @@
       "reviews": [
         "reviews/2026-12-11-computed-free-heads.md",
         "reviews/2026-12-11-universal-arrow.lean"
+      ]
+    },
+    {
+      "id": "C169",
+      "title": "A lambda can keep a quantified family of input types and change its result",
+      "status": "established",
+      "path": "research/claims/C169.md",
+      "owner": "",
+      "next_step": "Test a call whose result comes from the operand while other copies still require the old declaration.",
+      "depends_on": [
+        "C165",
+        "C166",
+        "C168"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/QuantifiedCallResult.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-quantified-results.lean"
       ]
     },
     {
@@ -6267,16 +6289,19 @@
       "status": "open",
       "path": "research/questions/Q144.md",
       "owner": "",
-      "next_step": "Try to keep several original input types in Q144.",
+      "next_step": "Test a call whose result comes from the operand while other copies still require the old declaration.",
       "depends_on": [
-        "C168"
+        "C168",
+        "C169"
       ],
       "evidence": [
-        "research/claims/C168.md"
+        "research/claims/C168.md",
+        "research/claims/C169.md"
       ],
       "reviews": [
         "reviews/2026-12-11-computed-free-heads.md",
-        "reviews/2026-12-11-universal-arrow.lean"
+        "reviews/2026-12-11-universal-arrow.lean",
+        "reviews/2026-12-11-quantified-results.lean"
       ]
     }
   ]

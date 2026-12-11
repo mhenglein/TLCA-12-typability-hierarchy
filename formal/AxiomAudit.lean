@@ -2679,3 +2679,11 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FixedCallDomain.at_result
 #print axioms FrontierResearch.Lowering.FixedCallDomain.shared
 #print axioms FrontierResearch.Lowering.BottomObstruction.Failure.body_untraced
+#print axioms FrontierResearch.Lowering.ArrowRequests.f1_quantify_inv
+#print axioms FrontierResearch.Lowering.CriticalDemands.close_request
+#print axioms FrontierResearch.Lowering.CriticalDemands.serves_trans
+#print axioms FrontierResearch.Lowering.QuantifiedCallResult.scheme
+#print axioms FrontierResearch.Lowering.QuantifiedCallResult.recover
+#print axioms FrontierResearch.Lowering.QuantifiedCallResult.at_result
+#print axioms FrontierResearch.Lowering.QuantifiedCallResult.strengthen
+#print axioms FrontierResearch.Lowering.QuantifiedCallResult.no_identity

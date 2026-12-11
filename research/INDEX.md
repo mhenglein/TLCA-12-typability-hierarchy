@@ -690,7 +690,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C168: Repeated calls can keep a fixed input type and vary their last result](../research/claims/C168.md) (established)
   - Owner: unassigned
-  - Next: Try to keep several original input types in Q144.
+  - Next: Use C169 when the original input belongs to a quantified family.
+
+- [C169: A lambda can keep a quantified family of input types and change its result](../research/claims/C169.md) (established)
+  - Owner: unassigned
+  - Next: Test a call whose result comes from the operand while other copies still require the old declaration.
 
 ## Experiments
 
@@ -1250,7 +1254,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q139: Can a typable argument that reduces to a free head take the type ∀X.X?](../research/questions/Q139.md) (open)
   - Owner: unassigned
-  - Next: Test a lambda-producing operand with incompatible demand domains after the one-step exclusion. See Q144.
+  - Next: Test a call whose result comes from the operand while other copies still require the old declaration.
 
 - [Q140: Can divergence in a typed context distinguish an argument that reduces to a free head?](../research/questions/Q140.md) (resolved)
   - Owner: unassigned
@@ -1270,4 +1274,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q144: Can the result of a repeated function call change while all original input choices remain available?](../research/questions/Q144.md) (open)
   - Owner: unassigned
-  - Next: Try to keep several original input types in Q144.
+  - Next: Test a call whose result comes from the operand while other copies still require the old declaration.

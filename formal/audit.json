@@ -13385,6 +13385,46 @@
       "name": "FrontierResearch.Lowering.BottomObstruction.Failure.body_untraced",
       "module": "FrontierResearch.Lowering.BottomObstruction",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ArrowRequests.f1_quantify_inv",
+      "module": "FrontierResearch.Lowering.ArrowRequests",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CriticalDemands.close_request",
+      "module": "FrontierResearch.Lowering.CriticalDemands",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CriticalDemands.serves_trans",
+      "module": "FrontierResearch.Lowering.CriticalDemands",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.QuantifiedCallResult.scheme",
+      "module": "FrontierResearch.Lowering.QuantifiedCallResult",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.QuantifiedCallResult.recover",
+      "module": "FrontierResearch.Lowering.QuantifiedCallResult",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.QuantifiedCallResult.at_result",
+      "module": "FrontierResearch.Lowering.QuantifiedCallResult",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.QuantifiedCallResult.strengthen",
+      "module": "FrontierResearch.Lowering.QuantifiedCallResult",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.QuantifiedCallResult.no_identity",
+      "module": "FrontierResearch.Lowering.QuantifiedCallResult",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

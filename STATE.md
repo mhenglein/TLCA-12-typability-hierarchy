@@ -4,6 +4,8 @@
 
 **The one-step case of Q139 is settled.** If an F₁-typable term computes a free-variable head in one β-step, the original term has type ∀X.X. A failure of the general claim would need a duplicated function operand. Its immediate head reduct already takes ∀X.X, but no single step exposes the free head. Searching for divergence after filling a typed context cannot detect such a failure. [One-step proof and remaining case](research/claims/C167.md) · [What normalization can detect](research/claims/C164.md) · [Repeated calls at a fixed domain](research/claims/C168.md)
 
+A lambda whose body traces to an outer free variable can keep a whole family of input types in one declaration and change the output at each call. The same declaration still supplies its original polymorphic type. The identity function shows why this proof needs to know where the result comes from. [Proof and three-use example](research/claims/C169.md)
+
 **A smallest counterexample cannot end in an argument headed by a free variable.** For example, any F₁-typable function accepts an independently typable argument `h a b`. Put both typings in one context, expose an arrow in the function's type, and use h to supply the required input. The same test covers some arguments that compute a free head. [Theorem](research/claims/C161.md) · [Computed operands and open question](research/questions/Q139.md)
 
 Two locally bound functions can also receive the same operand without forcing different declarations. In `(λx.λh.λj.h x (j x)) I`, opening h and j removes both demands. More generally, opening k unapplied parameters removes exactly k constructors from any putative counterexample while preserving the separation. [Opening theorem and scope](research/claims/C160.md)

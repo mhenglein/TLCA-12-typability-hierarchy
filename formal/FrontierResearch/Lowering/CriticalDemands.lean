@@ -22,7 +22,8 @@ private theorem in_kinds (h : F1.HasType [] g m t) : F1.HasType d g m t := by
   have same : Ty.subst Ty.var = id := funext ConversionCore.tyIdentity
   simpa [same] using x
 
-private theorem close_request (first : F1.FirstContext d) (h : F1.HasType d (context n) u t) :
+/-- Close the kind context of a request while keeping its uniform term declarations. -/
+theorem close_request (first : F1.FirstContext d) (h : F1.HasType d (context n) u t) :
     F1.HasType [] (context n) u (quantify d t) := by
   induction d generalizing t with
   | nil => exact h
@@ -348,7 +349,8 @@ theorem incomparable (ha : F1.HasType [] (context n) u a) (hb : F1.HasType [] (c
     exact ⟨b,hb,by simpa using And.intro ba selfB⟩
   exact ⟨fun eq => noAB (eq ▸ selfB),noAB,noBA⟩
 
-private theorem serves_trans (qFirst : F1.HasKind [] q .star) (pq : Serves p q) (qa : Serves q a) :
+/-- A use of the old declaration can start from a lookup that recovers it. -/
+theorem serves_trans (qFirst : F1.HasKind [] q .star) (pq : Serves p q) (qa : Serves q a) :
     Serves p a := by
   have wf : WellFormed [] [q] := by
     intro t ht
