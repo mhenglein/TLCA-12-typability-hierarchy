@@ -12285,6 +12285,16 @@
       "name": "FrontierResearch.Lowering.CriticalHead.Critical.smaller",
       "module": "FrontierResearch.Lowering.CriticalHead",
       "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.TwoUseTest.exact_test_iff",
+      "module": "FrontierResearch.Lowering.TwoUseTest",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CriticalHead.fixed_test_never_critical",
+      "module": "FrontierResearch.Lowering.CriticalHead",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

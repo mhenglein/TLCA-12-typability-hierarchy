@@ -20,4 +20,6 @@ The split reader checked a terminating erased operand, a retained divergent oper
 
 The release places the new constructor-substitution and conversion results in the matching `OmegaConstructorSound` namespace. The audit and review client use those names.
 
+The [fixed-wrapper client](2026-12-11-critical-wrapper.lean) exercises the reverse direction of the exact-type equivalence on an open operator, both at U and after a new type instantiation. It also checks a closed, typable root with exactly two uses and the family-wide exclusion from criticality.
+
 From the repository root, run `python3 scripts/reproduce.py --formal --output /tmp/tlca12-critical-reproduction` with a new output path. To replay a standalone client, build the library in `formal/` and run `lake env lean ../reviews/<filename>.lean` there. The issue threads link the hosted checks for the released revision.

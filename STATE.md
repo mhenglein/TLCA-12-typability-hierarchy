@@ -69,7 +69,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#116 · Exactly two uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/116) | Can a failing head retain its typable subterms and reducts while using its parameter exactly twice? [Hypothesis](research/questions/Q116.md) |
+| [#116 · Exactly two uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/116) | Can another exactly-two-use head retain typable subterms and reducts? The fixed identity wrapper always shares every typing with its proper reduct. [Hypothesis](research/questions/Q116.md) |
 | [#4 · Specialization](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | For a rejected higher-order declaration, find one replacement that works at its computed uses and at its supplier. [Exact criterion](research/claims/C076.md) · [Checked whole proofs](research/claims/C077.md) |
 | [#21 · Recovering a whole derivation](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/21) | Which additional raw proofs can be retyped when the finite-table test fails? [Checked condition](research/claims/C017.md) |
 | [#26 · Distinct observations](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/26) | Track an input that can depend on the higher-order binder itself, or a family passed through more than one generic function. [Known cases](research/questions/Q026.md) |

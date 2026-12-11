@@ -2800,17 +2800,19 @@
       "status": "established",
       "path": "research/claims/C073.md",
       "owner": "",
-      "next_step": "Prove the existential target at a fixed positive count, or give a source-typed counterexample.",
+      "next_step": "Seek a different exactly-two-use critical family in Q116.",
       "depends_on": [
         "Q071",
         "C070",
         "C053"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/TwoUseTest.lean"
+        "formal/FrontierResearch/Lowering/TwoUseTest.lean",
+        "formal/FrontierResearch/Lowering/CriticalHead.lean"
       ],
       "reviews": [
-        "reviews/2026-12-10-reductions.md"
+        "reviews/2026-12-10-reductions.md",
+        "reviews/2026-12-11-critical-wrapper.lean"
       ]
     },
     {
@@ -5142,7 +5144,8 @@
       "reviews": [
         "reviews/2026-12-11-normalization-and-critical-head.md",
         "reviews/2026-12-11-normalization-client.lean",
-        "reviews/2026-12-11-critical-head.lean"
+        "reviews/2026-12-11-critical-head.lean",
+        "reviews/2026-12-11-critical-wrapper.lean"
       ]
     },
     {
@@ -5189,16 +5192,20 @@
       "status": "open",
       "path": "research/questions/Q116.md",
       "owner": "",
-      "next_step": "Test whether binary factorization can preserve or recover minimality under both subterms and beta-reduction.",
+      "next_step": "Test binary factorization on a different family. The fixed identity-wrapper family has exactly the typings of its proper reduct and is never critical.",
       "depends_on": [
         "C073",
         "C143"
       ],
       "evidence": [
         "research/claims/C073.md",
-        "research/claims/C143.md"
+        "research/claims/C143.md",
+        "formal/FrontierResearch/Lowering/TwoUseTest.lean",
+        "formal/FrontierResearch/Lowering/CriticalHead.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-11-critical-wrapper.lean"
+      ]
     }
   ]
 }

@@ -2459,3 +2459,5 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.CriticalHead.Critical.source
 #print axioms FrontierResearch.Lowering.CriticalHead.Critical.fails
 #print axioms FrontierResearch.Lowering.CriticalHead.Critical.smaller
+#print axioms FrontierResearch.Lowering.TwoUseTest.exact_test_iff
+#print axioms FrontierResearch.Lowering.CriticalHead.fixed_test_never_critical

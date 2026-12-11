@@ -310,7 +310,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C073: The single-redex identity-operand question is equivalent to collapse at every positive use count](../research/claims/C073.md) (established)
   - Owner: unassigned
-  - Next: Prove the existential target at a fixed positive count, or give a source-typed counterexample.
+  - Next: Seek a different exactly-two-use critical family in Q116.
 
 - [C074: The source-only free-head test lowers all admitted traces and preserves first-order results](../research/claims/C074.md) (established)
   - Owner: unassigned
@@ -1058,4 +1058,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q116: Can a critical counterexample always use its head parameter exactly twice?](../research/questions/Q116.md) (open)
   - Owner: unassigned
-  - Next: Test whether binary factorization can preserve or recover minimality under both subterms and beta-reduction.
+  - Next: Test binary factorization on a different family. The fixed identity-wrapper family has exactly the typings of its proper reduct and is never critical.

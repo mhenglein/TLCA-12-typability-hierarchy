@@ -1,5 +1,6 @@
 import FrontierResearch.Lowering.OmegaNormalization
 import FrontierResearch.Lowering.SplitErasure
+import FrontierResearch.Lowering.TwoUseTest
 
 /-! Reductions and proper subterms of a possible separator. At the outer
 head, all free variables can receive the same polymorphic bottom type.
@@ -290,5 +291,20 @@ theorem collapse_iff_duplicating_heads :
     intro bad
     obtain ⟨b,u,vs,count,h⟩ := exists_critical_head ⟨m,source,bad⟩
     exact h.fails (solve b u vs count h.source h.smaller)
+
+/-- Every member of the old wrapper family is excluded as a critical head. -/
+theorem fixed_test_never_critical (n : Nat) (p : Term) : ¬ Critical (TwoUseTest.test n p) := by
+  intro c
+  have endpoint {m z : Term} (h : Critical m) (path : Steps m z)
+      (different : m ≠ z) : F1.Typable z := by
+    cases path with
+    | refl => exact (different rfl).elim
+    | cons first rest => exact h.after_steps first rest
+  have diff : TwoUseTest.test n p ≠ .app p ObserverVariable.K := by
+    intro same
+    have impossible : Term.identity = Term.kestrel := (Term.app.inj same).2
+    cases impossible
+  obtain ⟨d,g,t,ctx,wf,good⟩ := endpoint c (TwoUseTest.exposes n p) diff
+  exact c.fails ⟨d,g,t,ctx,wf,(TwoUseTest.exact_test_iff n wf).mpr good⟩
 
 end FrontierResearch.Lowering.CriticalHead

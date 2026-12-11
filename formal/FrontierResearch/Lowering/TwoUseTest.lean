@@ -48,9 +48,10 @@ theorem shape (n : Nat) (closed : freeWidth p = 0) (normal : redexes p = 0) :
   · change occurrences 0 (head n) + occurrences 0 p + 0 = n+1
     simp [count, far]
 
-private theorem head_first (n : Nat) : F1.HasType [] [U] (head n) U := by
-  have ku := F1.Boundary.typing_is_proper (id_first [] [])
-  have z : F1.HasType [] [U] (.var 0) U := .var rfl ku
+private theorem head_first (n : Nat) (d : List Kind) (g : List Ty) :
+    F1.HasType d (U :: g) (head n) U := by
+  have ku := F1.Boundary.typing_is_proper (id_first d g)
+  have z : F1.HasType d (U :: g) (.var 0) U := .var rfl ku
   induction n with
   | zero => exact z
   | succ n ih => exact .app (.inst z ku) ih
@@ -60,7 +61,7 @@ private theorem source (n : Nat) (op : HasType [] [] p (.arr W W)) :
   have hk := k_first [] [U]
   have kw := F1.Boundary.typing_is_proper hk
   have ku := F1.Boundary.typing_is_proper (id_first [] [])
-  have h := F1.HasType.inst (head_first n) (F1.HasKind.arr kw kw)
+  have h := F1.HasType.inst (head_first n [] []) (F1.HasKind.arr kw kw)
   have lifted : HasType [] [U] (Subject.rename Nat.succ p) (.arr W W) :=
     SpliceOmega.typing_rename op Nat.succ (fun {_ _} look => by simp at look)
   exact .app (.lam (F1.Embedding.hasKind_embed ku)
@@ -81,6 +82,27 @@ theorem exposes (n : Nat) (p : Term) : Steps (test n p) (.app p K) := by
   rw [SpliceOmega.inst_rename]
   apply Steps.trans (((head_reduces n).under_app (.refl p)).under_app (.refl K))
   exact .cons (.left (.beta _ _)) (.refl _)
+
+private theorem restore_test (h : F1.HasType d g m t) (eq : m = .app p K) (n : Nat) :
+    F1.HasType d g (test n p) t := by
+  induction h with
+  | var _ _ | lam _ _ _ => cases eq
+  | @app d g f a b u hf hx _ _ =>
+    cases eq
+    have ku := F1.Boundary.typing_is_proper (IdentityOperator.id_first d g)
+    have f := SubjectPreservation.typing_weaken_head hf Rigid.unitTy
+    have x := SubjectPreservation.typing_weaken_head hx Rigid.unitTy
+    have atF := F1.HasType.inst (head_first n d g) (F1.Boundary.typing_is_proper hf)
+    exact .app (.lam ku (.app (.app atF f) x)) (IdentityOperator.id_first _ _)
+  | gen _ ih => exact .gen (ih eq)
+  | inst _ k ih => exact .inst (ih eq) k
+  | conv _ cv k ih => exact .conv (ih eq) cv k
+
+/-- The fixed wrapper preserves and reflects every F₁ typing of the exposed
+projection call, for arbitrary open operands and every positive use count. -/
+theorem exact_test_iff (n : Nat) (ctx : SubjectPreservation.WellFormed d g) :
+    F1.HasType d g (test n p) t ↔ F1.HasType d g (.app p K) t :=
+  ⟨fun h => SubjectPreservation.typing_steps h ctx (exposes n p), fun h => restore_test h rfl n⟩
 
 /-- The target can choose its context and result type. The equivalence is
 for each fixed n, including one occurrence (n=0) and two (n=1). -/
