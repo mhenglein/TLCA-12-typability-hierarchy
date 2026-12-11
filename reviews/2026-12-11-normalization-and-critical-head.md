@@ -18,4 +18,6 @@ A second reader used clean archives of the [initial two-call proof](https://gith
 
 The split reader checked a terminating erased operand, a retained divergent operand, and an unchanged open erasure. The standard build at those earlier revisions covered the previous audit list. The new modules were also built explicitly. The release audit adds the new declarations to the inventory. [Residual examples](2026-12-11-split-erasure.lean) · [Audit inventory](../formal/audit.json)
 
+The release places the new constructor-substitution and conversion results in the matching `OmegaConstructorSound` namespace. The audit and review client use those names.
+
 From the repository root, run `python3 scripts/reproduce.py --formal --output /tmp/tlca12-critical-reproduction` with a new output path. To replay a standalone client, build the library in `formal/` and run `lake env lean ../reviews/<filename>.lean` there. The issue threads link the hosted checks for the released revision.

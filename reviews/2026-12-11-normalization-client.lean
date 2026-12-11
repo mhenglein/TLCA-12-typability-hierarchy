@@ -148,8 +148,8 @@ example (h : CriticalHead.Critical m) (path : SmallestWitness.Descendant z m) (s
 #print axioms OmegaNormalization.leibniz
 #print axioms OmegaNormalization.leibniz_inhabited_iff
 #print axioms OmegaNormalization.collapse_iff_expansion
-#print axioms OmegaConstructorModel.interp_subst
-#print axioms OmegaConstructorModel.interp_conv
+#print axioms OmegaConstructorSound.interp_subst
+#print axioms OmegaConstructorSound.interp_conv
 #print axioms TermCandidates.abstraction
 #print axioms TermCandidates.Strong.normalizes
 #print axioms CriticalHead.exists_critical_head

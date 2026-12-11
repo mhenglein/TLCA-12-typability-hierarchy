@@ -11942,32 +11942,32 @@
       "allowed_axioms": ["propext", "Quot.sound"]
     },
     {
-      "name": "FrontierResearch.Lowering.OmegaConstructorModel.SubKinds",
+      "name": "FrontierResearch.Lowering.OmegaConstructorSound.SubKinds",
       "module": "FrontierResearch.Lowering.OmegaConstructorSound",
       "allowed_axioms": ["propext"]
     },
     {
-      "name": "FrontierResearch.Lowering.OmegaConstructorModel.Agrees",
+      "name": "FrontierResearch.Lowering.OmegaConstructorSound.Agrees",
       "module": "FrontierResearch.Lowering.OmegaConstructorSound",
       "allowed_axioms": ["propext", "Quot.sound"]
     },
     {
-      "name": "FrontierResearch.Lowering.OmegaConstructorModel.interp_shift",
+      "name": "FrontierResearch.Lowering.OmegaConstructorSound.interp_shift",
       "module": "FrontierResearch.Lowering.OmegaConstructorSound",
       "allowed_axioms": ["propext", "Quot.sound"]
     },
     {
-      "name": "FrontierResearch.Lowering.OmegaConstructorModel.interp_subst",
+      "name": "FrontierResearch.Lowering.OmegaConstructorSound.interp_subst",
       "module": "FrontierResearch.Lowering.OmegaConstructorSound",
       "allowed_axioms": ["propext", "Quot.sound"]
     },
     {
-      "name": "FrontierResearch.Lowering.OmegaConstructorModel.interp_instantiate",
+      "name": "FrontierResearch.Lowering.OmegaConstructorSound.interp_instantiate",
       "module": "FrontierResearch.Lowering.OmegaConstructorSound",
       "allowed_axioms": ["propext", "Quot.sound"]
     },
     {
-      "name": "FrontierResearch.Lowering.OmegaConstructorModel.interp_conv",
+      "name": "FrontierResearch.Lowering.OmegaConstructorSound.interp_conv",
       "module": "FrontierResearch.Lowering.OmegaConstructorSound",
       "allowed_axioms": ["propext", "Quot.sound"]
     },

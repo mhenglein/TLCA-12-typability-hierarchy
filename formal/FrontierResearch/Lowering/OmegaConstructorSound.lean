@@ -4,8 +4,8 @@ import FrontierResearch.Lowering.OmegaConstructorModel
 A raw conversion may pass through ill-kinded intermediate constructors.
 Parallel reduction from each well-kinded endpoint reaches a common reduct
 and keeps its kind at every step. -/
-namespace FrontierResearch.Lowering.OmegaConstructorModel
-open Problem5 Problem5.Omega ConversionCore LocalKinding
+namespace FrontierResearch.Lowering.OmegaConstructorSound
+open Problem5 Problem5.Omega ConversionCore LocalKinding OmegaConstructorModel
 
 variable {C : Type} {M : Model C}
 
@@ -134,4 +134,4 @@ theorem interp_conv (ht : HasKind d t q) (hu : HasKind d u q) (cv : Conv t u) (�
   obtain ⟨_,r⟩ := along (M := M) right hu ρ
   exact l.trans r.symm
 
-end FrontierResearch.Lowering.OmegaConstructorModel
+end FrontierResearch.Lowering.OmegaConstructorSound

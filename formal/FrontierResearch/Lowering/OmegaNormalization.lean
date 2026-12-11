@@ -6,7 +6,7 @@ import FrontierResearch.Lowering.LeibnizOperand
 typed raw term, including an open term, is strongly normalizing. The finite
 path reaches full beta-normal form. The constructor model supplies conversion. -/
 namespace FrontierResearch.Lowering.OmegaNormalization
-open Problem5 Problem5.Omega Subject TermCandidates OmegaConstructorModel
+open Problem5 Problem5.Omega Subject TermCandidates OmegaConstructorModel OmegaConstructorSound
 
 private def defaultValue : (q : Kind) → Sem Candidate q
   | .star => base
