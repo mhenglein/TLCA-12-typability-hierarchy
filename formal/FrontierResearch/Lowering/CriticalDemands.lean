@@ -324,10 +324,21 @@ private theorem context_wf : WellFormed d (context n) := by
   intro t ht
   exact (List.mem_replicate.mp ht).2 ▸ F1.HasKind.all (F1.HasKind.var rfl)
 
-private theorem closed_kind (h : F1.HasKind [] p .star) : F1.HasKind d p .star :=
-  Shared.closed_kind h
-
 private theorem serves_self (kp : F1.HasKind [] p .star) : Serves p p := .var rfl kp
+
+/-- Two individually inhabited demands without a common declaration are
+distinct and neither can be used as the declaration for the other. -/
+theorem incomparable (ha : F1.HasType [] (context n) u a) (hb : F1.HasType [] (context n) u b)
+    (bad : ¬ Common n u [a,b]) : a ≠ b ∧ ¬ Serves a b ∧ ¬ Serves b a := by
+  have selfA := serves_self (F1.Boundary.typing_is_proper ha)
+  have selfB := serves_self (F1.Boundary.typing_is_proper hb)
+  have noAB (ab : Serves a b) : False := by
+    apply bad
+    exact ⟨a,ha,by simpa using And.intro selfA ab⟩
+  have noBA (ba : Serves b a) : False := by
+    apply bad
+    exact ⟨b,hb,by simpa using And.intro ba selfB⟩
+  exact ⟨fun eq => noAB (eq ▸ selfB),noAB,noBA⟩
 
 private theorem serves_trans (qFirst : F1.HasKind [] q .star) (pq : Serves p q) (qa : Serves q a) :
     Serves p a := by
@@ -373,7 +384,7 @@ private theorem from_declaration (h : F1.HasType d g b t) (first : F1.FirstConte
       refine ⟨_,.copy (copies_typed pre arg),?_⟩
       intro a mem
       rcases List.mem_singleton.mp mem with rfl
-      exact QuantifiedClients.close_lookup first kp (.var rfl (closed_kind kp))
+      exact QuantifiedClients.close_lookup first kp (.var rfl (Shared.closed_kind kp))
     · exact ⟨[],.other same (.var ((forget_lookup pre i same p (context n)) ▸ look) hk),by simp⟩
   | @lam d a g b t hk _ ih =>
     intro pre eq
@@ -486,14 +497,9 @@ theorem critical_family (critical : CriticalHead.Critical (Splice.apps (.app (.l
       (∀ a ∈ xs, F1.HasType [] (context n) u a) ∧ ¬ Common n u xs := by
   obtain ⟨t,low⟩ := CriticalHead.common_context
     (critical.smaller _ (.step (CriticalHead.beta_spine (.beta b u) vs))) scope
-  obtain ⟨xs,len,each,replay⟩ := head_requests (d := []) trivial low
-  refine ⟨xs,len,each,?_⟩
-  rintro ⟨p,arg,use⟩
-  apply critical.fails
-  refine ⟨[],context n,t,trivial,?_,replay arg use⟩
-  intro z hz
-  have eq := (List.mem_replicate.mp hz).2
-  exact eq ▸ F1.HasKind.all (F1.HasKind.var rfl)
+  obtain ⟨xs,read⟩ := requests_of_reduct low
+  obtain ⟨len,each,_⟩ := read.result (d := []) trivial
+  exact ⟨xs,len,each,critical_no_common critical (d := []) trivial read⟩
 
 /-- A nonempty failure has a first request that cannot be added to an
 already serviceable prefix. This fixes a genuine member of the original list. -/

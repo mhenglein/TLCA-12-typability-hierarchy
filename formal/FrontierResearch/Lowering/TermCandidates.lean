@@ -18,7 +18,7 @@ private theorem rename_rename (m : Term) (r s : Nat → Nat) :
     funext i
     cases i <;> rfl
 
-private theorem subst_rename (m : Term) (r : Nat → Nat) (s : Nat → Term) :
+theorem subst_rename (m : Term) (r : Nat → Nat) (s : Nat → Term) :
     subst s (rename r m) = subst (fun i => s (r i)) m := by
   induction m generalizing r s with
   | var => rfl
@@ -29,7 +29,7 @@ private theorem subst_rename (m : Term) (r : Nat → Nat) (s : Nat → Term) :
     funext i
     cases i <;> rfl
 
-private theorem rename_subst (m : Term) (s : Nat → Term) (r : Nat → Nat) :
+theorem rename_subst (m : Term) (s : Nat → Term) (r : Nat → Nat) :
     rename r (subst s m) = subst (fun i => rename r (s i)) m := by
   induction m generalizing r s with
   | var => rfl
@@ -42,7 +42,7 @@ private theorem rename_subst (m : Term) (s : Nat → Term) (r : Nat → Nat) :
     | zero => rfl
     | succ i => simp [lift, rename_rename, upRen]
 
-private theorem subst_subst (m : Term) (r s : Nat → Term) :
+theorem subst_subst (m : Term) (r s : Nat → Term) :
     subst s (subst r m) = subst (fun i => subst s (r i)) m := by
   induction m generalizing r s with
   | var => rfl

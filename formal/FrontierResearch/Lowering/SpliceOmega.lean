@@ -621,7 +621,7 @@ theorem inst_rename (m u : Term) :
     intro i
     rfl)
 
-private theorem selected_reduces_head (s t : Term) :
+theorem selected_reduces_head (s t : Term) :
     Subject.Steps (.app (.app K s) t) s := by
   change Subject.Steps (.app (.app (.lam (.lam (.var 1))) s) t) s
   apply Subject.Steps.cons (.left (.beta _ _))

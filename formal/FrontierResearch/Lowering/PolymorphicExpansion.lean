@@ -10,14 +10,14 @@ namespace FrontierResearch.Lowering.PolymorphicExpansion
 open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
 open LinearExpansion SubjectPreservation
 
-private theorem well_cons (hk : F1.HasKind d t .star) (wf : WellFormed d g) :
+theorem well_cons (hk : F1.HasKind d t .star) (wf : WellFormed d g) :
     WellFormed d (t :: g) := by
   intro u hu
   rcases List.mem_cons.mp hu with rfl | hu
   · exact hk
   · exact wf _ hu
 
-private theorem well_shift (wf : WellFormed d g) (q : Kind) :
+theorem well_shift (wf : WellFormed d g) (q : Kind) :
     WellFormed (q :: d) (g.map (Ty.rename Nat.succ)) := by
   intro u hu
   obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hu

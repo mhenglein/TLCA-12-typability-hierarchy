@@ -49,41 +49,10 @@ private theorem combine (fn : Can g f fr) (arg : F1.HasType [] g v a) (ne : ∀ 
   intro t kt _
   exact .app (fn (.arr a t) (.arr (F1.Boundary.typing_is_proper arg) kt) (fun b eq => (ne b eq).elim)) arg
 
-private theorem from_vars (b : Term) (s : Nat → Term) (normal : redexes (subst s b) = 0)
-    (lookup : ∀ i, 0 < occurrences i b → Can g (.var i) (s i)) : Can g b (subst s b) := by
-  induction b generalizing s g with
-  | var i => exact lookup i (by simp [occurrences])
-  | lam b ih =>
-    intro t _ fit
-    have eq := fit (subst (lift s) b) rfl
-    rw [eq]
-    apply F1.HasType.lam kb
-    apply ih (lift s) normal _ _ (proper _) (own_type _)
-    intro i use
-    cases i with
-    | zero => exact fun t kt _ => .inst (.var (a := bot) rfl kb) kt
-    | succ i =>
-      intro t kt ft
-      exact typing_weaken_head (lookup i use t kt ((fits_rename Nat.succ (s i) t).mp ft)) bot
-  | app f v ihf ihv =>
-    obtain ⟨nf,nv,ne⟩ := app_normal normal
-    have hf := ihf s nf (g := g) (fun i use => lookup i (by simp only [occurrences]; omega))
-    have hv := ihv s nv (g := g) (fun i use => lookup i (by simp only [occurrences]; omega))
-    exact combine hf (hv _ (proper _) (own_type _)) ne
-
 private theorem used_index (m : Term) (use : 0 < occurrences i m) : i < freeWidth m := by
   by_cases far : freeWidth m ≤ i
   · exact ((Nat.ne_of_gt use) (OneUnusedSplice.no_far_use m i far)).elim
   · omega
-
-private theorem normal_in_context (m : Term) (normal : redexes m = 0) (fit : freeWidth m ≤ n) :
-    Can (context n) m m := by
-  have eq : subst Term.var m = m := (VariableSpine.subst_vars m id).trans (rename_id m)
-  have h := from_vars m Term.var (by rwa [eq]) (g := context n) (by
-    intro i use t kt _
-    have hi := Nat.lt_of_lt_of_le (used_index m use) fit
-    exact .inst (.var (a := bot) (by simp [context,hi]) kb) kt)
-  rwa [eq] at h
 
 private theorem used_normal (b : Term) (s : Nat → Term) (norm : redexes (subst s b) = 0)
     (positive : 0 < occurrences i b) : redexes (s i) = 0 := by
@@ -109,6 +78,117 @@ private theorem declared (u : Term) : Can (normalType u :: g) (.var 0) u := by
   | lam b =>
     rw [fits b rfl]
     exact .var rfl (proper _)
+
+/-- Parallel beta development. A contracted binder must occur in its developed body. -/
+inductive Develop : Term → Term → Prop where
+  | var (i : Nat) : Develop (.var i) (.var i)
+  | lam : Develop b B → Develop (.lam b) (.lam B)
+  | app : Develop f F → Develop u U → Develop (.app f u) (.app F U)
+  | beta : Develop b B → Develop u U → 0 < occurrences 0 B →
+      Develop (.app (.lam b) u) (inst B U)
+
+theorem Develop.refl (m : Term) : Develop m m := by
+  induction m with
+  | var i => exact .var i
+  | lam b ih => exact .lam ih
+  | app f u ihf ihu => exact .app ihf ihu
+
+/-- A parallel development expands into ordinary beta steps. -/
+theorem Develop.steps (h : Develop m n) : Steps m n := by
+  induction h with
+  | var _ => exact .refl _
+  | lam _ ih => exact ih.under_lam
+  | app _ _ ihf ihu => exact ihf.under_app ihu
+  | beta _ _ _ ihb ihu => exact (ihb.under_lam.under_app ihu).trans (.cons (.beta _ _) (.refl _))
+
+private def consSub (a : Term) (s : Nat → Term) : Nat → Term
+  | 0 => a
+  | i+1 => s i
+
+private theorem subst_inst_comp (b u : Term) (s : Nat → Term) :
+    subst s (inst b u) = subst (consSub (subst s u) s) b := by
+  simp only [inst, TermCandidates.subst_subst]
+  congr 1
+  funext i
+  cases i with
+  | zero => rfl
+  | succ i =>
+    rfl
+
+private theorem from_develop (dev : Develop b B) (normal : redexes (subst s B) = 0)
+    (lookup : ∀ i, 0 < occurrences i b → Can g (.var i) (s i)) :
+    Can g b (subst s B) := by
+  induction dev generalizing s g with
+  | var i => exact lookup i (by simp [occurrences])
+  | @lam b B h ih =>
+    intro t _ fit
+    have eq := fit (subst (lift s) B) rfl
+    rw [eq]
+    change F1.HasType [] g (.lam b) (.arr bot (normalType (subst (lift s) B)))
+    apply F1.HasType.lam kb
+    have normalBody : redexes (subst (lift s) B) = 0 := by
+      simpa [subst, redexes] using normal
+    apply (ih (s := lift s) (g := bot :: g) normalBody)
+    · intro i use
+      cases i with
+      | zero => exact fun t kt _ => .inst (.var (a := bot) rfl kb) kt
+      | succ i =>
+        intro t kt ft
+        have outerUse : 0 < occurrences i (.lam b) := by
+          simpa [occurrences] using use
+        exact typing_weaken_head
+          (lookup i outerUse t kt ((fits_rename Nat.succ (s i) t).mp ft)) bot
+    · exact proper _
+    · exact own_type _
+  | @app f F u U hf hu ihf ihu =>
+    obtain ⟨nf,nu,ne⟩ := app_normal normal
+    have left := ihf (s := s) (g := g) nf (fun i use =>
+      lookup i (by simp only [occurrences]; omega))
+    have right := ihu (s := s) (g := g) nu (fun i use =>
+      lookup i (by simp only [occurrences]; omega))
+    exact combine left (right _ (proper _) (own_type _)) ne
+  | @beta b B u U hb hu positive ihb ihu =>
+    have comp := subst_inst_comp B U s
+    have normalBody : redexes (subst (consSub (subst s U) s) B) = 0 := by
+      rw [← comp]
+      exact normal
+    have normalArg : redexes (subst s U) = 0 := by
+      have h := used_normal B (consSub (subst s U) s) (i := 0) normalBody positive
+      simpa [consSub] using h
+    have argCan := ihu (s := s) (g := g) normalArg (fun i use =>
+      lookup i (by simp only [occurrences]; omega))
+    have arg : F1.HasType [] g u (normalType (subst s U)) :=
+      argCan _ (proper _) (own_type _)
+    have bodyCan := ihb (s := consSub (subst s U) s)
+      (g := normalType (subst s U) :: g) normalBody (by
+        intro i use
+        cases i with
+        | zero => exact declared (subst s U)
+        | succ i =>
+          intro t kt ft
+          have outerUse : 0 < occurrences i (.app (.lam b) u) := by
+            simp only [occurrences]
+            omega
+          exact typing_weaken_head (lookup i outerUse t kt ft)
+            (normalType (subst s U)))
+    intro t kt fit
+    have fitBody : Fits (subst (consSub (subst s U) s) B) t := by
+      rw [← comp]
+      exact fit
+    exact .app (.lam (proper _) (bodyCan t kt fitBody)) arg
+
+private theorem from_vars (b : Term) (s : Nat → Term) (normal : redexes (subst s b) = 0)
+    (lookup : ∀ i, 0 < occurrences i b → Can g (.var i) (s i)) : Can g b (subst s b) :=
+  from_develop (Develop.refl b) normal lookup
+
+private theorem normal_in_context (m : Term) (normal : redexes m = 0) (fit : freeWidth m ≤ n) :
+    Can (context n) m m := by
+  have eq : subst Term.var m = m := (VariableSpine.subst_vars m id).trans (rename_id m)
+  have h := from_vars m Term.var (by rwa [eq]) (g := context n) (by
+    intro i use t kt _
+    have hi := Nat.lt_of_lt_of_le (used_index m use) fit
+    exact .inst (.var (a := bot) (by simp [context,hi]) kb) kt)
+  rwa [eq] at h
 
 private theorem through_spine (vs : List Term)
     (root : redexes raw = 0 → freeWidth raw ≤ n → Can (context n) f raw)
@@ -171,5 +251,147 @@ theorem critical_contractum (h : CriticalHead.Critical (Splice.apps (.app (.lam 
   by_cases normal : redexes (Splice.apps (inst b u) vs) = 0
   · exact (h.fails ((typable_iff normal).mpr h.operand)).elim
   · omega
+
+theorem develop_to_normal_typable (dev : Develop m n) (normal : redexes n = 0) :
+    F1.Typable m := by
+  have eq : subst Term.var n = n :=
+    (VariableSpine.subst_vars n id).trans (rename_id n)
+  let width := freeWidth m
+  have can := from_develop (g := context width) (s := Term.var) dev (by
+    rwa [eq]) (by
+    intro i use t kt _
+    have hi : i < width := Nat.lt_of_lt_of_le (used_index m use) (Nat.le_refl _)
+    exact .inst (.var (a := bot) (by simp [context, width, hi]) kb) kt)
+  have can' : Can (context width) m n := by simpa [eq] using can
+  refine ⟨[], context width, normalType n, trivial, ?_, can' _ (proper _) (own_type _)⟩
+  intro t ht
+  exact (List.mem_replicate.mp ht).2 ▸ kb
+
+/-- A deterministic one-round complete-development checker.  It recursively
+  develops every original child redex.  At a source beta head it records the
+  developed body and argument, and rejects exactly when the developed body
+  erases its binder.  The result carries the `Develop` certificate. -/
+def complete? : (m : Term) → Option { n : Term // Develop m n }
+  | .var i => some ⟨.var i, .var i⟩
+  | .lam b =>
+    match complete? b with
+    | none => none
+    | some B => some ⟨.lam B.1, .lam B.2⟩
+  | .app (.lam b) u =>
+    match complete? b, complete? u with
+    | some B, some U =>
+      if h : 0 < occurrences 0 B.1 then
+        some ⟨inst B.1 U.1, .beta B.2 U.2 h⟩
+      else none
+    | _, _ => none
+  | .app f u =>
+    match complete? f, complete? u with
+    | some F, some U => some ⟨.app F.1 U.1, .app F.2 U.2⟩
+    | _, _ => none
+
+def completeNormal? (m : Term) : Option Term :=
+  match complete? m with
+  | some n => if redexes n.1 = 0 then some n.1 else none
+  | none => none
+
+theorem completeNormal?_accepted {m n : Term}
+    (h : completeNormal? m = some n) :
+    Develop m n ∧ redexes n = 0 := by
+  unfold completeNormal? at h
+  cases hc : complete? m with
+  | none => simp [hc] at h
+  | some c =>
+    by_cases normal : redexes c.1 = 0
+    · simp [hc, normal] at h
+      cases h
+      exact ⟨c.2, normal⟩
+    · simp [hc, normal] at h
+
+theorem completeNormal?_typable {m n : Term}
+    (h : completeNormal? m = some n) : F1.Typable m := by
+  obtain ⟨cert, normal⟩ := completeNormal?_accepted h
+  exact develop_to_normal_typable cert normal
+
+private theorem normal_subst_reflect (m : Term) (s : Nat → Term)
+    (normal : redexes (subst s m) = 0) : redexes m = 0 := by
+  induction m generalizing s with
+  | var => rfl
+  | lam b ih =>
+    apply ih (s := lift s)
+    simpa [subst, redexes] using normal
+  | app f u ihf ihu =>
+    obtain ⟨hf, hu, ne⟩ := app_normal normal
+    cases f with
+    | var i =>
+      have hf' := ihf (s := s) hf
+      have hu' := ihu (s := s) hu
+      change 0 + redexes (.var i) + redexes u = 0
+      simp [hf', hu']
+    | app f v =>
+      have hf' := ihf (s := s) hf
+      have hu' := ihu (s := s) hu
+      change 0 + redexes (.app f v) + redexes u = 0
+      simp [hf', hu']
+    | lam b =>
+      exact (ne _ rfl).elim
+
+private theorem complete?_complete_aux {m n : Term} (cert : Develop m n)
+    (normal : redexes n = 0) :
+    ∃ c, complete? m = some c ∧ c.1 = n := by
+  induction cert with
+  | var i => exact ⟨⟨.var i, .var i⟩, rfl, rfl⟩
+  | @lam b B dev ih =>
+    have bodyNormal : redexes B = 0 := by
+      simpa [redexes] using normal
+    obtain ⟨c, hc, eqc⟩ := ih bodyNormal
+    refine ⟨⟨.lam c.1, .lam c.2⟩, ?_, ?_⟩
+    · simp [complete?, hc]
+    · simp [eqc]
+  | @app f F u U left right ihf ihu =>
+    obtain ⟨nf, nu, ne⟩ := app_normal normal
+    cases f with
+    | lam b =>
+      cases left
+      exact (ne _ rfl).elim
+    | var i =>
+      cases left
+      obtain ⟨cf, hcf, eqf⟩ := ihf nf
+      obtain ⟨cu, hcu, equ⟩ := ihu nu
+      refine ⟨⟨.app cf.1 cu.1, .app cf.2 cu.2⟩, ?_, ?_⟩
+      · simp [complete?, hcu, eqf, equ]
+      · simp [eqf, equ]
+    | app f v =>
+      obtain ⟨cf, hcf, eqf⟩ := ihf nf
+      obtain ⟨cu, hcu, equ⟩ := ihu nu
+      refine ⟨⟨.app cf.1 cu.1, .app cf.2 cu.2⟩, ?_, ?_⟩
+      · simp [complete?, hcf, hcu]
+      · simp [eqf, equ]
+  | @beta b B u U body arg positive ihb ihu =>
+    have bodyNormal : redexes B = 0 :=
+      normal_subst_reflect B (one U) (by simpa [inst] using normal)
+    have argNormal : redexes U = 0 :=
+      used_normal B (one U) (by simpa [inst] using normal) positive
+    obtain ⟨cb, hcb, eqb⟩ := ihb bodyNormal
+    obtain ⟨cu, hcu, equ⟩ := ihu argNormal
+    have positive' : 0 < occurrences 0 cb.1 := by simpa [eqb] using positive
+    refine ⟨⟨inst cb.1 cu.1, .beta cb.2 cu.2 positive'⟩, ?_, ?_⟩
+    · simp [complete?, hcb, hcu, positive']
+    · simp [eqb, equ]
+
+theorem completeNormal?_complete {m n : Term} (cert : Develop m n)
+    (normal : redexes n = 0) : completeNormal? m = some n := by
+  obtain ⟨c, hc, eqc⟩ := complete?_complete_aux cert normal
+  unfold completeNormal?
+  rw [hc]
+  simp [eqc, normal]
+
+theorem completeNormal?_iff {m n : Term} :
+    completeNormal? m = some n ↔ Develop m n ∧ redexes n = 0 := by
+  constructor
+  · intro accepted
+    obtain ⟨cert, normal⟩ := completeNormal?_accepted accepted
+    exact ⟨cert, normal⟩
+  · rintro ⟨cert, normal⟩
+    exact completeNormal?_complete cert normal
 
 end FrontierResearch.Lowering.NormalHead

@@ -402,7 +402,7 @@ private theorem forget_gen_pair
   rw [reopen_ctx g k] at outf outu
   exact ⟨p.subst s, q.subst s, outf, outu⟩
 
-private theorem app_parts
+theorem app_parts
     (h : F1.HasType d g m a) :
     ∀ {f u}, m = .app f u →
       ∃ p q, F1.HasType d g f (.arr p q) ∧ F1.HasType d g u p := by
