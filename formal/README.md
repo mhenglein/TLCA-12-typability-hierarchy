@@ -194,3 +194,16 @@ In Γ = [y:B,x:A], exact retyping of every non-erasing computation at A is equiv
 | Can computed calls keep their local declarations? | `PrefixLowering.admissible`, `replay`, `exact_typing`, `PrefixExamples.local_calls` | [Whole proof](FrontierResearch/Lowering/PrefixLowering.lean) · [Closed example](FrontierResearch/Lowering/PrefixExamples.lean) |
 | Can one declaration serve all first-order lookups at several different inputs? | `SchemeObservation.specialize_in`, `SharedLookup.finite_clients`, `SharedLookup.finite_normal`, `SharedLookupExamples.two_observation_client` | [Finite theorem and hypotheses](../research/claims/C079.md) · [Open client at two different outputs](FrontierResearch/Lowering/SharedLookupExamples.lean) |
 | Which single declaration fits an identity supplier and all its first-order clients? | `SharedLookup.common_identity`, `single_observation`, `SharedLookupExamples.incomparable_clients` | [Shared declaration](FrontierResearch/Lowering/SharedLookup.lean) · [Two incomparable clients](FrontierResearch/Lowering/SharedLookupExamples.lean) |
+
+## Independent unary applications and monomorphic inputs
+
+| Goal | Checked declaration |
+|---|---|
+| Recover a factor from two distinct shared outputs, including below binders | [ProbeAgreement.graphs](FrontierResearch/Lowering/ProbeAgreement.lean) |
+| Classify the independent applications and choose one F₁ declaration for every caller | [IndependentProbeLowering.source_iff and three_fixed](FrontierResearch/Lowering/IndependentProbeLowering.lean) |
+| Replay two high calls and their lowered program | [IndependentProbeProgram.original_program and whole_program](FrontierResearch/Lowering/IndependentProbeProgram.lean) |
+| Recover equality of the operand inputs given a closed normalizing inhabitant | [LeibnizOperand.of_normal_reduct](FrontierResearch/Lowering/LeibnizOperand.lean) |
+| Classify order-two observers on closed monomorphic inputs | [MonomorphicRigidity.constant_or_injective](FrontierResearch/Lowering/MonomorphicRigidity.lean) |
+| Compute the exact minimum number of stored points for a packed result | [PackedObservationFamily.two_rows_iff, minimum_points and inhabited_targets](FrontierResearch/Lowering/PackedObservationFamily.lean) |
+| Exhibit two inhabited targets where one point fails and two suffice | [PackedObservation.no_single_packed_decoder and two_points_suffice](FrontierResearch/Lowering/PackedObservation.lean) |
+| Use one F₁ declaration at all widths in a genuine source | [PackedCallers.all_callers and unbounded](FrontierResearch/Lowering/PackedCallers.lean) |

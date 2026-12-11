@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Compare Q004 with the original 1993 predicate; determine what unary rigidity implies for closed monomorphic order-two inputs. The order-two collision control contains a universal.",
+      "next_step": "Extend shared declarations beyond the independent unary interface of C108. Q099 isolates mixed dependencies at binary inputs.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -89,7 +89,10 @@
         "formal/FrontierResearch/Lowering/ObserverPairs.lean",
         "formal/FrontierResearch/Lowering/ObserverFamily.lean",
         "formal/FrontierResearch/Lowering/ClosedProducer.lean",
-        "research/claims/C097.md"
+        "research/claims/C097.md",
+        "research/claims/C109.md",
+        "research/claims/C111.md",
+        "research/claims/C113.md"
       ],
       "reviews": []
     },
@@ -3712,12 +3715,15 @@
       "status": "open",
       "path": "research/questions/Q089.md",
       "owner": "",
-      "next_step": "Q093 studies compatibility when both operands carry independently quantified templates.",
+      "next_step": "Join separately quantified templates beyond the unary, two-probe interface of C108.",
       "depends_on": [
         "C096",
         "C097",
         "C098",
-        "C099"
+        "C099",
+        "C107",
+        "C108",
+        "C109"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/ApplicationDependency.lean",
@@ -3874,7 +3880,7 @@
       "status": "open",
       "path": "research/questions/Q093.md",
       "owner": "",
-      "next_step": "Study two distinct operand probes and unequal output endpoints in Q095. The repeated-probe operand is settled by C106.",
+      "next_step": "Test two binary functions with one dependency in each direction in Q099.",
       "depends_on": [
         "C098",
         "C099",
@@ -3883,7 +3889,10 @@
         "C102",
         "C103",
         "C104",
-        "C106"
+        "C106",
+        "C107",
+        "C108",
+        "C109"
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/ApplicationResultRead.lean",
@@ -3934,7 +3943,7 @@
       "status": "resolved",
       "path": "research/questions/Q094.md",
       "owner": "",
-      "next_step": "C105 settles the unary question in arbitrary ambient contexts. The all-monomorphic order-two test in Q004 remains open.",
+      "next_step": "C111 settles the all-monomorphic order-two collision question.",
       "depends_on": [
         "C105"
       ],
@@ -3948,20 +3957,23 @@
     {
       "id": "Q095",
       "title": "Do two pairs of agreeing unary observations force a factor between the probes?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q095.md",
       "owner": "",
-      "next_step": "Test factorization of two distinct pairs on normal arrow trees and track scopes when descending under binders.",
+      "next_step": "Use the graph theorem to constrain other independently quantified templates.",
       "depends_on": [
         "C105",
         "C104",
-        "C106"
+        "C106",
+        "C107"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/UnaryRigidity.lean",
-        "formal/FrontierResearch/Lowering/RepeatedOperand.lean"
+        "formal/FrontierResearch/Lowering/ProbeAgreement.lean",
+        "formal/FrontierResearch/Lowering/IndependentProbeExamples.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-10-probe-classification.md"
+      ]
     },
     {
       "id": "C106",
@@ -3969,7 +3981,7 @@
       "status": "established",
       "path": "research/claims/C106.md",
       "owner": "",
-      "next_step": "Allow distinct probes in the operand and test the factorization in Q095.",
+      "next_step": "C108 extends the repeated-probe case to distinct operand probes.",
       "depends_on": [
         "C075",
         "C100",
@@ -3985,6 +3997,218 @@
         "reviews/2026-12-10-constructor.md",
         "reviews/2026-12-10-repeated-operand-client.lean"
       ]
+    },
+    {
+      "id": "C107",
+      "title": "Two distinct common outputs determine the whole unary agreement relation",
+      "status": "established",
+      "path": "research/claims/C107.md",
+      "owner": "",
+      "next_step": "Use the full relation to preserve more general operand templates.",
+      "depends_on": [
+        "C105"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ScopeProbe.lean",
+        "formal/FrontierResearch/Lowering/ProbeSamples.lean",
+        "formal/FrontierResearch/Lowering/ProbeFactor.lean",
+        "formal/FrontierResearch/Lowering/ProbeExtensionality.lean",
+        "formal/FrontierResearch/Lowering/ProbeAgreement.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-probe-classification.md",
+        "reviews/2026-12-10-probe-client.lean"
+      ]
+    },
+    {
+      "id": "C108",
+      "title": "Three fixed F₁ declarations cover the independent unary application",
+      "status": "established",
+      "path": "research/claims/C108.md",
+      "owner": "",
+      "next_step": "Generalize the common input shape beyond two unary observations in Q093.",
+      "depends_on": [
+        "C104",
+        "C105",
+        "C107"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/RepeatedOperand.lean",
+        "formal/FrontierResearch/Lowering/IndependentProbes.lean",
+        "formal/FrontierResearch/Lowering/IndependentProbeLowering.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-probe-classification.md",
+        "reviews/2026-12-10-probe-client.lean"
+      ]
+    },
+    {
+      "id": "C109",
+      "title": "Two genuine callers share one declaration in an unreduced program",
+      "status": "established",
+      "path": "research/claims/C109.md",
+      "owner": "",
+      "next_step": "Use the closed high source to test the printed occurrence condition when located.",
+      "depends_on": [
+        "C102",
+        "C108"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/IndependentProbeExamples.lean",
+        "formal/FrontierResearch/Lowering/IndependentProbeProgram.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-probe-classification.md",
+        "reviews/2026-12-10-probe-client.lean"
+      ]
+    },
+    {
+      "id": "C110",
+      "title": "A normal inhabitant of the independently quantified operand forces equality",
+      "status": "established",
+      "path": "research/claims/C110.md",
+      "owner": "",
+      "next_step": "Discharge unrestricted subject normalization or find a direct inhabitation proof in Q096.",
+      "depends_on": [
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LeibnizOperand.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-10-probe-classification.md",
+        "reviews/2026-12-10-probe-client.lean"
+      ]
+    },
+    {
+      "id": "C111",
+      "title": "Every nonconstant order-two observer separates closed monomorphic unary inputs",
+      "status": "established",
+      "path": "research/claims/C111.md",
+      "owner": "",
+      "next_step": "Apply rigidity to a source with shared binary constructor arguments in Q099.",
+      "depends_on": [
+        "C037",
+        "C105"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MonomorphicPoint.lean",
+        "formal/FrontierResearch/Lowering/MonomorphicExpansion.lean",
+        "formal/FrontierResearch/Lowering/MonomorphicRigidity.lean",
+        "formal/FrontierResearch/Lowering/MonomorphicCollision.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-monomorphic-rigidity.md",
+        "reviews/2026-12-11-monomorphic-client.lean",
+        "reviews/2026-12-11-collision-client.lean"
+      ]
+    },
+    {
+      "id": "Q096",
+      "title": "When does the independently quantified operand have a closed inhabitant?",
+      "status": "open",
+      "path": "research/questions/Q096.md",
+      "owner": "",
+      "next_step": "Prove unrestricted subject normalization or give a direct proof of closed inhabitation reflection.",
+      "depends_on": [
+        "C110"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LeibnizOperand.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q097",
+      "title": "Can a higher-order observer merge two closed monomorphic inputs and distinguish a third?",
+      "status": "resolved",
+      "path": "research/questions/Q097.md",
+      "owner": "",
+      "next_step": "Use the collision theorem when comparing finite monomorphic observations in Q004.",
+      "depends_on": [
+        "C111"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/MonomorphicRigidity.lean",
+        "formal/FrontierResearch/Lowering/MonomorphicCollision.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q098",
+      "title": "How many adaptive test points are needed to recover one packed observation?",
+      "status": "resolved",
+      "path": "research/questions/Q098.md",
+      "owner": "",
+      "next_step": "Use C113 when assessing decoder-based lowerings in Q004.",
+      "depends_on": [
+        "C038",
+        "C111",
+        "C112",
+        "C113"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PackedObservationFamily.lean",
+        "formal/FrontierResearch/Lowering/PackedObservation.lean",
+        "formal/FrontierResearch/Lowering/PackedCallers.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C112",
+      "title": "Decoding one packed observation can require any number of stored test points",
+      "status": "established",
+      "path": "research/claims/C112.md",
+      "owner": "",
+      "next_step": "Compare with the uniform term-level declaration in C113.",
+      "depends_on": [
+        "C038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PackedObservationFamily.lean",
+        "formal/FrontierResearch/Lowering/PackedObservation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-packed-observations.md",
+        "reviews/2026-12-11-packed-client.lean"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "One F₁ declaration serves actual callers with unbounded observation width",
+      "status": "established",
+      "path": "research/claims/C113.md",
+      "owner": "",
+      "next_step": "Test the next source interface, with binary operands, in Q099.",
+      "depends_on": [
+        "C108",
+        "C109",
+        "C112"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PackedCallers.lean",
+        "formal/FrontierResearch/Lowering/IndependentProbeExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-packed-observations.md",
+        "reviews/2026-12-11-packed-callers-client.lean"
+      ]
+    },
+    {
+      "id": "Q099",
+      "title": "Can two binary type functions share one application declaration when dependencies run both ways?",
+      "status": "open",
+      "path": "research/questions/Q099.md",
+      "owner": "",
+      "next_step": "Check the crossed arrow example in Lean, then extract the dependencies from the original binary source.",
+      "depends_on": [
+        "C108",
+        "C113"
+      ],
+      "evidence": [
+        "research/questions/Q093.md"
+      ],
+      "reviews": []
     }
   ]
 }

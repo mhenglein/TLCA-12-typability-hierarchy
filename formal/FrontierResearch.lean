@@ -1,3 +1,7 @@
+import FrontierResearch.Lowering.PackedObservation
+import FrontierResearch.Lowering.PackedCallers
+import FrontierResearch.Lowering.LeibnizOperand
+import FrontierResearch.Lowering.MonomorphicCollision
 import FrontierResearch.Lowering.RepeatedOperandCriterion
 import FrontierResearch.Lowering.ConstantConstructorJoin
 import FrontierResearch.Lowering.ConstructorProgram

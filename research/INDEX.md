@@ -442,7 +442,35 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C106: An independently quantified operand with equal endpoints has an exact two-case criterion](../research/claims/C106.md) (established)
   - Owner: unassigned
-  - Next: Allow distinct probes in the operand and test the factorization in Q095.
+  - Next: C108 extends the repeated-probe case to distinct operand probes.
+
+- [C107: Two distinct common outputs determine the whole unary agreement relation](../research/claims/C107.md) (established)
+  - Owner: unassigned
+  - Next: Use the full relation to preserve more general operand templates.
+
+- [C108: Three fixed F₁ declarations cover the independent unary application](../research/claims/C108.md) (established)
+  - Owner: unassigned
+  - Next: Generalize the common input shape beyond two unary observations in Q093.
+
+- [C109: Two genuine callers share one declaration in an unreduced program](../research/claims/C109.md) (established)
+  - Owner: unassigned
+  - Next: Use the closed high source to test the printed occurrence condition when located.
+
+- [C110: A normal inhabitant of the independently quantified operand forces equality](../research/claims/C110.md) (established)
+  - Owner: unassigned
+  - Next: Discharge unrestricted subject normalization or find a direct inhabitation proof in Q096.
+
+- [C111: Every nonconstant order-two observer separates closed monomorphic unary inputs](../research/claims/C111.md) (established)
+  - Owner: unassigned
+  - Next: Apply rigidity to a source with shared binary constructor arguments in Q099.
+
+- [C112: Decoding one packed observation can require any number of stored test points](../research/claims/C112.md) (established)
+  - Owner: unassigned
+  - Next: Compare with the uniform term-level declaration in C113.
+
+- [C113: One F₁ declaration serves actual callers with unbounded observation width](../research/claims/C113.md) (established)
+  - Owner: unassigned
+  - Next: Test the next source interface, with binary operands, in Q099.
 
 ## Experiments
 
@@ -460,7 +488,7 @@ No records yet.
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Compare Q004 with the original 1993 predicate; determine what unary rigidity implies for closed monomorphic order-two inputs. The order-two collision control contains a universal.
+  - Next: Extend shared declarations beyond the independent unary interface of C108. Q099 isolates mixed dependencies at binary inputs.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -800,7 +828,7 @@ No records yet.
 
 - [Q089: Can one family of constructor choices retain the dependency at f x?](../research/questions/Q089.md) (open)
   - Owner: unassigned
-  - Next: Q093 studies compatibility when both operands carry independently quantified templates.
+  - Next: Join separately quantified templates beyond the unary, two-probe interface of C108.
 
 - [Q090: Can the original application recover one constructor for both ends of its operand?](../research/questions/Q090.md) (resolved)
   - Owner: unassigned
@@ -816,12 +844,28 @@ No records yet.
 
 - [Q093: Can two independently quantified operands meet at one type before picking a caller?](../research/questions/Q093.md) (open)
   - Owner: unassigned
-  - Next: Study two distinct operand probes and unequal output endpoints in Q095. The repeated-probe operand is settled by C106.
+  - Next: Test two binary functions with one dependency in each direction in Q099.
 
 - [Q094: Is every nonconstant unary constructor injective on proper type inputs?](../research/questions/Q094.md) (resolved)
   - Owner: unassigned
-  - Next: C105 settles the unary question in arbitrary ambient contexts. The all-monomorphic order-two test in Q004 remains open.
+  - Next: C111 settles the all-monomorphic order-two collision question.
 
-- [Q095: Do two pairs of agreeing unary observations force a factor between the probes?](../research/questions/Q095.md) (open)
+- [Q095: Do two pairs of agreeing unary observations force a factor between the probes?](../research/questions/Q095.md) (resolved)
   - Owner: unassigned
-  - Next: Test factorization of two distinct pairs on normal arrow trees and track scopes when descending under binders.
+  - Next: Use the graph theorem to constrain other independently quantified templates.
+
+- [Q096: When does the independently quantified operand have a closed inhabitant?](../research/questions/Q096.md) (open)
+  - Owner: unassigned
+  - Next: Prove unrestricted subject normalization or give a direct proof of closed inhabitation reflection.
+
+- [Q097: Can a higher-order observer merge two closed monomorphic inputs and distinguish a third?](../research/questions/Q097.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the collision theorem when comparing finite monomorphic observations in Q004.
+
+- [Q098: How many adaptive test points are needed to recover one packed observation?](../research/questions/Q098.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C113 when assessing decoder-based lowerings in Q004.
+
+- [Q099: Can two binary type functions share one application declaration when dependencies run both ways?](../research/questions/Q099.md) (open)
+  - Owner: unassigned
+  - Next: Check the crossed arrow example in Lean, then extract the dependencies from the original binary source.
