@@ -2857,3 +2857,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeNested.restore
 #print axioms FrontierResearch.Lowering.ProbeNested.typable_iff
 #print axioms FrontierResearch.Lowering.ProbeNested.not_critical
+#print axioms FrontierResearch.Lowering.ProbePadding.change_prefix
+#print axioms FrontierResearch.Lowering.ProbeMixed.kept
+#print axioms FrontierResearch.Lowering.ProbeMixed.subset
+#print axioms FrontierResearch.Lowering.ProbeMixed.Flexible
+#print axioms FrontierResearch.Lowering.ProbeMixed.restore
+#print axioms FrontierResearch.Lowering.ProbeMixed.first
+#print axioms FrontierResearch.Lowering.ProbeMixed.critical_one
+#print axioms FrontierResearch.Lowering.ProbeSelfCalls.client
+#print axioms FrontierResearch.Lowering.ProbeSelfCalls.forced
+#print axioms FrontierResearch.Lowering.ProbeSelfCalls.supply

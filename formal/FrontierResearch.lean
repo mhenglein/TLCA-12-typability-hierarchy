@@ -139,6 +139,8 @@ import FrontierResearch.Lowering.SharedLookupExamples
 import FrontierResearch.Lowering.PrefixObstruction
 import FrontierResearch.Lowering.PrefixWitness
 import FrontierResearch.Lowering.NonErasingControl
+import FrontierResearch.Lowering.ProbeMixed
+import FrontierResearch.Lowering.ProbeSelfCalls
 
 /-!
 # TLCA Problem 12 formal lane

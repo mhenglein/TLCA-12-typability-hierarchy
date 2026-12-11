@@ -14275,6 +14275,56 @@
       "name": "FrontierResearch.Lowering.ProbeNested.not_critical",
       "module": "FrontierResearch.Lowering.ProbeNested",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePadding.change_prefix",
+      "module": "FrontierResearch.Lowering.ProbePadding",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeMixed.kept",
+      "module": "FrontierResearch.Lowering.ProbeMixed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeMixed.subset",
+      "module": "FrontierResearch.Lowering.ProbeMixed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeMixed.Flexible",
+      "module": "FrontierResearch.Lowering.ProbeMixed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeMixed.restore",
+      "module": "FrontierResearch.Lowering.ProbeMixed",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeMixed.first",
+      "module": "FrontierResearch.Lowering.ProbeMixed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeMixed.critical_one",
+      "module": "FrontierResearch.Lowering.ProbeMixed",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSelfCalls.client",
+      "module": "FrontierResearch.Lowering.ProbeSelfCalls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSelfCalls.forced",
+      "module": "FrontierResearch.Lowering.ProbeSelfCalls",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSelfCalls.supply",
+      "module": "FrontierResearch.Lowering.ProbeSelfCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

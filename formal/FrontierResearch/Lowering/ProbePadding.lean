@@ -87,11 +87,13 @@ private theorem retype (wf : WellFormed e g) (h : F1.HasType e g (.lam m) (.arr 
   have typed : F1.HasType e (p :: g) m b' := same ▸ typing_subst body old sub
   exact .lam kp (.conv typed cod (F1.conv_wellKinded cod).2)
 
-/-- Fix the extended type before we know the eventual term or
-its other assumptions. This order matters for nested calls. -/
-theorem transport (kt : F1.HasKind e t .star) (h : Pair r t t)
-    (fl : F1.FirstContext l) (fu : F1.FirstContext u) :
-    ∃ w, F1.HasKind e w .star ∧ Pair (l ++ r ++ u) w w ∧
+/-- A way to supply the old parameter type by lookup suffices to
+replace both copies of the prefix. Choose it before seeing the body. -/
+theorem change_prefix (kt : F1.HasKind e t .star) (h : Pair r t t)
+    (fs : F1.FirstContext qs)
+    (supply : ∀ {a}, F1.HasKind e a .star → Has r a →
+      ∃ p, F1.HasKind e p .star ∧ Has qs p ∧ F1.HasType e [p] (.var 0) a) :
+    ∃ w, F1.HasKind e w .star ∧ Pair qs w w ∧
       ∀ {g m}, WellFormed e g → F1.HasType e g (.lam m) t → F1.HasType e g (.lam m) w := by
   obtain ⟨a,b,cv,ha⟩ := h
   obtain ⟨fr,x,y,kx,ky,cx,cy⟩ := ProbeReflection.expose kt cv
@@ -100,19 +102,28 @@ theorem transport (kt : F1.HasKind e t .star) (h : Pair r t t)
   have args := fillers (d := e) r fr
   have kx' := F1.Boundary.kind_subst kx (SimultaneousInputs.first_valid args)
   have ky' := F1.Boundary.kind_subst ky (SimultaneousInputs.first_valid args)
-  obtain ⟨p,kp,hp,read⟩ := extend kx' ((ha.conv cx).sub _) fl fu
-  let qs := l ++ r ++ u
-  have fs := first_append (first_append fl fr) fu
+  obtain ⟨p,kp,hp,read⟩ := supply kx' ((ha.conv cx).sub _)
   have shifted : Has qs (renameDepth qs.length p) := by
     rw [shift_eq,← ConversionNormal.substVarRename]
     exact hp.sub _
   refine ⟨_,kind qs fs (.arr kp ky'),⟨_,renameDepth qs.length (y.subst (prefixSub (r.map (fun k => LookupHeads.firstConstant k Rigid.unitTy)))),?_,shifted⟩,?_⟩
-  · simp only [wrap,shift_eq,Ty.rename,qs]
+  · simp only [wrap,shift_eq,Ty.rename]
     exact .refl
   · intro g m wf typed
     have full := F1.HasType.conv typed (ConversionReflection.reflect_conv kt k eq) k
     have opened := VectorFamilies.specialize_prefix_dep fr args (.arr kx ky) full
     exact add qs fs (retype wf opened kp read)
+
+/-- Fix the extended type before we know the eventual term or
+its other assumptions. This order matters for nested calls. -/
+theorem transport (kt : F1.HasKind e t .star) (h : Pair r t t)
+    (fl : F1.FirstContext l) (fu : F1.FirstContext u) :
+    ∃ w, F1.HasKind e w .star ∧ Pair (l ++ r ++ u) w w ∧
+      ∀ {g m}, WellFormed e g → F1.HasType e g (.lam m) t → F1.HasType e g (.lam m) w := by
+  obtain ⟨x,y,cv,inside⟩ := h
+  have fr := (ProbeReflection.expose kt cv).1
+  exact change_prefix kt ⟨x,y,cv,inside⟩ (first_append (first_append fl fr) fu)
+    (fun k shape => extend k shape fl fu)
 
 theorem Fits.first (h : Fits r e g v) : F1.FirstContext r := by
   obtain ⟨t,typed,_,_,cv,_⟩ := h
