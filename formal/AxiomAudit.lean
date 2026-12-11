@@ -2567,3 +2567,14 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.PartialProjectionConflict.bare
 #print axioms FrontierResearch.Lowering.PartialProjectionConflict.individual
 #print axioms FrontierResearch.Lowering.PartialProjectionConflict.incompatible
+#print axioms FrontierResearch.Lowering.VacuousPrefix.wrap
+#print axioms FrontierResearch.Lowering.VacuousPrefix.fillers
+#print axioms FrontierResearch.Lowering.VacuousPrefix.atom_result
+#print axioms FrontierResearch.Lowering.VacuousPrefix.remove
+#print axioms FrontierResearch.Lowering.VacuousPrefix.add
+#print axioms FrontierResearch.Lowering.VacuousPrefix.kind
+#print axioms FrontierResearch.Lowering.VacuousPrefix.subst
+#print axioms FrontierResearch.Lowering.FullProjectionCalls.Calls
+#print axioms FrontierResearch.Lowering.FullProjectionCalls.Calls.restore
+#print axioms FrontierResearch.Lowering.FullProjectionCalls.one_bare
+#print axioms FrontierResearch.Lowering.FullProjectionCalls.finite_bare

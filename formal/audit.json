@@ -12825,6 +12825,61 @@
       "name": "FrontierResearch.Lowering.PartialProjectionConflict.incompatible",
       "module": "FrontierResearch.Lowering.PartialProjectionConflict",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.VacuousPrefix.wrap",
+      "module": "FrontierResearch.Lowering.VacuousPrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.VacuousPrefix.fillers",
+      "module": "FrontierResearch.Lowering.VacuousPrefix",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.VacuousPrefix.atom_result",
+      "module": "FrontierResearch.Lowering.VacuousPrefix",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.VacuousPrefix.remove",
+      "module": "FrontierResearch.Lowering.VacuousPrefix",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.VacuousPrefix.add",
+      "module": "FrontierResearch.Lowering.VacuousPrefix",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.VacuousPrefix.kind",
+      "module": "FrontierResearch.Lowering.VacuousPrefix",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.VacuousPrefix.subst",
+      "module": "FrontierResearch.Lowering.VacuousPrefix",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FullProjectionCalls.Calls",
+      "module": "FrontierResearch.Lowering.FullProjectionCalls",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FullProjectionCalls.Calls.restore",
+      "module": "FrontierResearch.Lowering.FullProjectionCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FullProjectionCalls.one_bare",
+      "module": "FrontierResearch.Lowering.FullProjectionCalls",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FullProjectionCalls.finite_bare",
+      "module": "FrontierResearch.Lowering.FullProjectionCalls",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

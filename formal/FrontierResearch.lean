@@ -1,3 +1,7 @@
+import FrontierResearch.Lowering.CallCompatibleIdentity
+import FrontierResearch.Lowering.PartialProjectionConflict
+import FrontierResearch.Lowering.VacuousPrefix
+import FrontierResearch.Lowering.FullProjectionCalls
 import FrontierResearch.Lowering.CriticalDemands
 import FrontierResearch.Lowering.CriticalAlignment
 import FrontierResearch.Lowering.NormalHead
@@ -119,5 +123,3 @@ theorem infrastructure_smoke (p : Prop) : p → p := by
   exact hp
 
 end FrontierResearch
-import FrontierResearch.Lowering.CallCompatibleIdentity
-import FrontierResearch.Lowering.PartialProjectionConflict

@@ -1,6 +1,6 @@
 import FrontierResearch.Lowering.FiniteIdentity
 import FrontierResearch.Lowering.CriticalDemands
-import FrontierResearch.Lowering.TransportBoundaryMap
+import FrontierResearch.Lowering.VacuousPrefix
 
 /-! A declaration of the identity can retain any one of its closed first-order
 types and act on every actual argument at its exact type. -/
@@ -26,24 +26,6 @@ theorem use_at (use : Serves p b) (head : F1.HasType d g f p) : F1.HasType d g f
   | zero => cases look; exact head
   | succ i => simp at look
 
-private theorem fillers (ks : List Kind) (first : F1.FirstContext ks) :
-    FirstArguments d ks (ks.map (fun k => LookupHeads.firstConstant k Rigid.unitTy)) := by
-  induction ks with
-  | nil => exact .nil
-  | cons k ks ih =>
-    exact .cons (LookupHeads.firstConstant_kind (.all (.arr (.var rfl) (.var rfl))) first.1)
-      (ih first.2)
-
-private theorem prefix_tail (xs : List Ty) (j : Nat) : prefixSub xs (xs.length + j) = .var j := by
-  induction xs with
-  | nil => simp [prefixSub]
-  | cons _ xs ih => simpa [prefixSub, Nat.succ_add] using ih
-
-private theorem outer_index (n : Nat) (r : Nat → Nat) : liftRenN n r n = n + r 0 := by
-  induction n with
-  | zero => simp [liftRenN]
-  | succ n ih => simp [liftRenN, upRen, ih, Nat.succ_add]
-
 /-- A generic request using exactly the argument and result binders of
 the existing identity typing, with a fresh type X independent of them all. -/
 private def callType (as rs : List Kind) : Ty :=
@@ -53,11 +35,9 @@ private theorem call_row (as rs : List Kind) (first : F1.FirstContext as) :
     Nonempty (DirectFamilyRows.Row as rs (callType as rs)) := by
   let xs := as.map (fun k => LookupHeads.firstConstant k Rigid.unitTy)
   refine ⟨⟨[.star], .var as.length, xs, ⟨inferInstance, trivial⟩, .var (by simp),
-    fillers as first, ?_⟩⟩
+    VacuousPrefix.fillers as first, ?_⟩⟩
   have h : (shiftPast as rs (.var as.length)).subst (prefixSub xs) = .var rs.length := by
-    change prefixSub xs (liftRenN as.length (fun j => rs.length + j) as.length) = _
-    rw [outer_index, Nat.add_zero]
-    simpa [xs] using prefix_tail xs rs.length
+    exact VacuousPrefix.atom_result as rs xs (by simp [xs])
   simp only [resultBody, h, quantify, callType]
   exact .refl
 
@@ -71,38 +51,6 @@ private theorem instantiate_atom (qs : List Kind) (t : Ty) :
   rw [Nat.add_zero] at atZero
   exact atZero
 
-private theorem close_prefix (qs : List Kind) (first : F1.FirstContext qs)
-    (h : F1.HasType (qs ++ d) (g.map (renameDepth qs.length)) m b) :
-    F1.HasType d g m (quantify qs b) := by
-  induction qs generalizing b with
-  | nil => simpa [quantify, renameDepth] using h
-  | cons q qs ih =>
-    letI : F1.FirstKind q := first.1
-    apply ih first.2 (b := .all q b)
-    apply F1.HasType.gen
-    simpa [List.map_map, Function.comp_def, renameDepth] using h
-
-private theorem raise_typing (qs : List Kind) (h : F1.HasType d g v t) :
-    F1.HasType (qs ++ d) (g.map (renameDepth qs.length)) v (renameDepth qs.length t) := by
-  have raised := TransportBoundaryMap.rename_typing h (e := qs ++ d)
-    (r := fun j => qs.length + j) (by intro i k hi; simpa [List.getElem?_append, Nat.not_lt.mpr (Nat.le_add_right ..)] using hi)
-  have eq : renameDepth qs.length = fun t => t.rename (fun j => qs.length + j) :=
-    funext (shift_eq _)
-  simpa only [eq] using raised
-
-private theorem drop_prefix (qs : List Kind) (first : F1.FirstContext qs) (kt : F1.HasKind d t .star)
-    (h : F1.HasType d g m (quantify qs (renameDepth qs.length t))) : F1.HasType d g m t := by
-  let xs := qs.map (fun k => LookupHeads.firstConstant k Rigid.unitTy)
-  have kind : F1.HasKind (qs ++ d) (renameDepth qs.length t) .star := by
-    rw [shift_eq]
-    exact F1.Boundary.kind_rename kt (by intro i k hi; simpa [List.getElem?_append, Nat.not_lt.mpr (Nat.le_add_right ..)] using hi)
-  have raw := VectorFamilies.specialize_prefix_dep (xs := xs) first (fillers _ first) kind h
-  rw [shift_eq, tySR] at raw
-  have tail : (fun j => prefixSub xs (qs.length + j)) = Ty.var := by
-    funext j
-    simpa [xs] using prefix_tail xs j
-  rwa [tail, tyIdentity] at raw
-
 private theorem calls_of_row (as rs : List Kind) (firstA : F1.FirstContext as)
     (firstR : F1.FirstContext rs) (use : Serves p (callType as rs)) : Calls p := by
   intro d g f v t head arg
@@ -111,7 +59,7 @@ private theorem calls_of_row (as rs : List Kind) (firstA : F1.FirstContext as)
   change F1.HasType d g f (.arr (instantiate (quantify as (.var as.length)) t)
     (instantiate (quantify rs (.var rs.length)) t)) at read
   rw [instantiate_atom, instantiate_atom] at read
-  exact drop_prefix rs firstR kt (.app read (close_prefix as firstA (raise_typing as arg)))
+  exact VacuousPrefix.remove rs firstR kt (.app read (VacuousPrefix.add as firstA arg))
 
 /-- For every closed F₁ type b of the raw identity, choose one closed p
 that supplies b bare and supports every actual identity call. -/
