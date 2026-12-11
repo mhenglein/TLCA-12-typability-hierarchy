@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.TermCandidates
+import FrontierResearch.Lowering.OmegaNormalization
 import FrontierResearch.Lowering.SplitErasure
 
 /-! Reductions and proper subterms of a possible separator. At the outer
@@ -262,5 +262,33 @@ theorem Critical.after_steps (h : Critical m) (first : Step m n) (rest : Steps n
 theorem Critical.subterm (h : Critical m) (one : Below n m) (deeper : SmallestWitness.Descendant z n) :
     F1.Typable z := by
   apply SmallestWitness.first_descendant deeper (h.smaller _ one)
+
+
+/-- If collapse fails, it already fails at a duplicating head redex. All
+one-step reducts and immediate subterms of that redex with its spine are
+typable. The witness may have free variables. -/
+theorem exists_critical_head (counter : ∃ m, Omega.Typable m ∧ ¬ F1.Typable m) :
+    ∃ b u vs, 2 ≤ occurrences 0 b ∧ Critical (Splice.apps (.app (.lam b) u) vs) := by
+  obtain ⟨m,source,bad⟩ := counter
+  obtain ⟨d,g,t,wf,h⟩ := source
+  obtain ⟨z,hz⟩ := find_critical (accessible (OmegaNormalization.strong h wf)) ⟨d,g,t,wf,h⟩ bad
+  obtain ⟨b,u,vs,rfl,count⟩ := hz.head_redex
+  exact ⟨b,u,vs,count,hz⟩
+
+/-- It suffices to reverse a duplicating head contraction at a term whose
+proper pieces already admit some F₁ typing. No shared declaration is assumed. -/
+theorem collapse_iff_duplicating_heads :
+    (∀ m, Omega.Typable m → F1.Typable m) ↔
+      ∀ b u vs, 2 ≤ occurrences 0 b → Omega.Typable (Splice.apps (.app (.lam b) u) vs) →
+        (∀ n, Below n (Splice.apps (.app (.lam b) u) vs) → F1.Typable n) →
+        F1.Typable (Splice.apps (.app (.lam b) u) vs) := by
+  constructor
+  · exact fun all _ _ _ _ source _ => all _ source
+  · intro solve m source
+    classical
+    apply Classical.byContradiction
+    intro bad
+    obtain ⟨b,u,vs,count,h⟩ := exists_critical_head ⟨m,source,bad⟩
+    exact h.fails (solve b u vs count h.source h.smaller)
 
 end FrontierResearch.Lowering.CriticalHead
