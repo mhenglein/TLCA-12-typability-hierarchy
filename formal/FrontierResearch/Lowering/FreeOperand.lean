@@ -74,7 +74,8 @@ def AtBottom (v : Term) : Prop := ∃ n, F1.HasType [] (context n) v bot
 private theorem env_wf (n : Nat) : SubjectPreservation.WellFormed [] (context n) :=
   fun _ h => (List.mem_replicate.mp h).2 ▸ F1.HasKind.all (.var rfl)
 
-private theorem grow (h : F1.HasType [] (context n) v t) (le : n ≤ n') :
+/-- Extend a uniform free context while keeping every old index and its exact type. -/
+theorem grow (h : F1.HasType [] (context n) v t) (le : n ≤ n') :
     F1.HasType [] (context n') v t := by
   have same := SubjectPreservation.typing_rename h id (g' := context n') (by
     intro i a look
