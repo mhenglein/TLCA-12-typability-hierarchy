@@ -125,14 +125,18 @@ private theorem drop_lookup (pre : List Ty) (i : Nat) (ne : i ≠ pre.length)
     | zero => exact look
     | succ i => exact ih i (fun eq => ne (congrArg Nat.succ eq)) look
 
-private theorem open_body (pre : List Ty) (typed : F1.HasType d (pre ++ p :: g) b t) :
-    F1.HasType d (p :: (pre ++ g)) (exposed pre.length b) t := by
-  apply typing_rename typed (front pre.length)
-  intro i a look
+/-- Look up the same declaration after moving x across the chosen prefix. -/
+theorem front_lookup (pre : List Ty) {p : Ty} {g : List Ty} {i : Nat} {a : Ty}
+    (look : (pre ++ p :: g)[i]? = some a) :
+    (p :: (pre ++ g))[front pre.length i]? = some a := by
   by_cases eq : i = pre.length
   · subst i
     simpa [front] using look
   · simpa [front, eq] using drop_lookup pre i eq look
+
+private theorem open_body (pre : List Ty) (typed : F1.HasType d (pre ++ p :: g) b t) :
+    F1.HasType d (p :: (pre ++ g)) (exposed pre.length b) t :=
+  typing_rename typed (front pre.length) (front_lookup pre)
 
 private theorem shift_arg (pre : List Ty) (h : F1.HasType d g u t) :
     F1.HasType d (pre ++ g) (liftOperand pre.length u) t := by
