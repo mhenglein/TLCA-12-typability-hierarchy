@@ -12785,6 +12785,26 @@
       "name": "FrontierResearch.Lowering.AppliedIdentity.local_outside",
       "module": "FrontierResearch.Lowering.AppliedIdentity",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.CallCompatibleIdentity.Calls",
+      "module": "FrontierResearch.Lowering.CallCompatibleIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CallCompatibleIdentity.use_at",
+      "module": "FrontierResearch.Lowering.CallCompatibleIdentity",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CallCompatibleIdentity.one_bare",
+      "module": "FrontierResearch.Lowering.CallCompatibleIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.CallCompatibleIdentity.finite_bare",
+      "module": "FrontierResearch.Lowering.CallCompatibleIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

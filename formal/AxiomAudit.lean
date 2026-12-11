@@ -2559,3 +2559,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.AppliedIdentity.localBody
 #print axioms FrontierResearch.Lowering.AppliedIdentity.local_at
 #print axioms FrontierResearch.Lowering.AppliedIdentity.local_outside
+#print axioms FrontierResearch.Lowering.CallCompatibleIdentity.Calls
+#print axioms FrontierResearch.Lowering.CallCompatibleIdentity.use_at
+#print axioms FrontierResearch.Lowering.CallCompatibleIdentity.one_bare
+#print axioms FrontierResearch.Lowering.CallCompatibleIdentity.finite_bare
