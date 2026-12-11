@@ -2594,3 +2594,9 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FreeArgumentDemands.typable_iff
 #print axioms FrontierResearch.Lowering.FreeArgumentDemands.critical_two
 #print axioms FrontierResearch.Lowering.FreeArgumentDemands.counterexample_iff
+#print axioms FrontierResearch.Lowering.BareIdentity.requiredCount
+#print axioms FrontierResearch.Lowering.BareIdentity.requiredRequests
+#print axioms FrontierResearch.Lowering.BareIdentity.required_requests
+#print axioms FrontierResearch.Lowering.BareIdentity.required_exact_iff
+#print axioms FrontierResearch.Lowering.BareIdentity.restore_required
+#print axioms FrontierResearch.Lowering.BareIdentity.critical_two_required

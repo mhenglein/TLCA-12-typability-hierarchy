@@ -12960,6 +12960,36 @@
       "name": "FrontierResearch.Lowering.FreeArgumentDemands.counterexample_iff",
       "module": "FrontierResearch.Lowering.FreeArgumentDemands",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BareIdentity.requiredCount",
+      "module": "FrontierResearch.Lowering.BareIdentity",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BareIdentity.requiredRequests",
+      "module": "FrontierResearch.Lowering.BareIdentity",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BareIdentity.required_requests",
+      "module": "FrontierResearch.Lowering.BareIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BareIdentity.required_exact_iff",
+      "module": "FrontierResearch.Lowering.BareIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BareIdentity.restore_required",
+      "module": "FrontierResearch.Lowering.BareIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BareIdentity.critical_two_required",
+      "module": "FrontierResearch.Lowering.BareIdentity",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }
