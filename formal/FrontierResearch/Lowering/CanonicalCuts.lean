@@ -343,6 +343,278 @@ private theorem extractAt_run
             have right := iha (locals := locals) (cut := true) ka
             rw [left, right]
 
+private theorem extractAt_children_kind
+    (cut : Bool) (kt : HasKind (locals ++ ctx) t k) :
+    ∀ u ∈ (extractAt cut locals ctx t).children, HasKind ctx u .star := by
+  induction t generalizing locals k cut with
+  | var i =>
+      intro u hu
+      by_cases hc : cut = true ∧ eligible locals ctx (.var i) = true
+      · have ks : HasKind (locals ++ ctx) (.var i) .star := eligible_star kt hc.2
+        have ck : HasKind ctx (canonical locals (.var i)) .star := canonical_kind ks
+        have eq : u = canonical locals (.var i) := by
+          simpa [extractAt, hc, Plan.cut] using hu
+        subst u
+        exact ck
+      · by_cases hl : i < locals.length <;>
+          simp [extractAt, hc, hl, Plan.bound, Plan.outer] at hu
+  | arr a b ia ib =>
+      cases kt with
+      | arr ka kb =>
+          intro u hu
+          by_cases hc : cut = true ∧ eligible locals ctx (.arr a b) = true
+          · have ks : HasKind (locals ++ ctx) (.arr a b) .star :=
+              eligible_star (.arr ka kb) hc.2
+            have ck : HasKind ctx (canonical locals (.arr a b)) .star := canonical_kind ks
+            have eq : u = canonical locals (.arr a b) := by
+              simpa [extractAt, hc, Plan.cut] using hu
+            subst u
+            exact ck
+          · simp [extractAt, hc] at hu
+            rcases List.mem_append.mp hu with hu | hu
+            · exact ia (locals := locals) (cut := true) ka u hu
+            · exact ib (locals := locals) (cut := true) kb u hu
+  | all k b ih =>
+      cases kt with
+      | all kb =>
+          intro u hu
+          by_cases hc : cut = true ∧ eligible locals ctx (.all k b) = true
+          · have ks : HasKind (locals ++ ctx) (.all k b) .star :=
+              eligible_star (.all kb) hc.2
+            have ck : HasKind ctx (canonical locals (.all k b)) .star := canonical_kind ks
+            have eq : u = canonical locals (.all k b) := by
+              simpa [extractAt, hc, Plan.cut] using hu
+            subst u
+            exact ck
+          · simp [extractAt, hc] at hu
+            exact ih (locals := k :: locals) (cut := true) kb u hu
+  | abs k b ih =>
+      cases kt with
+      | abs kb =>
+          intro u hu
+          by_cases hc : cut = true ∧ eligible locals ctx (.abs k b) = true
+          · have ks : HasKind (locals ++ ctx) (.abs k b) _ :=
+              eligible_star (.abs kb) hc.2
+            have ck : HasKind ctx (canonical locals (.abs k b)) .star := canonical_kind ks
+            have eq : u = canonical locals (.abs k b) := by
+              simpa [extractAt, hc, Plan.cut] using hu
+            subst u
+            exact ck
+          · simp [extractAt, hc] at hu
+            exact ih (locals := k :: locals) (cut := true) kb u hu
+  | app f a ihf iha =>
+      cases kt with
+      | app kf ka =>
+          intro u hu
+          by_cases hc : cut = true ∧ eligible locals ctx (.app f a) = true
+          · have ks : HasKind (locals ++ ctx) (.app f a) _ :=
+              eligible_star (.app kf ka) hc.2
+            have ck : HasKind ctx (canonical locals (.app f a)) .star := canonical_kind ks
+            have eq : u = canonical locals (.app f a) := by
+              simpa [extractAt, hc, Plan.cut] using hu
+            subst u
+            exact ck
+          · simp [extractAt, hc] at hu
+            rcases List.mem_append.mp hu with hu | hu
+            · exact ihf (locals := locals) (cut := true) kf u hu
+            · exact iha (locals := locals) (cut := true) ka u hu
+
+theorem children_kind
+    (kt : HasKind (locals ++ ctx) t k) :
+    ∀ u ∈ (extract locals ctx t).children, HasKind ctx u .star := by
+  exact extractAt_children_kind false kt
+
+/-! Raw tree size is unchanged by renaming.  A canonical child therefore has
+the same size as the source subtree it closes, by the round-trip theorem. -/
+def treeSize : Ty → Nat
+  | .var _ => 1
+  | .arr a b | .app a b => 1 + treeSize a + treeSize b
+  | .all _ b | .abs _ b => 1 + treeSize b
+
+theorem treeSize_rename (t : Ty) (r : Nat → Nat) :
+    treeSize (t.rename r) = treeSize t := by
+  induction t generalizing r <;> simp [treeSize, Ty.rename, *]
+
+private theorem canonical_size
+    (kt : HasKind (locals ++ ctx) t k)
+    (movable_ok : ProperCut.movable locals.length t = true) :
+    treeSize (canonical locals t) = treeSize t := by
+  have hs := treeSize_rename (canonical locals t) (locals.length + ·)
+  calc
+    treeSize (canonical locals t) =
+        treeSize ((canonical locals t).rename (locals.length + ·)) := hs.symm
+    _ = treeSize (renameDepth locals.length (canonical locals t)) := by
+      rw [renameDepth_eq_rename]
+    _ = treeSize t := by rw [canonical_roundtrip kt movable_ok]
+
+private theorem extractAt_children_le
+    (cut : Bool) (kt : HasKind (locals ++ ctx) t k) :
+    ∀ u ∈ (extractAt cut locals ctx t).children, treeSize u ≤ treeSize t := by
+  induction t generalizing locals k cut with
+  | var i =>
+      intro u hu
+      by_cases hc : cut = true ∧ eligible locals ctx (.var i) = true
+      · have ks : HasKind (locals ++ ctx) (.var i) .star := eligible_star kt hc.2
+        have parts :
+            ProducersReadback.infer (locals ++ ctx) (.var i) = some .star ∧
+              movable locals.length (.var i) = true := by
+          simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
+        have hs := canonical_size ks parts.2
+        have eq : u = canonical locals (.var i) := by
+          simpa [extractAt, hc, Plan.cut] using hu
+        subst u
+        simpa [hs]
+      · by_cases hl : i < locals.length <;>
+          simp [extractAt, hc, hl, Plan.bound, Plan.outer] at hu
+  | arr a b ia ib =>
+      cases kt with
+      | arr ka kb =>
+          intro u hu
+          by_cases hc : cut = true ∧ eligible locals ctx (.arr a b) = true
+          · have ks : HasKind (locals ++ ctx) (.arr a b) .star :=
+              eligible_star (.arr ka kb) hc.2
+            have parts :
+                ProducersReadback.infer (locals ++ ctx) (.arr a b) = some .star ∧
+                  movable locals.length (.arr a b) = true := by
+              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
+            have hs := canonical_size ks parts.2
+            have eq : u = canonical locals (.arr a b) := by
+              simpa [extractAt, hc, Plan.cut] using hu
+            subst u
+            simpa [hs]
+          · simp [extractAt, hc] at hu
+            rcases List.mem_append.mp hu with hu | hu
+            · have h := ia (locals := locals) (cut := true) ka u hu
+              simp [treeSize] at h ⊢
+              omega
+            · have h := ib (locals := locals) (cut := true) kb u hu
+              simp [treeSize] at h ⊢
+              omega
+  | all k b ih =>
+      cases kt with
+      | all kb =>
+          intro u hu
+          by_cases hc : cut = true ∧ eligible locals ctx (.all k b) = true
+          · have ks : HasKind (locals ++ ctx) (.all k b) .star :=
+              eligible_star (.all kb) hc.2
+            have parts :
+                ProducersReadback.infer (locals ++ ctx) (.all k b) = some .star ∧
+                  movable locals.length (.all k b) = true := by
+              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
+            have hs := canonical_size ks parts.2
+            have eq : u = canonical locals (.all k b) := by
+              simpa [extractAt, hc, Plan.cut] using hu
+            subst u
+            simpa [hs]
+          · simp [extractAt, hc] at hu
+            have h := ih (locals := k :: locals) (cut := true) kb u hu
+            simp [treeSize] at h ⊢
+            omega
+  | abs k b ih =>
+      cases kt with
+      | abs kb =>
+          intro u hu
+          by_cases hc : cut = true ∧ eligible locals ctx (.abs k b) = true
+          · have ks : HasKind (locals ++ ctx) (.abs k b) _ :=
+              eligible_star (.abs kb) hc.2
+            have parts :
+                ProducersReadback.infer (locals ++ ctx) (.abs k b) = some .star ∧
+                  movable locals.length (.abs k b) = true := by
+              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
+            have hs := canonical_size ks parts.2
+            have eq : u = canonical locals (.abs k b) := by
+              simpa [extractAt, hc, Plan.cut] using hu
+            subst u
+            simpa [hs]
+          · simp [extractAt, hc] at hu
+            have h := ih (locals := k :: locals) (cut := true) kb u hu
+            simp [treeSize] at h ⊢
+            omega
+  | app f a ihf iha =>
+      cases kt with
+      | app kf ka =>
+          intro u hu
+          by_cases hc : cut = true ∧ eligible locals ctx (.app f a) = true
+          · have ks : HasKind (locals ++ ctx) (.app f a) _ :=
+              eligible_star (.app kf ka) hc.2
+            have parts :
+                ProducersReadback.infer (locals ++ ctx) (.app f a) = some .star ∧
+                  movable locals.length (.app f a) = true := by
+              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
+            have hs := canonical_size ks parts.2
+            have eq : u = canonical locals (.app f a) := by
+              simpa [extractAt, hc, Plan.cut] using hu
+            subst u
+            simpa [hs]
+          · simp [extractAt, hc] at hu
+            rcases List.mem_append.mp hu with hu | hu
+            · have h := ihf (locals := locals) (cut := true) kf u hu
+              simp [treeSize] at h ⊢
+              omega
+            · have h := iha (locals := locals) (cut := true) ka u hu
+              simp [treeSize] at h ⊢
+              omega
+
+private theorem extract_children_smaller
+    (kt : HasKind (locals ++ ctx) t k) :
+    ∀ u ∈ (extractAt false locals ctx t).children, treeSize u < treeSize t := by
+  induction t generalizing locals k with
+  | var i =>
+      intro u hu
+      by_cases hl : i < locals.length <;>
+        simp [extractAt, hl, Plan.bound, Plan.outer] at hu
+  | arr a b ia ib =>
+      cases kt with
+      | arr ka kb =>
+          intro u hu
+          simp [extractAt] at hu
+          rcases List.mem_append.mp hu with hu | hu
+          · have h := extractAt_children_le (ctx := ctx) (cut := true)
+                (locals := locals) (k := .star) ka u hu
+            simp [treeSize] at h ⊢
+            omega
+          · have h := extractAt_children_le (ctx := ctx) (cut := true)
+                (locals := locals) (k := .star) kb u hu
+            simp [treeSize] at h ⊢
+            omega
+  | all k b ih =>
+      cases kt with
+      | all kb =>
+          intro u hu
+          simp [extractAt] at hu
+          have h := extractAt_children_le (ctx := ctx) (cut := true)
+              (locals := k :: locals) (k := .star) kb u hu
+          simp [treeSize] at h ⊢
+          omega
+  | abs k b ih =>
+      cases kt with
+      | abs kb =>
+          intro u hu
+          simp [extractAt] at hu
+          have h := extractAt_children_le (ctx := ctx) (cut := true)
+              (locals := k :: locals) kb u hu
+          simp [treeSize] at h ⊢
+          omega
+  | app f a ihf iha =>
+      cases kt with
+      | app kf ka =>
+          intro u hu
+          simp [extractAt] at hu
+          rcases List.mem_append.mp hu with hu | hu
+          · have h := extractAt_children_le (ctx := ctx) (cut := true)
+                (locals := locals) kf u hu
+            simp [treeSize] at h ⊢
+            omega
+          · have h := extractAt_children_le (ctx := ctx) (cut := true)
+                (locals := locals) ka u hu
+            simp [treeSize] at h ⊢
+            omega
+
+theorem children_smaller
+    (kt : HasKind (locals ++ ctx) t k) :
+    ∀ u ∈ (extract locals ctx t).children, treeSize u < treeSize t := by
+  exact extract_children_smaller kt
+
 theorem run_extract
     (kt : HasKind (locals ++ ctx) t k) :
     Plan.run (extract locals ctx t) locals.length = t := by
