@@ -279,6 +279,263 @@ private theorem runWith_var (s : Shell n) (depth : Nat)
   | app _ _ ihf iha =>
       simp only [ScopedShells.Shell.runWith, ScopedShells.Shell.run, ihf, iha]
 
+/-! A typed skeleton records the kind of every leaf without mentioning the
+  concrete children.  The operation extractor gives every hole kind ★; all
+  other leaves retain their source lookup. -/
+
+private inductive OperationTyped (ambient : List Kind) :
+    List Kind → CanonicalCuts.Operation → Kind → Prop where
+  | hole {locals : List Kind} :
+      OperationTyped ambient locals .hole .star
+  | bound {locals : List Kind} {i : Nat} {k : Kind}
+      (h : locals[i]? = some k) :
+      OperationTyped ambient locals (.bound i) k
+  | outer {locals : List Kind} {i : Nat} {k : Kind}
+      (h : ambient[i]? = some k) :
+      OperationTyped ambient locals (.outer i) k
+  | arr {locals : List Kind} {a b : CanonicalCuts.Operation} :
+      OperationTyped ambient locals a .star →
+      OperationTyped ambient locals b .star →
+      OperationTyped ambient locals (.arr a b) .star
+  | app {locals : List Kind} {f a : CanonicalCuts.Operation}
+      {j k : Kind} :
+      OperationTyped ambient locals f (.arr j k) →
+      OperationTyped ambient locals a j →
+      OperationTyped ambient locals (.app f a) k
+  | all {locals : List Kind} {q : Kind} {a : CanonicalCuts.Operation} :
+      OperationTyped ambient (q :: locals) a .star →
+      OperationTyped ambient locals (.all q a) .star
+  | abs {locals : List Kind} {q j : Kind} {a : CanonicalCuts.Operation} :
+      OperationTyped ambient (q :: locals) a j →
+      OperationTyped ambient locals (.abs q a) (.arr q j)
+
+private inductive ShellTyped (n : Nat) (ambient : List Kind) :
+    List Kind → Shell n → Kind → Prop where
+  | hole {locals : List Kind} {i : Fin n} :
+      ShellTyped n ambient locals (.hole i) .star
+  | bound {locals : List Kind} {i : Nat} {k : Kind}
+      (h : locals[i]? = some k) :
+      ShellTyped n ambient locals (.bound i) k
+  | outer {locals : List Kind} {i : Nat} {k : Kind}
+      (h : ambient[i]? = some k) :
+      ShellTyped n ambient locals (.outer i) k
+  | arr {locals : List Kind} {a b : Shell n} :
+      ShellTyped n ambient locals a .star →
+      ShellTyped n ambient locals b .star →
+      ShellTyped n ambient locals (.arr a b) .star
+  | app {locals : List Kind} {f a : Shell n} {j k : Kind} :
+      ShellTyped n ambient locals f (.arr j k) →
+      ShellTyped n ambient locals a j →
+      ShellTyped n ambient locals (.app f a) k
+  | all {locals : List Kind} {q : Kind} {a : Shell n} :
+      ShellTyped n ambient (q :: locals) a .star →
+      ShellTyped n ambient locals (.all q a) .star
+  | abs {locals : List Kind} {q j : Kind} {a : Shell n} :
+      ShellTyped n ambient (q :: locals) a j →
+      ShellTyped n ambient locals (.abs q a) (.arr q j)
+
+private theorem ShellTyped.mapHoles
+    {m n : Nat} {ambient locals : List Kind} {s : Shell m} {k : Kind}
+    (f : Fin m → Fin n)
+    (h : ShellTyped m ambient locals s k) :
+    ShellTyped n ambient locals (Shell.mapHoles f s) k := by
+  induction h with
+  | hole => exact ShellTyped.hole
+  | bound h => exact ShellTyped.bound h
+  | outer h => exact ShellTyped.outer h
+  | arr hl hr ihl ihr => exact ShellTyped.arr ihl ihr
+  | app hf ha ihf iha => exact ShellTyped.app ihf iha
+  | all hb ih => exact ShellTyped.all ih
+  | abs hb ih => exact ShellTyped.abs ih
+
+private theorem lookup_append_left {xs ys : List Kind} {i : Nat} {k : Kind}
+    (h : xs[i]? = some k) : (xs ++ ys)[i]? = some k := by
+  rw [List.getElem?_append_left (List.getElem?_eq_some_iff.mp h).1]
+  exact h
+
+private theorem lookup_append_right {xs ys : List Kind} {i : Nat} {k : Kind}
+    (h : ys[i]? = some k) : (xs ++ ys)[xs.length + i]? = some k := by
+  rw [List.getElem?_append_right (by omega)]
+  simp [h]
+
+private theorem lookup_replicate (n : Nat) (i : Fin n) :
+    (List.replicate n Kind.star)[i.val]? = some Kind.star := by
+  simp [i.isLt]
+
+private theorem ShellTyped.realize
+    {n : Nat} {ambient locals : List Kind} {s : Shell n} {k : Kind}
+    (h : ShellTyped n ambient locals s k) :
+    HasKind (locals ++ List.replicate n .star ++ ambient)
+      (s.runWith locals.length (fun i => Ty.var i.val)
+        (fun i => FiniteClients.renameDepth n (.var i))) k := by
+  induction h with
+  | @hole locals i =>
+      simp only [ScopedShells.Shell.runWith, renameDepth_var]
+      apply HasKind.var
+      simpa only [List.append_assoc] using
+        (lookup_append_right (xs := locals)
+          (ys := List.replicate n Kind.star ++ ambient)
+          (lookup_append_left (xs := List.replicate n Kind.star)
+            (ys := ambient) (lookup_replicate n i)))
+  | bound h =>
+      simp only [ScopedShells.Shell.runWith]
+      apply HasKind.var
+      exact lookup_append_left (lookup_append_left h)
+  | @outer locals i k h =>
+      simp only [ScopedShells.Shell.runWith, renameDepth_var]
+      apply HasKind.var
+      simpa only [List.length_replicate, List.append_assoc, Nat.add_assoc] using
+        (lookup_append_right (xs := locals)
+          (ys := List.replicate n Kind.star ++ ambient)
+          (lookup_append_right (xs := List.replicate n Kind.star)
+            (ys := ambient) h))
+  | arr hl hr ihl ihr =>
+      simp only [ScopedShells.Shell.runWith]
+      exact HasKind.arr ihl ihr
+  | app hf ha ihf iha =>
+      simp only [ScopedShells.Shell.runWith]
+      exact HasKind.app ihf iha
+  | all hb ih =>
+      simp only [ScopedShells.Shell.runWith, List.cons_append]
+      exact HasKind.all ih
+  | abs hb ih =>
+      simp only [ScopedShells.Shell.runWith, List.cons_append]
+      exact HasKind.abs ih
+
+private theorem ofOperation_typed
+    {ambient locals : List Kind} {o : CanonicalCuts.Operation} {k : Kind}
+    (h : OperationTyped ambient locals o k) :
+    ShellTyped o.arity ambient locals (ofOperation o) k := by
+  induction h with
+  | hole => exact ShellTyped.hole
+  | bound h => exact ShellTyped.bound h
+  | outer h => exact ShellTyped.outer h
+  | arr hl hr ihl ihr =>
+      exact ShellTyped.arr
+        (ShellTyped.mapHoles (leftHoles _ _) ihl)
+        (ShellTyped.mapHoles (rightHoles _ _) ihr)
+  | app hf ha ihf iha =>
+      exact ShellTyped.app
+        (ShellTyped.mapHoles (leftHolesApp _ _) ihf)
+        (ShellTyped.mapHoles (rightHolesApp _ _) iha)
+  | all hb ih => exact ShellTyped.all ih
+  | abs hb ih => exact ShellTyped.abs ih
+
+private theorem eligible_star_local
+    {locals ambient : List Kind} {t : Ty} {k : Kind}
+    (kt : HasKind (locals ++ ambient) t k)
+    (h : ProperCut.eligible locals ambient t = true) :
+    HasKind (locals ++ ambient) t .star := by
+  simp only [ProperCut.eligible, Bool.and_eq_true, beq_iff_eq] at h
+  exact ProducersReadback.infer_iff.mp h.1
+
+private theorem eligible_kind_eq_star
+    {locals ambient : List Kind} {t : Ty} {k : Kind}
+    (kt : HasKind (locals ++ ambient) t k)
+    (h : ProperCut.eligible locals ambient t = true) :
+    k = .star := by
+  simp only [ProperCut.eligible, Bool.and_eq_true, beq_iff_eq] at h
+  have hk := ProducersReadback.infer_iff.mpr kt
+  exact Option.some.inj (hk.symm.trans h.1)
+
+private theorem extractAt_typed
+    (cut : Bool) {locals ambient : List Kind} {t : Ty} {k : Kind}
+    (kt : HasKind (locals ++ ambient) t k) :
+    OperationTyped ambient locals
+      (CanonicalCuts.extractAt cut locals ambient t).operation k := by
+  induction t generalizing locals cut k with
+  | var i =>
+      by_cases hc : cut = true ∧ ProperCut.eligible locals ambient (.var i) = true
+      · rw [CanonicalCuts.extractAt, if_pos hc]
+        have hk := eligible_kind_eq_star kt hc.2
+        subst k
+        exact OperationTyped.hole
+      · by_cases hl : i < locals.length
+        · rw [CanonicalCuts.extractAt, if_neg hc, dif_pos hl]
+          cases kt with
+          | var h =>
+              exact OperationTyped.bound (by
+                simpa [List.getElem?_append, hl] using h)
+        · rw [CanonicalCuts.extractAt, if_neg hc, dif_neg hl]
+          cases kt with
+          | var h =>
+              exact OperationTyped.outer (by
+                simpa [List.getElem?_append, hl] using h)
+  | arr a b ia ib =>
+      cases kt with
+      | arr ka kb =>
+          by_cases hc : cut = true ∧
+              ProperCut.eligible locals ambient (.arr a b) = true
+          · rw [CanonicalCuts.extractAt, if_pos hc]
+            have hk := eligible_kind_eq_star (.arr ka kb) hc.2
+            exact OperationTyped.hole
+          · rw [CanonicalCuts.extractAt, if_neg hc]
+            change OperationTyped ambient locals
+              (.arr (CanonicalCuts.extractAt true locals ambient a).operation
+                (CanonicalCuts.extractAt true locals ambient b).operation) .star
+            exact OperationTyped.arr
+              (ia (cut := true) (locals := locals) ka)
+              (ib (cut := true) (locals := locals) kb)
+  | app f a ihf iha =>
+      cases kt with
+      | app kf ka =>
+          by_cases hc : cut = true ∧
+              ProperCut.eligible locals ambient (.app f a) = true
+          · rw [CanonicalCuts.extractAt, if_pos hc]
+            have hk := eligible_kind_eq_star (.app kf ka) hc.2
+            subst k
+            exact OperationTyped.hole
+          · rw [CanonicalCuts.extractAt, if_neg hc]
+            change OperationTyped ambient locals
+              (.app (CanonicalCuts.extractAt true locals ambient f).operation
+                (CanonicalCuts.extractAt true locals ambient a).operation) _
+            exact OperationTyped.app
+              (ihf (cut := true) (locals := locals) kf)
+              (iha (cut := true) (locals := locals) ka)
+  | all q b ih =>
+      cases kt with
+      | all kb =>
+          by_cases hc : cut = true ∧
+              ProperCut.eligible locals ambient (.all q b) = true
+          · rw [CanonicalCuts.extractAt, if_pos hc]
+            have hk := eligible_kind_eq_star (.all kb) hc.2
+            exact OperationTyped.hole
+          · rw [CanonicalCuts.extractAt, if_neg hc]
+            change OperationTyped ambient locals
+              (.all q (CanonicalCuts.extractAt true (q :: locals) ambient b).operation) .star
+            exact OperationTyped.all
+              (ih (cut := true) (locals := q :: locals) kb)
+  | abs q b ih =>
+      cases kt with
+      | abs kb =>
+          by_cases hc : cut = true ∧
+              ProperCut.eligible locals ambient (.abs q b) = true
+          · rw [CanonicalCuts.extractAt, if_pos hc]
+            have hk := eligible_kind_eq_star (.abs kb) hc.2
+            cases hk
+          · rw [CanonicalCuts.extractAt, if_neg hc]
+            change OperationTyped ambient locals
+              (.abs q (CanonicalCuts.extractAt true (q :: locals) ambient b).operation) _
+            exact OperationTyped.abs
+              (ih (cut := true) (locals := q :: locals) kb)
+
+theorem extracted_kind {ctx : List Kind} {t : Ty}
+    (kt : HasKind ctx t .star) :
+    HasKind ctx
+      (meaning (CanonicalCuts.extract [] ctx t).operation)
+      (BinaryPresentation.operationKind
+        (CanonicalCuts.extract [] ctx t).operation.arity) := by
+  let p := CanonicalCuts.extract [] ctx t
+  have typed : OperationTyped ctx [] p.operation .star := by
+    simpa [p, CanonicalCuts.extract] using
+      (extractAt_typed false (locals := []) (ambient := ctx) kt)
+  have shellTyped := ofOperation_typed typed
+  have bodyKind := ShellTyped.realize shellTyped
+  have opKind := ShellOperation.operation_kind (d := ctx)
+    (s := ofOperation p.operation) (outer := fun i => Ty.var i)
+    (by simpa [ShellOperation.opened, p] using bodyKind)
+  simpa [meaning, ShellOperation.operation, p] using opKind
+
 /-- The extracted operation, when applied to its canonical children, rebuilds
 the original source type. -/
 theorem extracted_apply {ctx : List Kind} {t : Ty}
