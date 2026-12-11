@@ -23,13 +23,11 @@ private def table : NeutralSlotLowering.Table 2 where
   normal := ObservationSlots.twoInputs_normal
   distinct := ObservationSlots.twoInputs_pairwise
 
+/-- Run the body checker on the fixed identity and duplication inputs. -/
+def bodyOK (body : Trace [high] [P] b (endo hI hD)) :=
+  SlotRecognition.traceOK (NeutralSlotLowering.reader table []) [] body
+
 private def basis : SlotTrace.Basis := NeutralSlotLowering.basis table []
-
-private theorem table_zero : table.value ⟨0, by decide⟩ = I := by
-  rfl
-
-private theorem table_one : table.value ⟨1, by decide⟩ = D := by
-  rfl
 
 private theorem p_rep (P : Ty) (kp : F1.HasKind [] P .star) :
     SlotTrace.Represents basis [] P P .star := by
@@ -57,14 +55,10 @@ private theorem target_sub :
   rw [ObservationSlots.two_slot_zero, ObservationSlots.two_slot_one]
   rfl
 
-private theorem body_source_kind (body : Trace [high] [P] b (endo hI hD)) :
-    HasKind [high] (endo hI hD) .star :=
-  LocalKinding.proper body.typing
-
 private theorem replay_body
     (kp : F1.HasKind [] P .star)
     (body : Trace [high] [P] b (endo hI hD))
-    (ok : SlotRecognition.traceOK (NeutralSlotLowering.reader table []) [] body = true) :
+    (ok : bodyOK body = true) :
     F1.HasType [.star, .star] [P] b (endo (.var 0) (.var 1)) := by
   obtain ⟨t, rep, typed⟩ := SlotTrace.replay body
     ((SlotRecognition.traceOK_iff (NeutralSlotLowering.reader table []) [] body).mp ok)
@@ -93,7 +87,7 @@ the arbitrary closed first-order declaration `P`. -/
 theorem lower_operator
     (kp : F1.HasKind [] P .star)
     (body : Trace [high] [P] b (endo hI hD))
-    (ok : SlotRecognition.traceOK (NeutralSlotLowering.reader table []) [] body = true) :
+    (ok : bodyOK body = true) :
     F1.HasType [] [] (.lam b) (.arr P declaration) := by
   have bodyTyped := replay_body kp body ok
   have closed : P.rename Nat.succ = P :=
@@ -123,7 +117,7 @@ private def source_use (P : Ty) (i : Bool) (kp : F1.HasKind [] P .star) :
     Trace [] (clientEnv P) fx (request i) := by
   have kP : HasKind [] P .star := F1.Embedding.hasKind_embed kp
   have kf : HasKind [] (Ty.arr P source) .star :=
-    .arr kP (ReturnedFunction.source_kind (d := []) )
+    .arr kP (ReturnedFunction.source_kind (d := []))
   have base : Trace [] (clientEnv P) fx source :=
     .app (.var (i := 2) rfl kf) (.var (i := 1) rfl kP)
   apply Trace.conv (.inst base (ReturnedFunction.high_kind (d := []) i)) _
@@ -200,7 +194,7 @@ first-order type. -/
 theorem lower_program
     (kp : F1.HasKind [] P .star)
     (body : Trace [high] [P] b (endo hI hD))
-    (body_ok : SlotRecognition.traceOK (NeutralSlotLowering.reader table []) [] body = true)
+    (body_ok : bodyOK body = true)
     (w : Term) (operand : Trace [] [] w P)
     (operand_ok : firstOnly operand = true) :
     F1.HasType [] [] (programAt b w) result := by
@@ -212,6 +206,14 @@ theorem lower_program
   have wLow : F1.HasType [] [] w P :=
     ExactLookup.Ordinary.exact_typing ordinary trivial wf kp
   exact .app (.app (low_client P kp) op) wLow
+
+/-- At the polymorphic identity input, raw syntax can discharge the operand
+even when its source trace uses higher-order instantiations. -/
+theorem lower_split_program (body : Trace [high] [U] b (endo hI hD)) (ok : bodyOK body = true)
+    (operand : HasType [] [] w U) (live : SingleRedex.redexes (SplitErasure.split w).subject = 0)
+    (rest : SplitErasure.normalDiscarded w = true) : F1.HasType [] [] (programAt b w) result :=
+  .app (.app (low_client U (u_kind [])) (lower_operator (u_kind []) body ok))
+    (SplitErasure.identity operand live rest)
 
 /-! ## A nontrivial control and an erasing operand -/
 
@@ -247,9 +249,25 @@ private def repeated_body_trace :
   exact .lam kh (.lam khi twice)
 
 theorem repeated_body_passes :
-    SlotRecognition.traceOK (NeutralSlotLowering.reader table []) []
-      repeated_body_trace = true := by
-  native_decide
+    bodyOK repeated_body_trace = true := by
+  apply (SlotRecognition.traceOK_iff ..).mpr
+  have left : SlotTrace.Represents basis [] (.var 0) hI .star := by
+    refine ⟨.var rfl, ?_⟩
+    change Conv (ObservationSlots.sub ObservationSlots.twoInputs 0 0) hI
+    rw [ObservationSlots.two_slot_zero]
+    exact .refl
+  have right : SlotTrace.Represents basis [] (.var 1) hD .star := by
+    refine ⟨.var rfl, ?_⟩
+    change Conv (ObservationSlots.sub ObservationSlots.twoInputs 0 1) hD
+    rw [ObservationSlots.two_slot_one]
+    exact .refl
+  have domain : SlotTrace.Fits basis [] (.arr hI hD) .star :=
+    ⟨_, .arr left.kind right.kind, .arr left.compare right.compare⟩
+  have observed : SlotTrace.Fits basis [] hD .star := ⟨_, right⟩
+  have bound : SlotTrace.Fits basis [.star] (.arr (.var 0) (.var 0)) .star :=
+    ⟨.arr (.var 0) (.var 0), .arr (.var rfl) (.var rfl), .refl⟩
+  exact ⟨domain, ⟨_,left⟩, observed, ⟨bound,observed,trivial⟩,
+    observed, ⟨bound,observed,trivial⟩, observed, trivial, trivial⟩
 
 theorem repeated_operator_lowered :
     F1.HasType [] [] repeatedOperator (Ty.arr U declaration) :=
@@ -260,21 +278,39 @@ def discardedOperand : Term := ForwardingBoundary.discard Term.identity
 
 theorem discarded_operand_is_nonnormal :
     SingleRedex.redexes discardedOperand ≠ 0 := by
-  native_decide
+  decide
 
 theorem discarded_operand_split_conditions :
     SingleRedex.redexes (SplitErasure.split discardedOperand).subject = 0 ∧
       SplitErasure.normalDiscarded discardedOperand = true := by
-  native_decide
+  have atI : SplitErasure.split Term.identity = ⟨Term.identity, []⟩ := by
+    rw [SplitErasure.split_step]; rfl
+  have atW : SplitErasure.split discardedOperand = ⟨Term.identity, [Term.identity]⟩ := by
+    rw [SplitErasure.split_step]
+    change (⟨(SplitErasure.split Term.identity).subject, (SplitErasure.split Term.identity).discarded ++
+      (SplitErasure.split Term.identity).subject :: (SplitErasure.split Term.identity).discarded⟩ : SplitErasure.Parts) = _
+    rw [atI]; rfl
+  unfold SplitErasure.normalDiscarded
+  rw [atW]
+  decide
+
+private def operandTrace : Trace [] [] discardedOperand U := by
+  have k : HasKind [.star] (.var 0) .star := .var rfl
+  have id : Trace [.star] [.var 0] Term.identity (Ty.arr (.var 0) (.var 0)) := .lam k (.var rfl k)
+  exact .gen (.lam k (.app (.lam (.arr k k) (.var (i := 1) rfl k)) id))
 
 theorem discarded_operand_trace :
-    ∃ tr : Trace [] [] discardedOperand U, firstOnly tr = true := by
-  have idTyp : F1.Typable Term.identity :=
-    ⟨[], [], U, trivial, (by simp), F1.polymorphicIdentity⟩
-  have wTyp : F1.HasType [] [] discardedOperand U := by
-    apply (ForwardingBoundary.discard_iff (u := Term.identity) (by decide)).mpr
-    exact idTyp
-  exact LocalReduction.embed wTyp
+    ∃ tr : Trace [] [] discardedOperand U, firstOnly tr = true := ⟨operandTrace,rfl⟩
+
+/-- The concrete source derivation, available for independent replay. -/
+def repeatedSource : Trace [] [] (programAt repeatedBody discardedOperand) result :=
+  source_trace (u_kind []) repeated_body_trace _ operandTrace
+
+/-- The complete trace of the repeated operator and the nonnormal operand
+contains exactly the two higher-order constructor choices made by the client. -/
+theorem repeated_choices :
+    ComputedInstanceControls.highArguments repeatedSource =
+      [ReturnedFunction.high false, ReturnedFunction.high true] := rfl
 
 theorem discarded_operand_lowered :
     F1.HasType [] [] discardedOperand U := by
@@ -285,8 +321,7 @@ theorem discarded_operand_lowered :
 theorem discarded_operand_split_identity :
     F1.HasType [] [] discardedOperand U := by
   apply SplitErasure.identity
-    (ForwardingBoundary.discard_source
-      (F1.Embedding.hasType_embed F1.polymorphicIdentity))
+    operandTrace.typing
   · exact discarded_operand_split_conditions.1
   · exact discarded_operand_split_conditions.2
 
@@ -298,8 +333,6 @@ theorem repeated_program_lowered :
 
 theorem repeated_program_source_typed :
     HasType [] [] (programAt repeatedBody discardedOperand) result := by
-  obtain ⟨operand, _⟩ := discarded_operand_trace
-  exact (source_trace (P := U) (b := repeatedBody) (u_kind []) repeated_body_trace
-    discardedOperand operand).typing
+  exact repeatedSource.typing
 
 end FrontierResearch.Lowering.JointReturned
