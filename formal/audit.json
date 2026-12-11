@@ -13725,6 +13725,56 @@
       "name": "FrontierResearch.Lowering.BottomCounterexample.closed",
       "module": "FrontierResearch.Lowering.BottomCounterexample",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UniversalRequests.classify",
+      "module": "FrontierResearch.Lowering.UniversalRequests",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UniversalRequests.covered",
+      "module": "FrontierResearch.Lowering.UniversalRequests",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UniversalRequests.principal",
+      "module": "FrontierResearch.Lowering.UniversalRequests",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UniversalRequests.restore",
+      "module": "FrontierResearch.Lowering.UniversalRequests",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.UniversalRequests.critical",
+      "module": "FrontierResearch.Lowering.UniversalRequests",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GuardScheme.declaration",
+      "module": "FrontierResearch.Lowering.GuardScheme",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.GuardScheme.supplier",
+      "module": "FrontierResearch.Lowering.GuardScheme",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GuardScheme.universal",
+      "module": "FrontierResearch.Lowering.GuardScheme",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GuardScheme.exact_types",
+      "module": "FrontierResearch.Lowering.GuardScheme",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.GuardScheme.never_critical",
+      "module": "FrontierResearch.Lowering.GuardScheme",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

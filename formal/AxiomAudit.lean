@@ -2747,3 +2747,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.BottomCounterexample.failure
 #print axioms FrontierResearch.Lowering.BottomCounterexample.incompatible
 #print axioms FrontierResearch.Lowering.BottomCounterexample.closed
+#print axioms FrontierResearch.Lowering.UniversalRequests.classify
+#print axioms FrontierResearch.Lowering.UniversalRequests.covered
+#print axioms FrontierResearch.Lowering.UniversalRequests.principal
+#print axioms FrontierResearch.Lowering.UniversalRequests.restore
+#print axioms FrontierResearch.Lowering.UniversalRequests.critical
+#print axioms FrontierResearch.Lowering.GuardScheme.declaration
+#print axioms FrontierResearch.Lowering.GuardScheme.supplier
+#print axioms FrontierResearch.Lowering.GuardScheme.universal
+#print axioms FrontierResearch.Lowering.GuardScheme.exact_types
+#print axioms FrontierResearch.Lowering.GuardScheme.never_critical
