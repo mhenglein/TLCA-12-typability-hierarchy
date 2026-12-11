@@ -2064,3 +2064,5 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.NeutralUnaryBoundary.Family.proper
 #print axioms FrontierResearch.Lowering.NeutralUnaryBoundary.no_family
 #print axioms FrontierResearch.Lowering.NeutralUnaryBoundary.individual
+#print axioms FrontierResearch.Lowering.IdentityClientTraces.closed_in
+#print axioms FrontierResearch.Lowering.BinaryPrograms.uniform_programs

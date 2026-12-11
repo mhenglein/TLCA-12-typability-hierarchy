@@ -10310,6 +10310,16 @@
       "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.individual",
       "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.IdentityClientTraces.closed_in",
+      "module": "FrontierResearch.Lowering.IdentityClientTraces",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinaryPrograms.uniform_programs",
+      "module": "FrontierResearch.Lowering.BinaryPrograms",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

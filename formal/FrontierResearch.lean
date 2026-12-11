@@ -1,5 +1,5 @@
 import FrontierResearch.Lowering.FiniteProperPresentation
-import FrontierResearch.Lowering.BinaryLowering
+import FrontierResearch.Lowering.BinaryPrograms
 import FrontierResearch.Lowering.BinderAwareInputs
 import FrontierResearch.Lowering.NeutralUnaryBoundary
 import FrontierResearch.Lowering.BinaryNormalRows

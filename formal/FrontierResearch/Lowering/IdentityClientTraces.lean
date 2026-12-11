@@ -95,7 +95,8 @@ theorem replay {v : Trace d g m t} (cover : Covered i v requests)
     have before := ih ctx slot others calls
     exact .conv before (ConversionReflection.reflect_conv (F1.Boundary.typing_is_proper before) kt cv) kt
 
-private theorem closed_in (value : F1.HasType [] [] m p) : F1.HasType d g m p := by
+/-- A closed typing can be used unchanged under additional kind and term assumptions. -/
+theorem closed_in (value : F1.HasType [] [] m p) : F1.HasType d g m p := by
   have loose := F1Abstraction.type_subst (e := d) (s := Ty.var) value (by simp)
   have empty : F1.HasType d [] m p := by simpa only [List.map_nil, ConversionCore.tyIdentity] using loose
   have move := SubjectPreservation.typing_rename empty id (g' := g) (by simp)
