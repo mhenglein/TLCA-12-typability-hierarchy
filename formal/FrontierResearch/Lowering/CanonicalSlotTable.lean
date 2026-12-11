@@ -1,5 +1,4 @@
 import FrontierResearch.Lowering.TransportFamily
-import FrontierResearch.Lowering.FiniteReadMulti
 import FrontierResearch.Lowering.PointwiseCalls
 import FrontierResearch.Lowering.ObserverPairs
 
@@ -11,8 +10,9 @@ eraseDups keeps the first representative of each conversion class. The table
 therefore has a stable finite index, while mem_iff_convertible still talks
 about the original inputs.
 
-This module only canonicalises the input family. It does not claim that a
-source derivation has the shape accepted by the finite reader.
+This module only canonicalises a supplied input family. It does not parse an
+arbitrary source derivation or claim that one is covered by the finite-reader
+fragment.
 -/
 namespace FrontierResearch.Lowering.CanonicalSlotTable
 
@@ -25,37 +25,36 @@ open ObserverPairs
 abbrev unary : Kind := Finite.unaryKind
 
 def canonical {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) (i : Fin n) : Ty :=
-  (key (F1.Embedding.hasKind_embed (hk i))).val
+    (hk : forall i, HasKind [] (args i) unary) (i : Fin n) : Ty :=
+  (key (hk i)).val
 
 def rows {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) : List Ty :=
+    (hk : forall i, HasKind [] (args i) unary) : List Ty :=
   (List.ofFn (canonical args hk)).eraseDups
 
 theorem rows_nodup {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) :
+    (hk : forall i, HasKind [] (args i) unary) :
     (rows args hk).Nodup := by
   exact PointwiseCalls.distinct_keys (List.ofFn (canonical args hk))
 
 theorem canonical_kind {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) (i : Fin n) :
-    F1.HasKind [] (canonical args hk i) unary := by
-  exact (F1.conv_wellKinded
-    (ConversionReflection.key_in_f1 (hk i))).2
+    (hk : forall i, HasKind [] (args i) unary) (i : Fin n) :
+    HasKind [] (canonical args hk i) unary :=
+  LocalKinding.key_kind (hk i)
 
 theorem canonical_normal {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) (i : Fin n) :
+    (hk : forall i, HasKind [] (args i) unary) (i : Fin n) :
     BetaNormal (canonical args hk i) :=
-  (key (F1.Embedding.hasKind_embed (hk i))).property.1
+  (key (hk i)).property.1
 
 theorem canonical_mem {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) (i : Fin n) :
+    (hk : forall i, HasKind [] (args i) unary) (i : Fin n) :
     canonical args hk i ∈ rows args hk := by
   apply List.mem_eraseDups.mpr
   exact List.mem_ofFn.mpr ⟨i, rfl⟩
 
 theorem mem_iff_canonical {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) (x : Ty) :
+    (hk : forall i, HasKind [] (args i) unary) (x : Ty) :
     x ∈ rows args hk ↔ ∃ i, x = canonical args hk i := by
   constructor
   · intro h
@@ -66,32 +65,30 @@ theorem mem_iff_canonical {n : Nat} (args : Fin n -> Ty)
     exact canonical_mem args hk i
 
 theorem row_info {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) {x : Ty}
+    (hk : forall i, HasKind [] (args i) unary) {x : Ty}
     (hx : x ∈ rows args hk) :
-    F1.HasKind [] x unary ∧ BetaNormal x := by
+    HasKind [] x unary ∧ BetaNormal x := by
   obtain ⟨i, rfl⟩ := (mem_iff_canonical args hk x).mp hx
   exact ⟨canonical_kind args hk i, canonical_normal args hk i⟩
 
 theorem mem_iff_convertible {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary) {x : Ty}
-    (hx : F1.HasKind [] x unary) (hn : BetaNormal x) :
+    (hk : forall i, HasKind [] (args i) unary) {x : Ty}
+    (hx : HasKind [] x unary) (hn : BetaNormal x) :
     x ∈ rows args hk ↔ ∃ i, Conv x (args i) := by
   constructor
   · intro h
     obtain ⟨i, rfl⟩ := (mem_iff_canonical args hk x).mp h
-    exact ⟨i, Conv.sym (key (F1.Embedding.hasKind_embed (hk i))).property.2⟩
+    exact ⟨i, Conv.sym (key (hk i)).property.2⟩
   · rintro ⟨i, hconv⟩
-    have xkey : (key (F1.Embedding.hasKind_embed hx)).val =
-        (key (F1.Embedding.hasKind_embed (hk i))).val :=
-      (key_eq_iff (F1.Embedding.hasKind_embed hx)
-        (F1.Embedding.hasKind_embed (hk i))).mpr hconv
-    have xkey_id : (key (F1.Embedding.hasKind_embed hx)).val = x :=
-      key_of_normal (F1.Embedding.hasKind_embed hx) hn .refl
+    have xkey : (key hx).val = (key (hk i)).val :=
+      (key_eq_iff hx (hk i)).mpr hconv
+    have xkey_id : (key hx).val = x :=
+      key_of_normal hx hn .refl
     apply (mem_iff_canonical args hk x).mpr
     exact ⟨i, xkey_id.symm.trans xkey⟩
 
 theorem row_positions {n : Nat} (args : Fin n -> Ty)
-    (hk : forall i, F1.HasKind [] (args i) unary)
+    (hk : forall i, HasKind [] (args i) unary)
     (i j : Fin (rows args hk).length) :
     Conv ((rows args hk).get i) ((rows args hk).get j) <-> i = j := by
   constructor
@@ -108,19 +105,23 @@ theorem row_positions {n : Nat} (args : Fin n -> Ty)
     cases h
     exact .refl
 
-theorem empty {args : Fin 0 -> Ty} (hk : forall i, F1.HasKind [] (args i) unary) :
+theorem empty {args : Fin 0 -> Ty} (hk : forall i, HasKind [] (args i) unary) :
     rows args hk = [] := by
   rfl
 
-def normalizedSourceRows (source : Ty) : Option (List Ty) :=
-  (FiniteReadMulti.readNormal source).map LocalShared.Spec.inputs
+def firstOrderRows {n : Nat} (args : Fin n -> Ty)
+    (hk : forall i, F1.HasKind [] (args i) unary) : List Ty :=
+  rows args (fun i => F1.Embedding.hasKind_embed (hk i))
 
-theorem normalizedSourceRows_sound {source : Ty} {xs : List Ty}
-    (h : normalizedSourceRows source = some xs) :
-    ∃ z : LocalShared.Spec, source = z.source ∧ xs = z.inputs := by
-  simp only [normalizedSourceRows, Option.map_eq_some_iff] at h
-  obtain ⟨z, hz, hxs⟩ := h
-  exact ⟨z, FiniteReadMulti.readNormal_sound hz, hxs.symm⟩
+theorem firstOrderRow_info {n : Nat} (args : Fin n -> Ty)
+    (hk : forall i, F1.HasKind [] (args i) unary) {x : Ty}
+    (hx : x ∈ firstOrderRows args hk) :
+    F1.HasKind [] x unary ∧ BetaNormal x := by
+  obtain ⟨i, rfl⟩ := (mem_iff_canonical args
+    (fun j => F1.Embedding.hasKind_embed (hk j)) x).mp hx
+  exact ⟨(F1.conv_wellKinded
+    (ConversionReflection.key_in_f1 (hk i))).2,
+    canonical_normal args (fun j => F1.Embedding.hasKind_embed (hk j)) i⟩
 
 def duplicateInputs : Fin 3 -> Ty
   | ⟨0, _⟩ => Conversion.identity
@@ -128,11 +129,11 @@ def duplicateInputs : Fin 3 -> Ty
   | _ => Conversion.identity
 
 theorem duplicateInputs_kind (i : Fin 3) :
-    F1.HasKind [] (duplicateInputs i) unary := by
+    HasKind [] (duplicateInputs i) unary := by
   match i with
-  | ⟨0, _⟩ => exact Conversion.identity_kind
-  | ⟨1, _⟩ => exact Conversion.expanded_kind
-  | ⟨_ + 2, _⟩ => exact Conversion.identity_kind
+  | ⟨0, _⟩ => exact F1.Embedding.hasKind_embed Conversion.identity_kind
+  | ⟨1, _⟩ => exact F1.Embedding.hasKind_embed Conversion.expanded_kind
+  | ⟨_ + 2, _⟩ => exact F1.Embedding.hasKind_embed Conversion.identity_kind
 
 def duplicateRows : List Ty := rows duplicateInputs duplicateInputs_kind
 
