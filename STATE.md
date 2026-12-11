@@ -4,6 +4,8 @@
 
 **A program can reduce to a free head and still have incompatible types.** Lean checks a term N with two F₁ types, P and Q. Separate copies in `h N N` can take P and Q. In `(λx.h x x) N`, both copies must use one declaration of x. Even Fω cannot supply P and Q that way. If h accepts P twice, the same original term works in F₁. [Worked example](research/claims/C176.md) · [Next test](research/questions/Q152.md)
 
+**One F₁ declaration does work for all requests of the form ((A→B)→C)→D on N.** Each of the four types can vary independently. Any number of uses can share that declaration. A universal quantifier between the displayed arrows can invalidate the construction. [Proof and client](research/claims/C177.md) · [Next question](research/questions/Q154.md)
+
 **The computed free-head conjecture is false.** An F₁-typable term that reaches a free name in one parallel β-round can take ⊥ = ∀X.X. The same holds after substituting the identity if its contractum then exposes a free head in one round. A function that also checks its argument can break this property. [Parallel test](research/claims/C170.md) · [Identity case](research/claims/C171.md) · [Call tests](research/claims/C172.md) · [Counterexample](research/claims/C173.md)
 
 **The universal arrow still suffices for the duplicated head operand.** If that operand has type ∀A.∀B.A→B then one declaration serves all its requests. The first counterexample has this type. Changing the inner argument to inspect its input gives the stronger example above. [Exact retyping](research/claims/C174.md) · [Forced domain](research/claims/C175.md) · [Earlier necessary conditions](research/claims/C167.md)

@@ -724,6 +724,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test two requests that one Fω declaration of N can already serve, as in Q152.
 
+- [C177: One F₁ declaration serves every request with three consecutive arrows down the left side](../research/claims/C177.md) (established)
+  - Owner: unassigned
+  - Next: Test whether the prefix kinds forced by the two inner domains agree in Q154.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1334,4 +1338,12 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q152: Can the two-round example share any pair of F₁ types that already agree in Fω?](../research/questions/Q152.md) (open)
   - Owner: unassigned
-  - Next: Keep the domain prefix fixed and try to lower the observations made by x x and x I.
+  - Next: Handle intervening quantifiers in the two inner domains, starting with Q154.
+
+- [Q153: Can one F₁ declaration of N serve all requests ((A→B)→C)→D?](../research/questions/Q153.md) (resolved)
+  - Owner: unassigned
+  - Next: Test whether the prefix kinds forced by the two inner domains agree in Q154.
+
+- [Q154: Do the two inner domain prefixes of N always have identical kinds?](../research/questions/Q154.md) (open)
+  - Owner: unassigned
+  - Next: Test whether the prefix kinds forced by the two inner domains agree in Q154.

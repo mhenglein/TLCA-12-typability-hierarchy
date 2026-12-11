@@ -6607,20 +6607,78 @@
       "status": "open",
       "path": "research/questions/Q152.md",
       "owner": "",
-      "next_step": "Keep the domain prefix fixed and try to lower the observations made by x x and x I.",
+      "next_step": "Handle intervening quantifiers in the two inner domains, starting with Q154.",
+      "depends_on": [
+        "C144",
+        "C175",
+        "C176",
+        "C177"
+      ],
+      "evidence": [
+        "research/claims/C176.md",
+        "formal/FrontierResearch/Lowering/FreeHeadConflict.lean",
+        "research/claims/C177.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-developed-heads.md",
+        "reviews/2026-12-11-free-head-conflict.lean"
+      ]
+    },
+    {
+      "id": "C177",
+      "title": "One F₁ declaration serves every request with three consecutive arrows down the left side",
+      "status": "established",
+      "path": "research/claims/C177.md",
+      "owner": "",
+      "next_step": "Test whether the prefix kinds forced by the two inner domains agree in Q154.",
       "depends_on": [
         "C144",
         "C175",
         "C176"
       ],
       "evidence": [
-        "research/claims/C176.md",
-        "formal/FrontierResearch/Lowering/FreeHeadConflict.lean"
+        "formal/FrontierResearch/Lowering/ProbeInstances.lean"
       ],
       "reviews": [
-        "reviews/2026-12-11-developed-heads.md",
-        "reviews/2026-12-11-free-head-conflict.lean"
+        "reviews/2026-12-11-probe-instances.md",
+        "reviews/2026-12-11-probe-instances.lean"
       ]
+    },
+    {
+      "id": "Q153",
+      "title": "Can one F₁ declaration of N serve all requests ((A→B)→C)→D?",
+      "status": "resolved",
+      "path": "research/questions/Q153.md",
+      "owner": "",
+      "next_step": "Test whether the prefix kinds forced by the two inner domains agree in Q154.",
+      "depends_on": [
+        "C177"
+      ],
+      "evidence": [
+        "research/claims/C177.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-instances.md",
+        "reviews/2026-12-11-probe-instances.lean"
+      ]
+    },
+    {
+      "id": "Q154",
+      "title": "Do the two inner domain prefixes of N always have identical kinds?",
+      "status": "open",
+      "path": "research/questions/Q154.md",
+      "owner": "",
+      "next_step": "Test whether the prefix kinds forced by the two inner domains agree in Q154.",
+      "depends_on": [
+        "C175",
+        "C176",
+        "C177"
+      ],
+      "evidence": [
+        "research/claims/C175.md",
+        "research/claims/C177.md"
+      ],
+      "reviews": []
     }
   ]
 }
