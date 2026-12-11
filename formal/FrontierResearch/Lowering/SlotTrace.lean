@@ -12,8 +12,8 @@ structure Basis where
   target : List Kind
   sub : Nat → Nat → Ty
   under : ∀ j, sub (j+1) = liftSub (sub j)
-  reflect : ∀ (pre : List Kind) {k a b}, F1.HasKind (pre ++ target) a k →
-    F1.HasKind (pre ++ target) b k →
+  reflect : ∀ (pre : List Kind) {a b}, F1.HasKind (pre ++ target) a .star →
+    F1.HasKind (pre ++ target) b .star →
     Conv (a.subst (sub pre.length)) (b.subst (sub pre.length)) → Conv a b
 
 structure Represents (basis : Basis) (pre : List Kind) (low source : Ty) (k : Kind) : Prop where

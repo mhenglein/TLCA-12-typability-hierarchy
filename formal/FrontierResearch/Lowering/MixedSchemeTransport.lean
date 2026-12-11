@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.ConstantQueries
+import FrontierResearch.Lowering.ProperEta
 
 /-! A mixed interface represents the fixed call H I by a proper variable A
 and the type-dependent call H (λZ.X) by S X. The two ordinary variables are
@@ -28,6 +28,17 @@ theorem valid (d : List Kind) :
       cases hi
       exact .app (.var rfl) (.abs (.var rfl))
     | succ i => exact .var (i := i + 1) hi
+
+/-- At unary kind the two-slot interpretation merges the bare S with its
+eta expansion. A trace checker that needs reflection at every kind cannot
+use this substitution directly. -/
+theorem unary_collision (tail : List Kind) :
+    F1.HasKind (Rigid.unary :: .star :: tail) (.var 0) Rigid.unary ∧
+    F1.HasKind (Rigid.unary :: .star :: tail) ProperEta.etaExpansion Rigid.unary ∧
+    Conv ((Ty.var 0).subst interpret) (ProperEta.etaExpansion.subst interpret) ∧
+    ¬ Conv (.var 0) ProperEta.etaExpansion := by
+  refine ⟨.var rfl, .abs (.app (.var rfl) (.var rfl)), ?_, ProperEta.bare_s_not_convertible⟩
+  exact (ConversionKeys.passes_conv 1 (ProperEta.etaExpansion.subst interpret)).sym
 
 /-- Substituting for any outer variables commutes with interpreting the two
 slots, even when the argument contains free variables or another mixed scheme. -/

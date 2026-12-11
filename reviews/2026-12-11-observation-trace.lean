@@ -87,7 +87,7 @@ private theorem accept_normal (pre : List Kind) (h : HasKind d t k)
 
 theorem producer_accepted :
     SlotRecognition.traceOK (NeutralSlotLowering.reader probes []) [] producer = true := by
-  simp only [producer,SlotRecognition.traceOK,Bool.and_eq_true,and_true,true_and]
+  simp only [producer,SlotRecognition.traceOK,SlotRecognition.scan,Bool.and_eq_true,and_true,true_and]
   repeat' apply And.intro
   all_goals first | rfl | exact accept_normal _ _ (by decide) (by decide)
 

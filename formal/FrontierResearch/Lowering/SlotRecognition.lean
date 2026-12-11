@@ -51,28 +51,32 @@ private theorem body_kind (h : HasKind d (.all q b) .star) : HasKind (q :: d) b 
 
 /-- Inspect the given source proof tree, including the actual argument of each
 ordinary instantiation. A conversion is transparent to this test. -/
-def traceOK (r : Reader basis) (pre : List Kind) (v : OmegaTrace.Trace d g m a) : Bool :=
+def scan (test : (p : List Kind) → {D : List Kind} → {t : Ty} → {k : Kind} → HasKind D t k → Bool) (pre : List Kind) (v : OmegaTrace.Trace d g m a) : Bool :=
   match v with
   | .var _ _ => true
-  | .lam hk v => accepts r pre hk && traceOK r pre v
-  | .app f x => accepts r pre (LocalKinding.proper (.app f.typing x.typing)) &&
-      (traceOK r pre f && traceOK r pre x)
-  | @OmegaTrace.Trace.gen q _ _ _ _ v => F1.firstKind q && traceOK r (q :: pre) v
+  | .lam hk v => test pre hk && scan test pre v
+  | .app f x => test pre (LocalKinding.proper (.app f.typing x.typing)) &&
+      (scan test pre f && scan test pre x)
+  | @OmegaTrace.Trace.gen q _ _ _ _ v => F1.firstKind q && scan test (q :: pre) v
   | @OmegaTrace.Trace.inst _ _ _ q _ _ v hk =>
-    accepts r (q :: pre) (body_kind (LocalKinding.proper v.typing)) &&
-      (accepts r pre hk && traceOK r pre v)
-  | .conv v _ _ => traceOK r pre v
+    test (q :: pre) (body_kind (LocalKinding.proper v.typing)) &&
+      (test pre hk && scan test pre v)
+  | .conv v _ _ => scan test pre v
+
+def traceOK (r : Reader basis) (pre : List Kind) (v : OmegaTrace.Trace d g m a) : Bool :=
+  scan (fun p {_ _ _} h => accepts r p h) pre v
 
 theorem traceOK_iff (r : Reader basis) (pre : List Kind) (v : OmegaTrace.Trace d g m a) :
     traceOK r pre v = true ↔ Admits basis pre v := by
+  unfold traceOK
   induction v generalizing pre with
-  | var => simp [traceOK,Admits]
-  | lam _ _ ih => simp only [traceOK,Admits,Bool.and_eq_true,accepts_iff,ih]
-  | app _ _ ihf ihx => simp only [traceOK,Admits,Bool.and_eq_true,accepts_iff,ihf,ihx]
+  | var => simp [scan,Admits]
+  | lam _ _ ih => simp only [scan,Admits,Bool.and_eq_true,accepts_iff,ih]
+  | app _ _ ihf ihx => simp only [scan,Admits,Bool.and_eq_true,accepts_iff,ihf,ihx]
   | gen _ ih =>
-    simp only [traceOK,Admits,Bool.and_eq_true,ih]
+    simp only [scan,Admits,Bool.and_eq_true,ih]
     exact and_congr ⟨fun h => ⟨h⟩,fun h => h.ok⟩ Iff.rfl
-  | inst _ _ ih => simp only [traceOK,Admits,Bool.and_eq_true,accepts_iff,ih]
+  | inst _ _ ih => simp only [scan,Admits,Bool.and_eq_true,accepts_iff,ih]
   | conv _ _ _ ih => exact ih pre
 
 end FrontierResearch.Lowering.SlotRecognition

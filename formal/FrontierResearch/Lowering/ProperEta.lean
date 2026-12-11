@@ -109,15 +109,19 @@ private theorem normal_proper
 
 /-- Main in-place theorem.  It covers arbitrary first-order ambient variables,
 ordinary quantifiers, and constructor beta redexes in a proper F₁ type. -/
-theorem in_place {tail : List Kind} {t : Ty}
-    (h : F1.HasKind (unary :: tail) t .star) :
-    Omega.Conv (t.subst etaSub) t := by
+theorem under_prefix {pre tail : List Kind} {t : Ty}
+    (h : F1.HasKind (pre ++ unary :: tail) t .star) :
+    Omega.Conv (t.subst (liftSubN pre.length etaSub)) t := by
   let n := ConversionKeys.key (F1.Embedding.hasKind_embed h)
-  have kn : F1.HasKind (unary :: tail) n.val .star :=
+  have kn : F1.HasKind (pre ++ unary :: tail) n.val .star :=
     (F1.conv_wellKinded (ConversionReflection.key_in_f1 h)).2
-  exact (Rigid.raw_sub n.property.2 etaSub).trans
+  exact (Rigid.raw_sub n.property.2 _).trans
     ((normal_proper n.val kn n.property.1
-      (not_abs kn) (not_distinguished_var (pre := []) kn)).trans n.property.2.sym)
+      (not_abs kn) (not_distinguished_var (pre := pre) kn)).trans n.property.2.sym)
+
+theorem in_place {tail : List Kind} {t : Ty}
+    (h : F1.HasKind (unary :: tail) t .star) : Omega.Conv (t.subst etaSub) t :=
+  under_prefix (pre := []) h
 
 /-! The same declaration is retained in a binder: this is the form used when
 the distinguished `S` is itself the first source slot and all ambient variables

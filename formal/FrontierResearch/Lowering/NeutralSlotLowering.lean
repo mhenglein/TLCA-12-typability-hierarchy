@@ -29,8 +29,8 @@ def basis (v : Table n) (tail : List Kind) : Basis where
   sub := ObservationSlots.sub v.value
   under d := (ObservationSlots.lift_sub v.value d).symm
   reflect := by
-    intro pre k a b ha hb cv
-    exact ObservationSlots.reflect_conv_omega (d := pre) (tail := tail) (k := k) v.value v.kind
+    intro pre a b ha hb cv
+    exact ObservationSlots.reflect_conv_omega (d := pre) (tail := tail) (k := .star) v.value v.kind
       (fun i => ObservationSlots.closed_rename (v.kind i)) v.normal v.distinct
       (by simpa only [List.append_assoc] using ha) (by simpa only [List.append_assoc] using hb) cv
 
