@@ -14460,6 +14460,61 @@
       "name": "FrontierResearch.Lowering.ProbeWide.critical",
       "module": "FrontierResearch.Lowering.ProbeWide",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeWidth.no_pair",
+      "module": "FrontierResearch.Lowering.ProbeWidth",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeWidth.expose",
+      "module": "FrontierResearch.Lowering.ProbeWidth",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeWidth.no_universal",
+      "module": "FrontierResearch.Lowering.ProbeWidth",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeTwoSlots.value",
+      "module": "FrontierResearch.Lowering.ProbeTwoSlots",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeTwoSlots.consumer",
+      "module": "FrontierResearch.Lowering.ProbeTwoSlots",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeTwoSlots.one_impossible",
+      "module": "FrontierResearch.Lowering.ProbeTwoSlots",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeTwoSlots.fits_iff",
+      "module": "FrontierResearch.Lowering.ProbeTwoSlots",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeTwoSlots.high",
+      "module": "FrontierResearch.Lowering.ProbeTwoSlots",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeTwoSlots.higher",
+      "module": "FrontierResearch.Lowering.ProbeTwoSlots",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeTwoSlots.flexible_iff",
+      "module": "FrontierResearch.Lowering.ProbeTwoSlots",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeTwoSlots.application",
+      "module": "FrontierResearch.Lowering.ProbeTwoSlots",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

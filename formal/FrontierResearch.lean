@@ -144,6 +144,8 @@ import FrontierResearch.Lowering.ProbeSelfCalls
 import FrontierResearch.Lowering.ProbeSelfInput
 import FrontierResearch.Lowering.ProbeSelfObstruction
 import FrontierResearch.Lowering.ProbeWide
+import FrontierResearch.Lowering.ProbeWidth
+import FrontierResearch.Lowering.ProbeTwoSlots
 
 /-!
 # TLCA Problem 12 formal lane

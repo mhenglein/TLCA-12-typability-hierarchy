@@ -2894,3 +2894,14 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeWide.retype
 #print axioms FrontierResearch.Lowering.ProbeWide.restore
 #print axioms FrontierResearch.Lowering.ProbeWide.critical
+#print axioms FrontierResearch.Lowering.ProbeWidth.no_pair
+#print axioms FrontierResearch.Lowering.ProbeWidth.expose
+#print axioms FrontierResearch.Lowering.ProbeWidth.no_universal
+#print axioms FrontierResearch.Lowering.ProbeTwoSlots.value
+#print axioms FrontierResearch.Lowering.ProbeTwoSlots.consumer
+#print axioms FrontierResearch.Lowering.ProbeTwoSlots.one_impossible
+#print axioms FrontierResearch.Lowering.ProbeTwoSlots.fits_iff
+#print axioms FrontierResearch.Lowering.ProbeTwoSlots.high
+#print axioms FrontierResearch.Lowering.ProbeTwoSlots.higher
+#print axioms FrontierResearch.Lowering.ProbeTwoSlots.flexible_iff
+#print axioms FrontierResearch.Lowering.ProbeTwoSlots.application
