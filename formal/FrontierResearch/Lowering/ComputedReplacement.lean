@@ -72,18 +72,27 @@ private theorem at_declaration (path : LinearSteps m (.var i))
     · exact equal
     · simp [occurrences,Ne.symm equal] at positive
 
+/-- A general reduction path suffices when the unreduced term can carry P.
+This certificate is needed only at the shared declaration, independently of
+the possibly higher-order result requested by the source. -/
+theorem replay_at_declaration (path : Subject.Steps m (.var i)) (wf : ∀ x ∈ g, HasKind d x .star)
+    (kp : F1.HasKind [] p .star) (back : HasType [] [p] (.var 0) a)
+    (old : g[i]? = some a) (atP : Ordinary d e m p) (use : HasType d g m t) :
+    Ordinary d e m t := by
+  have reduced := SpliceOmega.typing_steps use wf path
+  have request := (SharedLookup.slot_iff (ProducersSyntax.omega_closed (LocalKinding.proper back)) old).mp reduced
+  have answer := OpenObservations.replace_from_closed (F1.Embedding.hasKind_embed kp) back request
+  exact ExactLookup.replay (LookupNormalForm.of_hasType answer rfl rfl) atP (Shared.closed_kind kp) .refl
+
 /-- Keep the computed subject and its exact Fω result. Only the redexes
 contracted on the path need single-use binders. The surrounding context may
 contain higher-order declarations. -/
 theorem computed_lookup (path : LinearSteps m (.var i)) (wf : ∀ x ∈ g, HasKind d x .star)
     (kp : F1.HasKind [] p .star) (back : HasType [] [p] (.var 0) a)
     (old : g[i]? = some a) (fresh : e[i]? = some p) (use : HasType d g m t) :
-    Ordinary d e m t := by
-  have reduced := SpliceOmega.typing_steps use wf (subject_steps_of_linear path)
-  have request := (SharedLookup.slot_iff (ProducersSyntax.omega_closed (LocalKinding.proper back)) old).mp reduced
-  have answer := OpenObservations.replace_from_closed (F1.Embedding.hasKind_embed kp) back request
-  exact ExactLookup.replay (LookupNormalForm.of_hasType answer rfl rfl)
-    (LocalReduction.embed (at_declaration path kp fresh)) (Shared.closed_kind kp) .refl
+    Ordinary d e m t :=
+  replay_at_declaration (subject_steps_of_linear path) wf kp back old
+    (LocalReduction.embed (at_declaration path kp fresh)) use
 
 /-- Check the term's single-use normal form only to locate its declaration. -/
 def site (marks : Nat → Bool) (m : Term) : Bool :=
