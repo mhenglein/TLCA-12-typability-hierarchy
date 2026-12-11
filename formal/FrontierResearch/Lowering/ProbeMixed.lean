@@ -190,4 +190,29 @@ theorem critical_one (bad : CriticalHead.Critical (Splice.apps (.app (.lam b) su
   apply bad.fails
   exact ⟨d,_,t,fd,wf,restore fd enough read flex (by simpa [one] using h)⟩
 
+/-- A closed lambda that can begin with no inner binders can always
+be moved to the bare use's list, whatever the latter turns out to be. -/
+def StartsEmpty (accept : Term → Bool) :=
+  ∀ v, accept v = true → (∃ m, v = .lam m) ∧ ProbePadding.Fits [] [] [] v
+
+theorem any_prefix (base : StartsEmpty accept) (fr : F1.FirstContext r) : Flexible accept r := by
+  intro v d a s hit _ _
+  obtain ⟨⟨m,rfl⟩,fit⟩ := base v hit
+  obtain ⟨u,arg,pair⟩ := ProbePadding.pad (l := []) (by simp [WellFormed]) fit trivial fr
+  have here : F1.HasType d [] (.lam m) u := CriticalHead.empty_to_kinds (n := 0) arg
+  refine ⟨u,F1.Boundary.typing_is_proper here,pair,?_⟩
+  intro g _ _
+  have extended := typing_rename here id (g' := g) (by simp)
+  simpa only [rename_id] using extended
+
+/-- No restriction on how the remaining occurrence is used. Its type
+is read from the reduct itself and preserved in the reconstruction. -/
+theorem one_bare (fd : F1.FirstContext d) (enough : 1 ≤ n)
+    (read : Reads n b subject d vs t xs) (base : StartsEmpty accept)
+    (one : kept accept 0 b xs = [a]) :
+    F1.HasType d (context n) (Splice.apps (.app (.lam b) subject) vs) t := by
+  have m : a ∈ xs := subset (k := 0) (accept := accept) (b := b) (by simp [one])
+  obtain ⟨r,h⟩ := (ProbeSharing.classify enough).mp ((read.result fd).2.1 _ m)
+  exact restore fd enough read (any_prefix base (first h)) (by simpa [one] using h)
+
 end FrontierResearch.Lowering.ProbeMixed
