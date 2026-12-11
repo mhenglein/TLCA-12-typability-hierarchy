@@ -2578,3 +2578,11 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FullProjectionCalls.Calls.restore
 #print axioms FrontierResearch.Lowering.FullProjectionCalls.one_bare
 #print axioms FrontierResearch.Lowering.FullProjectionCalls.finite_bare
+#print axioms FrontierResearch.Lowering.CriticalDemands.BodyReads.result
+#print axioms FrontierResearch.Lowering.CriticalDemands.BodyReads.operand
+#print axioms FrontierResearch.Lowering.BareIdentity.count
+#print axioms FrontierResearch.Lowering.BareIdentity.bareRequests
+#print axioms FrontierResearch.Lowering.BareIdentity.requests
+#print axioms FrontierResearch.Lowering.BareIdentity.exact_iff
+#print axioms FrontierResearch.Lowering.BareIdentity.restore
+#print axioms FrontierResearch.Lowering.BareIdentity.critical_two_bare

@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.BareIdentity
 import FrontierResearch.Lowering.CallCompatibleIdentity
 import FrontierResearch.Lowering.PartialProjectionConflict
 import FrontierResearch.Lowering.VacuousPrefix

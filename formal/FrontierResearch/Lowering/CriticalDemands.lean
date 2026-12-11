@@ -137,7 +137,8 @@ private theorem collect (h : F1.HasType d g m t) :
     obtain ⟨xs,read⟩ := ih pre b eq raw
     exact ⟨xs,.conv read cv hk⟩
 
-private theorem BodyReads.result (read : BodyReads n u d pre b t xs) (first : F1.FirstContext d) :
+/-- Every recorded body request can be replayed under one fresh declaration. -/
+theorem BodyReads.result (read : BodyReads n u d pre b t xs) (first : F1.FirstContext d) :
     xs.length = occurrences pre.length b ∧
     (∀ a ∈ xs, F1.HasType [] (context n) u a) ∧
     ∀ {p}, F1.HasKind [] p .star → (∀ a ∈ xs, Serves p a) → F1.HasType d (pre ++ p :: context n) b t := by
@@ -253,6 +254,13 @@ private theorem BodyReads.reduct (r : BodyReads n u d pre b t xs) :
     simpa [context,FreeHeadLowering.bottom] using ih
   | inst _ hk ih => exact .inst ih hk
   | conv _ cv hk ih => exact .conv ih cv hk
+
+/-- At a marked variable the old proof types the operand itself, even
+when implicit type rules surround its use beneath other term binders. -/
+theorem BodyReads.operand (read : BodyReads n u d pre (.var pre.length) t xs) :
+    F1.HasType d (context n) u t := by
+  apply remove_locals pre
+  simpa [plug, subst, eraseSub] using read.reduct
 
 /-- Forgetting the marks gives the usual typing of the entire reduced call. -/
 theorem Reads.reduct (r : Reads n b u d vs t xs) :
