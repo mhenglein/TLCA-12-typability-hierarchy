@@ -6,7 +6,9 @@
 
 **One F₁ declaration does work for all requests of the form ((A→B)→C)→D on N.** Each of the four types can vary independently. Any number of uses can share that declaration. A universal quantifier between the displayed arrows can invalidate the construction. [Proof and client](research/claims/C177.md)
 
-**A shared declaration of N fixes the kinds of its internal quantifiers.** Every Fω type of N has the form ∀q.(∀r.(∀r.A→B)→C)→D up to conversion. The two r lists bind separate variables but agree in order, length and kinds. A lookup may change q. [Proof](research/claims/C178.md) · [Constructing the type](research/questions/Q155.md) · [Combining requests](research/questions/Q156.md)
+**A shared declaration of N fixes the kinds of its internal quantifiers.** Every Fω type of N has the form ∀q.(∀r.(∀r.A→B)→C)→D up to conversion. The two r lists bind separate variables but agree in order, length and kinds. A lookup may change q. [Proof](research/claims/C178.md)
+
+**Every such F₁ type can be realized on N.** Two first-order choices let the self application ignore the payloads and the output keep them. This works even when the types refer across the two lists of binders. [Construction](research/claims/C179.md) · [Combining requests](research/questions/Q156.md)
 
 **The computed free-head conjecture is false.** An F₁-typable term that reaches a free name in one parallel β-round can take ⊥ = ∀X.X. The same holds after substituting the identity if its contractum then exposes a free head in one round. A function that also checks its argument can break this property. [Parallel test](research/claims/C170.md) · [Identity case](research/claims/C171.md) · [Call tests](research/claims/C172.md) · [Counterexample](research/claims/C173.md)
 

@@ -2815,3 +2815,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbePrefixes.shape
 #print axioms FrontierResearch.Lowering.ProbePrefixes.shared
 #print axioms FrontierResearch.Lowering.ProbePrefixes.identify
+#print axioms FrontierResearch.Lowering.ProbeRequests.row
+#print axioms FrontierResearch.Lowering.ProbeRequests.Request
+#print axioms FrontierResearch.Lowering.ProbeRealization.at_row
+#print axioms FrontierResearch.Lowering.ProbeRealization.of_request

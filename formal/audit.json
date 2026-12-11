@@ -14065,6 +14065,26 @@
       "name": "FrontierResearch.Lowering.ProbePrefixes.identify",
       "module": "FrontierResearch.Lowering.ProbePrefixes",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeRequests.row",
+      "module": "FrontierResearch.Lowering.ProbeRequests",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeRequests.Request",
+      "module": "FrontierResearch.Lowering.ProbeRequests",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeRealization.at_row",
+      "module": "FrontierResearch.Lowering.ProbeRealization",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeRealization.of_request",
+      "module": "FrontierResearch.Lowering.ProbeRealization",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

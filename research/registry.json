@@ -6607,7 +6607,7 @@
       "status": "open",
       "path": "research/questions/Q152.md",
       "owner": "",
-      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
+      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
       "depends_on": [
         "C144",
         "C175",
@@ -6630,7 +6630,7 @@
       "status": "established",
       "path": "research/claims/C177.md",
       "owner": "",
-      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
+      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
       "depends_on": [
         "C144",
         "C175",
@@ -6650,7 +6650,7 @@
       "status": "resolved",
       "path": "research/questions/Q153.md",
       "owner": "",
-      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
+      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
       "depends_on": [
         "C177"
       ],
@@ -6668,7 +6668,7 @@
       "status": "resolved",
       "path": "research/questions/Q154.md",
       "owner": "",
-      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
+      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
       "depends_on": [
         "C178"
       ],
@@ -6686,7 +6686,7 @@
       "status": "established",
       "path": "research/claims/C178.md",
       "owner": "",
-      "next_step": "Construct and combine matching dependent requests in Q155 and Q156.",
+      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
       "depends_on": [
         "C175",
         "C176"
@@ -6703,17 +6703,20 @@
     {
       "id": "Q155",
       "title": "Can N realize every pair of matching inner prefixes with dependent payloads?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q155.md",
       "owner": "",
-      "next_step": "Check both calls at the same first-order declaration.",
+      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
       "depends_on": [
-        "C178"
+        "C179"
       ],
       "evidence": [
-        "research/claims/C178.md"
+        "research/claims/C179.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-11-probe-realization.md",
+        "reviews/2026-12-11-probe-realization.lean"
+      ]
     },
     {
       "id": "Q156",
@@ -6729,6 +6732,26 @@
         "research/claims/C178.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C179",
+      "title": "N realizes every matching first-order request, including dependent ones",
+      "status": "established",
+      "path": "research/claims/C179.md",
+      "owner": "",
+      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
+      "depends_on": [
+        "C175",
+        "C178"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeRequests.lean",
+        "formal/FrontierResearch/Lowering/ProbeRealization.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-realization.md",
+        "reviews/2026-12-11-probe-realization.lean"
+      ]
     }
   ]
 }
