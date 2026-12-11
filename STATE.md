@@ -2,13 +2,9 @@
 
 **TLCA #12 remains open.** Any failure has a call `((λx.b) u) v₁ … vₖ` in which every proper part and every reduct already has an F₁ typing. One operand u must have two closed F₁ types which no single declaration of u can supply together. To give the original call an F₁ typing, it suffices to find **one** typing of the reduct in which all copies can share a declaration. An incompatible pair in one typing can disappear in another typing of the same term. [Critical heads](research/claims/C143.md) · [Exact criterion and two-type conflict](research/claims/C144.md) · [Two typings of one program](research/claims/C146.md)
 
-**A program can reduce to a free head and still have incompatible types.** Lean checks a term N with two F₁ types, P and Q. Separate copies in `h N N` can take P and Q. In `(λx.h x x) N`, both copies must use one declaration of x. Even Fω cannot supply P and Q that way. If h accepts P twice, the same original term works in F₁. [Worked example](research/claims/C176.md) · [Next test](research/questions/Q152.md)
+**For the term N, sharing in Fω and F₁ now agrees on every finite list of closed F₁ requests.** A declaration can serve all of them exactly when they have the same internal list of kinds. If that fails, the first request already conflicts with a later one. This is stronger than the result for arbitrary operands, where one type can summarize several uses. [Exact criterion](research/claims/C181.md) · [Conflict and restoration](research/claims/C182.md) · [Test with an order-two constructor](reviews/2026-12-11-probe-sharing.lean)
 
-**One F₁ declaration does work for all requests of the form ((A→B)→C)→D on N.** Each of the four types can vary independently. Any number of uses can share that declaration. A universal quantifier between the displayed arrows can invalidate the construction. [Proof and client](research/claims/C177.md)
-
-**A shared declaration of N fixes the kinds of its internal quantifiers.** Every Fω type of N has the form ∀q.(∀r.(∀r.A→B)→C)→D up to conversion. The two r lists bind separate variables but agree in order, length and kinds. A lookup may change q. [Proof](research/claims/C178.md)
-
-**Every such F₁ type can be realized on N.** Two first-order choices let the self application ignore the payloads and the output keep them. This works even when the types refer across the two lists of binders. [Construction](research/claims/C179.md) · [Combining requests](research/questions/Q156.md)
+**Why the list matters.** N reaches a free head in two parallel rounds. Every Fω type of N has the form ∀q.(∀r.(∀r.A→B)→C)→D up to conversion. The two r lists bind separate variables but agree in kind, length and order. Every lookup preserves r. Conversely, N can take every such F₁ type. A single selector lets several requests share one declaration while keeping their different outer quantifiers and payloads. [Incompatible P and Q](research/claims/C176.md) · [Consecutive arrows](research/claims/C177.md) · [Necessity](research/claims/C178.md) · [Construction](research/claims/C179.md) · [Selector](research/claims/C180.md)
 
 **The computed free-head conjecture is false.** An F₁-typable term that reaches a free name in one parallel β-round can take ⊥ = ∀X.X. The same holds after substituting the identity if its contractum then exposes a free head in one round. A function that also checks its argument can break this property. [Parallel test](research/claims/C170.md) · [Identity case](research/claims/C171.md) · [Call tests](research/claims/C172.md) · [Counterexample](research/claims/C173.md)
 
@@ -97,7 +93,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#152 · Shared types of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/152) | If two F₁ types of this operand can share one Fω declaration, can they also share one F₁ declaration? [Scope and control](research/questions/Q152.md) |
+| [#158 · Clients of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/158) | Can a covered Fω client be replayed with an open declaration of N, without a typing of the reduct? [Scope](research/questions/Q158.md) |
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |
 | [#134 · Forced constraint paths](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/134) | Does a conflict that survives every retyping force incompatible constraints at the same address? [Source and test](research/questions/Q134.md) |
 | [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C155.md) |

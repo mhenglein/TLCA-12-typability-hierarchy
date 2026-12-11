@@ -15,6 +15,10 @@ import FrontierResearch.Lowering.ArrowPrefixes
 import FrontierResearch.Lowering.ProbePrefixes
 import FrontierResearch.Lowering.ProbeRequests
 import FrontierResearch.Lowering.ProbeRealization
+import FrontierResearch.Lowering.ProbeJoin
+import FrontierResearch.Lowering.ProbeReflection
+import FrontierResearch.Lowering.ProbeSharing
+import FrontierResearch.Lowering.ProbeFamilies
 import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders

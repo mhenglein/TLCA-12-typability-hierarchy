@@ -726,15 +726,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C177: One F₁ declaration serves every request with three consecutive arrows down the left side](../research/claims/C177.md) (established)
   - Owner: unassigned
-  - Next: Combine requests with a common inner prefix in Q156 and test Q152.
+  - Next: Replay the covered client directly with an open declaration in Q158.
 
 - [C178: Every declaration of N fixes both inner lists of kinds](../research/claims/C178.md) (established)
   - Owner: unassigned
-  - Next: Combine requests with a common inner prefix in Q156 and test Q152.
+  - Next: Replay the covered client directly with an open declaration in Q158.
 
 - [C179: N realizes every matching first-order request, including dependent ones](../research/claims/C179.md) (established)
   - Owner: unassigned
-  - Next: Combine requests with a common inner prefix in Q156 and test Q152.
+  - Next: Replay the covered client directly with an open declaration in Q158.
+
+- [C180: One binary selector combines two matching requests under different outer prefixes](../research/claims/C180.md) (established)
+  - Owner: unassigned
+  - Next: Replay the covered client directly with an open declaration in Q158.
+
+- [C181: Finite sharing on N has an exact first-order criterion](../research/claims/C181.md) (established)
+  - Owner: unassigned
+  - Next: Replay the covered client directly with an open declaration in Q158.
+
+- [C182: A failed family on N has a conflicting pair of actual entries](../research/claims/C182.md) (established)
+  - Owner: unassigned
+  - Next: Replay the covered client directly with an open declaration in Q158.
 
 ## Experiments
 
@@ -1344,22 +1356,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test two requests that one Fω declaration of N can already serve, as in Q152.
 
-- [Q152: Can the two-round example share any pair of F₁ types that already agree in Fω?](../research/questions/Q152.md) (open)
+- [Q152: Can the two-round example share any pair of F₁ types that already agree in Fω?](../research/questions/Q152.md) (resolved)
   - Owner: unassigned
-  - Next: Combine requests with a common inner prefix in Q156 and test Q152.
+  - Next: Replay the covered client directly with an open declaration in Q158.
 
 - [Q153: Can one F₁ declaration of N serve all requests ((A→B)→C)→D?](../research/questions/Q153.md) (resolved)
   - Owner: unassigned
-  - Next: Combine requests with a common inner prefix in Q156 and test Q152.
+  - Next: Replay the covered client directly with an open declaration in Q158.
 
 - [Q154: Do the two inner domain prefixes of N always have identical kinds?](../research/questions/Q154.md) (resolved)
   - Owner: unassigned
-  - Next: Combine requests with a common inner prefix in Q156 and test Q152.
+  - Next: Replay the covered client directly with an open declaration in Q158.
 
 - [Q155: Can N realize every pair of matching inner prefixes with dependent payloads?](../research/questions/Q155.md) (resolved)
   - Owner: unassigned
-  - Next: Combine requests with a common inner prefix in Q156 and test Q152.
+  - Next: Replay the covered client directly with an open declaration in Q158.
 
-- [Q156: Can any two closed matching requests be combined using one first-order selector?](../research/questions/Q156.md) (open)
+- [Q156: Can any two closed matching requests be combined using one first-order selector?](../research/questions/Q156.md) (resolved)
   - Owner: unassigned
-  - Next: Check both projections with independent outer prefixes.
+  - Next: Replay the covered client directly with an open declaration in Q158.
+
+- [Q157: If N cannot serve a finite family, must two actual entries already disagree in Fω?](../research/questions/Q157.md) (resolved)
+  - Owner: unassigned
+  - Next: Replay the covered client directly with an open declaration in Q158.
+
+- [Q158: Can the original call with N lower directly from a covered Fω client, even with an open declaration?](../research/questions/Q158.md) (open)
+  - Owner: unassigned
+  - Next: Replay the covered client directly with an open declaration in Q158.

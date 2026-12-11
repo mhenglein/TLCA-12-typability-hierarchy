@@ -6604,24 +6604,19 @@
     {
       "id": "Q152",
       "title": "Can the two-round example share any pair of F₁ types that already agree in Fω?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q152.md",
       "owner": "",
-      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
       "depends_on": [
-        "C144",
-        "C175",
-        "C176",
-        "C177"
+        "C181"
       ],
       "evidence": [
-        "research/claims/C176.md",
-        "formal/FrontierResearch/Lowering/FreeHeadConflict.lean",
-        "research/claims/C177.md"
+        "research/claims/C181.md"
       ],
       "reviews": [
-        "reviews/2026-12-11-developed-heads.md",
-        "reviews/2026-12-11-free-head-conflict.lean"
+        "reviews/2026-12-11-probe-sharing.md",
+        "reviews/2026-12-11-probe-sharing.lean"
       ]
     },
     {
@@ -6630,7 +6625,7 @@
       "status": "established",
       "path": "research/claims/C177.md",
       "owner": "",
-      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
       "depends_on": [
         "C144",
         "C175",
@@ -6650,7 +6645,7 @@
       "status": "resolved",
       "path": "research/questions/Q153.md",
       "owner": "",
-      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
       "depends_on": [
         "C177"
       ],
@@ -6668,7 +6663,7 @@
       "status": "resolved",
       "path": "research/questions/Q154.md",
       "owner": "",
-      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
       "depends_on": [
         "C178"
       ],
@@ -6686,7 +6681,7 @@
       "status": "established",
       "path": "research/claims/C178.md",
       "owner": "",
-      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
       "depends_on": [
         "C175",
         "C176"
@@ -6706,7 +6701,7 @@
       "status": "resolved",
       "path": "research/questions/Q155.md",
       "owner": "",
-      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
       "depends_on": [
         "C179"
       ],
@@ -6721,17 +6716,20 @@
     {
       "id": "Q156",
       "title": "Can any two closed matching requests be combined using one first-order selector?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q156.md",
       "owner": "",
-      "next_step": "Check both projections with independent outer prefixes.",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
       "depends_on": [
-        "C178"
+        "C180"
       ],
       "evidence": [
-        "research/claims/C178.md"
+        "research/claims/C180.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-11-probe-sharing.md",
+        "reviews/2026-12-11-probe-join.lean"
+      ]
     },
     {
       "id": "C179",
@@ -6739,7 +6737,7 @@
       "status": "established",
       "path": "research/claims/C179.md",
       "owner": "",
-      "next_step": "Combine requests with a common inner prefix in Q156 and test Q152.",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
       "depends_on": [
         "C175",
         "C178"
@@ -6752,6 +6750,103 @@
         "reviews/2026-12-11-probe-realization.md",
         "reviews/2026-12-11-probe-realization.lean"
       ]
+    },
+    {
+      "id": "C180",
+      "title": "One binary selector combines two matching requests under different outer prefixes",
+      "status": "established",
+      "path": "research/claims/C180.md",
+      "owner": "",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
+      "depends_on": [
+        "C179"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeRealization.lean",
+        "formal/FrontierResearch/Lowering/ProbeJoin.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-sharing.md",
+        "reviews/2026-12-11-probe-join.lean"
+      ]
+    },
+    {
+      "id": "C181",
+      "title": "Finite sharing on N has an exact first-order criterion",
+      "status": "established",
+      "path": "research/claims/C181.md",
+      "owner": "",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
+      "depends_on": [
+        "C144",
+        "C178",
+        "C179",
+        "C180"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeReflection.lean",
+        "formal/FrontierResearch/Lowering/ProbeSharing.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-sharing.md",
+        "reviews/2026-12-11-probe-sharing.lean"
+      ]
+    },
+    {
+      "id": "C182",
+      "title": "A failed family on N has a conflicting pair of actual entries",
+      "status": "established",
+      "path": "research/claims/C182.md",
+      "owner": "",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
+      "depends_on": [
+        "C144",
+        "C181"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeFamilies.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-sharing.md",
+        "reviews/2026-12-11-probe-sharing.lean",
+        "reviews/2026-12-11-probe-families.lean"
+      ]
+    },
+    {
+      "id": "Q157",
+      "title": "If N cannot serve a finite family, must two actual entries already disagree in Fω?",
+      "status": "resolved",
+      "path": "research/questions/Q157.md",
+      "owner": "",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
+      "depends_on": [
+        "C182"
+      ],
+      "evidence": [
+        "research/claims/C182.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-sharing.md",
+        "reviews/2026-12-11-probe-sharing.lean",
+        "reviews/2026-12-11-probe-families.lean"
+      ]
+    },
+    {
+      "id": "Q158",
+      "title": "Can the original call with N lower directly from a covered Fω client, even with an open declaration?",
+      "status": "open",
+      "path": "research/questions/Q158.md",
+      "owner": "",
+      "next_step": "Replay the covered client directly with an open declaration in Q158.",
+      "depends_on": [
+        "C181",
+        "C182"
+      ],
+      "evidence": [
+        "research/claims/C181.md",
+        "research/claims/C182.md"
+      ],
+      "reviews": []
     }
   ]
 }

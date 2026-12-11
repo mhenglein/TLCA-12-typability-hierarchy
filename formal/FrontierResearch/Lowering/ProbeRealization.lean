@@ -334,4 +334,64 @@ theorem of_request (h : Request r e t) : F1.HasType e [bottom] subject t := by
   | all _ ih => exact .gen ih
   | conv _ cv ih => exact .conv ih cv (F1.conv_wellKinded cv).2
 
+/-! The same projection constructors can select between complete rows.
+Place the single new variable outside both copies of r. -/
+
+private def Data.type (p : Data r) := row r p.a p.b p.c p.d
+
+private theorem OK.kind {p : Data r} (h : OK e p) : F1.HasKind e p.type .star :=
+  .arr (quant_kind h.fr (.arr (quant_kind h.fr (.arr h.a h.b)) h.c)) h.d
+
+private def pick (p q : Data r) (z : Ty) : Data r :=
+  ⟨ap (deep r z) p.a q.a,ap (deep r z) p.b q.b,ap (raise r z) p.c q.c,ap z p.d q.d⟩
+
+private theorem pick_kind {p q : Data r} (h : OK e p) (k : OK e q) (z : F1.HasKind e s bin) :
+    OK e (pick p q s) := by
+  have u := raise_kind r z
+  have v := raise_kind r u
+  exact ⟨h.fr,.app (.app v h.a) k.a,.app (.app v h.b) k.b,.app (.app u h.c) k.c,
+    .app (.app z h.d) k.d⟩
+
+private theorem pick_sub (p q : Data r) (z : Ty) (s : Nat → Ty) :
+    (pick p q z).type.subst s = (pick (p.sub s) (q.sub s) (z.subst s)).type := by
+  simp only [Data.type,row,Data.sub,pick,ap,deep,raise,Ty.subst,IdentityDomain.quantify_subst,
+    ProducersSyntax.shift_lift]
+
+private theorem project {p q : Data r} (k : OK (bin :: d) (pick p.up q.up (.var 0)))
+    (hz : F1.HasKind d z bin) :
+    F1.HasType d [.all bin (pick p.up q.up (.var 0)).type] (.var 0) (pick p q z).type := by
+  have lookup := F1.HasType.var (i := 0) (g := [.all bin (pick p.up q.up (.var 0)).type])
+    rfl (F1.HasKind.all k.kind)
+  have out := F1.HasType.inst lookup hz
+  change F1.HasType _ _ _ ((pick p.up q.up (.var 0)).type.subst (oneSub z)) at out
+  rw [pick_sub,up_inst,up_inst] at out
+  exact out
+
+private theorem merge {p q : Data r} (h : OK e p) (k : OK e q) :
+    ∃ s, Request r e s ∧ F1.HasType e [s] (.var 0) p.type ∧ F1.HasType e [s] (.var 0) q.type := by
+  have mix := pick_kind h.up k.up (show F1.HasKind (bin :: e) (.var 0) bin from .var rfl)
+  refine ⟨.all bin (pick p.up q.up (.var 0)).type,
+    .all (.arrow h.fr mix.a mix.b mix.c mix.d),?_,?_⟩
+  · have hz : F1.HasKind e fst bin := .abs (.abs (.var rfl))
+    have cv : raise r fst = fst := by simp only [raise,shift_eq,fst,Ty.rename]; rfl
+    refine as_type (project mix hz) h.kind ?_
+    simp only [Data.type,pick,deep,cv,row]
+    exact .arr (quantify_conv r (.arr (quantify_conv r (.arr (left _ _) (left _ _))) (left _ _)))
+      (left _ _)
+  · have hz : F1.HasKind e snd bin := .abs (.abs (.var rfl))
+    have cv : raise r snd = snd := by simp only [raise,shift_eq,snd,Ty.rename]; rfl
+    refine as_type (project mix hz) k.kind ?_
+    simp only [Data.type,pick,deep,cv,row]
+    exact .arr (quantify_conv r (.arr (quantify_conv r (.arr (right _ _) (right _ _))) (right _ _)))
+      (right _ _)
+
+theorem join_rows (fr : F1.FirstContext r) (ha : F1.HasKind (r ++ (r ++ e)) a .star)
+    (hb : F1.HasKind (r ++ (r ++ e)) b .star) (hc : F1.HasKind (r ++ e) c .star)
+    (hd : F1.HasKind e d .star) (hu : F1.HasKind (r ++ (r ++ e)) u .star)
+    (hv : F1.HasKind (r ++ (r ++ e)) v .star) (hw : F1.HasKind (r ++ e) w .star)
+    (hx : F1.HasKind e x .star) :
+    ∃ p, Request r e p ∧ F1.HasType e [p] (.var 0) (row r a b c d) ∧
+      F1.HasType e [p] (.var 0) (row r u v w x) :=
+  merge (p := ⟨a,b,c,d⟩) (q := ⟨u,v,w,x⟩) ⟨fr,ha,hb,hc,hd⟩ ⟨fr,hu,hv,hw,hx⟩
+
 end FrontierResearch.Lowering.ProbeRealization
