@@ -31,6 +31,8 @@ These are tests for the missing source. Our checked [finite conversion result](.
 
 Three checked raw derivations now distinguish candidate readings of the historical condition. The first has just H I at the only high variable, with an ordinary g X elsewhere. The second uses one high declaration at two constructors that depend on a live proper type X. The third introduces a different high binder in the result of an instance and generates fresh closed inputs after substitution. For each, ask whether the printed occurrence test inspects the input at H, the body of its instance, and any new binder that appears there. Their Lean results are independent of GHR93. [One closed high input](../formal/FrontierResearch/Lowering/OpenFirstOrder.lean) · [Two high instances under X](../formal/FrontierResearch/Lowering/OrdinaryClientExamples.lean) · [Fresh inputs after substitution](../formal/FrontierResearch/Lowering/GrowingObservations.lean)
 
+The two-source-supplier test gives a concrete derivation for this comparison. Its operator uses the same operand twice, and two callers choose different values for H. The independent normalization proof for the raw term settles closed Leibniz inhabitation. Neither result supplies the occurrence condition omitted from the 1993 announcement. [Two-call derivation](../research/claims/C142.md) · [Closed inhabitation](../research/claims/C140.md) · [Coauthor’s announcement](https://www.engineering.upenn.edu/~sweirich/types/archive/1993/msg00026.html)
+
 ## Where the search reached
 
 Checked on 8 December 2026.

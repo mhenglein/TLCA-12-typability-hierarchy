@@ -273,7 +273,7 @@ Robinson’s unification algorithm inspects the first syntactic disagreement and
 
 The Cambridge Advanced Functional Programming notes give the Fω type of Leibniz equality and its identity inhabitant in §1.5, printed p. 24. C110 proves equality reflection for normalizing subjects in the repository’s implicit type assignment system. The notes use explicit type abstractions. [Cambridge course notes](https://www.cl.cam.ac.uk/teaching/1718/L28/04-lambda-notes.pdf#page=6) · [Exact Lean statement](../research/claims/C110.md)
 
-For the closed Leibniz operand in C110, [BAKEL97] Theorem 2.21 states termination for terms in the type-assignment cube. Its proof cites GHR93 Theorem 2.2.1 for erasing dependencies. This identifies a separate theorem of the missing paper. In this repository the remaining normalization obligation concerns the raw subject of the Fω typing. [Theorem 2.21, PDF p. 19](https://www.doc.ic.ac.uk/~svb/Research/Papers/APAL97.pdf#page=19) · [Lean obligation](../research/questions/Q096.md)
+For the closed Leibniz operand in C110, [BAKEL97] Theorem 2.21 states termination for terms in the type-assignment cube. Its proof cites GHR93 Theorem 2.2.1 for erasing dependencies. This identifies a separate theorem of the missing paper. The repository now proves strong normalization for open and closed raw Fω terms directly. It uses reducibility candidates and interprets constructor conversion at all kinds. This discharges the supplied-path premise of C110. [Theorem 2.21, PDF p. 19](https://www.doc.ic.ac.uk/~svb/Research/Papers/APAL97.pdf#page=19) · [Direct Lean proof](../research/claims/C139.md) · [Closed inhabitation result](../research/claims/C140.md)
 
 ## Substitution and scopes in the binary construction
 

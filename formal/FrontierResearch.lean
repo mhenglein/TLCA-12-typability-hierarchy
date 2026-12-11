@@ -1,3 +1,5 @@
+import FrontierResearch.Lowering.CriticalHead
+import FrontierResearch.Lowering.JointReturned
 import FrontierResearch.Lowering.ReturnedFunction
 import FrontierResearch.Lowering.FiniteMixedClients
 import FrontierResearch.Lowering.ObservedInputs

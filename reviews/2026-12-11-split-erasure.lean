@@ -1,5 +1,5 @@
 import FrontierResearch.Lowering.SplitErasure
-import FrontierResearch.Lowering.ForwardingBoundary
+import FrontierResearch.Lowering.JointReturned
 
 /-! Kernel checks of exact residuals, including a discarded divergent term
 and an erased operand which refers to its surrounding lambda. -/
@@ -51,5 +51,36 @@ theorem open_erasure : split (discard (.var 0)) = ⟨discard (.var 0), []⟩ ∧
   refine ⟨by rw [split_step]; rfl, rfl, ?_⟩
   have k : F1.HasKind [.star] (.var 0) .star := .var rfl
   exact .gen (.lam k (.app (.lam k (.var (i := 1) rfl k)) (.var (i := 0) rfl k)))
+
+
+/-- The discarded identity is used at a type genuinely depending on H. Its
+source trace instantiates H at order two; the raw split can ignore that choice. -/
+private def highDiscard : OmegaTrace.Trace [] [] (discard I) U := by
+  have kx : HasKind [.star] (.var 0) .star := .var rfl
+  have ki : HasKind [Rigid.high,.star] ReturnedFunction.hI .star := .app (.var rfl) (.abs (.var rfl))
+  have param : OmegaTrace.Trace [Rigid.high,.star] [Ty.var 1] I
+      (.arr ReturnedFunction.hI ReturnedFunction.hI) := .lam ki (.var rfl ki)
+  have generalized : OmegaTrace.Trace [.star] [Ty.var 0] I
+      (.all Rigid.high (.arr ReturnedFunction.hI ReturnedFunction.hI)) := .gen param
+  let payload := OmegaTrace.Trace.inst generalized (ReturnedFunction.high_kind (d := [.star]) false)
+  exact .gen (.lam kx (.app (.lam (LocalKinding.proper payload.typing) (.var (i := 1) rfl kx)) payload))
+
+theorem high_source_operand :
+    LocalReduction.firstOnly highDiscard = false ∧
+      ComputedInstanceControls.highArguments highDiscard = [ReturnedFunction.high false] ∧
+      F1.HasType [] [] (discard I) U := by
+  refine ⟨rfl, rfl, SplitErasure.identity highDiscard.typing ?_ ?_⟩
+  · rw [one]; rfl
+  · unfold normalDiscarded; rw [one]; rfl
+
+/-- A supplier-body certificate is enough for both client uses even when the
+given operand trace fails the ordinary-instantiation check. -/
+theorem joint_with_high_operand
+    (proof : OmegaTrace.Trace [Rigid.high] [U] b (ReturnedFunction.endo ReturnedFunction.hI ReturnedFunction.hD))
+    (ok : JointReturned.bodyOK proof = true) :
+    F1.HasType [] [] (ReturnedFunction.programAt b (discard I)) ReturnedFunction.result := by
+  apply JointReturned.lower_split_program proof ok highDiscard.typing
+  · rw [one]; rfl
+  · unfold normalDiscarded; rw [one]; rfl
 
 end FrontierResearch.Lowering.ReviewSplitErasure

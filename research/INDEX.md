@@ -458,7 +458,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C110: A normal inhabitant of the independently quantified operand forces equality](../research/claims/C110.md) (established)
   - Owner: unassigned
-  - Next: Discharge unrestricted subject normalization or find a direct inhabitation proof in Q096.
+  - Next: Apply the unconditional consequence C140 when only a source typing is available.
 
 - [C111: Every nonconstant order-two observer separates closed monomorphic unary inputs](../research/claims/C111.md) (established)
   - Owner: unassigned
@@ -570,7 +570,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C138: Two distinct higher-order calls on f x share the declarations of both suppliers](../research/claims/C138.md) (established)
   - Owner: unassigned
-  - Next: Find a source-side restriction on jointly typed suppliers that excludes the erased-payload reduction.
+  - Next: Compare the source tests in C142 with the unrestricted erased-payload reduction.
+
+- [C139: Every Fω-typed raw term is strongly normalizing](../research/claims/C139.md) (established)
+  - Owner: unassigned
+  - Next: Use strong descent on full reductions and subterms in C143.
+
+- [C140: Closed Leibniz inhabitation is exactly constructor equality](../research/claims/C140.md) (established)
+  - Owner: unassigned
+  - Next: Apply equality reflection when the operand of a shared call is closed.
+
+- [C141: A term splits into its surviving expression and every closed discarded obligation](../research/claims/C141.md) (established)
+  - Owner: unassigned
+  - Next: Discharge the remaining duplicating or open residuals at their required interfaces.
+
+- [C142: Two calls on a returned function lower together from source evidence](../research/claims/C142.md) (established)
+  - Owner: unassigned
+  - Next: Test the shared declaration at duplicating critical heads in Q007.
+
+- [C143: A failure of collapse has a duplicating head redex with all smaller pieces already typable](../research/claims/C143.md) (established)
+  - Owner: unassigned
+  - Next: Construct a declaration for a critical duplicating head, or exhibit one that cannot have any F₁ typing.
 
 ## Experiments
 
@@ -590,7 +610,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Test a common change of declaration at the supplier and every actual use when the closed constructor observations cannot be represented compositionally.
+  - Next: Test a supplier and all of its computed uses when the body trace fails the two-slot test.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -602,7 +622,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: C070 and C072 reduce the search to terms without single-use redexes or closed erasures. C073 tests the full question at one root redex with exactly two uses. Prove that existential F₁ typing or find a counterexample.
+  - Next: Retype a critical duplicating head when each child and each reduct already has an F₁ typing, or rule out every shared declaration for one such term.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -956,9 +976,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the graph theorem to constrain other independently quantified templates.
 
-- [Q096: When does the independently quantified operand have a closed inhabitant?](../research/questions/Q096.md) (open)
+- [Q096: When does the independently quantified operand have a closed inhabitant?](../research/questions/Q096.md) (resolved)
   - Owner: unassigned
-  - Next: Prove unrestricted subject normalization or give a direct proof of closed inhabitation reflection.
+  - Next: Use unrestricted closed inhabitation reflection in dependent clients.
 
 - [Q097: Can a higher-order observer merge two closed monomorphic inputs and distinguish a third?](../research/questions/Q097.md) (resolved)
   - Owner: unassigned
@@ -1024,6 +1044,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Investigate a genuinely computed higher-order result in Q113.
 
-- [Q113: Can two calls on a function returned by f x share the same lowered suppliers?](../research/questions/Q113.md) (open)
+- [Q113: Can two calls on a function returned by f x share the same lowered suppliers?](../research/questions/Q113.md) (resolved)
   - Owner: unassigned
-  - Next: Find a source-side restriction on jointly typed suppliers that excludes the erased-payload reduction.
+  - Next: Use the shared-supplier proof inside the unrestricted specialization and critical-head questions Q004 and Q007.
+
+- [Q114: Can erased code be split into independent typing obligations?](../research/questions/Q114.md) (resolved)
+  - Owner: unassigned
+  - Next: Discharge the remaining duplicating or open residuals at their required interfaces.
+
+- [Q115: Must a counterexample have a duplicating head redex with all proper pieces typable?](../research/questions/Q115.md) (resolved)
+  - Owner: unassigned
+  - Next: Construct a declaration for a critical duplicating head, or exhibit one that cannot have any F₁ typing.
+
+- [Q116: Can a critical counterexample always use its head parameter exactly twice?](../research/questions/Q116.md) (open)
+  - Owner: unassigned
+  - Next: Test whether binary factorization can preserve or recover minimality under both subterms and beta-reduction.

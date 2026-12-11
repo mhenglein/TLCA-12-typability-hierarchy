@@ -1,6 +1,10 @@
 # TLCA 12 · The Fω typability hierarchy
 
-**TLCA #12 remains open.** For one higher-order H, the new Lean check allows any finite list of closed monomorphic inputs and every constant input λZ.X. When the supplier’s derivation passes, one F₁ declaration works before X or any caller is known. Calls through a shared variable can now pass through types with no F₁ representative. The checked examples retain the original raw program. [Finite interface](research/claims/C133.md) · [Two-call program](research/claims/C134.md) · [Shared lookups](research/claims/C135.md)
+**TLCA #12 remains open.** If a counterexample exists, Lean shows there is one of the form `((λx.b) u) v₁ … vₖ`. The body uses x at least twice. Every strict subterm and every term reached by one or more β-steps already has an F₁ typing. The remaining question is whether all copies can share one declaration in the original application. This covers open terms and any number of trailing arguments. [Proof and exact equivalence](research/claims/C143.md)
+
+The proof establishes strong normalization for this repository’s full Curry-style Fω. It also settles which closed terms inhabit ∀Y.Y C→Y D. A separate result gives both suppliers of a two-call program shared F₁ declarations from checks on their source proofs. [Term normalization](research/claims/C139.md) · [Closed inhabitation](research/claims/C140.md) · [Two actual calls](research/claims/C142.md) · [Checking discarded code](research/claims/C141.md)
+
+For one higher-order H, the Lean check allows any finite list of closed monomorphic inputs and every constant input λZ.X. When the supplier’s derivation passes, one F₁ declaration works before X or any caller is known. Calls through a shared variable can now pass through types with no F₁ representative. The checked examples retain the original raw program. [Finite interface](research/claims/C133.md) · [Two-call program](research/claims/C134.md) · [Shared lookups](research/claims/C135.md)
 
 A computed call can also lower when single-use reductions expose a shared variable. A proof at one fresh type covers some duplicating computations. Extending that guarantee to every erasing wrapper would settle the full conjecture. [Computed calls](research/claims/C136.md) · [Exact boundary](research/claims/C137.md) · [Two calls on f x](research/claims/C138.md)
 
