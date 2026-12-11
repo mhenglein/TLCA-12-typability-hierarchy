@@ -1,6 +1,6 @@
 # Independent checks on identity and projection calls
 
-The four claims concern the original terms I = λv.v and K = λv.λw.v. They constrain a possible counterexample to TLCA #12. The general collapse question remains open. [Exact research target](../research/problem.md)
+The claims concern arbitrary operands and the special cases I = λv.v and K = λv.λw.v. They constrain a possible counterexample to TLCA #12. The general collapse question remains open. [Exact research target](../research/problem.md)
 
 ## Identity as a value and as a function
 
@@ -11,6 +11,14 @@ A separate reader built the [bare-request theorem](https://github.com/mhenglein/
 ## A closed candidate with two bare uses
 
 A reader tested `λh.λy.(λx.h x x) I` in the same 312-job archive. Choosing equal input types for h makes the original typable in F₁ and gives h a closed inhabitant. The integrated client extends this to a second term with an actual `x y` call. It inverts both outer lambdas to prove that fixing h's original unequal domains rules out every residual result even in Fω. It constructs both reducts at their prescribed F₁ types and gives the *same* closed function both consumer types. Both candidates therefore admit an F₁ typing when the outer type can vary. [Closed control](2026-12-11-two-bare-control.lean) · [Open two-use question](../research/questions/Q132.md)
+
+## A bound for every possible operand
+
+An independent reader built [the general theorem](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/58073428af4d8e5c077f7b0634b8e3bd043b91b2) in a clean 170-job archive. The reader replayed the open operand `λw.y w` and the discarded loop, then independently constructed a typed example under two lambdas. Two of its three uses go to free functions. The theorem recovered the original typing from the single remaining request. Both occurrences in `x x` still count for an arbitrary operand. The theorem gives a necessary shape for a counterexample; existence of such a counterexample remains open. [Committed general controls](2026-12-11-free-argument-demands.lean) · [Claim C158](../research/claims/C158.md)
+
+## Which identity requests remain
+
+One reader derived the stronger identity theorem in a separate copy of the previous proof. A second reader constructed an actual marked derivation for `λk.h x (k x)` and proved its two original bare requests incompatible even in Fω. Changing the input type of the free h restored the exact F₁ result. The [integrated proof](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/8a1e6724b2f89ad4746bdc60f3760b44904f50b5) uses one induction for both filters. The integrated client adds an actual call `x I`. Both earlier counts return two. The combined count returns one and restores the unreduced term from this very marked derivation. [Marked client](2026-12-11-local-and-free-identity.lean) · [Claim C159](../research/claims/C159.md)
 
 ## One or two arguments to the first projection
 

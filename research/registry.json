@@ -111,7 +111,8 @@
         "research/claims/C153.md",
         "research/claims/C154.md",
         "research/claims/C156.md",
-        "research/claims/C157.md"
+        "research/claims/C157.md",
+        "research/claims/C158.md"
       ],
       "reviews": []
     },
@@ -145,7 +146,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Test a critical identity head with two bare uses or a projection head with both partial and full calls.",
+      "next_step": "Test two uses outside free argument positions. For the identity, both must also be bare.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -163,7 +164,9 @@
         "research/claims/C152.md",
         "research/claims/C153.md",
         "research/claims/C154.md",
-        "research/claims/C155.md"
+        "research/claims/C155.md",
+        "research/claims/C158.md",
+        "research/claims/C159.md"
       ],
       "reviews": []
     },
@@ -5228,7 +5231,9 @@
         "research/claims/C146.md",
         "research/claims/C150.md",
         "research/claims/C151.md",
-        "research/claims/C152.md"
+        "research/claims/C152.md",
+        "research/claims/C158.md",
+        "research/claims/C159.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-wrapper.lean"
@@ -5421,7 +5426,9 @@
         "research/claims/C153.md",
         "research/claims/C155.md",
         "research/claims/C156.md",
-        "research/claims/C157.md"
+        "research/claims/C157.md",
+        "research/claims/C158.md",
+        "research/claims/C159.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
@@ -5556,7 +5563,8 @@
       ],
       "evidence": [
         "research/claims/C151.md",
-        "research/claims/C152.md"
+        "research/claims/C152.md",
+        "research/claims/C158.md"
       ],
       "reviews": [
         "reviews/2026-12-11-mixed-use-review.md",
@@ -5799,7 +5807,7 @@
       "status": "open",
       "path": "research/questions/Q132.md",
       "owner": "",
-      "next_step": "Try two local consumers whose input types are tied by the raw term. The closed fixed-consumer examples admit a compatible retyping.",
+      "next_step": "Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.",
       "depends_on": [
         "C152",
         "C155"
@@ -5807,7 +5815,8 @@
       "evidence": [
         "research/claims/C152.md",
         "research/claims/C155.md",
-        "reviews/2026-12-11-two-bare-control.lean"
+        "reviews/2026-12-11-two-bare-control.lean",
+        "research/claims/C159.md"
       ],
       "reviews": [
         "reviews/2026-12-11-bare-requests-review.md"
@@ -5852,20 +5861,81 @@
     {
       "id": "Q135",
       "title": "Must two bare identity uses lie outside direct arguments to free functions?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q135.md",
-      "owner": "master",
-      "next_step": "Combine free-headed argument retyping with the exact bare-request filter and test a mixed local and free consumer.",
+      "owner": "",
+      "next_step": "Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.",
       "depends_on": [
-        "C150",
-        "C151",
-        "C155"
+        "C159"
       ],
       "evidence": [
-        "research/claims/C151.md",
-        "research/claims/C155.md"
+        "research/claims/C159.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-local-and-free-identity.lean"
+      ]
+    },
+    {
+      "id": "C158",
+      "title": "Every critical head uses its operand twice outside direct arguments to free functions",
+      "status": "established",
+      "path": "research/claims/C158.md",
+      "owner": "",
+      "next_step": "Test two occurrences outside free argument positions in a source-typable critical head.",
+      "depends_on": [
+        "C143",
+        "C144",
+        "C151"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreeArgumentDemands.lean",
+        "formal/FrontierResearch/Lowering/SaturatedCalls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-free-argument-demands.lean"
+      ]
+    },
+    {
+      "id": "Q136",
+      "title": "Does every critical head use its operand twice outside direct arguments to free functions?",
+      "status": "resolved",
+      "path": "research/questions/Q136.md",
+      "owner": "",
+      "next_step": "Test two occurrences outside free argument positions in a source-typable critical head.",
+      "depends_on": [
+        "C158"
+      ],
+      "evidence": [
+        "research/claims/C158.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-free-argument-demands.lean"
+      ]
+    },
+    {
+      "id": "C159",
+      "title": "A critical identity head needs two bare uses outside arguments to free functions",
+      "status": "established",
+      "path": "research/claims/C159.md",
+      "owner": "",
+      "next_step": "Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.",
+      "depends_on": [
+        "C150",
+        "C154",
+        "C155",
+        "C158"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BareIdentity.lean",
+        "formal/FrontierResearch/Lowering/SaturatedCalls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-local-and-free-identity.lean"
+      ]
     }
   ]
 }

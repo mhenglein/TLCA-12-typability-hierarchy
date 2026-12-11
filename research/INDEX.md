@@ -648,6 +648,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
 
+- [C158: Every critical head uses its operand twice outside direct arguments to free functions](../research/claims/C158.md) (established)
+  - Owner: unassigned
+  - Next: Test two occurrences outside free argument positions in a source-typable critical head.
+
+- [C159: A critical identity head needs two bare uses outside arguments to free functions](../research/claims/C159.md) (established)
+  - Owner: unassigned
+  - Next: Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -678,7 +686,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Test a critical identity head with two bare uses or a projection head with both partial and full calls.
+  - Next: Test two uses outside free argument positions. For the identity, both must also be bare.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -1178,7 +1186,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q132: Can two bare identity requests always be made compatible by retyping the reduct?](../research/questions/Q132.md) (open)
   - Owner: unassigned
-  - Next: Try two local consumers whose input types are tied by the raw term. The closed fixed-consumer examples admit a compatible retyping.
+  - Next: Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.
 
 - [Q133: Which uses still need to agree in a critical head supplied by K?](../research/questions/Q133.md) (open)
   - Owner: unassigned
@@ -1188,6 +1196,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Identify the shared scheme variable, address and disjoint owner sets required by Pistone's test, or show where the inference fails.
 
-- [Q135: Must two bare identity uses lie outside direct arguments to free functions?](../research/questions/Q135.md) (open)
-  - Owner: master
-  - Next: Combine free-headed argument retyping with the exact bare-request filter and test a mixed local and free consumer.
+- [Q135: Must two bare identity uses lie outside direct arguments to free functions?](../research/questions/Q135.md) (resolved)
+  - Owner: unassigned
+  - Next: Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.
+
+- [Q136: Does every critical head use its operand twice outside direct arguments to free functions?](../research/questions/Q136.md) (resolved)
+  - Owner: unassigned
+  - Next: Test two occurrences outside free argument positions in a source-typable critical head.
