@@ -1,10 +1,10 @@
-import FrontierResearch.Lowering.CriticalHead
+import FrontierResearch.Lowering.FreeArgumentDemands
 import FrontierResearch.Lowering.LookupHeads
 
 /-! Apply any typable operator to any typable operand with a free variable at
 its head. Each may come from its own typing. -/
 namespace FrontierResearch.Lowering.FreeOperand
-open Problem5 Problem5.Omega SingleRedex
+open Problem5 Problem5.Omega SingleRedex CriticalDemands
 open ConversionCore ConversionNormal FiniteClients
 
 private abbrev bot := FreeHeadLowering.bottom
@@ -67,24 +67,66 @@ private theorem spine (v : Term) (free : FreeHeadLowering.freeHead 0 v = true) :
     obtain ⟨i,ws,eq⟩ := ih free
     exact ⟨i,ws ++ [u],by simp [Splice.apps,List.foldl_append,eq]⟩
 
+/-- Some uniform free context types v at ∀X.X. The size of that context is
+existential so different terms can start with different sets of free names. -/
+def AtBottom (v : Term) : Prop := ∃ n, F1.HasType [] (context n) v bot
+
+private theorem env_wf (n : Nat) : SubjectPreservation.WellFormed [] (context n) :=
+  fun _ h => (List.mem_replicate.mp h).2 ▸ F1.HasKind.all (.var rfl)
+
+private theorem grow (h : F1.HasType [] (context n) v t) (le : n ≤ n') :
+    F1.HasType [] (context n') v t := by
+  have same := SubjectPreservation.typing_rename h id (g' := context n') (by
+    intro i a look
+    have atOld := (List.getElem?_eq_some_iff.mp look).1
+    have slot : i < n := by simpa [context] using atOld
+    have val := (List.mem_replicate.mp (List.mem_of_getElem? look)).2
+    simp [context, val, Nat.lt_of_lt_of_le slot le])
+  simpa only [Subject.rename_id] using same
+
+theorem free_at_bottom (free : FreeHeadLowering.freeHead 0 v = true) (hv : F1.Typable v) :
+    AtBottom v := by
+  obtain ⟨i,ws,rfl⟩ := spine v free
+  exact ⟨_, CriticalHead.free_spine_at_bottom hv (Nat.le_refl _)⟩
+
+/-- Any term with a bottom typing can be supplied to any independently
+typable operator. The operator may expose its input through type computation. -/
+theorem apply_at_bottom (hv : AtBottom v) (hf : F1.Typable f) : F1.Typable (.app f v) := by
+  obtain ⟨n, arg⟩ := hv
+  let N := max n (freeWidth f)
+  obtain ⟨_, h⟩ := CriticalHead.common_context (n := N) hf (Nat.le_max_right ..)
+  obtain ⟨a,b,op⟩ := at_arrow h
+  have ka : F1.HasKind [] a .star := by cases F1.Boundary.typing_is_proper op; assumption
+  exact ⟨[],context N,b,trivial,env_wf N,.app op (.inst (grow arg (Nat.le_max_left ..)) ka)⟩
+
 /-- If the operand has a free head, typability of an application is
 equivalent to separate typability of both children. Shared free names
 and arbitrarily complex operator, argument spines and types are allowed. -/
 theorem app_iff (free : FreeHeadLowering.freeHead 0 v = true) :
-    F1.Typable (.app f v) ↔ F1.Typable f ∧ F1.Typable v := by
-  constructor
-  · intro h
-    exact ⟨FixedResultReduction.function_typable h, FixedResultReduction.argument_typable h⟩
-  · rintro ⟨hf,hv⟩
-    let n := max (freeWidth f) (freeWidth v)
-    obtain ⟨_, h⟩ := CriticalHead.common_context (n := n) hf (Nat.le_max_left ..)
-    obtain ⟨a,b,op⟩ := at_arrow h
-    have ka : F1.HasKind [] a .star := by cases F1.Boundary.typing_is_proper op; assumption
-    obtain ⟨i, ws, eq⟩ := spine v free
-    subst v
-    have arg := CriticalHead.free_spine_at_bottom hv (n := n) (Nat.le_max_right ..)
-    exact ⟨[],_,b,trivial,fun _ mem => (List.mem_replicate.mp mem).2 ▸ F1.HasKind.all (.var rfl),
-      .app op (.inst arg ka)⟩
+    F1.Typable (.app f v) ↔ F1.Typable f ∧ F1.Typable v :=
+  ⟨fun h => ⟨FixedResultReduction.function_typable h, FixedResultReduction.argument_typable h⟩,
+   fun ⟨hf,hv⟩ => apply_at_bottom (free_at_bottom free hv) hf⟩
+
+/-- Once-used contractions can hide a usable bottom argument arbitrarily deeply. -/
+theorem linear (steps : LinearExpansion.LinearSteps v w) (h : AtBottom w) : AtBottom v := by
+  obtain ⟨n, typed⟩ := h
+  exact ⟨n, PolymorphicExpansion.reverse_steps steps typed (env_wf n)⟩
+
+/-- A duplicating head can also hide a bottom argument. All but one use must
+be direct arguments to free heads. The operand may be open or erased. -/
+theorem expand (bound : FreeArgumentDemands.count 0 b ≤ 1) (hu : F1.Typable u)
+    (red : AtBottom (Splice.apps (Subject.inst b u) vs)) :
+    AtBottom (Splice.apps (.app (.lam b) u) vs) := by
+  obtain ⟨n, typed⟩ := red
+  let N := max n (freeWidth u)
+  obtain ⟨_, arg⟩ := CriticalHead.common_context (n := N) hu (Nat.le_max_right ..)
+  exact ⟨N, FreeArgumentDemands.restore trivial bound arg (grow typed (Nat.le_max_left ..))⟩
+
+/-- Reaching a lambda rules out a bottom typing. -/
+theorem no_lambda (h : AtBottom v) (steps : Subject.Steps v (.lam b)) : False := by
+  obtain ⟨n, typed⟩ := h
+  exact FreeHeadLowering.lambda_not_bottom (F1.Embedding.hasType_embed
+    (SubjectPreservation.typing_steps typed (env_wf n) steps))
 
 /-- The operator may be followed by any finite number of typable free-headed
 arguments. The number of original lambdas plays no role. -/
@@ -98,10 +140,30 @@ theorem spine_iff {vs : List Term} (free : ∀ v ∈ vs, FreeHeadLowering.freeHe
     simp only [List.mem_cons, forall_eq_or_imp]
     exact and_assoc
 
+/-- A critical application rejects every operand that can take bottom. -/
+theorem critical_no_bottom (bad : CriticalHead.Critical (.app f v)) : ¬ AtBottom v :=
+  fun h => bad.fails (apply_at_bottom h (bad.smaller _ .function))
+
 /-- The last operand of a critical application cannot be free-headed. -/
 theorem critical (bad : CriticalHead.Critical (.app f v)) : FreeHeadLowering.freeHead 0 v = false := by
   cases eq : FreeHeadLowering.freeHead 0 v with
   | false => rfl
   | true => exact (bad.fails ((app_iff eq).mpr ⟨bad.smaller _ .function, bad.smaller _ .argument⟩)).elim
+
+/-- The same exclusion holds for constructor-minimal counterexamples to collapse. -/
+theorem minimal (bad : SmallestWitness.MinimalBad (.app f v)) : FreeHeadLowering.freeHead 0 v = false := by
+  cases eq : FreeHeadLowering.freeHead 0 v with
+  | false => rfl
+  | true =>
+    have smaller {m : Term} (src : Omega.Typable m)
+        (lt : LinearNormal.constructors m < LinearNormal.constructors (.app f v)) : F1.Typable m := by
+      apply Classical.byContradiction
+      intro no
+      exact (Nat.not_le_of_gt lt) (bad.2 m ⟨src, no⟩)
+    have funOk := smaller (SmallestWitness.omega_child_typable bad.1.1 (.left .here))
+      (by simp only [LinearNormal.constructors]; omega)
+    have argOk := smaller (SmallestWitness.omega_child_typable bad.1.1 (.right .here))
+      (by simp only [LinearNormal.constructors]; omega)
+    exact (bad.1.2 ((app_iff eq).mpr ⟨funOk,argOk⟩)).elim
 
 end FrontierResearch.Lowering.FreeOperand
