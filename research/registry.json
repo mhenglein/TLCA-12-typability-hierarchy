@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Treat a unary constructor input under a binder in Q102, then recover a supplier shared by actual callers.",
+      "next_step": "Test a common change of declaration at the supplier and every actual use when the closed constructor observations cannot be represented compositionally.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -96,7 +96,10 @@
         "research/claims/C117.md",
         "reviews/2026-12-11-binary-scoped-client.lean",
         "research/claims/C121.md",
-        "research/claims/C122.md"
+        "research/claims/C122.md",
+        "research/claims/C123.md",
+        "research/claims/C124.md",
+        "reviews/2026-12-11-two-unary-inputs.lean"
       ],
       "reviews": []
     },
@@ -4409,7 +4412,8 @@
       ],
       "reviews": [
         "reviews/2026-12-11-canonical-presentation.md",
-        "reviews/2026-12-11-canonical-cuts.lean"
+        "reviews/2026-12-11-canonical-cuts.lean",
+        "reviews/2026-12-11-unrestricted-binary-client.lean"
       ]
     },
     {
@@ -4430,7 +4434,9 @@
       ],
       "reviews": [
         "reviews/2026-12-11-canonical-presentation.md",
-        "reviews/2026-12-11-binary-scoped-client.lean"
+        "reviews/2026-12-11-binary-scoped-client.lean",
+        "reviews/2026-12-11-unrestricted-binary-client.lean",
+        "reviews/2026-12-11-two-unary-inputs.lean"
       ]
     },
     {
@@ -4439,7 +4445,7 @@
       "status": "established",
       "path": "research/claims/C122.md",
       "owner": "",
-      "next_step": "Check a binder-aware form with both an ambient higher-kind operation and a local unary call.",
+      "next_step": "Use the binder construction in C123 and the neutral-head obstruction in C124 when testing a whole-term retyping.",
       "depends_on": [
         "C120"
       ],
@@ -4447,25 +4453,86 @@
         "formal/FrontierResearch/Lowering/UnaryBinderBoundary.lean"
       ],
       "reviews": [
-        "reviews/2026-12-11-canonical-presentation.md"
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-two-unary-inputs.lean"
       ]
     },
     {
       "id": "Q102",
       "title": "Can a first-order presentation follow a unary constructor call under a binder?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q102.md",
       "owner": "",
-      "next_step": "Identify a larger class of order-two sources admitting one binder-aware expression.",
+      "next_step": "Use C123 for the explicit binder fragment and Q004 for the open whole-term question.",
       "depends_on": [
         "C120",
         "C122"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/UnaryBinderBoundary.lean"
+        "formal/FrontierResearch/Lowering/UnaryBinderBoundary.lean",
+        "research/claims/C123.md",
+        "research/claims/C124.md"
       ],
       "reviews": [
-        "reviews/2026-12-11-canonical-presentation.md"
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-neutral-projection.lean"
+      ]
+    },
+    {
+      "id": "C123",
+      "title": "One first-order body recovers finite nested unary calls under a proper binder",
+      "status": "established",
+      "path": "research/claims/C123.md",
+      "owner": "",
+      "next_step": "Apply the construction where the bound unary input is always queried on proper expressions.",
+      "depends_on": [
+        "C122"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BinderAwareInputs.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-neutral-projection.lean"
+      ]
+    },
+    {
+      "id": "C124",
+      "title": "Two different bare outputs force a proper-input function to be a projection and exclude a neutral unary family",
+      "status": "established",
+      "path": "research/claims/C124.md",
+      "owner": "",
+      "next_step": "Use this boundary to test translations that can change the supplier and its clients together.",
+      "depends_on": [
+        "C120",
+        "C122"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NeutralUnaryBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-neutral-projection.lean"
+      ]
+    },
+    {
+      "id": "Q103",
+      "title": "Can fixed proper-input operations recover a high variable applied to two unary inputs?",
+      "status": "resolved",
+      "path": "research/questions/Q103.md",
+      "owner": "",
+      "next_step": "Use C124 to exclude the fixed proper-input strategy; Q004 permits a new declaration for the whole term.",
+      "depends_on": [
+        "C120",
+        "C122"
+      ],
+      "evidence": [
+        "research/claims/C124.md",
+        "formal/FrontierResearch/Lowering/NeutralUnaryBoundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-presentation.md",
+        "reviews/2026-12-11-neutral-projection.lean"
       ]
     }
   ]

@@ -506,7 +506,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C122: A unary constructor call below a universal escapes the fixed-name query grammar](../research/claims/C122.md) (established)
   - Owner: unassigned
-  - Next: Check a binder-aware form with both an ambient higher-kind operation and a local unary call.
+  - Next: Use the binder construction in C123 and the neutral-head obstruction in C124 when testing a whole-term retyping.
+
+- [C123: One first-order body recovers finite nested unary calls under a proper binder](../research/claims/C123.md) (established)
+  - Owner: unassigned
+  - Next: Apply the construction where the bound unary input is always queried on proper expressions.
+
+- [C124: Two different bare outputs force a proper-input function to be a projection and exclude a neutral unary family](../research/claims/C124.md) (established)
+  - Owner: unassigned
+  - Next: Use this boundary to test translations that can change the supplier and its clients together.
 
 ## Experiments
 
@@ -526,7 +534,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Treat a unary constructor input under a binder in Q102, then recover a supplier shared by actual callers.
+  - Next: Test a common change of declaration at the supplier and every actual use when the closed constructor observations cannot be represented compositionally.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -916,6 +924,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the general presentation in C120. Test constructor-valued inputs in Q102.
 
-- [Q102: Can a first-order presentation follow a unary constructor call under a binder?](../research/questions/Q102.md) (open)
+- [Q102: Can a first-order presentation follow a unary constructor call under a binder?](../research/questions/Q102.md) (resolved)
   - Owner: unassigned
-  - Next: Identify a larger class of order-two sources admitting one binder-aware expression.
+  - Next: Use C123 for the explicit binder fragment and Q004 for the open whole-term question.
+
+- [Q103: Can fixed proper-input operations recover a high variable applied to two unary inputs?](../research/questions/Q103.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C124 to exclude the fixed proper-input strategy; Q004 permits a new declaration for the whole term.

@@ -10,8 +10,8 @@ the identity unary constructor and `D` duplicates its proper argument.  The
 source is typed by the first binary projection.  It is then passed to the
 public lowering theorem before either caller is selected.
 
-The two callers use the same source declaration at distinct closed unary
-constructors.  `H₁ F = ∀X.F X → F X` gives the ends
+The two callers instantiate the same source declaration at different closed
+observers of unary constructors.  `H₁ F = ∀X.F X → F X` gives the ends
 `U` and `∀X.(X → X) → (X → X)`.  `H₂ F = F U` gives `U` and `U → U`.
 All four ends are closed, proper, and inhabited.  The two requests are
 separated by their literal arrow result, so neither direction can be inferred

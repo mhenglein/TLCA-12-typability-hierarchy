@@ -10145,6 +10145,171 @@
       "name": "FrontierResearch.Lowering.UnaryBinderBoundary.no_source_template",
       "module": "FrontierResearch.Lowering.UnaryBinderBoundary",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.arityKind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.unaryKind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.Query",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.Query.eval",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.Query.eval_subst",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.Query.kind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.Query.firstKind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.call",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.template",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.specialize",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.template_kind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.specialize_kind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.specialize_eq",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.highD",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.highD_kind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.highQuery",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.repeatedQuery",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.high_family_kind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.BinderAwareInputs.repeated_family_kind",
+      "module": "FrontierResearch.Lowering.BinderAwareInputs",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.target",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.observer",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.observer_kind",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.target_kind",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.direct",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.key",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.target_code",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.coordinate",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.projection_of_two_names",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.Family",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.Family.run",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.Family.proper",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.no_family",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NeutralUnaryBoundary.individual",
+      "module": "FrontierResearch.Lowering.NeutralUnaryBoundary",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
