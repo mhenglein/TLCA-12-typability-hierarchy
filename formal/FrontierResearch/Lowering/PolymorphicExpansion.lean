@@ -54,7 +54,7 @@ private theorem other_lookup (i k : Nat) (g : List Ty) (a b : Ty) (ne : i ≠ k)
 
 /-- Pull a typing back through a term renaming. Only actual occurrences
 must preserve their declarations. -/
-private theorem unrename (ht : F1.HasType d g raw t) :
+theorem unrename (ht : F1.HasType d g raw t) :
     ∀ (m : Term) (r : Nat → Nat) (out : List Ty), raw = rename r m →
     (∀ i, 0 < occurrences i m → ∀ {a}, g[r i]? = some a → out[i]? = some a) →
     F1.HasType d out m t := by
