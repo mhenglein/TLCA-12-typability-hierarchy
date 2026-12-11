@@ -148,14 +148,8 @@ theorem uniform (trace : Trace D [] m a) (ad : Admits basis [] trace)
   obtain ⟨b,rep,typed⟩ := replay trace ad .nil
   let p := OpenObservations.quantify basis.target b
   have prod : F1.HasType [] [] m p := QuantifiedClients.close_supplier context typed
-  have kp := F1.Embedding.hasKind_embed (F1.Boundary.typing_is_proper prod)
-  have start : HasType [] [p] (.var 0) p := .var rfl kp
-  have opened : HasType basis.target [p] (.var 0) b := QuantifiedClients.open_at kp start
-  have restored := PointwiseSource.substitute_types opened valid
-  have atSource : HasType D [p] (.var 0) a := by
-    apply HasType.conv (b := a) _ rep.compare (LocalKinding.proper trace.typing)
-    simpa only [List.length_nil, List.map_cons, List.map_nil, Shared.closed_omega_sub kp] using restored
-  have back := OpenObservations.close_over kp atSource
+  have back := UniformClients.recover context typed valid (LocalKinding.proper trace.typing)
+    (by simpa only [List.length_nil] using rep.compare)
   exact ⟨p,prod,back,(ApplicationDependency.of_lookup prod back).2⟩
 
 end FrontierResearch.Lowering.SlotTrace
