@@ -14,6 +14,9 @@ def reindex (r : Nat → Nat) : Operation → Operation
   | .all k b => .all k (reindex r b)
   | .abs k b => .abs k (reindex r b)
 
+theorem reindex_id (op : Operation) : reindex id op = op := by
+  induction op <;> simp_all [reindex]
+
 theorem reindex_arity (r : Nat → Nat) (op : Operation) : (reindex r op).arity = op.arity := by
   induction op <;> simp_all [reindex,Operation.arity]
 
@@ -79,7 +82,7 @@ theorem natural (flag : Bool) (hk : HasKind (locals ++ d) t k)
     intro no
     by_cases near : i < locals.length
     · simp only [Ty.subst,underLocal s i locals.length near,extractAt,Bool.false_eq_true,
-        false_and,if_false,near,dif_pos]
+        false_and,if_false,near]
       rfl
     · obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_gt near)
       have lk : d[j]? = some k := by cases hk with | var h => simpa [List.getElem?_append] using h

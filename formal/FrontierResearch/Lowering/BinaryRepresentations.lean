@@ -11,6 +11,12 @@ def body (v : Fin 14 → Ty) : Ty :=
   BinaryProbes.source (v 0,v 1) (v 2,v 3) (v 4,v 5) (v 6,v 7)
     (v 8,v 9) (v 10,v 11) (v 12) (v 13)
 
+theorem arguments_kind {v : Fin 14 → Ty} (h : HasKind ctx (body v) .star) :
+    ∀ i, HasKind ctx (v i) .star := by
+  obtain ⟨a,b,c,d,e,f,g,j,k,l,m,n,x,z⟩ := BinaryProbes.kinds h
+  intro ⟨i,bound⟩
+  repeat (rcases i with _ | i <;> first | assumption | omega | skip)
+
 /-- De Bruijn slot zero is the argument applied last. -/
 def inputs (v : Fin 14 → α) (first last : Fin 14) (slot : Fin 2) : α :=
   if slot.val = 0 then v last else v first

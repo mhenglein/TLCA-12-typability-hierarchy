@@ -4364,6 +4364,27 @@
         "formal/FrontierResearch/Lowering/ProperCut.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C119",
+      "title": "Canonical cuts preserve ordered holes and proper substitutions",
+      "status": "established",
+      "path": "research/claims/C119.md",
+      "owner": "",
+      "next_step": "Apply the size bound and substitution theorem recursively to compile complete types.",
+      "depends_on": [
+        "C115",
+        "C118"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CanonicalCuts.lean",
+        "formal/FrontierResearch/Lowering/CanonicalCutSubstitution.lean",
+        "formal/FrontierResearch/Lowering/ProperInputs.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-canonical-cuts.lean",
+        "reviews/2026-12-11-canonical-presentation.md"
+      ]
     }
   ]
 }

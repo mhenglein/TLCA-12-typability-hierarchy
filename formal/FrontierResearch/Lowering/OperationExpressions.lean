@@ -60,6 +60,18 @@ def Code.lower (c : Code n k) (keys : List Key) (mem : c.names ⊆ keys) : Expr 
   | .ap f a => .ap (f.lower keys (fun _ h => mem (List.mem_append_left _ h)))
     (a.lower keys (fun _ h => mem (List.mem_append_right _ h)))
 
+/-- Substitution keeps every operation used by the open expression. -/
+theorem Code.names_subset_bind (c : Code n k) (v : Fin n → Code m 0) :
+    c.names ⊆ (c.bind v).names := by
+  induction c with
+  | arg i => exact List.nil_subset _
+  | name op j => exact fun _ h => h
+  | ap f a hf ha =>
+    intro key mem
+    rcases List.mem_append.mp mem with left | right
+    · exact List.mem_append_left _ (hf left)
+    · exact List.mem_append_right _ (ha right)
+
 theorem Code.names_bind (c : Code n k) (v : Fin n → Code m 0) (hc : c.names ⊆ keys)
     (hv : ∀ i, (v i).names ⊆ keys) : (c.bind v).names ⊆ keys := by
   induction c with

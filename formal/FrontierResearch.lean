@@ -1,3 +1,6 @@
+import FrontierResearch.Lowering.FiniteProperPresentation
+import FrontierResearch.Lowering.BinaryLowering
+import FrontierResearch.Lowering.UnaryBinderBoundary
 import FrontierResearch.Lowering.BinaryNormalRows
 import FrontierResearch.Lowering.QuantifiedBinaryFrame
 import FrontierResearch.Lowering.ProperCut

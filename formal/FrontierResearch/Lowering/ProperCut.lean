@@ -92,11 +92,10 @@ private theorem tail (ks : List Kind) (i : Nat) : ScopeProbe.strip ks (ks.length
   | nil => simp [ScopeProbe.strip]
   | cons k ks ih => simpa [Nat.succ_add,ScopeProbe.strip] using ih
 
-/-- The check recovers a well-kinded term in the original outer context.
-Putting it back at its old depth gives exactly the original raw syntax. -/
-theorem extract (kt : HasKind (ks ++ ctx) t k) (ok : movable ks.length t = true) :
-    ∃ b, HasKind ctx b k ∧ b.rename (ks.length + ·) = t := by
-  refine ⟨t.subst (ScopeProbe.strip ks),LocalKinding.kind_subst kt (ScopeProbe.strip_valid ks),?_⟩
+/-- Closing the intervening variables and shifting the result back is an
+exact syntactic inverse on every movable subtree. -/
+theorem reinsert {ks : List Kind} (ok : movable ks.length t = true) :
+    (t.subst (ScopeProbe.strip ks)).rename (ks.length + ·) = t := by
   rw [tyRS]
   apply Eq.trans _ (tyIdentity t)
   apply agree t _ ok
@@ -105,6 +104,12 @@ theorem extract (kt : HasKind (ks ++ ctx) t k) (ok : movable ks.length t = true)
   obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le le
   rw [tail]
   rfl
+
+/-- The check recovers a well-kinded term in the original outer context.
+Putting it back at its old depth gives exactly the original raw syntax. -/
+theorem extract (kt : HasKind (ks ++ ctx) t k) (ok : movable ks.length t = true) :
+    ∃ b, HasKind ctx b k ∧ b.rename (ks.length + ·) = t :=
+  ⟨_,LocalKinding.kind_subst kt (ScopeProbe.strip_valid ks),reinsert ok⟩
 
 theorem movable_iff (kt : HasKind (ks ++ ctx) t k) :
     movable ks.length t = true ↔ ∃ b, HasKind ctx b k ∧ b.rename (ks.length + ·) = t := by
