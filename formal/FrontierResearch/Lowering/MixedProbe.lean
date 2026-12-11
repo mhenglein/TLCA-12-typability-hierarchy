@@ -90,10 +90,15 @@ private theorem eta_interpret (d i : Nat) :
       rw [lift_apply]
       exact convRename (ih i) _
 
+/-- Substituting the probe preserves the source kind below every local binder. -/
+theorem probe_kind (pre : List Kind) (ka : HasKind (pre ++ Rigid.high :: tail) a k) :
+    HasKind (pre ++ Rigid.unary :: .star :: tail) (a.subst (lifted pre.length probe)) k :=
+  LocalKinding.kind_subst ka (lift_valid (probe_valid tail) pre)
+
 /-- Decode a kinded source by normalizing after the fresh probe. The local
 prefix may bind its own types and constructors above the shared H. -/
 def candidate (pre : List Kind) (ka : HasKind (pre ++ Rigid.high :: tail) a k) : Ty :=
-  v.unmark pre.length (ConversionKeys.key (LocalKinding.kind_subst ka (lift_valid (probe_valid tail) pre))).val
+  v.unmark pre.length (ConversionKeys.key (probe_kind pre ka)).val
 
 private theorem decode_normal (pre : List Kind)
     (kb : F1.HasKind (pre ++ Rigid.unary :: v.rest) b k)

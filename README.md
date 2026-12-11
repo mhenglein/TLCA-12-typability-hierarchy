@@ -1,6 +1,6 @@
 # TLCA 12 · The Fω typability hierarchy
 
-**TLCA #12 remains open.** For one higher-order H, Lean checks a supplier that uses any finite list of closed monomorphic inputs and every constant input λZ.X. It chooses one F₁ declaration before X or any caller is known. Calls through a shared variable can now pass through types with no F₁ representative. The checked examples retain the original raw program. [Finite interface](research/claims/C133.md) · [Two-call program](research/claims/C134.md) · [Shared lookups](research/claims/C135.md)
+**TLCA #12 remains open.** For one higher-order H, the new Lean check allows any finite list of closed monomorphic inputs and every constant input λZ.X. When the supplier’s derivation passes, one F₁ declaration works before X or any caller is known. Calls through a shared variable can now pass through types with no F₁ representative. The checked examples retain the original raw program. [Finite interface](research/claims/C133.md) · [Two-call program](research/claims/C134.md) · [Shared lookups](research/claims/C135.md)
 
 A computed call can also lower when single-use reductions expose a shared variable. A proof at one fresh type covers some duplicating computations. Extending that guarantee to every erasing wrapper would settle the full conjecture. [Computed calls](research/claims/C136.md) · [Exact boundary](research/claims/C137.md) · [Two calls on f x](research/claims/C138.md)
 

@@ -11695,6 +11695,11 @@
       "name": "FrontierResearch.Lowering.FiniteMixedTrace.prepared_call",
       "module": "FrontierResearch.Lowering.FiniteMixedTrace",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.MixedProbe.probe_kind",
+      "module": "FrontierResearch.Lowering.MixedProbe",
+      "allowed_axioms": ["propext"]
     }
   ]
 }

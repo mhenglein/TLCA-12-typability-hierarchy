@@ -2341,3 +2341,4 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FiniteMixedClients.separate_constant_collides
 #print axioms FrontierResearch.Lowering.FiniteMixedTrace.same_row_iff
 #print axioms FrontierResearch.Lowering.FiniteMixedTrace.prepared_call
+#print axioms FrontierResearch.Lowering.MixedProbe.probe_kind

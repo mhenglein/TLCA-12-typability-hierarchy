@@ -74,7 +74,7 @@ private abbrev lifted := FiniteClients.liftSubN
 /-- Decode a kinded source by normalizing after the fresh probe. The local
 prefix may bind its own types and constructors above the shared H. -/
 def candidate (pre : List Kind) (ka : HasKind (pre ++ Rigid.high :: tail) a k) : Ty :=
-  MixedProbe.candidate (specification tail) pre ka
+  unmark pre.length (ConversionKeys.key (MixedProbe.probe_kind pre ka)).val
 
 /-- At proper kind, decoding recovers the original interface up to beta. -/
 theorem recovers (pre : List Kind)
