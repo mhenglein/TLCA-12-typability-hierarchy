@@ -1,0 +1,1 @@
+{"status": "PASS", "summary": "Commutation and exact beta recovery on every tested substitution", "exhaustive_bodies": 2335, "max_exhaustive_nodes": 5, "extra_bodies": 5, "argument_pairs": 25, "substitutions": 58500}

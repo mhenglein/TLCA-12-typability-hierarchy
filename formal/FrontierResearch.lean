@@ -1,3 +1,8 @@
+import FrontierResearch.Lowering.BinaryNormalRows
+import FrontierResearch.Lowering.QuantifiedBinaryFrame
+import FrontierResearch.Lowering.ProperCut
+import FrontierResearch.Lowering.ScopedShells
+import FrontierResearch.Lowering.BinaryCross
 import FrontierResearch.Lowering.RepeatedPackedObservation
 import FrontierResearch.Lowering.PackedObservation
 import FrontierResearch.Lowering.PackedCallers
