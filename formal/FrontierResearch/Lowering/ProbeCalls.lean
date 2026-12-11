@@ -129,4 +129,20 @@ theorem family {cs : List Call} (enough : 1 ≤ n) (ok : ∀ c ∈ cs, Valid c) 
   obtain ⟨p,prod,use⟩ := (ProbeSharing.common_iff enough).mpr ⟨r,all⟩
   exact ⟨p,prod,play p (F1.Boundary.typing_is_proper prod) use⟩
 
+/-- In a common uniform environment we can also supply the very same p
+by N at each call, preserving the original lambda and result. -/
+theorem programs {cs : List Call} (enough : 1 ≤ n) (ok : ∀ c ∈ cs, Valid c)
+    (same : ∀ c ∈ cs, c.env = context n) :
+    ∃ p, F1.HasType [] (context n) subject p ∧ ∀ c ∈ cs,
+      Replays p c ∧ F1.HasType c.kinds c.env subject p ∧
+      F1.HasType c.kinds c.env
+        (.app (.lam (.app (.var 0) (Subject.rename Nat.succ (.lam c.body)))) subject) c.result := by
+  obtain ⟨p,prod,each⟩ := family enough ok
+  refine ⟨p,prod,?_⟩
+  intro c mem
+  have arg : F1.HasType c.kinds c.env subject p := by
+    rw [same c mem]
+    exact CriticalHead.empty_to_kinds prod
+  exact ⟨each c mem,arg,.app (.lam (F1.Boundary.typing_is_proper arg) (each c mem)) arg⟩
+
 end FrontierResearch.Lowering.ProbeCalls

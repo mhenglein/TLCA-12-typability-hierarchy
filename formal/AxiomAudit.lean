@@ -2852,3 +2852,8 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeCalls.Valid
 #print axioms FrontierResearch.Lowering.ProbeCalls.Replays
 #print axioms FrontierResearch.Lowering.ProbeCalls.family
+#print axioms FrontierResearch.Lowering.ProbeCalls.programs
+#print axioms FrontierResearch.Lowering.ProbeNested.Calls
+#print axioms FrontierResearch.Lowering.ProbeNested.restore
+#print axioms FrontierResearch.Lowering.ProbeNested.typable_iff
+#print axioms FrontierResearch.Lowering.ProbeNested.not_critical

@@ -2,7 +2,11 @@
 
 **TLCA #12 remains open.** Any failure has a call `((λx.b) u) v₁ … vₖ` in which every proper part and every reduct already has an F₁ typing. One operand u must have two closed F₁ types which no single declaration of u can supply together. To give the original call an F₁ typing, it suffices to find **one** typing of the reduct in which all copies can share a declaration. An incompatible pair in one typing can disappear in another typing of the same term. [Critical heads](research/claims/C143.md) · [Exact criterion and two-type conflict](research/claims/C144.md) · [Two typings of one program](research/claims/C146.md)
 
-**For the term N, sharing in Fω and F₁ now agrees on every finite list of closed F₁ requests.** A declaration can serve all of them exactly when they have the same internal list of kinds. If that fails, the first request already conflicts with a later one. This is stronger than the result for arbitrary operands, where one type can summarize several uses. [Exact criterion](research/claims/C181.md) · [Conflict and restoration](research/claims/C182.md) · [Test with an order-two constructor](reviews/2026-12-11-probe-sharing.lean)
+The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
+
+**Nested calls on N cannot be critical in the following case.** If each use of x in (λx.b) N takes a literal lambda or passes x directly to a free head, the original has an F₁ typing exactly when its head reduct does. Even (λx.x (λy.x I)) N I can be restored from a typing with two incompatible requests. This rules out critical calls of this form, including trailing arguments. [Proof](research/claims/C186.md) · [Nested example](reviews/2026-12-11-probe-nested.lean) · [Mixed case](research/questions/Q162.md)
+
+**For the term N, sharing in Fω and F₁ now agrees on every finite list of closed F₁ requests.** A declaration can serve all of them exactly when every request has the shape below with one common internal list of kinds. If each is a type of N but sharing fails, the first request already conflicts with a later one. This is stronger than the result for arbitrary operands, where one type can summarize several uses. [Exact criterion](research/claims/C181.md) · [Conflict and restoration](research/claims/C182.md) · [Test with an order-two constructor](reviews/2026-12-11-probe-sharing.lean)
 
 **Calling N can remove a conflict.** Two bare requests P and Q fail to share even in Fω. Their two calls on the identity nevertheless share one F₁ declaration and keep both results. The construction works on any finite family of independently typed calls on literal lambdas. [Extending the input](research/claims/C184.md) · [Finite calls and example](research/claims/C185.md)
 
@@ -97,7 +101,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#161 · Nested calls on lambdas](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/161) | Can one declaration also replay calls inside the other argument lambdas? [Question](research/questions/Q161.md) |
+| [#162 · One bare use of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | Does one bare use fix an incompatible list when another use is applied to a lambda? [Starting case](research/questions/Q162.md) |
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |
 | [#134 · Forced constraint paths](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/134) | Does a conflict that survives every retyping force incompatible constraints at the same address? [Source and test](research/questions/Q134.md) |
 | [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C155.md) |

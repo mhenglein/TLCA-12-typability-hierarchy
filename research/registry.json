@@ -6607,7 +6607,7 @@
       "status": "resolved",
       "path": "research/questions/Q152.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C181"
       ],
@@ -6625,7 +6625,7 @@
       "status": "established",
       "path": "research/claims/C177.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C144",
         "C175",
@@ -6645,7 +6645,7 @@
       "status": "resolved",
       "path": "research/questions/Q153.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C177"
       ],
@@ -6663,7 +6663,7 @@
       "status": "resolved",
       "path": "research/questions/Q154.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C178"
       ],
@@ -6681,7 +6681,7 @@
       "status": "established",
       "path": "research/claims/C178.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C175",
         "C176"
@@ -6701,7 +6701,7 @@
       "status": "resolved",
       "path": "research/questions/Q155.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C179"
       ],
@@ -6719,7 +6719,7 @@
       "status": "resolved",
       "path": "research/questions/Q156.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C180"
       ],
@@ -6737,7 +6737,7 @@
       "status": "established",
       "path": "research/claims/C179.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C175",
         "C178"
@@ -6757,7 +6757,7 @@
       "status": "established",
       "path": "research/claims/C180.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C179"
       ],
@@ -6776,7 +6776,7 @@
       "status": "established",
       "path": "research/claims/C181.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C144",
         "C178",
@@ -6798,7 +6798,7 @@
       "status": "established",
       "path": "research/claims/C182.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C144",
         "C181"
@@ -6818,7 +6818,7 @@
       "status": "resolved",
       "path": "research/questions/Q157.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C182"
       ],
@@ -6837,7 +6837,7 @@
       "status": "resolved",
       "path": "research/questions/Q158.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C183"
       ],
@@ -6855,7 +6855,7 @@
       "status": "established",
       "path": "research/claims/C183.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C181"
       ],
@@ -6874,7 +6874,7 @@
       "status": "resolved",
       "path": "research/questions/Q159.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C184"
       ],
@@ -6892,7 +6892,7 @@
       "status": "resolved",
       "path": "research/questions/Q160.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C185"
       ],
@@ -6910,7 +6910,7 @@
       "status": "established",
       "path": "research/claims/C184.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C180"
       ],
@@ -6930,7 +6930,7 @@
       "status": "established",
       "path": "research/claims/C185.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
         "C178",
         "C181",
@@ -6947,17 +6947,56 @@
     {
       "id": "Q161",
       "title": "Can nested uses of the shared variable all be restored when each takes a literal lambda?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q161.md",
       "owner": "",
-      "next_step": "Handle the dependencies of nested arguments in Q161.",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
       "depends_on": [
+        "C186"
+      ],
+      "evidence": [
+        "research/claims/C186.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-nested.md",
+        "reviews/2026-12-11-probe-nested.lean"
+      ]
+    },
+    {
+      "id": "C186",
+      "title": "Nested calls on lambda arguments cannot give a critical counterexample with N",
+      "status": "established",
+      "path": "research/claims/C186.md",
+      "owner": "",
+      "next_step": "Test a bare request alongside a call on a lambda in Q162.",
+      "depends_on": [
+        "C144",
+        "C158",
+        "C181",
         "C184",
         "C185"
       ],
       "evidence": [
-        "research/claims/C184.md",
-        "research/claims/C185.md"
+        "formal/FrontierResearch/Lowering/ProbeNested.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-probe-nested.md",
+        "reviews/2026-12-11-probe-nested.lean"
+      ]
+    },
+    {
+      "id": "Q162",
+      "title": "Can a single bare use of N and one call on a lambda force incompatible prefixes?",
+      "status": "open",
+      "path": "research/questions/Q162.md",
+      "owner": "",
+      "next_step": "Test whether the empty list permits an input that applies its own parameter to itself.",
+      "depends_on": [
+        "C176",
+        "C186"
+      ],
+      "evidence": [
+        "research/claims/C186.md"
       ],
       "reviews": []
     }

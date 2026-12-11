@@ -14250,6 +14250,31 @@
       "name": "FrontierResearch.Lowering.ProbeCalls.family",
       "module": "FrontierResearch.Lowering.ProbeCalls",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeCalls.programs",
+      "module": "FrontierResearch.Lowering.ProbeCalls",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeNested.Calls",
+      "module": "FrontierResearch.Lowering.ProbeNested",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeNested.restore",
+      "module": "FrontierResearch.Lowering.ProbeNested",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeNested.typable_iff",
+      "module": "FrontierResearch.Lowering.ProbeNested",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeNested.not_critical",
+      "module": "FrontierResearch.Lowering.ProbeNested",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

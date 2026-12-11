@@ -64,11 +64,15 @@ private theorem three : Valid third := by
 
 theorem shared : ∃ p, F1.HasType [] [bottom] subject p ∧ Replays p first ∧
     Replays p second ∧ Replays p third := by
-  obtain ⟨p,prod,each⟩ := family (cs := [first,second,third,second]) (n := 1) (by decide) (by
+  obtain ⟨p,prod,each⟩ := programs (cs := [first,second,third,second]) (n := 1) (by decide) (by
     intro c mem
     simp at mem
     rcases mem with rfl | rfl | rfl | rfl <;> first | exact one | exact two | exact three)
-  exact ⟨p,prod,each first (by simp),each second (by simp),each third (by simp)⟩
+    (by
+      intro c mem
+      simp at mem
+      rcases mem with rfl | rfl | rfl | rfl <;> rfl)
+  exact ⟨p,prod,(each first (by simp)).1,(each second (by simp)).1,(each third (by simp)).1⟩
 
 -- (λx.λh.h (x I) (x I)) N with the continuation's two input types fixed.
 private abbrev use := Term.app (.var 1) Term.identity

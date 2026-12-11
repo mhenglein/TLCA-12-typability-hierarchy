@@ -22,6 +22,7 @@ import FrontierResearch.Lowering.ProbeFamilies
 import FrontierResearch.Lowering.ProbePrograms
 import FrontierResearch.Lowering.ProbePadding
 import FrontierResearch.Lowering.ProbeCalls
+import FrontierResearch.Lowering.ProbeNested
 import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders
