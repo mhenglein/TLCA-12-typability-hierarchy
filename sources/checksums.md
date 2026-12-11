@@ -22,3 +22,4 @@ We inspected these files in temporary directories on 8–11 December 2026. Each 
 | GW94 | [Geuvers and Werner, LICS 1994](https://www.cs.ru.nl/~herman/PUBS/LICS94_FixCR.pdf) | 277629 | `38943722cccf51788bc946fcb087f2fae052a65a396936f8f474443fb4d0832b` | PDF p. 5, footnote 3, and PDF p. 10, two distinct 1993 references. |
 
 Girard's appendix was read in the indexed publisher copy. The page locators were checked there. The hashes above cover the files retrieved directly. [Source index](README.md)
+| AK12 | [Journal copy](https://lmcs.episciences.org/847/pdf) | 492714 | `b4ba7ac7acb91c3552523d8151b1b2b7377a091c1c8d8a771403b2b0536150c8` | §4.1, Figure 3, p. 17, the two σ-equations and their variable conditions. |

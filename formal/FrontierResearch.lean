@@ -1,3 +1,6 @@
+import FrontierResearch.Lowering.OpenHeadSource
+import FrontierResearch.Lowering.LeadingBinders
+import FrontierResearch.Lowering.FreeOperand
 import FrontierResearch.Lowering.FreeArgumentDemands
 import FrontierResearch.Lowering.BareIdentity
 import FrontierResearch.Lowering.CallCompatibleIdentity

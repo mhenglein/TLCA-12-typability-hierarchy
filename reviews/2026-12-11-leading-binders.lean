@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.LeadingBinders
+import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.HeadNormalization
 
 namespace LeadingBindersReview
@@ -55,6 +55,17 @@ theorem applied_boundary : F1.Typable function ∧ F1.Typable Term.selfApp ∧
   rintro ⟨k,g,t,first,wf,h⟩
   exact HeadNormalization.loop_not_typable ⟨k,g,t,first,wf,SubjectPreservation.typing_step h wf
     (.left (.beta Term.selfApp Term.identity))⟩
+
+-- Source generation and the size drop are exercised on the very same
+-- inhabited open program as F₁ reconstruction, including its free operand.
+example : Omega.Typable (opened 2 two (.var 0)) :=
+  OpenHeadSource.open_head_source 2 two (.var 0) (F1.Embedding.typable_embed open_operand)
+
+example : LinearNormal.constructors (opened 2 two (.var 0)) + 2 =
+    LinearNormal.constructors (.app (.lam (bind 2 two)) (.var 0)) := by decide
+
+example {b u : Term} : ¬ SmallestWitness.MinimalBad (.app (.lam (.lam b)) u) :=
+  OpenHeadSource.no_minimal 1 b u (by decide)
 
 #print axioms closed_two
 #print axioms open_operand

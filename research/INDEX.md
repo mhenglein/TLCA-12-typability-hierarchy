@@ -656,6 +656,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.
 
+- [C160: Opening the leading parameters preserves raw first-order typability](../research/claims/C160.md) (established)
+  - Owner: unassigned
+  - Next: Test two receivers left in place by the body of an actual application.
+
+- [C161: Any typable operator accepts an independently typable free-headed operand](../research/claims/C161.md) (established)
+  - Owner: unassigned
+  - Next: Apply the final-operand exclusion before testing a proposed critical application.
+
+- [C162: Some computed operands can be supplied to every typable operator](../research/claims/C162.md) (established)
+  - Owner: unassigned
+  - Next: Test a computation with two surviving local demands.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1186,7 +1198,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q132: Can two bare identity requests always be made compatible by retyping the reduct?](../research/questions/Q132.md) (open)
   - Owner: unassigned
-  - Next: Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.
+  - Next: Test two bare receiving contexts which survive opening and cannot be retyped together.
 
 - [Q133: Which uses still need to agree in a critical head supplied by K?](../research/questions/Q133.md) (open)
   - Owner: unassigned
@@ -1203,3 +1215,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q136: Does every critical head use its operand twice outside direct arguments to free functions?](../research/questions/Q136.md) (resolved)
   - Owner: unassigned
   - Next: Test two occurrences outside free argument positions in a source-typable critical head.
+
+- [Q137: Can we open leading binders before testing a shared operand?](../research/questions/Q137.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the opening criterion before treating a local receiver as fixed.
+
+- [Q138: Can free-headed arguments be supplied after opening the leading binders?](../research/questions/Q138.md) (resolved)
+  - Owner: unassigned
+  - Next: Test computed arguments in Q139.
+
+- [Q139: Can a typable argument that reduces to a free head take the type ∀X.X?](../research/questions/Q139.md) (open)
+  - Owner: unassigned
+  - Next: Determine whether arbitrary duplicating reductions ending at a free head preserve a bottom typing.

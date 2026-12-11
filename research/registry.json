@@ -5807,7 +5807,7 @@
       "status": "open",
       "path": "research/questions/Q132.md",
       "owner": "",
-      "next_step": "Test whether a source-typable program can force its two remaining bare identity requests to disagree in every F₁ typing.",
+      "next_step": "Test two bare receiving contexts which survive opening and cannot be retyped together.",
       "depends_on": [
         "C152",
         "C155"
@@ -5816,7 +5816,9 @@
         "research/claims/C152.md",
         "research/claims/C155.md",
         "reviews/2026-12-11-two-bare-control.lean",
-        "research/claims/C159.md"
+        "research/claims/C159.md",
+        "research/claims/C160.md",
+        "research/claims/C161.md"
       ],
       "reviews": [
         "reviews/2026-12-11-bare-requests-review.md"
@@ -5854,7 +5856,8 @@
       ],
       "evidence": [
         "sources/literature.md",
-        "research/claims/C155.md"
+        "research/claims/C155.md",
+        "reviews/2026-12-11-two-bare-control.lean"
       ],
       "reviews": []
     },
@@ -5935,6 +5938,120 @@
       "reviews": [
         "reviews/2026-12-11-bare-requests-review.md",
         "reviews/2026-12-11-local-and-free-identity.lean"
+      ]
+    },
+    {
+      "id": "C160",
+      "title": "Opening the leading parameters preserves raw first-order typability",
+      "status": "established",
+      "path": "research/claims/C160.md",
+      "owner": "",
+      "next_step": "Test two receivers left in place by the body of an actual application.",
+      "depends_on": [
+        "C155",
+        "C158",
+        "C159"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LeadingBinders.lean",
+        "formal/FrontierResearch/Lowering/OpenHeadSource.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-open-heads.md",
+        "reviews/2026-12-11-leading-binders.lean"
+      ]
+    },
+    {
+      "id": "C161",
+      "title": "Any typable operator accepts an independently typable free-headed operand",
+      "status": "established",
+      "path": "research/claims/C161.md",
+      "owner": "",
+      "next_step": "Apply the final-operand exclusion before testing a proposed critical application.",
+      "depends_on": [
+        "C069",
+        "C144"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreeOperand.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-open-heads.md",
+        "reviews/2026-12-11-free-operand.lean"
+      ]
+    },
+    {
+      "id": "C162",
+      "title": "Some computed operands can be supplied to every typable operator",
+      "status": "established",
+      "path": "research/claims/C162.md",
+      "owner": "",
+      "next_step": "Test a computation with two surviving local demands.",
+      "depends_on": [
+        "C158",
+        "C161"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreeOperand.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-open-heads.md",
+        "reviews/2026-12-11-free-operand.lean"
+      ]
+    },
+    {
+      "id": "Q137",
+      "title": "Can we open leading binders before testing a shared operand?",
+      "status": "resolved",
+      "path": "research/questions/Q137.md",
+      "owner": "",
+      "next_step": "Use the opening criterion before treating a local receiver as fixed.",
+      "depends_on": [
+        "C160"
+      ],
+      "evidence": [
+        "research/claims/C160.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-open-heads.md",
+        "reviews/2026-12-11-leading-binders.lean"
+      ]
+    },
+    {
+      "id": "Q138",
+      "title": "Can free-headed arguments be supplied after opening the leading binders?",
+      "status": "resolved",
+      "path": "research/questions/Q138.md",
+      "owner": "",
+      "next_step": "Test computed arguments in Q139.",
+      "depends_on": [
+        "C160",
+        "C161"
+      ],
+      "evidence": [
+        "research/claims/C161.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-open-heads.md",
+        "reviews/2026-12-11-free-operand.lean"
+      ]
+    },
+    {
+      "id": "Q139",
+      "title": "Can a typable argument that reduces to a free head take the type ∀X.X?",
+      "status": "open",
+      "path": "research/questions/Q139.md",
+      "owner": "",
+      "next_step": "Determine whether arbitrary duplicating reductions ending at a free head preserve a bottom typing.",
+      "depends_on": [
+        "C161",
+        "C162"
+      ],
+      "evidence": [
+        "research/claims/C162.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-free-operand.lean"
       ]
     }
   ]

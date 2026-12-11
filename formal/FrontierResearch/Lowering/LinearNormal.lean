@@ -39,7 +39,7 @@ theorem linear_subst (m : Term) (h : Linear m) (s : Nat → Term)
     · trivial
     · exact linear_rename _ (hs i) _
 
-private theorem constructors_rename (m : Term) (r : Nat → Nat) :
+theorem constructors_rename (m : Term) (r : Nat → Nat) :
     constructors (Subject.rename r m) = constructors m := by
   induction m generalizing r with
   | var => rfl
