@@ -93,4 +93,10 @@ theorem rejects_partial_k :
       cases fn with
       | other ne => exact ne rfl
 
+-- The discarded argument still has to type-check in the original context.
+theorem both_inputs (call : F1.HasType d g (.app (.app Term.kestrel a) b) t) (wf : WellFormed d g) :
+    F1.HasType d g a t ∧ ∃ y, F1.HasType d g b y := by
+  obtain ⟨y, _, _, discard⟩ := SpliceFirst.app_parts call rfl
+  exact ⟨typing_steps call wf (SpliceOmega.selected_reduces_head _ _), y, discard⟩
+
 end FrontierResearch.Lowering.SaturatedCallsClient

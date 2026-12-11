@@ -2515,3 +2515,9 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.SaturatedCalls.restore
 #print axioms FrontierResearch.Lowering.SaturatedCalls.exact_iff
 #print axioms FrontierResearch.Lowering.SaturatedCalls.never_critical
+#print axioms FrontierResearch.Lowering.SaturatedCalls.allApplied
+#print axioms FrontierResearch.Lowering.SaturatedCalls.Covered.allApplied_eq
+#print axioms FrontierResearch.Lowering.SaturatedCalls.allApplied_iff
+#print axioms FrontierResearch.Lowering.SaturatedCalls.projection_call
+#print axioms FrontierResearch.Lowering.SaturatedCalls.one_argument_iff
+#print axioms FrontierResearch.Lowering.SaturatedCalls.critical_has_bare_use

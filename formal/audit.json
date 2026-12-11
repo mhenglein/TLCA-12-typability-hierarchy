@@ -12565,6 +12565,36 @@
       "name": "FrontierResearch.Lowering.SaturatedCalls.never_critical",
       "module": "FrontierResearch.Lowering.SaturatedCalls",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.allApplied",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.Covered.allApplied_eq",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.allApplied_iff",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.projection_call",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.one_argument_iff",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SaturatedCalls.critical_has_bare_use",
+      "module": "FrontierResearch.Lowering.SaturatedCalls",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

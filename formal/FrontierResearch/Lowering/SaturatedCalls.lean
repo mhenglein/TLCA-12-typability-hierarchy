@@ -34,6 +34,43 @@ inductive Covered : Supplier → Nat → Term → Prop where
   | kCall : Covered .kestrel k a → Covered .kestrel k b →
       Covered .kestrel k (.app (.app (.var k) a) b)
 
+/-- Test whether each occurrence of the marked variable heads a call with
+at least one argument. A variable in function position already satisfies this test. -/
+def allApplied (k : Nat) : Term → Bool
+  | .var i => i != k
+  | .lam b => allApplied (k+1) b
+  | .app f v => (match f with | .var _ => true | _ => allApplied k f) && allApplied k v
+
+theorem Covered.allApplied_eq (h : Covered s k b) : allApplied k b = true := by
+  induction h with
+  | other ne => simpa [allApplied] using ne
+  | lam _ ih => exact ih
+  | @app s k f v _ _ ihf ihv => cases f <;> simp_all [allApplied]
+  | idCall _ ih => simpa [allApplied] using ih
+  | kCall _ _ iha ihb => simp [allApplied,iha,ihb]
+
+/-- The one-argument grammar recognizes exactly the successful raw tests. -/
+theorem allApplied_iff (b : Term) (k : Nat) : allApplied k b = true ↔ Covered .identity k b := by
+  refine ⟨?_, Covered.allApplied_eq⟩
+  induction b generalizing k with
+  | var i => intro h; exact .other (by simpa [allApplied] using h)
+  | lam b ih => intro h; exact .lam (ih _ h)
+  | app f v ihf ihv =>
+    intro h
+    cases f with
+    | var i =>
+      have arg := ihv k (by simpa [allApplied] using h)
+      by_cases eq : i = k
+      · subst i; exact .idCall arg
+      · exact .app (.other eq) arg
+    | lam b =>
+      obtain ⟨hf, hv⟩ := Bool.and_eq_true_iff.mp h
+      exact .app (ihf k hf) (ihv k hv)
+    | app f w =>
+      obtain ⟨hf, hv⟩ := Bool.and_eq_true_iff.mp h
+      exact .app (ihf k hf) (ihv k hv)
+
+
 private def fill (s : Supplier) (k i : Nat) : Term :=
   if i = k then s.term else .var i
 
@@ -81,7 +118,49 @@ private theorem children_at (typed : F1.HasType d g n t) :
   | inst h hk ih => exact fun m rel wf look => .inst (ih m rel wf look) hk
   | conv h cv hk ih => exact fun m rel wf look => .conv (ih m rel wf look) cv hk
 
-private theorem restored (cov : Covered s k b) : At s k b (subst (fill s k) b) := by
+private theorem projection_lambda (typed : F1.HasType d g m t) :
+    ∀ v, m = .lam (rename Nat.succ v) → g[k]? = some ObserverVariable.W →
+      F1.HasType d g (.app (.var k) v) t := by
+  induction typed with
+  | var | app => intro v eq; cases eq
+  | @lam d a g m t hk body _ =>
+    intro v eq look
+    cases eq
+    have chosen := drop_head body
+    have op : F1.HasType d g (.var k) ObserverVariable.W := .var look
+      (.all (.all (.arr (.var rfl) (.arr (.var rfl) (.var rfl)))))
+    have specialized := F1.HasType.inst (.inst op (F1.Boundary.typing_is_proper chosen)) hk
+    have asArrow : F1.HasType d g (.var k) (.arr t (.arr a t)) := by
+      simpa [ObserverVariable.W, instantiate, Ty.subst, liftSub, tySR, tyRS, tyIdentity] using specialized
+    exact .app asArrow chosen
+  | gen _ ih =>
+    intro v eq look
+    apply F1.HasType.gen (ih v eq ?_)
+    rw [List.getElem?_map, look]
+    rfl
+  | inst _ hk ih => exact fun v eq look => .inst (ih v eq look) hk
+  | conv _ cv hk ih => exact fun v eq look => .conv (ih v eq look) cv hk
+
+/-- The first argument alone fixes the value returned by a partially applied K.
+The result t may still be polymorphic. -/
+theorem projection_call (wf : WellFormed d g) (look : g[k]? = some ObserverVariable.W)
+    (h : F1.HasType d g (.app Term.kestrel v) t) : F1.HasType d g (.app (.var k) v) t :=
+  projection_lambda (typing_step h wf (.beta _ _)) v rfl look
+
+
+private theorem call_at (s : Supplier) (arg : At s k a v) :
+    At s k (.app (.var k) a) (.app s.term v) := by
+  intro d g t wf look h
+  have lookupCall : F1.HasType d g (.app (.var k) v) t := by
+    cases s with
+    | identity =>
+      have val : F1.HasType d g v t := typing_step h wf (.beta _ _)
+      have op : F1.HasType d g (.var k) Rigid.unitTy := .var look (.all (.arr (.var rfl) (.var rfl)))
+      exact .app (.inst op (F1.Boundary.typing_is_proper val)) val
+    | kestrel => exact projection_call wf look h
+  exact children_at (s := s) (k := k) lookupCall _ ⟨fun _ _ typed => typed, arg⟩ wf look
+
+private theorem restored (cov : Covered mode k b) (s : Supplier) : At s k b (subst (fill s k) b) := by
   induction cov with
   | other ne => intro d g t wf look h; simpa [subst, fill, ne] using h
   | lam cov ih =>
@@ -93,35 +172,28 @@ private theorem restored (cov : Covered s k b) : At s k b (subst (fill s k) b) :
     exact children_at h _ ⟨ihf, ihu⟩ wf look
   | @idCall k a _ ih =>
     intro d g t wf look h
-    have call : F1.HasType d g (.app Term.identity (subst (fill .identity k) a)) t := by
-      simpa [subst, fill, Supplier.term] using h
-    have arg := ih wf look (typing_step call wf (.beta _ _))
-    have var : F1.HasType d g (.var k) Rigid.unitTy := .var look (.all (.arr (.var rfl) (.var rfl)))
-    exact .app (.inst var (F1.Boundary.typing_is_proper arg)) arg
+    apply call_at s ih wf look
+    simpa [subst, fill] using h
   | @kCall k a b _ _ iha ihb =>
     intro d g t wf look h
-    have call : F1.HasType d g (.app (.app Term.kestrel (subst (fill .kestrel k) a))
-        (subst (fill .kestrel k) b)) t := by simpa [subst, fill, Supplier.term] using h
-    have arg := iha wf look (typing_steps call wf (SpliceOmega.selected_reduces_head _ _))
-    obtain ⟨y, _, _, discard⟩ := SpliceFirst.app_parts call rfl
-    have other := ihb wf look discard
-    have op : F1.HasType d g (.var k) ObserverVariable.W := .var look
-      (.all (.all (.arr (.var rfl) (.arr (.var rfl) (.var rfl)))))
-    have both := F1.HasType.inst (.inst op (F1.Boundary.typing_is_proper arg))
-      (F1.Boundary.typing_is_proper other)
-    have atCall : F1.HasType d g (.var k) (.arr t (.arr y t)) := by
-      simpa [ObserverVariable.W, instantiate, Ty.subst, liftSub, tySR, tyRS, tyIdentity] using both
-    exact .app (.app atCall arg) other
+    have call : F1.HasType d g (.app (.app s.term (subst (fill s k) a)) (subst (fill s k) b)) t := by
+      simpa [subst, fill] using h
+    exact children_at call _ ⟨call_at s iha, ihb⟩ wf look
 
-/-- Use the usual single polymorphic declaration for the supplier. Every
-typing of the reduct is restored in the same context at the same type. -/
-theorem restore (cov : Covered s 0 b) : Restores (.app (.lam b) s.term) (inst b s.term) := by
+
+private theorem restore_with (cov : Covered mode 0 b) (s : Supplier) :
+    Restores (.app (.lam b) s.term) (inst b s.term) := by
   intro d g t wf h
   have arg : F1.HasType d g s.term s.scheme := supplies s
   have kind := F1.Boundary.typing_is_proper arg
   have body := typing_weaken_head h s.scheme
   rw [fill_zero] at body
-  exact .app (.lam kind (restored cov (well_cons kind wf) rfl body)) arg
+  exact .app (.lam kind (restored cov s (well_cons kind wf) rfl body)) arg
+
+/-- Restore every fully applied use of the original supplier at the same type. -/
+theorem restore (cov : Covered s 0 b) : Restores (.app (.lam b) s.term) (inst b s.term) :=
+  restore_with cov s
+
 
 private theorem spine (h : Restores m n) (vs : List Term) :
     Restores (Splice.apps m vs) (Splice.apps n vs) := by
@@ -141,5 +213,22 @@ theorem never_critical (cov : Covered s 0 b) (vs : List Term) :
   intro h
   obtain ⟨d,g,t,ctx,wf,typed⟩ := h.smaller _ (.step (CriticalHead.beta_spine (.beta _ _) vs))
   exact h.fails ⟨d,g,t,ctx,wf,(exact_iff cov wf).mpr typed⟩
+
+/-- A single argument to I or K suffices at every occurrence, with any trailing spine. -/
+theorem one_argument_iff (s : Supplier) (called : allApplied 0 b = true) (wf : WellFormed d g) :
+    F1.HasType d g (Splice.apps (.app (.lam b) s.term) vs) t ↔
+      F1.HasType d g (Splice.apps (inst b s.term) vs) t :=
+  ⟨fun h => typing_step h wf (CriticalHead.beta_spine (.beta _ _) vs),
+    spine (restore_with ((allApplied_iff b 0).mp called) s) vs wf⟩
+
+/-- Any critical head on I or K has a use that receives no argument. -/
+theorem critical_has_bare_use (s : Supplier) (h : CriticalHead.Critical (Splice.apps (.app (.lam b) s.term) vs)) :
+    allApplied 0 b = false := by
+  cases eq : allApplied 0 b with
+  | false => rfl
+  | true =>
+    obtain ⟨d,g,t,ctx,wf,typed⟩ := h.smaller _ (.step (CriticalHead.beta_spine (.beta _ _) vs))
+    exact (h.fails ⟨d,g,t,ctx,wf,(one_argument_iff s eq wf).mpr typed⟩).elim
+
 
 end FrontierResearch.Lowering.SaturatedCalls
