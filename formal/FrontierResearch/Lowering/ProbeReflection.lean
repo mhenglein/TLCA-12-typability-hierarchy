@@ -36,7 +36,7 @@ private theorem expose {qs d : List Kind} {a b t : Ty}
   obtain ⟨x, y, kx, ky, ax, byconv⟩ := arrow_parts_f1 kb bodycv
   exact ⟨ctx, x, y, kx, ky, ax, byconv⟩
 
-private theorem close_request (qs : List Kind) (first : F1.FirstContext qs)
+theorem close_request (qs : List Kind) (first : F1.FirstContext qs)
     (h : Request r (qs ++ e) t) : Request r e (quantify qs t) := by
   induction qs generalizing e t with
   | nil => exact h

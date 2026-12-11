@@ -19,6 +19,7 @@ import FrontierResearch.Lowering.ProbeJoin
 import FrontierResearch.Lowering.ProbeReflection
 import FrontierResearch.Lowering.ProbeSharing
 import FrontierResearch.Lowering.ProbeFamilies
+import FrontierResearch.Lowering.ProbePrograms
 import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders

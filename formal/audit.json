@@ -14170,6 +14170,21 @@
       "name": "FrontierResearch.Lowering.ProbeFamilies.critical",
       "module": "FrontierResearch.Lowering.ProbeFamilies",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeReflection.close_request",
+      "module": "FrontierResearch.Lowering.ProbeReflection",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePrograms.demands",
+      "module": "FrontierResearch.Lowering.ProbePrograms",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbePrograms.program",
+      "module": "FrontierResearch.Lowering.ProbePrograms",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

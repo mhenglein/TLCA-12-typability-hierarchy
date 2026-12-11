@@ -2836,3 +2836,6 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeFamilies.pairwise
 #print axioms FrontierResearch.Lowering.ProbeFamilies.restore
 #print axioms FrontierResearch.Lowering.ProbeFamilies.critical
+#print axioms FrontierResearch.Lowering.ProbeReflection.close_request
+#print axioms FrontierResearch.Lowering.ProbePrograms.demands
+#print axioms FrontierResearch.Lowering.ProbePrograms.program
