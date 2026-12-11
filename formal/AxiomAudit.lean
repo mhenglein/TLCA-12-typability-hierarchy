@@ -2641,3 +2641,4 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProjectionRequests.exact_iff
 #print axioms FrontierResearch.Lowering.ProjectionRequests.restore
 #print axioms FrontierResearch.Lowering.ProjectionRequests.critical_two
+#print axioms FrontierResearch.Lowering.LeadingBinders.supply_exact

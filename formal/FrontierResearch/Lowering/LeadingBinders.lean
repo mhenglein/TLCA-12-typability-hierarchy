@@ -48,15 +48,17 @@ private theorem return_body (pre : List Ty)
     exact insert_self (by simp)
   · exact insert_lookup (by simpa [front, eq] using look) eq
 
-private theorem bind_typed (k : Nat)
-    (body : F1.HasType d (context k ++ g) b t) :
-    ∃ s, F1.HasType d g (bind k b) s := by
-  induction k generalizing g t with
-  | zero => exact ⟨t, body⟩
+private def bottomArrows : Nat → Ty → Ty
+  | 0, t => t
+  | k+1, t => .arr bot (bottomArrows k t)
+
+private theorem bind_exact (k : Nat) (h : F1.HasType d (context k ++ g) b t) :
+    F1.HasType d g (bind k b) (bottomArrows k t) := by
+  induction k generalizing g with
+  | zero => exact h
   | succ k ih =>
     have shape : context (k+1) = context k ++ [bot] := List.replicate_succ' ..
-    obtain ⟨s, inside⟩ := ih (g := bot :: g) (t := t) (by simpa [shape] using body)
-    exact ⟨_, .lam bot_kind inside⟩
+    exact .lam bot_kind (ih (g := bot :: g) (by simpa [shape] using h))
 
 private theorem unshift_arg (pre : List Ty)
     (typed : F1.HasType d (pre ++ g) (liftOperand pre.length u) t) :
@@ -81,10 +83,10 @@ theorem rebind (h : F1.Typable (opened k b u)) : F1.Typable (.app (.lam (bind k 
   obtain ⟨q, s, body, dom, _⟩ := F1Abstraction.arrow_view hf
   have width : (context k).length = k := List.length_replicate
   have body' := return_body (pre := context k) (b := b) (by simpa only [width] using body)
-  obtain ⟨v, hb⟩ := bind_typed k body'
+  have hb := bind_exact k body'
   have arg' := unshift_arg (pre := context k) (u := u) (by simpa only [width] using hu)
   have arg := F1.HasType.conv arg' dom (F1.conv_wellKinded dom).2
-  exact ⟨[], context n, v, trivial, env_wf n, .app (.lam (F1.conv_wellKinded dom).2 hb) arg⟩
+  exact ⟨[], context n, _, trivial, env_wf n, .app (.lam (F1.conv_wellKinded dom).2 hb) arg⟩
 
 
 private theorem peel (h : F1.HasType d g m t) (eq : m = .lam b) (wf : WellFormed d g) :
@@ -236,5 +238,41 @@ theorem critical_two_identity (c : CriticalHead.Critical (.app (.lam (bind k b))
   apply Classical.byContradiction
   intro low
   exact c.fails (restore_identity (by omega) (c.smaller _ (.step (.beta _ _))))
+
+
+private theorem supply (vs : List Term) (h : F1.HasType d g f (bottomArrows vs.length t))
+    (args : ∀ v ∈ vs, F1.HasType d g v bot) : F1.HasType d g (Splice.apps f vs) t := by
+  induction vs generalizing f with
+  | nil => exact h
+  | cons v vs ih => exact ih (.app h (args v (by simp))) (fun w hw => args w (.tail _ hw))
+
+private theorem from_open (h : F1.HasType d g m t) (raw : m = opened vs.length b u)
+    (env : g = context vs.length ++ context n) (args : ∀ v ∈ vs, F1.HasType [] (context n) v bot) :
+    F1.HasType d (context n) (Splice.apps (.app (.lam (bind vs.length b)) u) vs) t := by
+  induction h with
+  | var | lam => cases raw
+  | @app d g f a t v hf hu _ _ =>
+    subst g
+    cases raw
+    obtain ⟨q,s,body,dom,cod⟩ := F1Abstraction.arrow_view hf
+    have width : (context vs.length).length = vs.length := List.length_replicate
+    have original := return_body (pre := context vs.length) (b := b) (by simpa only [width] using body)
+    have arg := unshift_arg (pre := context vs.length) (u := u) (by simpa only [width] using hu)
+    have kq := (F1.conv_wellKinded dom).2
+    exact supply vs (.app (.lam kq (bind_exact _ (.conv original cod (F1.conv_wellKinded cod).2))) (.conv arg dom kq))
+      (fun v hv => CriticalHead.empty_to_kinds (args v hv))
+  | gen _ ih =>
+    apply F1.HasType.gen
+    simpa [context,FreeHeadLowering.bottom] using ih raw (by simp [env, context, FreeHeadLowering.bottom])
+  | inst _ hk ih => exact .inst (ih raw env) hk
+  | conv _ cv hk ih => exact .conv (ih raw env) cv hk
+
+/-- If one parameter was opened for each supplied argument, the original
+application can keep the open derivation's exact result and kind context.
+Each actual argument must have a bottom typing in the outer uniform context. -/
+theorem supply_exact (openTyping : F1.HasType d (context vs.length ++ context n) (opened vs.length b u) t)
+    (args : ∀ v ∈ vs, F1.HasType [] (context n) v FreeHeadLowering.bottom) :
+    F1.HasType d (context n) (Splice.apps (.app (.lam (bind vs.length b)) u) vs) t :=
+  from_open openTyping rfl rfl args
 
 end FrontierResearch.Lowering.LeadingBinders

@@ -13195,6 +13195,11 @@
       "name": "FrontierResearch.Lowering.ProjectionRequests.critical_two",
       "module": "FrontierResearch.Lowering.ProjectionRequests",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.LeadingBinders.supply_exact",
+      "module": "FrontierResearch.Lowering.LeadingBinders",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

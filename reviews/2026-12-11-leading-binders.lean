@@ -67,6 +67,25 @@ example : LinearNormal.constructors (opened 2 two (.var 0)) + 2 =
 example {b u : Term} : ¬ SmallestWitness.MinimalBad (.app (.lam (.lam b)) u) :=
   OpenHeadSource.no_minimal 1 b u (by decide)
 
+-- The open application is generalized at its root. Supplying the same free
+-- variable to both restored parameters preserves that quantified result.
+theorem exact_supplied : F1.HasType [] (CriticalDemands.context 1)
+    (Splice.apps (.app (.lam (bind 2 (.var 0))) Term.identity) [.var 0,.var 0]) U := by
+  have openTyping : F1.HasType [] (CriticalDemands.context 2 ++ CriticalDemands.context 1)
+      (opened 2 (.var 0) Term.identity) U := by
+    apply F1.HasType.gen
+    have uKind : F1.HasKind [Kind.star] U .star := .all (.arr (.var rfl) (.var rfl))
+    have idU : F1.HasType [Kind.star] (CriticalDemands.context 3) Term.identity U := .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+    exact .app (.lam uKind (.inst (.var (i := 1) (a := FreeHeadLowering.bottom) rfl (.all (.var rfl)))
+      (.arr (.var (i := 0) rfl) (.var (i := 0) rfl)))) idU
+  apply supply_exact (vs := [.var 0,.var 0]) (n := 1) openTyping
+  intro v hv
+  have eq : v = .var 0 := by simpa using hv
+  subst v
+  exact .var rfl (.all (.var rfl))
+
+#print axioms exact_supplied
+
 #print axioms closed_two
 #print axioms open_operand
 #print axioms applied_boundary
