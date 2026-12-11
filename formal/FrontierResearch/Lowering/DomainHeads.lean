@@ -16,7 +16,7 @@ inductive Arguments (d : List Kind) : List Kind → List Ty → Prop where
   | nil : Arguments d [] []
   | cons : HasKind d x k → Arguments d ks xs → Arguments d (k :: ks) (x :: xs)
 
-private theorem Arguments.length_eq (a : Arguments d ks xs) : xs.length = ks.length := by
+theorem Arguments.length_eq (a : Arguments d ks xs) : xs.length = ks.length := by
   induction a <;> simp_all
 
 /-- Consume the whole prefix using these well-kinded arguments. The ambient
@@ -53,7 +53,7 @@ private theorem set_head (head : BoundHead ks d b) (hT : F1.HasKind [] T .star) 
   exact (prefixSub_map_get _ ks ⟨i,hi⟩).trans
     (congrArg (fun k => constantAt k T) (Option.some.inj slot))
 
-private theorem tail_slot (xs : List Ty) (j : Nat) : prefixSub xs (xs.length + j) = .var j := by
+theorem tail_slot (xs : List Ty) (j : Nat) : prefixSub xs (xs.length + j) = .var j := by
   induction xs with
   | nil => simp [prefixSub]
   | cons _ xs ih => simpa [prefixSub, Nat.succ_add] using ih

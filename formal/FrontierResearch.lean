@@ -2,6 +2,10 @@ import FrontierResearch.Lowering.BottomObstruction
 import FrontierResearch.Lowering.FixedCallDomain
 import FrontierResearch.Lowering.QuantifiedCallResult
 import FrontierResearch.Lowering.ParallelHead
+import FrontierResearch.Lowering.BottomCalls
+import FrontierResearch.Lowering.ParallelIdentity
+import FrontierResearch.Lowering.CallDichotomy
+import FrontierResearch.Lowering.BottomCounterexample
 import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders

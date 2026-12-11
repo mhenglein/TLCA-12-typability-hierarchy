@@ -68,11 +68,18 @@ private theorem star_rigid {t u : Ty} (h : Rigid t) (steps : Star t u) : Rigid u
   | refl => exact h
   | tail _ step ih => exact par_rigid ih step
 
-private theorem rigid_not_all {t : Ty} (h : Rigid t) (cv : Conv t (.all k b)) : False := by
+theorem rigid_not_all {t : Ty} (h : Rigid t) (cv : Conv t (.all k b)) : False := by
   obtain ⟨w, left, right⟩ := convJoin cv
   have rw : Rigid w := star_rigid h left
   obtain ⟨u, eq, _⟩ := TraceLowering.star_all right
   exact rigid_no_all rw _ _ eq
+
+/-- Reduction under a variable-headed spine never exposes an arrow. -/
+theorem rigid_not_arrow (h : Rigid t) (cv : Conv t (.arr a b)) : False := by
+  obtain ⟨w, left, right⟩ := convJoin cv
+  have rw : Rigid w := star_rigid h left
+  obtain ⟨_,_,rfl,_,_⟩ := TraceLowering.star_arrow right
+  cases rw
 
 /-! A normal arrow has either a lambda at the head or a variable-headed spine. -/
 theorem omega_head_or_abs {d : List Kind} {t : Ty} {q j : Kind}

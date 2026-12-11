@@ -106,7 +106,8 @@ def calls (i : Nat) : Term → Bool
   | .lam b => calls (i+1) b
   | .app f u => decide (f = .var i) || calls i f || calls i u
 
-private theorem atomic_no_calls (typed : HasType d g m t)
+/-- A variable at an atomic type cannot be called anywhere in a typed subject. -/
+theorem atomic_no_calls (typed : HasType d g m t)
     (look : g[i]? = some a) (atom : Conv a (.var j)) : calls i m = false := by
   induction typed generalizing i a j with
   | var => rfl
