@@ -1,9 +1,9 @@
 import FrontierResearch.Lowering.VariableSpine
 
-/-! Reducibility candidates for weak normalization of raw terms.
-A term in a candidate reaches a full beta-normal form. The interpretation of
-an arrow allows any renaming of the function before it receives its argument.
-This is used when a term crosses a lambda binder in an open context. -/
+/-! Reducibility candidates for strong normalization of unannotated terms.
+Candidates contain variables, stay closed under reduction and renaming,
+and admit a non-lambda if every immediate reduct belongs. At an arrow the
+function may be renamed before application, so open terms work under binders. -/
 namespace FrontierResearch.Lowering.TermCandidates
 open Problem5 Subject SingleRedex
 
@@ -79,98 +79,214 @@ private theorem rename_steps (h : Steps m n) (r : Nat → Nat) :
 /-- A finite ordinary beta path reaches a term with zero redexes everywhere. -/
 def Normalizes (m : Term) : Prop := ∃ n, Steps m n ∧ redexes n = 0
 
-private theorem normalizes_rename (h : Normalizes m) (r : Nat → Nat) :
-    Normalizes (rename r m) := by
-  obtain ⟨n, path, normal⟩ := h
-  exact ⟨_, rename_steps path r, (VariableSpine.redexes_rename n r).trans normal⟩
-
 private theorem normalizes_expand (step : Step m n) (h : Normalizes n) : Normalizes m := by
   obtain ⟨z, path, normal⟩ := h
   exact ⟨z, .cons step path, normal⟩
 
-/-- A free head variable applied to any number of weakly normalizing terms. -/
-inductive Spine : Term → Prop where
-  | var : Spine (.var i)
-  | app : Spine f → Normalizes u → Spine (.app f u)
+/-- Strong normalization means all one-step reductions are well founded. -/
+abbrev Strong (m : Term) := Acc (fun n m => Step m n) m
 
-private theorem Spine.normal (h : Spine m) :
-    ∃ n, Steps m n ∧ redexes n = 0 ∧ NormalSpine.Neutral n := by
-  induction h with
-  | var => exact ⟨_, .refl _, rfl, .var⟩
-  | app _ hu ih =>
-    obtain ⟨f, flow, fn, neutral⟩ := ih
-    obtain ⟨u, arg, un⟩ := hu
-    refine ⟨.app f u, flow.under_app arg, ?_, .app neutral⟩
-    cases neutral <;> change 0 + redexes _ + redexes u = 0 <;> rw [fn, un]
+private theorem step_from_rename (m : Term) (r : Nat → Nat) (step : Step (rename r m) n) :
+    ∃ z, Step m z ∧ n = rename r z := by
+  induction m generalizing r n with
+  | var i => cases step
+  | lam b ih =>
+    cases step with
+    | lam inner =>
+      obtain ⟨z,st,rfl⟩ := ih _ inner
+      exact ⟨.lam z,.lam st,rfl⟩
+  | app f u ihf ihu =>
+    change Step (.app (rename r f) (rename r u)) n at step
+    generalize eq : rename r f = h at step
+    cases step with
+    | beta b _ =>
+      cases f with
+      | var | app => cases eq
+      | lam c =>
+        cases eq
+        exact ⟨_, .beta c u, (rename_inst c u r).symm⟩
+    | left inner =>
+      obtain ⟨z,st,rfl⟩ := ihf r (eq ▸ inner)
+      exact ⟨.app z u,.left st,rfl⟩
+    | right inner =>
+      obtain ⟨z,st,rfl⟩ := ihu r inner
+      exact ⟨.app f z,.right st,by rw [← eq]; rfl⟩
 
-private theorem Spine.renamed (h : Spine m) (r : Nat → Nat) : Spine (rename r m) := by
+private theorem strong_rename (h : Strong m) (r : Nat → Nat) : Strong (rename r m) := by
   induction h with
-  | var => exact .var
-  | app _ hu ih => exact .app ih (normalizes_rename hu r)
+  | intro m _ ih =>
+    apply Acc.intro
+    intro n step
+    obtain ⟨z,st,rfl⟩ := step_from_rename m r step
+    exact ih z st
+
+private theorem strong_lam (h : Strong b) : Strong (.lam b) := by
+  induction h with
+  | intro b _ ih =>
+    apply Acc.intro
+    intro n step
+    cases step with | lam inner => exact ih _ inner
+
+private theorem normal_if_stopped (m : Term) (stop : ∀ n, ¬ Step m n) : redexes m = 0 := by
+  induction m with
+  | var => rfl
+  | lam b ih => exact ih (fun n st => stop _ (.lam st))
+  | app f u ihf ihu =>
+    have fn := ihf (fun n st => stop _ (.left st))
+    have un := ihu (fun n st => stop _ (.right st))
+    cases f with
+    | lam b => exact (stop _ (.beta b u)).elim
+    | var | app => change 0 + redexes _ + redexes u = 0; rw [fn,un]
+
+theorem Strong.normalizes (h : Strong m) : Normalizes m := by
+  induction h with
+  | intro m _ ih =>
+    classical
+    by_cases existsStep : ∃ n, Step m n
+    · obtain ⟨n,step⟩ := existsStep
+      exact normalizes_expand step (ih n step)
+    · exact ⟨m,.refl _,normal_if_stopped m (fun n st => existsStep ⟨n,st⟩)⟩
+
+private theorem subst_inst (b u : Term) (s : Nat → Term) :
+    subst s (inst b u) = inst (subst (lift s) b) (subst s u) := by
+  simp only [inst,subst_subst]
+  congr 1
+  funext i
+  cases i with
+  | zero => rfl
+  | succ i =>
+    simp only [one,subst,lift,subst_rename]
+    exact ((VariableSpine.subst_vars (s i) id).trans (rename_id _)).symm
+
+private theorem subst_step (h : Step m n) (s : Nat → Term) : Step (subst s m) (subst s n) := by
+  induction h generalizing s with
+  | beta b u => rw [subst_inst]; exact .beta _ _
+  | lam _ ih => exact .lam (ih (lift s))
+  | left _ ih => exact .left (ih s)
+  | right _ ih => exact .right (ih s)
+
+private theorem subst_steps_pointwise (b : Term) {s t : Nat → Term} (moves : ∀ i, Steps (s i) (t i)) :
+    Steps (subst s b) (subst t b) := by
+  induction b generalizing s t with
+  | var => exact moves _
+  | app f u ihf ihu => exact (ihf moves).under_app (ihu moves)
+  | lam b ih =>
+    apply (ih (s := lift s) (t := lift t) _).under_lam
+    intro i
+    cases i with
+    | zero => exact .refl _
+    | succ j => exact rename_steps (moves j) Nat.succ
+
+def NonLambda : Term → Prop
+  | .lam _ => False
+  | _ => True
 
 structure Candidate where
   holds : Term → Prop
-  normalizes : ∀ {m}, holds m → Normalizes m
-  neutral : ∀ {m}, Spine m → holds m
-  expand : ∀ {m n}, Step m n → holds n → holds m
+  strong : ∀ {m}, holds m → Strong m
+  reduce : ∀ {m n}, Step m n → holds m → holds n
+  expand_neutral : ∀ {m}, NonLambda m → (∀ n, Step m n → holds n) → holds m
   renamed : ∀ {m}, holds m → ∀ r, holds (rename r m)
 
+theorem Candidate.variable (a : Candidate) (i : Nat) : a.holds (.var i) :=
+  a.expand_neutral trivial (by intro _ st; cases st)
+
+private theorem Candidate.steps (a : Candidate) (path : Steps m n) : a.holds m → a.holds n := by
+  induction path with
+  | refl => exact id
+  | cons step _ ih => exact fun h => ih (a.reduce step h)
+
 def base : Candidate where
-  holds := Normalizes
-  normalizes := id
-  neutral h := by obtain ⟨z, p, n, _⟩ := h.normal; exact ⟨z,p,n⟩
-  expand := normalizes_expand
-  renamed := normalizes_rename
+  holds := Strong
+  strong := id
+  reduce step h := h.inv step
+  expand_neutral _ next := .intro _ next
+  renamed := strong_rename
+
+private theorem arrow_neutral (a b : Candidate) (head : NonLambda m)
+    (all : ∀ n, Step m n → Strong n ∧ ∀ r u, a.holds u → b.holds (.app (rename r n) u))
+    (r : Nat → Nat) {u : Term} (arg : Strong u) (good : a.holds u) :
+    b.holds (.app (rename r m) u) := by
+  induction arg with
+  | intro u _ ih =>
+    apply b.expand_neutral (m := .app (rename r m) u) trivial
+    intro n step
+    generalize eq : rename r m = f at step
+    cases step with
+    | beta body _ => cases m <;> simp_all [NonLambda,rename]
+    | left inner =>
+      obtain ⟨z,st,rfl⟩ := step_from_rename m r (eq ▸ inner)
+      exact (all z st).2 r u good
+    | right inner =>
+      rw [← eq]
+      exact ih _ inner (a.reduce inner good)
 
 def arrow (a b : Candidate) : Candidate where
-  holds m := Normalizes m ∧ ∀ r u, a.holds u → b.holds (.app (rename r m) u)
-  normalizes := And.left
-  neutral h := by
-    refine ⟨base.neutral h, fun r u hu => b.neutral (.app (h.renamed r) (a.normalizes hu))⟩
-  expand step h := ⟨normalizes_expand step h.1,
-    fun r u hu => b.expand (.left (rename_step step r)) (h.2 r u hu)⟩
+  holds m := Strong m ∧ ∀ r u, a.holds u → b.holds (.app (rename r m) u)
+  strong := And.left
+  reduce step h := ⟨h.1.inv step,fun r u hu => b.reduce (.left (rename_step step r)) (h.2 r u hu)⟩
+  expand_neutral head all := ⟨.intro _ (fun n st => (all n st).1),
+    fun r u hu => arrow_neutral a b head all r (a.strong hu) hu⟩
   renamed h r := by
-    refine ⟨normalizes_rename h.1 r, fun s u hu => ?_⟩
+    refine ⟨strong_rename h.1 r, fun s u hu => ?_⟩
     rw [rename_rename]
     exact h.2 _ u hu
 
 def intersect {α : Type} (point : α) (family : α → Candidate) : Candidate where
   holds m := ∀ x, (family x).holds m
-  normalizes h := (family point).normalizes (h point)
-  neutral h x := (family x).neutral h
-  expand step h x := (family x).expand step (h x)
+  strong h := (family point).strong (h point)
+  reduce step h x := (family x).reduce step (h x)
+  expand_neutral head all x := (family x).expand_neutral head (fun z st => all z st x)
   renamed h r x := (family x).renamed (h x) r
 
-/-- Extend a term substitution by one realizer and rename its other terms. -/
+/-- Reintroduce the root redex. Reductions inside its body or argument are
+smaller in their respective strong-normalization proofs. -/
+private theorem beta_expand (a : Candidate) (hb : Strong b) (hu : Strong u)
+    (typed : a.holds (inst b u)) : a.holds (.app (.lam b) u) := by
+  induction hb generalizing u with
+  | intro b _ bodyIH =>
+    induction hu with
+    | intro u sub argIH =>
+      apply a.expand_neutral (m := .app (.lam b) u) trivial
+      intro n step
+      cases step with
+      | beta => exact typed
+      | left h =>
+        cases h with
+        | lam inner =>
+          exact bodyIH _ inner (.intro _ sub) (a.reduce (subst_step inner (one u)) typed)
+      | right inner =>
+        apply argIH _ inner
+        apply a.steps (m := inst b u) _ typed
+        apply subst_steps_pointwise
+        intro i
+        cases i with
+        | zero => exact .cons inner (.refl _)
+        | succ i => exact .refl _
+
 def extend (s : Nat → Term) (r : Nat → Nat) (u : Term) : Nat → Term
   | 0 => u
   | i+1 => rename r (s i)
 
 private theorem contract_body (m : Term) (s : Nat → Term) (r : Nat → Nat) (u : Term) :
     inst (rename (upRen r) (subst (lift s) m)) u = subst (extend s r u) m := by
-  simp only [inst, subst_rename, subst_subst]
+  simp only [inst,subst_rename,subst_subst]
   congr 1
   funext i
   cases i with
   | zero => rfl
-  | succ i =>
-    simp only [lift, subst_rename, upRen, one, extend]
-    exact VariableSpine.subst_vars _ _
+  | succ i => simp only [lift,subst_rename,upRen,one,extend]; exact VariableSpine.subst_vars _ _
 
-/-- Valid substitution for the body gives a realizer for the original lambda. -/
 theorem abstraction (m : Term) (s : Nat → Term) (a b : Candidate)
     (body : ∀ r u, a.holds u → b.holds (subst (extend s r u) m)) :
     (arrow a b).holds (subst s (.lam m)) := by
-  constructor
-  · have vars : extend s Nat.succ (.var 0) = lift s := by funext i; cases i <;> rfl
-    have inner := b.normalizes (body Nat.succ (.var 0) (a.neutral .var))
-    rw [vars] at inner
-    obtain ⟨z, path, normal⟩ := inner
-    exact ⟨.lam z, path.under_lam, normal⟩
-  · intro r u hu
-    apply b.expand (Step.beta _ _)
-    rw [contract_body]
-    exact body r u hu
+  have vars : extend s Nat.succ (.var 0) = lift s := by funext i; cases i <;> rfl
+  have inner := b.strong (body Nat.succ (.var 0) (a.variable 0))
+  rw [vars] at inner
+  refine ⟨strong_lam inner, fun r u hu => ?_⟩
+  apply beta_expand b (strong_rename inner (upRen r)) (a.strong hu)
+  rw [contract_body]
+  exact body r u hu
 
 theorem application (hf : (arrow a b).holds f) (hu : a.holds u) : b.holds (.app f u) := by
   simpa only [rename_id] using hf.2 id u hu

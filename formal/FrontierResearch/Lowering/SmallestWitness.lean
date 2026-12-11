@@ -186,7 +186,7 @@ private theorem omega_child_derivation
   | inst hb hk ih => exact ih wf child
   | conv hb cv hk ih => exact ih wf child
 
-private theorem omega_child_typable (h : Omega.Typable m)
+theorem omega_child_typable (h : Omega.Typable m)
     (child : Descendant u m) : Omega.Typable u := by
   rcases h with ⟨d, g, a, wf, typed⟩
   exact omega_child_derivation typed wf child
@@ -291,7 +291,7 @@ theorem erasing_expansion : ErasingExpansion := by
   intro v m n d g t e closedFirst h wf
   exact erase_restores_step closedFirst e wf h
 
-private theorem first_descendant (path : Descendant u m) : F1.Typable m → F1.Typable u := by
+theorem first_descendant (path : Descendant u m) : F1.Typable m → F1.Typable u := by
   induction path with
   | here => exact id
   | lam _ ih => exact fun h => ih (FixedResultReduction.body_typable h)

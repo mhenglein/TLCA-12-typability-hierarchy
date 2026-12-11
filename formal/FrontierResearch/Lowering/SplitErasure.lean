@@ -136,6 +136,18 @@ decreasing_by
 
 def split (m : Term) : Parts := (compute m).val
 
+/-- Unfold one computation step to check explicit residuals in the kernel. -/
+theorem split_step (m : Term) :
+    split m = match SingleUseReduction.next? m with
+      | some n => split n
+      | none => match find m with
+        | .done _ => ⟨m,[]⟩
+        | .found v n _ => ⟨(split n).subject, (split n).discarded ++ (split v).subject :: (split v).discarded⟩ := by
+  unfold split
+  rw [compute]
+  split <;> rename_i h <;> simp only [h]
+  split <;> rfl
+
 theorem correct (m : Term) : Correct m (split m) := (compute m).property
 
 /-- The external typing stays fixed. Each discarded residual needs some
