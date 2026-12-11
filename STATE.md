@@ -10,7 +10,7 @@ Two locally bound functions can also receive the same operand without forcing di
 
 **When the operand is the identity, two of its uses must be bare and outside those free argument positions.** In `λk.h x (k x) (x I)`, h is free. The first x can take a new type from h. The last x acts on I. Only the x passed to k constrains the shared declaration, so the original term keeps its F₁ result. The next question is whether two remaining bare uses can always be made compatible. [Exact criterion and worked example](research/claims/C159.md) · [Two-bare question](research/questions/Q132.md)
 
-For the first projection K = λv.λw.v, one declaration can serve any chosen bare type and every call with both arguments. Some bare types conflict with a call that stops after the first argument, even in Fω. [Partial-call conflict](research/claims/C156.md) · [Full-call theorem](research/claims/C157.md)
+**In a critical call supplied by K = λv.λw.v, at least two occurrences of the parameter receive zero or one argument.** Only bare and one-argument occurrences remain in the common-declaration test. Lean checks both children of every full call, including a genuine type instantiation between its two arguments. [Exact theorem and example](research/claims/C163.md) · [Remaining mixed case](research/questions/Q121.md)
 
 A consumer with two prescribed input types can force incompatible uses of I. Even after closing the term with two lambdas, one change to the consumer's input type gives an F₁ typing. The very same closed function inhabits both consumer types. [Fixed-domain example](research/claims/C152.md) · [Closed originals and reducts](reviews/2026-12-11-two-bare-control.lean)
 
@@ -85,7 +85,6 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 |---|---|
 | [#139 · Computed free heads](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/139) | Does every typable argument that computes a free head take ∀X.X? [Cases already checked](research/claims/C162.md) |
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |
-| [#133 · First-projection uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/133) | Which constraints survive when K gets both operands? [Known positive result](research/claims/C157.md) |
 | [#134 · Forced constraint paths](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/134) | Does a conflict that survives every retyping force incompatible constraints at the same address? [Source and test](research/questions/Q134.md) |
 | [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C155.md) |
 | [#116 · Exactly two uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/116) | Can another exactly-two-use head retain typable subterms and reducts? The fixed identity wrapper always shares every typing with its proper reduct. [Hypothesis](research/questions/Q116.md) |

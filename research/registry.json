@@ -5430,7 +5430,8 @@
         "research/claims/C156.md",
         "research/claims/C157.md",
         "research/claims/C158.md",
-        "research/claims/C159.md"
+        "research/claims/C159.md",
+        "research/claims/C163.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
@@ -5829,20 +5830,22 @@
     {
       "id": "Q133",
       "title": "Which uses still need to agree in a critical head supplied by K?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q133.md",
       "owner": "",
-      "next_step": "Replay a fully applied K under binders while preserving the typings of both operands, then test a body with one bare use.",
+      "next_step": "Test simultaneous bare and one-argument requests across different typings in Q121.",
       "depends_on": [
-        "C149",
-        "C156",
-        "C157"
+        "C163"
       ],
       "evidence": [
-        "research/claims/C156.md",
-        "research/claims/C157.md"
+        "research/claims/C163.md",
+        "formal/FrontierResearch/Lowering/ProjectionRequests.lean",
+        "formal/FrontierResearch/Lowering/ProjectionDemands.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-11-open-heads.md",
+        "reviews/2026-12-11-projection-requests.lean"
+      ]
     },
     {
       "id": "Q134",
@@ -6055,6 +6058,28 @@
       ],
       "reviews": [
         "reviews/2026-12-11-free-operand.lean"
+      ]
+    },
+    {
+      "id": "C163",
+      "title": "Only zero- and one-argument uses constrain a shared projection declaration",
+      "status": "established",
+      "path": "research/claims/C163.md",
+      "owner": "",
+      "next_step": "Test a mixed pair of surviving requests over every admissible typing, not just one fixed result.",
+      "depends_on": [
+        "C144",
+        "C149",
+        "C156",
+        "C157"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProjectionRequests.lean",
+        "formal/FrontierResearch/Lowering/ProjectionDemands.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-open-heads.md",
+        "reviews/2026-12-11-projection-requests.lean"
       ]
     }
   ]

@@ -7,3 +7,9 @@ The research branch for Q137–Q139 started at `9637a7ed865892c332c78cd00e1fc6b6
 - **Computed argument.** The duplicating example contracts (λx.h x x) z to h z z. The stronger premise is an actual bottom typing of the argument. Reaching a free head through arbitrary duplicated uses remains an open implication. [Q139](../research/questions/Q139.md)
 
 Replay with `lake build` in the formal directory, then invoke `lake env lean` on each linked client. The repository's formal audit pins every new public declaration to its kernel axiom set.
+
+## Independent checks
+
+A separate reviewer built fresh archives of `09146a3a00f338e70098a42775b41c16d63e9247` and `2d6c29900d8df5d6d5f83958ac443a5a413f06a4`. Their own Lean clients checked a nested type-quantifier case, overlapping free names, open rebinding, and a three-use instance of unrestricted duplication. They also exercised restoration in a nonempty first-order kind context. The arrow-exposure lemma itself assumes an empty kind context. The critical and least-size exclusions classify the immediate argument of the application being tested. They supply no blanket restriction on applications under another binder. [Theorems and hypotheses](../formal/FrontierResearch/Lowering/FreeOperand.lean)
+
+The exact K replay and its standalone client were committed at `335053903efb515c2e1d5d8f34540b4550cf9cd1`. In the client the intermediate K y is genuinely generalized and then instantiated, and the original program retains both its trailing argument and result U. The nested count includes the discarded operand. [Both directions and tests](2026-12-11-projection-requests.lean) · [Review thread and integration receipts](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/133)

@@ -668,6 +668,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test a computation with two surviving local demands.
 
+- [C163: Only zero- and one-argument uses constrain a shared projection declaration](../research/claims/C163.md) (established)
+  - Owner: unassigned
+  - Next: Test a mixed pair of surviving requests over every admissible typing, not just one fixed result.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1200,9 +1204,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test two bare receiving contexts which survive opening and cannot be retyped together.
 
-- [Q133: Which uses still need to agree in a critical head supplied by K?](../research/questions/Q133.md) (open)
+- [Q133: Which uses still need to agree in a critical head supplied by K?](../research/questions/Q133.md) (resolved)
   - Owner: unassigned
-  - Next: Replay a fully applied K under binders while preserving the typings of both operands, then test a body with one bare use.
+  - Next: Test simultaneous bare and one-argument requests across different typings in Q121.
 
 - [Q134: Does a forced two-bare conflict imply incompatible constraint paths on the raw term?](../research/questions/Q134.md) (open)
   - Owner: unassigned
