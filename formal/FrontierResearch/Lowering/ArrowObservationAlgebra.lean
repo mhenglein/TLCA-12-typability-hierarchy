@@ -118,8 +118,10 @@ theorem Form.encode_run (f : Form ctx n) (table : List Ty) (v : Fin n → Ty) :
 
 private def shifted (n : Nat) (t : Ty) := t.rename (n + ·)
 
-def Form.low (f : Form ctx n) (table : List Ty) : Ty :=
-  abstractArgs n (f.run (fun i => .var i.val) (fun t => shifted n (encode table t)))
+def Form.realize (f : Form ctx n) (coefficient : Ty → Ty) : Ty :=
+  abstractArgs n (f.run (fun i => .var i.val) (fun t => shifted n (coefficient t)))
+
+def Form.low (f : Form ctx n) (table : List Ty) : Ty := f.realize (encode table)
 
 theorem Form.low_kind (f : Form ctx n) (covered : f.constants ⊆ table) :
     F1.HasKind (params table) (f.low table) (arrows n .star) := by
@@ -145,19 +147,30 @@ private theorem shifted_fill (t : Ty) (xs : List Ty) :
   unfold shifted
   rw [tySR, show (fun i => prefixSub xs (xs.length + i)) = Ty.var from funext (prefix_tail xs),tyIdentity]
 
-theorem Form.low_at (f : Form ctx n) (table : List Ty) (v : Fin n → Ty) :
-    Conv (applyVector (f.low table) v) (f.run v (encode table)) := by
+theorem Form.realize_at (f : Form ctx n) (coefficient : Ty → Ty) (v : Fin n → Ty) :
+    Conv (applyVector (f.realize coefficient) v) (f.run v coefficient) := by
   have red := apply_abstract (List.ofFn v) (f.run (fun i => .var i.val)
-    (fun t => shifted n (encode table t)))
+    (fun t => shifted n (coefficient t)))
   rw [List.length_ofFn] at red
   apply red.trans
-  suffices eq : (f.run (fun i => .var i.val) (fun t => shifted n (encode table t))).subst
-      (prefixSub (List.ofFn v)) = f.run v (encode table) by exact eq ▸ Conv.refl
+  suffices eq : (f.run (fun i => .var i.val) (fun t => shifted n (coefficient t))).subst
+      (prefixSub (List.ofFn v)) = f.run v coefficient by exact eq ▸ Conv.refl
   clear red
   induction f with
   | arg i => exact LocalColumns.atIndex_eq v i
-  | coeff c => simpa only [Form.run, List.length_ofFn] using shifted_fill (encode table c.raw) (List.ofFn v)
+  | coeff c => simpa only [Form.run, List.length_ofFn] using shifted_fill (coefficient c.raw) (List.ofFn v)
   | arr _ _ l r => exact arr_eq l r
+
+theorem Form.low_at (f : Form ctx n) (table : List Ty) (v : Fin n → Ty) :
+    Conv (applyVector (f.low table) v) (f.run v (encode table)) :=
+  f.realize_at (encode table) v
+
+theorem Form.run_congr (f : Form ctx n) (eq : ∀ i, Conv (u i) (v i)) :
+    Conv (f.run u) (f.run v) := by
+  induction f with
+  | arg i => exact eq i
+  | coeff => exact .refl
+  | arr _ _ l r => exact .arr l r
 
 /-- One table represents all the supplied values and all the constructors.
 Its variables instantiate back to proper Fω types in the original context.
