@@ -1,5 +1,6 @@
 import FrontierResearch.Lowering.IndependentProbes
 import FrontierResearch.Lowering.BinaryProbes
+import FrontierResearch.Lowering.BinaryRepresentations
 
 /-! A concrete crossed-dependency calculation for binary constructors.
 
@@ -10,7 +11,7 @@ F₁ supplier, and two genuine callers of one higher-order source. -/
 namespace FrontierResearch.Lowering.BinaryCross
 
 open Problem5 Problem5.Omega
-open BinaryProbes
+open BinaryProbes ArrowObservationAlgebra
 
 private abbrev U : Ty := Rigid.unitTy
 private abbrev V : Ty := .arr U U
@@ -38,6 +39,27 @@ private abbrev highD : Pair := (highU, highW)
 private abbrev highSource : Ty :=
   BinaryProbes.source highA highB highC highD highA highB highW highX
 private abbrev highScheme : Ty := Ty.all binaryHigh highSource
+
+private def sourceValues : Fin 14 → Ty
+  | ⟨0, _⟩ => highV
+  | ⟨1, _⟩ => highU
+  | ⟨2, _⟩ => highV
+  | ⟨3, _⟩ => highV
+  | ⟨4, _⟩ => highU
+  | ⟨5, _⟩ => highV
+  | ⟨6, _⟩ => highU
+  | ⟨7, _⟩ => highW
+  | ⟨8, _⟩ => highV
+  | ⟨9, _⟩ => highU
+  | ⟨10, _⟩ => highV
+  | ⟨11, _⟩ => highV
+  | ⟨12, _⟩ => highW
+  | ⟨13, _⟩ => highX
+
+private theorem sourceValues_cases (i : Fin 14) :
+    i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨
+      i = 7 ∨ i = 8 ∨ i = 9 ∨ i = 10 ∨ i = 11 ∨ i = 12 ∨ i = 13 := by
+  omega
 
 private abbrev a : Pair := (V, U)
 private abbrev b : Pair := (V, V)
@@ -147,6 +169,44 @@ private theorem high_source_kind : HasKind [binaryHigh] highSource .star := by
   exact BinaryProbes.source_kind
     hv hu hv hv hu hv hu hw hv hu hv hv hw hx
 
+private theorem sourceValues_proper :
+    ∀ i, HasKind [binaryHigh] (sourceValues i) .star := by
+  have hu : HasKind [binaryHigh] highU .star := by
+    exact .app (.var rfl)
+      (ProducersSyntax.omega_closed (F1.Embedding.hasKind_embed binary_id_kind))
+  have hv : HasKind [binaryHigh] highV .star := .arr hu hu
+  have hw : HasKind [binaryHigh] highW .star := .arr hv hv
+  have hx : HasKind [binaryHigh] highX .star := .arr hv hw
+  intro i
+  rcases sourceValues_cases i with rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> assumption
+
+private def gForm : Form [binaryHigh] 2 :=
+  .arr (.arg 1) (.arr (.arg 0) (.arg 0))
+
+private def yForm : Form [binaryHigh] 2 :=
+  .arr (.arr (.arg 1) (.arg 1)) (.arg 0)
+
+private theorem representation_fits :
+    BinaryRepresentations.Fits sourceValues gForm yForm := by
+  constructor
+  · change Conv (.arr highV (.arr highU highU))
+      (.arr (.arr highU highU) highV)
+    exact .refl
+  constructor
+  · change Conv (.arr highV (.arr highV highV))
+      (.arr (.arr highU highU) highW)
+    exact .refl
+  constructor
+  · change Conv (.arr highV (.arr highU highU)) highW
+    exact .refl
+  · change Conv (.arr highV (.arr highV highV)) highX
+    exact .refl
+
+private theorem sourceValues_body :
+    BinaryRepresentations.body sourceValues = highSource := by
+  rfl
+
 /-- The original higher-order declaration for the crossed binary family.  Its
 outer high variable supplies the closed test type used by every binary pair. -/
 theorem high_original :
@@ -253,6 +313,45 @@ theorem caller (kt : F1.HasKind [] t .star) :
   exact .conv instantiated converted
     (ProducersSyntax.omega_closed
       (F1.Embedding.hasKind_embed (demand_kind kt)))
+
+private theorem sourceValues_scheme :
+    OpenObservations.quantify [binaryHigh]
+      (BinaryRepresentations.body sourceValues) = highScheme := by
+  rw [sourceValues_body]
+  rfl
+
+/-! `uniform` chooses one closed first-order declaration from the source table.
+The following public result records that one declaration, its original
+higher-order lookup, and both exact first-order calls. -/
+theorem shared_supplier :
+    ∃ p, F1.HasType [] [] (F1.Q010.numeral 1) p ∧
+      HasType [] [p] (.var 0) highScheme ∧
+      F1.HasType [] [p] (.var 0) (demand U) ∧
+      F1.HasType [] [p] (.var 0) (demand V) := by
+  obtain ⟨p, supplier, lookup, allCalls⟩ :=
+    BinaryRepresentations.uniform (outer := [binaryHigh])
+      (v := sourceValues) sourceValues_proper
+      (g := gForm) (y := yForm) representation_fits
+  have highLookup : HasType [] [p] (.var 0) highScheme := by
+    rw [← sourceValues_scheme]
+    exact lookup
+  have callU :
+      HasType [] [OpenObservations.quantify [binaryHigh]
+        (BinaryRepresentations.body sourceValues)] (.var 0) (demand U) := by
+    rw [sourceValues_scheme]
+    exact caller u_kind
+  have callV :
+      HasType [] [OpenObservations.quantify [binaryHigh]
+        (BinaryRepresentations.body sourceValues)] (.var 0) (demand V) := by
+    rw [sourceValues_scheme]
+    exact caller v_kind
+  have firstU : F1.HasType [] [p] (.var 0) (demand U) :=
+    allCalls (d := []) (t := demand U) True.intro
+      (demand_kind u_kind) callU
+  have firstV : F1.HasType [] [p] (.var 0) (demand V) :=
+    allCalls (d := []) (t := demand V) True.intro
+      (demand_kind v_kind) callV
+  exact ⟨p, supplier, highLookup, firstU, firstV⟩
 
 /-- The two closed demands are genuine and incomparable.  The proof uses the
 same exact variable lookup as a real caller, then separates their normal
