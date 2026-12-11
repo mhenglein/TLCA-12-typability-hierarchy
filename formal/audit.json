@@ -12805,6 +12805,26 @@
       "name": "FrontierResearch.Lowering.CallCompatibleIdentity.finite_bare",
       "module": "FrontierResearch.Lowering.CallCompatibleIdentity",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.PartialProjectionConflict.D",
+      "module": "FrontierResearch.Lowering.PartialProjectionConflict",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.PartialProjectionConflict.bare",
+      "module": "FrontierResearch.Lowering.PartialProjectionConflict",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.PartialProjectionConflict.individual",
+      "module": "FrontierResearch.Lowering.PartialProjectionConflict",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.PartialProjectionConflict.incompatible",
+      "module": "FrontierResearch.Lowering.PartialProjectionConflict",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

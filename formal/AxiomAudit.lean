@@ -2563,3 +2563,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.CallCompatibleIdentity.use_at
 #print axioms FrontierResearch.Lowering.CallCompatibleIdentity.one_bare
 #print axioms FrontierResearch.Lowering.CallCompatibleIdentity.finite_bare
+#print axioms FrontierResearch.Lowering.PartialProjectionConflict.D
+#print axioms FrontierResearch.Lowering.PartialProjectionConflict.bare
+#print axioms FrontierResearch.Lowering.PartialProjectionConflict.individual
+#print axioms FrontierResearch.Lowering.PartialProjectionConflict.incompatible

@@ -120,3 +120,4 @@ theorem infrastructure_smoke (p : Prop) : p → p := by
 
 end FrontierResearch
 import FrontierResearch.Lowering.CallCompatibleIdentity
+import FrontierResearch.Lowering.PartialProjectionConflict
