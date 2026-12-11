@@ -203,6 +203,43 @@ def base : Candidate where
   expand_neutral _ next := .intro _ next
   renamed := strong_rename
 
+private theorem neutral_reducts_renamed (sn : Strong m)
+    (safe : ∀ n, Steps m n → NonLambda n) (r : Nat → Nat) :
+    ∀ n, Steps (rename r m) n → NonLambda n := by
+  induction sn with
+  | intro m _ ih =>
+    intro n path
+    cases path with
+    | refl =>
+      have h := safe m (.refl m)
+      cases m <;> exact h
+    | cons step rest =>
+      obtain ⟨z, st, rfl⟩ := step_from_rename m r step
+      exact ih z st (fun t p => safe t (.cons st p)) _ rest
+
+/-- The least candidate consists exactly of the strongly normalizing
+subjects whose reducts, including the subject itself, never start with λ. -/
+def least : Candidate where
+  holds m := Strong m ∧ ∀ n, Steps m n → NonLambda n
+  strong h := h.1
+  reduce step h := ⟨h.1.inv step, fun n path => h.2 n (.cons step path)⟩
+  expand_neutral head next := by
+    refine ⟨.intro _ (fun z st => (next z st).1), ?_⟩
+    intro z path
+    cases path with
+    | refl => exact head
+    | cons st rest => exact (next _ st).2 z rest
+  renamed h r := ⟨strong_rename h.1 r, neutral_reducts_renamed h.1 h.2 r⟩
+
+theorem least_iff_all : least.holds m ↔ ∀ a : Candidate, a.holds m := by
+  constructor
+  · rintro ⟨sn, safe⟩ a
+    induction sn with
+    | intro m _ ih =>
+      exact a.expand_neutral (safe m (.refl m))
+        (fun n st => ih n st (fun z path => safe z (.cons st path)))
+  · exact fun h => h least
+
 private theorem arrow_neutral (a b : Candidate) (head : NonLambda m)
     (all : ∀ n, Step m n → Strong n ∧ ∀ r u, a.holds u → b.holds (.app (rename r n) u))
     (r : Nat → Nat) {u : Term} (arg : Strong u) (good : a.holds u) :

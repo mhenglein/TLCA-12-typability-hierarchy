@@ -83,6 +83,17 @@ theorem strong (h : HasType d g m a) (wf : ∀ t ∈ g, HasKind d t .star) :
   have eq : subst Term.var m = m := (VariableSpine.subst_vars m id).trans (rename_id m)
   exact eq ▸ normal
 
+/-- Simultaneously substitute members of the least candidate for the free
+variables of any Fω-typable term. Adequacy applies even when the replacement
+terms come without typing derivations at the declared variable types. -/
+theorem strong_subst_least (h : Omega.Typable m) (s : Nat → Term)
+    (entries : ∀ i, least.holds (s i)) : Strong (subst s m) := by
+  obtain ⟨d, g, a, wf, typed⟩ := h
+  let ρ := defaultEnv model d
+  have vals : Values ρ g s := fun {i _} _ k =>
+    (least_iff_all.mp (entries i)) (interp_of_kind model ρ k)
+  exact (interp_of_kind model ρ (LocalKinding.proper typed)).strong (realizes typed wf ρ s vals)
+
 theorem normalizes (h : HasType d g m a) (wf : ∀ t ∈ g, HasKind d t .star) :
     Normalizes m := (strong h wf).normalizes
 
