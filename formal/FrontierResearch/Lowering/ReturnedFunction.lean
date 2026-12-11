@@ -5,31 +5,42 @@ occurrence uses the same declarations for f and x; the function returned by
 f x applies x to the value obtained from its argument. -/
 namespace FrontierResearch.Lowering.ReturnedFunction
 open Problem5 Problem5.Omega OmegaTrace
-private abbrev U := Rigid.unitTy
-private abbrev I := Conversion.identity
-private abbrev D := Ty.abs .star (.arr (.var 0) (.var 0))
-private abbrev hI := Ty.app (.var 0) I
-private abbrev hD := Ty.app (.var 0) D
-private abbrev endo (a b : Ty) := Ty.arr (.arr a b) (.arr a b)
+abbrev U := Rigid.unitTy
+abbrev I := Conversion.identity
+abbrev D := Ty.abs .star (.arr (.var 0) (.var 0))
+abbrev hI := Ty.app (.var 0) I
+abbrev hD := Ty.app (.var 0) D
+abbrev endo (a b : Ty) := Ty.arr (.arr a b) (.arr a b)
 
 def source := Ty.all Rigid.high (endo hI hD)
 def declaration := Ty.all .star (.all .star (endo (.var 0) (.var 1)))
 def v := Term.lam (.lam (.lam (.app (.var 2) (.app (.var 1) (.var 0)))))
 private abbrev fx := Term.app (.var 2) (.var 1)
 def client := Term.lam (.lam (.lam (.app (.app (.var 0) fx) fx)))
-def program (w : Term) := Term.app (.app client v) w
+
+/-- The unchanged client applied to an arbitrary operator and operand.  The
+raw term is shared by the fixed control below and by the source-only joint
+criterion in `JointReturned`. -/
+def programWith (operator operand : Term) := Term.app (.app client operator) operand
+
+/-- The original public program, retained as the fixed-control specialization
+of `programWith`. -/
+def program (w : Term) := programWith v w
+
+/-- The original client body with an arbitrary operator body and operand. -/
+def programAt (body operand : Term) := programWith (.lam body) operand
 
 def high : Bool → Ty
   | false => .abs Rigid.unary (.app (.var 0) U)
   | true => .abs Rigid.unary (.all .star
       (.arr (.app (.var 1) (.var 0)) (.app (.var 1) (.var 0))))
 
-private def out : Bool → Ty
+def out : Bool → Ty
   | false => .arr U U
   | true => .all .star (endo (.var 0) (.var 0))
 
 def request (i : Bool) := endo U (out i)
-private abbrev kType := Ty.arr (request false) (.arr (request true) U)
+abbrev kType := Ty.arr (request false) (.arr (request true) U)
 def result := Ty.arr kType U
 
 private theorem ku : F1.HasKind d U .star := .all (.arr (.var rfl) (.var rfl))
@@ -49,6 +60,13 @@ private theorem kh (i : Bool) : HasKind d (high i) Rigid.high := by
   cases i with
   | false => exact .abs (.app (.var rfl) (F1.Embedding.hasKind_embed ku))
   | true => exact .abs (.all (.arr (.app (.var (i := 1) rfl) (.var rfl)) (.app (.var (i := 1) rfl) (.var rfl))))
+
+theorem source_kind : HasKind d source .star := ks
+theorem declaration_kind : F1.HasKind d declaration .star := kp
+theorem high_kind (i : Bool) : HasKind d (high i) Rigid.high := kh i
+theorem out_kind (i : Bool) : F1.HasKind d (out i) .star := kout i
+theorem request_kind (i : Bool) : F1.HasKind d (request i) .star := kr i
+theorem kType_kind : F1.HasKind d kType .star := kk
 
 theorem supplier_types : HasType [] [] v (.arr U source) ∧ F1.HasType [] [] v (.arr U declaration) := by
   constructor
