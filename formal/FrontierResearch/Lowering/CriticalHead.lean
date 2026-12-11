@@ -198,16 +198,30 @@ private theorem many_args (vs : List Term)
     exact ih (f := .app f u) (fun t kt => .app (head _ (.arr (F1.Boundary.typing_is_proper hu) kt)) hu)
       (fun v hv => args v (List.mem_cons_of_mem _ hv))
 
-theorem free_spine (i : Nat) (vs : List Term) (args : ∀ u ∈ vs, F1.Typable u) :
-    F1.Typable (Splice.apps (.var i) vs) := by
-  let n := freeWidth (Splice.apps (.var i) vs)
+private theorem free_spine_bottom (i : Nat) (vs : List Term) (args : ∀ u ∈ vs, F1.Typable u)
+    (fit : freeWidth (Splice.apps (.var i) vs) ≤ n) :
+    F1.HasType [] (env n) (Splice.apps (.var i) vs) bot := by
   obtain ⟨head,ws⟩ := spine_width (.var i) vs
-  have hi : i < n := head
+  have hi : i < n := Nat.le_trans head fit
   have look : (env n)[i]? = some bot := by simp [env,hi]
   have atAll (t) (kt : F1.HasKind [] t .star) : F1.HasType [] (env n) (.var i) t :=
     .inst (.var look bot_kind) kt
-  exact ⟨[],env n,bot,trivial,env_wf _,many_args vs atAll
-    (fun v hv => common_context (args v hv) (ws v hv)) bot bot_kind⟩
+  exact many_args vs atAll (fun v hv => common_context (args v hv) (Nat.le_trans (ws v hv) fit)) bot bot_kind
+
+theorem free_spine (i : Nat) (vs : List Term) (args : ∀ u ∈ vs, F1.Typable u) :
+    F1.Typable (Splice.apps (.var i) vs) :=
+  ⟨[],_,bot,trivial,env_wf _,free_spine_bottom i vs args (Nat.le_refl _)⟩
+
+/-- A typable term headed by a free variable can take the bottom declaration. -/
+theorem free_spine_at_bottom (good : F1.Typable (Splice.apps (.var i) vs))
+    (fit : freeWidth (Splice.apps (.var i) vs) ≤ n) :
+    F1.HasType [] (List.replicate n FreeHeadLowering.bottom)
+      (Splice.apps (.var i) vs) FreeHeadLowering.bottom :=
+  free_spine_bottom i vs (spine_good vs (fun _ sub => sub.first good)).2 fit
+
+/-- The argument of the leading redex is always a strict subterm. -/
+theorem Critical.operand (c : Critical (Splice.apps (.app (.lam b) u) vs)) : F1.Typable u :=
+  (spine_good vs c.smaller).1 u .argument
 
 private inductive Head : Term → Type where
   | lam (b : Term) : Head (.lam b)
@@ -223,7 +237,7 @@ private def head : (m : Term) → Head m
     | .var i vs => by simpa [Splice.apps,List.foldl_append] using Head.var i (vs ++ [u])
     | .redex b x vs => by simpa [Splice.apps,List.foldl_append] using Head.redex b x (vs ++ [u])
 
-private theorem beta_spine (step : Step m n) (vs : List Term) : Step (Splice.apps m vs) (Splice.apps n vs) := by
+theorem beta_spine (step : Step m n) (vs : List Term) : Step (Splice.apps m vs) (Splice.apps n vs) := by
   induction vs generalizing m n with
   | nil => exact step
   | cons _ _ ih => exact ih (.left step)

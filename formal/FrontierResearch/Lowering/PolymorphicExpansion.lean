@@ -96,6 +96,11 @@ private theorem unrename (ht : F1.HasType d g raw t) :
   | inst _ hk ih => exact fun m r out eq env => .inst (ih m r out eq env) hk
   | conv _ cv hk ih => exact fun m r out eq env => .conv (ih m r out eq env) cv hk
 
+/-- A term shifted past a fresh term binder can be typed without that binder. -/
+theorem drop_head (h : F1.HasType d (a :: g) (rename Nat.succ m) t) :
+    F1.HasType d g m t :=
+  unrename h m Nat.succ g rfl (fun _ _ _ look => look)
+
 /-- Reinsert a term declaration of any type at an unused index. -/
 theorem unused (h : F1.HasType d g (subst (eraseSub k w) b) t)
     (no : occurrences k b = 0) (a : Ty) : F1.HasType d (insertAt k a g) b t := by
@@ -163,8 +168,7 @@ private theorem abstract_once (h : F1.HasType d g m t) :
           subst (eraseSub (k+1) (rename Nat.succ w)) b := by rw [eraseSub_lift]
       obtain ⟨p, body, arg⟩ := ih b (rename Nat.succ w) (k+1) e once
         (by simp; omega) (well_cons hk wf)
-      have original := unrename arg w Nat.succ g rfl (fun _ _ _ look => look)
-      exact ⟨p, .lam hk body, original⟩
+      exact ⟨p, .lam hk body, drop_head arg⟩
   | @app d g f dom cod u hf hu ihf ihu =>
     intro b w k eq once bound wf
     cases b with
