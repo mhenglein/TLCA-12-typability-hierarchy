@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.RepeatedPackedObservation
 import FrontierResearch.Lowering.PackedObservation
 import FrontierResearch.Lowering.PackedCallers
 import FrontierResearch.Lowering.LeibnizOperand
