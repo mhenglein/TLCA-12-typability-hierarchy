@@ -84,25 +84,37 @@ private theorem different_tail (rest : Targets) (fresh : ∀ r ∈ rest.types, �
   | last j x => exact fresh _ (.head _) (RigidAtoms.conv_arr_parts eq).1
   | cons j x more => exact UnaryProbe.arrow_ne_all (RigidAtoms.conv_arr_parts eq).1.sym
 
+/-- A monomorphic third test; its arrow tree is asymmetric. -/
+def rightBranchInput := Ty.abs .star (.arr (.var 0) (.arr (.var 0) (.var 0)))
+
+private abbrev branch (t : Ty) := Ty.arr t (square t)
+private abbrev third (ps : Fin n → Ty) := atIndex (fun i => .app rightBranchInput (ps i))
+
 private theorem necessary (ps : Fin n → Ty) (ts : Targets)
-    (distinct : ts.types.Pairwise (fun a b => ¬ Conv a b))
     (kb : HasKind (List.replicate n .star) body .star) (nb : ConversionNormal.BetaNormal body)
     (l : Conv (body.subst (first ps)) (ts.pack id))
-    (r : Conv (body.subst (second ps)) (ts.pack square)) : Covers ps ts := by
+    (r : Conv (body.subst (second ps)) (ts.pack square))
+    (extra : ts.types.Pairwise (fun a b => ¬ Conv a b) ∨ Conv (body.subst (third ps)) (ts.pack branch)) :
+    Covers ps ts := by
   induction ts generalizing body with
   | last k x =>
     intro t mem
     have same : t = .all k x := by simpa [Targets.types] using mem
     exact same ▸ leaf_required ps kb nb l r
   | cons k x rest ih =>
-    obtain ⟨fresh,tail⟩ := List.pairwise_cons.mp distinct
     rcases UnaryProbe.proper_head (proper_context n) kb nb with ⟨i,look,rfl⟩ | ⟨a,b,rfl⟩ | ⟨j,v,rfl⟩
     · let idx : Fin n := ⟨i,position look⟩
-      change Conv (atIndex (fun j => .app arrowInput (ps j)) idx.val) _ at r
+      change Conv (atIndex (fun i => .app arrowInput (ps i)) idx.val) _ at r
       rw [atIndex_eq] at r
-      have split := RigidAtoms.conv_arr_parts ((show Conv (.app arrowInput (ps idx)) (square (ps idx))
+      have dup := RigidAtoms.conv_arr_parts ((show Conv (.app arrowInput (ps idx)) (square (ps idx))
         from .beta).sym.trans r)
-      exact (different_tail rest fresh (split.1.sym.trans split.2)).elim
+      rcases extra with distinct | s
+      · exact (different_tail rest (List.pairwise_cons.mp distinct).1 (dup.1.sym.trans dup.2)).elim
+      · change Conv (atIndex (fun i => .app rightBranchInput (ps i)) idx.val) _ at s
+        rw [atIndex_eq] at s
+        have tri := RigidAtoms.conv_arr_parts ((show Conv (.app rightBranchInput (ps idx)) (branch (ps idx))
+          from .beta).sym.trans s)
+        exact (UnaryProbe.arrow_ne_all (RigidAtoms.conv_arr_parts (dup.1.sym.trans tri.1)).2.sym).elim
     · obtain ⟨l1,l2⟩ := RigidAtoms.conv_arr_parts l
       obtain ⟨r1,r2⟩ := RigidAtoms.conv_arr_parts r
       cases kb with
@@ -112,7 +124,8 @@ private theorem necessary (ps : Fin n → Ty) (ts : Targets)
           intro t mem
           rcases List.mem_cons.mp mem with rfl | mr
           · exact leaf_required ps ka na l1 r1
-          · exact ih tail kb nb l2 r2 t mr
+          · exact ih kb nb l2 r2 (extra.imp (fun h => (List.pairwise_cons.mp h).2)
+              (fun s => (RigidAtoms.conv_arr_parts s).2)) t mr
     · exact (UnaryProbe.arrow_ne_all l.sym).elim
 
 private theorem build (ps : Fin n → Ty) (ts : Targets) (available : Covers ps ts) :
@@ -144,6 +157,13 @@ theorem all_of_cover {ps : Fin n → Ty} (available : Covers ps ts) :
   exact ⟨abstractArgs n b,abstract_kind (by simpa using kb),fun f =>
     (fills n b _).trans ((run f).trans (observer_at ts f).sym)⟩
 
+private theorem decoder_body {d : Ty} (kd : HasKind [] d (arrows n .star)) :
+    ∃ b, HasKind (List.replicate n .star) b .star ∧ ConversionNormal.BetaNormal b ∧
+      ∀ v : Fin n → Ty, Conv (applyVector d v) (b.subst (atIndex v)) := by
+  obtain ⟨b,e,kb,nb⟩ := normal_body n (LocalKinding.key_kind kd) (ConversionKeys.key kd).property.1
+  have eq : Conv d (abstractArgs n b) := e ▸ (ConversionKeys.key kd).property.2
+  exact ⟨b,kb,nb,fun v => (apply_congr eq (List.ofFn v)).trans (fills n b v)⟩
+
 /-- Even when the sample points are chosen after the observer, a closed
 Fω decoder agreeing on identity and duplication must store every distinct
 universal leaf of this single output. The converse supplies an F₁ decoder. -/
@@ -153,20 +173,48 @@ theorem two_rows_iff (ps : Fin n → Ty) (ts : Targets)
       Covers ps ts := by
   constructor
   · rintro ⟨d,kd,l,r⟩
-    obtain ⟨b,e,kb,nb⟩ := normal_body n (LocalKinding.key_kind kd) (ConversionKeys.key kd).property.1
-    have eq : Conv d (abstractArgs n b) := e ▸ (ConversionKeys.key kd).property.2
-    have atRow (v : Fin n → Ty) : Conv (applyVector d v) (b.subst (atIndex v)) :=
-      (apply_congr eq (List.ofFn v)).trans (fills n b v)
-    exact necessary ps ts distinct kb nb
+    obtain ⟨b,kb,nb,atRow⟩ := decoder_body kd
+    exact necessary ps ts kb nb
       ((atRow _).sym.trans (l.trans ((observer_at ts idInput).trans (pack_congr ts (fun _ => Conv.beta)))))
       ((atRow _).sym.trans (r.trans ((observer_at ts arrowInput).trans (pack_congr ts (fun _ => Conv.beta)))))
+      (.inl distinct)
   · intro avail
     obtain ⟨d,kd,run⟩ := all_of_cover avail
     exact ⟨d,F1.Embedding.hasKind_embed kd,run idInput,run arrowInput⟩
 
+/-- A third fixed monomorphic constructor removes the distinctness assumption
+on the universal leaves. Reconstructing the three rows is equivalent to
+storing every target up to conversion, which suffices for every input. -/
+theorem three_rows_iff (ps : Fin n → Ty) (ts : Targets) :
+    (∃ d, HasKind [] d (arrows n .star) ∧ Reads d ps ts idInput ∧
+      Reads d ps ts arrowInput ∧ Reads d ps ts rightBranchInput) ↔ Covers ps ts := by
+  constructor
+  · rintro ⟨d,kd,l,r,s⟩
+    obtain ⟨b,kb,nb,atRow⟩ := decoder_body kd
+    exact necessary ps ts kb nb
+      ((atRow _).sym.trans (l.trans ((observer_at ts idInput).trans (pack_congr ts (fun _ => Conv.beta)))))
+      ((atRow _).sym.trans (r.trans ((observer_at ts arrowInput).trans (pack_congr ts (fun _ => Conv.beta)))))
+      (.inr ((atRow _).sym.trans (s.trans ((observer_at ts rightBranchInput).trans (pack_congr ts (fun _ => Conv.beta))))))
+  · intro avail
+    obtain ⟨d,kd,run⟩ := all_of_cover avail
+    exact ⟨d,F1.Embedding.hasKind_embed kd,run idInput,run arrowInput,run rightBranchInput⟩
+
 private def betaSetoid : Setoid Ty where
   r := Conv
   iseqv := ⟨fun _ => .refl,fun h => h.sym,fun h j => h.trans j⟩
+
+private theorem length_le_of_cover {xs : List Ty} {ps : Fin n → Ty}
+    (distinct : xs.Pairwise (fun a b => ¬ Conv a b))
+    (cover : ∀ t ∈ xs, ∃ i, Conv (ps i) t) : xs.length ≤ n := by
+  let code : Ty → Quotient betaSetoid := Quotient.mk _
+  have nd : (xs.map code).Nodup :=
+    List.pairwise_map.mpr (distinct.imp (fun ne same => ne (Quotient.exact same)))
+  have sub : xs.map code ⊆ (List.ofFn ps).map code := by
+    intro x hx
+    obtain ⟨a,mem,rfl⟩ := List.mem_map.mp hx
+    obtain ⟨i,eq⟩ := cover a mem
+    exact List.mem_map.mpr ⟨ps i,List.mem_ofFn.mpr ⟨i,rfl⟩,Quotient.sound eq⟩
+  simpa using nd.length_le_of_subset sub
 
 /-- Exact number of stored points. Necessity allows any closed Fω decoder.
 The matching upper bound uses the universal targets themselves as the points. -/
@@ -177,19 +225,51 @@ theorem minimum_points (ts : Targets) (distinct : ts.types.Pairwise (fun a b => 
   constructor
   · intro n ps d kd l r
     have cover := (two_rows_iff ps ts distinct).mp ⟨d,kd,l,r⟩
-    let code : Ty → Quotient betaSetoid := Quotient.mk _
-    have nd : (ts.types.map code).Nodup :=
-      List.pairwise_map.mpr (distinct.imp (fun ne same => ne (Quotient.exact same)))
-    have sub : ts.types.map code ⊆ (List.ofFn ps).map code := by
-      intro x hx
-      obtain ⟨a,mem,rfl⟩ := List.mem_map.mp hx
-      obtain ⟨i,eq⟩ := cover a mem
-      exact List.mem_map.mpr ⟨ps i,List.mem_ofFn.mpr ⟨i,rfl⟩,Quotient.sound eq⟩
-    simpa using nd.length_le_of_subset sub
+    exact length_le_of_cover distinct cover
   · apply all_of_cover
     intro t mem
     obtain ⟨i,eq⟩ := List.get_of_mem mem
     exact ⟨i,eq ▸ .refl⟩
+
+private theorem representatives (xs : List Ty) :
+    ∃ rs : List Ty, rs ⊆ xs ∧ rs.Pairwise (fun a b => ¬ Conv a b) ∧
+      ∀ t ∈ xs, ∃ u ∈ rs, Conv u t := by
+  induction xs with
+  | nil => exact ⟨[],fun _ h => h,.nil,fun _ h => by cases h⟩
+  | cons a xs ih =>
+    obtain ⟨rs,sub,apart,cover⟩ := ih
+    by_cases hit : ∃ r ∈ rs, Conv r a
+    · refine ⟨rs,fun _ h => .tail _ (sub h),apart,?_⟩
+      intro t mem
+      rcases List.mem_cons.mp mem with rfl | mem
+      · exact hit
+      · exact cover t mem
+    · refine ⟨a :: rs, List.cons_subset_cons _ sub,
+        List.pairwise_cons.mpr ⟨fun t mem eq => hit ⟨t,mem,eq.sym⟩,apart⟩,?_⟩
+      intro t mem
+      rcases List.mem_cons.mp mem with rfl | mem
+      · exact ⟨_,.head _,.refl⟩
+      · obtain ⟨r,hr,eq⟩ := cover t mem
+        exact ⟨r,.tail _ hr,eq⟩
+
+/-- Store one representative of every β-class of leaves, drawn from the
+actual targets. Their number is the minimum, even with repeated leaves. -/
+theorem minimum_with_repeats (ts : Targets) :
+    ∃ rs : List Ty, rs ⊆ ts.types ∧ rs.Pairwise (fun a b => ¬ Conv a b) ∧ Covers rs.get ts ∧
+      (∀ {n} (ps : Fin n → Ty) {d}, HasKind [] d (arrows n .star) →
+        Reads d ps ts idInput → Reads d ps ts arrowInput → Reads d ps ts rightBranchInput →
+        rs.length ≤ n) ∧
+      (∃ d, F1.HasKind [] d (arrows rs.length .star) ∧ ∀ f, Reads d rs.get ts f) := by
+  obtain ⟨rs,sub,apart,reps⟩ := representatives ts.types
+  have available : Covers rs.get ts := by
+    intro t mem
+    obtain ⟨u,hu,eq⟩ := reps t mem
+    obtain ⟨i,hi⟩ := List.get_of_mem hu
+    exact ⟨i,hi ▸ eq⟩
+  refine ⟨rs,sub,apart,available,?_,all_of_cover available⟩
+  intro n ps d kd l r s
+  have hits := (three_rows_iff ps ts).mp ⟨d,kd,l,r,s⟩
+  exact length_le_of_cover apart (fun t mem => hits t (sub mem))
 
 /-- There are examples of every positive size, all tests inhabited by
 the same closed identity. Their observers have kind (★→★)→★. -/
