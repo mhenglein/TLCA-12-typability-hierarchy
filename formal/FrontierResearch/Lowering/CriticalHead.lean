@@ -249,6 +249,16 @@ private def head : (m : Term) → Head m
     | .var i vs => by simpa [Splice.apps,List.foldl_append] using Head.var i (vs ++ [u])
     | .redex b x vs => by simpa [Splice.apps,List.foldl_append] using Head.redex b x (vs ++ [u])
 
+/-- Every raw term is a lambda, a variable spine, or a head redex with
+zero or more trailing arguments. These cases do not use a typing judgment. -/
+theorem head_cases (m : Term) :
+    (∃ b, m = .lam b) ∨ (∃ i vs, m = Splice.apps (.var i) vs) ∨
+    ∃ b u vs, m = Splice.apps (.app (.lam b) u) vs := by
+  cases head m with
+  | lam b => exact .inl ⟨b,rfl⟩
+  | var i vs => exact .inr (.inl ⟨i,vs,rfl⟩)
+  | redex b u vs => exact .inr (.inr ⟨b,u,vs,rfl⟩)
+
 theorem beta_spine (step : Step m n) (vs : List Term) : Step (Splice.apps m vs) (Splice.apps n vs) := by
   induction vs generalizing m n with
   | nil => exact step

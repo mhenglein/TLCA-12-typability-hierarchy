@@ -17,10 +17,7 @@ theorem specialize (h : F1.HasType d g m scheme) (ka : F1.HasKind d a .star)
     (kb : F1.HasKind d b .star) : F1.HasType d g m (.arr a b) := by
   have both := F1.HasType.inst (F1.HasType.inst h ka) kb
   change F1.HasType d g m (.arr (instantiate (a.rename Nat.succ) b) b) at both
-  have drop : instantiate (a.rename Nat.succ) b = a := by
-    unfold instantiate
-    rw [ConversionCore.tySR]
-    exact ConversionCore.tyIdentity a
+  have drop : instantiate (a.rename Nat.succ) b = a := StateTransition.drop_rename a b
   simpa only [drop] using both
 
 /-- Follow an actual lambda derivation. At its term-introduction rule,

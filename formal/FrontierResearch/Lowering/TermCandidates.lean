@@ -158,7 +158,8 @@ private theorem subst_inst (b u : Term) (s : Nat → Term) :
     simp only [one,subst,lift,subst_rename]
     exact ((VariableSpine.subst_vars (s i) id).trans (rename_id _)).symm
 
-private theorem subst_step (h : Step m n) (s : Nat → Term) : Step (subst s m) (subst s n) := by
+/-- Simultaneous capture-avoiding substitution preserves a raw β-step. -/
+theorem subst_step (h : Step m n) (s : Nat → Term) : Step (subst s m) (subst s n) := by
   induction h generalizing s with
   | beta b u => rw [subst_inst]; exact .beta _ _
   | lam _ ih => exact .lam (ih (lift s))

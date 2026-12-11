@@ -114,7 +114,8 @@
         "research/claims/C157.md",
         "research/claims/C158.md",
         "research/claims/C161.md",
-        "reviews/2026-12-11-free-operand-order-two.lean"
+        "reviews/2026-12-11-free-operand-order-two.lean",
+        "research/claims/C165.md"
       ],
       "reviews": []
     },
@@ -6048,13 +6049,18 @@
       "status": "open",
       "path": "research/questions/Q139.md",
       "owner": "",
-      "next_step": "Test duplicating reductions when the operand itself cannot take bottom and several local demands survive.",
+      "next_step": "Test a lambda-producing operand with incompatible demand domains after the one-step exclusion. See Q144.",
       "depends_on": [
         "C161",
         "C162"
       ],
       "evidence": [
-        "research/claims/C162.md"
+        "research/claims/C162.md",
+        "research/claims/C164.md",
+        "research/claims/C165.md",
+        "research/claims/C166.md",
+        "research/claims/C167.md",
+        "research/claims/C168.md"
       ],
       "reviews": [
         "reviews/2026-12-11-free-operand.lean"
@@ -6080,6 +6086,197 @@
       "reviews": [
         "reviews/2026-12-11-open-heads.md",
         "reviews/2026-12-11-projection-requests.lean"
+      ]
+    },
+    {
+      "id": "C164",
+      "title": "A typed context cannot make an argument diverge if it computes a free head",
+      "status": "established",
+      "path": "research/claims/C164.md",
+      "owner": "",
+      "next_step": "Use a typing obstruction to test Q139.",
+      "depends_on": [
+        "C139",
+        "C162"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NeutralContext.lean",
+        "formal/FrontierResearch/Lowering/TermCandidates.lean",
+        "formal/FrontierResearch/Lowering/OmegaNormalization.lean",
+        "formal/FrontierResearch/Lowering/SubjectConfluence.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-neutral-context.lean"
+      ]
+    },
+    {
+      "id": "C165",
+      "title": "A universal arrow serves every request on a term that computes a lambda",
+      "status": "established",
+      "path": "research/claims/C165.md",
+      "owner": "",
+      "next_step": "Retain usable domains when the universal arrow is unavailable.",
+      "depends_on": [
+        "C144",
+        "C162"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/UniformArrowOperand.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-universal-arrow.lean"
+      ]
+    },
+    {
+      "id": "C166",
+      "title": "A result can be traced to an outer free variable through nested head redexes",
+      "status": "established",
+      "path": "research/claims/C166.md",
+      "owner": "",
+      "next_step": "Test heads supplied by actual arguments.",
+      "depends_on": [
+        "C147",
+        "C148",
+        "C162"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/HeadResultPath.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-head-result-path.lean"
+      ]
+    },
+    {
+      "id": "C167",
+      "title": "One β-step settles the bottom typing and restricts every remaining failure",
+      "status": "established",
+      "path": "research/claims/C167.md",
+      "owner": "",
+      "next_step": "Test the function operand with two or more surviving requests.",
+      "depends_on": [
+        "C164",
+        "C165",
+        "C166"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreeHeadStep.lean",
+        "formal/FrontierResearch/Lowering/BottomObstruction.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-one-free-step.lean"
+      ]
+    },
+    {
+      "id": "C168",
+      "title": "Repeated calls can keep a fixed input type and vary their last result",
+      "status": "established",
+      "path": "research/claims/C168.md",
+      "owner": "",
+      "next_step": "Try to keep several original input types in Q144.",
+      "depends_on": [
+        "C165",
+        "C166"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FixedCallDomain.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-universal-arrow.lean"
+      ]
+    },
+    {
+      "id": "Q140",
+      "title": "Can divergence in a typed context distinguish an argument that reduces to a free head?",
+      "status": "resolved",
+      "path": "research/questions/Q140.md",
+      "owner": "",
+      "next_step": "Use a typing obstruction to test Q139.",
+      "depends_on": [
+        "C164"
+      ],
+      "evidence": [
+        "research/claims/C164.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-neutral-context.lean"
+      ]
+    },
+    {
+      "id": "Q141",
+      "title": "Can one declaration serve every use of a function that admits arbitrary input and output types?",
+      "status": "resolved",
+      "path": "research/questions/Q141.md",
+      "owner": "",
+      "next_step": "Retain usable domains when the universal arrow is unavailable.",
+      "depends_on": [
+        "C165"
+      ],
+      "evidence": [
+        "research/claims/C165.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-universal-arrow.lean"
+      ]
+    },
+    {
+      "id": "Q142",
+      "title": "Can an outer free result be recovered through nested duplicating redexes?",
+      "status": "resolved",
+      "path": "research/questions/Q142.md",
+      "owner": "",
+      "next_step": "Test heads supplied by actual arguments.",
+      "depends_on": [
+        "C166"
+      ],
+      "evidence": [
+        "research/claims/C166.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-head-result-path.lean"
+      ]
+    },
+    {
+      "id": "Q143",
+      "title": "Does one ordinary β-step to any free head suffice for a bottom typing?",
+      "status": "resolved",
+      "path": "research/questions/Q143.md",
+      "owner": "",
+      "next_step": "Test the function operand with two or more surviving requests.",
+      "depends_on": [
+        "C167"
+      ],
+      "evidence": [
+        "research/claims/C167.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-one-free-step.lean"
+      ]
+    },
+    {
+      "id": "Q144",
+      "title": "Can the result of a repeated function call change while all original input choices remain available?",
+      "status": "open",
+      "path": "research/questions/Q144.md",
+      "owner": "",
+      "next_step": "Try to keep several original input types in Q144.",
+      "depends_on": [
+        "C168"
+      ],
+      "evidence": [
+        "research/claims/C168.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-computed-free-heads.md",
+        "reviews/2026-12-11-universal-arrow.lean"
       ]
     }
   ]

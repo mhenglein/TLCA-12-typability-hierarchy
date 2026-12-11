@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.UniformArrowOperand
+import FrontierResearch.Lowering.FixedCallDomain
 
 /- An actual order-two source, a same-term F₁ target, and a negative guard. -/
 namespace UniversalArrowReview
@@ -72,4 +72,32 @@ theorem erased_control :
 #print axioms source
 #print axioms target
 #print axioms erased_control
+
+-- Keep the real domain U = ∀X.X→X. The erased self-application x x is
+-- typable there. Every result can still be chosen independently.
+private theorem guarded_fixed : F1.HasType [] (context 1) guarded (FixedCallDomain.scheme Rigid.unitTy) := by
+  have ku : F1.HasKind [] Rigid.unitTy .star := .all (.arr (.var rfl) (.var rfl))
+  have x : F1.HasType [] [Rigid.unitTy,bot] (.var 0) Rigid.unitTy := .var rfl ku
+  have xx := F1.HasType.app (F1.HasType.inst x ku) x
+  have ordinary : F1.HasType [] (context 1) guarded (.arr Rigid.unitTy bot) :=
+    .lam ku (.app (.lam ku (.var rfl kb)) xx)
+  exact FixedCallDomain.from_body (.beta (.outer (by decide))) ordinary
+
+private def chain (k : Nat) := F1.Q010.iterTerm (.var 0) Term.identity k
+
+private theorem unroll (k : Nat) : inst (chain k) guarded = F1.Q010.iterTerm guarded Term.identity k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => exact congrArg (Term.app guarded) ih
+
+theorem any_depth (k : Nat) :
+    FreeOperand.AtBottom (.app (.lam (chain (k+1))) guarded) ∧
+    Steps (.app (.lam (chain (k+1))) guarded) (.var 0) := by
+  have seed : F1.HasType [] (context 1) Term.identity Rigid.unitTy :=
+    .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+  refine ⟨⟨1, FixedCallDomain.shared guarded_fixed seed k kb⟩, .cons (.beta _ _) ?_⟩
+  rw [unroll]
+  exact .cons (.beta _ _) (.cons (.beta _ _) (.refl _))
+
+#print axioms any_depth
 end UniversalArrowReview

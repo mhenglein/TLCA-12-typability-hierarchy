@@ -1,3 +1,5 @@
+import FrontierResearch.Lowering.BottomObstruction
+import FrontierResearch.Lowering.FixedCallDomain
 import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders

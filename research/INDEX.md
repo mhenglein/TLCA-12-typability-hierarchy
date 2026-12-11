@@ -672,6 +672,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test a mixed pair of surviving requests over every admissible typing, not just one fixed result.
 
+- [C164: A typed context cannot make an argument diverge if it computes a free head](../research/claims/C164.md) (established)
+  - Owner: unassigned
+  - Next: Use a typing obstruction to test Q139.
+
+- [C165: A universal arrow serves every request on a term that computes a lambda](../research/claims/C165.md) (established)
+  - Owner: unassigned
+  - Next: Retain usable domains when the universal arrow is unavailable.
+
+- [C166: A result can be traced to an outer free variable through nested head redexes](../research/claims/C166.md) (established)
+  - Owner: unassigned
+  - Next: Test heads supplied by actual arguments.
+
+- [C167: One β-step settles the bottom typing and restricts every remaining failure](../research/claims/C167.md) (established)
+  - Owner: unassigned
+  - Next: Test the function operand with two or more surviving requests.
+
+- [C168: Repeated calls can keep a fixed input type and vary their last result](../research/claims/C168.md) (established)
+  - Owner: unassigned
+  - Next: Try to keep several original input types in Q144.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1230,4 +1250,24 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q139: Can a typable argument that reduces to a free head take the type ∀X.X?](../research/questions/Q139.md) (open)
   - Owner: unassigned
-  - Next: Test duplicating reductions when the operand itself cannot take bottom and several local demands survive.
+  - Next: Test a lambda-producing operand with incompatible demand domains after the one-step exclusion. See Q144.
+
+- [Q140: Can divergence in a typed context distinguish an argument that reduces to a free head?](../research/questions/Q140.md) (resolved)
+  - Owner: unassigned
+  - Next: Use a typing obstruction to test Q139.
+
+- [Q141: Can one declaration serve every use of a function that admits arbitrary input and output types?](../research/questions/Q141.md) (resolved)
+  - Owner: unassigned
+  - Next: Retain usable domains when the universal arrow is unavailable.
+
+- [Q142: Can an outer free result be recovered through nested duplicating redexes?](../research/questions/Q142.md) (resolved)
+  - Owner: unassigned
+  - Next: Test heads supplied by actual arguments.
+
+- [Q143: Does one ordinary β-step to any free head suffice for a bottom typing?](../research/questions/Q143.md) (resolved)
+  - Owner: unassigned
+  - Next: Test the function operand with two or more surviving requests.
+
+- [Q144: Can the result of a repeated function call change while all original input choices remain available?](../research/questions/Q144.md) (open)
+  - Owner: unassigned
+  - Next: Try to keep several original input types in Q144.
