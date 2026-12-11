@@ -1,6 +1,6 @@
 # Sources
 
-For proof work, start with the [literature guide](literature.md). Its sections map the published rules, known examples, and earlier collapse attempts to the open questions. Use the same citation keys in notes and papers. [BibTeX library](references.bib) · [Search log](search-log.md) · [PDF checksums](checksums.md)
+For proof work, start with the [literature guide](literature.md). Its sections map the published rules, known examples, and earlier collapse attempts to the open questions. Use the same citation keys in notes and papers. [BibTeX library](references.bib) · [Search log](search-log.md) · [Source-file checksums](checksums.md)
 
 ## Primary sources inspected
 
@@ -22,6 +22,8 @@ For proof work, start with the [literature guide](literature.md). Its sections m
 | SW12 | [Srivathsan and Walukiewicz on finite completeness](https://www.labri.fr/perso/igw/Papers/igw-statman.pdf) | Sections 2 and 4 use βη-equivalence and finite models. [Comparison with the unary code test](../research/claims/C036.md). |
 | MAL92 | [Malecki, doctoral thesis on System F](https://theses.fr/1992PA077261) | The national register gives Paris 7, 1992. Its abstract describes decidable typability for a class of System F terms. [RDF metadata and abstract](https://theses.fr/api/v1/export/rdf/1992PA077261) |
 | MAL93 | [Małecki, restricted System F](https://www.persee.fr/doc/cras_0764-4442_1993_num_316_11_57180) | Page 1111 gives the grammar for F′. The paper addresses second-order typability. |
+| Robinson65 | [Robinson, A Machine-Oriented Logic Based on the Resolution Principle](https://web.stanford.edu/class/linguist289/robinson65.pdf) | §5, printed pp. 32 and 34, gives the syntactic disagreement and occurrence test used for context in C107. |
+| CambridgeL281718 | [Cambridge L28 notes, Lambda calculus](https://www.cl.cam.ac.uk/teaching/1718/L28/04-lambda-notes.pdf#page=6) | §1.5, printed p. 24, gives the Leibniz equality type used in C110. |
 | KRI07 | [Krivine, A call-by-name lambda-calculus machine](https://www.irif.fr/~krivine/articles/lazymach.pdf) | The introduction and machine rules give the operational background for the F₁ weak-head check. |
 
 [Subject expansion for a non-erasing redex](literature.md#rebuilding-a-non-erasing-redex) links Dudenhefner’s workshop paper [DUD24] and its Coq proof. It also pinpoints the difference between the intersection-type rule there and the single F₁ declaration needed in Q056.

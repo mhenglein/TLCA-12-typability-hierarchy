@@ -1,12 +1,11 @@
-# Checksums for locally inspected open PDFs
+# Checksums for inspected source files
 
-The project does not redistribute these PDFs. The files were fetched to a
-temporary directory on 8–10 December 2026 only to make the page locators and
-checksums reproducible. SHA-256 values identify the editions inspected; a
-future fetch may differ if the host replaces a file.
+We inspected these files in temporary directories on 8–11 December 2026. Each SHA-256 value identifies the edition used for its page references.
 
 | Key | URL | Bytes | SHA-256 | Inspected locator |
 | --- | --- | ---: | --- | --- |
+| Robinson65 | [Stanford course copy](https://web.stanford.edu/class/linguist289/robinson65.pdf) | 1103738 | `757c6bcef2e07fdae1e604cea0556413b82ad46f3f26d62dbc20f30675b9886b` | §5, printed pp. 32 and 34, the first disagreement, occurrence check and unification theorem. |
+| CambridgeL281718 | [Cambridge L28 course notes](https://www.cl.cam.ac.uk/teaching/1718/L28/04-lambda-notes.pdf) | 248387 | `cbac6f23fb6a3db1dac5023e8ab6fc86cbe7f4b77dec1d73700ee6804052b870` | §1.5, printed p. 24, PDF p. 6, encoding equality in System Fω. |
 | BAKEL94 | [Imperial author copy](https://www.doc.ic.ac.uk/~svb/Research/Papers/LFCS94.pdf) | 368904 | `21682875a944ff2fe64fb537ee8f9bb58e70ed9683e01b9d340e380101dd6032` | PDF p. 8, proof of Theorem 2.8, and p. 13, reference 10. |
 | WEL93 | [Boston University preliminary draft](https://open.bu.edu/server/api/core/bitstreams/8c90af75-0d6e-49c7-b6bd-4de13d0b53e9/content) | 244814 | `8a5c90649bd445225cfe80fb66b6ba37ac250d604ec32624b3e8229addca27ed` | PDF p. 19, reference 3. [University record](https://hdl.handle.net/2144/1474) |
 | BAKEL97 | [Imperial author copy](https://www.doc.ic.ac.uk/~svb/Research/Papers/APAL97.pdf) | 807674 | `938a94f97a1d8526d1cbf80ba9b37f829211cc493501983f35aa425c5bab4703` | Type-assignment rules and cube, pages 267–303. |
