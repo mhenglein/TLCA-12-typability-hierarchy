@@ -6045,7 +6045,7 @@
       "status": "open",
       "path": "research/questions/Q139.md",
       "owner": "",
-      "next_step": "Determine whether arbitrary duplicating reductions ending at a free head preserve a bottom typing.",
+      "next_step": "Test duplicating reductions when the operand itself cannot take bottom and several local demands survive.",
       "depends_on": [
         "C161",
         "C162"

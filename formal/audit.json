@@ -13145,6 +13145,21 @@
       "name": "FrontierResearch.Lowering.FreeOperand.minimal",
       "module": "FrontierResearch.Lowering.FreeOperand",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreeOperand.restore_bottom",
+      "module": "FrontierResearch.Lowering.FreeOperand",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreeOperand.expand_bottom",
+      "module": "FrontierResearch.Lowering.FreeOperand",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreeOperand.critical_head_no_bottom",
+      "module": "FrontierResearch.Lowering.FreeOperand",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

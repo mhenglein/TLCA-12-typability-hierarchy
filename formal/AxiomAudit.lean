@@ -2631,3 +2631,6 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FreeOperand.critical_no_bottom
 #print axioms FrontierResearch.Lowering.FreeOperand.critical
 #print axioms FrontierResearch.Lowering.FreeOperand.minimal
+#print axioms FrontierResearch.Lowering.FreeOperand.restore_bottom
+#print axioms FrontierResearch.Lowering.FreeOperand.expand_bottom
+#print axioms FrontierResearch.Lowering.FreeOperand.critical_head_no_bottom

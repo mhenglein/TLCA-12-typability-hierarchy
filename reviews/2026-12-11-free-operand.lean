@@ -47,11 +47,29 @@ example (hf : F1.Typable f) :
   apply apply_at_bottom _ hf
   exact linear (.cons (.beta (.var 0) _ rfl) (.refl _)) duplicated
 
+-- Supply the receiver K to the local parameter h. Both x's in λh.h x x
+-- survive the usual occurrence count, and there is a trailing argument.
+private def localPair : Term := .lam (.app (.app (.var 0) (.var 1)) (.var 1))
+private abbrev receiver := Ty.arr bot (.arr bot bot)
+private theorem kb : F1.HasKind [] bot .star := .all (.var rfl)
+
+theorem two_local_demands :
+    FreeArgumentDemands.count 0 localPair = 2 ∧
+    AtBottom (Splice.apps (.app (.lam localPair) (.var 0)) [Term.kestrel]) := by
+  have kr : F1.HasKind [] receiver .star := .arr kb (.arr kb kb)
+  have h : F1.HasType [] [receiver,bot] (.var 0) receiver := .var rfl kr
+  have z : F1.HasType [] [receiver,bot] (.var 1) bot := .var rfl kb
+  have rx : F1.HasType [] [bot] Term.kestrel receiver := .lam kb (.lam kb (.var rfl kb))
+  have red : AtBottom (Splice.apps (Subject.inst localPair (.var 0)) [Term.kestrel]) :=
+    ⟨1, .app (.lam kr (.app (.app h z) z)) rx⟩
+  exact ⟨rfl, expand_bottom (free_at_bottom rfl (var_ok 0)) red⟩
+
 -- An independently typable closed identity cannot take bottom.
 example : F1.Typable Term.identity ∧ ¬ AtBottom Term.identity :=
   ⟨⟨[],[],_,trivial,by simp,F1.polymorphicIdentity⟩, fun h => no_lambda h (.refl _)⟩
 
 #print axioms duplicated
+#print axioms two_local_demands
 #print axioms FreeOperand.minimal
 
 end FreeOperandReview

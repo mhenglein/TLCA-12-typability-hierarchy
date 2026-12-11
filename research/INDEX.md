@@ -1226,4 +1226,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q139: Can a typable argument that reduces to a free head take the type ∀X.X?](../research/questions/Q139.md) (open)
   - Owner: unassigned
-  - Next: Determine whether arbitrary duplicating reductions ending at a free head preserve a bottom typing.
+  - Next: Test duplicating reductions when the operand itself cannot take bottom and several local demands survive.

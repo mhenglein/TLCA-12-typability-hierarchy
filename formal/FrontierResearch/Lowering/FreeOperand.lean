@@ -122,6 +122,36 @@ theorem expand (bound : FreeArgumentDemands.count 0 b ≤ 1) (hu : F1.Typable u)
   obtain ⟨_, arg⟩ := CriticalHead.common_context (n := N) hu (Nat.le_max_right ..)
   exact ⟨N, FreeArgumentDemands.restore trivial bound arg (grow typed (Nat.le_max_left ..))⟩
 
+/-- A bottom-typed head operand can meet every request in a marked
+contractum. Exact re-expansion permits arbitrary duplication and trailing calls. -/
+theorem restore_bottom (first : F1.FirstContext d) (hu : F1.HasType [] (context n) u bot)
+    (red : F1.HasType d (context n) (Splice.apps (Subject.inst b u) vs) t) :
+    F1.HasType d (context n) (Splice.apps (.app (.lam b) u) vs) t := by
+  obtain ⟨xs, _, each, replay⟩ := head_requests first red
+  apply replay hu
+  intro a mem
+  have ka := F1.Boundary.typing_is_proper (each a mem)
+  exact .inst (.var (a := bot) rfl (.all (.var rfl))) ka
+
+/-- Both the operand and the reduct can bring their own bottom typings.
+Unlike a bound on uses, this condition also handles two or more local demands. -/
+theorem expand_bottom (arg : AtBottom u) (red : AtBottom (Splice.apps (Subject.inst b u) vs)) :
+    AtBottom (Splice.apps (.app (.lam b) u) vs) := by
+  obtain ⟨n,hu⟩ := arg
+  obtain ⟨j,hr⟩ := red
+  exact ⟨max n j, restore_bottom trivial (grow hu (Nat.le_max_left ..)) (grow hr (Nat.le_max_right ..))⟩
+
+/-- The operand supplied to the head binder of a critical call cannot
+have a bottom typing, even when other arguments follow the redex. -/
+theorem critical_head_no_bottom
+    (c : CriticalHead.Critical (Splice.apps (.app (.lam b) u) vs)) : ¬ AtBottom u := by
+  rintro ⟨n,hu⟩
+  let red := Splice.apps (Subject.inst b u) vs
+  let N := max n (freeWidth red)
+  have good : F1.Typable red := c.smaller _ (.step (CriticalHead.beta_spine (.beta b u) vs))
+  obtain ⟨t,typed⟩ := CriticalHead.common_context (n := N) good (Nat.le_max_right ..)
+  exact c.fails ⟨[],context N,t,trivial,env_wf N,restore_bottom trivial (grow hu (Nat.le_max_left ..)) typed⟩
+
 /-- Reaching a lambda rules out a bottom typing. -/
 theorem no_lambda (h : AtBottom v) (steps : Subject.Steps v (.lam b)) : False := by
   obtain ⟨n, typed⟩ := h
