@@ -70,6 +70,12 @@ private theorem mapHoles_run (f : Fin n → Fin m) (s : Shell n)
 private def valueAt (xs : List Ty) (h : xs.length = n) (i : Fin n) : Ty :=
   xs.get ⟨i.val, by rw [h]; exact i.isLt⟩
 
+private theorem ofFn_valueAt {xs : List Ty} {n : Nat} (h : xs.length = n) :
+    List.ofFn (fun i : Fin n => valueAt xs h i) = xs := by
+  subst n
+  simp only [valueAt, List.get_eq_getElem]
+  exact List.ofFn_getElem
+
 private theorem valueAt_take {xs : List Ty} {m q : Nat}
     (h : xs.length = m + q)
     (i : Fin m) :
@@ -173,5 +179,135 @@ theorem Plan.run_agree (p : CanonicalCuts.Plan) (depth : Nat) :
     p.run depth =
       (ofOperation p.operation).run depth (planHoles p) := by
   exact operation_run_agree p.operation depth p.children p.complete
+
+private theorem mapHoles_scoped (f : Fin n → Fin m) {s : Shell n}
+    (h : ScopedAt depth s) :
+    ScopedAt depth (Shell.mapHoles f s) := by
+  induction s generalizing depth with
+  | hole => trivial
+  | bound i => exact h
+  | outer i => trivial
+  | arr _ _ il ir => exact ⟨il h.1, ir h.2⟩
+  | all _ _ ih => exact ih h
+  | abs _ _ ih => exact ih h
+  | app _ _ il ir => exact ⟨il h.1, ir h.2⟩
+
+private theorem extracted_scoped
+    (cut : Bool) (locals ambient : List Kind) (t : Ty) :
+    ScopedAt locals.length
+      (ofOperation (CanonicalCuts.extractAt cut locals ambient t).operation) := by
+  induction t generalizing locals cut with
+  | var i =>
+      by_cases hc : cut = true ∧ ProperCut.eligible locals ambient (.var i) = true
+      · rw [CanonicalCuts.extractAt, if_pos hc]
+        simp [CanonicalCuts.Plan.cut, ofOperation, ScopedAt]
+      · by_cases hl : i < locals.length
+        · rw [CanonicalCuts.extractAt, if_neg hc, dif_pos hl]
+          simp [CanonicalCuts.Plan.bound, ofOperation, ScopedAt, hl]
+        · rw [CanonicalCuts.extractAt, if_neg hc, dif_neg hl]
+          simp [CanonicalCuts.Plan.outer, ofOperation, ScopedAt]
+  | arr a b ia ib =>
+      by_cases hc : cut = true ∧ ProperCut.eligible locals ambient (.arr a b) = true
+      · rw [CanonicalCuts.extractAt, if_pos hc]
+        simp [CanonicalCuts.Plan.cut, ofOperation, ScopedAt]
+      · rw [CanonicalCuts.extractAt, if_neg hc]
+        change ScopedAt locals.length
+          (.arr (Shell.mapHoles (leftHoles _ _)
+              (ofOperation (CanonicalCuts.extractAt true locals ambient a).operation))
+            (Shell.mapHoles (rightHoles _ _)
+              (ofOperation (CanonicalCuts.extractAt true locals ambient b).operation)))
+        exact ⟨mapHoles_scoped (leftHoles _ _) (ia (cut := true) (locals := locals)),
+          mapHoles_scoped (rightHoles _ _) (ib (cut := true) (locals := locals))⟩
+  | app f a ihf iha =>
+      by_cases hc : cut = true ∧ ProperCut.eligible locals ambient (.app f a) = true
+      · rw [CanonicalCuts.extractAt, if_pos hc]
+        simp [CanonicalCuts.Plan.cut, ofOperation, ScopedAt]
+      · rw [CanonicalCuts.extractAt, if_neg hc]
+        change ScopedAt locals.length
+          (.app (Shell.mapHoles (leftHolesApp _ _)
+              (ofOperation (CanonicalCuts.extractAt true locals ambient f).operation))
+            (Shell.mapHoles (rightHolesApp _ _)
+              (ofOperation (CanonicalCuts.extractAt true locals ambient a).operation)))
+        exact ⟨mapHoles_scoped (leftHolesApp _ _)
+            (ihf (cut := true) (locals := locals)),
+          mapHoles_scoped (rightHolesApp _ _)
+            (iha (cut := true) (locals := locals))⟩
+  | all k b ih =>
+      by_cases hc : cut = true ∧ ProperCut.eligible locals ambient (.all k b) = true
+      · rw [CanonicalCuts.extractAt, if_pos hc]
+        simp [CanonicalCuts.Plan.cut, ofOperation, ScopedAt]
+      · rw [CanonicalCuts.extractAt, if_neg hc]
+        change ScopedAt (locals.length + 1)
+          (ofOperation (CanonicalCuts.extractAt true (k :: locals) ambient b).operation)
+        exact ih (cut := true) (locals := k :: locals)
+  | abs k b ih =>
+      by_cases hc : cut = true ∧ ProperCut.eligible locals ambient (.abs k b) = true
+      · rw [CanonicalCuts.extractAt, if_pos hc]
+        simp [CanonicalCuts.Plan.cut, ofOperation, ScopedAt]
+      · rw [CanonicalCuts.extractAt, if_neg hc]
+        change ScopedAt (locals.length + 1)
+          (ofOperation (CanonicalCuts.extractAt true (k :: locals) ambient b).operation)
+        exact ih (cut := true) (locals := k :: locals)
+
+/-- The Fω meaning of a canonical operation.  Its `outer` slots are the
+ambient de Bruijn variables; its proper children become the operation inputs.
+-/
+def meaning (op : CanonicalCuts.Operation) : Ty :=
+  ShellOperation.operation (ofOperation op) (fun i => Ty.var i)
+
+private theorem renameDepth_var (depth i : Nat) :
+    FiniteClients.renameDepth depth (.var i) = .var (depth + i) := by
+  induction depth with
+  | zero => simp [FiniteClients.renameDepth]
+  | succ depth ih =>
+      simp [FiniteClients.renameDepth, ih, Ty.rename, Nat.succ_add]
+
+private theorem runWith_var (s : Shell n) (depth : Nat)
+    (holes : Fin n → Ty) :
+    s.runWith depth holes (fun i => Ty.var i) = s.run depth holes := by
+  induction s generalizing depth with
+  | hole => rfl
+  | bound => rfl
+  | outer i => simp [ScopedShells.Shell.runWith, ScopedShells.Shell.run,
+      renameDepth_var, Nat.add_comm]
+  | arr _ _ ihl ihr =>
+      simp only [ScopedShells.Shell.runWith, ScopedShells.Shell.run, ihl, ihr]
+  | all _ _ ih =>
+      simp only [ScopedShells.Shell.runWith, ScopedShells.Shell.run, ih]
+  | abs _ _ ih =>
+      simp only [ScopedShells.Shell.runWith, ScopedShells.Shell.run, ih]
+  | app _ _ ihf iha =>
+      simp only [ScopedShells.Shell.runWith, ScopedShells.Shell.run, ihf, iha]
+
+/-- The extracted operation, when applied to its canonical children, rebuilds
+the original source type. -/
+theorem extracted_apply {ctx : List Kind} {t : Ty}
+    (kt : HasKind ctx t .star) :
+    Conv
+      (GenericInterfaceSelectors.applyArgs
+        (meaning (CanonicalCuts.extract [] ctx t).operation)
+        (CanonicalCuts.extract [] ctx t).children) t := by
+  let p := CanonicalCuts.extract [] ctx t
+  have scopeOk : ScopedAt 0 (ofOperation p.operation) := by
+    change ScopedAt 0 (ofOperation
+      (CanonicalCuts.extractAt false [] ctx t).operation)
+    exact extracted_scoped false [] ctx t
+  have applied := ShellOperation.operation_apply scopeOk
+    (fun i => Ty.var i) (planHoles p)
+  have values : List.ofFn (planHoles p) = p.children := by
+    exact ofFn_valueAt p.complete
+  have source : (ofOperation p.operation).run 0 (planHoles p) = t := by
+    exact (Plan.run_agree p 0).symm.trans (CanonicalCuts.run_extract kt)
+  have applied' : Conv
+      (GenericInterfaceSelectors.applyArgs
+        (ShellOperation.operation (ofOperation p.operation) (fun i => Ty.var i))
+        (List.ofFn (planHoles p)))
+      ((ofOperation p.operation).run 0 (planHoles p)) := by
+    simpa only [GenericInterfaceSelectors.applyVector, runWith_var] using applied
+  change Conv (GenericInterfaceSelectors.applyArgs
+    (ShellOperation.operation (ofOperation p.operation) (fun i => Ty.var i))
+    p.children) t
+  rw [← values]
+  exact applied'.trans (source ▸ Conv.refl)
 
 end FrontierResearch.Lowering.CanonicalOperation
