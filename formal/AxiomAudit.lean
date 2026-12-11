@@ -2784,3 +2784,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.DomainProbe.free
 #print axioms FrontierResearch.Lowering.DomainProbe.no_first
 #print axioms FrontierResearch.Lowering.DomainProbe.no_bottom
+#print axioms FrontierResearch.Lowering.FreeHeadConflict.Q
+#print axioms FrontierResearch.Lowering.FreeHeadConflict.padded
+#print axioms FrontierResearch.Lowering.FreeHeadConflict.incompatible
+#print axioms FrontierResearch.Lowering.FreeHeadConflict.conflict

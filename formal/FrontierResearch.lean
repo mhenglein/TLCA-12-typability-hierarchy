@@ -9,6 +9,7 @@ import FrontierResearch.Lowering.BottomCounterexample
 import FrontierResearch.Lowering.UniversalRequests
 import FrontierResearch.Lowering.GuardScheme
 import FrontierResearch.Lowering.DomainProbe
+import FrontierResearch.Lowering.FreeHeadConflict
 import FrontierResearch.Lowering.ProjectionRequests
 import FrontierResearch.Lowering.OpenHeadSource
 import FrontierResearch.Lowering.LeadingBinders

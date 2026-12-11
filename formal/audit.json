@@ -13910,6 +13910,26 @@
       "name": "FrontierResearch.Lowering.DomainProbe.no_bottom",
       "module": "FrontierResearch.Lowering.DomainProbe",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreeHeadConflict.Q",
+      "module": "FrontierResearch.Lowering.FreeHeadConflict",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreeHeadConflict.padded",
+      "module": "FrontierResearch.Lowering.FreeHeadConflict",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreeHeadConflict.incompatible",
+      "module": "FrontierResearch.Lowering.FreeHeadConflict",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreeHeadConflict.conflict",
+      "module": "FrontierResearch.Lowering.FreeHeadConflict",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }
