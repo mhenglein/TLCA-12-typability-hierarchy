@@ -626,11 +626,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C152: Two fixed input types can rule out every typing of the original call](../research/claims/C152.md) (established)
   - Owner: unassigned
-  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
 
 - [C153: One identity declaration supplies an asymmetric bare type and every actual call](../research/claims/C153.md) (established)
   - Owner: unassigned
-  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+
+- [C154: Every single bare identity type can coexist with every actual call](../research/claims/C154.md) (established)
+  - Owner: unassigned
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+
+- [C155: Only bare identity requests need to agree in a critical head](../research/claims/C155.md) (established)
+  - Owner: unassigned
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+
+- [C156: One bare projection type can rule out a partially applied call](../research/claims/C156.md) (established)
+  - Owner: unassigned
+  - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
+
+- [C157: Any one bare projection type can coexist with all fully applied calls](../research/claims/C157.md) (established)
+  - Owner: unassigned
+  - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
 
 ## Experiments
 
@@ -662,7 +678,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Analyze a duplicating critical call with at least one use outside the arguments of free functions.
+  - Next: Test a critical identity head with two bare uses or a projection head with both partial and full calls.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -1118,7 +1134,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q121: Can a critical head on I or K always choose compatible source requests?](../research/questions/Q121.md) (open)
   - Owner: unassigned
-  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
 
 - [Q122: Can all fully applied uses of I or K share its usual polymorphic declaration?](../research/questions/Q122.md) (resolved)
   - Owner: unassigned
@@ -1138,12 +1154,40 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q126: Can fixed input types force incompatible uses in every typing?](../research/questions/Q126.md) (resolved)
   - Owner: unassigned
-  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
 
 - [Q127: Can a bare asymmetric identity type coexist with every actual call?](../research/questions/Q127.md) (resolved)
   - Owner: unassigned
-  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
 
-- [Q128: Can each single bare identity type coexist with all actual calls?](../research/questions/Q128.md) (open)
+- [Q128: Can each single bare identity type coexist with all actual calls?](../research/questions/Q128.md) (resolved)
   - Owner: unassigned
-  - Next: Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+
+- [Q129: Can a critical identity head have at most one unapplied use of its parameter?](../research/questions/Q129.md) (resolved)
+  - Owner: unassigned
+  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+
+- [Q130: Can each bare type of the first projection coexist with every one-argument call?](../research/questions/Q130.md) (resolved)
+  - Owner: unassigned
+  - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
+
+- [Q131: Can one projection declaration serve a bare type and all fully applied calls?](../research/questions/Q131.md) (resolved)
+  - Owner: unassigned
+  - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
+
+- [Q132: Can two bare identity requests always be made compatible by retyping the reduct?](../research/questions/Q132.md) (open)
+  - Owner: unassigned
+  - Next: Try two local consumers whose input types are tied by the raw term. The closed fixed-consumer examples admit a compatible retyping.
+
+- [Q133: Which uses still need to agree in a critical head supplied by K?](../research/questions/Q133.md) (open)
+  - Owner: unassigned
+  - Next: Replay a fully applied K under binders while preserving the typings of both operands, then test a body with one bare use.
+
+- [Q134: Does a forced two-bare conflict imply incompatible constraint paths on the raw term?](../research/questions/Q134.md) (open)
+  - Owner: unassigned
+  - Next: Identify the shared scheme variable, address and disjoint owner sets required by Pistone's test, or show where the inference fails.
+
+- [Q135: Must two bare identity uses lie outside direct arguments to free functions?](../research/questions/Q135.md) (open)
+  - Owner: master
+  - Next: Combine free-headed argument retyping with the exact bare-request filter and test a mixed local and free consumer.

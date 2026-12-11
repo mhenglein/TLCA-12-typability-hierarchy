@@ -2,11 +2,13 @@
 
 **TLCA #12 remains open.** Any failure has a call `((λx.b) u) v₁ … vₖ` in which every proper part and every reduct already has an F₁ typing. One operand u must have two closed F₁ types which no single declaration of u can supply together. To give the original call an F₁ typing, it suffices to find **one** typing of the reduct in which all copies can share a declaration. An incompatible pair in one typing can disappear in another typing of the same term. [Critical heads](research/claims/C143.md) · [Exact criterion and two-type conflict](research/claims/C144.md) · [Two typings of one program](research/claims/C146.md)
 
+**A critical head supplied by the identity must pass its parameter as a value at least twice.** Every actual call on the parameter can be restored at its exact result. For each typing of the reduced program, Lean extracts only the bare requests, in order. If one typing lets those requests share a declaration, the whole original program has that F₁ type. The next case is exactly two bare uses, with any number of other calls. [Single bare type](research/claims/C154.md) · [Exact criterion](research/claims/C155.md) · [Two-bare question](research/questions/Q132.md)
+
+For the first projection K = λv.λw.v, one declaration can serve any chosen bare type and every call with both arguments. Some bare types conflict with a call that stops after the first argument, even in Fω. [Partial-call conflict](research/claims/C156.md) · [Full-call theorem](research/claims/C157.md)
+
 There is now a test for where a counterexample would have to use its argument. In a call `(λx.b) u`, suppose every x is passed directly to a free function, as in `h x x`. If at least one x occurs, an F₁ typing of the reduced call already gives an F₁ typing of the original. This works for any u, even an open term. A free function can accept all copies at one chosen type. When u is the identity I or the first projection K, other occurrences may also call x. A possible critical I/K example must therefore have a bare x elsewhere, for instance as an argument to a locally bound function. [Proof for every operand](research/claims/C151.md) · [Mixed I/K uses](research/claims/C150.md) · [Open I/K question](research/questions/Q121.md)
 
 Fixing a free function’s input types can force two incompatible uses of I in every Fω typing candidate. Lean checks both the failure with fixed declarations and the successful F₁ typing of the original program after changing them. [Fixed-consumer example](research/claims/C152.md)
-
-The distinction between passing and calling matters even for the identity. One F₁ declaration can satisfy a locally bound function’s asymmetric input type and act as identity on any argument, however many calls the program makes. Passing that same variable at the usual identity type is impossible. [Shared declaration and closed example](research/claims/C153.md) · [One-bare-type question](research/questions/Q128.md)
 
 A second exclusion covers every term that reaches full β-normal form in one non-erasing parallel round. The 1993 authors announced a restricted lowering theorem. Its exact occurrence condition and its coverage of #4 remain unverified. [Parallel check](research/claims/C147.md) · [1993 source audit](sources/ghr93.md)
 
@@ -77,8 +79,10 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#128 · One bare identity type](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/128) | Can every single type at which I is passed coexist with arbitrary genuine calls on the same variable? [Precise target](research/questions/Q128.md) |
-| [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C152.md) |
+| [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C155.md) |
+| [#133 · First-projection uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/133) | Which constraints survive when K gets both operands? [Known positive result](research/claims/C157.md) |
+| [#134 · Forced constraint paths](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/134) | Does a conflict that survives every retyping force incompatible addresses on the raw term? [Source and test](research/questions/Q134.md) |
+| [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C155.md) |
 | [#116 · Exactly two uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/116) | Can another exactly-two-use head retain typable subterms and reducts? The fixed identity wrapper always shares every typing with its proper reduct. [Hypothesis](research/questions/Q116.md) |
 | [#4 · Specialization](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | For a rejected higher-order declaration, find one replacement that works at its computed uses and at its supplier. [Exact criterion](research/claims/C076.md) · [Checked whole proofs](research/claims/C077.md) |
 | [#21 · Recovering a whole derivation](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/21) | Which additional raw proofs can be retyped when the finite-table test fails? [Checked condition](research/claims/C017.md) |

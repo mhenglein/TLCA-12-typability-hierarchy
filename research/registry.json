@@ -108,7 +108,10 @@
         "research/claims/C150.md",
         "research/claims/C151.md",
         "research/claims/C152.md",
-        "research/claims/C153.md"
+        "research/claims/C153.md",
+        "research/claims/C154.md",
+        "research/claims/C156.md",
+        "research/claims/C157.md"
       ],
       "reviews": []
     },
@@ -142,7 +145,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Analyze a duplicating critical call with at least one use outside the arguments of free functions.",
+      "next_step": "Test a critical identity head with two bare uses or a projection head with both partial and full calls.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -158,7 +161,9 @@
         "research/claims/C150.md",
         "research/claims/C151.md",
         "research/claims/C152.md",
-        "research/claims/C153.md"
+        "research/claims/C153.md",
+        "research/claims/C154.md",
+        "research/claims/C155.md"
       ],
       "reviews": []
     },
@@ -5400,7 +5405,7 @@
       "status": "open",
       "path": "research/questions/Q121.md",
       "owner": "",
-      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
       "depends_on": [
         "C146",
         "C148",
@@ -5413,12 +5418,16 @@
         "research/claims/C150.md",
         "research/claims/C151.md",
         "research/claims/C152.md",
-        "research/claims/C153.md"
+        "research/claims/C153.md",
+        "research/claims/C155.md",
+        "research/claims/C156.md",
+        "research/claims/C157.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
         "reviews/2026-12-11-source-alignment.lean",
-        "reviews/2026-12-11-saturated-calls.lean"
+        "reviews/2026-12-11-saturated-calls.lean",
+        "reviews/2026-12-11-bare-requests-review.md"
       ]
     },
     {
@@ -5560,7 +5569,7 @@
       "status": "established",
       "path": "research/claims/C152.md",
       "owner": "",
-      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
       "depends_on": [
         "C146",
         "C150",
@@ -5580,7 +5589,7 @@
       "status": "resolved",
       "path": "research/questions/Q126.md",
       "owner": "",
-      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
       "depends_on": [
         "C152"
       ],
@@ -5599,7 +5608,7 @@
       "status": "established",
       "path": "research/claims/C153.md",
       "owner": "",
-      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
       "depends_on": [
         "C149",
         "C152"
@@ -5618,7 +5627,7 @@
       "status": "resolved",
       "path": "research/questions/Q127.md",
       "owner": "",
-      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
       "depends_on": [
         "C153"
       ],
@@ -5633,16 +5642,228 @@
     {
       "id": "Q128",
       "title": "Can each single bare identity type coexist with all actual calls?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q128.md",
       "owner": "",
-      "next_step": "Construct a call-compatible declaration from a single general bare identity typing, or show that one cannot exist.",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
       "depends_on": [
+        "C154"
+      ],
+      "evidence": [
+        "research/claims/C154.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-single-bare-identity.lean"
+      ]
+    },
+    {
+      "id": "C154",
+      "title": "Every single bare identity type can coexist with every actual call",
+      "status": "established",
+      "path": "research/claims/C154.md",
+      "owner": "",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "depends_on": [
+        "C089",
+        "C091",
         "C153"
       ],
       "evidence": [
-        "research/claims/C091.md",
-        "research/claims/C153.md"
+        "formal/FrontierResearch/Lowering/CallCompatibleIdentity.lean",
+        "formal/FrontierResearch/Lowering/VacuousPrefix.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-single-bare-identity.lean"
+      ]
+    },
+    {
+      "id": "C155",
+      "title": "Only bare identity requests need to agree in a critical head",
+      "status": "established",
+      "path": "research/claims/C155.md",
+      "owner": "",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "depends_on": [
+        "C143",
+        "C144",
+        "C146",
+        "C154"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/BareIdentity.lean",
+        "formal/FrontierResearch/Lowering/CriticalDemands.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-bare-requests.lean"
+      ]
+    },
+    {
+      "id": "C156",
+      "title": "One bare projection type can rule out a partially applied call",
+      "status": "established",
+      "path": "research/claims/C156.md",
+      "owner": "",
+      "next_step": "Extract only the unsaturated uses in a whole critical projection head (Q133).",
+      "depends_on": [
+        "C094",
+        "C149"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PartialProjectionConflict.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-projection-calls.lean"
+      ]
+    },
+    {
+      "id": "C157",
+      "title": "Any one bare projection type can coexist with all fully applied calls",
+      "status": "established",
+      "path": "research/claims/C157.md",
+      "owner": "",
+      "next_step": "Extract only the unsaturated uses in a whole critical projection head (Q133).",
+      "depends_on": [
+        "C094",
+        "C156"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FullProjectionCalls.lean",
+        "formal/FrontierResearch/Lowering/VacuousPrefix.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-projection-calls.lean"
+      ]
+    },
+    {
+      "id": "Q129",
+      "title": "Can a critical identity head have at most one unapplied use of its parameter?",
+      "status": "resolved",
+      "path": "research/questions/Q129.md",
+      "owner": "",
+      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "depends_on": [
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C155.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-bare-requests.lean"
+      ]
+    },
+    {
+      "id": "Q130",
+      "title": "Can each bare type of the first projection coexist with every one-argument call?",
+      "status": "resolved",
+      "path": "research/questions/Q130.md",
+      "owner": "",
+      "next_step": "Extract only the unsaturated uses in a whole critical projection head (Q133).",
+      "depends_on": [
+        "C156"
+      ],
+      "evidence": [
+        "research/claims/C156.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-projection-calls.lean"
+      ]
+    },
+    {
+      "id": "Q131",
+      "title": "Can one projection declaration serve a bare type and all fully applied calls?",
+      "status": "resolved",
+      "path": "research/questions/Q131.md",
+      "owner": "",
+      "next_step": "Extract only the unsaturated uses in a whole critical projection head (Q133).",
+      "depends_on": [
+        "C157"
+      ],
+      "evidence": [
+        "research/claims/C157.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-11-projection-calls.lean"
+      ]
+    },
+    {
+      "id": "Q132",
+      "title": "Can two bare identity requests always be made compatible by retyping the reduct?",
+      "status": "open",
+      "path": "research/questions/Q132.md",
+      "owner": "",
+      "next_step": "Try two local consumers whose input types are tied by the raw term. The closed fixed-consumer examples admit a compatible retyping.",
+      "depends_on": [
+        "C152",
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C152.md",
+        "research/claims/C155.md",
+        "reviews/2026-12-11-two-bare-control.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-bare-requests-review.md"
+      ]
+    },
+    {
+      "id": "Q133",
+      "title": "Which uses still need to agree in a critical head supplied by K?",
+      "status": "open",
+      "path": "research/questions/Q133.md",
+      "owner": "",
+      "next_step": "Replay a fully applied K under binders while preserving the typings of both operands, then test a body with one bare use.",
+      "depends_on": [
+        "C149",
+        "C156",
+        "C157"
+      ],
+      "evidence": [
+        "research/claims/C156.md",
+        "research/claims/C157.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q134",
+      "title": "Does a forced two-bare conflict imply incompatible constraint paths on the raw term?",
+      "status": "open",
+      "path": "research/questions/Q134.md",
+      "owner": "",
+      "next_step": "Identify the shared scheme variable, address and disjoint owner sets required by Pistone's test, or show where the inference fails.",
+      "depends_on": [
+        "C139",
+        "C152",
+        "C155"
+      ],
+      "evidence": [
+        "sources/literature.md",
+        "research/claims/C155.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q135",
+      "title": "Must two bare identity uses lie outside direct arguments to free functions?",
+      "status": "open",
+      "path": "research/questions/Q135.md",
+      "owner": "master",
+      "next_step": "Combine free-headed argument retyping with the exact bare-request filter and test a mixed local and free consumer.",
+      "depends_on": [
+        "C150",
+        "C151",
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C151.md",
+        "research/claims/C155.md"
       ],
       "reviews": []
     }
