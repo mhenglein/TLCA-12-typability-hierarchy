@@ -133,8 +133,6 @@ theorem finite_supplier :
       producer finite_check
   exact ⟨p, supply, back⟩
 
-private abbrev Hfixed : Ty := .abs Rigid.unary (.app (.var 0) U)
-
 private abbrev request (x : Ty) : Ty :=
   .arr (.arr U (.arr V x)) (.arr U (.arr V x))
 
@@ -145,52 +143,22 @@ private theorem kRequest (x : Ty) (kx : F1.HasKind [] x .star) :
     F1.HasKind [] (request x) .star := by
   exact .arr (.arr f1_kU (.arr f1_kV kx)) (.arr f1_kU (.arr f1_kV kx))
 
-private theorem hI_conv : Conv (.app Hfixed I) U := by
-  exact Conv.trans (Conv.beta) (Conv.beta)
+/-- Under H(F) = F U the three observations become U, U→U, and X.
+X is selected only after applying the source declaration to H. -/
+private def choice (second : Bool) : Ty := if second then V else U
 
-private theorem hD_conv : Conv (.app Hfixed D) V := by
-  exact Conv.trans (Conv.beta) (Conv.beta)
-
-private theorem hX_conv (x : Ty) :
-    Conv (.app Hfixed (ConstantQueries.constant x)) x := by
-  exact Conv.trans Conv.beta (ConstantQueries.constant_at x U)
-
-private theorem source_call_U :
-    HasType [] [original] (.var 0) (request U) := by
-  have base : HasType [] [original] (.var 0) original :=
-    .var rfl (LocalKinding.proper source_supplier_closed)
-  have h := HasType.inst base (ProducersSyntax.omega_closed kH)
-  have h := HasType.inst h (F1.Embedding.hasKind_embed f1_kU)
-  apply HasType.conv h _ (F1.Embedding.hasKind_embed (kRequest U f1_kU))
-  change Conv
-    (.arr (.arr (.app Hfixed I)
-      (.arr (.app Hfixed D) (.app Hfixed (ConstantQueries.constant U))))
-      (.arr (.app Hfixed I)
-        (.arr (.app Hfixed D) (.app Hfixed (ConstantQueries.constant U)))))
-    (request U)
-  exact .arr (.arr hI_conv (.arr hD_conv (hX_conv U)))
-    (.arr hI_conv (.arr hD_conv (hX_conv U)))
-
-private theorem source_call_V :
-    HasType [] [original] (.var 0) (request V) := by
-  have base : HasType [] [original] (.var 0) original :=
-    .var rfl (LocalKinding.proper source_supplier_closed)
-  have h := HasType.inst base (ProducersSyntax.omega_closed kH)
-  have h := HasType.inst h (F1.Embedding.hasKind_embed f1_kV)
-  apply HasType.conv h _ (F1.Embedding.hasKind_embed (kRequest V f1_kV))
-  change Conv
-    (.arr (.arr (.app Hfixed I)
-      (.arr (.app Hfixed D) (.app Hfixed (ConstantQueries.constant V))))
-      (.arr (.app Hfixed I)
-        (.arr (.app Hfixed D) (.app Hfixed (ConstantQueries.constant V)))))
-    (request V)
-  exact .arr (.arr hI_conv (.arr hD_conv (hX_conv V)))
-    (.arr hI_conv (.arr hD_conv (hX_conv V)))
+private theorem source_call (second : Bool) :
+    HasType [] [original] (.var 0) (request (choice second)) := by
+  have kx : F1.HasKind [] (choice second) .star := by
+    cases second <;> first | exact f1_kU | exact f1_kV
+  have start : HasType [] [original] (.var 0) original := .var rfl (LocalKinding.proper source_supplier_closed)
+  have call := HasType.inst (.inst start kH) (F1.Embedding.hasKind_embed kx)
+  apply HasType.conv call _ (F1.Embedding.hasKind_embed (kRequest _ kx))
+  cases second <;> exact ConversionKeys.passes_conv 4 _
 
 theorem calls :
-    HasType [] [original] (.var 0) (request U) ∧
-    HasType [] [original] (.var 0) (request V) := by
-  exact ⟨source_call_U, source_call_V⟩
+    HasType [] [original] (.var 0) (request U) ∧ HasType [] [original] (.var 0) (request V) :=
+  ⟨source_call false, source_call true⟩
 
 /-- The same marked variable supplies both requests in one closed continuation.
 The two requests differ only in X, while H is the one fixed source declaration. -/
@@ -199,7 +167,7 @@ theorem source_trace :
         (.arr (.arr (request U) (.arr (request V) U)) U),
       Covered 0 v [request U, request V] := by
   exact IdentityClientTraces.two_uses (LocalKinding.proper source_supplier_closed)
-    (kRequest U f1_kU) (kRequest V f1_kV) f1_kU source_call_U source_call_V
+    (kRequest U f1_kU) (kRequest V f1_kV) f1_kU calls.1 calls.2
 
 /-- One finite supplier declaration is enough for both source requests. -/
 theorem whole_program :
@@ -220,13 +188,32 @@ theorem whole_program :
       ((ConversionKeys.isNormal_iff _).mp (by decide))
       ((ConversionKeys.isNormal_iff _).mp (by decide)) eq)
 
-/-- Separate bare-S and eta-expanded-S slots are not independent at unary kind:
-after interpretation they collide, although the source forms are distinct. -/
+/-- Give an additional proper slot A the fixed input λZ.U while keeping
+S X for all constant inputs. Both source meanings use the same H. -/
+def overlapping : Nat → Ty
+  | 0 => ConstantQueries.backwardHead (.var 0)
+  | 1 => ConstantQueries.observe (.var 0) U
+  | j+2 => .var (j+1)
+
+/-- At X=U, A and S U become convertible in the source. They are distinct
+proper beta-normal types in the proposed lower context. -/
 theorem separate_constant_collides :
-    Conv ((Ty.var 0).subst MixedSchemeTransport.interpret)
-      (ProperEta.etaExpansion.subst MixedSchemeTransport.interpret) ∧
-    ¬ Conv (.var 0) ProperEta.etaExpansion := by
-  have h := MixedSchemeTransport.unary_collision []
-  exact ⟨h.2.2.1, h.2.2.2⟩
+    LocalSubstitution.Valid [Rigid.unary,.star] [Rigid.high] overlapping ∧
+    F1.HasKind [Rigid.unary,.star] (.var 1) .star ∧
+    F1.HasKind [Rigid.unary,.star] (.app (.var 0) U) .star ∧
+    Conv ((Ty.var 1).subst overlapping) ((Ty.app (.var 0) U).subst overlapping) ∧
+    ¬ Conv (.var 1) (.app (.var 0) U) := by
+  refine ⟨?_,.var rfl,.app (.var rfl) (Shared.closed_kind f1_kU),?_,?_⟩
+  · intro i k h
+    cases i with
+    | zero => cases h; exact .abs (.app (.var (i := 1) rfl) (.abs (.var (i := 1) rfl)))
+    | succ j =>
+      cases j with
+      | zero => cases h; exact .app (.var rfl) (.abs (F1.Embedding.hasKind_embed (Shared.closed_kind f1_kU)))
+      | succ j => simp at h
+  · exact (ConstantQueries.backward_query (.var 0) U).sym
+  · intro eq
+    exact (by decide : (Ty.var 1) ≠ .app (.var 0) U)
+      (ObserverPairs.same_normal .var ((ConversionKeys.isNormal_iff _).mp (by decide)) eq)
 
 end FrontierResearch.Lowering.FiniteMixedClients

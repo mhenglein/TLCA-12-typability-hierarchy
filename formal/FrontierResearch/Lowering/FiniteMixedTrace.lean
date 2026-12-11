@@ -27,6 +27,28 @@ theorem prepared_fixed (g : Fin n → Ty) (hk : ∀ i, HasKind [] (g i) Rigid.un
   obtain ⟨j,eq⟩ := List.mem_iff_get.mp h
   exact ⟨j.val,t,List.getElem?_eq_some_iff.mpr ⟨j.isLt,eq⟩,(ObserverFamily.input_spec (hk i) (mono i)).2⟩
 
+/-- Two supplied inputs prepare the same row exactly when they beta-convert. -/
+theorem same_row_iff (ka : HasKind [] a Rigid.unary) (kb : HasKind [] b Rigid.unary)
+    (ma : ForallFree a) (mb : ForallFree b) :
+    ObserverFamily.inputTree ka = ObserverFamily.inputTree kb ↔ Conv a b := by
+  constructor
+  · intro eq
+    have ca := (ObserverFamily.input_spec ka ma).2
+    rw [eq] at ca
+    exact ca.trans (ObserverFamily.input_spec kb mb).2.sym
+  · intro eq
+    unfold ObserverFamily.inputTree
+    rw [(ConversionKeys.key_eq_iff ka kb).mpr eq]
+
+/-- The fixed variable represents the original raw call, before normalization. -/
+theorem prepared_call (g : Fin n → Ty) (hk : ∀ i, HasKind [] (g i) Rigid.unary)
+    (mono : ∀ i, ForallFree (g i)) (i : Fin n) :
+    ∃ j : Nat, Conv (interpret (prepare g hk mono).trees (j+1)) (.app (.var 0) (g i)) := by
+  obtain ⟨j,t,look,eq⟩ := prepared_fixed g hk mono i
+  refine ⟨j,?_⟩
+  simp only [interpret,look]
+  exact .app .refl eq.sym
+
 /-- The fresh experiment reads H(Gᵢ) as S(Gᵢ V) and H(λZ.X) as S X. -/
 def specification (v : Family) (tail : List Kind) : MixedProbe.Data tail where
   rest := rest v.trees tail
