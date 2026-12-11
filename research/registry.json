@@ -112,7 +112,9 @@
         "research/claims/C154.md",
         "research/claims/C156.md",
         "research/claims/C157.md",
-        "research/claims/C158.md"
+        "research/claims/C158.md",
+        "research/claims/C161.md",
+        "reviews/2026-12-11-free-operand-order-two.lean"
       ],
       "reviews": []
     },
@@ -5977,7 +5979,8 @@
       ],
       "reviews": [
         "reviews/2026-12-11-open-heads.md",
-        "reviews/2026-12-11-free-operand.lean"
+        "reviews/2026-12-11-free-operand.lean",
+        "reviews/2026-12-11-free-operand-order-two.lean"
       ]
     },
     {
