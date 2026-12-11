@@ -4209,6 +4209,42 @@
         "research/questions/Q093.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C114",
+      "title": "Three fixed monomorphic tests characterize decoding even when targets repeat",
+      "status": "established",
+      "path": "research/claims/C114.md",
+      "owner": "",
+      "next_step": "Use the exact bound to distinguish pointwise reconstruction from same-term lowering in Q004.",
+      "depends_on": [
+        "C107",
+        "C112"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PackedObservationFamily.lean",
+        "formal/FrontierResearch/Lowering/RepeatedPackedObservation.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-11-three-observations.md",
+        "reviews/2026-12-11-three-observations-client.lean"
+      ]
+    },
+    {
+      "id": "Q100",
+      "title": "Do three monomorphic tests recover all stored points when targets repeat?",
+      "status": "resolved",
+      "path": "research/questions/Q100.md",
+      "owner": "",
+      "next_step": "Use the result on repeated leaves when evaluating first-order encodings in Q004.",
+      "depends_on": [
+        "C114"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PackedObservationFamily.lean",
+        "formal/FrontierResearch/Lowering/RepeatedPackedObservation.lean"
+      ],
+      "reviews": []
     }
   ]
 }

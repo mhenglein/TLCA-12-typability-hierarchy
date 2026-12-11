@@ -8900,6 +8900,46 @@
       "name": "FrontierResearch.Lowering.PackedCallers.unbounded",
       "module": "FrontierResearch.Lowering.PackedCallers",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.PackedObservationFamily.rightBranchInput",
+      "module": "FrontierResearch.Lowering.PackedObservationFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.PackedObservationFamily.three_rows_iff",
+      "module": "FrontierResearch.Lowering.PackedObservationFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.PackedObservationFamily.minimum_with_repeats",
+      "module": "FrontierResearch.Lowering.PackedObservationFamily",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedPackedObservation.typed_inputs",
+      "module": "FrontierResearch.Lowering.RepeatedPackedObservation",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedPackedObservation.storage_point_not_U",
+      "module": "FrontierResearch.Lowering.RepeatedPackedObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedPackedObservation.identity_decoder_two_rows",
+      "module": "FrontierResearch.Lowering.RepeatedPackedObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedPackedObservation.no_three_row_decoder",
+      "module": "FrontierResearch.Lowering.RepeatedPackedObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RepeatedPackedObservation.universal_storage_control",
+      "module": "FrontierResearch.Lowering.RepeatedPackedObservation",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

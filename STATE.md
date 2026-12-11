@@ -1,6 +1,6 @@
 # Current research state
 
-**TLCA #12 remains open.** For one fixed source declaration of λf.λx.f x, a single F₁ declaration serves an infinite family of callers. For every positive m, some caller needs exactly m stored type observations to reconstruct the higher-order calculation. The proof gives the same raw term the type each caller requests. [Shared declaration and genuine calls](research/claims/C113.md) · [Exact lower bound](research/claims/C112.md)
+**TLCA #12 remains open.** For one fixed source declaration of λf.λx.f x, a single F₁ declaration serves an infinite family of callers. For every positive m, some caller needs exactly m stored type observations to reconstruct the higher-order calculation. The proof gives the same raw term the type each caller requests. [Shared declaration and genuine calls](research/claims/C113.md) · [Exact lower bound](research/claims/C112.md) · [Repeated targets and the third test](research/claims/C114.md)
 
 A higher-order type function that gives equal outputs on two distinct closed monomorphic unary inputs must give equal outputs everywhere. This rules out selective collisions on the inputs in issue #4. A shared first-order declaration for an arbitrary source term remains open. [Rigidity proof](research/claims/C111.md) · [General question](research/questions/Q004.md)
 

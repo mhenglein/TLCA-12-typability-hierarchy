@@ -472,6 +472,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test the next source interface, with binary operands, in Q099.
 
+- [C114: Three fixed monomorphic tests characterize decoding even when targets repeat](../research/claims/C114.md) (established)
+  - Owner: unassigned
+  - Next: Use the exact bound to distinguish pointwise reconstruction from same-term lowering in Q004.
+
 ## Experiments
 
 No records yet.
@@ -869,3 +873,7 @@ No records yet.
 - [Q099: Can two binary type functions share one application declaration when dependencies run both ways?](../research/questions/Q099.md) (open)
   - Owner: unassigned
   - Next: Check the crossed arrow example in Lean, then extract the dependencies from the original binary source.
+
+- [Q100: Do three monomorphic tests recover all stored points when targets repeat?](../research/questions/Q100.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the result on repeated leaves when evaluating first-order encodings in Q004.

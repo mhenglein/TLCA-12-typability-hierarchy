@@ -1782,3 +1782,11 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.PackedCallers.caller
 #print axioms FrontierResearch.Lowering.PackedCallers.all_callers
 #print axioms FrontierResearch.Lowering.PackedCallers.unbounded
+#print axioms FrontierResearch.Lowering.PackedObservationFamily.rightBranchInput
+#print axioms FrontierResearch.Lowering.PackedObservationFamily.three_rows_iff
+#print axioms FrontierResearch.Lowering.PackedObservationFamily.minimum_with_repeats
+#print axioms FrontierResearch.Lowering.RepeatedPackedObservation.typed_inputs
+#print axioms FrontierResearch.Lowering.RepeatedPackedObservation.storage_point_not_U
+#print axioms FrontierResearch.Lowering.RepeatedPackedObservation.identity_decoder_two_rows
+#print axioms FrontierResearch.Lowering.RepeatedPackedObservation.no_three_row_decoder
+#print axioms FrontierResearch.Lowering.RepeatedPackedObservation.universal_storage_control

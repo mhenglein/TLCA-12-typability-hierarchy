@@ -207,3 +207,4 @@ In Γ = [y:B,x:A], exact retyping of every non-erasing computation at A is equiv
 | Compute the exact minimum number of stored points for a packed result | [PackedObservationFamily.two_rows_iff, minimum_points and inhabited_targets](FrontierResearch/Lowering/PackedObservationFamily.lean) |
 | Exhibit two inhabited targets where one point fails and two suffice | [PackedObservation.no_single_packed_decoder and two_points_suffice](FrontierResearch/Lowering/PackedObservation.lean) |
 | Use one F₁ declaration at all widths in a genuine source | [PackedCallers.all_callers and unbounded](FrontierResearch/Lowering/PackedCallers.lean) |
+| Count the distinct targets when the same universal occurs several times | [PackedObservationFamily.three_rows_iff and minimum_with_repeats](FrontierResearch/Lowering/PackedObservationFamily.lean) · [The third test detects a missing target](FrontierResearch/Lowering/RepeatedPackedObservation.lean) |
