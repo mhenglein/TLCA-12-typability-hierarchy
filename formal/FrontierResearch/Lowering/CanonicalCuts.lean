@@ -16,10 +16,6 @@ open FiniteClients
 open ProperCut
 open ConversionCore
 
-private def under (p : Nat → Bool) : Nat → Bool
-  | 0 => true
-  | i + 1 => p i
-
 /-! Operations consume a list of children in preorder.  The operation is
 actual decidable syntax, not a function field, so it can be named, compared,
 and connected to a finite signature.  `run` is total on malformed lists and
@@ -119,12 +115,12 @@ private theorem drop_children (a b : Plan) :
 
 theorem run_arr (a b : Plan) (depth : Nat) :
     Plan.run (Plan.arr a b) depth = .arr (Plan.run a depth) (Plan.run b depth) := by
-  simp only [Plan.run, Plan.arr, Operation.run, Operation.arity]
+  simp only [Plan.run, Plan.arr, Operation.run]
   rw [take_children, drop_children]
 
 theorem run_app (a b : Plan) (depth : Nat) :
     Plan.run (Plan.app a b) depth = .app (Plan.run a depth) (Plan.run b depth) := by
-  simp only [Plan.run, Plan.app, Operation.run, Operation.arity]
+  simp only [Plan.run, Plan.app, Operation.run]
   rw [take_children, drop_children]
 
 theorem run_all (k : Kind) (a : Plan) (depth : Nat) :
@@ -143,58 +139,12 @@ choice is extensionally the witness supplied by `ProperCut.extract`. -/
 def canonical (locals : List Kind) (t : Ty) : Ty :=
   t.subst (ScopeProbe.strip locals)
 
-private theorem strip_tail (locals : List Kind) (i : Nat) :
-    ScopeProbe.strip locals (locals.length + i) = .var i := by
-  induction locals with
-  | nil => simp [ScopeProbe.strip]
-  | cons k locals ih =>
-      simpa [Nat.succ_add, ScopeProbe.strip] using ih
-
-private theorem renameDepth_eq_rename (n : Nat) (t : Ty) :
-    renameDepth n t = t.rename (n + ·) := by
-  induction n generalizing t with
-  | zero =>
-      have e : (fun x => 0 + x) = id := by
-        funext x
-        simp
-      simpa only [renameDepth, e] using (ConversionNormal.renameId t).symm
-  | succ n ih =>
-      simp only [renameDepth, ih]
-      rw [ConversionCore.tyRR]
-      congr 1
-      funext i
-      cases i <;> simp [Nat.succ_add]
-
-private theorem subst_agree (t : Ty) (p : Nat → Bool) (h : allFree p t = true)
-    {s u : Nat → Ty} (eq : ∀ i, p i = true → s i = u i) :
-    t.subst s = t.subst u := by
-  induction t generalizing p s u with
-  | var i => exact eq i h
-  | arr _ _ l r | app _ _ l r =>
-      have both := Bool.and_eq_true_iff.mp h
-      simp only [Ty.subst, l p both.1 eq, r p both.2 eq]
-  | all _ _ ih | abs _ _ ih =>
-      simp only [Ty.subst]
-      congr 1
-      apply ih (under p) h
-      intro i hi
-      cases i with
-      | zero => rfl
-      | succ i => exact congrArg (Ty.rename Nat.succ) (eq i hi)
-
 private theorem canonical_roundtrip
-    (kt : HasKind (locals ++ ctx) t k)
-    (movable_ok : ProperCut.movable locals.length t = true) :
+    (_kt : HasKind (locals ++ ctx) t k)
+    (ok : ProperCut.movable locals.length t = true) :
     renameDepth locals.length (canonical locals t) = t := by
-  unfold canonical
-  rw [renameDepth_eq_rename, ConversionCore.tyRS]
-  apply Eq.trans _ (ConversionCore.tyIdentity t)
-  apply subst_agree t _ movable_ok
-  intro i hi
-  have le : locals.length ≤ i := of_decide_eq_true hi
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le le
-  rw [strip_tail]
-  rfl
+  rw [BinderMaps.shift_eq]
+  exact ProperCut.reinsert ok
 
 private theorem canonical_kind (kt : HasKind (locals ++ ctx) t k) :
     HasKind ctx (canonical locals t) k :=
@@ -207,7 +157,7 @@ def extractAt : Bool → (locals ambient : List Kind) → Ty → Plan
   | cut, locals, ambient, .var i =>
       if cut = true ∧ eligible locals ambient (.var i) = true then
         Plan.cut (canonical locals (.var i))
-      else if h : i < locals.length then
+      else if i < locals.length then
         Plan.bound i
       else
         Plan.outer (i - locals.length)
@@ -236,7 +186,7 @@ def extract (locals ambient : List Kind) (t : Ty) : Plan :=
   extractAt false locals ambient t
 
 private theorem eligible_star
-    (kt : HasKind (locals ++ ctx) t k)
+    (_kt : HasKind (locals ++ ctx) t k)
     (h : eligible locals ctx t = true) :
     HasKind (locals ++ ctx) t .star := by
   simp only [eligible, Bool.and_eq_true, beq_iff_eq] at h
@@ -249,14 +199,10 @@ private theorem extractAt_run
   induction t generalizing locals k cut with
   | var i =>
       by_cases hc : cut = true ∧ eligible locals ctx (.var i) = true
-      · simp only [extractAt, hc, ↓reduceIte]
+      · simp only [extractAt, hc]
         have ks : HasKind (locals ++ ctx) (.var i) .star := eligible_star kt hc.2
-        have parts :
-            ProducersReadback.infer (locals ++ ctx) (.var i) = some .star ∧
-              movable locals.length (.var i) = true := by
-          simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-        have hm := parts.2
-        have _independent := (ProperCut.movable_iff ks).mp hm
+        have hm := (Bool.and_eq_true_iff.mp hc.2).2
+
         simpa [extractAt, hc, Plan.run, Plan.cut, Operation.run] using
           (canonical_roundtrip ks hm)
       · simp [extractAt, hc]
@@ -271,12 +217,8 @@ private theorem extractAt_run
           · simp [extractAt, hc]
             have ks : HasKind (locals ++ ctx) (.arr a b) .star :=
               eligible_star (.arr ka kb) hc.2
-            have parts :
-                ProducersReadback.infer (locals ++ ctx) (.arr a b) = some .star ∧
-                  movable locals.length (.arr a b) = true := by
-              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-            have hm := parts.2
-            have _independent := (ProperCut.movable_iff ks).mp hm
+            have hm := (Bool.and_eq_true_iff.mp hc.2).2
+
             simpa [extractAt, hc, Plan.run, Plan.cut, Operation.run] using
               (canonical_roundtrip ks hm)
           · simp [extractAt, hc]
@@ -291,12 +233,8 @@ private theorem extractAt_run
           · simp [extractAt, hc]
             have ks : HasKind (locals ++ ctx) (.all k b) .star :=
               eligible_star (.all kb) hc.2
-            have parts :
-                ProducersReadback.infer (locals ++ ctx) (.all k b) = some .star ∧
-                  movable locals.length (.all k b) = true := by
-              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-            have hm := parts.2
-            have _independent := (ProperCut.movable_iff ks).mp hm
+            have hm := (Bool.and_eq_true_iff.mp hc.2).2
+
             simpa [extractAt, hc, Plan.run, Plan.cut, Operation.run] using
               (canonical_roundtrip ks hm)
           · simp [extractAt, hc]
@@ -310,12 +248,8 @@ private theorem extractAt_run
           · simp [extractAt, hc]
             have ks : HasKind (locals ++ ctx) (.abs k b) _ :=
               eligible_star (.abs kb) hc.2
-            have parts :
-                ProducersReadback.infer (locals ++ ctx) (.abs k b) = some .star ∧
-                  movable locals.length (.abs k b) = true := by
-              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-            have hm := parts.2
-            have _independent := (ProperCut.movable_iff ks).mp hm
+            have hm := (Bool.and_eq_true_iff.mp hc.2).2
+
             simpa [extractAt, hc, Plan.run, Plan.cut, Operation.run] using
               (canonical_roundtrip ks hm)
           · simp [extractAt, hc]
@@ -329,12 +263,8 @@ private theorem extractAt_run
           · simp [extractAt, hc]
             have ks : HasKind (locals ++ ctx) (.app f a) _ :=
               eligible_star (.app kf ka) hc.2
-            have parts :
-                ProducersReadback.infer (locals ++ ctx) (.app f a) = some .star ∧
-                  movable locals.length (.app f a) = true := by
-              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-            have hm := parts.2
-            have _independent := (ProperCut.movable_iff ks).mp hm
+            have hm := (Bool.and_eq_true_iff.mp hc.2).2
+
             simpa [extractAt, hc, Plan.run, Plan.cut, Operation.run] using
               (canonical_roundtrip ks hm)
           · simp [extractAt, hc]
@@ -444,7 +374,7 @@ private theorem canonical_size
     treeSize (canonical locals t) =
         treeSize ((canonical locals t).rename (locals.length + ·)) := hs.symm
     _ = treeSize (renameDepth locals.length (canonical locals t)) := by
-      rw [renameDepth_eq_rename]
+      rw [BinderMaps.shift_eq]
     _ = treeSize t := by rw [canonical_roundtrip kt movable_ok]
 
 private theorem extractAt_children_le
@@ -455,15 +385,12 @@ private theorem extractAt_children_le
       intro u hu
       by_cases hc : cut = true ∧ eligible locals ctx (.var i) = true
       · have ks : HasKind (locals ++ ctx) (.var i) .star := eligible_star kt hc.2
-        have parts :
-            ProducersReadback.infer (locals ++ ctx) (.var i) = some .star ∧
-              movable locals.length (.var i) = true := by
-          simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-        have hs := canonical_size ks parts.2
+        have hm := (Bool.and_eq_true_iff.mp hc.2).2
+        have hs := canonical_size ks hm
         have eq : u = canonical locals (.var i) := by
           simpa [extractAt, hc, Plan.cut] using hu
         subst u
-        simpa [hs]
+        simp [hs]
       · by_cases hl : i < locals.length <;>
           simp [extractAt, hc, hl, Plan.bound, Plan.outer] at hu
   | arr a b ia ib =>
@@ -473,15 +400,12 @@ private theorem extractAt_children_le
           by_cases hc : cut = true ∧ eligible locals ctx (.arr a b) = true
           · have ks : HasKind (locals ++ ctx) (.arr a b) .star :=
               eligible_star (.arr ka kb) hc.2
-            have parts :
-                ProducersReadback.infer (locals ++ ctx) (.arr a b) = some .star ∧
-                  movable locals.length (.arr a b) = true := by
-              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-            have hs := canonical_size ks parts.2
+            have hm := (Bool.and_eq_true_iff.mp hc.2).2
+            have hs := canonical_size ks hm
             have eq : u = canonical locals (.arr a b) := by
               simpa [extractAt, hc, Plan.cut] using hu
             subst u
-            simpa [hs]
+            simp [hs]
           · simp [extractAt, hc] at hu
             rcases List.mem_append.mp hu with hu | hu
             · have h := ia (locals := locals) (cut := true) ka u hu
@@ -497,15 +421,12 @@ private theorem extractAt_children_le
           by_cases hc : cut = true ∧ eligible locals ctx (.all k b) = true
           · have ks : HasKind (locals ++ ctx) (.all k b) .star :=
               eligible_star (.all kb) hc.2
-            have parts :
-                ProducersReadback.infer (locals ++ ctx) (.all k b) = some .star ∧
-                  movable locals.length (.all k b) = true := by
-              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-            have hs := canonical_size ks parts.2
+            have hm := (Bool.and_eq_true_iff.mp hc.2).2
+            have hs := canonical_size ks hm
             have eq : u = canonical locals (.all k b) := by
               simpa [extractAt, hc, Plan.cut] using hu
             subst u
-            simpa [hs]
+            simp [hs]
           · simp [extractAt, hc] at hu
             have h := ih (locals := k :: locals) (cut := true) kb u hu
             simp [treeSize] at h ⊢
@@ -517,15 +438,12 @@ private theorem extractAt_children_le
           by_cases hc : cut = true ∧ eligible locals ctx (.abs k b) = true
           · have ks : HasKind (locals ++ ctx) (.abs k b) _ :=
               eligible_star (.abs kb) hc.2
-            have parts :
-                ProducersReadback.infer (locals ++ ctx) (.abs k b) = some .star ∧
-                  movable locals.length (.abs k b) = true := by
-              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-            have hs := canonical_size ks parts.2
+            have hm := (Bool.and_eq_true_iff.mp hc.2).2
+            have hs := canonical_size ks hm
             have eq : u = canonical locals (.abs k b) := by
               simpa [extractAt, hc, Plan.cut] using hu
             subst u
-            simpa [hs]
+            simp [hs]
           · simp [extractAt, hc] at hu
             have h := ih (locals := k :: locals) (cut := true) kb u hu
             simp [treeSize] at h ⊢
@@ -537,15 +455,12 @@ private theorem extractAt_children_le
           by_cases hc : cut = true ∧ eligible locals ctx (.app f a) = true
           · have ks : HasKind (locals ++ ctx) (.app f a) _ :=
               eligible_star (.app kf ka) hc.2
-            have parts :
-                ProducersReadback.infer (locals ++ ctx) (.app f a) = some .star ∧
-                  movable locals.length (.app f a) = true := by
-              simpa [eligible, Bool.and_eq_true, beq_iff_eq] using hc.2
-            have hs := canonical_size ks parts.2
+            have hm := (Bool.and_eq_true_iff.mp hc.2).2
+            have hs := canonical_size ks hm
             have eq : u = canonical locals (.app f a) := by
               simpa [extractAt, hc, Plan.cut] using hu
             subst u
-            simpa [hs]
+            simp [hs]
           · simp [extractAt, hc] at hu
             rcases List.mem_append.mp hu with hu | hu
             · have h := ihf (locals := locals) (cut := true) kf u hu
