@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.BinaryPrograms
+import FrontierResearch.Lowering.UniformClients
 
 /-! Replay an actual Fω trace with first-order constructors as representatives.
 The basis describes substitution on types only. It contains no term-typing
