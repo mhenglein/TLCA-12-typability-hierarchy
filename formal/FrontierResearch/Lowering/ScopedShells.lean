@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.FiniteClients
+import FrontierResearch.Lowering.ProducersSyntax
 import FrontierResearch.Lowering.ConversionNormal
 
 /-! Scoped proper holes for the general finite representation.
@@ -199,7 +199,13 @@ theorem runProper_normal {s : Shell n} (safe : Safe s) (depth : Nat)
 /-! The scope discipline is observable directly on a shell with a hole under a
 universal binder and a rigid local head. -/
 def scopedExample : Shell 1 :=
-  .all .star (.arr (.hole 0) (.app (.bound 0) (.hole 0)))
+  .all (.arr .star .star) (.arr (.hole 0) (.app (.bound 0) (.hole 0)))
+
+theorem scopedExample_kind (h : HasKind ctx t .star) :
+    HasKind ctx (scopedExample.run 0 (fun _ => t)) .star := by
+  have under : HasKind ((Kind.arr .star .star) :: ctx) (t.rename Nat.succ) .star :=
+    ProducersSyntax.omega_rename h (fun {_ _} look => look)
+  exact .all (.arr under (.app (.var rfl) under))
 
 theorem scopedExample_safe : Safe scopedExample := by
   simp [scopedExample, Safe, Rigid]

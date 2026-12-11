@@ -11,6 +11,15 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 | Does the syntax enforce the numerical bound? | `firstKind_iff_order_le_one`, `kind_instantiate` and `typing_is_proper` | [Order, substitution and boundary tests](FrontierResearch/Problem5/F1/Boundary.lean) |
 | Do these rules preserve Fω typability? | `hasKind_embed`, `conv_embed`, `hasType_embed` and `typable_embed` | [Inclusion into Fω](FrontierResearch/Problem5/F1/Embedding.lean) |
 
+## Binary functions at one application
+
+| Question | Lean declaration | Source |
+|---|---|---|
+| What does the full Fω source force? | `BinaryProbes.source_iff` | [Four equations](FrontierResearch/Lowering/BinaryProbes.lean) |
+| Can both dependencies cross? | `BinaryCross.uniform_agreement`, `BinaryCross.shared_supplier`, `BinaryArrowWitness.from_observations` | [Exact coordinate equations](FrontierResearch/Lowering/BinaryCross.lean) · [Fresh-argument test](FrontierResearch/Lowering/BinaryArrowWitness.lean) |
+| Can one declaration carry an input beneath a quantifier? | `BinaryPresentation.uniform`, `QuantifiedBinaryFrame.family` | [Finite presentation](FrontierResearch/Lowering/BinaryPresentation.lean) · [Quantified family](FrontierResearch/Lowering/QuantifiedBinaryFrame.lean) · [Two actual incomparable calls](../reviews/2026-12-11-binary-scoped-client.lean) |
+| Which proper subtrees can leave their binders? | `ProperCut.movable_iff`, `ProperCut.eligible_subst`, `ScopedShells.runWith_subst` | [Extraction criterion](FrontierResearch/Lowering/ProperCut.lean) · [Substitution inside a supplied shell](FrontierResearch/Lowering/ScopedShells.lean) |
+
 ## Shared declarations for an application
 
 For E = λf.λx.f x, lookups of f and x meet at a common type. Their source types can contain different local quantifiers.

@@ -4,6 +4,7 @@ We inspected these files in temporary directories on 8–11 December 2026. Each 
 
 | Key | URL | Bytes | SHA-256 | Inspected locator |
 | --- | --- | ---: | --- | --- |
+| FPT99 | [Edinburgh author copy](https://www.dcs.ed.ac.uk/home/dt/FiorePlotkinTuri.pdf) | 216159 | `c6cff15f955eb5ee23fd3b05e020c4940d786e111a2e7f17b1abe634fa089928` | PDF pp. 4–6, syntax in context, binding signatures and substitution. |
 | Robinson65 | [Stanford course copy](https://web.stanford.edu/class/linguist289/robinson65.pdf) | 1103738 | `757c6bcef2e07fdae1e604cea0556413b82ad46f3f26d62dbc20f30675b9886b` | §5, printed pp. 32 and 34, the first disagreement, occurrence check and unification theorem. |
 | CambridgeL281718 | [Cambridge L28 course notes](https://www.cl.cam.ac.uk/teaching/1718/L28/04-lambda-notes.pdf) | 248387 | `cbac6f23fb6a3db1dac5023e8ab6fc86cbe7f4b77dec1d73700ee6804052b870` | §1.5, printed p. 24, PDF p. 6, encoding equality in System Fω. |
 | BAKEL94 | [Imperial author copy](https://www.doc.ic.ac.uk/~svb/Research/Papers/LFCS94.pdf) | 368904 | `21682875a944ff2fe64fb537ee8f9bb58e70ed9683e01b9d340e380101dd6032` | PDF p. 8, proof of Theorem 2.8, and p. 13, reference 10. |
