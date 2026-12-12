@@ -18310,6 +18310,86 @@
       "name": "FrontierResearch.Lowering.LiveOnce.identity_iff",
       "module": "FrontierResearch.Lowering.LiveOnce",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.payload",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.linearPayload",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.test",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.unary",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.poly",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.obs",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.family",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.scheme",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.self",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.delta",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.D",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.S",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.linear_inner",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.lift",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.accepted",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.linear_accepted",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext"]
     }
   ]
 }

@@ -1,0 +1,17 @@
+# Can a System F test enforce the atomic type needed by Q056?
+
+12 December 2026 · Q236 · tlca12-atom · base `5dfcfabf98925c40586703cd1b9ca745110c5904`
+
+## Test before generalizing
+
+[Dudenhefner, Lemma 17](https://www.ps.uni-saarland.de/Publications/documents/Dudenhefner_2021_SystemF.pdf#page=3) uses a raw term to constrain x to A → A for fresh A in a System F typability question. If the same implication held for F₁, the variable could help require exact atomic results in [Q056](../research/questions/Q056.md). Test its empty-context implication first. The paper uses a restriction on vacuous quantifiers after its Lemma 13. The repository's F₁ has the ordinary unrestricted rules for first-order kinds. A failure here concerns the direct transfer only.
+
+## Route and falsification
+
+Use M = λz.(x z) z. Prove no typing at all when x is declared at A → A, by showing that the additional application cannot start with the atomic result A. Check implicit generalization, instantiation and conversion and the shift under z. Use the stronger Fω rules for this exclusion.
+
+For the closed test J use one unary type constructor H. Set D(H) = ∀a.H a → H a and S(H) = ∀b.D(H) → D(H). Give y the type ∀H.S(H) → S(H). Write U = ∀a.a → a. The identity constructor makes D equal to U. The constant constructor returning U makes D equal to S at the identity constructor. Test y y using these two instances, and y Δ using the first. Check each conversion and every quantifier, including the unused b. On the other side allow z the type ∀a.a to supply two different inputs. Independently compare the exact syntax to the source, test an actual rigid typing as a positive control, and replay the library and audit.
+
+## Stronger control
+
+The first construction uses z twice and takes its type to be ⊥. Try instead λz w.x z w, with z:D(H) and w:H U. Every variable occurs once. Specialize x z at U to get H U → H U. Both positive judgments now check in Lean. Exclude an atomic typing of each original payload before drawing a conclusion about reflection.
