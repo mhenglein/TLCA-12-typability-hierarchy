@@ -1,10 +1,11 @@
 import FrontierResearch.Lowering.BatchSpec
 
+/-! Specialize the common domain at a normal input. All free term
+variables keep type bottom, including those shared with the operator. -/
 namespace FrontierResearch.Lowering.Batch
 
 open Problem5 Problem5.Omega Subject SingleRedex FixedOperator CriticalDemands
 open FreeHeadLowering (bottom)
-open NormalHead (Develop)
 open CriticalPositiveCall (declaration declaration_type)
 open RoundPairSelf (input)
 
@@ -39,71 +40,34 @@ private theorem package_result (h : F1.HasKind [.star] r .star) :
 
 private theorem normal_arrow (nf : redexes v = 0) (width : freeWidth v ≤ n) :
     ∃ a, F1.HasType [] (context n) v (.arr bottom a) := by
+  have hv := declaration_type nf width
   cases v with
-  | var i =>
-    have hv := declaration_type (u := .var i) nf width
-    have ka : F1.HasKind [] (.arr bottom bottom) .star := .arr bottom_kind bottom_kind
-    refine ⟨bottom, ?_⟩
-    simpa [declaration, bottom, instantiate, Ty.subst] using F1.HasType.inst hv ka
-  | app f u =>
-    have hv := declaration_type (u := .app f u) nf width
-    have ka : F1.HasKind [] (.arr bottom bottom) .star := .arr bottom_kind bottom_kind
-    refine ⟨bottom, ?_⟩
-    simpa [declaration, bottom, instantiate, Ty.subst] using F1.HasType.inst hv ka
+  | var | app => exact ⟨bottom,.inst hv (.arr bottom_kind bottom_kind)⟩
   | lam c =>
-    have hv := declaration_type (u := .lam c) nf width
-    by_cases h : redexes (inst c Term.identity) = 0
-    · have hv' : F1.HasType [] (context n) (.lam c)
-          (.all .star (.arr (.var 0) (CriticalPositiveCall.result (.var 0) c))) := by
-        simpa [declaration, h] using hv
-      exact ⟨_, F1.HasType.inst hv' bottom_kind⟩
-    · have hv' : F1.HasType [] (context n) (.lam c)
-          (.arr bottom (CriticalPositiveCall.result bottom c)) := by
-        simpa [declaration, h] using hv
-      exact ⟨_, hv'⟩
+    rw [declaration] at hv
+    split at hv
+    · exact ⟨_,.inst hv bottom_kind⟩
+    · exact ⟨_,hv⟩
 
 private theorem passive_input (nf : redexes v = 0) (width : freeWidth v ≤ n)
     (passive : ¬ Active v) :
     ∃ f, F1.HasKind [] f unary ∧
       F1.HasType [] (context n) v (input f) := by
+  have hv := declaration_type nf width
   cases v with
-  | var i =>
-    have hv := declaration_type (u := .var i) nf width
-    let idf : Ty := .abs .star (.var 0)
-    have kif : F1.HasKind [] idf unary := .abs (.var rfl)
-    have ki := input_kind kif
-    refine ⟨idf, kif, ?_⟩
-    simpa [idf, declaration, bottom, instantiate, Ty.subst, input] using
-      F1.HasType.inst hv ki
-  | app f u =>
-    have hv := declaration_type (u := .app f u) nf width
-    let idf : Ty := .abs .star (.var 0)
-    have kif : F1.HasKind [] idf unary := .abs (.var rfl)
-    have ki := input_kind kif
-    refine ⟨idf, kif, ?_⟩
-    simpa [idf, declaration, bottom, instantiate, Ty.subst, input] using
-      F1.HasType.inst hv ki
+  | var | app =>
+    have kid : F1.HasKind [] (.abs .star (.var 0)) unary := .abs (.var rfl)
+    exact ⟨_,kid,.inst hv (input_kind kid)⟩
   | lam c =>
-    have hzero : redexes (inst c Term.identity) = 0 := by
-      apply Classical.byContradiction
-      intro hne
-      exact passive hne
-    have hv := declaration_type (u := .lam c) nf width
-    have hv' : F1.HasType [] (context n) (.lam c)
-        (.all .star (.arr (.var 0) (CriticalPositiveCall.result (.var 0) c))) := by
-      simpa [declaration, hzero] using hv
-    have kp := F1.Boundary.typing_is_proper hv'
+    have test : redexes (inst c Term.identity) = 0 :=
+      Decidable.byContradiction (fun h => passive h)
+    rw [declaration,if_pos test] at hv
     have kr : F1.HasKind [.star] (CriticalPositiveCall.result (.var 0) c) .star := by
-      cases kp with
-      | all body =>
-        cases body with
-        | arr _ resultKind => exact resultKind
-    let f : Ty := .abs .star (CriticalPositiveCall.result (.var 0) c)
-    have kf : F1.HasKind [] f unary := by
-      exact .abs kr
-    refine ⟨f, kf, ?_⟩
-    exact .conv hv' (package_result kr)
-      (F1.conv_wellKinded (package_result kr)).2
+      cases F1.Boundary.typing_is_proper hv with
+      | all body => cases body with | arr _ k => exact k
+    have k : F1.HasKind [] (.abs .star (CriticalPositiveCall.result (.var 0) c)) unary :=
+      .abs kr
+    exact ⟨_,k,.conv hv (package_result kr) (input_kind k)⟩
 
 private def constBottom : Ty := .abs .star bottom
 private def idConstructor : Ty := .abs .star (.var 0)
@@ -113,30 +77,9 @@ private def mixedArg (f g : Ty) : Ty :=
     (.app (f.rename Nat.succ)
       (.app (g.rename Nat.succ) (.var 0))))
 
-private theorem subst_var_rename (r : Nat → Nat) (t : Ty) :
-    Ty.subst (fun i => .var (r i)) t = Ty.rename r t := by
-  induction t generalizing r with
-  | var i => rfl
-  | arr a b ia ib => simp only [Ty.subst, Ty.rename, ia, ib]
-  | app f a ihf iha => simp only [Ty.subst, Ty.rename, ihf, iha]
-  | all k b ih =>
-    simp only [Ty.subst, Ty.rename]
-    have e : liftSub (fun i => .var (r i)) =
-        (fun i => .var (upRen r i)) := by
-      funext i
-      cases i <;> rfl
-    rw [e]
-    exact congrArg (Ty.all k) (ih (upRen r))
-  | abs k b ih =>
-    simp only [Ty.subst, Ty.rename]
-    have e : liftSub (fun i => .var (r i)) =
-        (fun i => .var (upRen r i)) := by
-      funext i
-      cases i <;> rfl
-    rw [e]
-    exact congrArg (Ty.abs k) (ih (upRen r))
-
-private theorem closed_mixed_sub (_h : F1.HasKind [] f unary) (g : Ty) :
+-- The outer constructor crosses both the G binder and the A binder.
+-- Substituting G removes the first of these two shifts.
+private theorem mixed_sub (f : Ty) (g : Ty) :
     Ty.subst (liftSub (fun | 0 => g | n+1 => .var n))
       (Ty.rename Nat.succ (Ty.rename Nat.succ f)) =
       Ty.rename Nat.succ f := by
@@ -148,7 +91,7 @@ private theorem closed_mixed_sub (_h : F1.HasKind [] f unary) (g : Ty) :
     funext i
     cases i <;> rfl
   rw [eq]
-  exact subst_var_rename Nat.succ f
+  exact ConversionNormal.substVarRename f Nat.succ
 
 private theorem constBottom_kind : F1.HasKind [] constBottom unary :=
   .abs (.all (.var rfl))
@@ -159,54 +102,19 @@ private theorem idConstructor_kind : F1.HasKind [] idConstructor unary :=
 private theorem mixed_constant :
     F1.Conv [] .star (Ty.all .star (.arr bottom bottom))
       (mixedArg constBottom idConstructor) := by
-  have kBody : F1.HasKind [.star, .star] bottom .star := .all (.var rfl)
-  have kVar : F1.HasKind [.star] (.var 0) .star := .var rfl
-  have kConstArg : F1.HasKind [.star]
-      (.app idConstructor (.var 0)) .star :=
-    .app (.abs (.var rfl)) (.var rfl)
-  have betaDom : F1.Conv [.star] .star
-      (.app constBottom (.var 0)) bottom := by
-    apply F1.Conv.beta
-    · exact kBody
-    · exact kVar
-    · simpa [constBottom, bottom, instantiate, Ty.subst, liftSub] using
-        (show F1.HasKind [.star] bottom .star from .all (.var rfl))
-  have betaCod : F1.Conv [.star] .star
-      (.app constBottom (.app idConstructor (.var 0))) bottom := by
-    apply F1.Conv.beta
-    · exact kBody
-    · exact kConstArg
-    · simpa [constBottom, bottom, instantiate, Ty.subst, liftSub] using
-        (show F1.HasKind [.star] bottom .star from .all (.var rfl))
-  apply F1.Conv.all
-  apply F1.Conv.arr
-  · simpa [mixedArg, constBottom, Ty.rename, upRen, bottom] using betaDom.sym
-  · simpa [mixedArg, constBottom, idConstructor, Ty.rename, upRen, bottom] using betaCod.sym
+  have kb {d} : F1.HasKind d bottom .star := .all (.var rfl)
+  have ka : F1.HasKind [.star] (.var 0) .star := .var rfl
+  have kia : F1.HasKind [.star] (.app idConstructor (.var 0)) .star :=
+    .app (.abs (.var rfl)) ka
+  exact .all (.arr (.sym (.beta kb ka kb)) (.sym (.beta kb kia kb)))
 
 private theorem mixed_from_input (kf : F1.HasKind [] f unary) :
     F1.Conv [] .star (input f) (mixedArg idConstructor f) := by
-  have kf' : F1.HasKind [.star] (f.rename Nat.succ) unary :=
-    F1.Boundary.kind_rename kf (fun {_ _} h => by simp at h)
-  have betaDom : F1.Conv [.star] .star
-      (.app idConstructor (.var 0)) (.var 0) := by
-    apply F1.Conv.beta
-    · exact .var rfl
-    · exact .var rfl
-    · exact .var rfl
-  have kfArg : F1.HasKind [.star]
-      (.app (f.rename Nat.succ) (.var 0)) .star :=
-    .app kf' (.var rfl)
-  have betaCod : F1.Conv [.star] .star
-      (.app idConstructor (.app (f.rename Nat.succ) (.var 0)))
-      (.app (f.rename Nat.succ) (.var 0)) := by
-    apply F1.Conv.beta
-    · exact .var rfl
-    · exact kfArg
-    · exact kfArg
-  apply F1.Conv.all
-  apply F1.Conv.arr
-  · simpa [input, mixedArg, idConstructor, Ty.rename, upRen] using betaDom.sym
-  · simpa [input, mixedArg, idConstructor, Ty.rename, upRen] using betaCod.sym
+  have kvar : F1.HasKind [.star,.star] (.var 0) .star := .var rfl
+  have ka : F1.HasKind [.star] (.var 0) .star := .var rfl
+  have kfa : F1.HasKind [.star] (.app (f.rename Nat.succ) (.var 0)) .star :=
+    .app (F1.Boundary.kind_rename kf (fun {_ _} h => h)) ka
+  exact .all (.arr (.sym (.beta kvar ka ka)) (.sym (.beta kvar kfa kfa)))
 
 private theorem active_input (nf : redexes v = 0) (width : freeWidth v ≤ n)
     (active : Active v) (split : Active v → ¬ Returns v) :
@@ -267,29 +175,21 @@ theorem serve_flexible (nf : redexes v = 0) (width : freeWidth v ≤ n)
 theorem serve_mixed (nf : redexes v = 0) (width : freeWidth v ≤ n)
     (split : Active v → ¬ Returns v) :
     Serves n (.all unary (.all unary (.arr mixed r))) v := by
+  have supply : ∃ F G, F1.HasKind [] F unary ∧ F1.HasKind [] G unary ∧
+      F1.HasType [] (context n) v (mixedArg F G) := by
+    by_cases active : Active v
+    · exact active_input nf width active split
+    · obtain ⟨G,kG,hv⟩ := passive_input nf width active
+      have cv := mixed_from_input kG
+      exact ⟨_,G,idConstructor_kind,kG,.conv hv cv (F1.conv_wellKinded cv).2⟩
   intro f head
-  by_cases active : Active v
-  · obtain ⟨f0, g0, kf0, kg0, hv⟩ := active_input nf width active split
-    have arg := SubjectPreservation.typing_weaken_head hv
-      (.all unary (.all unary (.arr mixed r)))
-    have fn := F1.HasType.inst (F1.HasType.inst head kf0) kg0
-    refine ⟨_, .app fn ?_⟩
-    have eq := congrArg (fun z => Ty.all .star
-      (.arr (.app z (.var 0)) (.app z (.app (g0.rename Nat.succ) (.var 0)))))
-      (closed_mixed_sub kf0 g0)
-    exact Eq.mpr (congrArg (F1.HasType [] _ _) eq) arg
-  · obtain ⟨g0, kg0, hv⟩ := passive_input nf width active
-    have kf0 := idConstructor_kind
-    have inputToMixed := mixed_from_input kg0
-    have hv' := F1.HasType.conv hv inputToMixed
-      (F1.conv_wellKinded inputToMixed).2
-    have arg := SubjectPreservation.typing_weaken_head hv'
-      (.all unary (.all unary (.arr mixed r)))
-    have fn := F1.HasType.inst (F1.HasType.inst head kf0) kg0
-    refine ⟨_, .app fn ?_⟩
-    have eq := congrArg (fun z => Ty.all .star
-      (.arr (.app z (.var 0)) (.app z (.app (g0.rename Nat.succ) (.var 0)))))
-      (closed_mixed_sub kf0 g0)
-    exact Eq.mpr (congrArg (F1.HasType [] _ _) eq) arg
+  obtain ⟨F,G,kF,kG,hv⟩ := supply
+  have arg := SubjectPreservation.typing_weaken_head hv (.all unary (.all unary (.arr mixed r)))
+  have fn := F1.HasType.inst (F1.HasType.inst head kF) kG
+  refine ⟨_, .app fn ?_⟩
+  have eq := congrArg (fun z => Ty.all .star
+    (.arr (.app z (.var 0)) (.app z (.app (G.rename Nat.succ) (.var 0)))))
+    (mixed_sub F G)
+  exact Eq.mpr (congrArg (F1.HasType [] _ _) eq) arg
 
 end FrontierResearch.Lowering.Batch

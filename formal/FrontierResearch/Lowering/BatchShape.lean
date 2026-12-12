@@ -1,14 +1,14 @@
 import FrontierResearch.Lowering.BatchSpec
 
-/-! A normal operator body imposes only the two syntactic restrictions
-recorded by `Batch.Limits` on a normal input that completes its calls in one
-positive parallel round. -/
+/-! Each eligible input forces restrictions at every call in the body.
+Even a contraction around a call must leave its developed argument normal.
+The depth d tracks the index of the parameter below nested binders. -/
 namespace FrontierResearch.Lowering.Batch
 
-open Problem5 Problem5.Omega Subject SingleRedex FixedOperator CriticalDemands
+open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
 open FreeHeadLowering (bottom)
 open NormalHead (Develop)
-open CriticalPositiveCall (declaration)
+open NormalHead (normalDevelopment_complete)
 
 private def image : Nat → Term → Term
   | 0, v => v
@@ -131,81 +131,19 @@ private theorem returns_once_lambda (d : Nat) (h : Returns v)
     rw [C_shape]
     rfl
 
-private theorem used_normal (b : Term) (s : Nat → Term)
-    (normal : redexes (subst s b) = 0)
-    (positive : 0 < occurrences i b) : redexes (s i) = 0 := by
-  induction b generalizing s i with
-  | var j =>
-    by_cases eq : i = j
-    · subst j
-      exact normal
-    · simp [occurrences,eq] at positive
-  | lam b ih =>
-    have low := ih (lift s) normal (i := i+1) positive
-    simpa [lift,VariableSpine.redexes_rename] using low
-  | app f a ihf iha =>
-    obtain ⟨nf,na,_⟩ := app_normal normal
-    change 0 < occurrences i f + occurrences i a at positive
-    by_cases left : 0 < occurrences i f
-    · exact ihf s nf left
-    · exact iha s na (by omega)
-
-private theorem develop_normal {m n : Term} (d : Develop m n) (normal : redexes m = 0) :
-    m = n := by
-  induction d with
-  | var => rfl
-  | @lam b B d ih =>
-    have body : redexes b = 0 := by simpa [redexes] using normal
-    rw [ih body]
-  | app l r ihl ihr =>
-    obtain ⟨nf,na,_⟩ := app_normal normal
-    rw [ihl nf, ihr na]
-  | @beta b B u U db du positive =>
-    change 1 + redexes (.lam b) + redexes u = 0 at normal
-    omega
-
 private theorem develop_app_normal {f a w : Term} (d : Develop (.app f a) w)
     (normal : redexes w = 0) :
     (∃ F A, Develop f F ∧ Develop a A ∧ w = .app F A ∧
         redexes F = 0 ∧ redexes A = 0 ∧ ∀ c, F ≠ .lam c) ∨
       (∃ c C U, f = .lam c ∧ Develop c C ∧ Develop a U ∧
-        0 < occurrences 0 C ∧ w = inst C U ∧ redexes U = 0) := by
+        0 < occurrences 0 C ∧ w = inst C U ∧ redexes C = 0 ∧ redexes U = 0) := by
   cases d with
   | @app f F a A df da =>
     obtain ⟨F_nf, A_nf, F_not_lam⟩ := app_normal normal
     exact Or.inl ⟨F, A, df, da, rfl, F_nf, A_nf, F_not_lam⟩
   | @beta c C u U dc du positive =>
-    have U_nf : redexes U = 0 := by
-      have h := used_normal C (one U) (by simpa [inst] using normal) positive
-      simpa [one] using h
-    exact Or.inr ⟨c, C, U, rfl, dc, du, positive, rfl, U_nf⟩
-
-private theorem subAt_normal (d : Nat) (v : Term) (i : Nat)
-    (v_nf : redexes v = 0) : redexes (subAt d v i) = 0 := by
-  induction d generalizing i with
-  | zero =>
-    cases i with
-    | zero => simpa [subAt, one] using v_nf
-    | succ i => rfl
-  | succ d ih =>
-    cases i with
-    | zero => rfl
-    | succ i =>
-      have h := ih (i := i)
-      simpa [subAt, lift, VariableSpine.redexes_rename] using h
-
-private theorem substituted_lambda_normal {d : Nat} {v f c : Term}
-    (v_nf : redexes v = 0) (f_nf : redexes f = 0)
-    (f_not_lam : ∀ z, f ≠ .lam z)
-    (source : subst (subAt d v) f = .lam c) : redexes c = 0 := by
-  cases f with
-  | var i =>
-    have h := subAt_normal d v i v_nf
-    have source' : subAt d v i = .lam c := by simpa [subst] using source
-    rw [source'] at h
-    simpa [redexes] using h
-  | lam b => exact (f_not_lam b rfl).elim
-  | app f a => cases source
+    have h := RoundPairSupport.good_beta (e := fun _ => bottom) ⟨normal,by simp⟩ positive
+    exact Or.inr ⟨c, C, U, rfl, dc, du, positive, rfl, h.1.1, h.2.1.1⟩
 
 private theorem limits_aux (b v : Term) (d : Nat)
     (v_nf : redexes v = 0) (b_nf : redexes b = 0)
@@ -222,7 +160,7 @@ private theorem limits_aux (b v : Term) (d : Nat)
       have body_nf : redexes C = 0 := by simpa [redexes] using w_nf
       exact ih (d := d + 1) c_nf ⟨_, dc, body_nf⟩
   | app f a ihf iha =>
-    obtain ⟨f_nf, a_nf, f_not_lam⟩ := app_normal b_nf
+    obtain ⟨f_nf, a_nf, _⟩ := app_normal b_nf
     obtain ⟨w, dw, w_nf⟩ := ready
     change Develop (.app (subst (subAt d v) f) (subst (subAt d v) a)) w at dw
     rcases develop_app_normal dw w_nf with app_case | beta_case
@@ -249,11 +187,7 @@ private theorem limits_aux (b v : Term) (d : Nat)
           simpa [subst, subAt_selected, vc, image_shape] using hF
         obtain ⟨z, hz⟩ := develop_lam_shape hF'
         exact (hFnot z hz).elim
-    · obtain ⟨c, C, U, source, dc, du, positive, endpoint, U_nf⟩ := beta_case
-      have c_nf : redexes c = 0 :=
-        substituted_lambda_normal v_nf f_nf f_not_lam source
-      have c_eq : c = C := develop_normal dc c_nf
-      have C_nf : redexes C = 0 := by simpa [← c_eq] using c_nf
+    · obtain ⟨c, C, U, source, dc, du, _, endpoint, C_nf, U_nf⟩ := beta_case
       have df : Develop (subst (subAt d v) f) (.lam C) := by
         rw [source]
         exact .lam dc
@@ -269,45 +203,32 @@ private theorem limits_aux (b v : Term) (d : Nat)
         cases source
       · intro hf active
         subst f
-        have image_eq : image d v = .lam c := by
-          simpa [subst, subAt_selected] using source
-        have active_image' := active_image d active
-        rw [image_eq] at active_image'
-        have active_c : redexes (inst c Term.identity) ≠ 0 := by
-          simpa [Active] using active_image'
-        have active_C : redexes (inst C Term.identity) ≠ 0 := by
-          rw [← c_eq]
-          exact active_c
-        have endpoint_nf : redexes (inst C U) = 0 := by
-          rw [← endpoint]
-          exact w_nf
-        have no_lambda_U : (∃ z, U = .lam z) → False := by
-          intro hU
-          obtain ⟨z, hz⟩ := hU
-          have z_nf : redexes z = 0 := by
-            rw [hz] at U_nf
-            simpa [redexes] using U_nf
-          have endpoint_id : redexes (inst C (.lam z)) = 0 := by
-            rw [← hz]
-            exact endpoint_nf
-          exact active_C ((CriticalPositiveCall.identity_test C z z_nf).mp endpoint_id)
-        refine ⟨?_, ?_, ?_⟩
-        · intro z ha
-          subst a
-          have du' : Develop (.lam (subst (lift (subAt d v)) z)) U := by
-            simpa [subst] using du
-          exact no_lambda_U (develop_lam_shape du')
-        · intro ha
-          subst a
-          have du' : Develop (image d v) U := by
-            simpa [subst, subAt_selected] using du
-          rw [image_eq] at du'
-          exact no_lambda_U (develop_lam_shape du')
-        · intro ret once
-          rcases once with ⟨q, rfl⟩
-          have du' : Develop (.app (image d v) (subst (subAt d v) q)) U := by
-            simpa [subst, subAt_selected] using du
-          exact no_lambda_U (returns_once_lambda d ret du' U_nf)
+        simp only [subst,subAt_selected] at source
+        have c_nf : redexes c = 0 := by
+          have h := (image_redexes d v).trans v_nf
+          rw [source] at h
+          exact h
+        have c_eq : c = C := Option.some.inj
+          ((normalDevelopment_complete (.refl _) c_nf).symm.trans
+            (normalDevelopment_complete dc C_nf))
+        have hit := active_image d active
+        rw [source,c_eq] at hit
+        have neutral : ∀ z, U ≠ .lam z := by
+          rintro z rfl
+          rw [endpoint] at w_nf
+          exact hit ((CriticalPositiveCall.identity_test C z U_nf).mp w_nf)
+        refine ⟨?_,?_,?_⟩
+        · rintro z rfl
+          obtain ⟨_,hz⟩ := develop_lam_shape du
+          exact neutral _ hz
+        · rintro rfl
+          simp only [subst,subAt_selected,source] at du
+          obtain ⟨_,hz⟩ := develop_lam_shape du
+          exact neutral _ hz
+        · rintro ret ⟨q,rfl⟩
+          simp only [subst,subAt_selected] at du
+          obtain ⟨_,hz⟩ := returns_once_lambda d ret du U_nf
+          exact neutral _ hz
 
 theorem limits {b v : Term} (nf : redexes b = 0) (ready : Ready b v) :
     Limits v 0 b := by
@@ -315,3 +236,4 @@ theorem limits {b v : Term} (nf : redexes b = 0) (ready : Ready b v) :
   apply limits_aux b v 0 v_nf nf
   exact ⟨w, by simpa [inst, subAt] using dev, w_nf⟩
 
+end FrontierResearch.Lowering.Batch

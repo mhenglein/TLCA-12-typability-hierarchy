@@ -1,4 +1,6 @@
 import FrontierResearch.Lowering.BatchBody
+import FrontierResearch.Lowering.BatchShape
+import FrontierResearch.Lowering.BatchInput
 
 /-! One closed declaration chosen before any family of inputs. -/
 namespace FrontierResearch.Lowering.Batch
@@ -6,9 +8,8 @@ open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
 open CriticalDemands (context)
 open FreeHeadLowering (bottom)
 open NormalHead (Develop)
-open CriticalPositiveCall (declaration)
+open CriticalPositiveCall (declaration declaration_type)
 open SubjectPreservation
-open CriticalPositiveCall (result output declaration_type)
 
 private theorem kb : F1.HasKind d bottom .star := .all (.var rfl)
 private abbrev idTy := Ty.all .star (.arr (.var 0) (.var 0))
@@ -137,12 +138,31 @@ private theorem no_return (nf : redexes b = 0)
   change F1.HasType [] (context n) v bottom
   exact eq ▸ declaration_type h.1 sz
 
+private theorem universal (nf : redexes b = 0) : ∃ p, Universal b p := by
+  have width : freeWidth b ≤ freeWidth (.lam b) + 1 := by simp only [freeWidth]; omega
+  by_cases someRet : ∃ v, Ready b v ∧ Returns v
+  · obtain ⟨v,rv,ret⟩ := someRet
+    have one := limits nf rv
+    by_cases both : ∃ u, Ready b u ∧ Active u ∧ Returns u
+    · obtain ⟨u,ru,act,also⟩ := both
+      obtain ⟨t,h⟩ := supply_fixed also act nf width (limits nf ru)
+      exact ⟨_,h,fun _ _ hv size => serve_fixed hv.1 size⟩
+    by_cases someAct : ∃ u, Ready b u ∧ Active u
+    · obtain ⟨u,ru,act⟩ := someAct
+      obtain ⟨t,h⟩ := supply_mixed ret act nf width one (limits nf ru)
+      exact ⟨_,h,fun a _ ha size =>
+        serve_mixed ha.1 size (fun ac re => both ⟨a,ha,ac,re⟩)⟩
+    · obtain ⟨t,h⟩ := supply_flexible ret nf width one
+      exact ⟨_,h,fun a _ ha size =>
+        serve_flexible ha.1 size (fun ac => someAct ⟨a,ha,ac⟩)⟩
+  · exact no_return nf (fun v hv re => someRet ⟨v,hv,re⟩)
+
 /-- Pick a single closed type from b alone. It works in every sufficiently
 large context and at every eligible input, even with more free variables. -/
-theorem uniform (nf : redexes b = 0) (no : ∀ v, Ready b v → ¬ Returns v) :
+theorem uniform (nf : redexes b = 0) :
     ∃ p, (∀ n, freeWidth (.lam b) ≤ n → F1.HasType [] (context n) (.lam b) p) ∧
       ∀ v n, Ready b v → freeWidth v ≤ n → Serves n p v := by
-  obtain ⟨p,h,calls⟩ := no_return nf no
+  obtain ⟨p,h,calls⟩ := universal nf
   exact ⟨p,fun _ le => FreeOperand.grow h le,calls⟩
 
 open RoundPairSelf (body)
@@ -152,12 +172,12 @@ zero. Under d it moves to index one, and so do the inputs' free variables. -/
 def program (b : Term) (vs : List Term) : Term := .app (.lam (body vs)) (.lam b)
 
 /-- The same p works simultaneously for every list and every context size. -/
-theorem shared (nf : redexes b = 0) (no : ∀ v, Ready b v → ¬ Returns v) :
+theorem shared (nf : redexes b = 0) :
     ∃ p, ∀ (vs : List Term) (k : Nat), freeWidth (.lam b) ≤ k+1 →
       (∀ v ∈ vs, Ready b v ∧ freeWidth v ≤ k+1) →
       F1.HasType [] (context (k+1)) (.lam b) p ∧
         F1.HasType [] (p :: context (k+1)) (body vs) bottom := by
-  obtain ⟨p,op,calls⟩ := uniform nf no
+  obtain ⟨p,op,calls⟩ := uniform nf
   refine ⟨p,?_⟩
   intro vs k size ready
   have supplier := op _ size
@@ -171,14 +191,14 @@ theorem shared (nf : redexes b = 0) (no : ∀ v, Ready b v → ¬ Returns v) :
       (.var rfl (F1.Boundary.typing_is_proper supplier))
     exact .app (.inst prior (.arr (F1.Boundary.typing_is_proper h) kb)) h
 
-theorem at_bottom (nf : redexes b = 0) (no : ∀ v, Ready b v → ¬ Returns v) (vs : List Term) (size : freeWidth (.lam b) ≤ k+1)
+theorem at_bottom (nf : redexes b = 0) (vs : List Term) (size : freeWidth (.lam b) ≤ k+1)
     (ready : ∀ v ∈ vs, Ready b v ∧ freeWidth v ≤ k+1) :
     F1.HasType [] (context (k+1)) (program b vs) bottom := by
-  obtain ⟨p,h⟩ := shared nf no
+  obtain ⟨p,h⟩ := shared nf
   obtain ⟨op,client⟩ := h vs k size ready
   exact .app (.lam (F1.Boundary.typing_is_proper op) client) op
 
-theorem typable (nf : redexes b = 0) (no : ∀ v, Ready b v → ¬ Returns v) (vs : List Term) (ready : ∀ v ∈ vs, Ready b v) :
+theorem typable (nf : redexes b = 0) (vs : List Term) (ready : ∀ v ∈ vs, Ready b v) :
     F1.Typable (program b vs) := by
   let k := freeWidth (.lam b) + (vs.map freeWidth).sum
   have bound : ∀ v ∈ vs, freeWidth v ≤ (vs.map freeWidth).sum := by
@@ -194,7 +214,7 @@ theorem typable (nf : redexes b = 0) (no : ∀ v, Ready b v → ¬ Returns v) (v
         · have := ih tail
           omega
     exact aux _ (List.mem_map_of_mem h)
-  have typed := at_bottom (k := k) nf no vs (by unfold k; omega)
+  have typed := at_bottom (k := k) nf vs (by unfold k; omega)
     (fun v hm => ⟨ready v hm,by have := bound v hm; unfold k; omega⟩)
   exact ⟨[],_,_,trivial,fun _ hm => (List.mem_replicate.mp hm).2 ▸ kb,typed⟩
 
