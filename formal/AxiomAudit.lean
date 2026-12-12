@@ -2980,6 +2980,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeSingle.test
 #print axioms FrontierResearch.Lowering.ProbeSingle.flexible
 #print axioms FrontierResearch.Lowering.ProbeSingle.critical
+#print axioms FrontierResearch.Lowering.ProbeSingleDevelop.parallel
+#print axioms FrontierResearch.Lowering.ProbeSingleDevelop.single
+#print axioms FrontierResearch.Lowering.ProbeSingleDevelop.further
+#print axioms FrontierResearch.Lowering.ProbeSingleDevelop.no_parallel
 #print axioms FrontierResearch.Lowering.ProbeSingleLocal.shift
 #print axioms FrontierResearch.Lowering.ProbeSingleLocal.passive
 #print axioms FrontierResearch.Lowering.ProbeSingleLocal.Outside

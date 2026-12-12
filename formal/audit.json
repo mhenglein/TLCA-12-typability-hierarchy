@@ -14892,6 +14892,26 @@
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     },
     {
+      "name": "FrontierResearch.Lowering.ProbeSingleDevelop.parallel",
+      "module": "FrontierResearch.Lowering.ProbeSingleDevelop",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleDevelop.single",
+      "module": "FrontierResearch.Lowering.ProbeSingleDevelop",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleDevelop.further",
+      "module": "FrontierResearch.Lowering.ProbeSingleDevelop",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleDevelop.no_parallel",
+      "module": "FrontierResearch.Lowering.ProbeSingleDevelop",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
       "name": "FrontierResearch.Lowering.ProbeSingleLocal.shift",
       "module": "FrontierResearch.Lowering.ProbeSingleLocal",
       "allowed_axioms": []
