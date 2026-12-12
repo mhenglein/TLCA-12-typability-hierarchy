@@ -7647,7 +7647,7 @@
       "status": "established",
       "path": "research/claims/C202.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C143",
         "C145",
@@ -7667,7 +7667,7 @@
       "status": "resolved",
       "path": "research/questions/Q177.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C202"
       ],
@@ -7776,7 +7776,7 @@
       "status": "established",
       "path": "research/claims/C205.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C145",
         "C147"
@@ -7795,7 +7795,7 @@
       "status": "established",
       "path": "research/claims/C206.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C070",
         "C143",
@@ -7839,7 +7839,7 @@
       "status": "resolved",
       "path": "research/questions/Q180.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C205"
       ],
@@ -7858,7 +7858,7 @@
       "status": "resolved",
       "path": "research/questions/Q181.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C206"
       ],
@@ -7896,7 +7896,7 @@
       "status": "resolved",
       "path": "research/questions/Q183.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C205"
       ],
@@ -7915,7 +7915,7 @@
       "status": "resolved",
       "path": "research/questions/Q184.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C208"
       ],
@@ -7934,7 +7934,7 @@
       "status": "established",
       "path": "research/claims/C208.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C147",
         "C205",
@@ -7944,7 +7944,9 @@
         "formal/FrontierResearch/Lowering/RoundPairTyping.lean",
         "formal/FrontierResearch/Lowering/RoundPairSupport.lean",
         "formal/FrontierResearch/Lowering/RoundPairScope.lean",
-        "formal/FrontierResearch/Lowering/RoundPair.lean"
+        "formal/FrontierResearch/Lowering/RoundPair.lean",
+        "research/claims/C224.md",
+        "research/claims/C226.md"
       ],
       "reviews": [
         "reviews/2026-12-12-round-pair.md",
@@ -7957,7 +7959,7 @@
       "status": "established",
       "path": "research/claims/C209.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C174",
         "C208"
@@ -7977,7 +7979,7 @@
       "status": "resolved",
       "path": "research/questions/Q185.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C208",
         "C209"
@@ -7998,7 +8000,7 @@
       "status": "open",
       "path": "research/questions/Q186.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C147",
         "C208",
@@ -8009,7 +8011,12 @@
         "C213",
         "C215",
         "C216",
-        "C219"
+        "C219",
+        "C221",
+        "C222",
+        "C224",
+        "C225",
+        "C226"
       ],
       "evidence": [
         "research/claims/C147.md",
@@ -8023,7 +8030,12 @@
         "research/claims/C215.md",
         "research/claims/C216.md",
         "research/claims/C219.md",
-        "reviews/2026-12-12-mix.lean"
+        "reviews/2026-12-12-mix.lean",
+        "research/claims/C221.md",
+        "research/claims/C222.md",
+        "research/claims/C224.md",
+        "research/claims/C225.md",
+        "research/claims/C226.md"
       ],
       "reviews": []
     },
@@ -8033,7 +8045,7 @@
       "status": "established",
       "path": "research/claims/C210.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C147",
         "C205",
@@ -8057,7 +8069,7 @@
       "status": "resolved",
       "path": "research/questions/Q187.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C210"
       ],
@@ -8076,7 +8088,7 @@
       "status": "resolved",
       "path": "research/questions/Q188.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C211"
       ],
@@ -8095,7 +8107,7 @@
       "status": "established",
       "path": "research/claims/C211.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C208",
         "C210",
@@ -8120,7 +8132,7 @@
       "status": "resolved",
       "path": "research/questions/Q189.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C212"
       ],
@@ -8139,7 +8151,7 @@
       "status": "established",
       "path": "research/claims/C212.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C205",
         "C208",
@@ -8175,7 +8187,7 @@
       "status": "established",
       "path": "research/claims/C213.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C212",
         "C147"
@@ -8201,7 +8213,7 @@
       "status": "resolved",
       "path": "research/questions/Q190.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C213"
       ],
@@ -8222,7 +8234,7 @@
       "status": "resolved",
       "path": "research/questions/Q191.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C211",
         "C213",
@@ -8241,7 +8253,8 @@
         "reviews/2026-12-12-nest-index.lean",
         "reviews/2026-12-12-nest-powers.lean",
         "research/claims/C219.md",
-        "reviews/2026-12-12-mix.lean"
+        "reviews/2026-12-12-mix.lean",
+        "research/claims/C220.md"
       ],
       "reviews": [
         "reviews/2026-12-12-mix.md",
@@ -8254,7 +8267,7 @@
       "status": "established",
       "path": "research/claims/C214.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C210",
         "C147"
@@ -8276,7 +8289,7 @@
       "status": "established",
       "path": "research/claims/C215.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C212",
         "C213",
@@ -8305,7 +8318,7 @@
       "status": "established",
       "path": "research/claims/C216.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C211",
         "C213",
@@ -8332,7 +8345,7 @@
       "status": "resolved",
       "path": "research/questions/Q192.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C215"
       ],
@@ -8352,7 +8365,7 @@
       "status": "resolved",
       "path": "research/questions/Q193.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C214"
       ],
@@ -8371,7 +8384,7 @@
       "status": "resolved",
       "path": "research/questions/Q194.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C215"
       ],
@@ -8390,7 +8403,7 @@
       "status": "established",
       "path": "research/claims/C217.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C211",
         "C213",
@@ -8420,7 +8433,7 @@
       "status": "established",
       "path": "research/claims/C218.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C208",
         "C211",
@@ -8449,7 +8462,7 @@
       "status": "established",
       "path": "research/claims/C219.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C215",
         "C216",
@@ -8475,7 +8488,7 @@
       "status": "resolved",
       "path": "research/questions/Q195.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C217"
       ],
@@ -8494,7 +8507,7 @@
       "status": "resolved",
       "path": "research/questions/Q196.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
         "C218"
       ],
@@ -8510,18 +8523,346 @@
     {
       "id": "Q197",
       "title": "Can the shared declaration also take itself as input in the same list?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q197.md",
       "owner": "",
-      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
       "depends_on": [
-        "C219"
+        "C219",
+        "C220"
       ],
       "evidence": [
         "research/claims/C219.md",
-        "reviews/2026-12-12-mix.lean"
+        "research/claims/C220.md",
+        "reviews/2026-12-12-self.lean",
+        "reviews/2026-12-12-mix-self.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-12-self.md",
+        "reviews/2026-12-12-self.lean",
+        "reviews/2026-12-12-mix-self.lean"
+      ]
+    },
+    {
+      "id": "C220",
+      "title": "One declaration types the literal self-call alongside all external depths",
+      "status": "established",
+      "path": "research/claims/C220.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C219",
+        "C211",
+        "C214"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SelfClient.lean",
+        "formal/FrontierResearch/Lowering/SelfSpec.lean",
+        "formal/FrontierResearch/Lowering/SelfMixed.lean",
+        "formal/FrontierResearch/Lowering/SelfFixed.lean",
+        "formal/FrontierResearch/Lowering/SelfFlat.lean",
+        "formal/FrontierResearch/Lowering/BatchBody.lean",
+        "formal/FrontierResearch/Lowering/NestFlat.lean",
+        "formal/FrontierResearch/Lowering/NestSufficient.lean",
+        "formal/FrontierResearch/Lowering/MixSupply.lean",
+        "reviews/2026-12-12-self.lean",
+        "reviews/2026-12-12-mix-self.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-self.md",
+        "reviews/2026-12-12-self.lean",
+        "reviews/2026-12-12-mix-self.lean"
+      ]
+    },
+    {
+      "id": "C221",
+      "title": "A single self-test types every further self-call",
+      "status": "established",
+      "path": "research/claims/C221.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C220",
+        "C218"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SelfClient.lean",
+        "formal/FrontierResearch/Lowering/SelfSpec.lean",
+        "formal/FrontierResearch/Lowering/SelfMixed.lean",
+        "formal/FrontierResearch/Lowering/SelfFixed.lean",
+        "formal/FrontierResearch/Lowering/SelfFlat.lean",
+        "formal/FrontierResearch/Lowering/SelfChoice.lean",
+        "formal/FrontierResearch/Lowering/BatchBody.lean",
+        "reviews/2026-12-12-self.lean",
+        "reviews/2026-12-12-mix-self.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-self.md",
+        "reviews/2026-12-12-self.lean",
+        "reviews/2026-12-12-mix-self.lean"
+      ]
+    },
+    {
+      "id": "C222",
+      "title": "An exact test for every three-round schedule in the list family",
+      "status": "established",
+      "path": "research/claims/C222.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C147",
+        "C215"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SelfSteps.lean",
+        "formal/FrontierResearch/Lowering/SelfPath.lean",
+        "formal/FrontierResearch/Lowering/NestPath.lean",
+        "reviews/2026-12-12-self.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-self.md",
+        "reviews/2026-12-12-self.lean"
+      ]
+    },
+    {
+      "id": "C223",
+      "title": "Visibility is exact for removing the extra step in the input test",
+      "status": "established",
+      "path": "research/claims/C223.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C222",
+        "C220",
+        "C219",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SelfEarly.lean",
+        "formal/FrontierResearch/Lowering/SelfTyping.lean",
+        "formal/FrontierResearch/Lowering/NestDepth.lean",
+        "formal/FrontierResearch/Lowering/BatchVisible.lean",
+        "reviews/2026-12-12-self.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-self.md",
+        "reviews/2026-12-12-self.lean"
+      ]
+    },
+    {
+      "id": "C226",
+      "title": "The terminal result type can be quantified before the operand is copied",
+      "status": "established",
+      "path": "research/claims/C226.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C208",
+        "C147"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PairType.lean",
+        "formal/FrontierResearch/Lowering/PairResult.lean",
+        "formal/FrontierResearch/Lowering/PairFlexible.lean",
+        "formal/FrontierResearch/Lowering/RoundPairSupport.lean",
+        "formal/FrontierResearch/Lowering/RoundPairTyping.lean",
+        "reviews/2026-12-12-pair-exact.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-pair-exact.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ]
+    },
+    {
+      "id": "C224",
+      "title": "The normal form alone gives a usable F₁ type for every two-round source",
+      "status": "established",
+      "path": "research/claims/C224.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C226",
+        "C208"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PairExact.lean",
+        "formal/FrontierResearch/Lowering/PairType.lean",
+        "formal/FrontierResearch/Lowering/PairResult.lean",
+        "formal/FrontierResearch/Lowering/PairFlexible.lean",
+        "reviews/2026-12-12-pair-exact.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-pair-exact.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ]
+    },
+    {
+      "id": "C225",
+      "title": "Three rounds suffice for shared-call lists with arbitrary two-round inputs",
+      "status": "established",
+      "path": "research/claims/C225.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C224",
+        "C226",
+        "C221",
+        "C222",
+        "C223",
+        "C219"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/PairList.lean",
+        "formal/FrontierResearch/Lowering/PairSelection.lean",
+        "formal/FrontierResearch/Lowering/PairOffers.lean",
+        "formal/FrontierResearch/Lowering/PairFlexible.lean",
+        "formal/FrontierResearch/Lowering/PairExact.lean",
+        "formal/FrontierResearch/Lowering/SelfClient.lean",
+        "formal/FrontierResearch/Lowering/SelfPath.lean",
+        "formal/FrontierResearch/Lowering/SelfEarly.lean",
+        "reviews/2026-12-12-pair-exact.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-pair-exact.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ]
+    },
+    {
+      "id": "Q198",
+      "title": "Does one self-call test type every further application to the same bound d?",
+      "status": "resolved",
+      "path": "research/questions/Q198.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C221",
+        "C222"
+      ],
+      "evidence": [
+        "research/claims/C221.md",
+        "research/claims/C222.md",
+        "reviews/2026-12-12-self.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-self.md",
+        "reviews/2026-12-12-self.lean"
+      ]
+    },
+    {
+      "id": "Q199",
+      "title": "Which shared-call programs can finish in three non-erasing rounds under any schedule?",
+      "status": "resolved",
+      "path": "research/questions/Q199.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C222"
+      ],
+      "evidence": [
+        "research/claims/C222.md",
+        "reviews/2026-12-12-self.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-self.md",
+        "reviews/2026-12-12-self.lean"
+      ]
+    },
+    {
+      "id": "Q200",
+      "title": "Exactly when can the extra input development be removed?",
+      "status": "resolved",
+      "path": "research/questions/Q200.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C223"
+      ],
+      "evidence": [
+        "research/claims/C223.md",
+        "reviews/2026-12-12-self.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-self.md",
+        "reviews/2026-12-12-self.lean"
+      ]
+    },
+    {
+      "id": "Q201",
+      "title": "Does the normal form alone determine a usable F₁ type for any two-round source?",
+      "status": "resolved",
+      "path": "research/questions/Q201.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C224"
+      ],
+      "evidence": [
+        "research/claims/C224.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-pair-exact.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ]
+    },
+    {
+      "id": "Q202",
+      "title": "Does any three-round path suffice when each external input normalizes in two rounds?",
+      "status": "resolved",
+      "path": "research/questions/Q202.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C225"
+      ],
+      "evidence": [
+        "research/claims/C225.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-pair-exact.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ]
+    },
+    {
+      "id": "Q203",
+      "title": "Can a three-round source always receive the type computed from its normal form?",
+      "status": "open",
+      "path": "research/questions/Q203.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C224",
+        "C225"
+      ],
+      "evidence": [
+        "research/claims/C224.md",
+        "research/claims/C225.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-pair-exact.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ]
+    },
+    {
+      "id": "Q204",
+      "title": "Can the result of a two-round source be chosen before its final arrow is built?",
+      "status": "resolved",
+      "path": "research/questions/Q204.md",
+      "owner": "",
+      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "depends_on": [
+        "C226"
+      ],
+      "evidence": [
+        "research/claims/C226.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-pair-exact.md",
+        "reviews/2026-12-12-pair-exact.lean"
+      ]
     }
   ]
 }

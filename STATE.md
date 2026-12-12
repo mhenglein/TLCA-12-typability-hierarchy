@@ -14,9 +14,11 @@ The program discards the computation b[u/x]. The type checker still has to check
 
 **Reaching full normal form in two non-erasing parallel rounds gives an F₁ typing.** The first round can copy an unfinished function. Before any of these copies is applied in the final round, each must develop to the same normal function. That lets us type the original function once for all its uses. The proof allows open terms and needs no Fω assumption. [Two-round theorem](research/claims/C208.md)
 
-**One type can serve every mix of single and nested calls.** Fix a normal U = λx.b that uses x. A single call can take an input that would fail on its second call. For repeated calls, testing twice suffices at every depth. The key is to accept every input but require a reusable result only where the next call needs it. With a free receiver, every nonempty list meeting its own tests reaches normal form in three parallel rounds. [Main theorem](research/claims/C219.md) · [Identity exception](research/claims/C218.md) · [Why two tests suffice](research/claims/C215.md) · [Lean review](reviews/2026-12-12-mix.md)
+**The normal form tells us which type to give the original term.** This works for any two non-erasing parallel rounds, even if the first round hides a lambda. For example Δ (λz.I z) and (I I) I both reach I. Both can receive ∀X.X → X. We can also choose the final result type before copying an operand. [Endpoint rule](research/claims/C224.md) · [Why the result quantifier goes outside](research/claims/C226.md)
 
-The inputs still come from outside the shared binder d. [Can d also take itself as input?](research/questions/Q197.md) The [general three-round question](research/questions/Q186.md) allows arbitrary programs. [Unfinished inputs](research/claims/C211.md) · [Normal inputs](research/claims/C210.md) · [Self-application](research/claims/C209.md)
+**One declaration can handle a whole list and itself.** In (λd.h (d m) (d (d n)) (d d)) U, all five occurrences of d share a type. The list and depths can vary. Let U be a normal lambda using its parameter, h a free variable and the external inputs able to normalize in two rounds. Any three-round path for this program suffices to type the unreduced program in F₁. The self-call can be absent or repeated. [Full statement](research/claims/C225.md) · [Exact schedule test](research/claims/C222.md) · [Self-call construction](research/claims/C221.md) · [Lean client](reviews/2026-12-12-pair-exact.lean)
+
+[Can the endpoint rule extend to three rounds?](research/questions/Q203.md) The [general three-round question](research/questions/Q186.md) includes arbitrary programs and asks for any F₁ type.
 
 The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
 
@@ -127,7 +129,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#197 · Shared self-call](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/197) | Can the same d also type d d alongside a mixed list? [Statement and test](research/questions/Q197.md) |
+| [#203 · Three-round endpoint](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/203) | Does the normal result still give a usable type after one more round? [Statement and first test](research/questions/Q203.md) |
 | [#186 · Three parallel rounds](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/186) | Does the two-round theorem extend to any three non-erasing parallel developments? [Current boundary](research/questions/Q186.md) |
 | [#166 · Closed lambda](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/166) | Can a closed argument force two first-order binders even when all types can change? [Test](research/questions/Q166.md) |
 | [#162 · One bare use of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | Can the bare use require a short, incompatible list in every retyping? [Limits](research/questions/Q162.md) |
