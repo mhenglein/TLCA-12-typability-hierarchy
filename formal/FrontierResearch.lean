@@ -214,6 +214,7 @@ import FrontierResearch.Lowering.LiveGuard
 import FrontierResearch.Lowering.LiveTwin
 import FrontierResearch.Lowering.LiveOnce
 import FrontierResearch.Lowering.FreshAtom
+import FrontierResearch.Lowering.FreshAtomUsed
 import FrontierResearch.Lowering.SelfSpec
 import FrontierResearch.Lowering.SelfChoice
 import FrontierResearch.Lowering.SelfMixed

@@ -18405,6 +18405,56 @@
       "name": "FrontierResearch.Lowering.FreshAtom.counterexample",
       "module": "FrontierResearch.Lowering.FreshAtom",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.used",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.Checked",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.Checked.first",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.Checked.result",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.old_rejected",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.scheme",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.self",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.delta",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.accepted",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomUsed.counterexample",
+      "module": "FrontierResearch.Lowering.FreshAtomUsed",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

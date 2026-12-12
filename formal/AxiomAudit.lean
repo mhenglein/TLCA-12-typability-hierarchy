@@ -3683,3 +3683,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FreshAtom.impossible
 #print axioms FrontierResearch.Lowering.FreshAtom.linear_impossible
 #print axioms FrontierResearch.Lowering.FreshAtom.counterexample
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.used
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.Checked
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.Checked.first
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.Checked.result
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.old_rejected
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.scheme
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.self
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.delta
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.accepted
+#print axioms FrontierResearch.Lowering.FreshAtomUsed.counterexample
