@@ -1,0 +1,22 @@
+# Keeping the two inputs of the last identity test
+
+12 December 2026 · tlca12-threeuses · A003 · Q230 and Q231 · base `6e4789f579b16d0876fd4b7ddb31216e9455fd87`
+
+## Exact question
+
+Can every occurrence of a variable declared at D = W → W keep that declaration in F₁ if it takes at most three arguments? Here W = ∀A B.A → B → A and K = λx y.x. Allow a normal raw term in an open context. Protect any other atomic declarations and give all remaining free variables ⊥ = ∀Z.Z. Seek any result, and the same result when it is W or a chain of atomic inputs ending in an atom. Q230 needs this for two designated variables in one body. Q231 allows any number of such declarations and occurrences.
+
+## Proof outline
+
+1. Read a normal term as a lambda or a head and a list of arguments. Count pending arguments on the function side of each application. Reset at every argument and increase the distinguished de Bruijn index under a lambda.
+2. A designated head h has a rigid outer arrow even through implicit type rules. Recover u at W from h u. Replace that first application by K in the source derivation and retain all later type operations. This gives a source typing of K, λ_.e or e after zero, one or two extra arguments.
+3. Rebuild each argument separately by structural induction. A head given ⊥ can accept them all. A protected atomic variable cannot take an argument. For h apply the induction hypothesis at W to u. Instantiate h u with an actual type of e and some type of the discarded argument. The short source reductions in step 2 should force the selected result when needed. Open W with two fresh atoms to recover its exact typing without assuming preservation of arbitrary types.
+4. Invert the three outer lambdas of C246 at B = ∀X.X → D → D → W. Recover the body at W under t:D, s:D, r:X and reabstract. Use B for both copies and for the shared declaration. Test the boundary with C246's four-argument construction.
+
+## Falsification and limits
+
+Test bare, partial and saturated applications, nested distinguished heads, a discarded argument, a lambda that shadows the head, and the next arity. At four arguments the selected term may have to take a new input. Merely failing the bound proves no untypability. Avoid assuming that the two occurrences of a repeated argument can be assigned different declarations in the same context. Check both target judgments and the hypotheses independently in Lean, then replay the committed tree and its audit.
+
+## Related question Q232
+
+Try the same reconstruction for a head declared directly at W, counting up to two arguments. The projection phase now starts without a preliminary call. For the other direction inspect [C053](../research/claims/C053.md). Each guarded application introduces a call taking three arguments and each guarded lambda introduces a call taking two. Prove the exact maximum for the closed canonical operator. This would give full equivalence for exact retyping on the canonical family and existential typability after applying a general operator to K. The converse for exact retyping on **every** normal operator would require a separate argument.
