@@ -190,4 +190,83 @@ theorem no_parallel (bad : Last (.lam b)) (dev : Develop b n) : 0 < redexes n :=
   intro nf
   exact bad.fails ⟨.star,inferInstance,parallel scope dev nf⟩
 
+private abbrev allBot (k : Nat) := List.replicate k bottom
+
+private theorem base (bound : freeWidth m ≤ k) : Env (allBot k) Term.var m := by
+  intro i lt
+  have slot : (allBot k)[i]? = some bottom := by
+    simp [allBot,Nat.lt_of_lt_of_le lt bound]
+  exact ⟨_,.var slot kb,fun _ => .inl rfl⟩
+
+/-- Normality of the surrounding reduct lets us choose all its
+variable declarations at bottom, including local lambda parameters.
+Only the erased argument needs an independent typing. -/
+private theorem erased (e : Hit b v m n) (zero : occurrences 0 b = 0)
+    (arg : F1.Typable v) (nf : redexes n = 0)
+    (old : freeWidth m ≤ k) (now : freeWidth n ≤ k) : Ready (allBot k) m n := by
+  induction e generalizing k with
+  | beta =>
+    obtain ⟨t,ht,ok⟩ := unchanged (.refl _) nf (base now)
+    obtain ⟨a,ha⟩ := CriticalHead.common_context arg (Nat.max_le.mp old).2
+    have sub : F1.HasType [] (allBot k) (Subject.subst (LinearExpansion.eraseSub 0 v) b) t := by
+      simpa [inst,LinearExpansion.eraseSub_zero] using ht
+    have body := PolymorphicExpansion.unused sub zero a
+    exact ⟨t,.app (.lam (F1.Boundary.typing_is_proper ha) body) ha,ok⟩
+  | lam e ih =>
+    simp only [freeWidth] at old now
+    obtain ⟨t,ht,_⟩ := ih (k := k+1) nf (by omega) (by omega)
+    rw [allBot,List.replicate_succ] at ht
+    exact ⟨_,.lam kb ht,fun ne => (ne _ rfl).elim⟩
+  | left _ ih =>
+    obtain ⟨l,r,ne⟩ := parts nf
+    have a := ih l (Nat.max_le.mp old).1 (Nat.max_le.mp now).1
+    exact combine a (unchanged (.refl _) r (right (base now))) ne
+  | right _ ih =>
+    obtain ⟨l,r,ne⟩ := parts nf
+    have a := ih r (Nat.max_le.mp old).2 (Nat.max_le.mp now).2
+    exact combine (unchanged (.refl _) l (left (base now))) a ne
+
+/-- With a normal result of a single contraction anywhere, typability
+of the original is equivalent to typability of that operand alone. -/
+theorem normal_iff (e : Hit b v m n) (nf : redexes n = 0) :
+    F1.Typable m ↔ F1.Typable v := by
+  refine ⟨SmallestWitness.first_descendant e.descendant,?_⟩
+  intro arg
+  let k := max (freeWidth m) (freeWidth n)
+  have old : freeWidth m ≤ k := Nat.le_max_left ..
+  have now : freeWidth n ≤ k := Nat.le_max_right ..
+  have ready : Ready (allBot k) m n := by
+    by_cases zero : occurrences 0 b = 0
+    · exact erased e zero arg nf old now
+    have normalArg : redexes v = 0 := by
+      have root : redexes (inst b v) = 0 := by
+        clear old now
+        induction e with
+        | beta => exact nf
+        | lam _ ih => exact ih nf
+        | left _ ih => exact ih (parts nf).1
+        | right _ ih => exact ih (parts nf).2.1
+      exact used b (s := Subject.one v) root (Nat.pos_of_ne_zero zero)
+    exact contraction e normalArg nf (base old)
+  obtain ⟨_,ht,_⟩ := ready
+  refine ⟨[],allBot k,_,trivial,?_,ht⟩
+  intro t mem
+  rw [(List.mem_replicate.mp mem).2]
+  exact kb
+
+/-- Every immediate beta reduct of a critical TLCA term is nonnormal.
+The operand need not be normal and may use enclosing parameters. -/
+theorem critical (h : CriticalHead.Critical m) (step : Step m n) :
+    0 < redexes n := by
+  have factor : ∃ b v, Hit b v m n := by
+    clear h
+    induction step with
+    | beta => exact ⟨_,_,.beta⟩
+    | lam _ ih => obtain ⟨_,_,e⟩ := ih; exact ⟨_,_,.lam e⟩
+    | left _ ih => obtain ⟨_,_,e⟩ := ih; exact ⟨_,_,.left e⟩
+    | right _ ih => obtain ⟨_,_,e⟩ := ih; exact ⟨_,_,.right e⟩
+  obtain ⟨b,v,e⟩ := factor
+  obtain ⟨u,child,path⟩ := e.inside
+  exact Nat.pos_of_ne_zero fun nf => h.fails ((normal_iff e nf).mpr (h.subterm child path))
+
 end FrontierResearch.Lowering.ProbeSingleDevelop

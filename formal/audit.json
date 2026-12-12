@@ -14912,6 +14912,16 @@
       "allowed_axioms": ["propext", "Quot.sound"]
     },
     {
+      "name": "FrontierResearch.Lowering.ProbeSingleDevelop.normal_iff",
+      "module": "FrontierResearch.Lowering.ProbeSingleDevelop",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleDevelop.critical",
+      "module": "FrontierResearch.Lowering.ProbeSingleDevelop",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
       "name": "FrontierResearch.Lowering.ProbeSingleLocal.shift",
       "module": "FrontierResearch.Lowering.ProbeSingleLocal",
       "allowed_axioms": []
