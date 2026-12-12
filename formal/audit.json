@@ -14790,6 +14790,71 @@
       "name": "FrontierResearch.Lowering.ProbeLiveTwice.changed",
       "module": "FrontierResearch.Lowering.ProbeLiveTwice",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.Role",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.push",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.accepts",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.check",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.param",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.proper",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.allowed",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.fit",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.normal_allowed",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.normal",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.test",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.flexible",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingle.critical",
+      "module": "FrontierResearch.Lowering.ProbeSingle",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }
