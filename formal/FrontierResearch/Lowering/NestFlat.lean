@@ -9,10 +9,12 @@ open NormalHead (Develop)
 open BatchSpec (Active Returns Limits)
 open Batch (Offers)
 open CriticalPositiveCall (declaration)
+open UniformArrowOperand (calls)
 
 private theorem kb : F1.HasKind d bottom .star := .all (.var rfl)
 
 private abbrev arrow := Ty.arr bottom bottom
+private abbrev poly := Ty.all .star (.arr (.var 0) bottom)
 
 private def FlatEnv (g : List Ty) (i : Nat) (m : Term) : Prop :=
   ∀ j, j < freeWidth m →
@@ -109,5 +111,120 @@ theorem flat_operator (active : Active v) (lim : Limits v 1 c)
   apply F1.HasType.lam (.arr kb kb)
   apply F1.HasType.lam kb
   exact cty
+
+private def PolyEnv (g : List Ty) (x y : Nat) (m : Term) : Prop :=
+  ∀ j, j < freeWidth m →
+    F1.HasType [.star] g (.var j)
+      (if j = x then poly else if j = y then .var 0 else bottom)
+
+private theorem poly_type (passive : calls y m = false) (nf : redexes m = 0)
+    (env : PolyEnv g x y m) :
+    ∃ t, F1.HasType [.star] g m t ∧
+      ((∀ c, m ≠ .lam c) → m ≠ .var x → m ≠ .var y →
+        F1.HasType [.star] g m bottom) := by
+  induction m generalizing x y g with
+  | var j =>
+    refine ⟨if j = x then poly else if j = y then .var 0 else bottom,
+      by simpa using env j (Nat.lt_succ_self j),?_⟩
+    intro _ hx hy
+    by_cases eX : j = x
+    · exact (hx (congrArg Term.var eX)).elim
+    by_cases eY : j = y
+    · exact (hy (congrArg Term.var eY)).elim
+    · simpa [eX,eY] using env j (Nat.lt_succ_self j)
+  | lam b ih =>
+    have sub : PolyEnv (bottom :: g) (x+1) (y+1) b := by
+      intro j lt
+      cases j with
+      | zero => exact .var rfl (.all (.var rfl))
+      | succ j =>
+        have prev := env j (by simp only [freeWidth] at lt ⊢; omega)
+        simpa only [Nat.succ.injEq, rename] using
+          SubjectPreservation.typing_weaken_head prev bottom
+    have pass : calls (y+1) b = false := by
+      simpa [calls] using passive
+    obtain ⟨t,typed,_⟩ := ih (x := x+1) (y := y+1)
+      pass (by simpa only [redexes] using nf) sub
+    refine ⟨.arr bottom t,.lam (.all (.var rfl)) typed,?_⟩
+    intro noLam _ _
+    exact (noLam _ rfl).elim
+  | app f a ihf iha =>
+    unfold redexes at nf
+    obtain ⟨fnf,anf,fnot⟩ : redexes f = 0 ∧ redexes a = 0 ∧
+        ∀ c, f ≠ .lam c := by
+      refine ⟨by omega,by omega,?_⟩
+      intro c eq
+      subst f
+      change 1 + redexes (.lam c) + redexes a = 0 at nf
+      omega
+    have passsplit : (f ≠ .var y ∧ calls y f = false) ∧
+        calls y a = false := by
+      simpa [calls] using passive
+    obtain ⟨⟨fny,passf⟩,passa⟩ := passsplit
+    have left : PolyEnv g x y f := fun j h =>
+      env j (Nat.lt_of_lt_of_le h (Nat.le_max_left ..))
+    have right : PolyEnv g x y a := fun j h =>
+      env j (Nat.lt_of_lt_of_le h (Nat.le_max_right ..))
+    obtain ⟨tf,hf,hfb⟩ := ihf (x := x) (y := y) passf fnf left
+    obtain ⟨ta,ha,hab⟩ := iha (x := x) (y := y) passa anf right
+    by_cases ex : f = .var x
+    · subst f
+      have head := env x (by simp only [freeWidth] at *; omega)
+      rw [if_pos rfl] at head
+      have kt := F1.Boundary.typing_is_proper ha
+      have appTy : F1.HasType [.star] g (.app (.var x) a) bottom :=
+        .app (.inst head kt) ha
+      exact ⟨bottom,appTy,by
+        intro _ _ _
+        exact appTy⟩
+    · by_cases ey : f = .var y
+      · subst f
+        exact (fny rfl).elim
+      · have head := hfb fnot ex ey
+        have kt := F1.Boundary.typing_is_proper ha
+        have appTy : F1.HasType [.star] g (.app f a) bottom :=
+          .app (.inst head (.arr kt (.all (.var rfl)))) ha
+        exact ⟨bottom,appTy,by
+          intro _ _ _
+          exact appTy⟩
+
+theorem passive_poly_operator (nf : redexes (.lam c) = 0)
+    (passive : calls 0 c = false) (nonlam : ∀ d, c ≠ .lam d)
+    (xne : c ≠ .var 1) (yne : c ≠ .var 0) :
+    ∀ n, freeWidth (.lam (.lam c)) ≤ n →
+      F1.HasType [] (context n) (.lam (.lam c)) (.arr poly poly) := by
+  intro n size
+  let env : PolyEnv (.var 0 :: poly :: context n) 1 0 c := by
+    intro j h
+    cases j with
+    | zero => exact .var rfl (.var rfl)
+    | succ j =>
+      cases j with
+      | zero => exact .var rfl (.all (.arr (.var rfl) (.all (.var rfl))))
+      | succ j =>
+        have cwidth : freeWidth c ≤ n+2 := by
+          simp only [freeWidth] at size
+          omega
+        have h2 : j + 2 < freeWidth c := by simpa only [freeWidth] using h
+        have slot : j < n := by omega
+        exact .var (by simp [context,slot]) (.all (.var rfl))
+  have cnf : redexes c = 0 := by simpa [redexes] using nf
+  obtain ⟨_,_,hflat⟩ := poly_type (m := c) (x := 1) (y := 0)
+    passive cnf env
+  have cty := hflat nonlam xne yne
+  have body : F1.HasType [] (poly :: context n) (.lam c) poly := by
+    have inner0 : F1.HasType [.star] (poly :: context n)
+        (.lam c) (.arr (.var 0) bottom) :=
+      .lam (.var rfl) cty
+    have eqctx : (poly :: context n).map (Ty.rename Nat.succ) =
+        poly :: context n := by
+      simp [poly, context, bottom, Ty.rename, upRen]
+    have inner : F1.HasType [.star]
+        ((poly :: context n).map (Ty.rename Nat.succ))
+        (.lam c) (.arr (.var 0) bottom) := by
+      rw [eqctx]
+      exact inner0
+    simpa [poly] using (F1.HasType.gen inner)
+  exact .lam (by exact .all (.arr (.var rfl) (.all (.var rfl)))) body
 
 end FrontierResearch.Lowering.NestFlat
