@@ -820,6 +820,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.
 
+- [C201: One contraction to normal form suffices for a singleton when the operand is normal](../research/claims/C201.md) (established)
+  - Owner: unassigned
+  - Next: Test a last failure whose innermost step creates a new redex, keeping all alternative declarations available.
+
+- [C202: After a single contraction to normal form, only the operand needs a typing](../research/claims/C202.md) (established)
+  - Owner: unassigned
+  - Next: Check if a critical term can reach full normal form in two steps in Q178.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -850,7 +858,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.
+  - Next: Check if a critical term can reach full normal form in two steps in Q178.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -1486,7 +1494,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q166: Can a closed lambda force two first-order binders without a fixed free receiver?](../research/questions/Q166.md) (open)
   - Owner: unassigned
-  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+  - Next: Test a last failure whose innermost step creates a new redex, keeping all alternative declarations available.
 
 - [Q167: Can one first-order binder supply both identity and constant-identity requests?](../research/questions/Q167.md) (resolved)
   - Owner: unassigned
@@ -1524,6 +1532,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.
 
-- [Q176: Does a normal result after one innermost step already guarantee a singleton?](../research/questions/Q176.md) (open)
+- [Q176: Does a normal result after one innermost step already guarantee a singleton?](../research/questions/Q176.md) (resolved)
   - Owner: unassigned
-  - Next: Track bare variables and arrows while rebuilding a contraction to normal form.
+  - Next: Test a last failure whose innermost step creates a new redex, keeping all alternative declarations available.
+
+- [Q177: Does a normal one-step reduct reduce F₁ typability to the operand alone at any depth?](../research/questions/Q177.md) (resolved)
+  - Owner: unassigned
+  - Next: Check if a critical term can reach full normal form in two steps in Q178.
+
+- [Q178: Can a critical TLCA term reach full normal form in exactly two β-steps?](../research/questions/Q178.md) (open)
+  - Owner: unassigned
+  - Next: Separate a newly exposed redex from an erasure that hides another redex.

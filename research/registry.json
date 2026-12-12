@@ -154,7 +154,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.",
+      "next_step": "Check if a critical term can reach full normal form in two steps in Q178.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -176,11 +176,14 @@
         "research/claims/C158.md",
         "research/claims/C159.md",
         "research/claims/C198.md",
-        "research/claims/C200.md"
+        "research/claims/C200.md",
+        "research/claims/C202.md"
       ],
       "reviews": [
         "reviews/2026-12-12-live-inputs.md",
-        "reviews/2026-12-12-live-inputs-steps.lean"
+        "reviews/2026-12-12-live-inputs-steps.lean",
+        "reviews/2026-12-12-singleton-development.md",
+        "reviews/2026-12-12-singleton-development.lean"
       ]
     },
     {
@@ -7171,7 +7174,7 @@
       "status": "open",
       "path": "research/questions/Q166.md",
       "owner": "",
-      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "next_step": "Test a last failure whose innermost step creates a new redex, keeping all alternative declarations available.",
       "depends_on": [
         "C188",
         "C189",
@@ -7181,7 +7184,8 @@
         "C196",
         "C197",
         "C199",
-        "C200"
+        "C200",
+        "C201"
       ],
       "evidence": [
         "research/claims/C190.md",
@@ -7190,11 +7194,14 @@
         "research/claims/C196.md",
         "research/claims/C197.md",
         "research/claims/C199.md",
-        "research/claims/C200.md"
+        "research/claims/C200.md",
+        "research/claims/C201.md"
       ],
       "reviews": [
         "reviews/2026-12-12-live-inputs.md",
-        "reviews/2026-12-12-live-inputs-retyping.lean"
+        "reviews/2026-12-12-live-inputs-retyping.lean",
+        "reviews/2026-12-12-singleton-development.md",
+        "reviews/2026-12-12-singleton-development.lean"
       ]
     },
     {
@@ -7570,10 +7577,36 @@
     {
       "id": "Q176",
       "title": "Does a normal result after one innermost step already guarantee a singleton?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q176.md",
       "owner": "",
-      "next_step": "Track bare variables and arrows while rebuilding a contraction to normal form.",
+      "next_step": "Test a last failure whose innermost step creates a new redex, keeping all alternative declarations available.",
+      "depends_on": [
+        "C145",
+        "C195",
+        "C199",
+        "C200",
+        "C201"
+      ],
+      "evidence": [
+        "research/claims/C145.md",
+        "research/claims/C195.md",
+        "research/claims/C199.md",
+        "research/claims/C200.md",
+        "research/claims/C201.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-singleton-development.md",
+        "reviews/2026-12-12-singleton-development.lean"
+      ]
+    },
+    {
+      "id": "C201",
+      "title": "One contraction to normal form suffices for a singleton when the operand is normal",
+      "status": "established",
+      "path": "research/claims/C201.md",
+      "owner": "",
+      "next_step": "Test a last failure whose innermost step creates a new redex, keeping all alternative declarations available.",
       "depends_on": [
         "C145",
         "C195",
@@ -7581,10 +7614,65 @@
         "C200"
       ],
       "evidence": [
-        "research/claims/C145.md",
-        "research/claims/C195.md",
-        "research/claims/C199.md",
-        "research/claims/C200.md"
+        "formal/FrontierResearch/Lowering/ProbeSingleDevelop.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-singleton-development.md",
+        "reviews/2026-12-12-singleton-development.lean"
+      ]
+    },
+    {
+      "id": "C202",
+      "title": "After a single contraction to normal form, only the operand needs a typing",
+      "status": "established",
+      "path": "research/claims/C202.md",
+      "owner": "",
+      "next_step": "Check if a critical term can reach full normal form in two steps in Q178.",
+      "depends_on": [
+        "C143",
+        "C145",
+        "C201"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeSingleDevelop.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-singleton-development.md",
+        "reviews/2026-12-12-singleton-development.lean"
+      ]
+    },
+    {
+      "id": "Q177",
+      "title": "Does a normal one-step reduct reduce F₁ typability to the operand alone at any depth?",
+      "status": "resolved",
+      "path": "research/questions/Q177.md",
+      "owner": "",
+      "next_step": "Check if a critical term can reach full normal form in two steps in Q178.",
+      "depends_on": [
+        "C202"
+      ],
+      "evidence": [
+        "research/claims/C202.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-singleton-development.md",
+        "reviews/2026-12-12-singleton-development.lean"
+      ]
+    },
+    {
+      "id": "Q178",
+      "title": "Can a critical TLCA term reach full normal form in exactly two β-steps?",
+      "status": "open",
+      "path": "research/questions/Q178.md",
+      "owner": "",
+      "next_step": "Separate a newly exposed redex from an erasure that hides another redex.",
+      "depends_on": [
+        "C145",
+        "C200",
+        "C202"
+      ],
+      "evidence": [
+        "research/claims/C202.md"
       ],
       "reviews": []
     }

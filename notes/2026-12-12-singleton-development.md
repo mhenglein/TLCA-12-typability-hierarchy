@@ -11,3 +11,9 @@ At a beta contraction, first develop the argument. Use its chosen declaration at
 ## Q177
 
 Return to unrestricted typability for a single contextual contraction to a fully normal result. Give all variables type ⊥, including variables bound by surrounding lambdas. If the argument survives, it must be normal and the construction above applies. If erased, type the normal contractum with the same invariant and use a separate typing of the argument in the same bottom context. Rebuild through arbitrary contexts. Test an open nonnormal erased term and an erased divergent one. Then inspect all single steps of any proposed critical term.
+
+## Outcome
+
+[The singleton theorem](../research/claims/C201.md) works for a normal result after one step with a normal operand, even an erased one. The parallel version requires positive use in each developed body. Every innermost step of a last failed singleton must leave another redex.
+
+[The full typability test](../research/claims/C202.md) needs only a normal one-step result and a separate typing of the operand. Without that last premise, erasing a divergent term gives a counterexample. Both situations are checked in the [review client](../reviews/2026-12-12-singleton-development.lean). The [two-step case](../research/questions/Q178.md) still lacks a common declaration across the exposed calls.
