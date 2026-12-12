@@ -10089,6 +10089,146 @@
         "research/claims/C250.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C252",
+      "title": "The System F context for forcing a fresh atom accepts a linear counterexample in F₁",
+      "status": "established",
+      "path": "research/claims/C252.md",
+      "owner": "",
+      "next_step": "In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.",
+      "depends_on": [
+        "C052",
+        "C062",
+        "C251"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreshAtom.lean",
+        "formal/FrontierResearch/Lowering/ApplicationResultRead.lean",
+        "formal/FrontierResearch/Lowering/IdentityDomain.lean",
+        "reviews/2026-12-12-fresh-atom.lean",
+        "sources/literature.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-fresh-atom.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ]
+    },
+    {
+      "id": "C253",
+      "title": "The linear counterexample still passes with every universal binder used",
+      "status": "established",
+      "path": "research/claims/C253.md",
+      "owner": "",
+      "next_step": "In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.",
+      "depends_on": [
+        "C252"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreshAtomUsed.lean",
+        "formal/FrontierResearch/Lowering/MonomorphicExpansion.lean",
+        "formal/FrontierResearch/Lowering/Representability.lean",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-fresh-atom.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ]
+    },
+    {
+      "id": "C254",
+      "title": "Adding any finite list of closed constant functions cannot restore the atomic type test",
+      "status": "established",
+      "path": "research/claims/C254.md",
+      "owner": "",
+      "next_step": "In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.",
+      "depends_on": [
+        "C252",
+        "C053",
+        "C161"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreshAtomProbes.lean",
+        "formal/FrontierResearch/Lowering/FreeOperand.lean",
+        "formal/FrontierResearch/Lowering/FixedOperator.lean",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-fresh-atom.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ]
+    },
+    {
+      "id": "Q236",
+      "title": "Does the System F fresh-atom test from Lemma 17 still work in F₁?",
+      "status": "resolved",
+      "path": "research/questions/Q236.md",
+      "owner": "",
+      "next_step": "In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.",
+      "depends_on": [
+        "C252"
+      ],
+      "evidence": [
+        "research/claims/C252.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-fresh-atom.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ]
+    },
+    {
+      "id": "Q237",
+      "title": "Can the F₁ fresh-atom test pass with every universal binder used?",
+      "status": "resolved",
+      "path": "research/questions/Q237.md",
+      "owner": "",
+      "next_step": "In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.",
+      "depends_on": [
+        "C253"
+      ],
+      "evidence": [
+        "research/claims/C253.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-fresh-atom.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ]
+    },
+    {
+      "id": "Q238",
+      "title": "Can any finite list of closed constant functions repair the fresh-atom test?",
+      "status": "resolved",
+      "path": "research/questions/Q238.md",
+      "owner": "",
+      "next_step": "In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.",
+      "depends_on": [
+        "C254"
+      ],
+      "evidence": [
+        "research/claims/C254.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-fresh-atom.md",
+        "reviews/2026-12-12-fresh-atom.lean"
+      ]
+    },
+    {
+      "id": "Q239",
+      "title": "Can closed functions of type A → A distinguish the fresh-atom test in F₁?",
+      "status": "open",
+      "path": "research/questions/Q239.md",
+      "owner": "",
+      "next_step": "In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.",
+      "depends_on": [
+        "C254"
+      ],
+      "evidence": [
+        "research/claims/C254.md"
+      ],
+      "reviews": []
     }
   ]
 }

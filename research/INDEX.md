@@ -1024,6 +1024,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
 
+- [C252: The System F context for forcing a fresh atom accepts a linear counterexample in F₁](../research/claims/C252.md) (established)
+  - Owner: unassigned
+  - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.
+
+- [C253: The linear counterexample still passes with every universal binder used](../research/claims/C253.md) (established)
+  - Owner: unassigned
+  - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.
+
+- [C254: Adding any finite list of closed constant functions cannot restore the atomic type test](../research/claims/C254.md) (established)
+  - Owner: unassigned
+  - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1967,3 +1979,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q235: Can the two uses be in one scope with the last argument fixed to r I?](../research/questions/Q235.md) (open)
   - Owner: unassigned
   - Next: In Q235 test whether r I can replace the second use under a lambda by changing the type of p.
+
+- [Q236: Does the System F fresh-atom test from Lemma 17 still work in F₁?](../research/questions/Q236.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.
+
+- [Q237: Can the F₁ fresh-atom test pass with every universal binder used?](../research/questions/Q237.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.
+
+- [Q238: Can any finite list of closed constant functions repair the fresh-atom test?](../research/questions/Q238.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.
+
+- [Q239: Can closed functions of type A → A distinguish the fresh-atom test in F₁?](../research/questions/Q239.md) (open)
+  - Owner: unassigned
+  - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.

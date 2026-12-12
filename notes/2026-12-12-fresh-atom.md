@@ -25,3 +25,9 @@ For unary A,B use H with three proper inputs and P = H (B U) (A U) (A (B U)). No
 ## A possible repair, Q238
 
 Maybe another call y (K u) rules out the earlier scheme. Try every finite list of closed inputs, with no common typing assumed for the inputs. Test both the empty list and a list with distinct terms. In the unrestricted first-order calculus allow y to quantify over two unary constructors. Separating the two sides of D = ∀a.F a → G a permits one call to choose any closed arrow domain and codomain. Obtain these from the empty-context arrow lemma. Recheck the original two calls and the linear payload under this new scheme. To rule out the repair, show that the entire test types exactly when every listed term does. For necessity, recover the raw arguments without reducing any part of the program.
+
+## Outcome
+
+The direct transfer fails with both payloads. [C252](../research/claims/C252.md) proves the full negative implication by combining an actual closed F₁ typing with exclusion of all result types under the required declaration. [C253](../research/claims/C253.md) removes reliance on unused universal binders in the term derivation. [C254](../research/claims/C254.md) gives the finite-list equivalence separately in ordinary F₁. Each claim has an [independent check](../reviews/2026-12-12-fresh-atom.md). The [next question](../research/questions/Q239.md) concerns arbitrary functions from a type to itself.
+
+The obstacle concerns forcing a type in a larger calculus. A negative answer to TLCA #12 would need an Fω-typable term with no F₁ typing at all. Here J has an F₁ typing, while M fails under one prescribed form of declaration even in Fω. The proof neither uses nor recovers the 1993 occurrence condition.
