@@ -3700,3 +3700,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FreshAtomProbes.accept
 #print axioms FrontierResearch.Lowering.FreshAtomProbes.extract
 #print axioms FrontierResearch.Lowering.FreshAtomProbes.probes_iff
+#print axioms FrontierResearch.Lowering.FreshEndoPad.Plan
+#print axioms FrontierResearch.Lowering.FreshEndoPad.tr
+#print axioms FrontierResearch.Lowering.FreshEndoPad.slot
+#print axioms FrontierResearch.Lowering.FreshEndoPad.ren
+#print axioms FrontierResearch.Lowering.FreshEndoPad.sub
+#print axioms FrontierResearch.Lowering.FreshEndoPad.inst
+#print axioms FrontierResearch.Lowering.FreshEndoPad.conv
+#print axioms FrontierResearch.Lowering.FreshEndoPad.kind
+#print axioms FrontierResearch.Lowering.FreshEndoPad.typing
+#print axioms FrontierResearch.Lowering.FreshEndoPad.endo

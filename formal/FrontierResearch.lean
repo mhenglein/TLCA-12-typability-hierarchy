@@ -213,6 +213,7 @@ import FrontierResearch.Lowering.LiveThree
 import FrontierResearch.Lowering.LiveGuard
 import FrontierResearch.Lowering.LiveTwin
 import FrontierResearch.Lowering.LiveOnce
+import FrontierResearch.Lowering.FreshEndoPad
 import FrontierResearch.Lowering.FreshAtom
 import FrontierResearch.Lowering.FreshAtomUsed
 import FrontierResearch.Lowering.FreshAtomProbes

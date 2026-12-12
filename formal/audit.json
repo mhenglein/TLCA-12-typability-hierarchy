@@ -18490,6 +18490,56 @@
       "name": "FrontierResearch.Lowering.FreshAtomProbes.probes_iff",
       "module": "FrontierResearch.Lowering.FreshAtomProbes",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.Plan",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.tr",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.slot",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.ren",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.sub",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.inst",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.conv",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.kind",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.typing",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshEndoPad.endo",
+      "module": "FrontierResearch.Lowering.FreshEndoPad",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
