@@ -190,6 +190,10 @@ import FrontierResearch.Lowering.SelfMixed
 import FrontierResearch.Lowering.SelfFixed
 import FrontierResearch.Lowering.SelfFlat
 import FrontierResearch.Lowering.SelfClient
+import FrontierResearch.Lowering.SelfSteps
+import FrontierResearch.Lowering.SelfPath
+import FrontierResearch.Lowering.SelfEarly
+import FrontierResearch.Lowering.SelfTyping
 import FrontierResearch.Lowering.MixResults
 import FrontierResearch.Lowering.MixLambda
 import FrontierResearch.Lowering.MixPassive

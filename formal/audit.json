@@ -16625,6 +16625,101 @@
       "name": "FrontierResearch.Lowering.SelfClient.own_tests",
       "module": "FrontierResearch.Lowering.SelfClient",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.NestDepth.replay_visible",
+      "module": "FrontierResearch.Lowering.NestDepth",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfSteps.simultaneous",
+      "module": "FrontierResearch.Lowering.SelfSteps",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfSteps.plug",
+      "module": "FrontierResearch.Lowering.SelfSteps",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfSteps.finish",
+      "module": "FrontierResearch.Lowering.SelfSteps",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfSteps.Two",
+      "module": "FrontierResearch.Lowering.SelfSteps",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfSteps.Three",
+      "module": "FrontierResearch.Lowering.SelfSteps",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfSteps.expose",
+      "module": "FrontierResearch.Lowering.SelfSteps",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfSteps.split",
+      "module": "FrontierResearch.Lowering.SelfSteps",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfSteps.read",
+      "module": "FrontierResearch.Lowering.SelfSteps",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfPath.Prepared",
+      "module": "FrontierResearch.Lowering.SelfPath",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfPath.ordinary",
+      "module": "FrontierResearch.Lowering.SelfPath",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfPath.nested",
+      "module": "FrontierResearch.Lowering.SelfPath",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfEarly.diamond",
+      "module": "FrontierResearch.Lowering.SelfEarly",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfEarly.Early",
+      "module": "FrontierResearch.Lowering.SelfEarly",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfEarly.iff_early",
+      "module": "FrontierResearch.Lowering.SelfEarly",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfTyping.early",
+      "module": "FrontierResearch.Lowering.SelfTyping",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfTyping.eligible",
+      "module": "FrontierResearch.Lowering.SelfTyping",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfTyping.ordinary",
+      "module": "FrontierResearch.Lowering.SelfTyping",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.SelfTyping.nested",
+      "module": "FrontierResearch.Lowering.SelfTyping",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

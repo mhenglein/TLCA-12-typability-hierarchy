@@ -328,7 +328,7 @@ private theorem replay (b : Term) (maps : ∀ i, Develop (s i) (t i))
       cases fn with
       | lam step => exact .beta step (r maps norm vis da) used
 
-private theorem back (src : ∃ d, v = .lam d) (step : Develop v u)
+theorem replay_visible (vis : Neutral v → Neutral u) (step : Develop v u)
     (nu : redexes u = 0) (outer : Develop (inst b u) w) :
     Develop (inst b v) w := by
   apply replay b (s := one v) (t := one u) _ _ _ outer
@@ -339,9 +339,14 @@ private theorem back (src : ∃ d, v = .lam d) (step : Develop v u)
     · exact nu
     · rfl
   · rintro (_|i) ne
-    · obtain ⟨d,rfl⟩ := src
-      exact (ne d rfl).elim
+    · exact vis ne
     · intro c eq; contradiction
+
+private theorem back (src : ∃ d, v = .lam d) (step : Develop v u)
+    (nu : redexes u = 0) (outer : Develop (inst b u) w) :
+    Develop (inst b v) w := by
+  obtain ⟨d,rfl⟩ := src
+  exact replay_visible (fun ne => (ne d rfl).elim) step nu outer
 
 open NestSpec (Pair)
 
