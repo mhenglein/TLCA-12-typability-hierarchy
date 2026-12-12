@@ -20,3 +20,9 @@ Test bare, partial and saturated applications, nested distinguished heads, a dis
 ## Related question Q232
 
 Try the same reconstruction for a head declared directly at W, counting up to two arguments. The projection phase now starts without a preliminary call. For the other direction inspect [C053](../research/claims/C053.md). Each guarded application introduces a call taking three arguments and each guarded lambda introduces a call taking two. Prove the exact maximum for the closed canonical operator. This would give full equivalence for exact retyping on the canonical family and existential typability after applying a general operator to K. The converse for exact retyping on **every** normal operator would require a separate argument.
+
+## Tightening the number of uses, Q233 and Q234
+
+From proof revision `2d73c7e5fc44235494923a00bde5fb832433fe3b`, try q = λr.r p I (λx.r x) with p closed normal at W → W using all its binders. Both occurrences of r are applied. Instantiate the first at the type of p and the identity scheme. Instantiate the second under fresh A,B to reconstruct W. Reduce q K to p K. Test whether the canonical p gives the converse for exact retyping.
+
+For just one r, use [C054](../research/claims/C054.md). If r takes at most two arguments apply the new Q232 result. With a longer call and fewer than two result lambdas, remove r by applying the operator to K. The selected computation must still accept a fresh y:B and return x:A. Its arguments have no r and use all internal binders. Check the contradiction using normalization and [C058](../research/claims/C058.md). For two result lambdas use the splice equivalences from [C056](../research/claims/C056.md). For the converse insert y in the discarded position. Establish that x occurs with the same normalization argument. The target is an equivalence with #56. This would leave the compound, non-erasing case open.
