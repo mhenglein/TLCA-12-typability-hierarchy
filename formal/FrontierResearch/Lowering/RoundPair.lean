@@ -243,7 +243,7 @@ theorem projection (dev : Develop m n) (eq : n = .var i)
 
 private abbrev ident := Ty.all .star (.arr (.var 0) (.var 0))
 
-private theorem as_argument (h : F1.HasType [.star] g m p)
+theorem as_argument (h : F1.HasType [.star] g m p)
     (ok : Result (fresh (fun _ => bottom)) c p) (neutral : ∀ b, c ≠ .lam b) :
     F1.HasType [.star] g m (.var 0) := by
   have alt : p = .var 0 ∨ p = bottom := by

@@ -20,7 +20,7 @@ private def Eligible (b v : Term) :=
 
 private def Handles (b : Term) :=
   ∃ p, F1.HasType [] (context (freeWidth (.lam b))) (.lam b) p ∧
-    ∀ {v n m}, Eligible b v → Offers n m v → Twice n p m
+    ∀ {v n m}, Eligible b v → Offers n m v → Iterates n p m
 
 private theorem ready (h : Eligible b v) : BatchSpec.Ready b v := by
   obtain ⟨_,pair,_⟩ := h
@@ -40,9 +40,11 @@ private theorem ordinary (nf : redexes b = 0)
     have trim := take_context (F1.HasType.lam kp hb) (n := n) (Nat.le_refl _)
     refine ⟨.arr (declaration v) bottom,?_,?_⟩
     · simpa [context,n,List.take_replicate,Nat.min_eq_left (Nat.le_max_left _ _)] using trim
-    · intro a j m h offered f fn
-      have arg := typing_weaken_head (all a j m h offered) (.arr (declaration v) bottom)
-      exact ⟨_,.app fn (.inst (.app fn arg) kp)⟩
+    · intro a j m h offered f fn k
+      refine iterate (fun z => F1.HasType [] (.arr (declaration v) bottom :: context j)
+        z (declaration v)) (typing_weaken_head (all a j m h offered) _) ?_ k
+      intro z hz
+      exact ⟨.inst (.app fn hz) kp,_,.app fn hz⟩
   · refine ⟨_,CriticalPositiveCall.declaration_type (u := .lam b) nf (Nat.le_refl _),?_⟩
     intro v n m e
     exact (any ⟨v,e⟩).elim
@@ -88,13 +90,13 @@ private theorem choose (nf : redexes b = 0) (act : Active (.lam b)) : Handles b 
       refine ⟨_,h,?_⟩
       intro _ _ _ _ offers
       obtain ⟨_,arg⟩ := offers.mono
-      exact fixed_twice arg (.inl (out.1 plainB))
+      exact fixed_all arg (.inl (out.1 plainB))
     by_cases active : ∃ u, Eligible b u ∧ Active u
     · obtain ⟨u,eu,au⟩ := active
       obtain ⟨r,h,out⟩ := precise_mixed rv au nf width one (BatchShape.limits nf (ready eu))
       refine ⟨_,h,?_⟩
       intro a _ _ ea offers
-      refine mixed_twice ?_ (.inl (out.1 plainB))
+      refine mixed_all ?_ (.inl (out.1 plainB))
       by_cases hit : Active a
       · exact .inl (offers.call (fun ra => both ⟨a,ea,hit,ra⟩))
       · exact .inr (offers.family hit)
@@ -102,12 +104,12 @@ private theorem choose (nf : redexes b = 0) (act : Active (.lam b)) : Handles b 
       refine ⟨_,h,?_⟩
       intro a _ _ ea offers
       obtain ⟨_,arg⟩ := offers.family (fun hit => active ⟨a,ea,hit⟩)
-      exact flexible_twice arg (.inl (out.1 plainB))
+      exact flexible_all arg (.inl (out.1 plainB))
   · exact ordinary nf (fun v e r => ret ⟨v,e,r⟩)
 
 theorem solve (nf : redexes b = 0) (act : Active (.lam b)) :
     ∃ p, (∀ n, freeWidth (.lam b) ≤ n → F1.HasType [] (context n) (.lam b) p) ∧
-      ∀ {v u n m}, Pair b v u → (∀ c, u ≠ .lam c) → Offers n m v → Twice n p m := by
+      ∀ {v u n m}, Pair b v u → (∀ c, u ≠ .lam c) → Offers n m v → Iterates n p m := by
   obtain ⟨p,supply,go⟩ := choose nf act
   exact ⟨p,fun _ le => FreeOperand.grow supply le,fun h ne => go ⟨_,h,ne⟩⟩
 

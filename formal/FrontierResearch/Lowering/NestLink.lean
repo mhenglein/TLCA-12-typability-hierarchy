@@ -70,39 +70,42 @@ private theorem next (alt : F = Ty.abs .star bottom ∨ F = Ty.abs .star (.var 0
     · exact .inr ⟨_,rfl⟩
   · exact at_id h
 
-theorem mixed_twice (h : F1.HasType [] (context n) m (.arr bottom bottom) ∨
+theorem mixed_all (h : F1.HasType [] (context n) m (.arr bottom bottom) ∨
       ∃ a, F1.HasType [] (context n) m (.all .star (.arr (.var 0) a)))
-    (link : Link r) : Twice n (.all unary (.all unary (.arr mixed r))) m := by
-  intro f fn
-  have arg : Input ((.all unary (.all unary (.arr mixed r))) :: context n)
-      (rename Nat.succ m) := by
-    rcases h with mono | ⟨a,poly⟩
+    (link : Link r) : Iterates n (.all unary (.all unary (.arr mixed r))) m := by
+  intro f fn k
+  refine iterate (Input (.all unary (.all unary (.arr mixed r)) :: context n)) ?_ ?_ k
+  · rcases h with mono | ⟨a,poly⟩
     · exact .inl (typing_weaken_head mono _)
     · exact .inr ⟨a,typing_weaken_head poly _⟩
-  obtain ⟨F,G,alt,inner⟩ := call_mixed fn arg
-  obtain ⟨_,_,_,res⟩ := call_mixed fn (next alt link inner)
-  exact ⟨_,res⟩
+  · intro v arg
+    obtain ⟨F,G,alt,res⟩ := call_mixed fn arg
+    exact ⟨next alt link res,_,res⟩
 
-theorem fixed_twice (h : F1.HasType [] (context n) m (.arr bottom a))
+theorem fixed_all (h : F1.HasType [] (context n) m (.arr bottom a))
     (link : r = bottom ∨ ∃ t, r = .arr bottom t) :
-    Twice n (.all .star (.arr fixed r)) m := by
-  intro f fn
-  have inner := call_fixed fn (typing_weaken_head h _)
+    Iterates n (.all .star (.arr fixed r)) m := by
+  intro f fn k
+  refine iterate (fun v => ∃ t, F1.HasType [] (.all .star (.arr fixed r) :: context n)
+      v (.arr bottom t)) ⟨a,typing_weaken_head h _⟩ ?_ k
+  rintro v ⟨t,ht⟩
+  have res := call_fixed fn ht
+  refine ⟨?_,_,res⟩
   rcases link with rfl | ⟨t,rfl⟩
-  · have bot : F1.HasType [] _ _ bottom := inner
-    exact ⟨_,call_fixed fn (.inst bot (.arr kb kb))⟩
-  · exact ⟨_,call_fixed fn inner⟩
+  · exact ⟨bottom,.inst res (.arr kb kb)⟩
+  · exact ⟨_,res⟩
 
-theorem flexible_twice (h : F1.HasType [] (context n) m (.all .star (.arr (.var 0) a)))
+theorem flexible_all (h : F1.HasType [] (context n) m (.all .star (.arr (.var 0) a)))
     (link : r = bottom ∨ ∃ t, r = .all .star (.arr (.var 0) t)) :
-    Twice n (.all unary (.arr flexible r)) m := by
-  intro f fn
-  obtain ⟨_,inner⟩ := call_flexible fn (typing_weaken_head h _)
+    Iterates n (.all unary (.arr flexible r)) m := by
+  intro f fn k
+  refine iterate (fun v => ∃ t, F1.HasType [] (.all unary (.arr flexible r) :: context n)
+      v (fam t)) ⟨a,typing_weaken_head h _⟩ ?_ k
+  rintro v ⟨t,ht⟩
+  obtain ⟨_,res⟩ := call_flexible fn ht
+  refine ⟨?_,_,res⟩
   rcases link with rfl | ⟨t,rfl⟩
-  · have bot : F1.HasType [] _ _ bottom := inner
-    obtain ⟨_,h⟩ := call_flexible (a := .var 0) fn (.inst bot (.all (.arr (.var rfl) (.var rfl))))
-    exact ⟨_,h⟩
-  · obtain ⟨_,h⟩ := call_flexible fn inner
-    exact ⟨_,h⟩
+  · exact ⟨.var 0,.inst res (.all (.arr (.var rfl) (.var rfl)))⟩
+  · exact ⟨_,res⟩
 
 end FrontierResearch.Lowering.NestLink
