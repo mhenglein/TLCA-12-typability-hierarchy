@@ -184,6 +184,10 @@ import FrontierResearch.Lowering.NestFamily
 import FrontierResearch.Lowering.NestReturn
 import FrontierResearch.Lowering.NestPath
 import FrontierResearch.Lowering.Nest
+import FrontierResearch.Lowering.NestDepth
+import FrontierResearch.Lowering.NestSufficient
+import FrontierResearch.Lowering.NestPassivity
+import FrontierResearch.Lowering.NestClosure
 import FrontierResearch.Lowering.CriticalSpine
 import FrontierResearch.Lowering.CriticalTwoSteps
 import FrontierResearch.Lowering.ProbeSingleLocal
