@@ -74,12 +74,27 @@ private theorem accepts_id (nf : redexes v = 0) (width : freeWidth v ≤ n)
     exact .conv (.lam (F1.conv_wellKinded dom).2 (.inst (.conv body cod kb) k))
       (.arr dom.sym (.refl k)) (.arr k k)
 
+/-- Typings requested of the original supplier m. Its normal image v
+determines which ones are required. No equality m = v is assumed. -/
+structure Offers (n : Nat) (m v : Term) : Prop where
+  mono : ∃ a, F1.HasType [] (context n) m (.arr bottom a)
+  family : ¬ Active v →
+    ∃ a, F1.HasType [] (context n) m (.all .star (.arr (.var 0) a))
+  plain : ¬ Returns v → F1.HasType [] (context n) m (declaration v)
+  call : ¬ Returns v → F1.HasType [] (context n) m (.arr bottom bottom)
+  identity : ¬ Returns v → declaration v ≠ .arr bottom bottom →
+    F1.HasType [] (context n) m (.all .star (.arr (.var 0) (.var 0)))
+
+theorem offers_normal (nf : redexes v = 0) (width : freeWidth v ≤ n) : Offers n v v :=
+  ⟨normal_arrow nf width, normal_family nf width, fun _ => declaration_type nf width,
+    accepts_arrow nf width, accepts_id nf width⟩
+
 private def Universal (b : Term) (p : Ty) : Prop :=
   F1.HasType [] (context (freeWidth (.lam b))) (.lam b) p ∧
-    ∀ v n, Ready b v → freeWidth v ≤ n → Serves n p v
+    ∀ v n m, Ready b v → Offers n m v → Serves n p m
 
 private theorem choose (nf : redexes b = 0) (good : Ready b u)
-    (fits : ∀ v n, Ready b v → freeWidth v ≤ n → F1.HasType [] (context n) v (declaration u)) :
+    (fits : ∀ v n m, Ready b v → Offers n m v → F1.HasType [] (context n) m (declaration u)) :
     ∃ p, Universal b p := by
   let n := freeWidth (.lam b)
   let k := max n (freeWidth u)
@@ -91,23 +106,23 @@ private theorem choose (nf : redexes b = 0) (good : Ready b u)
   have trim := take_context lam (n := n) (Nat.le_refl _)
   refine ⟨.arr (declaration u) t,?_,?_⟩
   · simpa [context,k,n,List.take_replicate,Nat.min_eq_left (Nat.le_max_left _ _)] using trim
-  · intro v j ready sz f fn
-    exact ⟨_,.app fn (typing_weaken_head (fits v j ready sz) _)⟩
+  · intro v j m ready offered f fn
+    exact ⟨_,.app fn (typing_weaken_head (fits v j m ready offered) _)⟩
 
 private theorem no_return (nf : redexes b = 0)
     (nr : ∀ v, Ready b v → ¬ Returns v) : ∃ p, Universal b p := by
   by_cases arr : ∃ u, Ready b u ∧ declaration u = arrow
   · obtain ⟨u,ready,eq⟩ := arr
     apply choose nf ready
-    intro v n h sz
+    intro v n m h offered
     rw [eq]
-    exact accepts_arrow h.1 sz (nr v h)
+    exact offered.call (nr v h)
   by_cases ident : ∃ u, Ready b u ∧ declaration u = idTy
   · obtain ⟨u,ready,eq⟩ := ident
     apply choose nf ready
-    intro v n h sz
+    intro v n m h offered
     rw [eq]
-    exact accepts_id h.1 sz (nr v h) (fun he => arr ⟨v,h,he⟩)
+    exact offered.identity (nr v h) (fun he => arr ⟨v,h,he⟩)
   have rest : ∀ v, Ready b v → declaration v = bottom ∨ declaration v = poly := by
     intro v h
     rcases classes (nr v h) with e | e | e | e
@@ -118,9 +133,9 @@ private theorem no_return (nf : redexes b = 0)
   by_cases const : ∃ u, Ready b u ∧ declaration u = poly
   · obtain ⟨u,ready,eq⟩ := const
     apply choose nf ready
-    intro v n h sz
+    intro v n m h offered
     rw [eq]
-    have typed := declaration_type h.1 sz
+    have typed := offered.plain (nr v h)
     rcases rest v h with bot | same
     · rw [bot] at typed
       exact .inst typed (.all (.arr (.var rfl) kb))
@@ -134,10 +149,10 @@ private theorem no_return (nf : redexes b = 0)
       cases i <;> rfl
     rw [eq,VariableSpine.redexes_rename,nf]
   apply choose nf first
-  intro v n h sz
+  intro v n m h offered
   have eq := (rest v h).resolve_right (fun e => const ⟨v,h,e⟩)
-  change F1.HasType [] (context n) v bottom
-  exact eq ▸ declaration_type h.1 sz
+  change F1.HasType [] (context n) m bottom
+  exact eq ▸ offered.plain (nr v h)
 
 private theorem universal (nf : redexes b = 0) : ∃ p, Universal b p := by
   have width : freeWidth b ≤ freeWidth (.lam b) + 1 := by simp only [freeWidth]; omega
@@ -147,24 +162,41 @@ private theorem universal (nf : redexes b = 0) : ∃ p, Universal b p := by
     by_cases both : ∃ u, Ready b u ∧ Active u ∧ Returns u
     · obtain ⟨u,ru,act,also⟩ := both
       obtain ⟨t,h⟩ := supply_fixed also act nf width (limits nf ru)
-      exact ⟨_,h,fun _ _ hv size => serve_fixed hv.1 size⟩
+      refine ⟨_,h,?_⟩
+      intro _ _ _ _ offered
+      obtain ⟨_,hv⟩ := offered.mono
+      exact from_fixed hv
     by_cases someAct : ∃ u, Ready b u ∧ Active u
     · obtain ⟨u,ru,act⟩ := someAct
       obtain ⟨t,h⟩ := supply_mixed ret act nf width one (limits nf ru)
-      exact ⟨_,h,fun a _ ha size =>
-        serve_mixed ha.1 size (fun ac re => both ⟨a,ha,ac,re⟩)⟩
+      refine ⟨_,h,?_⟩
+      intro a _ _ ha offered
+      apply from_mixed
+      by_cases ac : Active a
+      · exact .inl (offered.call (fun re => both ⟨a,ha,ac,re⟩))
+      · exact .inr (offered.family ac)
     · obtain ⟨t,h⟩ := supply_flexible ret nf width one
-      exact ⟨_,h,fun a _ ha size =>
-        serve_flexible ha.1 size (fun ac => someAct ⟨a,ha,ac⟩)⟩
+      refine ⟨_,h,?_⟩
+      intro a _ _ ha offered
+      obtain ⟨_,hv⟩ := offered.family (fun ac => someAct ⟨a,ha,ac⟩)
+      exact from_flexible hv
   · exact no_return nf (fun v hv re => someRet ⟨v,hv,re⟩)
+
+/-- The same selection works with any supplier of the relevant typings
+for an eligible image. Only the operator itself needs to be normal here. -/
+theorem select (nf : redexes b = 0) :
+    ∃ p, (∀ n, freeWidth (.lam b) ≤ n → F1.HasType [] (context n) (.lam b) p) ∧
+      ∀ v n m, Ready b v → Offers n m v → Serves n p m := by
+  obtain ⟨p,h,calls⟩ := universal nf
+  exact ⟨p,fun _ le => FreeOperand.grow h le,calls⟩
 
 /-- Pick a single closed type from b alone. It works in every sufficiently
 large context and at every eligible input, even with more free variables. -/
 theorem uniform (nf : redexes b = 0) :
     ∃ p, (∀ n, freeWidth (.lam b) ≤ n → F1.HasType [] (context n) (.lam b) p) ∧
       ∀ v n, Ready b v → freeWidth v ≤ n → Serves n p v := by
-  obtain ⟨p,h,calls⟩ := universal nf
-  exact ⟨p,fun _ le => FreeOperand.grow h le,calls⟩
+  obtain ⟨p,op,calls⟩ := select nf
+  exact ⟨p,op,fun v n good sz => calls v n v good (offers_normal good.1 sz)⟩
 
 open RoundPairSelf (body)
 

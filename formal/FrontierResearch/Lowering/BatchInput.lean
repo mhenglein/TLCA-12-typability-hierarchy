@@ -40,7 +40,7 @@ private theorem package_result (h : F1.HasKind [.star] r .star) :
   rw [eq] at beta
   exact .all (.arr (.refl (.var rfl)) beta.sym)
 
-private theorem normal_arrow (nf : redexes v = 0) (width : freeWidth v ≤ n) :
+theorem normal_arrow (nf : redexes v = 0) (width : freeWidth v ≤ n) :
     ∃ a, F1.HasType [] (context n) v (.arr bottom a) := by
   have hv := declaration_type nf width
   cases v with
@@ -51,25 +51,26 @@ private theorem normal_arrow (nf : redexes v = 0) (width : freeWidth v ≤ n) :
     · exact ⟨_,.inst hv bottom_kind⟩
     · exact ⟨_,hv⟩
 
-private theorem passive_input (nf : redexes v = 0) (width : freeWidth v ≤ n)
+theorem normal_family (nf : redexes v = 0) (width : freeWidth v ≤ n)
     (passive : ¬ Active v) :
-    ∃ f, F1.HasKind [] f unary ∧
-      F1.HasType [] (context n) v (input f) := by
+    ∃ r, F1.HasType [] (context n) v (.all .star (.arr (.var 0) r)) := by
   have hv := declaration_type nf width
   cases v with
-  | var | app =>
-    have kid : F1.HasKind [] (.abs .star (.var 0)) unary := .abs (.var rfl)
-    exact ⟨_,kid,.inst hv (input_kind kid)⟩
+  | var | app => exact ⟨.var 0,.inst hv (.all (.arr (.var rfl) (.var rfl)))⟩
   | lam c =>
     have test : redexes (inst c Term.identity) = 0 :=
       Decidable.byContradiction (fun h => passive h)
     rw [declaration,if_pos test] at hv
-    have kr : F1.HasKind [.star] (CriticalPositiveCall.result (.var 0) c) .star := by
-      cases F1.Boundary.typing_is_proper hv with
-      | all body => cases body with | arr _ k => exact k
-    have k : F1.HasKind [] (.abs .star (CriticalPositiveCall.result (.var 0) c)) unary :=
-      .abs kr
-    exact ⟨_,k,.conv hv (package_result kr) (input_kind k)⟩
+    exact ⟨_,hv⟩
+
+private theorem family_input
+    (hv : F1.HasType [] (context n) v (.all .star (.arr (.var 0) r))) :
+    ∃ f, F1.HasKind [] f unary ∧ F1.HasType [] (context n) v (input f) := by
+  have kr : F1.HasKind [.star] r .star := by
+    cases F1.Boundary.typing_is_proper hv with
+    | all body => cases body with | arr _ k => exact k
+  have k : F1.HasKind [] (.abs .star r) unary := .abs kr
+  exact ⟨_,k,.conv hv (package_result kr) (input_kind k)⟩
 
 private def constBottom : Ty := .abs .star bottom
 private def idConstructor : Ty := .abs .star (.var 0)
@@ -118,43 +119,19 @@ private theorem mixed_from_input (kf : F1.HasKind [] f unary) :
     .app (F1.Boundary.kind_rename kf (fun {_ _} h => h)) ka
   exact .all (.arr (.sym (.beta kvar ka ka)) (.sym (.beta kvar kfa kfa)))
 
-private theorem active_input (nf : redexes v = 0) (width : freeWidth v ≤ n)
-    (active : Active v) (split : Active v → ¬ Returns v) :
+private theorem active_input (hv : F1.HasType [] (context n) v (.arr bottom bottom)) :
     ∃ f g, F1.HasKind [] f unary ∧ F1.HasKind [] g unary ∧
       F1.HasType [] (context n) v (mixedArg f g) := by
-  cases v with
-  | var i => simp [Active] at active
-  | app f u => simp [Active] at active
-  | lam c =>
-    have noReturn : ¬ Returns (.lam c) := split active
-    cases c with
-    | var i =>
-      exfalso
-      apply active
-      cases i <;> rfl
-    | lam b => exact (noReturn trivial).elim
-    | app f u =>
-      have hv := declaration_type (u := .lam (.app f u)) nf width
-      have hactive : ¬ redexes (inst (.app f u) Term.identity) = 0 := active
-      have hv' : F1.HasType [] (context n) (.lam (.app f u))
-          (.arr bottom bottom) := by
-        simpa [declaration, hactive, CriticalPositiveCall.result,
-          CriticalPositiveCall.output] using hv
-      have lifted : F1.HasType [.star]
-          (List.map (Ty.rename Nat.succ) (context n)) (Term.lam (.app f u))
-          (.arr bottom bottom) := by
-        simpa [context, bottom, Ty.rename, upRen] using
-          CriticalHead.empty_to_kinds hv'
-      have generalized := F1.HasType.gen lifted
-      have argument := F1.HasType.conv generalized mixed_constant
-        (F1.conv_wellKinded mixed_constant).2
-      exact ⟨constBottom, idConstructor, constBottom_kind,
-        idConstructor_kind, argument⟩
+  have lifted : F1.HasType [.star] (List.map (Ty.rename Nat.succ) (context n)) v
+      (.arr bottom bottom) := by
+    simpa [context, bottom, Ty.rename, upRen] using CriticalHead.empty_to_kinds hv
+  have argument := F1.HasType.conv (.gen lifted) mixed_constant
+    (F1.conv_wellKinded mixed_constant).2
+  exact ⟨constBottom, idConstructor, constBottom_kind, idConstructor_kind, argument⟩
 
-theorem serve_fixed (nf : redexes v = 0) (width : freeWidth v ≤ n) :
+theorem from_fixed (hv : F1.HasType [] (context n) v (.arr bottom a)) :
     Serves n (.all .star (.arr fixed r)) v := by
   intro f head
-  obtain ⟨a, hv⟩ := normal_arrow nf width
   have ka : F1.HasKind [] a .star := by
     cases F1.Boundary.typing_is_proper hv with
     | arr _ resultKind => exact resultKind
@@ -163,25 +140,24 @@ theorem serve_fixed (nf : redexes v = 0) (width : freeWidth v ≤ n) :
   simp only [instantiate, Ty.subst, fixed] at fn
   exact ⟨_, .app fn arg⟩
 
-theorem serve_flexible (nf : redexes v = 0) (width : freeWidth v ≤ n)
-    (passive : ¬ Active v) :
+theorem from_flexible (h : F1.HasType [] (context n) v (.all .star (.arr (.var 0) a))) :
     Serves n (.all unary (.arr flexible r)) v := by
   intro f head
-  obtain ⟨inputF, kF, hv⟩ := passive_input nf width passive
+  obtain ⟨inputF, kF, hv⟩ := family_input h
   have arg := SubjectPreservation.typing_weaken_head hv
     (.all unary (.arr flexible r))
   have fn := F1.HasType.inst head kF
   simp only [instantiate, Ty.subst, flexible] at fn
   exact ⟨_, .app fn arg⟩
 
-theorem serve_mixed (nf : redexes v = 0) (width : freeWidth v ≤ n)
-    (split : Active v → ¬ Returns v) :
+theorem from_mixed (h : F1.HasType [] (context n) v (.arr bottom bottom) ∨
+      ∃ a, F1.HasType [] (context n) v (.all .star (.arr (.var 0) a))) :
     Serves n (.all unary (.all unary (.arr mixed r))) v := by
   have supply : ∃ F G, F1.HasKind [] F unary ∧ F1.HasKind [] G unary ∧
       F1.HasType [] (context n) v (mixedArg F G) := by
-    by_cases active : Active v
-    · exact active_input nf width active split
-    · obtain ⟨G,kG,hv⟩ := passive_input nf width active
+    rcases h with mono | ⟨a,poly⟩
+    · exact active_input mono
+    · obtain ⟨G,kG,hv⟩ := family_input poly
       have cv := mixed_from_input kG
       exact ⟨_,G,idConstructor_kind,kG,.conv hv cv (F1.conv_wellKinded cv).2⟩
   intro f head
@@ -193,5 +169,35 @@ theorem serve_mixed (nf : redexes v = 0) (width : freeWidth v ≤ n)
     (.arr (.app z (.var 0)) (.app z (.app (G.rename Nat.succ) (.var 0)))))
     (mixed_sub F G)
   exact Eq.mpr (congrArg (F1.HasType [] _ _) eq) arg
+
+theorem serve_fixed (nf : redexes v = 0) (width : freeWidth v ≤ n) :
+    Serves n (.all .star (.arr fixed r)) v := by
+  obtain ⟨_,hv⟩ := normal_arrow nf width
+  exact from_fixed hv
+
+theorem serve_flexible (nf : redexes v = 0) (width : freeWidth v ≤ n)
+    (passive : ¬ Active v) :
+    Serves n (.all unary (.arr flexible r)) v := by
+  obtain ⟨_,hv⟩ := normal_family nf width passive
+  exact from_flexible hv
+
+theorem serve_mixed (nf : redexes v = 0) (width : freeWidth v ≤ n)
+    (split : Active v → ¬ Returns v) :
+    Serves n (.all unary (.all unary (.arr mixed r))) v := by
+  apply from_mixed
+  by_cases active : Active v
+  · left
+    have hv := declaration_type nf width
+    have nr := split active
+    cases v with
+    | var | app => contradiction
+    | lam c =>
+      have hit : redexes (inst c Term.identity) ≠ 0 := active
+      rw [declaration,if_neg hit] at hv
+      cases c with
+      | lam => exact (nr trivial).elim
+      | app => exact hv
+      | var i => cases i <;> exact hv
+  · exact .inr (normal_family nf width active)
 
 end FrontierResearch.Lowering.BatchInput
