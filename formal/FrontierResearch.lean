@@ -160,6 +160,11 @@ import FrontierResearch.Lowering.CriticalPositiveLimits
 import FrontierResearch.Lowering.CriticalPositiveHead
 import FrontierResearch.Lowering.CriticalPositiveBody
 import FrontierResearch.Lowering.CriticalPositive
+import FrontierResearch.Lowering.RoundPairTyping
+import FrontierResearch.Lowering.RoundPairScope
+import FrontierResearch.Lowering.RoundPairSupport
+import FrontierResearch.Lowering.RoundPair
+import FrontierResearch.Lowering.RoundPairSelf
 import FrontierResearch.Lowering.CriticalSpine
 import FrontierResearch.Lowering.CriticalTwoSteps
 import FrontierResearch.Lowering.ProbeSingleLocal

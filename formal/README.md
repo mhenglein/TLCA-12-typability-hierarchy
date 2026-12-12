@@ -15,6 +15,8 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 | Can two non-erasing steps reach normal form from a critical term? | `CriticalPositive.typable` and `erases` | [General typing proof](FrontierResearch/Lowering/CriticalPositive.lean) · [Head step](FrontierResearch/Lowering/CriticalPositiveHead.lean) · [Old redex](FrontierResearch/Lowering/CriticalPositiveBody.lean) |
 | Can all newly created calls use one type? | `CriticalPositiveCall.declaration`, `identity_test`, `uniform`, `round` and `parallel` | [Computed declaration and guarded round](FrontierResearch/Lowering/CriticalPositiveCall.lean) |
 | Why guard the erased arguments? | `CriticalPositiveLimits.erase_first`, `erase_second` and `unrestricted` | [Three raw failures](FrontierResearch/Lowering/CriticalPositiveLimits.lean) · [Examples and controls](../reviews/2026-12-12-positive-steps.lean) |
+| Can the first round copy a reducible argument? | `RoundPair.typable` and `critical` | [Induction](FrontierResearch/Lowering/RoundPair.lean) · [Declaration invariant](FrontierResearch/Lowering/RoundPairTyping.lean) · [Binder shifts](FrontierResearch/Lowering/RoundPairScope.lean) · [Support](FrontierResearch/Lowering/RoundPairSupport.lean) |
+| Can a list of self-application calls use one type? | `RoundPair.self_input`, `RoundPairSelf.shared`, `at_bottom`, `three` and `typable` | [Shared unary constructor scheme](FrontierResearch/Lowering/RoundPairSelf.lean) · [Two and three rounds](../reviews/2026-12-12-round-pair.lean) |
 
 ## Binary functions at one application
 

@@ -826,7 +826,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C202: After a single contraction to normal form, only the operand needs a typing](../research/claims/C202.md) (established)
   - Owner: unassigned
-  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
 
 - [C203: A failure has a critical root application with no trailing arguments](../research/claims/C203.md) (established)
   - Owner: unassigned
@@ -838,15 +838,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C205: One computed declaration serves a whole round of calls created by substitution](../research/claims/C205.md) (established)
   - Owner: unassigned
-  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
 
 - [C206: Two non-erasing β-steps to full normal form give the original term an F₁ typing](../research/claims/C206.md) (established)
   - Owner: unassigned
-  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
 
 - [C207: Unrestricted erasure defeats both unconditional typing tests](../research/claims/C207.md) (established)
   - Owner: unassigned
   - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+
+- [C208: Two non-erasing parallel developments to normal form give an F₁ typing](../research/claims/C208.md) (established)
+  - Owner: unassigned
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+
+- [C209: One first-order declaration serves any finite list of self-application calls](../research/claims/C209.md) (established)
+  - Owner: unassigned
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
 
 ## Experiments
 
@@ -1558,7 +1566,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q177: Does a normal one-step reduct reduce F₁ typability to the operand alone at any depth?](../research/questions/Q177.md) (resolved)
   - Owner: unassigned
-  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
 
 - [Q178: Can a critical TLCA term reach full normal form in exactly two β-steps?](../research/questions/Q178.md) (open)
   - Owner: unassigned
@@ -1570,11 +1578,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q180: Does one declaration suffice for a whole round of calls created by a normal operand?](../research/questions/Q180.md) (resolved)
   - Owner: unassigned
-  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
 
 - [Q181: Does every raw term with a positive two-step path to normal form have an F₁ typing?](../research/questions/Q181.md) (resolved)
   - Owner: unassigned
-  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
 
 - [Q182: Can the parallel round erase an argument that still contains a redex?](../research/questions/Q182.md) (resolved)
   - Owner: unassigned
@@ -1582,8 +1590,16 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q183: Can one test with the identity compute the shared declaration before any calls?](../research/questions/Q183.md) (resolved)
   - Owner: unassigned
-  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
 
-- [Q184: Do two non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q184.md) (open)
+- [Q184: Do two non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q184.md) (resolved)
   - Owner: unassigned
-  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+
+- [Q185: Can a single F₁ declaration serve a third round of self-application calls?](../research/questions/Q185.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+
+- [Q186: Do three non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q186.md) (open)
+  - Owner: unassigned
+  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.

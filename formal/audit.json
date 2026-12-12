@@ -15350,6 +15350,156 @@
       "name": "FrontierResearch.Lowering.CriticalPositive.erases",
       "module": "FrontierResearch.Lowering.CriticalPositive",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.extendTypes",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.fresh",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.Good",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.Head",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.Result",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.Scheme",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.Fits",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.Env",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.dev_rename",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.good_lam",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairTyping.good_app",
+      "module": "FrontierResearch.Lowering.RoundPairTyping",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairScope.under_bottom",
+      "module": "FrontierResearch.Lowering.RoundPairScope",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairScope.under_fresh",
+      "module": "FrontierResearch.Lowering.RoundPairScope",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairScope.fresh_good",
+      "module": "FrontierResearch.Lowering.RoundPairScope",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSupport.good_beta",
+      "module": "FrontierResearch.Lowering.RoundPairSupport",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSupport.support",
+      "module": "FrontierResearch.Lowering.RoundPairSupport",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPair.typable",
+      "module": "FrontierResearch.Lowering.RoundPair",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPair.self_input",
+      "module": "FrontierResearch.Lowering.RoundPair",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPair.critical",
+      "module": "FrontierResearch.Lowering.RoundPair",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.input",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.scheme",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.supply",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.Ready",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.body",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.program",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.three",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.call",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.shared",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.at_bottom",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.RoundPairSelf.typable",
+      "module": "FrontierResearch.Lowering.RoundPairSelf",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }
