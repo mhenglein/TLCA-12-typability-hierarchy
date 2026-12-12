@@ -1,6 +1,10 @@
 # Current research state
 
-**TLCA #12 remains open.** Lean has reduced the full question to two types for one closed normal term. Take any L = λx.x b c with a single use of x and [one fixed Fω type](research/claims/C242.md). Can we always give L both R and R → S in F₁? We may choose both types. That would type L L. This works because every call p K needed for [the earlier reduction](research/claims/C053.md) can be recovered from such a self-application. [Why this suffices](research/claims/C242.md) · [Lean equivalence](formal/FrontierResearch/Lowering/LiveCollapse.lean) · [Open question](research/questions/Q224.md)
+**TLCA #12 remains open.** It is enough to settle one last application to the identity I. In `v v I I`, take a closed normal v = λr s t.m using r, s and t once each, with [two specified types](research/claims/C246.md). We already have an F₁ typing of `v v I` and one of I. That prefix typing expects a last argument at ⊥, a type no closed term can have. Can we always find a typing that does? [Why this is the full question](research/claims/C246.md) · [Lean proof](formal/FrontierResearch/Lowering/LiveLast.lean) · [Next case](research/questions/Q230.md)
+
+**What works so far.** A closed normal function with Fω type ∀X.X → T still [accepts every F₁ argument](research/claims/C244.md), even itself. Its result type may change. [Two projections](research/claims/C243.md) expose the applications where the result matters. [The order of the arguments matters too](research/claims/C245.md). [Independent checks](reviews/2026-12-12-components.md)
+
+Lean has reduced the full question to two types for one closed normal term. Take any L = λx.x b c with a single use of x and [one fixed Fω type](research/claims/C242.md). Can we always give L both R and R → S in F₁? We may choose both types. That would type L L. This works because every call p K needed for [the earlier reduction](research/claims/C053.md) can be recovered from such a self-application. [Why this suffices](research/claims/C242.md) · [Lean equivalence](formal/FrontierResearch/Lowering/LiveCollapse.lean) · [Open question](research/questions/Q224.md)
 
 If any counterexample exists, one reaches the identity function I in exactly two β-steps. It can even have the Fω type ∀X.X → X. One step is impossible for a critical counterexample, where all proper parts and all immediate reductions already have F₁ typings. [One-step theorem](research/claims/C202.md) · [Two-step equivalence](research/claims/C204.md)
 
@@ -135,6 +139,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
+| [#230 · Last identity](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/230) | Does a failure require a call taking four arguments? [Exact test](research/questions/Q230.md) |
 | [#224 · Full TLCA question](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/224) | Find an arrow and its domain on every closed normal L of the required type. [Exact target](research/questions/Q224.md) |
 | [#225 · Failure of sharing](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/225) | Can every pair fail when a a is already typable? [Test](research/questions/Q225.md) |
 | [#212 · Unfinished self-call](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/212) | Equivalent to #186 even for closed operands requiring exactly three rounds. [Proof](research/claims/C238.md) |

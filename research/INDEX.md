@@ -982,11 +982,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C241: Every application can be expressed as a self-call with the same typing judgment](../research/claims/C241.md) (established)
   - Owner: unassigned
-  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
 
 - [C242: TLCA #12 is equivalent to two matching F₁ types for a closed normal term](../research/claims/C242.md) (established)
   - Owner: unassigned
-  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+
+- [C243: Two projections separate the source judgments and two contractions expose the target](../research/claims/C243.md) (established)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+
+- [C244: A closed normal function with a fresh input type still accepts every F₁ argument](../research/claims/C244.md) (established)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+
+- [C245: The first argument after b b can already test the full conjecture](../research/claims/C245.md) (established)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+
+- [C246: One last identity argument carries the full problem even with fixed typings for every prefix](../research/claims/C246.md) (established)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
 
 ## Experiments
 
@@ -1874,20 +1890,40 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q221: Can one closed normal self-application test the full TLCA conjecture?](../research/questions/Q221.md) (resolved)
   - Owner: unassigned
-  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
 
 - [Q222: Can any application be expressed as a self-call preserving the exact judgment?](../research/questions/Q222.md) (resolved)
   - Owner: unassigned
-  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
 
 - [Q223: Is TLCA #12 equivalent to finding any arrow and its domain on one normal term at a fixed source type?](../research/questions/Q223.md) (resolved)
   - Owner: unassigned
-  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
 
 - [Q224: Does every closed normal λx.x b c at V admit two F₁ typings R and R → S?](../research/questions/Q224.md) (open)
   - Owner: unassigned
-  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
 
 - [Q225: Can all pairs fail to share for a minimal three-round self-call with a typed reduct?](../research/questions/Q225.md) (open)
   - Owner: unassigned
   - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q226: Can the two fixed source components in #224 be recovered by projection, and can the target be tested as b b c c?](../research/questions/Q226.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+
+- [Q227: Does a closed normal Fω term at ∀X.X → T accept every F₁ argument after lowering?](../research/questions/Q227.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+
+- [Q228: Does adding just one argument after b b already recover the full TLCA question?](../research/questions/Q228.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+
+- [Q229: Can the final identity argument alone carry all of TLCA #12 after every proper prefix already types?](../research/questions/Q229.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+
+- [Q230: Must one of the two identity inputs take at least four arguments in any failure of the last application?](../research/questions/Q230.md) (open)
+  - Owner: unassigned
+  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.

@@ -9383,7 +9383,7 @@
       "status": "established",
       "path": "research/claims/C241.md",
       "owner": "",
-      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/LiveApply.lean",
@@ -9402,7 +9402,7 @@
       "status": "established",
       "path": "research/claims/C242.md",
       "owner": "",
-      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
       "depends_on": [
         "C053",
         "C208",
@@ -9579,7 +9579,7 @@
       "status": "resolved",
       "path": "research/questions/Q221.md",
       "owner": "",
-      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
       "depends_on": [
         "C242"
       ],
@@ -9598,7 +9598,7 @@
       "status": "resolved",
       "path": "research/questions/Q222.md",
       "owner": "",
-      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
       "depends_on": [
         "C241"
       ],
@@ -9617,7 +9617,7 @@
       "status": "resolved",
       "path": "research/questions/Q223.md",
       "owner": "",
-      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
       "depends_on": [
         "C242"
       ],
@@ -9636,13 +9636,21 @@
       "status": "open",
       "path": "research/questions/Q224.md",
       "owner": "",
-      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
       "depends_on": [
-        "C242"
+        "C242",
+        "C243",
+        "C244",
+        "C245",
+        "C246"
       ],
       "evidence": [
         "research/claims/C242.md",
-        "reviews/2026-12-12-live.lean"
+        "reviews/2026-12-12-live.lean",
+        "research/claims/C243.md",
+        "research/claims/C244.md",
+        "research/claims/C245.md",
+        "research/claims/C246.md"
       ],
       "reviews": []
     },
@@ -9661,6 +9669,192 @@
         "research/claims/C239.md",
         "reviews/2026-12-12-live.lean",
         "research/claims/C240.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C243",
+      "title": "Two projections separate the source judgments and two contractions expose the target",
+      "status": "established",
+      "path": "research/claims/C243.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C053",
+        "C070",
+        "C241",
+        "C242"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveComponents.lean",
+        "formal/FrontierResearch/Lowering/LiveCollapse.lean",
+        "formal/FrontierResearch/Lowering/PolymorphicExpansion.lean",
+        "reviews/2026-12-12-components.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-components.md",
+        "reviews/2026-12-12-components.lean"
+      ]
+    },
+    {
+      "id": "C244",
+      "title": "A closed normal function with a fresh input type still accepts every F₁ argument",
+      "status": "established",
+      "path": "research/claims/C244.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C055"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LivePrefix.lean",
+        "formal/FrontierResearch/Lowering/AtomicNormal.lean",
+        "formal/FrontierResearch/Lowering/NormalInversion.lean",
+        "reviews/2026-12-12-components.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-components.md",
+        "reviews/2026-12-12-components.lean"
+      ]
+    },
+    {
+      "id": "C245",
+      "title": "The first argument after b b can already test the full conjecture",
+      "status": "established",
+      "path": "research/claims/C245.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C053",
+        "C070",
+        "C241",
+        "C243",
+        "C244"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LivePrefix.lean",
+        "formal/FrontierResearch/Lowering/LiveComponents.lean",
+        "formal/FrontierResearch/Lowering/LiveApply.lean",
+        "reviews/2026-12-12-components.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-components.md",
+        "reviews/2026-12-12-components.lean"
+      ]
+    },
+    {
+      "id": "C246",
+      "title": "One last identity argument carries the full problem even with fixed typings for every prefix",
+      "status": "established",
+      "path": "research/claims/C246.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C048",
+        "C053",
+        "C243"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveLast.lean",
+        "formal/FrontierResearch/Lowering/LiveComponents.lean",
+        "formal/FrontierResearch/Lowering/Inhabitation.lean",
+        "formal/FrontierResearch/Lowering/FixedOperator.lean",
+        "reviews/2026-12-12-components.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-components.md",
+        "reviews/2026-12-12-components.lean"
+      ]
+    },
+    {
+      "id": "Q226",
+      "title": "Can the two fixed source components in #224 be recovered by projection, and can the target be tested as b b c c?",
+      "status": "resolved",
+      "path": "research/questions/Q226.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C243"
+      ],
+      "evidence": [
+        "research/claims/C243.md",
+        "reviews/2026-12-12-components.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-components.md",
+        "reviews/2026-12-12-components.lean"
+      ]
+    },
+    {
+      "id": "Q227",
+      "title": "Does a closed normal Fω term at ∀X.X → T accept every F₁ argument after lowering?",
+      "status": "resolved",
+      "path": "research/questions/Q227.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C244"
+      ],
+      "evidence": [
+        "research/claims/C244.md",
+        "reviews/2026-12-12-components.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-components.md",
+        "reviews/2026-12-12-components.lean"
+      ]
+    },
+    {
+      "id": "Q228",
+      "title": "Does adding just one argument after b b already recover the full TLCA question?",
+      "status": "resolved",
+      "path": "research/questions/Q228.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C245"
+      ],
+      "evidence": [
+        "research/claims/C245.md",
+        "reviews/2026-12-12-components.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-components.md",
+        "reviews/2026-12-12-components.lean"
+      ]
+    },
+    {
+      "id": "Q229",
+      "title": "Can the final identity argument alone carry all of TLCA #12 after every proper prefix already types?",
+      "status": "resolved",
+      "path": "research/questions/Q229.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C246"
+      ],
+      "evidence": [
+        "research/claims/C246.md",
+        "reviews/2026-12-12-components.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-components.md",
+        "reviews/2026-12-12-components.lean"
+      ]
+    },
+    {
+      "id": "Q230",
+      "title": "Must one of the two identity inputs take at least four arguments in any failure of the last application?",
+      "status": "open",
+      "path": "research/questions/Q230.md",
+      "owner": "",
+      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "depends_on": [
+        "C246"
+      ],
+      "evidence": [
+        "research/claims/C246.md",
+        "reviews/2026-12-12-components.lean"
       ],
       "reviews": []
     }

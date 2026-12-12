@@ -204,6 +204,9 @@ import FrontierResearch.Lowering.LiveShare
 import FrontierResearch.Lowering.LiveChoice
 import FrontierResearch.Lowering.LiveApply
 import FrontierResearch.Lowering.LiveCollapse
+import FrontierResearch.Lowering.LiveComponents
+import FrontierResearch.Lowering.LivePrefix
+import FrontierResearch.Lowering.LiveLast
 import FrontierResearch.Lowering.SelfSpec
 import FrontierResearch.Lowering.SelfChoice
 import FrontierResearch.Lowering.SelfMixed
