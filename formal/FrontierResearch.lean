@@ -155,6 +155,7 @@ import FrontierResearch.Lowering.ProbeLiveTwice
 import FrontierResearch.Lowering.ProbeLiveWidths
 import FrontierResearch.Lowering.ProbeSingle
 import FrontierResearch.Lowering.ProbeSingleRedex
+import FrontierResearch.Lowering.ProbeSingleStep
 
 /-!
 # TLCA Problem 12 formal lane

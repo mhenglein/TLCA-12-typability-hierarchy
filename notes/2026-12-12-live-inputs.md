@@ -34,3 +34,9 @@ For a closed lambda V use P = ProjectionGuard.operator V, I = λv.v, K = λa.λb
 ## Full list test for Q172
 
 First exclude an empty list. Even a single bare input X is impossible because substitutions cannot change the domain of a closed plain arrow. For a singleton, use Q169 to recover and then replay a template at the requested kind. Realize the two lookups at the same unreduced receiver and add the matching outer quantifier. For longer lists use Q167. Test all cases using actual first-order typings, including an iteration that leaves its input unchanged.
+
+## From the closed input back to the global problem
+
+For Q173 track a specific redex through both children of applications and under lambdas. If its operand is a variable, substitution is just a renaming. Pull the typing back through it with the variable's existing declaration, checking the scope of the original even for unused arguments. Lift the argument to arbitrary surrounding type operations. A critical term must therefore avoid this redex everywhere. Combine with the known exact restorations for one use and closed erasure. Select a redex with no redex in either child.
+
+For Q174 start with a closed paired lambda failing every singleton. Descend along ordinary beta steps while the failure persists. Strong normalization of its actual typing permits this. The first term where all immediate contractions fit must still be nonnormal by C195. Recover the original paired witness by subject preservation from the starting typing and use C189 for two positions. Any easily reversible redex would also recover a singleton. Check the resulting restriction against the exact test in C196.

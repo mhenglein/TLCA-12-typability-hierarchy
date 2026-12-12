@@ -2991,3 +2991,16 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeSingleRedex.payload
 #print axioms FrontierResearch.Lowering.ProbeSingleRedex.One
 #print axioms FrontierResearch.Lowering.ProbeSingleRedex.reduction
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit.step
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit.inside
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.Scoped
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit.lift
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.variable_restore
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.Scoped.typable
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.variable_iff
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.Hard
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.boundary
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.critical
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.innermost
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.collapse_iff
