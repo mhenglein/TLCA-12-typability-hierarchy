@@ -88,6 +88,20 @@ theorem discardNormal : F1.Typable (root xx K) := by
 example : NormalHead.normalDevelopment (inst xx K) = none := by decide
 example : NormalHead.normalDevelopment (root xx I) = none := by decide
 
+-- The first argument need not be normal when the binder is linear.
+theorem onceOnly : F1.Typable (.app I (.app I I)) := by
+  have s : Hit x (.app I I) (.app I (.app I I)) (.app I I) := .beta
+  have t : Hit x I (.app I I) I := .beta
+  exact CriticalPositive.typable s (by decide) t (by decide) rfl
+
+-- The guard tests the developed argument. The input to K here is K K,
+-- which becomes normal before K discards it.
+example : 0 < redexes (.app K K) := by decide
+theorem discardAfterWork : F1.Typable (root (.app x xx) K) := by
+  have sub : Round (.app K K) I := .beta (.refl I) (.refl K) (.inr rfl)
+  have r : Round (inst (.app x xx) K) I := .beta (.refl I) sub (.inr rfl)
+  exact round rfl rfl r rfl
+
 -- The first step creates precisely the second call.
 theorem creates : F1.Typable (.app D I) := by
   have s : Hit xx I (.app D I) (.app I I) := .beta
