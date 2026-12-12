@@ -2960,6 +2960,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeLiveTwice.wide
 #print axioms FrontierResearch.Lowering.ProbeLiveTwice.free
 #print axioms FrontierResearch.Lowering.ProbeLiveTwice.changed
+#print axioms FrontierResearch.Lowering.ProbeLiveWidths.Accept
+#print axioms FrontierResearch.Lowering.ProbeLiveWidths.empty
+#print axioms FrontierResearch.Lowering.ProbeLiveWidths.Common
+#print axioms FrontierResearch.Lowering.ProbeLiveWidths.common_iff
+#print axioms FrontierResearch.Lowering.ProbeLiveWidths.criterion
+#print axioms FrontierResearch.Lowering.ProbeLiveWidths.powers
+#print axioms FrontierResearch.Lowering.ProbeLiveWidths.minimum
 #print axioms FrontierResearch.Lowering.ProbeSingle.Role
 #print axioms FrontierResearch.Lowering.ProbeSingle.push
 #print axioms FrontierResearch.Lowering.ProbeSingle.accepts

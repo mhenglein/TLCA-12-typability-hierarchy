@@ -14792,6 +14792,41 @@
       "allowed_axioms": ["propext", "Quot.sound"]
     },
     {
+      "name": "FrontierResearch.Lowering.ProbeLiveWidths.Accept",
+      "module": "FrontierResearch.Lowering.ProbeLiveWidths",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveWidths.empty",
+      "module": "FrontierResearch.Lowering.ProbeLiveWidths",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveWidths.Common",
+      "module": "FrontierResearch.Lowering.ProbeLiveWidths",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveWidths.common_iff",
+      "module": "FrontierResearch.Lowering.ProbeLiveWidths",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveWidths.criterion",
+      "module": "FrontierResearch.Lowering.ProbeLiveWidths",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveWidths.powers",
+      "module": "FrontierResearch.Lowering.ProbeLiveWidths",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveWidths.minimum",
+      "module": "FrontierResearch.Lowering.ProbeLiveWidths",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
       "name": "FrontierResearch.Lowering.ProbeSingle.Role",
       "module": "FrontierResearch.Lowering.ProbeSingle",
       "allowed_axioms": []

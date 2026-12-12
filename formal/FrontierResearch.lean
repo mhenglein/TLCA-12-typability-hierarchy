@@ -152,6 +152,7 @@ import FrontierResearch.Lowering.ProbeLivePowers
 import FrontierResearch.Lowering.ProbeLiveSupport
 import FrontierResearch.Lowering.ProbeLiveTemplate
 import FrontierResearch.Lowering.ProbeLiveTwice
+import FrontierResearch.Lowering.ProbeLiveWidths
 import FrontierResearch.Lowering.ProbeSingle
 import FrontierResearch.Lowering.ProbeSingleRedex
 

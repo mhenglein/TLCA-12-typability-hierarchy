@@ -30,3 +30,7 @@ Read λy.b with an F₁ derivation. Track which subterms may change type. Assign
 ## Reduction for Q171
 
 For a closed lambda V use P = ProjectionGuard.operator V, I = λv.v, K = λa.λb.a. The proposed test is λy.(λz.z P K y) I. At a lambda introduction for V with type A → B, P takes W → (A → B) where W is the type of K. Give z the polymorphic identity type, use it at the type of P, apply to K and then y:A. Replay type operations outside the lambda. In the other direction contract the redex and the identity, remove the projections inside P K and contract V y under λy. Because V is a lambda this last step recovers V exactly. Verify capture avoidance on open terms. Check both occurrence counts and a rejection by Q170 on the unreduced syntax.
+
+## Full list test for Q172
+
+First exclude an empty list. Even a single bare input X is impossible because substitutions cannot change the domain of a closed plain arrow. For a singleton, use Q169 to recover and then replay a template at the requested kind. Realize the two lookups at the same unreduced receiver and add the matching outer quantifier. For longer lists use Q167. Test all cases using actual first-order typings, including an iteration that leaves its input unchanged.
