@@ -14,9 +14,9 @@ The program discards the computation b[u/x]. The type checker still has to check
 
 **Reaching full normal form in two non-erasing parallel rounds gives an F₁ typing.** The first round can copy an unfinished function. Before any of these copies is applied in the final round, each must develop to the same normal function. That lets us type the original function once for all its uses. The proof allows open terms and needs no Fω assumption. [Two-round theorem](research/claims/C208.md)
 
-**Two calls suffice for all positive depths.** Fix a normal U = λx.b using x. Suppose m ⇒ V and b[b[V/x]/x] finishes in one non-erasing parallel round. One closed F₁ type of U serves any finite list of such raw inputs at arbitrary positive depths. With a free receiver, every nonempty list also reaches normal form in three rounds. The same V works at every depth. [Typing](research/claims/C213.md) · [Path proof](research/claims/C215.md) · [Mixed inputs](research/claims/C216.md) · [Open case](research/questions/Q191.md) · [General three-round question](research/questions/Q186.md)
+**One type can serve every mix of single and nested calls.** Fix a normal U = λx.b that uses x. A single call can take an input that would fail on its second call. For repeated calls, testing twice suffices at every depth. The key is to accept every input but require a reusable result only where the next call needs it. With a free receiver, every nonempty list meeting its own tests reaches normal form in three parallel rounds. [Main theorem](research/claims/C219.md) · [Identity exception](research/claims/C218.md) · [Why two tests suffice](research/claims/C215.md) · [Lean review](reviews/2026-12-12-mix.md)
 
-For single calls alone the weaker test m ⇒ V followed by b[V/x] finishing in one round suffices. [Unfinished inputs](research/claims/C211.md) · [Normal inputs](research/claims/C210.md) · [Self-application](research/claims/C209.md)
+The inputs still come from outside the shared binder d. [Can d also take itself as input?](research/questions/Q197.md) The [general three-round question](research/questions/Q186.md) allows arbitrary programs. [Unfinished inputs](research/claims/C211.md) · [Normal inputs](research/claims/C210.md) · [Self-application](research/claims/C209.md)
 
 The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
 
@@ -127,6 +127,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
+| [#197 · Shared self-call](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/197) | Can the same d also type d d alongside a mixed list? [Statement and test](research/questions/Q197.md) |
 | [#186 · Three parallel rounds](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/186) | Does the two-round theorem extend to any three non-erasing parallel developments? [Current boundary](research/questions/Q186.md) |
 | [#166 · Closed lambda](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/166) | Can a closed argument force two first-order binders even when all types can change? [Test](research/questions/Q166.md) |
 | [#162 · One bare use of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | Can the bare use require a short, incompatible list in every retyping? [Limits](research/questions/Q162.md) |

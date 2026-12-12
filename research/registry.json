@@ -190,7 +190,8 @@
         "research/claims/C212.md",
         "research/claims/C213.md",
         "research/claims/C215.md",
-        "research/claims/C216.md"
+        "research/claims/C216.md",
+        "research/claims/C219.md"
       ],
       "reviews": [
         "reviews/2026-12-12-live-inputs.md",
@@ -7646,7 +7647,7 @@
       "status": "established",
       "path": "research/claims/C202.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C143",
         "C145",
@@ -7666,7 +7667,7 @@
       "status": "resolved",
       "path": "research/questions/Q177.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C202"
       ],
@@ -7775,7 +7776,7 @@
       "status": "established",
       "path": "research/claims/C205.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C145",
         "C147"
@@ -7794,7 +7795,7 @@
       "status": "established",
       "path": "research/claims/C206.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C070",
         "C143",
@@ -7838,7 +7839,7 @@
       "status": "resolved",
       "path": "research/questions/Q180.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C205"
       ],
@@ -7857,7 +7858,7 @@
       "status": "resolved",
       "path": "research/questions/Q181.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C206"
       ],
@@ -7895,7 +7896,7 @@
       "status": "resolved",
       "path": "research/questions/Q183.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C205"
       ],
@@ -7914,7 +7915,7 @@
       "status": "resolved",
       "path": "research/questions/Q184.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C208"
       ],
@@ -7933,7 +7934,7 @@
       "status": "established",
       "path": "research/claims/C208.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C147",
         "C205",
@@ -7956,7 +7957,7 @@
       "status": "established",
       "path": "research/claims/C209.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C174",
         "C208"
@@ -7976,7 +7977,7 @@
       "status": "resolved",
       "path": "research/questions/Q185.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C208",
         "C209"
@@ -7997,7 +7998,7 @@
       "status": "open",
       "path": "research/questions/Q186.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C147",
         "C208",
@@ -8007,7 +8008,8 @@
         "C212",
         "C213",
         "C215",
-        "C216"
+        "C216",
+        "C219"
       ],
       "evidence": [
         "research/claims/C147.md",
@@ -8019,7 +8021,9 @@
         "research/claims/C212.md",
         "research/claims/C213.md",
         "research/claims/C215.md",
-        "research/claims/C216.md"
+        "research/claims/C216.md",
+        "research/claims/C219.md",
+        "reviews/2026-12-12-mix.lean"
       ],
       "reviews": []
     },
@@ -8029,7 +8033,7 @@
       "status": "established",
       "path": "research/claims/C210.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C147",
         "C205",
@@ -8053,7 +8057,7 @@
       "status": "resolved",
       "path": "research/questions/Q187.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C210"
       ],
@@ -8072,7 +8076,7 @@
       "status": "resolved",
       "path": "research/questions/Q188.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C211"
       ],
@@ -8091,7 +8095,7 @@
       "status": "established",
       "path": "research/claims/C211.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C208",
         "C210",
@@ -8116,7 +8120,7 @@
       "status": "resolved",
       "path": "research/questions/Q189.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C212"
       ],
@@ -8135,7 +8139,7 @@
       "status": "established",
       "path": "research/claims/C212.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C205",
         "C208",
@@ -8171,7 +8175,7 @@
       "status": "established",
       "path": "research/claims/C213.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C212",
         "C147"
@@ -8183,7 +8187,8 @@
         "formal/FrontierResearch/Lowering/NestCore.lean",
         "formal/FrontierResearch/Lowering/NestPath.lean",
         "formal/FrontierResearch/Lowering/Nest.lean",
-        "reviews/2026-12-12-nest.lean"
+        "reviews/2026-12-12-nest.lean",
+        "research/claims/C219.md"
       ],
       "reviews": [
         "reviews/2026-12-12-nest.md",
@@ -8196,7 +8201,7 @@
       "status": "resolved",
       "path": "research/questions/Q190.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C213"
       ],
@@ -8214,15 +8219,16 @@
     {
       "id": "Q191",
       "title": "Can one declaration mix single calls and nested calls under their own tests?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q191.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C211",
         "C213",
         "C215",
-        "C216"
+        "C216",
+        "C219"
       ],
       "evidence": [
         "research/claims/C211.md",
@@ -8233,9 +8239,14 @@
         "reviews/2026-12-12-nest-depth.md",
         "reviews/2026-12-12-nest-depth.lean",
         "reviews/2026-12-12-nest-index.lean",
-        "reviews/2026-12-12-nest-powers.lean"
+        "reviews/2026-12-12-nest-powers.lean",
+        "research/claims/C219.md",
+        "reviews/2026-12-12-mix.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-12-mix.md",
+        "reviews/2026-12-12-mix.lean"
+      ]
     },
     {
       "id": "C214",
@@ -8243,7 +8254,7 @@
       "status": "established",
       "path": "research/claims/C214.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C210",
         "C147"
@@ -8265,7 +8276,7 @@
       "status": "established",
       "path": "research/claims/C215.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C212",
         "C213",
@@ -8294,7 +8305,7 @@
       "status": "established",
       "path": "research/claims/C216.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C211",
         "C213",
@@ -8321,13 +8332,14 @@
       "status": "resolved",
       "path": "research/questions/Q192.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C215"
       ],
       "evidence": [
         "research/claims/C215.md",
-        "reviews/2026-12-12-nest-depth.lean"
+        "reviews/2026-12-12-nest-depth.lean",
+        "research/claims/C219.md"
       ],
       "reviews": [
         "reviews/2026-12-12-nest-depth.md",
@@ -8340,7 +8352,7 @@
       "status": "resolved",
       "path": "research/questions/Q193.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C214"
       ],
@@ -8359,7 +8371,7 @@
       "status": "resolved",
       "path": "research/questions/Q194.md",
       "owner": "",
-      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
       "depends_on": [
         "C215"
       ],
@@ -8371,6 +8383,145 @@
         "reviews/2026-12-12-nest-depth.md",
         "reviews/2026-12-12-nest-depth.lean"
       ]
+    },
+    {
+      "id": "C217",
+      "title": "One active or returning image suffices to choose a shared type for mixed depths",
+      "status": "established",
+      "path": "research/claims/C217.md",
+      "owner": "",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "depends_on": [
+        "C211",
+        "C213",
+        "C216"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Mix.lean",
+        "formal/FrontierResearch/Lowering/MixSupply.lean",
+        "formal/FrontierResearch/Lowering/MixDirect.lean",
+        "formal/FrontierResearch/Lowering/MixLambda.lean",
+        "formal/FrontierResearch/Lowering/MixPassive.lean",
+        "formal/FrontierResearch/Lowering/MixResults.lean",
+        "formal/FrontierResearch/Lowering/BatchBody.lean",
+        "formal/FrontierResearch/Lowering/NestFamily.lean",
+        "formal/FrontierResearch/Lowering/NestReturn.lean",
+        "formal/FrontierResearch/Lowering/NestNeutral.lean",
+        "formal/FrontierResearch/Lowering/NestFlat.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-mix.md",
+        "reviews/2026-12-12-mix.lean"
+      ]
+    },
+    {
+      "id": "C218",
+      "title": "A binary constructor handles an identity that can be used only once",
+      "status": "established",
+      "path": "research/claims/C218.md",
+      "owner": "",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "depends_on": [
+        "C208",
+        "C211",
+        "C213",
+        "C214",
+        "C216"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Mix.lean",
+        "formal/FrontierResearch/Lowering/MixIdentity.lean",
+        "formal/FrontierResearch/Lowering/MixReplay.lean",
+        "formal/FrontierResearch/Lowering/MixChoice.lean",
+        "formal/FrontierResearch/Lowering/MixSupply.lean",
+        "formal/FrontierResearch/Lowering/RoundPair.lean",
+        "formal/FrontierResearch/Lowering/NestIdentity.lean",
+        "formal/FrontierResearch/Lowering/NestSufficient.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-mix.md",
+        "reviews/2026-12-12-mix.lean"
+      ]
+    },
+    {
+      "id": "C219",
+      "title": "One F₁ declaration serves every mix of single and repeated calls",
+      "status": "established",
+      "path": "research/claims/C219.md",
+      "owner": "",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "depends_on": [
+        "C215",
+        "C216",
+        "C217",
+        "C218"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Mix.lean",
+        "formal/FrontierResearch/Lowering/MixSupply.lean",
+        "formal/FrontierResearch/Lowering/NestDepth.lean",
+        "formal/FrontierResearch/Lowering/NestPath.lean",
+        "formal/FrontierResearch/Lowering/NestClosure.lean",
+        "reviews/2026-12-12-mix.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-mix.md",
+        "reviews/2026-12-12-mix.lean"
+      ]
+    },
+    {
+      "id": "Q195",
+      "title": "Can a single active or returning input settle the mixed-depth problem?",
+      "status": "resolved",
+      "path": "research/questions/Q195.md",
+      "owner": "",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "depends_on": [
+        "C217"
+      ],
+      "evidence": [
+        "research/claims/C217.md",
+        "reviews/2026-12-12-mix.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-mix.md",
+        "reviews/2026-12-12-mix.lean"
+      ]
+    },
+    {
+      "id": "Q196",
+      "title": "Can a binary type constructor handle identity as a single-call exception?",
+      "status": "resolved",
+      "path": "research/questions/Q196.md",
+      "owner": "",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "depends_on": [
+        "C218"
+      ],
+      "evidence": [
+        "research/claims/C218.md",
+        "reviews/2026-12-12-mix.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-mix.md",
+        "reviews/2026-12-12-mix.lean"
+      ]
+    },
+    {
+      "id": "Q197",
+      "title": "Can the shared declaration also take itself as input in the same list?",
+      "status": "open",
+      "path": "research/questions/Q197.md",
+      "owner": "",
+      "next_step": "In Q197 add d d to the same client, keeping both occurrences of d at a single declaration.",
+      "depends_on": [
+        "C219"
+      ],
+      "evidence": [
+        "research/claims/C219.md",
+        "reviews/2026-12-12-mix.lean"
+      ],
+      "reviews": []
     }
   ]
 }
