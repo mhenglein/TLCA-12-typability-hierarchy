@@ -154,7 +154,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Check if a critical term can reach full normal form in two steps in Q178.",
+      "next_step": "Find one declaration serving every use in some typing of the contractum of a critical root, or rule out every such typing.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -177,13 +177,17 @@
         "research/claims/C159.md",
         "research/claims/C198.md",
         "research/claims/C200.md",
-        "research/claims/C202.md"
+        "research/claims/C202.md",
+        "research/claims/C203.md",
+        "research/claims/C204.md"
       ],
       "reviews": [
         "reviews/2026-12-12-live-inputs.md",
         "reviews/2026-12-12-live-inputs-steps.lean",
         "reviews/2026-12-12-singleton-development.md",
-        "reviews/2026-12-12-singleton-development.lean"
+        "reviews/2026-12-12-singleton-development.lean",
+        "reviews/2026-12-12-two-steps.md",
+        "reviews/2026-12-12-two-steps.lean"
       ]
     },
     {
@@ -7627,7 +7631,7 @@
       "status": "established",
       "path": "research/claims/C202.md",
       "owner": "",
-      "next_step": "Check if a critical term can reach full normal form in two steps in Q178.",
+      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
       "depends_on": [
         "C143",
         "C145",
@@ -7647,7 +7651,7 @@
       "status": "resolved",
       "path": "research/questions/Q177.md",
       "owner": "",
-      "next_step": "Check if a critical term can reach full normal form in two steps in Q178.",
+      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
       "depends_on": [
         "C202"
       ],
@@ -7665,14 +7669,78 @@
       "status": "open",
       "path": "research/questions/Q178.md",
       "owner": "",
-      "next_step": "Separate a newly exposed redex from an erasure that hides another redex.",
+      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
       "depends_on": [
         "C145",
         "C200",
-        "C202"
+        "C202",
+        "C203",
+        "C204"
       ],
       "evidence": [
-        "research/claims/C202.md"
+        "research/claims/C202.md",
+        "research/claims/C203.md",
+        "research/claims/C204.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-two-steps.md",
+        "reviews/2026-12-12-two-steps.lean"
+      ]
+    },
+    {
+      "id": "C203",
+      "title": "A failure has a critical root application with no trailing arguments",
+      "status": "established",
+      "path": "research/claims/C203.md",
+      "owner": "",
+      "next_step": "Find one declaration serving every use in some typing of the contractum of a critical root, or rule out every such typing.",
+      "depends_on": [
+        "C139",
+        "C143",
+        "C144"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CriticalSpine.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-two-steps.md",
+        "reviews/2026-12-12-two-steps.lean"
+      ]
+    },
+    {
+      "id": "C204",
+      "title": "A critical term can reach the identity in two steps exactly if collapse fails",
+      "status": "established",
+      "path": "research/claims/C204.md",
+      "owner": "",
+      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
+      "depends_on": [
+        "C202",
+        "C203"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CriticalTwoSteps.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-two-steps.md",
+        "reviews/2026-12-12-two-steps.lean"
+      ]
+    },
+    {
+      "id": "Q179",
+      "title": "Can a critical term normalize in two steps when both use their arguments?",
+      "status": "open",
+      "path": "research/questions/Q179.md",
+      "owner": "",
+      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
+      "depends_on": [
+        "C143",
+        "C147",
+        "C204"
+      ],
+      "evidence": [
+        "research/claims/C204.md",
+        "reviews/2026-12-12-two-steps.lean"
       ],
       "reviews": []
     }

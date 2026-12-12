@@ -1,10 +1,16 @@
 # Current research state
 
-**TLCA #12 remains open.** Any failure has a call `((λx.b) u) v₁ … vₖ` in which every proper part and every reduct already has an F₁ typing. One operand u must have two closed F₁ types which no single declaration of u can supply together. To give the original call an F₁ typing, it suffices to find **one** typing of the reduct in which all copies can share a declaration. An incompatible pair in one typing can disappear in another typing of the same term. [Critical heads](research/claims/C143.md) · [Exact criterion and two-type conflict](research/claims/C144.md) · [Two typings of one program](research/claims/C146.md)
+**TLCA #12 remains open.** If any counterexample exists, one reaches the identity function I in exactly two β-steps. It can even have the Fω type ∀X.X → X. One step is impossible for a critical counterexample, where all proper parts and all immediate reductions already have F₁ typings. [One-step theorem](research/claims/C202.md) · [Two-step equivalence](research/claims/C204.md)
+
+```text
+(λx.(λ_.I) b) u   →   (λ_.I) (b[u/x])   →   I
+```
+
+The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. The open question is whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md) · [Next test without erasure](research/questions/Q179.md)
 
 The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
 
-**One β-step to normal form gives an exact test.** If (λx.b) v occurs anywhere in a program and contracting it makes the whole program normal, the original program has an F₁ typing exactly when v does. This includes an unused v that refers to a surrounding parameter. Every immediate reduct of a critical term must therefore still contain a redex. [Proof](research/claims/C202.md) · [Two-step question](research/questions/Q178.md)
+**One β-step to normal form gives an exact test.** If (λx.b) v occurs anywhere in a program and contracting it makes the whole program normal, the original program has an F₁ typing exactly when v does. This includes an unused v that refers to a surrounding parameter. Every immediate reduct of a critical term must therefore still contain a redex. [Proof](research/claims/C202.md)
 
 **Which β-steps could matter?** A critical term cannot contain a redex with a variable argument. At an innermost redex (λx.b) v, either b duplicates a lambda or v calls a variable bound by a surrounding lambda. For example, under λy, the operand λz.y z calls y while λz.z y just passes y. Both remaining cases can still have F₁ typings. [Proof and exact scope](research/claims/C200.md) · [Lean examples](reviews/2026-12-12-live-inputs-steps.lean)
 
@@ -111,7 +117,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#178 · Two steps](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/178) | Can a critical term reach full normal form in two steps? [Cases](research/questions/Q178.md) |
+| [#179 · Two steps without erasure](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/179) | Can a critical term reach full normal form in two steps when both use their arguments? [Cases](research/questions/Q179.md) |
 | [#166 · Closed lambda](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/166) | Can a closed argument force two first-order binders even when all types can change? [Test](research/questions/Q166.md) |
 | [#162 · One bare use of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | Can the bare use require a short, incompatible list in every retyping? [Limits](research/questions/Q162.md) |
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |

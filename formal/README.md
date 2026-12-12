@@ -10,6 +10,8 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 | Can a conversion go outside the fragment? | `Conv d k a b` stays in context `d` at kind `k`. `conv_wellKinded` proves both endpoints have that kind. `no_unchecked_high_order_beta` excludes an ill-kinded intermediate expression. | [Conversion and negative test](FrontierResearch/Problem5/F1.lean) |
 | Does the syntax enforce the numerical bound? | `firstKind_iff_order_le_one`, `kind_instantiate` and `typing_is_proper` | [Order, substitution and boundary tests](FrontierResearch/Problem5/F1/Boundary.lean) |
 | Do these rules preserve Fω typability? | `hasKind_embed`, `conv_embed`, `hasType_embed` and `typable_embed` | [Inclusion into Fω](FrontierResearch/Problem5/F1/Embedding.lean) |
+| Can every failure be reduced to a critical root application? | `CriticalSpine.root` and `CriticalSpine.collapse_iff` | [Move trailing applications and descend](FrontierResearch/Lowering/CriticalSpine.lean) |
+| Can a critical term return I in two steps? | `CriticalTwoSteps.critical_iff`, `fixed_witness`, `two_iff` and `collapse_iff` | [Exactly when collapse fails](FrontierResearch/Lowering/CriticalTwoSteps.lean) |
 
 ## Binary functions at one application
 

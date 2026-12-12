@@ -155,6 +155,8 @@ import FrontierResearch.Lowering.ProbeLiveTwice
 import FrontierResearch.Lowering.ProbeLiveWidths
 import FrontierResearch.Lowering.ProbeSingle
 import FrontierResearch.Lowering.ProbeSingleDevelop
+import FrontierResearch.Lowering.CriticalSpine
+import FrontierResearch.Lowering.CriticalTwoSteps
 import FrontierResearch.Lowering.ProbeSingleLocal
 import FrontierResearch.Lowering.ProbeSingleLoss
 import FrontierResearch.Lowering.ProbeSingleRedex

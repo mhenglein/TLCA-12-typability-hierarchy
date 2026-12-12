@@ -826,7 +826,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C202: After a single contraction to normal form, only the operand needs a typing](../research/claims/C202.md) (established)
   - Owner: unassigned
-  - Next: Check if a critical term can reach full normal form in two steps in Q178.
+  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
+
+- [C203: A failure has a critical root application with no trailing arguments](../research/claims/C203.md) (established)
+  - Owner: unassigned
+  - Next: Find one declaration serving every use in some typing of the contractum of a critical root, or rule out every such typing.
+
+- [C204: A critical term can reach the identity in two steps exactly if collapse fails](../research/claims/C204.md) (established)
+  - Owner: unassigned
+  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
 
 ## Experiments
 
@@ -858,7 +866,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Check if a critical term can reach full normal form in two steps in Q178.
+  - Next: Find one declaration serving every use in some typing of the contractum of a critical root, or rule out every such typing.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -1538,8 +1546,12 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q177: Does a normal one-step reduct reduce F₁ typability to the operand alone at any depth?](../research/questions/Q177.md) (resolved)
   - Owner: unassigned
-  - Next: Check if a critical term can reach full normal form in two steps in Q178.
+  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
 
 - [Q178: Can a critical TLCA term reach full normal form in exactly two β-steps?](../research/questions/Q178.md) (open)
   - Owner: unassigned
-  - Next: Separate a newly exposed redex from an erasure that hides another redex.
+  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
+
+- [Q179: Can a critical term normalize in two steps when both use their arguments?](../research/questions/Q179.md) (open)
+  - Owner: unassigned
+  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
