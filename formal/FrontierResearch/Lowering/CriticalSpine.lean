@@ -187,7 +187,7 @@ private theorem mapSteps (path : Steps m n) (r : Nat → Nat) :
     simpa only [VariableSpine.subst_vars] using
       TermCandidates.subst_step step (fun i => .var (r i))
 
-private theorem allCopies (b : Term) {s t : Nat → Term} (h : ∀ i, Steps (s i) (t i)) :
+theorem allCopies (b : Term) {s t : Nat → Term} (h : ∀ i, Steps (s i) (t i)) :
     Steps (subst s b) (subst t b) := by
   induction b generalizing s t with
   | var => exact h _
@@ -199,7 +199,7 @@ private theorem allCopies (b : Term) {s t : Nat → Term} (h : ∀ i, Steps (s i
     | zero => exact .refl _
     | succ j => exact mapSteps (h j) Nat.succ
 
-private theorem after (h : F1.Typable m) (path : Steps m n) : F1.Typable n := by
+theorem after (h : F1.Typable m) (path : Steps m n) : F1.Typable n := by
   obtain ⟨d,g,t,first,wf,ht⟩ := h
   exact ⟨d,g,t,first,wf,typing_steps ht wf path⟩
 

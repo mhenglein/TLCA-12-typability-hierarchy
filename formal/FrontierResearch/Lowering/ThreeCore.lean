@@ -279,6 +279,16 @@ theorem exact_iff : ThreeUniform.Exact 3 ↔
     intro d g wf width good
     exact back wf width (after hit.step wf (Nat.le_trans (scope hit.step) width) good)
 
+theorem hard (p : Path 3 m w) (nf : redexes w = 0) (fail : ¬ F1.Typable m)
+    (after : ∀ {n}, Step m n → F1.Typable n) : Hard m := by
+  have dup : Copies m := by
+    apply copies_of_loss (fun hit => SweepSafe.positive p nf hit)
+    intro b a n hit back
+    exact fail (ProbeSingleStep.Scoped.typable back (after hit.step))
+  apply hard_of_loss dup
+  intro b a k n hit back
+  exact fail (arbitrary_back back (after hit.hit.step))
+
 /-- Q186 uses no prescribed type. In this case even a normal
 application operand must use a variable bound outside the redex. -/
 theorem typable_iff : (∀ m, SelfSteps.Three m → F1.Typable m) ↔
@@ -293,14 +303,6 @@ theorem typable_iff : (∀ m, SelfSteps.Three m → F1.Typable m) ↔
     obtain ⟨u,v,last,bad⟩ := descend (P := AnyType) (fun h n => existential h n)
       (Sweep.trace 3 m) nf fail
     have ⟨p,nv,_,sub,after⟩ := last
-    have dup : Copies u := by
-      apply copies_of_loss (fun hit => SweepSafe.positive p nv hit)
-      intro b a n hit back
-      exact bad (ProbeSingleStep.Scoped.typable back (after hit.step))
-    apply bad
-    refine check last ?_ (head p nv sub bad)
-    apply hard_of_loss dup
-    intro b a k n hit back
-    exact bad (arbitrary_back back (after hit.hit.step))
+    exact bad (check last (hard p nv bad after) (head p nv sub bad))
 
 end FrontierResearch.Lowering.ThreeCore
