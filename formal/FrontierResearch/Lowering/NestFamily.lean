@@ -141,6 +141,25 @@ private theorem mixed_rule (act : Active u) (seed : split ∨ Chain q) :
   rw [force ⟨ne,other,called⟩ param] at val
   exact next bottom kb (.inst val (.app (.var rfl) kb))
 
+/-- For a passive parameter, F can be the identity at every repeated
+call. In this case there is no condition on the tail t. -/
+theorem mixed_family (ret : Returns v) (act : Active u) (nf : redexes c = 0)
+    (width : freeWidth c ≤ n+2) (one : Limits v 1 c) (args : Limits u 1 c)
+    (pass : calls 0 c = false) :
+    ∃ t, F1.HasType [] (context n) (.lam (.lam c)) (.all unary (.all unary
+      (.arr mixed (.all .star (.arr (.app (.var 2) (.var 0)) t))))) ∧
+        (Once 1 c → ∃ r, F1.HasKind [.star,unary,unary] r .star ∧ t = .app (.var 2) r) ∧
+        (Plain 1 c → c ≠ .var 0 → t = bottom) := by
+  have k : F1.HasKind [unary,unary] mixed .star :=
+    .all (.arr (.app (.var rfl) (.var rfl)) (.app (.var rfl) (.app (.var rfl) (.var rfl))))
+  have rule : Rule [.star,unary,unary] (mixed.rename Nat.succ) (.app (.var 2) (.var 0)) Chain u False :=
+    mixed_rule act (.inr ⟨.var 0,.var rfl,rfl⟩)
+  obtain ⟨t,h,next,force⟩ := start rule k (.app (.var rfl) (.var rfl))
+    ret nf width one args pass False.elim
+  refine ⟨t,.gen (.gen ?_),next,force⟩
+  rw [ctx,ctx]
+  exact h
+
 theorem mixed_result (ret : Returns v) (act : Active u) (nf : redexes c = 0)
     (hit : Active (.lam (.lam c))) (width : freeWidth c ≤ n+2)
     (one : Limits v 1 c) (args : Limits u 1 c) (pass : calls 0 c = false)
@@ -157,18 +176,12 @@ theorem mixed_result (ret : Returns v) (act : Active u) (nf : redexes c = 0)
     refine ⟨_,.gen (.gen ?_),.inr (.inr (.inl ⟨t,rfl⟩))⟩
     rw [ctx,ctx]
     exact h
-  · have seed : Chain (.app (.var 2) (.var 0)) := ⟨.var 0,.var rfl,rfl⟩
-    have rule : Rule [.star,unary,unary] (mixed.rename Nat.succ) (.app (.var 2) (.var 0)) Chain u False :=
-      mixed_rule act (.inr seed)
-    obtain ⟨t,h,next,force⟩ := start rule k (.app (.var rfl) (.var rfl))
-      ret nf width one args pass False.elim
-    refine ⟨_,.gen (.gen ?_),.inr (.inr (.inr ⟨t,rfl,?_⟩))⟩
-    · rw [ctx,ctx]
-      exact h
-    · by_cases call : Once 1 c
-      · obtain ⟨r,_,e⟩ := next call
-        exact .inr ⟨_,e⟩
-      · exact .inl (force ⟨fun a e => lambda ⟨a,e⟩,by rintro rfl; exact hit rfl,call⟩
-          (by rintro rfl; exact hit rfl))
+  · obtain ⟨t,h,next,force⟩ := mixed_family ret act nf width one args pass
+    refine ⟨_,h,.inr (.inr (.inr ⟨t,rfl,?_⟩))⟩
+    by_cases call : Once 1 c
+    · obtain ⟨r,_,e⟩ := next call
+      exact .inr ⟨_,e⟩
+    · exact .inl (force ⟨fun a e => lambda ⟨a,e⟩,by rintro rfl; exact hit rfl,call⟩
+        (by rintro rfl; exact hit rfl))
 
 end FrontierResearch.Lowering.NestFamily

@@ -18,7 +18,7 @@ private theorem pairs (seen : Seen b v) : ∃ a u, Pair b a u := by
   · exact ⟨_,_,left⟩
   · exact ⟨_,_,right⟩
 
-private theorem inner_returns (h : Pair (.lam c) v u) (ret : Returns v)
+theorem inner_returns (h : Pair (.lam c) v u) (ret : Returns v)
     (call : Once 1 c) : Returns u := by
   obtain ⟨d,rfl⟩ : ∃ d, v = .lam (.lam d) := by
     cases v with
@@ -42,7 +42,7 @@ private theorem inner_returns (h : Pair (.lam c) v u) (ret : Returns v)
       cases step
       trivial
 
-private theorem double (h : Pair (.lam (.lam d)) v u) : Returns u := by
+theorem double (h : Pair (.lam (.lam d)) v u) : Returns u := by
   cases h.inner with
   | lam step =>
     cases step

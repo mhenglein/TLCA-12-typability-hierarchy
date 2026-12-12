@@ -112,6 +112,17 @@ theorem flat_operator (active : Active v) (lim : Limits v 1 c)
   apply F1.HasType.lam kb
   exact cty
 
+theorem direct_operator (active : Active v) (lim : Limits v 0 b)
+    (once : BatchSpec.Once 0 b) (nf : redexes b = 0) (width : freeWidth b ≤ n+1) :
+    F1.HasType [] (context n) (.lam b) (.arr arrow bottom) := by
+  have env : FlatEnv (arrow :: context n) 0 b := by
+    rintro (_|j) lt
+    · exact .var rfl (.arr kb kb)
+    · exact .var (by simp [context,show j < n by omega]) kb
+  obtain ⟨_,_,res⟩ := flat_type active nf lim env
+  obtain ⟨a,rfl⟩ := once
+  exact .lam (.arr kb kb) (res (by simp) (by simp))
+
 private def PolyEnv (g : List Ty) (x y : Nat) (m : Term) : Prop :=
   ∀ j, j < freeWidth m →
     F1.HasType [.star] g (.var j)

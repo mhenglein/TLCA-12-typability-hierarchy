@@ -78,6 +78,10 @@ private theorem plain (act : Active (.lam b)) (e : Eligible b v)
       cases l
       exact neutral _ rfl
 
+theorem no_return (act : Active (.lam b)) (once : Once 0 b)
+    (pair : Pair b v u) (neutral : ∀ c, u ≠ .lam c) : ¬ Returns v :=
+  fun ret => (plain act ⟨u,pair,neutral⟩ ret).2.2 once
+
 private theorem choose (nf : redexes b = 0) (act : Active (.lam b)) : Handles b := by
   have width : freeWidth b ≤ freeWidth (.lam b)+1 := by simp only [freeWidth]; omega
   by_cases ret : ∃ v, Eligible b v ∧ Returns v
