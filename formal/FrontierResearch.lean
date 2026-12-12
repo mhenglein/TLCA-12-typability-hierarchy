@@ -194,6 +194,13 @@ import FrontierResearch.Lowering.SelfSteps
 import FrontierResearch.Lowering.SelfPath
 import FrontierResearch.Lowering.SelfEarly
 import FrontierResearch.Lowering.SelfTyping
+import FrontierResearch.Lowering.PairType
+import FrontierResearch.Lowering.PairResult
+import FrontierResearch.Lowering.PairFlexible
+import FrontierResearch.Lowering.PairExact
+import FrontierResearch.Lowering.PairOffers
+import FrontierResearch.Lowering.PairSelection
+import FrontierResearch.Lowering.PairList
 import FrontierResearch.Lowering.MixResults
 import FrontierResearch.Lowering.MixLambda
 import FrontierResearch.Lowering.MixPassive
