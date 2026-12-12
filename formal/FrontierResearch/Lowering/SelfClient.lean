@@ -156,12 +156,9 @@ private theorem deeper (sol : Handles b) : UniformNested b := by
     .app (.inst prev (.arr (F1.Boundary.typing_is_proper arg) kb)) arg
   exact ⟨typed,.app (.lam kp typed) src⟩
 
-private theorem choose (nf : redexes b = 0) (used : 0 < occurrences 0 b)
-    (self : Eligible b) : Handles b := by
-  by_cases hit : Active (.lam b)
-  case neg => exact passive nf used hit
+theorem choose_active (nf : redexes b = 0) (hit : Active (.lam b))
+    (self : Eligible b) : Solved b := by
   have ready : Ready b (.lam b) := ⟨nf,self⟩
-  apply active nf used hit
   by_cases both : ∃ v, Ready b v ∧ Returns v ∧ Active v
   · obtain ⟨v,sv,rv,av⟩ := both
     exact SelfFixed.solve nf hit rv av sv
@@ -169,6 +166,12 @@ private theorem choose (nf : redexes b = 0) (used : 0 < occurrences 0 b)
   · obtain ⟨v,sv,rv⟩ := ret
     exact SelfMixed.solve nf hit ready rv sv (fun z sz rz az => both ⟨z,sz,rz,az⟩)
   · exact SelfFlat.solve nf hit ready (fun z h r => ret ⟨z,h,r⟩)
+
+private theorem choose (nf : redexes b = 0) (used : 0 < occurrences 0 b)
+    (self : Eligible b) : Handles b := by
+  by_cases hit : Active (.lam b)
+  case neg => exact passive nf used hit
+  exact active nf used hit (choose_active nf hit self)
 
 /-- A single self-test suffices for typing at every positive depth. -/
 theorem all_depths (nf : redexes b = 0) (used : 0 < occurrences 0 b)

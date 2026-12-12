@@ -100,6 +100,18 @@ private theorem template (b : Term) (k : Nat) :
     | zero => exact h v
     | succ => rfl
 
+/-- The two-round path for the operand can differ from the path
+under the binder. Its normal result always passes the final test. -/
+theorem reconcile (first : Develop m t) (second : Develop t u) (nu : redexes u = 0)
+    (prep : ∃ a, Develop m a ∧ Ends b k a) : Finishes b u k := by
+  obtain ⟨a,one,V,w,two,last,nw⟩ := prep
+  obtain ⟨p,ap,tp⟩ := diamond one first
+  obtain ⟨q,vq,pq⟩ := diamond two ap
+  have qu := SelfSteps.finish (SelfSteps.finish second nu tp) nu pq
+  have next := SelfSteps.finish last nw (advance vq k)
+  have final := SelfSteps.finish next nw (advance qu k)
+  exact ⟨w,final,nw⟩
+
 /-- The exact test under an arbitrary three-round path. -/
 theorem iff_early (nf : redexes b = 0) (used : 0 < occurrences 0 b)
     (prep : ∃ a, Develop m a ∧ Ends b (k+1) a) :
@@ -119,12 +131,7 @@ theorem iff_early (nf : redexes b = 0) (used : 0 < occurrences 0 b)
         exact ⟨_,NestDepth.extend nf l nw (safe w)⟩
     obtain ⟨w,d,nw⟩ := all (k+1)
     exact ⟨t,w,first,d,nw⟩
-  obtain ⟨a,one,V,w,two,last,nw⟩ := prep
-  obtain ⟨p,ap,tp⟩ := diamond one first
-  obtain ⟨q,vq,pq⟩ := diamond two ap
-  have qu := SelfSteps.finish (SelfSteps.finish second nu tp) nu pq
-  have next := SelfSteps.finish last nw (advance vq (k+1))
-  have final := SelfSteps.finish next nw (advance qu (k+1))
+  obtain ⟨w,final,nw⟩ := reconcile first second nu prep
   obtain ⟨c,h⟩ := template b (k+1)
   rw [← h] at final
   exact ⟨t,w,first,by rw [← h]; exact NestDepth.replay_visible (vis act) second nu final,nw⟩
