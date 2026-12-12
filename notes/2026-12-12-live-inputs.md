@@ -1,0 +1,18 @@
+# One shared first-order binder
+
+12 December 2026 · master thread · A003 · Q166 and Q167 · base `33bc08acd2fc6a3c323a5d2aaec9d4170200121b`
+
+## Question and assumptions
+
+Can one closed declaration ∀F:k.L → R, allowing any first-order kind k including ★, supply both the identity type U and ∀X.X → U? Allow Fω lookups and conversion. More generally ask whether a lookup at ∀X.X → A with closed A forces every exposed arrow to end in A. For the application to #166 keep the unannotated body unchanged. Separate fixed requests from demands that survive retyping.
+
+## Proof outline
+
+1. Use the existing sound Fω constructor interpreter. At proper kind track dependence on a fresh variable by a proposition. A neutral head accumulates dependence from all its arguments. To observe a function, feed it a fresh neutral input.
+2. Prove that the substitution for F exposing X on the left is visible on every tuple of proper arguments. First-order kinding matters here. Show that the closed answer A has no such dependence.
+3. Normalize R before substitution. If its value shows no dependence, prove that replacing F by any expression gives the same normal body up to conversion. Handle type abstractions and higher-kinded local quantifiers. Check the two sides of the claim separately by using an order-two binder and two first-order binders.
+4. Use lookup inversion and explicit first-order derivations to test necessity and sufficiency. Then investigate whether the body needs the two lookups when declarations can change. A fixed-context contradiction alone does not answer #166.
+
+## Checks to run
+
+Build the new files and inspect their statements and axioms. Check inhabited examples and alternative typings through independent review. Run the repository checker, standalone clients and kernel replay on the actual revision. Keep the general question open unless the original raw subject works in one system and fails under all choices in the other, or the general implication is proved.

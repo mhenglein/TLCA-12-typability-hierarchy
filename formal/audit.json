@@ -14515,6 +14515,86 @@
       "name": "FrontierResearch.Lowering.ProbeTwoSlots.application",
       "module": "FrontierResearch.Lowering.ProbeTwoSlots",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.Side",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.pick",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.other",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.Unequal",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.AtSide",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.Fixed",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.force",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.supply",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.lower",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveFamily.exact_iff",
+      "module": "FrontierResearch.Lowering.ProbeLiveFamily",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveSupport.Ignores",
+      "module": "FrontierResearch.Lowering.ProbeLiveSupport",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveSupport.Ignores.conv",
+      "module": "FrontierResearch.Lowering.ProbeLiveSupport",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveSupport.closed",
+      "module": "FrontierResearch.Lowering.ProbeLiveSupport",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveSupport.constant_of_mismatch",
+      "module": "FrontierResearch.Lowering.ProbeLiveSupport",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveSupport.fixed",
+      "module": "FrontierResearch.Lowering.ProbeLiveSupport",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeLiveSupport.live",
+      "module": "FrontierResearch.Lowering.ProbeLiveSupport",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
