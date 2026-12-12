@@ -14,9 +14,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Recover the missing primary texts for the prior-proof audit and restricted lowering theorem.
 
-- [A003: Lower the finitely observed uses of one order-two constructor](../research/approaches/A003.md) (active)
-  - Owner: Research integrator
-  - Next: Test higher-order values passed intact among ordinary clients, and acyclic binder-specific demand in Q025.
+- [A003: Lower the finitely observed uses of one order-two constructor](../research/approaches/A003.md) (abandoned)
+  - Owner: unassigned
+  - Next: Historical finite-table search. Q004 is a separate method question. See C258 for the completed solution.
 
 ## Claims
 
@@ -310,7 +310,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C073: The single-redex identity-operand question is equivalent to collapse at every positive use count](../research/claims/C073.md) (established)
   - Owner: unassigned
-  - Next: Seek a different exactly-two-use critical family in Q116.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C074: The source-only free-head test lowers all admitted traces and preserves first-order results](../research/claims/C074.md) (established)
   - Owner: unassigned
@@ -586,15 +586,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C142: Two calls on a returned function lower together from source evidence](../research/claims/C142.md) (established)
   - Owner: unassigned
-  - Next: Test the shared declaration at duplicating critical heads in Q007.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C143: A failure of collapse has a duplicating head redex with all smaller pieces already typable](../research/claims/C143.md) (established)
   - Owner: unassigned
-  - Next: Construct a declaration for a critical duplicating head, or exhibit one that cannot have any F₁ typing.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C144: A critical head forces a pair of incompatible operand types](../research/claims/C144.md) (established)
   - Owner: unassigned
-  - Next: Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C145: A critical head contraction leaves another redex](../research/claims/C145.md) (established)
   - Owner: unassigned
@@ -622,35 +622,35 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C151: A free function can take every copy of an arbitrary operand](../research/claims/C151.md) (established)
   - Owner: unassigned
-  - Next: Analyze a duplicating critical call with at least one use outside the arguments of free functions.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C152: Two fixed input types can rule out every typing of the original call](../research/claims/C152.md) (established)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C153: One identity declaration supplies an asymmetric bare type and every actual call](../research/claims/C153.md) (established)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C154: Every single bare identity type can coexist with every actual call](../research/claims/C154.md) (established)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C155: Only bare identity requests need to agree in a critical head](../research/claims/C155.md) (established)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C156: One bare projection type can rule out a partially applied call](../research/claims/C156.md) (established)
   - Owner: unassigned
-  - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C157: Any one bare projection type can coexist with all fully applied calls](../research/claims/C157.md) (established)
   - Owner: unassigned
-  - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C158: Every critical head uses its operand twice outside direct arguments to free functions](../research/claims/C158.md) (established)
   - Owner: unassigned
-  - Next: Test two occurrences outside free argument positions in a source-typable critical head.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C159: A critical identity head needs two bare uses outside arguments to free functions](../research/claims/C159.md) (established)
   - Owner: unassigned
@@ -662,7 +662,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C161: Any typable operator accepts an independently typable free-headed operand](../research/claims/C161.md) (established)
   - Owner: unassigned
-  - Next: Apply the final-operand exclusion before testing a proposed critical application.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C162: Some computed operands can be supplied to every typable operator](../research/claims/C162.md) (established)
   - Owner: unassigned
@@ -726,55 +726,55 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C177: One F₁ declaration serves every request with three consecutive arrows down the left side](../research/claims/C177.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C178: Every declaration of N fixes both inner lists of kinds](../research/claims/C178.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C179: N realizes every matching first-order request, including dependent ones](../research/claims/C179.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C180: One binary selector combines two matching requests under different outer prefixes](../research/claims/C180.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C181: Finite sharing on N has an exact first-order criterion](../research/claims/C181.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C182: A failed family on N has a conflicting pair of actual entries](../research/claims/C182.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C183: A covered client of N lowers directly at its original result, even when the declaration is open](../research/claims/C183.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C184: A lambda input of N admits extensions on both sides of its live prefix](../research/claims/C184.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C185: One declaration serves any finite family of applications of N to lambdas](../research/claims/C185.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C186: Nested calls on lambda arguments cannot give a critical counterexample with N](../research/claims/C186.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C187: Mixed clients need agreement only at uses that cannot be retyped by the chosen rule](../research/claims/C187.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C188: A bare use alongside self-application has an exact test at a local receiver](../research/claims/C188.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C189: Any two first-order binders can accommodate every literal lambda input to N](../research/claims/C189.md) (established)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [C190: Two first-order binders are necessary in a fixed context where one order-two binder suffices](../research/claims/C190.md) (established)
   - Owner: unassigned
@@ -830,11 +830,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C203: A failure has a critical root application with no trailing arguments](../research/claims/C203.md) (established)
   - Owner: unassigned
-  - Next: Find one declaration serving every use in some typing of the contractum of a critical root, or rule out every such typing.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C204: A critical term can reach the identity in two steps exactly if collapse fails](../research/claims/C204.md) (established)
   - Owner: unassigned
-  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C205: One computed declaration serves a whole round of calls created by substitution](../research/claims/C205.md) (established)
   - Owner: unassigned
@@ -846,7 +846,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C207: Unrestricted erasure defeats both unconditional typing tests](../research/claims/C207.md) (established)
   - Owner: unassigned
-  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [C208: Two non-erasing parallel developments to normal form give an F₁ typing](../research/claims/C208.md) (established)
   - Owner: unassigned
@@ -1056,6 +1056,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use toSaturated when the statement must retain types up to constructor conversion.
 
+- [C260: Typability survives for Peng’s M₁ but equal endpoints do not](../research/claims/C260.md) (established)
+  - Owner: unassigned
+  - Next: Keep equal-endpoint requirements separate from plain typability.
+
+- [C261: Compatible requests follow by retyping the original application first](../research/claims/C261.md) (established)
+  - Owner: unassigned
+  - Next: Distinguish one suitable marked typing from every prescribed typing.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1082,7 +1090,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q006: Which step of the published collapse argument fails?](../research/questions/Q006.md) (open)
   - Owner: unassigned
-  - Next: Read the cited argument and obtain direct evidence for the disputed step.
+  - Next: Compare Peng’s Appendix A with Proposition 43 and Corollary 44 in the 1997 original.
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (resolved)
   - Owner: unassigned
@@ -1510,7 +1518,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q113: Can two calls on a function returned by f x share the same lowered suppliers?](../research/questions/Q113.md) (resolved)
   - Owner: unassigned
-  - Next: Use the shared-supplier proof inside the unrestricted specialization and critical-head questions Q004 and Q007.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [Q114: Can erased code be split into independent typing obligations?](../research/questions/Q114.md) (resolved)
   - Owner: unassigned
@@ -1518,15 +1526,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q115: Must a counterexample have a duplicating head redex with all proper pieces typable?](../research/questions/Q115.md) (resolved)
   - Owner: unassigned
-  - Next: Construct a declaration for a critical duplicating head, or exhibit one that cannot have any F₁ typing.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
-- [Q116: Can a critical counterexample always use its head parameter exactly twice?](../research/questions/Q116.md) (open)
+- [Q116: Can a critical counterexample always use its head parameter exactly twice?](../research/questions/Q116.md) (superseded)
   - Owner: unassigned
-  - Next: Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.
+  - Next: C258 excludes the premise. No factorization result is claimed.
 
 - [Q117: Must a critical head expose two operand types with no common declaration?](../research/questions/Q117.md) (resolved)
   - Owner: unassigned
-  - Next: Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [Q118: Can a critical head contract directly to a β-normal term?](../research/questions/Q118.md) (resolved)
   - Owner: unassigned
@@ -1540,9 +1548,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Choose a compatible marked typing from the source in a body with a mix of fully applied and bare uses.
 
-- [Q121: Can a critical head on I or K always choose compatible source requests?](../research/questions/Q121.md) (open)
+- [Q121: Can a critical head on I or K always choose compatible source requests?](../research/questions/Q121.md) (resolved)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: Use C261 for a compatible choice. Do not fix the reduct typing in advance.
 
 - [Q122: Can all fully applied uses of I or K share its usual polymorphic declaration?](../research/questions/Q122.md) (resolved)
   - Owner: unassigned
@@ -1558,39 +1566,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q125: Can free functions take all copies of an arbitrary argument?](../research/questions/Q125.md) (resolved)
   - Owner: unassigned
-  - Next: Analyze a duplicating critical call with at least one use outside the arguments of free functions.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [Q126: Can fixed input types force incompatible uses in every typing?](../research/questions/Q126.md) (resolved)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q127: Can a bare asymmetric identity type coexist with every actual call?](../research/questions/Q127.md) (resolved)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q128: Can each single bare identity type coexist with all actual calls?](../research/questions/Q128.md) (resolved)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q129: Can a critical identity head have at most one unapplied use of its parameter?](../research/questions/Q129.md) (resolved)
   - Owner: unassigned
-  - Next: Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q130: Can each bare type of the first projection coexist with every one-argument call?](../research/questions/Q130.md) (resolved)
   - Owner: unassigned
-  - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [Q131: Can one projection declaration serve a bare type and all fully applied calls?](../research/questions/Q131.md) (resolved)
   - Owner: unassigned
-  - Next: Extract only the unsaturated uses in a whole critical projection head (Q133).
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
-- [Q132: Can two bare identity requests always be made compatible by retyping the reduct?](../research/questions/Q132.md) (open)
+- [Q132: Can two bare identity requests always be made compatible by retyping the reduct?](../research/questions/Q132.md) (resolved)
   - Owner: unassigned
-  - Next: Test two bare receiving contexts which survive opening and cannot be retyped together.
+  - Next: Use C261 for a compatible choice. Do not fix the reduct typing in advance.
 
 - [Q133: Which uses still need to agree in a critical head supplied by K?](../research/questions/Q133.md) (resolved)
   - Owner: unassigned
-  - Next: Test simultaneous bare and one-argument requests across different typings in Q121.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q134: Does a forced two-bare conflict imply incompatible constraint paths on the raw term?](../research/questions/Q134.md) (open)
   - Owner: unassigned
@@ -1602,7 +1610,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q136: Does every critical head use its operand twice outside direct arguments to free functions?](../research/questions/Q136.md) (resolved)
   - Owner: unassigned
-  - Next: Test two occurrences outside free argument positions in a source-typable critical head.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [Q137: Can we open leading binders before testing a shared operand?](../research/questions/Q137.md) (resolved)
   - Owner: unassigned
@@ -1666,55 +1674,55 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q152: Can the two-round example share any pair of F₁ types that already agree in Fω?](../research/questions/Q152.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q153: Can one F₁ declaration of N serve all requests ((A→B)→C)→D?](../research/questions/Q153.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q154: Do the two inner domain prefixes of N always have identical kinds?](../research/questions/Q154.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q155: Can N realize every pair of matching inner prefixes with dependent payloads?](../research/questions/Q155.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q156: Can any two closed matching requests be combined using one first-order selector?](../research/questions/Q156.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q157: If N cannot serve a finite family, must two actual entries already disagree in Fω?](../research/questions/Q157.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q158: Can the original call with N lower directly from a covered Fω client, even with an open declaration?](../research/questions/Q158.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q159: Can a literal lambda supplied to N accept any extension of its inner kind list?](../research/questions/Q159.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q160: Can one declaration replay a finite family of calls N V with literal lambda arguments?](../research/questions/Q160.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q161: Can nested uses of the shared variable all be restored when each takes a literal lambda?](../research/questions/Q161.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
-- [Q162: Can a single bare use of N and one call on a lambda force incompatible prefixes?](../research/questions/Q162.md) (open)
+- [Q162: Can a single bare use of N and one call on a lambda force incompatible prefixes?](../research/questions/Q162.md) (resolved)
   - Owner: unassigned
-  - Next: Test whether the bare use can require an empty list in every retyping when the other arguments pass C195.
+  - Next: Use C261 for a compatible choice. Do not fix the reduct typing in advance.
 
 - [Q163: Exactly which inner prefixes allow N to take the self-application lambda?](../research/questions/Q163.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q164: Can two inner binders absorb every lambda input to N, regardless of its original prefix?](../research/questions/Q164.md) (resolved)
   - Owner: unassigned
-  - Next: Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.
+  - Next: C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.
 
 - [Q165: Does a fixed receiver of the universal arrow force two first-order binders?](../research/questions/Q165.md) (resolved)
   - Owner: unassigned
@@ -1774,7 +1782,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q179: Can a critical term normalize in two steps when both use their arguments?](../research/questions/Q179.md) (resolved)
   - Owner: unassigned
-  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [Q180: Does one declaration suffice for a whole round of calls created by a normal operand?](../research/questions/Q180.md) (resolved)
   - Owner: unassigned
@@ -1786,7 +1794,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q182: Can the parallel round erase an argument that still contains a redex?](../research/questions/Q182.md) (resolved)
   - Owner: unassigned
-  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+  - Next: No critical separator exists by C258. See C261 for explicit agreement results.
 
 - [Q183: Can one test with the identity compute the shared declaration before any calls?](../research/questions/Q183.md) (resolved)
   - Owner: unassigned
@@ -1998,7 +2006,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q235: Can the two uses be in one scope with the last argument fixed to r I?](../research/questions/Q235.md) (open)
   - Owner: unassigned
-  - Next: In Q235 test whether r I can replace the second use under a lambda by changing the type of p.
+  - Next: Test the independent reduction and exact canonical W → W property. See research/closeout.md for plain typability.
 
 - [Q236: Does the System F fresh-atom test from Lemma 17 still work in F₁?](../research/questions/Q236.md) (resolved)
   - Owner: unassigned
@@ -2039,3 +2047,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q245: Does the new external target imply our exact F₁ typing judgment?](../research/questions/Q245.md) (resolved)
   - Owner: unassigned
   - Next: Check ambient contexts separately whenever reusing lowerRanked.
+
+- [Q246: Does Peng’s first endomorphism separation hold on our raw judgments?](../research/questions/Q246.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the index-one separation for claims about preserving equal endpoints.
+
+- [Q247: Can a fresh reader trace the answer, examples and boundary to a small replay?](../research/questions/Q247.md) (resolved)
+  - Owner: unassigned
+  - Next: Verify the exact tagged checkout and compare the hosted receipts.

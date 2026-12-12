@@ -24,8 +24,7 @@ https://tlca.di.unito.it/opltlca/opltlcasu19.html
 
 The same page says that Malecki's 1997 proof was incorrect. This is a
 historical status statement from the TLCA editorial page. It does not identify
-the failed lemma. The full Malecki chapter and a post-publication correction
-remain explicit research obligations.
+the failed lemma. Peng’s [Appendix A](https://hexagonmath.org/pdf/2612.01358v1#page=23) identifies the disputed claims. Comparing them directly with the full 1997 chapter remains an open historical task.
 
 ## Convention crosswalk
 
@@ -168,10 +167,7 @@ to prove collapse of the higher-order typability hierarchy at the second
 level. Secondary metadata sometimes renders this as Fomega-one, which must not
 be conflated with the TLCA page's F1 notation.
 
-No source inspected here gives the failed step. The repository should not
-repeat a claim that Malecki's elementary-calculus argument is sound or unsound
-until the chapter is read and checked against the exact Curry rules. The TLCA
-page's warning is the only direct correction located in this pass.
+[Peng, Appendix A, pp. 23–24](https://hexagonmath.org/pdf/2612.01358v1#page=23) identifies Proposition 43 and Corollary 44 in the chapter. Equation (24) has a solution with higher kinds. Keeping its syntax and reducing the allowed kinds loses all solutions. Peng’s collapse proof can change the types and the positions of rules. This diagnosis comes from Peng. The remaining [historical audit](../research/questions/Q006.md) is a comparison against the original 1997 text.
 
 ## Related inference and hierarchy work
 
@@ -213,13 +209,11 @@ abstract remain the authoritative evidence used here.
 
 The [TLCA page](https://tlca.di.unito.it/opltlca/opltlcasu19.html) dates to the 2014 snapshot. It flags the incorrect 1997 argument. Our first search on 8 December 2026 found no later solution. The new [PENG26 proof](peng26.md) answers the Curry-style question by a different method. We checked its [exact conclusion](../bridge/TLCA12.lean) independently.
 
-## Open obligations
+## Scope of the historical search
 
 1. Obtain and inspect complete URZ97 and MAL97 texts or author-authorized
    copies, then locate exact theorem and counterexample pages.
-2. Compare Girard's decorated F1 presentation with the F1
-   presentation used by the formalization, then formalize abstraction-connective
-   substitution and the raw-term erasure lemma. [Presentation comparison](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/9)
+2. [C259](../research/claims/C259.md) now relates the saturated and curried presentations for pure Curry terms. The operational behavior of decorated proofs is outside that comparison.
 3. Use the [checked numeral family](../research/claims/C001.md) as a control for proposed order-two obstructions. It fits F₁ at every constructor substitution and conversion, including the zero cases.
 4. Inspect the OpenAlex forward-citation sets for URZ97, MAL97, and GHR93
    beyond their titles, and check Crossref, Semantic Scholar, DBLP, and Google
@@ -281,7 +275,7 @@ For the closed Leibniz operand in C110, [BAKEL97] Theorem 2.21 states terminatio
 
 [PISTONE15], Definition 6.2.1, defines how a raw term forces constraints on the variable at a given address in a type scheme. Two constraints conflict if they require that address in the same scheme to have an owner in two disjoint sets. Theorem 6.2.1 states that a term forcing such a pair is not normalizable. Lemma 6.2.1 on printed p. 159 traces the earlier address argument to Małecki's 1990 work. [Definition, printed pp. 160–161](https://perso.ens-lyon.fr/paolo.pistone/thesis.pdf#page=160) · [Theorem, printed p. 162](https://perso.ens-lyon.fr/paolo.pistone/thesis.pdf#page=162)
 
-This suggests a test for Q132. The repo proves that Fω-typable terms are strongly normalizing. If an unavoidable conflict between two bare identity requests forced a pair of constraints in Pistone's sense, the term could not be Fω-typable. The missing implication must connect *all* possible first-order typings to actual constraint paths on the syntax. Two incompatible requests in a single derivation already occur in a term the repo types in F₁. [Normalization](../research/claims/C139.md) · [Fixed-domain example](../research/claims/C152.md) · [Open comparison](../research/questions/Q134.md)
+This suggested a test for Q132, now settled in [C261](../research/claims/C261.md). The repo proves that Fω-typable terms are strongly normalizing. If an unavoidable conflict between two bare identity requests forced a pair of constraints in Pistone's sense, the term could not be Fω-typable. The missing implication must connect *all* possible first-order typings to actual constraint paths on the syntax. Two incompatible requests in a single derivation already occur in a term the repo types in F₁. [Normalization](../research/claims/C139.md) · [Fixed-domain example](../research/claims/C152.md) · [Open comparison](../research/questions/Q134.md)
 
 ## Moving a leading lambda across an application
 

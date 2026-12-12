@@ -1,0 +1,44 @@
+name: Companion paper
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "paper/**"
+      - "output/pdf/**"
+      - "bridge/TLCA12*.lean"
+      - "bridge/TLCA12/**"
+      - ".github/workflows/paper.yml"
+  pull_request:
+    paths:
+      - "paper/**"
+      - "output/pdf/**"
+      - "bridge/TLCA12*.lean"
+      - "bridge/TLCA12/**"
+      - ".github/workflows/paper.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Rebuild the four pages and check theorem links
+        run: |
+          python3 -m pip install -r paper/requirements.txt
+          python3 paper/build.py --check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tlca12-companion
+          path: output/pdf/why-higher-order-types-can-disappear.pdf
+          if-no-files-found: error
+          retention-days: 30

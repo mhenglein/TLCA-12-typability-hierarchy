@@ -1,24 +1,26 @@
 # Check TLCA #12
 
-[The theorem](TLCA12.lean) uses the original [Fω](../formal/FrontierResearch/Problem5/Omega.lean) and [F₁](../formal/FrontierResearch/Problem5/F1.lean) predicates. It imports Xuyang Peng’s [Lean proof of Theorem 1.1](https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse.lean) at a [fixed commit](lakefile.toml). Lake downloads the dependency into its ignored package directory. No copy of the external sources is distributed here.
-
-## Run
-
-Use Python 3.11 or later, Git and Lean 4.36.0. With Elan, the nested [toolchain file](lean-toolchain) selects the version. With a standalone installation, put its `bin` on PATH. From the repository root run
+Start in the repository root with Git, Python 3.11 or later and Lean 4.36.0. Elan reads the [toolchain file](lean-toolchain) when the checker enters this package. For a standalone Lean installation, put its `bin` directory first on `PATH`. The first run fetches [Peng’s Lean development](https://github.com/Galuisss/fomega-typability-lean/tree/2225cccf2680b0c17fd527a4fefc0938a7318b00) with Lake. We do not distribute the dependency.
 
 ```sh
-python3 bridge/check.py
+python3 bridge/check.py --theorem
 ```
 
-The first build needs network access to GitHub. [The script](check.py) builds with warnings treated as errors, checks the dependency revision and clean source, lists axiom dependencies and exports the named results with their dependencies. Lean’s `leanchecker` and Nanoda check the same export. [Nanoda](nanoda.json) rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`. Look for the final kernel acceptance and zero errors from Nanoda.
+This exports just [TLCA12.collapse](TLCA12.lean) and its dependencies. The complete incoming term, including unused context slots, is allowed. [Peng’s Theorem 1.1](https://hexagonmath.org/pdf/2612.01358v1#page=1) supplies the mathematical implication. [Our comparison](../research/claims/C258.md) proves it for the original [Fω](../formal/FrontierResearch/Problem5/Omega.lean) and [F₁](../formal/FrontierResearch/Problem5/F1.lean) definitions.
 
-To also check the consequences for earlier reductions, including #224 and the explicit order-two example in #4, run
+## Select the scope
 
-```sh
-python3 bridge/check.py --consequences
-```
+| Command from the repository root | Results exported with their dependencies |
+| --- | --- |
+| `python3 bridge/check.py --theorem` | The forward implication on the local predicates. |
+| `python3 bridge/check.py` | Both directions, the binary fragment, the comparison of the two F₁ presentations, [Peng’s first separation](TLCA12/Boundary.lean) and [pages 1–2](TLCA12/Paper.lean). |
+| `python3 bridge/check.py --consequences` | All of the above, [page 3](TLCA12/Last.lean), [marked uses](TLCA12/Requests.lean) and [earlier reductions](TLCA12/Consequences.lean). |
 
-This includes the core check in the larger export. Some older modules use names deprecated after 4.33.1. The optional build allows warnings in those imports and checks the new corollaries with warnings treated as errors. The [original project](../formal/README.md) has its own 4.33.1 audit. That audit and its CI workflow do not check this separate package.
+Add `--receipt /tmp/tlca12.json` with a new filename to save a JSON result. The [checker](check.py) verifies the external checkout and [manifest](lake-manifest.json), treats new proof warnings as errors and lists axioms for each root. Some imported 4.33.1 files emit deprecation warnings in the last mode. We check the new modules individually there. Lean’s `leanchecker` and Nanoda both read the same export. The [policy](nanoda.json) permits only `propext`, `Classical.choice` and `Quot.sound`.
+
+A successful run prints Lean’s acceptance and Nanoda’s declaration count with no errors. Compare the receipt’s project commit, `clean` flag, upstream revision, toolchain, theorem names and both verdicts. The SHA-256 identifies the actual export checked on that machine. For a Git-free archive, commit and cleanliness are unknown. Use a fresh Git checkout for release verification.
+
+The [hosted proof workflow](../.github/workflows/bridge.yml) checks the last mode after changes to this package or the imported Lean source tree. Download **tlca12-proof-receipt** on the run page. A [paper build](../.github/workflows/paper.yml) and the older [4.33.1 library audit](../formal/README.md) have separate scopes.
 
 ## Read the proof
 
@@ -32,3 +34,6 @@ This includes the core check in the larger export. Some older modules use names 
 | Assemble | [lower](TLCA12.lean) uses a singleton ground context and checks every term slot. `collapse` gives the forward implication. `typable_iff` uses the existing reverse embedding. |
 | Compare the presentations | [Saturated](TLCA12/Saturated.lean) covers template instantiation and the binary conclusion. [RankedInput](TLCA12/RankedInput.lean) and [Normalize](TLCA12/Normalize.lean) give the independent, conversion-preserving direction. See [C259](../research/claims/C259.md). |
 | Test | [Inhabited controls](TLCA12/Controls.lean) and [consequences](TLCA12/Consequences.lean) are downstream of the main proof. |
+| Separate | [Boundary](TLCA12/Boundary.lean) reads the order-two witness in Fω and uses the order-one encoder to exclude every F₁ endomorphism typing. [Statement and limits](../research/claims/C260.md). |
+| Explain the last identity | [Last](TLCA12/Last.lean) checks a complete term twice. One typing reaches an uninhabited last input. Another accepts the final argument. |
+| Recover one declaration | [Requests](TLCA12/Requests.lean) uses a typing of the whole application to choose compatible requests on its reduct. [Scope](../research/claims/C261.md). |

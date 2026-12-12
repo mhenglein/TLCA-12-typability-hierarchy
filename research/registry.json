@@ -153,7 +153,7 @@
       "status": "open",
       "path": "research/questions/Q006.md",
       "owner": "",
-      "next_step": "Read the cited argument and obtain direct evidence for the disputed step.",
+      "next_step": "Compare Peng’s Appendix A with Proposition 43 and Corollary 44 in the 1997 original.",
       "depends_on": [
         "A002"
       ],
@@ -309,10 +309,10 @@
     {
       "id": "A003",
       "title": "Lower the finitely observed uses of one order-two constructor",
-      "status": "active",
+      "status": "abandoned",
       "path": "research/approaches/A003.md",
-      "owner": "Research integrator",
-      "next_step": "Test higher-order values passed intact among ordinary clients, and acyclic binder-specific demand in Q025.",
+      "owner": "",
+      "next_step": "Historical finite-table search. Q004 is a separate method question. See C258 for the completed solution.",
       "depends_on": [
         "Q001"
       ],
@@ -2889,7 +2889,7 @@
       "status": "established",
       "path": "research/claims/C073.md",
       "owner": "",
-      "next_step": "Seek a different exactly-two-use critical family in Q116.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "Q071",
         "C070",
@@ -5096,7 +5096,7 @@
       "status": "resolved",
       "path": "research/questions/Q113.md",
       "owner": "",
-      "next_step": "Use the shared-supplier proof inside the unrestricted specialization and critical-head questions Q004 and Q007.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C098",
         "C133",
@@ -5199,7 +5199,7 @@
       "status": "established",
       "path": "research/claims/C142.md",
       "owner": "",
-      "next_step": "Test the shared declaration at duplicating critical heads in Q007.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C098",
         "C138",
@@ -5220,7 +5220,7 @@
       "status": "established",
       "path": "research/claims/C143.md",
       "owner": "",
-      "next_step": "Construct a declaration for a critical duplicating head, or exhibit one that cannot have any F₁ typing.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C070",
         "C072",
@@ -5262,7 +5262,7 @@
       "status": "resolved",
       "path": "research/questions/Q115.md",
       "owner": "",
-      "next_step": "Construct a declaration for a critical duplicating head, or exhibit one that cannot have any F₁ typing.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C143"
       ],
@@ -5278,13 +5278,14 @@
     {
       "id": "Q116",
       "title": "Can a critical counterexample always use its head parameter exactly twice?",
-      "status": "open",
+      "status": "superseded",
       "path": "research/questions/Q116.md",
       "owner": "",
-      "next_step": "Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.",
+      "next_step": "C258 excludes the premise. No factorization result is claimed.",
       "depends_on": [
         "C073",
-        "C143"
+        "C143",
+        "C258"
       ],
       "evidence": [
         "research/claims/C073.md",
@@ -5297,10 +5298,12 @@
         "research/claims/C151.md",
         "research/claims/C152.md",
         "research/claims/C158.md",
-        "research/claims/C159.md"
+        "research/claims/C159.md",
+        "research/claims/C258.md"
       ],
       "reviews": [
-        "reviews/2026-12-11-critical-wrapper.lean"
+        "reviews/2026-12-11-critical-wrapper.lean",
+        "reviews/2026-12-12-companion.md"
       ]
     },
     {
@@ -5309,7 +5312,7 @@
       "status": "established",
       "path": "research/claims/C144.md",
       "owner": "",
-      "next_step": "Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C143"
       ],
@@ -5402,7 +5405,7 @@
       "status": "resolved",
       "path": "research/questions/Q117.md",
       "owner": "",
-      "next_step": "Force a pair of incompatible requirements in every possible typing of a raw two-use critical call.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C144"
       ],
@@ -5471,14 +5474,15 @@
     {
       "id": "Q121",
       "title": "Can a critical head on I or K always choose compatible source requests?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q121.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "Use C261 for a compatible choice. Do not fix the reduct typing in advance.",
       "depends_on": [
         "C146",
         "C148",
-        "C149"
+        "C149",
+        "C261"
       ],
       "evidence": [
         "research/claims/C146.md",
@@ -5493,13 +5497,15 @@
         "research/claims/C157.md",
         "research/claims/C158.md",
         "research/claims/C159.md",
-        "research/claims/C163.md"
+        "research/claims/C163.md",
+        "research/claims/C261.md"
       ],
       "reviews": [
         "reviews/2026-12-11-critical-demand-review.md",
         "reviews/2026-12-11-source-alignment.lean",
         "reviews/2026-12-11-saturated-calls.lean",
-        "reviews/2026-12-11-bare-requests-review.md"
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-12-companion.md"
       ]
     },
     {
@@ -5601,7 +5607,7 @@
       "status": "established",
       "path": "research/claims/C151.md",
       "owner": "",
-      "next_step": "Analyze a duplicating critical call with at least one use outside the arguments of free functions.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C143",
         "C144",
@@ -5622,7 +5628,7 @@
       "status": "resolved",
       "path": "research/questions/Q125.md",
       "owner": "",
-      "next_step": "Analyze a duplicating critical call with at least one use outside the arguments of free functions.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C151"
       ],
@@ -5642,7 +5648,7 @@
       "status": "established",
       "path": "research/claims/C152.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C146",
         "C150",
@@ -5662,7 +5668,7 @@
       "status": "resolved",
       "path": "research/questions/Q126.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C152"
       ],
@@ -5681,7 +5687,7 @@
       "status": "established",
       "path": "research/claims/C153.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C149",
         "C152"
@@ -5700,7 +5706,7 @@
       "status": "resolved",
       "path": "research/questions/Q127.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C153"
       ],
@@ -5718,7 +5724,7 @@
       "status": "resolved",
       "path": "research/questions/Q128.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C154"
       ],
@@ -5736,7 +5742,7 @@
       "status": "established",
       "path": "research/claims/C154.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C089",
         "C091",
@@ -5757,7 +5763,7 @@
       "status": "established",
       "path": "research/claims/C155.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C143",
         "C144",
@@ -5779,7 +5785,7 @@
       "status": "established",
       "path": "research/claims/C156.md",
       "owner": "",
-      "next_step": "Extract only the unsaturated uses in a whole critical projection head (Q133).",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C094",
         "C149"
@@ -5798,7 +5804,7 @@
       "status": "established",
       "path": "research/claims/C157.md",
       "owner": "",
-      "next_step": "Extract only the unsaturated uses in a whole critical projection head (Q133).",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C094",
         "C156"
@@ -5818,7 +5824,7 @@
       "status": "resolved",
       "path": "research/questions/Q129.md",
       "owner": "",
-      "next_step": "Test whether two bare identity requests can be made compatible by choosing a different reduct typing (Q132).",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C155"
       ],
@@ -5836,7 +5842,7 @@
       "status": "resolved",
       "path": "research/questions/Q130.md",
       "owner": "",
-      "next_step": "Extract only the unsaturated uses in a whole critical projection head (Q133).",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C156"
       ],
@@ -5854,7 +5860,7 @@
       "status": "resolved",
       "path": "research/questions/Q131.md",
       "owner": "",
-      "next_step": "Extract only the unsaturated uses in a whole critical projection head (Q133).",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C157"
       ],
@@ -5869,13 +5875,14 @@
     {
       "id": "Q132",
       "title": "Can two bare identity requests always be made compatible by retyping the reduct?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q132.md",
       "owner": "",
-      "next_step": "Test two bare receiving contexts which survive opening and cannot be retyped together.",
+      "next_step": "Use C261 for a compatible choice. Do not fix the reduct typing in advance.",
       "depends_on": [
         "C152",
-        "C155"
+        "C155",
+        "C261"
       ],
       "evidence": [
         "research/claims/C152.md",
@@ -5883,10 +5890,12 @@
         "reviews/2026-12-11-two-bare-control.lean",
         "research/claims/C159.md",
         "research/claims/C160.md",
-        "research/claims/C161.md"
+        "research/claims/C161.md",
+        "research/claims/C261.md"
       ],
       "reviews": [
-        "reviews/2026-12-11-bare-requests-review.md"
+        "reviews/2026-12-11-bare-requests-review.md",
+        "reviews/2026-12-12-companion.md"
       ]
     },
     {
@@ -5895,7 +5904,7 @@
       "status": "resolved",
       "path": "research/questions/Q133.md",
       "owner": "",
-      "next_step": "Test simultaneous bare and one-argument requests across different typings in Q121.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C163"
       ],
@@ -5952,7 +5961,7 @@
       "status": "established",
       "path": "research/claims/C158.md",
       "owner": "",
-      "next_step": "Test two occurrences outside free argument positions in a source-typable critical head.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C143",
         "C144",
@@ -5973,7 +5982,7 @@
       "status": "resolved",
       "path": "research/questions/Q136.md",
       "owner": "",
-      "next_step": "Test two occurrences outside free argument positions in a source-typable critical head.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C158"
       ],
@@ -6034,7 +6043,7 @@
       "status": "established",
       "path": "research/claims/C161.md",
       "owner": "",
-      "next_step": "Apply the final-operand exclusion before testing a proposed critical application.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C069",
         "C144"
@@ -6668,7 +6677,7 @@
       "status": "resolved",
       "path": "research/questions/Q152.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C181"
       ],
@@ -6686,7 +6695,7 @@
       "status": "established",
       "path": "research/claims/C177.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C144",
         "C175",
@@ -6706,7 +6715,7 @@
       "status": "resolved",
       "path": "research/questions/Q153.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C177"
       ],
@@ -6724,7 +6733,7 @@
       "status": "resolved",
       "path": "research/questions/Q154.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C178"
       ],
@@ -6742,7 +6751,7 @@
       "status": "established",
       "path": "research/claims/C178.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C175",
         "C176"
@@ -6762,7 +6771,7 @@
       "status": "resolved",
       "path": "research/questions/Q155.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C179"
       ],
@@ -6780,7 +6789,7 @@
       "status": "resolved",
       "path": "research/questions/Q156.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C180"
       ],
@@ -6798,7 +6807,7 @@
       "status": "established",
       "path": "research/claims/C179.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C175",
         "C178"
@@ -6818,7 +6827,7 @@
       "status": "established",
       "path": "research/claims/C180.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C179"
       ],
@@ -6837,7 +6846,7 @@
       "status": "established",
       "path": "research/claims/C181.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C144",
         "C178",
@@ -6859,7 +6868,7 @@
       "status": "established",
       "path": "research/claims/C182.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C144",
         "C181"
@@ -6879,7 +6888,7 @@
       "status": "resolved",
       "path": "research/questions/Q157.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C182"
       ],
@@ -6898,7 +6907,7 @@
       "status": "resolved",
       "path": "research/questions/Q158.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C183"
       ],
@@ -6916,7 +6925,7 @@
       "status": "established",
       "path": "research/claims/C183.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C181"
       ],
@@ -6935,7 +6944,7 @@
       "status": "resolved",
       "path": "research/questions/Q159.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C184"
       ],
@@ -6953,7 +6962,7 @@
       "status": "resolved",
       "path": "research/questions/Q160.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C185"
       ],
@@ -6971,7 +6980,7 @@
       "status": "established",
       "path": "research/claims/C184.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C180"
       ],
@@ -6991,7 +7000,7 @@
       "status": "established",
       "path": "research/claims/C185.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C178",
         "C181",
@@ -7011,7 +7020,7 @@
       "status": "resolved",
       "path": "research/questions/Q161.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C186"
       ],
@@ -7029,7 +7038,7 @@
       "status": "established",
       "path": "research/claims/C186.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C144",
         "C158",
@@ -7048,10 +7057,10 @@
     {
       "id": "Q162",
       "title": "Can a single bare use of N and one call on a lambda force incompatible prefixes?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q162.md",
       "owner": "",
-      "next_step": "Test whether the bare use can require an empty list in every retyping when the other arguments pass C195.",
+      "next_step": "Use C261 for a compatible choice. Do not fix the reduct typing in advance.",
       "depends_on": [
         "C176",
         "C186",
@@ -7061,7 +7070,8 @@
         "C190",
         "C195",
         "C199",
-        "C200"
+        "C200",
+        "C261"
       ],
       "evidence": [
         "research/claims/C187.md",
@@ -7070,13 +7080,15 @@
         "research/claims/C190.md",
         "research/claims/C195.md",
         "research/claims/C199.md",
-        "research/claims/C200.md"
+        "research/claims/C200.md",
+        "research/claims/C261.md"
       ],
       "reviews": [
         "reviews/2026-12-11-probe-mixed.md",
         "reviews/2026-12-11-probe-mixed.lean",
         "reviews/2026-12-12-live-inputs.md",
-        "reviews/2026-12-12-live-inputs-retyping.lean"
+        "reviews/2026-12-12-live-inputs-retyping.lean",
+        "reviews/2026-12-12-companion.md"
       ]
     },
     {
@@ -7085,7 +7097,7 @@
       "status": "established",
       "path": "research/claims/C187.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C144",
         "C181",
@@ -7106,7 +7118,7 @@
       "status": "established",
       "path": "research/claims/C188.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C178",
         "C180",
@@ -7128,7 +7140,7 @@
       "status": "resolved",
       "path": "research/questions/Q163.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C188"
       ],
@@ -7146,7 +7158,7 @@
       "status": "established",
       "path": "research/claims/C189.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C184",
         "C187"
@@ -7167,7 +7179,7 @@
       "status": "resolved",
       "path": "research/questions/Q164.md",
       "owner": "",
-      "next_step": "Use the empty and singleton restrictions from C188 and C189 to test alternative typings in Q162.",
+      "next_step": "C261 gives compatible requests in a newly chosen typing. Fixed-typing questions need separate evidence.",
       "depends_on": [
         "C189"
       ],
@@ -7748,7 +7760,7 @@
       "status": "established",
       "path": "research/claims/C203.md",
       "owner": "",
-      "next_step": "Find one declaration serving every use in some typing of the contractum of a critical root, or rule out every such typing.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C139",
         "C143",
@@ -7771,7 +7783,7 @@
       "status": "established",
       "path": "research/claims/C204.md",
       "owner": "",
-      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C202",
         "C203"
@@ -7790,7 +7802,7 @@
       "status": "resolved",
       "path": "research/questions/Q179.md",
       "owner": "",
-      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C204",
         "C206"
@@ -7854,7 +7866,7 @@
       "status": "established",
       "path": "research/claims/C207.md",
       "owner": "",
-      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C204",
         "C205",
@@ -7912,7 +7924,7 @@
       "status": "resolved",
       "path": "research/questions/Q182.md",
       "owner": "",
-      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
+      "next_step": "No critical separator exists by C258. See C261 for explicit agreement results.",
       "depends_on": [
         "C207"
       ],
@@ -10108,7 +10120,7 @@
       "status": "open",
       "path": "research/questions/Q235.md",
       "owner": "",
-      "next_step": "In Q235 test whether r I can replace the second use under a lambda by changing the type of p.",
+      "next_step": "Test the independent reduction and exact canonical W → W property. See research/closeout.md for plain typability.",
       "depends_on": [
         "C051",
         "C250"
@@ -10478,6 +10490,98 @@
       ],
       "reviews": [
         "reviews/2026-12-12-collapse-bridge.md"
+      ]
+    },
+    {
+      "id": "C260",
+      "title": "Typability survives for Peng’s M₁ but equal endpoints do not",
+      "status": "established",
+      "path": "research/claims/C260.md",
+      "owner": "",
+      "next_step": "Keep equal-endpoint requirements separate from plain typability.",
+      "depends_on": [
+        "C258",
+        "C259"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Boundary.lean",
+        "bridge/TLCA12/RankedInput.lean",
+        "bridge/lake-manifest.json",
+        "bridge/check.py"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-companion.md"
+      ]
+    },
+    {
+      "id": "C261",
+      "title": "Compatible requests follow by retyping the original application first",
+      "status": "established",
+      "path": "research/claims/C261.md",
+      "owner": "",
+      "next_step": "Distinguish one suitable marked typing from every prescribed typing.",
+      "depends_on": [
+        "C144",
+        "C146",
+        "C155",
+        "C181",
+        "C258"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Requests.lean",
+        "bridge/TLCA12/Consequences.lean",
+        "bridge/check.py"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-companion.md"
+      ]
+    },
+    {
+      "id": "Q246",
+      "title": "Does Peng’s first endomorphism separation hold on our raw judgments?",
+      "status": "resolved",
+      "path": "research/questions/Q246.md",
+      "owner": "",
+      "next_step": "Use the index-one separation for claims about preserving equal endpoints.",
+      "depends_on": [
+        "C260"
+      ],
+      "evidence": [
+        "research/claims/C260.md",
+        "notes/2026-12-12-closeout.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-companion.md"
+      ]
+    },
+    {
+      "id": "Q247",
+      "title": "Can a fresh reader trace the answer, examples and boundary to a small replay?",
+      "status": "resolved",
+      "path": "research/questions/Q247.md",
+      "owner": "",
+      "next_step": "Verify the exact tagged checkout and compare the hosted receipts.",
+      "depends_on": [
+        "C134",
+        "C246",
+        "C258",
+        "C259",
+        "C260",
+        "C261"
+      ],
+      "evidence": [
+        "paper/build.py",
+        "output/pdf/why-higher-order-types-can-disappear.pdf",
+        "bridge/TLCA12/Paper.lean",
+        "bridge/TLCA12/Last.lean",
+        "research/closeout.md",
+        "bridge/check.py",
+        ".github/workflows/bridge.yml",
+        ".github/workflows/paper.yml",
+        "notes/2026-12-12-closeout.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-companion.md"
       ]
     }
   ]

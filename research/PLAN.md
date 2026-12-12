@@ -1,4 +1,8 @@
-# Proof plan
+# Original proof plan
+
+**Historical plan.** [Peng’s solution and the local comparison](claims/C258.md) settle the main problem. See [the release guide](../README.md), [the boundary](claims/C260.md) and [remaining questions](closeout.md).
+
+## Earlier investigation
 
 ## First test
 
