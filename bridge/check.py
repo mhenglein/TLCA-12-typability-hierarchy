@@ -1,6 +1,8 @@
 """Build the comparison, print dependencies and replay one export twice."""
 import argparse
+import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -14,10 +16,18 @@ CORE = [
     "TLCA12.typable_iff", "TLCA12.Controls.openInput", "TLCA12.Controls.polymorphic",
     "TLCA12.Controls.illKinded", "TLCA12.Controls.detour",
     "TLCA12.satOpen", "TLCA12.fromSaturated", "TLCA12.toBinary", "TLCA12.saturated_iff",
+    "TLCA12.Paper.projections", "TLCA12.Paper.client",
     "TLCA12.encodeRanked", "TLCA12.toSaturated", "TLCA12.Controls.partialApplication",
 ]
+BOUNDARY = ["TLCA12." + name for name in ("encode_m₁", "m₁_omega_endo", "m₁_f1_closed",
+                                          "m₁_f1_typable",
+                                          "m₁_no_f1_endo", "identity_f1_endo")]
 EXTRA = ["TLCA12.Consequences." + name for name in
          ("original", "noCritical", "pair", "last", "canonical", "twoProjections")]
+EXTRA += ["FrontierResearch.Lowering.FiniteMixedClients.whole_program",
+          "FrontierResearch.Lowering.LiveLast.boundary", "FrontierResearch.Lowering.LiveLast.collapse_iff",
+          "TLCA12.Paper.repaired", "TLCA12.Paper.finalIdentity"]
+EXTRA += ["TLCA12.Requests." + name for name in ("compatible", "twoBare", "probe", "control")]
 
 
 def run(*args, **opts):
@@ -38,33 +48,89 @@ def check_package():
     print("External proof", PIN, flush=True)
 
 
+def audit_dependencies(roots, report, allowed):
+    deps = {}
+    for name in roots:
+        tag = re.escape("'" + name + "'")
+        match = re.search(tag + r" depends on axioms:\s*\[([^\]]*)\]", report)
+        if match:
+            names = [a.strip() for a in match[1].split(",")]
+        elif re.search(tag + r" does not depend on any axioms", report):
+            names = []
+        else:
+            raise SystemExit(f"Missing axiom report for {name}")
+        if set(names) - set(allowed):
+            raise SystemExit(f"Unexpected axioms for {name}: {names}")
+        deps[name] = names
+    return deps
+
+
+def replay(module, roots, folder):
+    policy = json.loads((ROOT / "nanoda.json").read_text())
+    allowed = ["propext", "Classical.choice", "Quot.sound"]
+    if (policy["permitted_axioms"] != allowed or
+            policy["unpermitted_axiom_hard_error"] is not True):
+        raise SystemExit("Unexpected Nanoda axiom policy")
+    policy["pp_declars"] = [n for n in policy["pp_declars"] if n in roots]
+    config = folder / "config.json"
+    config.write_text(json.dumps(policy))
+    audit = folder / "Audit.lean"
+    audit.write_text(f"import {module}\n" + "".join(f"#print axioms {n}\n" for n in roots))
+    report = output("lake", "env", "lean", "-DwarningAsError=true", str(audit))
+    print(report, flush=True)
+    deps = audit_dependencies(roots, report, allowed)
+    proof = folder / "proof.ndjson"
+    with proof.open("wb") as stream:
+        run("lake", "env", "leanexport", module, "--", *roots, stdout=stream)
+    lean = output("lake", "env", "leanchecker", "--from-export", str(proof))
+    print(lean, flush=True)
+    with proof.open("rb") as stream:
+        nano = run("lake", "env", "nanoda_bin", str(config), stdin=stream,
+                   stdout=subprocess.PIPE, text=True).stdout
+    print(nano, end="", flush=True)
+    count = re.search(r"Checked ([1-9][0-9]*) declarations with no errors", nano)
+    if "Lean default kernel accepts the solution" not in lean or not count:
+        raise SystemExit("Missing kernel acceptance")
+    with proof.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    return dict(axioms_by_theorem=deps, declarations=int(count[1]), export_sha256=digest,
+                leanchecker="PASS", nanoda="PASS")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--consequences", action="store_true",
-                     help="Also build the earlier reductions and check their corollaries")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--theorem", action="store_true", help="Export just collapse and its dependencies")
+    mode.add_argument("--consequences", action="store_true", help="Include earlier reductions and page 3")
+    cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
+    if args.receipt and args.receipt.exists():
+        cli.error("receipt already exists")
     version = output("lean", "--version")
     print(version, flush=True)
     if "version 4.36.0," not in version:
         raise SystemExit("Use the Lean version pinned in bridge/lean-toolchain")
-    module, roots = "TLCA12.Controls", CORE
+    module, roots = ("TLCA12", ["TLCA12.collapse"]) if args.theorem else (
+        "TLCA12.Paper", CORE + BOUNDARY)
     run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
-        module, roots = "TLCA12.Consequences", CORE + EXTRA
+        module, roots = "TLCA12.Replay", roots + EXTRA
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
-        run("lake", "env", "lean", "-DwarningAsError=true", "TLCA12/Consequences.lean")
+        for name in ("Consequences", "Last", "Requests", "Replay"):
+            run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
-        audit = Path(folder) / "Audit.lean"
-        audit.write_text(f"import {module}\n" + "".join(f"#print axioms {n}\n" for n in roots))
-        run("lake", "env", "lean", "-DwarningAsError=true", str(audit))
-        proof = Path(folder) / "proof.ndjson"
-        with proof.open("wb") as stream:
-            run("lake", "env", "leanexport", module, "--", *roots, stdout=stream)
-        run("lake", "env", "leanchecker", "--from-export", str(proof))
-        with proof.open("rb") as stream:
-            run("lake", "env", "nanoda_bin", "nanoda.json", stdin=stream)
+        result = replay(module, roots, Path(folder))
+    if args.receipt:
+        git = (ROOT.parent / ".git").exists()
+        result.update(commit=output("git", "rev-parse", "HEAD") if git else None,
+                      clean=not output("git", "status", "--porcelain") if git else None,
+                      upstream=UPSTREAM, revision=PIN, toolchain=version, module=module)
+        with args.receipt.open("x") as stream:
+            json.dump(result, stream, indent=2, sort_keys=True)
+            stream.write("\n")
+        print(f"Receipt written to {args.receipt}")
 
 
 if __name__ == "__main__":

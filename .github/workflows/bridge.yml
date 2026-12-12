@@ -1,0 +1,56 @@
+name: TLCA 12 proof replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "bridge/**"
+      - "formal/FrontierResearch/**"
+      - ".github/workflows/bridge.yml"
+  pull_request:
+    paths:
+      - "bridge/**"
+      - "formal/FrontierResearch/**"
+      - ".github/workflows/bridge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the pinned Linux Lean 4.36.0 release
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          url="https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          curl --proto '=https' -fsSL --retry 3 "$url" -o lean.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst" | sha256sum -c -
+          mkdir lean
+          tar --zstd -xf lean.tar.zst -C lean --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Check both results, examples and earlier reductions
+        run: |
+          python3 bridge/check.py --consequences --receipt "$RUNNER_TEMP/bridge.json"
+          python3 - "$RUNNER_TEMP/bridge.json" <<'PY'
+          import json, os, sys
+          with open(sys.argv[1]) as data:
+              r = json.load(data)
+          if r["commit"] != os.environ["GITHUB_SHA"] or not r["clean"]:
+              sys.exit("Receipt does not describe a clean checkout of this revision")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tlca12-proof-receipt
+          path: ${{ runner.temp }}/bridge.json
+          if-no-files-found: error
+          retention-days: 30
