@@ -18,8 +18,29 @@ private def Neutral (r : Term) := ∀ c, r ≠ .lam c
 private def Ready (d : List Kind) (g : List Ty) (m r : Term) : Prop :=
   ∃ p, F1.HasType d g m p ∧ (Neutral r → p = bottom)
 
-private def Env (d : List Kind) (g : List Ty) (s : Nat → Term) (m : Term) : Prop :=
-  ∀ i, i < freeWidth m → Ready d g (.var i) (s i)
+/-- Read leading lambda binders, giving each a bottom domain.
+A returned variable retains its declaration. Applications return bottom. -/
+def output (e : Nat → Ty) : Term → Ty
+  | .var i => e i
+  | .lam c => .arr bottom (output (fun | 0 => bottom | i+1 => e i) c)
+  | .app _ _ => bottom
+
+/-- The outer parameter has type p. Free variables have type bottom. -/
+def result (p : Ty) (c : Term) : Ty :=
+  output (fun | 0 => p | _+1 => bottom) c
+
+/-- Inspect the operand alone. Test a lambda body by substituting I once.
+If this creates a redex, a neutral argument is required for a normal result. -/
+def declaration : Term → Ty
+  | .lam c =>
+    if redexes (inst c Term.identity) = 0 then
+      .all .star (.arr (.var 0) (result (.var 0) c))
+    else .arr bottom (result bottom c)
+  | _ => bottom
+
+private def Env (d : List Kind) (g : List Ty) (types : Nat → Ty)
+    (s : Nat → Term) (m : Term) : Prop :=
+  ∀ i, i < freeWidth m → F1.HasType d g (.var i) (types i) ∧ (Neutral (s i) → types i = bottom)
 
 private theorem parts (h : redexes (.app f a) = 0) :
     redexes f = 0 ∧ redexes a = 0 ∧ Neutral f := by
@@ -37,40 +58,40 @@ private theorem combine (l : Ready d g f F) (r : Ready d g a A) (ne : Neutral F)
   exact ⟨bottom,.app (.inst atBot (.arr (F1.Boundary.typing_is_proper arg) kb)) arg,
     fun _ => rfl⟩
 
-private theorem older (h : Ready d g (.var i) v) :
-    Ready d (bottom :: g) (.var (i+1)) (rename Nat.succ v) := by
-  obtain ⟨p,typed,ok⟩ := h
-  refine ⟨p,typing_weaken_head typed bottom,fun ne => ok ?_⟩
-  rintro c rfl
-  exact ne _ rfl
-
-private theorem normal (m : Term) (e : Env d g s m)
-    (nf : redexes (subst s m) = 0) : Ready d g m (subst s m) := by
-  induction m generalizing s g with
+private theorem normal (m : Term) (e : Env d g types s m)
+    (nf : redexes (subst s m) = 0) :
+    F1.HasType d g m (output types m) ∧ (Neutral (subst s m) → output types m = bottom) := by
+  induction m generalizing s g types with
   | var i => exact e i (Nat.lt_succ_self i)
   | lam b ih =>
-    have inside : Env d (bottom :: g) (lift s) b := by
+    have inside : Env d (bottom :: g) (fun | 0 => bottom | i+1 => types i) (lift s) b := by
       intro i lt
       cases i with
-      | zero => exact ⟨_,.var rfl kb,fun _ => rfl⟩
-      | succ i => exact older (e i (by simp only [freeWidth]; omega))
-    obtain ⟨_,body,_⟩ := ih inside nf
-    exact ⟨_,.lam kb body,fun ne => (ne _ rfl).elim⟩
+      | zero => exact ⟨.var rfl kb,fun _ => rfl⟩
+      | succ i =>
+        obtain ⟨h,ok⟩ := e i (by simp only [freeWidth]; omega)
+        refine ⟨typing_weaken_head h bottom,fun ne => ok ?_⟩
+        intro c eq
+        exact ne (rename (upRen Nat.succ) c) (by simp [lift,eq,rename])
+    exact ⟨.lam kb (ih inside nf).1,fun ne => (ne _ rfl).elim⟩
   | app f a l r =>
     obtain ⟨lf,ra,ne⟩ := parts (f := subst s f) (a := subst s a) nf
-    exact combine (l (fun i h => e i (Nat.lt_of_lt_of_le h (Nat.le_max_left ..))) lf)
-      (r (fun i h => e i (Nat.lt_of_lt_of_le h (Nat.le_max_right ..))) ra) ne
+    obtain ⟨fn,ok⟩ := l (fun i h => e i (Nat.lt_of_lt_of_le h (Nat.le_max_left ..))) lf
+    have arg := (r (fun i h => e i (Nat.lt_of_lt_of_le h (Nat.le_max_right ..))) ra).1
+    rw [ok ne] at fn
+    exact ⟨.app (.inst fn (.arr (F1.Boundary.typing_is_proper arg) kb)) arg,fun _ => rfl⟩
 
 private theorem parameter (c a : Term) (kp : F1.HasKind d p .star)
     (ok : Neutral a → p = bottom) (nf : redexes (inst c a) = 0) :
-    Ready d (p :: context (freeWidth c)) c (inst c a) := by
-  apply normal c _ nf (s := one a)
+    F1.HasType d (p :: context (freeWidth c)) c (result p c) ∧
+      (Neutral (inst c a) → result p c = bottom) := by
+  apply normal c _ nf (s := one a) (types := fun | 0 => p | _+1 => bottom)
   intro i lt
   cases i with
-  | zero => exact ⟨_,.var rfl kp,ok⟩
+  | zero => exact ⟨.var rfl kp,ok⟩
   | succ i =>
     have pos : i < freeWidth c := by omega
-    exact ⟨bottom,.var (by simp [context,pos]) kb,fun _ => rfl⟩
+    exact ⟨.var (by simp [context,pos]) kb,fun _ => rfl⟩
 
 private def Accepts (p : Ty) (c a : Term) :=
   ∀ {g i v}, F1.HasType [] g (.var i) p → Ready [] g v a →
@@ -116,68 +137,52 @@ private theorem shifted (h : Uniform u p) : Uniform (rename Nat.succ u) p := by
     rw [← cancel] at ready
     exact remove_rename ready
 
-/-- If a lambda can be the argument, use a fresh X for the parameter.
-The type of the body can then be specialized at the actual argument.
-A bare parameter as result is the identity case. -/
-private theorem generic (nf : redexes (inst c (.lam b)) = 0) :
-    ∃ p, F1.HasType [] (context (freeWidth c)) (.lam c) p ∧ Uniform (.lam c) p := by
-  by_cases ident : c = .var 0
-  · subst c
-    have op : F1.HasType [] (context (freeWidth (.var 0))) Term.identity Rigid.unitTy :=
-      .gen (.lam (.var rfl) (.var rfl (.var rfl)))
-    refine ⟨_,op,fun ne => (ne _ rfl).elim,?_⟩
-    intro z a eq
-    cases eq
-    rintro _ g i v fn ⟨q,h,ok⟩
-    exact ⟨q,.app (.inst fn (F1.Boundary.typing_is_proper h)) h,ok⟩
-  have kx : F1.HasKind [.star] (.var 0) .star := .var rfl
-  obtain ⟨t,body,ok⟩ := parameter c (.lam b) kx (fun ne => (ne _ rfl).elim) nf
-  have op : F1.HasType [] (context (freeWidth c)) (.lam c) (.all .star (.arr (.var 0) t)) := by
-    apply F1.HasType.gen
-    simpa [context,bottom] using F1.HasType.lam kx body
-  refine ⟨_,op,fun ne => (ne _ rfl).elim,?_⟩
-  intro z a eq
-  cases eq
-  rintro _ g i v fn ⟨q,h,_⟩
-  refine ⟨instantiate t q,.app (.inst fn (F1.Boundary.typing_is_proper h)) h,?_⟩
-  intro result
-  have ne : Neutral (inst c (.lam b)) := by
-    cases c with
-    | var i =>
-      cases i with
-      | zero => exact (ident rfl).elim
-      | succ => exact fun _ eq => by cases eq
-    | lam => exact (result _ rfl).elim
-    | app => exact fun _ eq => by cases eq
-  rw [ok ne]
-  rfl
+private theorem normalImage (c : Term)
+    (map : ∀ i, redexes (s i) = 0 → redexes (t i) = 0 ∧ (Neutral (s i) → Neutral (t i)))
+    (nf : redexes (subst s c) = 0) :
+    redexes (subst t c) = 0 ∧ (Neutral (subst s c) → Neutral (subst t c)) := by
+  induction c generalizing s t with
+  | var i => exact map i nf
+  | lam c ih =>
+    refine ⟨?_,fun ne => (ne _ rfl).elim⟩
+    apply (ih (s := lift s) (t := lift t) _ nf).1
+    intro i h
+    cases i with
+    | zero => exact ⟨rfl,id⟩
+    | succ i =>
+      simp only [lift,VariableSpine.redexes_rename,neutral_rename] at h ⊢
+      exact map i h
+  | app f v l r =>
+    obtain ⟨op,arg,ne⟩ := parts nf
+    obtain ⟨fn,ok⟩ := l map op
+    have a := (r map arg).1
+    have noLam := ok ne
+    refine ⟨?_,fun _ _ eq => by cases eq⟩
+    change redexes (.app (subst t f) (subst t v)) = 0
+    generalize eq : subst t f = F at noLam fn ⊢
+    cases F with
+    | lam => exact (noLam _ rfl).elim
+    | var | app => change 0 + redexes _ + redexes _ = 0; rw [fn,a]
 
-/-- Otherwise, only neutral arguments can give a normal result.
-They all supply the same type ∀Z.Z. -/
-private theorem specific (old : redexes c = 0)
-    (no : ¬ ∃ b, redexes (inst c (.lam b)) = 0) :
-    ∃ p, F1.HasType [] (context (freeWidth c)) (.lam c) p ∧ Uniform (.lam c) p := by
-  have forget : inst c (.var 0) = rename Nat.pred c := by
-    rw [inst,← VariableSpine.subst_vars]
-    congr 1
-    funext i
-    cases i <;> rfl
-  have nf : redexes (inst c (.var 0)) = 0 := by
-    rw [forget,VariableSpine.redexes_rename,old]
-  obtain ⟨t,body,ok⟩ := parameter c (.var 0) (d := []) kb (fun _ => rfl) nf
-  refine ⟨_,.lam kb body,fun ne => (ne _ rfl).elim,?_⟩
-  intro z a eq
-  cases eq
-  rintro norm g i v fn ⟨q,h,force⟩
-  have ne : Neutral a := by
-    rintro b rfl
-    exact no ⟨b,norm⟩
-  refine ⟨t,.app fn (show F1.HasType [] g v bottom from force ne ▸ h),?_⟩
-  intro result
-  apply ok
-  rw [forget,neutral_rename]
-  rintro d rfl
-  exact result _ rfl
+private theorem test_passes (h : redexes (inst c (.lam b)) = 0) :
+    redexes (inst c Term.identity) = 0 := by
+  apply (normalImage c (s := one (.lam b)) (t := one Term.identity) _ h).1
+  intro i _
+  cases i with
+  | zero => exact ⟨rfl,fun ne => (ne _ rfl).elim⟩
+  | succ => exact ⟨rfl,id⟩
+
+/-- Testing I is complete for normal lambda arguments. -/
+theorem identity_test (c b : Term) (normalArg : redexes b = 0) :
+    redexes (inst c (.lam b)) = 0 ↔ redexes (inst c Term.identity) = 0 := by
+  constructor
+  · exact test_passes
+  · intro h
+    apply (normalImage c (s := one Term.identity) (t := one (.lam b)) _ h).1
+    intro i _
+    cases i with
+    | zero => exact ⟨normalArg,fun ne => (ne _ rfl).elim⟩
+    | succ => exact ⟨rfl,id⟩
 
 private theorem unshift (h : F1.HasType [] (context j) (rename r v) p)
     (le : freeWidth v ≤ n) : F1.HasType [] (context n) v p := by
@@ -213,38 +218,87 @@ private theorem under (e : Slots g s (.lam b)) :
 private theorem defaultType (nf : redexes u = 0) (su : freeWidth u ≤ n)
     (ne : Neutral u) : F1.HasType [] (context n) u bottom := by
   have same : subst Term.var u = u := (VariableSpine.subst_vars u id).trans (rename_id u)
-  have e : Env [] (context n) Term.var u := by
+  have e : Env [] (context n) (fun _ => bottom) Term.var u := by
     intro i lt
     have pos := Nat.lt_of_lt_of_le lt su
-    exact ⟨_,.var (by simp [context,pos]) kb,fun _ => rfl⟩
-  obtain ⟨p,h,ok⟩ := normal u e (by rw [same,nf])
+    exact ⟨.var (by simp [context,pos]) kb,fun _ => rfl⟩
+  obtain ⟨h,ok⟩ := normal u e (by rw [same,nf])
   rw [same] at ok
   exact ok ne ▸ h
 
+private theorem lambda (nf : redexes c = 0) :
+    F1.HasType [] (context (freeWidth c)) (.lam c) (declaration (.lam c)) ∧
+      Uniform (.lam c) (declaration (.lam c)) := by
+  rw [declaration]
+  split
+  · next yes =>
+    have kx : F1.HasKind [.star] (.var 0) .star := .var rfl
+    obtain ⟨body,ok⟩ := parameter c Term.identity kx (fun ne => (ne _ rfl).elim) yes
+    refine ⟨.gen ?_,fun ne => (ne _ rfl).elim,?_⟩
+    · simpa [context,bottom] using F1.HasType.lam kx body
+    intro z a eq _
+    cases eq
+    rintro g i v fn ⟨q,h,force⟩
+    refine ⟨instantiate (result (.var 0) c) q,
+      .app (.inst fn (F1.Boundary.typing_is_proper h)) h,?_⟩
+    intro ne
+    by_cases ident : c = .var 0
+    · subst c; exact force ne
+    have keep : Neutral (inst c Term.identity) := by
+      cases c with
+      | var i =>
+        cases i with
+        | zero => exact (ident rfl).elim
+        | succ => exact fun _ eq => by cases eq
+      | lam => exact (ne _ rfl).elim
+      | app => exact fun _ eq => by cases eq
+    rw [ok keep]
+    rfl
+  · next no =>
+    have forget : inst c (.var 0) = rename Nat.pred c := by
+      rw [inst,← VariableSpine.subst_vars]
+      congr 1
+      funext i
+      cases i <;> rfl
+    have norm : redexes (inst c (.var 0)) = 0 := by
+      rw [forget,VariableSpine.redexes_rename,nf]
+    obtain ⟨body,ok⟩ := parameter c (.var 0) (d := []) kb (fun _ => rfl) norm
+    refine ⟨.lam kb body,fun ne => (ne _ rfl).elim,?_⟩
+    intro z a eq good
+    cases eq
+    rintro g i v fn ⟨q,h,force⟩
+    have neutral : Neutral a := by
+      rintro b rfl
+      exact no (test_passes good)
+    refine ⟨_,.app fn (show F1.HasType [] g v bottom from force neutral ▸ h),?_⟩
+    intro ne
+    apply ok
+    rw [forget,neutral_rename]
+    rintro d rfl
+    exact ne _ rfl
+
 private theorem choose (nf : redexes u = 0) (su : freeWidth u ≤ n) :
-    ∃ p, F1.HasType [] (context n) u p ∧ Uniform u p := by
-  by_cases ne : Neutral u
-  · exact ⟨_,defaultType nf su ne,fun _ => rfl,by intro c _ hit; exact (ne c hit).elim⟩
-  obtain ⟨c,rfl⟩ := Classical.not_forall.mp (show ¬ ∀ c, u ≠ .lam c from ne) |>.imp
-    (fun _ h => Classical.byContradiction h)
-  have canon : ∃ p, F1.HasType [] (context (freeWidth c)) (.lam c) p ∧ Uniform (.lam c) p := by
-    by_cases existsLam : ∃ b, redexes (inst c (.lam b)) = 0
-    · obtain ⟨_,h⟩ := existsLam
-      exact generic h
-    · exact specific nf existsLam
-  obtain ⟨p,typed,ok⟩ := canon
-  have lifted : F1.HasType [] (context (freeWidth c)) (rename id (.lam c)) p := by
-    rw [rename_id]; exact typed
-  exact ⟨p,unshift lifted su,ok⟩
+    F1.HasType [] (context n) u (declaration u) ∧ Uniform u (declaration u) := by
+  cases u with
+  | var | app =>
+    exact ⟨defaultType nf su (fun _ eq => by cases eq),fun _ => rfl,by intro c _ hit; cases hit⟩
+  | lam c =>
+    obtain ⟨typed,ok⟩ := lambda (c := c) nf
+    have lifted : F1.HasType [] (context (freeWidth c)) (rename id (.lam c)) (declaration (.lam c)) := by
+      rw [rename_id]; exact typed
+    exact ⟨unshift lifted su,ok⟩
+
+/-- The declaration computed on the raw operand is a type of it. -/
+theorem declaration_type (nf : redexes u = 0) (su : freeWidth u ≤ n) :
+    F1.HasType [] (context n) u (declaration u) := (choose nf su).1
 
 private theorem start (nf : redexes u = 0) (su : freeWidth u ≤ n)
     (sb : freeWidth b ≤ n+1) :
-    ∃ p, F1.HasType [] (context n) u p ∧ Slots (p :: context n) (one u) b := by
-  obtain ⟨p,hu,ok⟩ := choose nf su
-  refine ⟨p,hu,?_⟩
+    Slots (declaration u :: context n) (one u) b := by
+  obtain ⟨hu,ok⟩ := choose nf su
   intro i lt
   cases i with
-  | zero => exact ⟨nf,p,.var rfl (F1.Boundary.typing_is_proper hu),ok⟩
+  | zero => exact ⟨nf,_,.var rfl (F1.Boundary.typing_is_proper hu),ok⟩
   | succ i =>
     have pos : i < n := by omega
     exact variableSlot (by simp [context,pos])
@@ -342,18 +396,17 @@ private theorem replay (b : Term) (e : Slots g s b) (old : redexes b = 0)
 normal endpoints. The uncontracted term keeps its original syntax. -/
 theorem uniform (body : redexes b = 0) (arg : redexes u = 0)
     (su : freeWidth u ≤ n) (sb : freeWidth b ≤ n+1) :
-    ∃ p, F1.HasType [] (context n) u p ∧
+    F1.HasType [] (context n) u (declaration u) ∧
       ∀ w, Round (inst b u) w → redexes w = 0 →
-        ∃ t, F1.HasType [] (p :: context n) b t ∧
+        ∃ t, F1.HasType [] (declaration u :: context n) b t ∧
           ((∀ c, w ≠ .lam c) → t = bottom) := by
-  obtain ⟨p,hu,e⟩ := start arg su sb
-  exact ⟨p,hu,fun _ rnd nf => replay b e body rnd nf⟩
+  exact ⟨declaration_type arg su,fun _ rnd nf => replay b (start arg su sb) body rnd nf⟩
 
 theorem round (body : redexes b = 0) (arg : redexes u = 0)
     (rnd : Round (inst b u) w) (nf : redexes w = 0) :
     F1.Typable (.app (.lam b) u) := by
   let n := max (freeWidth u) (freeWidth b)
-  obtain ⟨p,hu,applyAt⟩ := uniform (n := n) body arg (Nat.le_max_left ..)
+  obtain ⟨hu,applyAt⟩ := uniform (n := n) body arg (Nat.le_max_left ..)
     (Nat.le_succ_of_le (Nat.le_max_right ..))
   obtain ⟨t,hb,_⟩ := applyAt _ rnd nf
   have wf : WellFormed [] (context n) := fun _ h => (List.mem_replicate.mp h).2 ▸ kb
