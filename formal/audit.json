@@ -18390,6 +18390,21 @@
       "name": "FrontierResearch.Lowering.FreshAtom.linear_accepted",
       "module": "FrontierResearch.Lowering.FreshAtom",
       "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.impossible",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.linear_impossible",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtom.counterexample",
+      "module": "FrontierResearch.Lowering.FreshAtom",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

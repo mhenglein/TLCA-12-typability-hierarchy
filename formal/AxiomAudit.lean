@@ -3680,3 +3680,6 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FreshAtom.lift
 #print axioms FrontierResearch.Lowering.FreshAtom.accepted
 #print axioms FrontierResearch.Lowering.FreshAtom.linear_accepted
+#print axioms FrontierResearch.Lowering.FreshAtom.impossible
+#print axioms FrontierResearch.Lowering.FreshAtom.linear_impossible
+#print axioms FrontierResearch.Lowering.FreshAtom.counterexample

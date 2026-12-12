@@ -1,5 +1,6 @@
 import FrontierResearch.Lowering.IdentityOperator
-import FrontierResearch.Lowering.NormalSpine
+import FrontierResearch.Lowering.ApplicationResultRead
+import FrontierResearch.Lowering.RigidAtoms
 
 /-! A counterexample to transferring the *raw context* of Dudenhefner
 (2021), Lemma 17, from System F to unrestricted F₁. -/
@@ -126,5 +127,97 @@ theorem accepted : F1.HasType [] [] (test payload) (poly (poly U)) := lift inner
 
 theorem linear_accepted : F1.HasType [] [] (test linearPayload) (poly (poly U)) :=
   lift linear_inner
+
+open ConversionCore NormalInversion LookupNormalForm
+
+private theorem elim_form
+    (e : Elim d A t) :
+    Conv A t ∨ ∃ q b, Conv A (.all q b) := by
+  induction e with
+  | base => exact .inl .refl
+  | inst e hk ih =>
+      rcases ih with same | universal
+      · exact .inr ⟨_, _, same⟩
+      · exact .inr universal
+  | conv e cv hk ih =>
+      rcases ih with same | universal
+      · exact .inl (same.trans cv)
+      · exact .inr universal
+
+private theorem elim_arrow_parts
+    (e : Elim d (.arr (.var i) (.var i)) (.arr a b)) :
+    Conv (.var i) a ∧ Conv (.var i) b := by
+  rcases elim_form e with same | universal
+  · exact RigidAtoms.conv_arr_parts same
+  · rcases universal with ⟨q, b, cv⟩
+    exact (arrow_not_all cv).elim
+
+private theorem lookup_arrow_parts
+    (h : HasType d g (.var j) (.arr a b))
+    (look : g[j]? = some (.arr (.var i) (.var i))) :
+    Conv (.var i) a ∧ Conv (.var i) b := by
+  cases LookupNormalForm.of_hasType h rfl look with
+  | gen inner cv hk =>
+      exact (arrow_not_all cv.sym).elim
+  | elim e =>
+      exact elim_arrow_parts e
+
+/-- An atomic endomorphism cannot take a second argument. -/
+private theorem call_impossible
+    (h : HasType d g
+      (.app (.app (.var j) u) v) t)
+    (look : g[j]? = some (.arr (.var i) (.var i))) : False := by
+  obtain ⟨a, b, fn, arg⟩ := ApplicationResultRead.operands h
+  obtain ⟨u, v, op, arg0, read⟩ := ApplicationResultRead.at_arrow.mp fn
+  have parts := lookup_arrow_parts op look
+  have noV : IdentityDomain.NoUniversal v := by
+    intro q b cv
+    exact (LookupHeads.rigid_not_all
+      (.var : LookupHeads.Rigid (.var i)) (parts.2.trans cv)).elim
+  have noTarget : IdentityDomain.NoUniversal (.arr a b) :=
+    fun q c cv => arrow_not_all cv
+  have result : Conv v (.arr a b) :=
+    IdentityDomain.lookup_conv_of_no_universal read rfl noV noTarget
+  exact (LookupHeads.rigid_not_arrow
+    (.var : LookupHeads.Rigid (.var i)) (parts.2.trans result)).elim
+
+/-- Open a lambda even when the result type is unspecified. -/
+private theorem lambda_body (h : HasType d g m t) (eq : m = .lam b) :
+    ∃ a c, HasKind d a .star ∧ HasType d (a :: g) b c := by
+  induction h generalizing b with
+  | var | app => cases eq
+  | lam k src =>
+    cases eq
+    exact ⟨_, _, k, src⟩
+  | @gen q d g _ _ _ ih =>
+    obtain ⟨a, c, k, hb⟩ := ih eq
+    have fill : LocalSubstitution.Valid (q :: d) d
+        (FiniteClients.oneSub (SpliceOmega.filler q)) :=
+      LocalSubstitution.single_valid (SpliceOmega.filler_kind d q)
+    have opened := PointwiseSource.substitute_types hb fill
+    rw [List.map_cons, SpliceOmega.reopen] at opened
+    exact ⟨_, _, LocalKinding.kind_subst k fill, opened⟩
+  | inst _ _ ih | conv _ _ _ ih => exact ih eq
+
+theorem impossible
+    (look : g[0]? = some (.arr (.var i) (.var i)))
+    (h : HasType d g payload t) : False := by
+  obtain ⟨a, c, ka, body⟩ := lambda_body h rfl
+  exact call_impossible body (by simpa using look)
+
+theorem linear_impossible
+    (look : g[0]? = some (.arr (.var i) (.var i)))
+    (h : HasType d g linearPayload t) : False := by
+  obtain ⟨a, c, ka, outer⟩ := lambda_body h rfl
+  obtain ⟨b, c', kb, body⟩ := lambda_body outer rfl
+  exact call_impossible body (by simpa using look)
+
+/-- The closed test succeeds, although no declaration at a fresh atom works. -/
+theorem counterexample :
+    F1.Typable (test linearPayload) ∧
+    ∀ (d : List Kind) (g : List Ty) (i : Nat) (t : Ty),
+      g[0]? = some (.arr (.var i) (.var i)) → ¬ F1.HasType d g linearPayload t :=
+  ⟨⟨[],[],_,trivial,by simp,linear_accepted⟩,
+   fun _ _ _ _ look h => linear_impossible look (F1.Embedding.hasType_embed h)⟩
 
 end FrontierResearch.Lowering.FreshAtom
