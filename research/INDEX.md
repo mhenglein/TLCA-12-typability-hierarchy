@@ -924,6 +924,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.
 
+- [C227: One complete schedule tests every finite round bound exactly](../research/claims/C227.md) (established)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [C228: A successful non-erasing path implies strong normalization](../research/claims/C228.md) (established)
+  - Owner: unassigned
+  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+
+- [C229: Closed endpoint typing is equivalent to keeping arbitrary passive declarations](../research/claims/C229.md) (established)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [C230: Three-round failures reduce to a last failure at a duplicating head](../research/claims/C230.md) (established)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [C231: Normalizing the copied value first always saves a round](../research/claims/C231.md) (refuted)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [C232: Both three-round questions reduce to a single duplicated call](../research/claims/C232.md) (established)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [C233: An existential failure needs a type conflict at a minimal root](../research/claims/C233.md) (established)
+  - Owner: unassigned
+  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1670,7 +1698,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q186: Do three non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q186.md) (open)
   - Owner: unassigned
-  - Next: In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.
+  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
 
 - [Q187: Can one normal operator serve all its one-round inputs at a shared F₁ declaration?](../research/questions/Q187.md) (resolved)
   - Owner: unassigned
@@ -1738,8 +1766,40 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q203: Can a three-round source always receive the type computed from its normal form?](../research/questions/Q203.md) (open)
   - Owner: unassigned
-  - Next: In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
 
 - [Q204: Can the result of a two-round source be chosen before its final arrow is built?](../research/questions/Q204.md) (resolved)
   - Owner: unassigned
   - Next: In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.
+
+- [Q205: Can one deterministic schedule test every non-erasing round bound exactly?](../research/questions/Q205.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [Q206: Does one successful non-erasing path guarantee strong normalization?](../research/questions/Q206.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+
+- [Q207: Can both three-round questions be reduced to a last failure?](../research/questions/Q207.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [Q208: Does closed endpoint typing imply the uniform open statement?](../research/questions/Q208.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [Q209: Can normalizing the copied value alone save a remaining development?](../research/questions/Q209.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [Q210: Can both three-round questions be reduced to one bare duplicated call?](../research/questions/Q210.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q203 recover the uniform endpoint judgment before the bare root copies its argument.
+
+- [Q211: Does every failure of existential three-round typing give a minimal root with a type conflict?](../research/questions/Q211.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+
+- [Q212: Can self-application fail in three rounds when its operand is unfinished?](../research/questions/Q212.md) (open)
+  - Owner: unassigned
+  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.

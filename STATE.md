@@ -18,7 +18,9 @@ The program discards the computation b[u/x]. The type checker still has to check
 
 **One declaration can handle a whole list and itself.** In (λd.h (d m) (d (d n)) (d d)) U, all five occurrences of d share a type. The list and depths can vary. Let U be a normal lambda using its parameter, h a free variable and the external inputs able to normalize in two rounds. Any three-round path for this program suffices to type the unreduced program in F₁. The self-call can be absent or repeated. [Full statement](research/claims/C225.md) · [Exact schedule test](research/claims/C222.md) · [Self-call construction](research/claims/C221.md) · [Lean client](reviews/2026-12-12-pair-exact.lean)
 
-[Can the endpoint rule extend to three rounds?](research/questions/Q203.md) The [general three-round question](research/questions/Q186.md) includes arbitrary programs and asks for any F₁ type.
+**Three rounds now come down to one call.** In (λx.b) a, suppose the result b[a/x] already has a typing. Can one type declaration for the argument serve every use of x? For [the predicted endpoint type](research/questions/Q203.md) and [any F₁ type](research/questions/Q186.md), the [bare call reduction](research/claims/C232.md) removes all surrounding syntax. For the second question, a failure would require [two incompatible types for a](research/claims/C233.md). Every proper part and every immediate reduct would already have a typing in a minimal failure. Self-application (λx.x x) a works for every normal a in this class. [Unfinished operands](research/questions/Q212.md) remain open.
+
+[One schedule tests any round bound](research/claims/C227.md) · [Why all orders terminate](research/claims/C228.md) · [What closed programs tell us](research/claims/C229.md) · [A failed shortcut](research/claims/C231.md) · [Recheck the reductions](reviews/2026-12-12-three.md)
 
 The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
 
@@ -129,6 +131,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
+| [#212 · Unfinished self-call](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/212) | Can the self-call declaration be recovered before its argument finishes? [Test](research/questions/Q212.md) |
 | [#203 · Three-round endpoint](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/203) | Does the normal result still give a usable type after one more round? [Statement and first test](research/questions/Q203.md) |
 | [#186 · Three parallel rounds](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/186) | Does the two-round theorem extend to any three non-erasing parallel developments? [Current boundary](research/questions/Q186.md) |
 | [#166 · Closed lambda](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/166) | Can a closed argument force two first-order binders even when all types can change? [Test](research/questions/Q166.md) |

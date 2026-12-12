@@ -7723,11 +7723,14 @@
         "C144"
       ],
       "evidence": [
-        "formal/FrontierResearch/Lowering/CriticalSpine.lean"
+        "formal/FrontierResearch/Lowering/CriticalSpine.lean",
+        "research/claims/C232.md"
       ],
       "reviews": [
         "reviews/2026-12-12-two-steps.md",
-        "reviews/2026-12-12-two-steps.lean"
+        "reviews/2026-12-12-two-steps.lean",
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
       ]
     },
     {
@@ -8000,7 +8003,7 @@
       "status": "open",
       "path": "research/questions/Q186.md",
       "owner": "",
-      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
       "depends_on": [
         "C147",
         "C208",
@@ -8016,7 +8019,10 @@
         "C222",
         "C224",
         "C225",
-        "C226"
+        "C226",
+        "C230",
+        "C232",
+        "C233"
       ],
       "evidence": [
         "research/claims/C147.md",
@@ -8035,7 +8041,10 @@
         "research/claims/C222.md",
         "research/claims/C224.md",
         "research/claims/C225.md",
-        "research/claims/C226.md"
+        "research/claims/C226.md",
+        "research/claims/C230.md",
+        "research/claims/C232.md",
+        "research/claims/C233.md"
       ],
       "reviews": []
     },
@@ -8646,7 +8655,9 @@
       ],
       "reviews": [
         "reviews/2026-12-12-self.md",
-        "reviews/2026-12-12-self.lean"
+        "reviews/2026-12-12-self.lean",
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
       ]
     },
     {
@@ -8693,7 +8704,9 @@
       ],
       "reviews": [
         "reviews/2026-12-12-pair-exact.md",
-        "reviews/2026-12-12-pair-exact.lean"
+        "reviews/2026-12-12-pair-exact.lean",
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
       ]
     },
     {
@@ -8830,15 +8843,23 @@
       "status": "open",
       "path": "research/questions/Q203.md",
       "owner": "",
-      "next_step": "In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
       "depends_on": [
         "C224",
-        "C225"
+        "C225",
+        "C229",
+        "C230",
+        "C231",
+        "C232"
       ],
       "evidence": [
         "research/claims/C224.md",
         "research/claims/C225.md",
-        "reviews/2026-12-12-pair-exact.lean"
+        "reviews/2026-12-12-pair-exact.lean",
+        "research/claims/C229.md",
+        "research/claims/C230.md",
+        "research/claims/C231.md",
+        "research/claims/C232.md"
       ],
       "reviews": [
         "reviews/2026-12-12-pair-exact.md",
@@ -8863,6 +8884,318 @@
         "reviews/2026-12-12-pair-exact.md",
         "reviews/2026-12-12-pair-exact.lean"
       ]
+    },
+    {
+      "id": "C227",
+      "title": "One complete schedule tests every finite round bound exactly",
+      "status": "established",
+      "path": "research/claims/C227.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C147",
+        "C222"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/Sweep.lean",
+        "formal/FrontierResearch/Lowering/SelfEarly.lean",
+        "formal/FrontierResearch/Lowering/SelfSteps.lean",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "C228",
+      "title": "A successful non-erasing path implies strong normalization",
+      "status": "established",
+      "path": "research/claims/C228.md",
+      "owner": "",
+      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "depends_on": [
+        "C227"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/SweepSafe.lean",
+        "formal/FrontierResearch/Lowering/SweepStrong.lean",
+        "formal/FrontierResearch/Lowering/Sweep.lean",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "C229",
+      "title": "Closed endpoint typing is equivalent to keeping arbitrary passive declarations",
+      "status": "established",
+      "path": "research/claims/C229.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C224",
+        "C227"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ThreeUniform.lean",
+        "formal/FrontierResearch/Lowering/PairType.lean",
+        "formal/FrontierResearch/Lowering/PairResult.lean",
+        "formal/FrontierResearch/Lowering/PairExact.lean",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "C230",
+      "title": "Three-round failures reduce to a last failure at a duplicating head",
+      "status": "established",
+      "path": "research/claims/C230.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C228",
+        "C229",
+        "C143",
+        "C070",
+        "C198",
+        "C200"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ThreeCore.lean",
+        "formal/FrontierResearch/Lowering/ThreeUniform.lean",
+        "formal/FrontierResearch/Lowering/SweepStrong.lean",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "C231",
+      "title": "Normalizing the copied value first always saves a round",
+      "status": "refuted",
+      "path": "research/claims/C231.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C227",
+        "C224"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ThreeDelay.lean",
+        "formal/FrontierResearch/Lowering/Sweep.lean",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "C232",
+      "title": "Both three-round questions reduce to a single duplicated call",
+      "status": "established",
+      "path": "research/claims/C232.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C230",
+        "C203"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ThreeSpine.lean",
+        "formal/FrontierResearch/Lowering/ThreeCore.lean",
+        "formal/FrontierResearch/Lowering/CriticalSpine.lean",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "C233",
+      "title": "An existential failure needs a type conflict at a minimal root",
+      "status": "established",
+      "path": "research/claims/C233.md",
+      "owner": "",
+      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "depends_on": [
+        "C232",
+        "C228",
+        "C221",
+        "C158",
+        "C144"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ThreeRoot.lean",
+        "formal/FrontierResearch/Lowering/ThreeSpine.lean",
+        "formal/FrontierResearch/Lowering/ThreeCore.lean",
+        "formal/FrontierResearch/Lowering/CriticalSpine.lean",
+        "formal/FrontierResearch/Lowering/SelfClient.lean",
+        "formal/FrontierResearch/Lowering/CriticalDemands.lean",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "Q205",
+      "title": "Can one deterministic schedule test every non-erasing round bound exactly?",
+      "status": "resolved",
+      "path": "research/questions/Q205.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C227"
+      ],
+      "evidence": [
+        "research/claims/C227.md",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "Q206",
+      "title": "Does one successful non-erasing path guarantee strong normalization?",
+      "status": "resolved",
+      "path": "research/questions/Q206.md",
+      "owner": "",
+      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "depends_on": [
+        "C228"
+      ],
+      "evidence": [
+        "research/claims/C228.md",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "Q207",
+      "title": "Can both three-round questions be reduced to a last failure?",
+      "status": "resolved",
+      "path": "research/questions/Q207.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C230"
+      ],
+      "evidence": [
+        "research/claims/C230.md",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "Q208",
+      "title": "Does closed endpoint typing imply the uniform open statement?",
+      "status": "resolved",
+      "path": "research/questions/Q208.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C229"
+      ],
+      "evidence": [
+        "research/claims/C229.md",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "Q209",
+      "title": "Can normalizing the copied value alone save a remaining development?",
+      "status": "resolved",
+      "path": "research/questions/Q209.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C231"
+      ],
+      "evidence": [
+        "research/claims/C231.md",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "Q210",
+      "title": "Can both three-round questions be reduced to one bare duplicated call?",
+      "status": "resolved",
+      "path": "research/questions/Q210.md",
+      "owner": "",
+      "next_step": "In Q203 recover the uniform endpoint judgment before the bare root copies its argument.",
+      "depends_on": [
+        "C232"
+      ],
+      "evidence": [
+        "research/claims/C232.md",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "Q211",
+      "title": "Does every failure of existential three-round typing give a minimal root with a type conflict?",
+      "status": "resolved",
+      "path": "research/questions/Q211.md",
+      "owner": "",
+      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "depends_on": [
+        "C233"
+      ],
+      "evidence": [
+        "research/claims/C233.md",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-three.md",
+        "reviews/2026-12-12-three.lean"
+      ]
+    },
+    {
+      "id": "Q212",
+      "title": "Can self-application fail in three rounds when its operand is unfinished?",
+      "status": "open",
+      "path": "research/questions/Q212.md",
+      "owner": "",
+      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "depends_on": [
+        "C233"
+      ],
+      "evidence": [
+        "research/claims/C233.md",
+        "reviews/2026-12-12-three.lean"
+      ],
+      "reviews": []
     }
   ]
 }
