@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.Sweep
 import FrontierResearch.Lowering.SelfPath
 
 /-! The exact difference between the schedule test and the original
@@ -8,55 +9,10 @@ open NestDepth (Neutral Finishes)
 open NestPath (Ends expand)
 open BatchSpec (Active)
 
-private theorem grows (e : Develop m n) (i : Nat) : occurrences i m ≤ occurrences i n := by
-  induction e generalizing i with
-  | var => exact Nat.le_refl _
-  | lam _ ih => exact ih (i+1)
-  | app _ _ ih jh => exact Nat.add_le_add (ih i) (jh i)
-  | beta _ _ keep ih jh =>
-    rw [RelevantSupport.occurrences_inst]
-    exact Nat.add_le_add (ih (i+1))
-      (Nat.le_trans (jh i) (Nat.le_mul_of_pos_right _ keep))
-
-/-- Simultaneously chosen contractions can be joined. A contracted
-binder remains used below a further non-erasing development. -/
+/-- Both choices reach the same complete development. -/
 theorem diamond (left : Develop a b) (right : Develop a c) :
-    ∃ d, Develop b d ∧ Develop c d := by
-  induction left generalizing c with
-  | var => cases right; exact ⟨_,.var _,.var _⟩
-  | lam _ ih =>
-    cases right with
-    | lam h =>
-      obtain ⟨_,l,r⟩ := ih h
-      exact ⟨_,.lam l,.lam r⟩
-  | app funstep _ f u =>
-    cases right with
-    | app fn arg =>
-      obtain ⟨_,l,r⟩ := f fn
-      obtain ⟨_,x,y⟩ := u arg
-      exact ⟨_,.app l x,.app r y⟩
-    | beta fn arg keep =>
-      obtain ⟨_,l,r⟩ := f (.lam fn)
-      obtain ⟨_,x,y⟩ := u arg
-      cases r with
-      | lam j =>
-        have pos := Nat.lt_of_lt_of_le keep (grows j 0)
-        -- A development of a lambda also starts here at a lambda.
-        cases funstep
-        cases l with
-        | lam i => exact ⟨_,.beta i x pos,SelfSteps.plug j y⟩
-  | beta _ _ keep f u =>
-    cases right with
-    | app fn arg =>
-      cases fn with
-      | lam body =>
-        obtain ⟨_,l,r⟩ := f body
-        obtain ⟨_,x,y⟩ := u arg
-        exact ⟨_,SelfSteps.plug l x,.beta r y (Nat.lt_of_lt_of_le keep (grows l 0))⟩
-    | beta fn arg _ =>
-      obtain ⟨_,l,r⟩ := f fn
-      obtain ⟨_,x,y⟩ := u arg
-      exact ⟨_,SelfSteps.plug l x,SelfSteps.plug r y⟩
+    ∃ d, Develop b d ∧ Develop c d :=
+  ⟨_,Sweep.triangle left,Sweep.triangle right⟩
 
 /-- Two rounds to a normal image. An operator that calls its argument
 requires any final leading lambda to be visible after the first round. -/
