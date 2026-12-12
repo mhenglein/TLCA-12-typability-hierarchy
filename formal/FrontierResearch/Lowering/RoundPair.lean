@@ -146,4 +146,114 @@ private theorem finish_app
     obtain ⟨t,app,final⟩ := use_scheme (fit.2 _ _ rfl rfl) call hf hu res.1
     exact ⟨t,app,final,by simp⟩
 
+private def Route (m n : Term) : Prop :=
+  ∀ {d g e s w}, Env d g e s m → Develop (subst s n) w →
+    Good e w → Typed d g e m (subst s n) w
+
+private def extend (a : Term) (s : Nat → Term) : Nat → Term
+  | 0 => a
+  | i+1 => s i
+
+private theorem under_substitution (s : Nat → Term) (b u : Term) :
+    subst s (inst b u) = subst (extend (subst s u) s) b := by
+  simp only [inst, TermCandidates.subst_subst]
+  congr 1
+  funext i
+  cases i <;> rfl
+
+private theorem as_instance (s : Nat → Term) (b u : Term) :
+    subst s (inst b u) = inst (subst (lift s) b) (subst s u) := by
+  simp only [inst, TermCandidates.subst_subst]
+  congr 1
+  funext i
+  cases i with
+  | zero => rfl
+  | succ i =>
+    simp only [one,subst,lift,TermCandidates.subst_rename]
+    exact ((VariableSpine.subst_vars (s i) id).trans (rename_id _)).symm
+
+private theorem begin_env (m : Term) :
+    Env [] (context (freeWidth m)) (fun _ => bottom) Term.var m := by
+  intro i use
+  have bound : i < freeWidth m := by
+    exact Nat.lt_of_not_ge (fun far => (Nat.ne_of_gt use) (OneUnusedSplice.no_far_use m i far))
+  exact ⟨bottom,.var i,by simp [context,bound],kb,.var i,rfl,rfl,by simp⟩
+
+/- The four independent scope and support obligations are explicit
+parameters until their proofs are integrated. -/
+section
+variable (under_bottom : ∀ {d g e s b}, Env d g e s (.lam b) →
+    Env d (bottom :: g) (bind bottom e) (lift s) b)
+  (under_fresh : ∀ {d g e s b}, Env d g e s (.lam b) →
+    Env (.star :: d) (.var 0 :: g.map (Ty.rename Nat.succ)) (fresh e) (lift s) b)
+  (fresh_good : ∀ {e c}, Good e (.lam c) → calls 0 c = false → Good (fresh e) c)
+  (support : ∀ {B U W} (e : Nat → Ty), 0 < occurrences 0 B →
+    Develop (inst B U) W → Good e W → ∃ V, Develop U V ∧ Good e V)
+include under_bottom under_fresh fresh_good support
+
+private theorem restore (dev : Develop m n) : Route m n := by
+  induction dev with
+  | var i =>
+    intro d g e s w env second ok
+    obtain ⟨p,v,look,kp,step,nv,fit⟩ := env i (by simp [occurrences])
+    have unique : some v = some w :=
+      (NormalHead.normalDevelopment_complete step nv).symm.trans
+        (NormalHead.normalDevelopment_complete second ok.1)
+    cases Option.some.inj unique
+    exact ⟨p,.var look kp,fit⟩
+  | @lam b B _ ih =>
+    intro d g e s w env second ok
+    change Develop (.lam (subst (lift s) B)) w at second
+    cases second with
+    | @lam _ c inner =>
+      cases test : calls 0 c with
+      | false =>
+        obtain ⟨p,hp,fit⟩ := ih (under_fresh env) inner (fresh_good ok test)
+        refine ⟨.all .star (.arr (.var 0) p),.gen (.lam (.var rfl) hp),trivial,?_⟩
+        rintro z t _ eq
+        cases Term.lam.inj eq
+        unfold Scheme
+        rw [if_neg (by simp [test])]
+        exact ⟨p,rfl,fit.1⟩
+      | true =>
+        obtain ⟨p,hp,fit⟩ := ih (under_bottom env) inner (good_lam ok)
+        refine ⟨.arr bottom p,.lam kb hp,trivial,?_⟩
+        rintro z t _ eq
+        cases Term.lam.inj eq
+        unfold Scheme
+        rw [if_pos test]
+        exact ⟨p,rfl,fit.1⟩
+  | app _ _ l r =>
+    intro d g e s w env second ok
+    exact finish_app
+      (fun h => l (s := s) (fun i use => env i (by simp only [occurrences]; omega)) h)
+      (fun h => r (s := s) (fun i use => env i (by simp only [occurrences]; omega)) h)
+      second ok
+  | @beta b B u U _ _ pos l r =>
+    intro d g e s w env second ok
+    have used : 0 < occurrences 0 (subst (lift s) B) := by
+      rwa [RelevantSupport.occurrences_lift]
+    have image := second
+    rw [as_instance] at image
+    obtain ⟨v,sub,good⟩ := support e used image ok
+    obtain ⟨p,hp,fit⟩ := r (s := s)
+      (fun i use => env i (by simp only [occurrences]; omega)) sub good
+    have kp := F1.Boundary.typing_is_proper hp
+    have contextBody : Env d (p :: g) e (extend (subst s U) s) b := by
+      rintro (_ | i) use
+      · exact ⟨p,v,rfl,kp,sub,good.1,fit⟩
+      · exact env i (by simp only [occurrences]; omega)
+    rw [under_substitution] at second ⊢
+    obtain ⟨q,hq,final⟩ := l contextBody second ok
+    exact ⟨q,.app (.lam kp hq) hp,final⟩
+
+/-- Two successive positive developments to full β-normal form suffice
+to type the original raw term, including terms with free variables. -/
+theorem typable_of_scope_and_support (first : Develop m n) (second : Develop n w) (nf : redexes w = 0) :
+    F1.Typable m := by
+  have eq : subst Term.var n = n := (VariableSpine.subst_vars n id).trans (rename_id n)
+  obtain ⟨q,hq,_⟩ := restore under_bottom under_fresh fresh_good support first (begin_env m) (by rwa [eq]) (w := w) ⟨nf,by simp⟩
+  exact ⟨[],_,q,trivial,fun _ h => (List.mem_replicate.mp h).2 ▸ kb,hq⟩
+end
+
 end FrontierResearch.Lowering.RoundPair
