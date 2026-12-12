@@ -1,4 +1,4 @@
-import FrontierResearch.Lowering.RoundPair
+import FrontierResearch.Lowering.RoundPairSelf
 
 namespace RoundPairReview
 open FrontierResearch FrontierResearch.Problem5 FrontierResearch.Lowering
@@ -76,5 +76,83 @@ private abbrev retBody := Term.lam (.lam z)
 theorem returned : Develop ret (.lam retBody) ∧ Develop (.lam retBody) (.lam retBody) ∧
     redexes (.lam retBody) = 0 :=
   ⟨.lam (.lam (.lam (.beta (.refl x) (.refl z) (by decide)))),.refl _,rfl⟩
+
+-- A closed lambda returning a lambda. Applying it to itself returns
+-- λh.h L. The sample also includes an open variable and a redex.
+private abbrev L := Term.lam (.lam (.app x y))
+private abbrev II := Term.app I I
+private abbrev sample := [I, L, x, II]
+open RoundPairSelf (Ready program scheme body)
+
+private theorem identityReady : Ready I :=
+  ⟨I,I,.refl _,.beta (.refl x) (.refl I) (by decide),rfl⟩
+
+private theorem lambdaReady : Ready L :=
+  ⟨L,.lam (.app x L),.refl _,
+    .beta (.refl (.lam (.app x y))) (.refl L) (by decide),rfl⟩
+
+private theorem varied : ∀ v ∈ sample, Ready v ∧ freeWidth v ≤ 1 := by
+  intro v mem
+  simp only [sample,List.mem_cons,List.not_mem_nil,or_false] at mem
+  rcases mem with rfl | rfl | rfl | rfl
+  · exact ⟨identityReady,by decide⟩
+  · exact ⟨lambdaReady,by decide⟩
+  · exact ⟨⟨x,xx,.refl _,.refl _,rfl⟩,by decide⟩
+  · have step : Develop II I := .beta (.refl x) (.refl I) (by decide)
+    exact ⟨⟨I,I,step,step,rfl⟩,by decide⟩
+
+example : ∃ a b w, Develop (program sample) a ∧ Develop a b ∧
+    Develop b w ∧ redexes w = 0 :=
+  RoundPairSelf.three (by decide) (fun v mem => (varied v mem).1)
+
+-- Δ is normal but fails the input condition. It would have to finish
+-- Δ Δ in one non-erasing round.
+example : ¬ Ready D := by
+  rintro ⟨v,w,d,t,nf⟩
+  have eq : D = v := by
+    cases d with
+    | lam db =>
+      cases db with
+      | app dl dr => cases dl; cases dr; rfl
+  subst v
+  have bad := NormalHead.normalDevelopment_complete t nf
+  rw [show normalDevelopment (.app D D) = none by decide] at bad
+  contradiction
+
+-- Even a single call on I can genuinely require all three rounds.
+private abbrev oneCall := program [I]
+private abbrev midCall := Term.app x (.app D I)
+private theorem forced (d : Develop oneCall u) : u = oneCall ∨ u = midCall := by
+  have nf : redexes (body [I]) = 0 := rfl
+  have fixed : ∀ {s t}, Develop s t → redexes s = 0 → s = t := by
+    intro s t dev normal
+    induction dev with
+    | var => rfl
+    | lam _ ih => exact congrArg Term.lam (ih normal)
+    | app _ _ l r =>
+      unfold redexes at normal
+      rw [l (by omega), r (by omega)]
+    | @beta b _ v _ =>
+      change 1 + redexes b + redexes v = 0 at normal
+      omega
+  cases d with
+  | app h a =>
+    obtain rfl := (fixed h nf).symm
+    obtain rfl := (fixed a rfl).symm
+    exact .inl rfl
+  | beta h a =>
+    obtain rfl := (fixed h nf).symm
+    obtain rfl := (fixed a rfl).symm
+    exact .inr rfl
+
+theorem notTwoRounds (p : Develop oneCall u) (q : Develop u w) : 0 < redexes w := by
+  apply Nat.pos_of_ne_zero
+  intro nf
+  have test := normalDevelopment_complete q nf
+  rcases forced p with rfl | rfl
+  · rw [show normalDevelopment oneCall = none by decide] at test
+    contradiction
+  · rw [show normalDevelopment midCall = none by decide] at test
+    contradiction
 
 end RoundPairReview
