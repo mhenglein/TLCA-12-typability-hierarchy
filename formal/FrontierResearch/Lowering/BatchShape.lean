@@ -3,7 +3,8 @@ import FrontierResearch.Lowering.BatchSpec
 /-! Each eligible input forces restrictions at every call in the body.
 Even a contraction around a call must leave its developed argument normal.
 The depth d tracks the index of the parameter below nested binders. -/
-namespace FrontierResearch.Lowering.Batch
+namespace FrontierResearch.Lowering.BatchShape
+open BatchSpec
 
 open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
 open FreeHeadLowering (bottom)
@@ -236,4 +237,4 @@ theorem limits {b v : Term} (nf : redexes b = 0) (ready : Ready b v) :
   apply limits_aux b v 0 v_nf nf
   exact ⟨w, by simpa [inst, subAt] using dev, w_nf⟩
 
-end FrontierResearch.Lowering.Batch
+end FrontierResearch.Lowering.BatchShape

@@ -3,8 +3,10 @@ import FrontierResearch.Lowering.BatchSpec
 /-! Type a normal operator once a returning input rules out a second
 argument at every call of x. The invariant tracks a result type only
 when such a call can itself be the next argument of x. -/
-namespace FrontierResearch.Lowering.Batch
-open Problem5 Problem5.Omega Subject SingleRedex FixedOperator CriticalDemands
+namespace FrontierResearch.Lowering.BatchBody
+open BatchSpec
+open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
+open CriticalDemands (context)
 open FreeHeadLowering (bottom)
 open NormalHead (Develop)
 open CriticalPositiveCall (declaration)
@@ -136,4 +138,4 @@ theorem supply_mixed (ret : Returns v) (act : Active u) (nf : redexes b = 0)
   rw [ctx,ctx]
   exact h
 
-end FrontierResearch.Lowering.Batch
+end FrontierResearch.Lowering.BatchBody

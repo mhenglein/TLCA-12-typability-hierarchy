@@ -2,9 +2,11 @@ import FrontierResearch.Lowering.BatchSpec
 
 /-! Specialize the common domain at a normal input. All free term
 variables keep type bottom, including those shared with the operator. -/
-namespace FrontierResearch.Lowering.Batch
+namespace FrontierResearch.Lowering.BatchInput
+open BatchSpec
 
-open Problem5 Problem5.Omega Subject SingleRedex FixedOperator CriticalDemands
+open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
+open CriticalDemands (context)
 open FreeHeadLowering (bottom)
 open CriticalPositiveCall (declaration declaration_type)
 open RoundPairSelf (input)
@@ -192,4 +194,4 @@ theorem serve_mixed (nf : redexes v = 0) (width : freeWidth v ≤ n)
     (mixed_sub F G)
   exact Eq.mpr (congrArg (F1.HasType [] _ _) eq) arg
 
-end FrontierResearch.Lowering.Batch
+end FrontierResearch.Lowering.BatchInput

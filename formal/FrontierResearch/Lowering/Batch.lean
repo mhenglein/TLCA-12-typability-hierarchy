@@ -4,6 +4,7 @@ import FrontierResearch.Lowering.BatchInput
 
 /-! One closed declaration chosen before any family of inputs. -/
 namespace FrontierResearch.Lowering.Batch
+open BatchSpec BatchShape BatchBody BatchInput
 open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
 open CriticalDemands (context)
 open FreeHeadLowering (bottom)

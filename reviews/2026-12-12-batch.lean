@@ -6,7 +6,7 @@ open FrontierResearch FrontierResearch.Problem5 FrontierResearch.Lowering
 open Subject SingleRedex FixedOperator NormalHead
 open FreeHeadLowering (bottom)
 open CriticalDemands (context)
-open Batch (Ready Active Returns)
+open BatchSpec (Ready Active Returns)
 
 private abbrev x := Term.var 0
 private abbrev y := Term.var 1

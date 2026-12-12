@@ -2,8 +2,9 @@ import FrontierResearch.Lowering.RoundPairSelf
 
 /-! A fixed normal operator applied separately to a family of normal inputs.
 The final receiver and other free variables have type bottom. -/
-namespace FrontierResearch.Lowering.Batch
-open Problem5 Problem5.Omega Subject SingleRedex FixedOperator CriticalDemands
+namespace FrontierResearch.Lowering.BatchSpec
+open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
+open CriticalDemands (context)
 open FreeHeadLowering (bottom)
 open NormalHead (Develop)
 open CriticalPositiveCall (declaration)
@@ -51,4 +52,4 @@ def Serves (n : Nat) (p : Ty) (v : Term) : Prop :=
   ∀ {f : Term}, F1.HasType [] (p :: context n) f p →
     ∃ t, F1.HasType [] (p :: context n) (.app f (rename Nat.succ v)) t
 
-end FrontierResearch.Lowering.Batch
+end FrontierResearch.Lowering.BatchSpec
