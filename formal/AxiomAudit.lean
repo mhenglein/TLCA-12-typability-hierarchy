@@ -2973,3 +2973,14 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeSingle.test
 #print axioms FrontierResearch.Lowering.ProbeSingle.flexible
 #print axioms FrontierResearch.Lowering.ProbeSingle.critical
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.spine
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.run
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.wrap
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.shape
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.encode
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.exposes
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.exact_iff
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.fits_iff
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.payload
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.One
+#print axioms FrontierResearch.Lowering.ProbeSingleRedex.reduction

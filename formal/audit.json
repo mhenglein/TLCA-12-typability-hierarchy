@@ -14855,6 +14855,61 @@
       "name": "FrontierResearch.Lowering.ProbeSingle.critical",
       "module": "FrontierResearch.Lowering.ProbeSingle",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.spine",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.run",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.wrap",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.shape",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.encode",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.exposes",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.exact_iff",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.fits_iff",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.payload",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.One",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleRedex.reduction",
+      "module": "FrontierResearch.Lowering.ProbeSingleRedex",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     }
   ]
 }

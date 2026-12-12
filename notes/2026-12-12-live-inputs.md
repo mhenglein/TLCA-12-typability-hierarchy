@@ -26,3 +26,7 @@ For an order-two control try H at the identity and any closed unary G. The same 
 ## Retyping route for Q170
 
 Read λy.b with an F₁ derivation. Track which subterms may change type. Assign y one quantified argument returning ⊥. Assign each new receiver ⊥ when its surrounding lambda can change type. A spine with either kind of head may take arguments at different types and still supply the old result. In a constrained application keep both children at their old types and reject a bare use of y there. Prove the replay by induction over the actual typing, including implicit type rules. Prove coverage of normal inputs by raw syntax. Transfer the result through ProbeMixed.critical_one with nonempty prefixes and test a rejected body that can still be retyped.
+
+## Reduction for Q171
+
+For a closed lambda V use P = ProjectionGuard.operator V, I = λv.v, K = λa.λb.a. The proposed test is λy.(λz.z P K y) I. At a lambda introduction for V with type A → B, P takes W → (A → B) where W is the type of K. Give z the polymorphic identity type, use it at the type of P, apply to K and then y:A. Replay type operations outside the lambda. In the other direction contract the redex and the identity, remove the projections inside P K and contract V y under λy. Because V is a lambda this last step recovers V exactly. Verify capture avoidance on open terms. Check both occurrence counts and a rejection by Q170 on the unreduced syntax.
