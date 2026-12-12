@@ -84,14 +84,14 @@ private theorem operator (dev : Develop a (.lam b)) (nf : redexes b = 0)
   rw [LiveReplay.read,eq] at h
   exact h
 
-private theorem close (typed : F1.HasType [] (context n) a p) (self : SelfSpec.AcceptsSelf p) :
+theorem close (typed : F1.HasType [] (context n) a p) (self : SelfSpec.AcceptsSelf p) :
     F1.Typable (.app Term.selfApp a) := by
   have kp := F1.Boundary.typing_is_proper typed
   obtain ⟨r,b⟩ := self (f := .var 0) (g := p :: context n) (.var rfl kp)
   exact ⟨[],_,r,trivial,wf n,.app (.lam kp b) typed⟩
 
 /-- Once a value accepts any arrow, pass it its own first instance. -/
-private theorem any_arrow (r : Ty) : SelfSpec.AcceptsSelf
+theorem any_arrow (r : Ty) : SelfSpec.AcceptsSelf
     (.all .star (.all .star (.arr (.arr (.var 1) (.var 0)) r))) := by
   intro g f fn
   have right := F1.HasType.inst (.inst fn kb) kb
