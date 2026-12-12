@@ -64,8 +64,8 @@ theorem normal_family (nf : redexes v = 0) (width : freeWidth v ≤ n)
     exact ⟨_,hv⟩
 
 private theorem family_input
-    (hv : F1.HasType [] (context n) v (.all .star (.arr (.var 0) r))) :
-    ∃ f, F1.HasKind [] f unary ∧ F1.HasType [] (context n) v (input f) := by
+    (hv : F1.HasType [] g v (.all .star (.arr (.var 0) r))) :
+    ∃ f, F1.HasKind [] f unary ∧ F1.HasType [] g v (input f) := by
   have kr : F1.HasKind [.star] r .star := by
     cases F1.Boundary.typing_is_proper hv with
     | all body => cases body with | arr _ k => exact k
@@ -119,56 +119,74 @@ private theorem mixed_from_input (kf : F1.HasKind [] f unary) :
     .app (F1.Boundary.kind_rename kf (fun {_ _} h => h)) ka
   exact .all (.arr (.sym (.beta kvar ka ka)) (.sym (.beta kvar kfa kfa)))
 
-private theorem active_input (hv : F1.HasType [] (context n) v (.arr bottom bottom)) :
-    ∃ f g, F1.HasKind [] f unary ∧ F1.HasKind [] g unary ∧
-      F1.HasType [] (context n) v (mixedArg f g) := by
-  have lifted : F1.HasType [.star] (List.map (Ty.rename Nat.succ) (context n)) v
-      (.arr bottom bottom) := by
-    simpa [context, bottom, Ty.rename, upRen] using CriticalHead.empty_to_kinds hv
-  have argument := F1.HasType.conv (.gen lifted) mixed_constant
-    (F1.conv_wellKinded mixed_constant).2
-  exact ⟨constBottom, idConstructor, constBottom_kind, idConstructor_kind, argument⟩
+private theorem active_input (hv : F1.HasType [] g v (.arr bottom bottom)) :
+    F1.HasType [] g v (mixedArg constBottom idConstructor) := by
+  have lift := F1Abstraction.type_subst (e := [.star])
+    (s := fun i => .var (Nat.succ i)) hv (by simp)
+  have eq : Ty.subst (fun i => .var (Nat.succ i)) = Ty.rename Nat.succ :=
+    funext fun t => ConversionNormal.substVarRename t Nat.succ
+  rw [eq] at lift
+  exact .conv (.gen lift) mixed_constant (F1.conv_wellKinded mixed_constant).2
 
-theorem from_fixed (hv : F1.HasType [] (context n) v (.arr bottom a)) :
-    Serves n (.all .star (.arr fixed r)) v := by
-  intro f head
+/-- Preserve the actual result of each specialization so it can be used
+as the input to a further call. The term context is arbitrary. -/
+theorem call_fixed (head : F1.HasType [] g f (.all .star (.arr fixed r)))
+    (hv : F1.HasType [] g v (.arr bottom a)) :
+    F1.HasType [] g (.app f v) (instantiate r a) := by
   have ka : F1.HasKind [] a .star := by
     cases F1.Boundary.typing_is_proper hv with
     | arr _ resultKind => exact resultKind
-  have arg := SubjectPreservation.typing_weaken_head hv (.all .star (.arr fixed r))
-  have fn := F1.HasType.inst head ka
-  simp only [instantiate, Ty.subst, fixed] at fn
-  exact ⟨_, .app fn arg⟩
+  exact .app (.inst head ka) hv
 
-theorem from_flexible (h : F1.HasType [] (context n) v (.all .star (.arr (.var 0) a))) :
-    Serves n (.all unary (.arr flexible r)) v := by
-  intro f head
-  obtain ⟨inputF, kF, hv⟩ := family_input h
-  have arg := SubjectPreservation.typing_weaken_head hv
-    (.all unary (.arr flexible r))
-  have fn := F1.HasType.inst head kF
-  simp only [instantiate, Ty.subst, flexible] at fn
-  exact ⟨_, .app fn arg⟩
+theorem call_flexible (head : F1.HasType [] g f (.all unary (.arr flexible r)))
+    (hv : F1.HasType [] g v (.all .star (.arr (.var 0) a))) :
+    ∃ F, F1.HasType [] g (.app f v) (instantiate r F) := by
+  obtain ⟨F,kF,arg⟩ := family_input hv
+  exact ⟨F,.app (.inst head kF) arg⟩
 
-theorem from_mixed (h : F1.HasType [] (context n) v (.arr bottom bottom) ∨
-      ∃ a, F1.HasType [] (context n) v (.all .star (.arr (.var 0) a))) :
-    Serves n (.all unary (.all unary (.arr mixed r))) v := by
-  have supply : ∃ F G, F1.HasKind [] F unary ∧ F1.HasKind [] G unary ∧
-      F1.HasType [] (context n) v (mixedArg F G) := by
+theorem call_mixed (head : F1.HasType [] g f (.all unary (.all unary (.arr mixed r))))
+    (h : F1.HasType [] g v (.arr bottom bottom) ∨
+      ∃ a, F1.HasType [] g v (.all .star (.arr (.var 0) a))) :
+    ∃ F G, (F = Ty.abs .star bottom ∨ F = Ty.abs .star (.var 0)) ∧
+      F1.HasType [] g (.app f v)
+        (instantiate (r.subst (liftSub (fun | 0 => F | n+1 => .var n))) G) := by
+  have supply : ∃ F G, (F = constBottom ∨ F = idConstructor) ∧
+      F1.HasKind [] F unary ∧ F1.HasKind [] G unary ∧
+      F1.HasType [] g v (mixedArg F G) := by
     rcases h with mono | ⟨a,poly⟩
-    · exact active_input mono
+    · exact ⟨_,_,.inl rfl,constBottom_kind,idConstructor_kind,active_input mono⟩
     · obtain ⟨G,kG,hv⟩ := family_input poly
       have cv := mixed_from_input kG
-      exact ⟨_,G,idConstructor_kind,kG,.conv hv cv (F1.conv_wellKinded cv).2⟩
-  intro f head
-  obtain ⟨F,G,kF,kG,hv⟩ := supply
-  have arg := SubjectPreservation.typing_weaken_head hv (.all unary (.all unary (.arr mixed r)))
+      exact ⟨_,G,.inr rfl,idConstructor_kind,kG,.conv hv cv (F1.conv_wellKinded cv).2⟩
+  obtain ⟨F,G,alt,kF,kG,arg⟩ := supply
   have fn := F1.HasType.inst (F1.HasType.inst head kF) kG
-  refine ⟨_, .app fn ?_⟩
+  refine ⟨F,G,alt, .app fn ?_⟩
   have eq := congrArg (fun z => Ty.all .star
     (.arr (.app z (.var 0)) (.app z (.app (G.rename Nat.succ) (.var 0)))))
     (mixed_sub F G)
   exact Eq.mpr (congrArg (F1.HasType [] _ _) eq) arg
+
+theorem from_fixed (hv : F1.HasType [] (context n) v (.arr bottom a)) :
+    Serves n (.all .star (.arr fixed r)) v := by
+  intro f head
+  exact ⟨_,call_fixed head (SubjectPreservation.typing_weaken_head hv _)⟩
+
+theorem from_flexible (h : F1.HasType [] (context n) v (.all .star (.arr (.var 0) a))) :
+    Serves n (.all unary (.arr flexible r)) v := by
+  intro f head
+  obtain ⟨_,typed⟩ := call_flexible head (SubjectPreservation.typing_weaken_head h _)
+  exact ⟨_,typed⟩
+
+theorem from_mixed (h : F1.HasType [] (context n) v (.arr bottom bottom) ∨
+      ∃ a, F1.HasType [] (context n) v (.all .star (.arr (.var 0) a))) :
+    Serves n (.all unary (.all unary (.arr mixed r))) v := by
+  intro f head
+  have use := @call_mixed _ _ _ (rename Nat.succ v) head
+  obtain ⟨_,_,_,typed⟩ := use (by
+    rcases h with mono | ⟨a,poly⟩
+    · exact .inl (SubjectPreservation.typing_weaken_head mono _)
+    · exact .inr ⟨a,SubjectPreservation.typing_weaken_head poly _⟩)
+  exact ⟨_,typed⟩
 
 theorem serve_fixed (nf : redexes v = 0) (width : freeWidth v ≤ n) :
     Serves n (.all .star (.arr fixed r)) v := by

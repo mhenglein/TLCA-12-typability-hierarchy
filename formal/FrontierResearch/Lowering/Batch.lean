@@ -109,30 +109,33 @@ private theorem choose (nf : redexes b = 0) (good : Ready b u)
   · intro v j m ready offered f fn
     exact ⟨_,.app fn (typing_weaken_head (fits v j m ready offered) _)⟩
 
-private theorem no_return (nf : redexes b = 0)
-    (nr : ∀ v, Ready b v → ¬ Returns v) : ∃ p, Universal b p := by
-  by_cases arr : ∃ u, Ready b u ∧ declaration u = arrow
+/-- A nonempty collection of inputs that never return a lambda has
+a member whose declaration is available from every input's offers. -/
+theorem common (E : Term → Prop) (someE : ∃ v, E v) (nr : ∀ v, E v → ¬ Returns v) :
+    ∃ u, E u ∧ ∀ v n m, E v → Offers n m v →
+      F1.HasType [] (context n) m (declaration u) := by
+  by_cases arr : ∃ u, E u ∧ declaration u = arrow
   · obtain ⟨u,ready,eq⟩ := arr
-    apply choose nf ready
+    refine ⟨u,ready,?_⟩
     intro v n m h offered
     rw [eq]
     exact offered.call (nr v h)
-  by_cases ident : ∃ u, Ready b u ∧ declaration u = idTy
+  by_cases ident : ∃ u, E u ∧ declaration u = idTy
   · obtain ⟨u,ready,eq⟩ := ident
-    apply choose nf ready
+    refine ⟨u,ready,?_⟩
     intro v n m h offered
     rw [eq]
     exact offered.identity (nr v h) (fun he => arr ⟨v,h,he⟩)
-  have rest : ∀ v, Ready b v → declaration v = bottom ∨ declaration v = poly := by
+  have rest : ∀ v, E v → declaration v = bottom ∨ declaration v = poly := by
     intro v h
     rcases classes (nr v h) with e | e | e | e
     · exact .inl e
     · exact (arr ⟨v,h,e⟩).elim
     · exact (ident ⟨v,h,e⟩).elim
     · exact .inr e
-  by_cases const : ∃ u, Ready b u ∧ declaration u = poly
+  by_cases const : ∃ u, E u ∧ declaration u = poly
   · obtain ⟨u,ready,eq⟩ := const
-    apply choose nf ready
+    refine ⟨u,ready,?_⟩
     intro v n m h offered
     rw [eq]
     have typed := offered.plain (nr v h)
@@ -140,6 +143,16 @@ private theorem no_return (nf : redexes b = 0)
     · rw [bot] at typed
       exact .inst typed (.all (.arr (.var rfl) kb))
     · exact same ▸ typed
+  obtain ⟨u,hu⟩ := someE
+  refine ⟨u,hu,?_⟩
+  intro v n m h offered
+  have eq : ∀ w, E w → declaration w = bottom :=
+    fun w hw => (rest w hw).resolve_right (fun e => const ⟨w,hw,e⟩)
+  rw [eq u hu,← eq v h]
+  exact offered.plain (nr v h)
+
+private theorem no_return (nf : redexes b = 0)
+    (nr : ∀ v, Ready b v → ¬ Returns v) : ∃ p, Universal b p := by
   have first : Ready b (.var 0) := by
     refine ⟨rfl,_,.refl _,?_⟩
     have eq : inst b (.var 0) = rename Nat.pred b := by
@@ -148,11 +161,8 @@ private theorem no_return (nf : redexes b = 0)
       funext i
       cases i <;> rfl
     rw [eq,VariableSpine.redexes_rename,nf]
-  apply choose nf first
-  intro v n m h offered
-  have eq := (rest v h).resolve_right (fun e => const ⟨v,h,e⟩)
-  change F1.HasType [] (context n) m bottom
-  exact eq ▸ offered.plain (nr v h)
+  obtain ⟨_,good,all⟩ := common (Ready b) ⟨_,first⟩ nr
+  exact choose nf good all
 
 private theorem universal (nf : redexes b = 0) : ∃ p, Universal b p := by
   have width : freeWidth b ≤ freeWidth (.lam b) + 1 := by simp only [freeWidth]; omega
