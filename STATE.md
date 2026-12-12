@@ -1,6 +1,8 @@
 # Current research state
 
-**TLCA #12 remains open.** If any counterexample exists, one reaches the identity function I in exactly two β-steps. It can even have the Fω type ∀X.X → X. One step is impossible for a critical counterexample, where all proper parts and all immediate reductions already have F₁ typings. [One-step theorem](research/claims/C202.md) · [Two-step equivalence](research/claims/C204.md)
+**TLCA #12 remains open.** Lean has reduced the full question to two types for one closed normal term. Take any L = λx.x b c with a single use of x and [one fixed Fω type](research/claims/C242.md). Can we always give L both R and R → S in F₁? We may choose both types. That would type L L. This works because every call p K needed for [the earlier reduction](research/claims/C053.md) can be recovered from such a self-application. [Why this suffices](research/claims/C242.md) · [Lean equivalence](formal/FrontierResearch/Lowering/LiveCollapse.lean) · [Open question](research/questions/Q224.md)
+
+If any counterexample exists, one reaches the identity function I in exactly two β-steps. It can even have the Fω type ∀X.X → X. One step is impossible for a critical counterexample, where all proper parts and all immediate reductions already have F₁ typings. [One-step theorem](research/claims/C202.md) · [Two-step equivalence](research/claims/C204.md)
 
 ```text
 (λx.(λ_.I) b) u   →   (λ_.I) (b[u/x])   →   I
@@ -18,7 +20,9 @@ The program discards the computation b[u/x]. The type checker still has to check
 
 **One declaration can handle a whole list and itself.** In (λd.h (d m) (d (d n)) (d d)) U, all five occurrences of d share a type. The list and depths can vary. Let U be a normal lambda using its parameter, h a free variable and the external inputs able to normalize in two rounds. Any three-round path for this program suffices to type the unreduced program in F₁. The self-call can be absent or repeated. [Full statement](research/claims/C225.md) · [Exact schedule test](research/claims/C222.md) · [Self-call construction](research/claims/C221.md) · [Lean client](reviews/2026-12-12-pair-exact.lean)
 
-**Three rounds now come down to one call.** In (λx.b) a, suppose the result b[a/x] already has a typing. Can one type declaration for the argument serve every use of x? For [the predicted endpoint type](research/questions/Q203.md) and [any F₁ type](research/questions/Q186.md), the [bare call reduction](research/claims/C232.md) removes all surrounding syntax. For the second question, a failure would require [two incompatible types for a](research/claims/C233.md). Every proper part and every immediate reduct would already have a typing in a minimal failure. Self-application (λx.x x) a works for every normal a in this class. [Unfinished operands](research/questions/Q212.md) remain open.
+**Three non-erasing rounds give a separate question.** Write Δ = λx.x x. If Δ a reaches normal form in three rounds and a can finish in two, [the original self-call has an F₁ typing](research/claims/C237.md). Allowing a to need all three rounds already includes [every three-round program](research/claims/C238.md). If a a has a typing, a failure at Δ a must rule out [every shared pair](research/claims/C239.md). In a [checked example](research/claims/C240.md) changing just the result type repairs a conflict. [Next test](research/questions/Q225.md) · [Independent checks](reviews/2026-12-12-live.md)
+
+[The prescribed endpoint question](research/questions/Q203.md) and [the question about any F₁ typing](research/questions/Q186.md) both reduce to [one duplicated call](research/claims/C232.md). For the latter, [a minimal failure](research/claims/C233.md) would already have typable proper parts and immediate reducts.
 
 [One schedule tests any round bound](research/claims/C227.md) · [Why all orders terminate](research/claims/C228.md) · [What closed programs tell us](research/claims/C229.md) · [A failed shortcut](research/claims/C231.md) · [Recheck the reductions](reviews/2026-12-12-three.md)
 
@@ -131,7 +135,9 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#212 · Unfinished self-call](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/212) | Can the self-call declaration be recovered before its argument finishes? [Test](research/questions/Q212.md) |
+| [#224 · Full TLCA question](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/224) | Find an arrow and its domain on every closed normal L of the required type. [Exact target](research/questions/Q224.md) |
+| [#225 · Failure of sharing](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/225) | Can every pair fail when a a is already typable? [Test](research/questions/Q225.md) |
+| [#212 · Unfinished self-call](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/212) | Equivalent to #186 even for closed operands requiring exactly three rounds. [Proof](research/claims/C238.md) |
 | [#203 · Three-round endpoint](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/203) | Does the normal result still give a usable type after one more round? [Statement and first test](research/questions/Q203.md) |
 | [#186 · Three parallel rounds](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/186) | Does the two-round theorem extend to any three non-erasing parallel developments? [Current boundary](research/questions/Q186.md) |
 | [#166 · Closed lambda](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/166) | Can a closed argument force two first-order binders even when all types can change? [Test](research/questions/Q166.md) |

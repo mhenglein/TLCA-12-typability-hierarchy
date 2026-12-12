@@ -8003,7 +8003,7 @@
       "status": "open",
       "path": "research/questions/Q186.md",
       "owner": "",
-      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
       "depends_on": [
         "C147",
         "C208",
@@ -8022,7 +8022,10 @@
         "C226",
         "C230",
         "C232",
-        "C233"
+        "C233",
+        "C237",
+        "C238",
+        "C239"
       ],
       "evidence": [
         "research/claims/C147.md",
@@ -8044,7 +8047,10 @@
         "research/claims/C226.md",
         "research/claims/C230.md",
         "research/claims/C232.md",
-        "research/claims/C233.md"
+        "research/claims/C233.md",
+        "research/claims/C237.md",
+        "research/claims/C238.md",
+        "research/claims/C239.md"
       ],
       "reviews": []
     },
@@ -8913,7 +8919,7 @@
       "status": "established",
       "path": "research/claims/C228.md",
       "owner": "",
-      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
       "depends_on": [
         "C227"
       ],
@@ -9026,7 +9032,7 @@
       "status": "established",
       "path": "research/claims/C233.md",
       "owner": "",
-      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
       "depends_on": [
         "C232",
         "C228",
@@ -9041,11 +9047,14 @@
         "formal/FrontierResearch/Lowering/CriticalSpine.lean",
         "formal/FrontierResearch/Lowering/SelfClient.lean",
         "formal/FrontierResearch/Lowering/CriticalDemands.lean",
-        "reviews/2026-12-12-three.lean"
+        "reviews/2026-12-12-three.lean",
+        "research/claims/C240.md"
       ],
       "reviews": [
         "reviews/2026-12-12-three.md",
-        "reviews/2026-12-12-three.lean"
+        "reviews/2026-12-12-three.lean",
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
       ]
     },
     {
@@ -9073,7 +9082,7 @@
       "status": "resolved",
       "path": "research/questions/Q206.md",
       "owner": "",
-      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
       "depends_on": [
         "C228"
       ],
@@ -9168,7 +9177,7 @@
       "status": "resolved",
       "path": "research/questions/Q211.md",
       "owner": "",
-      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
       "depends_on": [
         "C233"
       ],
@@ -9187,13 +9196,471 @@
       "status": "open",
       "path": "research/questions/Q212.md",
       "owner": "",
-      "next_step": "In Q212 try self-application of an unfinished input whose first development is a normal lambda.",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
       "depends_on": [
-        "C233"
+        "C233",
+        "C235",
+        "C237",
+        "C238",
+        "C239",
+        "C240"
       ],
       "evidence": [
         "research/claims/C233.md",
-        "reviews/2026-12-12-three.lean"
+        "reviews/2026-12-12-three.lean",
+        "research/claims/C235.md",
+        "research/claims/C237.md",
+        "research/claims/C238.md",
+        "research/claims/C239.md",
+        "research/claims/C240.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C234",
+      "title": "A checked result survives a duplicating parallel round",
+      "status": "established",
+      "path": "research/claims/C234.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C147",
+        "C229"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveReplay.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "C235",
+      "title": "A self-call can take an operand that normalizes in one round",
+      "status": "established",
+      "path": "research/claims/C235.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C234",
+        "C210",
+        "C221",
+        "C224",
+        "C227",
+        "C228"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveSelf.lean",
+        "formal/FrontierResearch/Lowering/LiveReplay.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "C236",
+      "title": "Two rounds can preserve a marked function and vary its result",
+      "status": "established",
+      "path": "research/claims/C236.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C147",
+        "C208"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveRoles.lean",
+        "formal/FrontierResearch/Lowering/LiveTypes.lean",
+        "formal/FrontierResearch/Lowering/LiveUse.lean",
+        "formal/FrontierResearch/Lowering/LivePair.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "C237",
+      "title": "Two rounds for the operand suffice in a three-round self-call",
+      "status": "established",
+      "path": "research/claims/C237.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C235",
+        "C236",
+        "C227",
+        "C228"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveTwo.lean",
+        "formal/FrontierResearch/Lowering/LiveSelf.lean",
+        "formal/FrontierResearch/Lowering/LivePair.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "C238",
+      "title": "Unfinished self-application contains the entire three-round problem",
+      "status": "established",
+      "path": "research/claims/C238.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C208",
+        "C227",
+        "C228"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveEmbed.lean",
+        "formal/FrontierResearch/Lowering/Sweep.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "C239",
+      "title": "A failure caused by sharing must defeat every arrow and domain pair",
+      "status": "established",
+      "path": "research/claims/C239.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C144",
+        "C233",
+        "C237",
+        "C238"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveShare.lean",
+        "formal/FrontierResearch/Lowering/ThreeRoot.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "C240",
+      "title": "Changing only the output repairs a conflict at the three-round boundary",
+      "status": "established",
+      "path": "research/claims/C240.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C146",
+        "C227",
+        "C233",
+        "C239"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveChoice.lean",
+        "formal/FrontierResearch/Lowering/LiveShare.lean",
+        "formal/FrontierResearch/Lowering/CriticalAlignment.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "C241",
+      "title": "Every application can be expressed as a self-call with the same typing judgment",
+      "status": "established",
+      "path": "research/claims/C241.md",
+      "owner": "",
+      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveApply.lean",
+        "formal/FrontierResearch/Lowering/SubjectPreservation.lean",
+        "formal/FrontierResearch/Lowering/SpliceOmega.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "C242",
+      "title": "TLCA #12 is equivalent to two matching F₁ types for a closed normal term",
+      "status": "established",
+      "path": "research/claims/C242.md",
+      "owner": "",
+      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "depends_on": [
+        "C053",
+        "C208",
+        "C239",
+        "C241"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveCollapse.lean",
+        "formal/FrontierResearch/Lowering/LiveApply.lean",
+        "formal/FrontierResearch/Lowering/FixedOperator.lean",
+        "formal/FrontierResearch/Lowering/LiveShare.lean",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q213",
+      "title": "Can a fixed choice of types at applications be recovered before a duplicating round?",
+      "status": "resolved",
+      "path": "research/questions/Q213.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C234"
+      ],
+      "evidence": [
+        "research/claims/C234.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q214",
+      "title": "Does three-round self-application always type when the operand finishes in one round?",
+      "status": "resolved",
+      "path": "research/questions/Q214.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C235"
+      ],
+      "evidence": [
+        "research/claims/C235.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q215",
+      "title": "Can two rounds retain a called variable at a chosen arrow type?",
+      "status": "resolved",
+      "path": "research/questions/Q215.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C236"
+      ],
+      "evidence": [
+        "research/claims/C236.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q216",
+      "title": "Does three-round self-application always type when the operand finishes in two rounds?",
+      "status": "resolved",
+      "path": "research/questions/Q216.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C237"
+      ],
+      "evidence": [
+        "research/claims/C237.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q217",
+      "title": "Is the remaining three-round self-application question equivalent to the whole three-round problem?",
+      "status": "resolved",
+      "path": "research/questions/Q217.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C238"
+      ],
+      "evidence": [
+        "research/claims/C238.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q218",
+      "title": "Does exact self-call failure mean every inhabited arrow and its domain conflict?",
+      "status": "resolved",
+      "path": "research/questions/Q218.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C239"
+      ],
+      "evidence": [
+        "research/claims/C239.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q219",
+      "title": "Can a closed operand needing exactly three rounds exhibit both a failed and a successful self-call pair?",
+      "status": "resolved",
+      "path": "research/questions/Q219.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C240"
+      ],
+      "evidence": [
+        "research/claims/C240.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q220",
+      "title": "Is the full minimal-root test inhabited by a success with an exact-three operand?",
+      "status": "resolved",
+      "path": "research/questions/Q220.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C240"
+      ],
+      "evidence": [
+        "research/claims/C240.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q221",
+      "title": "Can one closed normal self-application test the full TLCA conjecture?",
+      "status": "resolved",
+      "path": "research/questions/Q221.md",
+      "owner": "",
+      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "depends_on": [
+        "C242"
+      ],
+      "evidence": [
+        "research/claims/C242.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q222",
+      "title": "Can any application be expressed as a self-call preserving the exact judgment?",
+      "status": "resolved",
+      "path": "research/questions/Q222.md",
+      "owner": "",
+      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "depends_on": [
+        "C241"
+      ],
+      "evidence": [
+        "research/claims/C241.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q223",
+      "title": "Is TLCA #12 equivalent to finding any arrow and its domain on one normal term at a fixed source type?",
+      "status": "resolved",
+      "path": "research/questions/Q223.md",
+      "owner": "",
+      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "depends_on": [
+        "C242"
+      ],
+      "evidence": [
+        "research/claims/C242.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live.md",
+        "reviews/2026-12-12-live.lean"
+      ]
+    },
+    {
+      "id": "Q224",
+      "title": "Does every closed normal λx.x b c at V admit two F₁ typings R and R → S?",
+      "status": "open",
+      "path": "research/questions/Q224.md",
+      "owner": "",
+      "next_step": "In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.",
+      "depends_on": [
+        "C242"
+      ],
+      "evidence": [
+        "research/claims/C242.md",
+        "reviews/2026-12-12-live.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q225",
+      "title": "Can all pairs fail to share for a minimal three-round self-call with a typed reduct?",
+      "status": "open",
+      "path": "research/questions/Q225.md",
+      "owner": "",
+      "next_step": "In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.",
+      "depends_on": [
+        "C239",
+        "C240"
+      ],
+      "evidence": [
+        "research/claims/C239.md",
+        "reviews/2026-12-12-live.lean",
+        "research/claims/C240.md"
       ],
       "reviews": []
     }

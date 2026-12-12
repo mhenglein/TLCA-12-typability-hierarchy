@@ -930,7 +930,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C228: A successful non-erasing path implies strong normalization](../research/claims/C228.md) (established)
   - Owner: unassigned
-  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
 
 - [C229: Closed endpoint typing is equivalent to keeping arbitrary passive declarations](../research/claims/C229.md) (established)
   - Owner: unassigned
@@ -950,7 +950,43 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C233: An existential failure needs a type conflict at a minimal root](../research/claims/C233.md) (established)
   - Owner: unassigned
-  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [C234: A checked result survives a duplicating parallel round](../research/claims/C234.md) (established)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [C235: A self-call can take an operand that normalizes in one round](../research/claims/C235.md) (established)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [C236: Two rounds can preserve a marked function and vary its result](../research/claims/C236.md) (established)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [C237: Two rounds for the operand suffice in a three-round self-call](../research/claims/C237.md) (established)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [C238: Unfinished self-application contains the entire three-round problem](../research/claims/C238.md) (established)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [C239: A failure caused by sharing must defeat every arrow and domain pair](../research/claims/C239.md) (established)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [C240: Changing only the output repairs a conflict at the three-round boundary](../research/claims/C240.md) (established)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [C241: Every application can be expressed as a self-call with the same typing judgment](../research/claims/C241.md) (established)
+  - Owner: unassigned
+  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+
+- [C242: TLCA #12 is equivalent to two matching F₁ types for a closed normal term](../research/claims/C242.md) (established)
+  - Owner: unassigned
+  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
 
 ## Experiments
 
@@ -1698,7 +1734,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q186: Do three non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q186.md) (open)
   - Owner: unassigned
-  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
 
 - [Q187: Can one normal operator serve all its one-round inputs at a shared F₁ declaration?](../research/questions/Q187.md) (resolved)
   - Owner: unassigned
@@ -1778,7 +1814,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q206: Does one successful non-erasing path guarantee strong normalization?](../research/questions/Q206.md) (resolved)
   - Owner: unassigned
-  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
 
 - [Q207: Can both three-round questions be reduced to a last failure?](../research/questions/Q207.md) (resolved)
   - Owner: unassigned
@@ -1798,8 +1834,60 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q211: Does every failure of existential three-round typing give a minimal root with a type conflict?](../research/questions/Q211.md) (resolved)
   - Owner: unassigned
-  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
 
 - [Q212: Can self-application fail in three rounds when its operand is unfinished?](../research/questions/Q212.md) (open)
   - Owner: unassigned
-  - Next: In Q212 try self-application of an unfinished input whose first development is a normal lambda.
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q213: Can a fixed choice of types at applications be recovered before a duplicating round?](../research/questions/Q213.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q214: Does three-round self-application always type when the operand finishes in one round?](../research/questions/Q214.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q215: Can two rounds retain a called variable at a chosen arrow type?](../research/questions/Q215.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q216: Does three-round self-application always type when the operand finishes in two rounds?](../research/questions/Q216.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q217: Is the remaining three-round self-application question equivalent to the whole three-round problem?](../research/questions/Q217.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q218: Does exact self-call failure mean every inhabited arrow and its domain conflict?](../research/questions/Q218.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q219: Can a closed operand needing exactly three rounds exhibit both a failed and a successful self-call pair?](../research/questions/Q219.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q220: Is the full minimal-root test inhabited by a success with an exact-three operand?](../research/questions/Q220.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
+
+- [Q221: Can one closed normal self-application test the full TLCA conjecture?](../research/questions/Q221.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+
+- [Q222: Can any application be expressed as a self-call preserving the exact judgment?](../research/questions/Q222.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+
+- [Q223: Is TLCA #12 equivalent to finding any arrow and its domain on one normal term at a fixed source type?](../research/questions/Q223.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+
+- [Q224: Does every closed normal λx.x b c at V admit two F₁ typings R and R → S?](../research/questions/Q224.md) (open)
+  - Owner: unassigned
+  - Next: In Q224 invert the fixed source typing of λx.x b c and construct any matching F₁ pair.
+
+- [Q225: Can all pairs fail to share for a minimal three-round self-call with a typed reduct?](../research/questions/Q225.md) (open)
+  - Owner: unassigned
+  - Next: In Q225 rule out a conflict at all pairs for an exact-three self-call with a typed reduct.
