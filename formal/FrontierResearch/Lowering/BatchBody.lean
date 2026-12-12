@@ -232,4 +232,22 @@ theorem supply_mixed (ret : Returns v) (act : Active u) (nf : redexes b = 0)
   obtain ⟨t,ht,_⟩ := precise_mixed ret act nf width one args
   exact ⟨t,ht⟩
 
+/-- If one image is both active and returning, all x-arguments have
+type bottom. Each can therefore take any chosen domain A. This frees
+both sides of the argument arrow for a call on the declaration itself. -/
+theorem generalized_fixed (ret : Returns v) (act : Active v) (nf : redexes b = 0)
+    (width : freeWidth b ≤ n+1) (lim : Limits v 0 b) :
+    ∃ r, F1.HasType [] (context n) (.lam b)
+      (.all .star (.all .star (.arr (.arr (.var 1) (.var 0)) r))) ∧ Out 0 b r ∧
+      (Once 0 b → r = .var 0) := by
+  have rule : Rule [.star,.star] (.arr (.var 1) (.var 0)) (fun t => t = .var 0) v := by
+    rintro g i a fn ⟨q,val,_,force⟩ cond
+    obtain ⟨ne,other,stop⟩ := cond act
+    rw [force.1 ⟨ne,other,stop ret⟩] at val
+    exact ⟨_,.app fn (.inst val (.var rfl)),rfl⟩
+  obtain ⟨t,h,out,next⟩ := start rule (.arr (.var rfl) (.var rfl)) ret nf width lim lim
+  refine ⟨t,.gen (.gen ?_),out,next⟩
+  rw [ctx,ctx]
+  exact h
+
 end FrontierResearch.Lowering.BatchBody
