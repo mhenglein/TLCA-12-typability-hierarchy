@@ -4,6 +4,7 @@ import FrontierResearch.Lowering.RoundPairTyping
 contracted in the second development can ask only for the first arrow
 of a lambda that was already present when that development began. -/
 namespace FrontierResearch.Lowering.RoundPair
+open RoundPairTyping
 open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
 open FreeHeadLowering (bottom)
 open UniformArrowOperand (calls)
@@ -24,11 +25,11 @@ private theorem call_map (m : Term) (r : Nat → Nat) (hit : calls i m = true) :
     · simp [rename,calls,l r h]
     · simp [rename,calls,a r h]
 
-private theorem unshift_good (h : Good (bind bottom e) (rename Nat.succ m)) : Good e m := by
+private theorem unshift_good (h : Good (extendTypes bottom e) (rename Nat.succ m)) : Good e m := by
   exact ⟨by simpa [VariableSpine.redexes_rename] using h.1,
     fun i used => h.2 (i+1) (call_map _ _ used)⟩
 
-private theorem unshift_head (h : Head (bind bottom e) (rename Nat.succ m)) :
+private theorem unshift_head (h : Head (extendTypes bottom e) (rename Nat.succ m)) :
     Head e m := by cases m <;> exact h
 
 /-- Each inserted image that occurs in a good result is good itself.
@@ -68,7 +69,7 @@ private theorem scan (c : Term) (h : Good e (subst s c)) :
       · exact oa i call
 
 theorem good_beta (h : Good e (inst c a)) (used : 0 < occurrences 0 c) :
-    Good (bind bottom e) c ∧ Good e a ∧ (calls 0 c = true → Head e a) := by
+    Good (extendTypes bottom e) c ∧ Good e a ∧ (calls 0 c = true → Head e a) := by
   obtain ⟨nf,safe,op⟩ := scan c (s := one a) h
   refine ⟨⟨nf,?_⟩,safe 0 used,op 0⟩
   rintro (_ | i) call
@@ -84,7 +85,7 @@ private theorem operator_type (h : Head e w) (r : Result e w p) : p = bottom := 
   | app => exact r
   | lam => contradiction
 
-private theorem app_result (h : Result (bind bottom e) c r) (ha : Result e a bottom) :
+private theorem app_result (h : Result (extendTypes bottom e) c r) (ha : Result e a bottom) :
     Result e (inst c a) r := by
   cases c with
   | var i =>
@@ -183,7 +184,7 @@ private theorem begin_env (m : Term) :
 parameters until their proofs are integrated. -/
 section
 variable (under_bottom : ∀ {d g e s b}, Env d g e s (.lam b) →
-    Env d (bottom :: g) (bind bottom e) (lift s) b)
+    Env d (bottom :: g) (extendTypes bottom e) (lift s) b)
   (under_fresh : ∀ {d g e s b}, Env d g e s (.lam b) →
     Env (.star :: d) (.var 0 :: g.map (Ty.rename Nat.succ)) (fresh e) (lift s) b)
   (fresh_good : ∀ {e c}, Good e (.lam c) → calls 0 c = false → Good (fresh e) c)

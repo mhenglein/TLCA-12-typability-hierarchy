@@ -4,7 +4,7 @@ import FrontierResearch.Lowering.UniformArrowOperand
 /-! Two parallel developments. A result variable keeps its actual type.
 For an operator available at the start of round two, the normal body
 determines whether its argument can have a fresh type. -/
-namespace FrontierResearch.Lowering.RoundPair
+namespace FrontierResearch.Lowering.RoundPairTyping
 
 open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
 open FreeHeadLowering (bottom)
@@ -12,13 +12,13 @@ open UniformArrowOperand (calls)
 open NormalHead (Develop)
 
 /-- Extend a list of types indexed by term variables. -/
-def bind (p : Ty) (e : Nat → Ty) : Nat → Ty
+def extendTypes (p : Ty) (e : Nat → Ty) : Nat → Ty
   | 0 => p
   | i+1 => e i
 
 /-- Extend under a fresh type variable and a parameter of that type. -/
 def fresh (e : Nat → Ty) : Nat → Ty :=
-  bind (.var 0) (fun i => Ty.rename Nat.succ (e i))
+  extendTypes (.var 0) (fun i => Ty.rename Nat.succ (e i))
 
 /-- Only variables at bottom may be used as operators in the endpoint. -/
 def Good (e : Nat → Ty) (w : Term) : Prop :=
@@ -39,7 +39,7 @@ def Result (e : Nat → Ty) : Term → Ty → Prop
 /-- Only the first parameter of a callable lambda needs a scheme. -/
 def Scheme (e : Nat → Ty) (c : Term) (p : Ty) : Prop :=
   if calls 0 c then
-    ∃ r, p = .arr bottom r ∧ Result (bind bottom e) c r
+    ∃ r, p = .arr bottom r ∧ Result (extendTypes bottom e) c r
   else
     ∃ r, p = .all .star (.arr (.var 0) r) ∧ Result (fresh e) c r
 
@@ -68,7 +68,7 @@ theorem dev_rename (h : Develop m w) (r : Nat → Nat) :
     rw [eq]
     exact .beta (l _) (a _) (by rwa [RelevantSupport.occurrences_upRen])
 
-theorem good_lam (h : Good e (.lam c)) : Good (bind bottom e) c := by
+theorem good_lam (h : Good e (.lam c)) : Good (extendTypes bottom e) c := by
   refine ⟨h.1,?_⟩
   rintro (_ | i) hit
   · rfl
@@ -84,4 +84,4 @@ theorem good_app (h : Good e (.app f u)) : Good e f ∧ Good e u ∧ Head e f :=
   | app => trivial
   | lam b => change 1 + redexes (.lam b) + redexes u = 0 at nf; omega
 
-end FrontierResearch.Lowering.RoundPair
+end FrontierResearch.Lowering.RoundPairTyping
