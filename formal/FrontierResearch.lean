@@ -184,6 +184,12 @@ import FrontierResearch.Lowering.NestFamily
 import FrontierResearch.Lowering.NestReturn
 import FrontierResearch.Lowering.NestPath
 import FrontierResearch.Lowering.Nest
+import FrontierResearch.Lowering.SelfSpec
+import FrontierResearch.Lowering.SelfChoice
+import FrontierResearch.Lowering.SelfMixed
+import FrontierResearch.Lowering.SelfFixed
+import FrontierResearch.Lowering.SelfFlat
+import FrontierResearch.Lowering.SelfClient
 import FrontierResearch.Lowering.MixResults
 import FrontierResearch.Lowering.MixLambda
 import FrontierResearch.Lowering.MixPassive

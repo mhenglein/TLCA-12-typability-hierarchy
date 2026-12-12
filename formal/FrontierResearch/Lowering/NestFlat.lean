@@ -16,27 +16,28 @@ private theorem kb : F1.HasKind d bottom .star := .all (.var rfl)
 private abbrev arrow := Ty.arr bottom bottom
 private abbrev poly := Ty.all .star (.arr (.var 0) bottom)
 
-private def FlatEnv (g : List Ty) (i : Nat) (m : Term) : Prop :=
+private def FlatEnv (d : List Kind) (g : List Ty) (i : Nat) (dom : Ty) (m : Term) : Prop :=
   ∀ j, j < freeWidth m →
-    F1.HasType [] g (.var j) (if j = i then arrow else bottom)
+    F1.HasType d g (.var j) (if j = i then .arr dom bottom else bottom)
 
-private theorem flat_type (active : Active v) (nf : redexes m = 0)
-    (lim : Limits v i m) (env : FlatEnv g i m) :
-    ∃ t, F1.HasType [] g m t ∧
+private theorem flat_type {d : List Kind} {dom : Ty}
+    (kdom : F1.HasKind d dom .star) (active : Active v) (nf : redexes m = 0)
+    (lim : Limits v i m) (env : FlatEnv d g i dom m) :
+    ∃ t, F1.HasType d g m t ∧
       ((∀ c, m ≠ .lam c) → m ≠ .var i →
-        F1.HasType [] g m bottom) := by
+        F1.HasType d g m bottom) := by
   induction m generalizing i g with
   | var j =>
     by_cases eq : j = i
     · subst j
-      refine ⟨arrow,by simpa using env i (Nat.lt_succ_self i),?_⟩
+      refine ⟨.arr dom bottom,by simpa using env i (Nat.lt_succ_self i),?_⟩
       intro _ h
       exact (h rfl).elim
     · refine ⟨bottom,by simpa [eq] using env j (Nat.lt_succ_self j),?_⟩
       intro _ _
       simpa [eq] using env j (Nat.lt_succ_self j)
   | lam b ih =>
-    have sub : FlatEnv (bottom :: g) (i+1) b := by
+    have sub : FlatEnv d (bottom :: g) (i+1) dom b := by
       intro j lt
       cases j with
       | zero => exact .var rfl kb
@@ -59,9 +60,9 @@ private theorem flat_type (active : Active v) (nf : redexes m = 0)
       change 1 + redexes (.lam c) + redexes a = 0 at nf
       omega
     obtain ⟨lf,la,_,call⟩ := lim
-    have left : FlatEnv g i f := fun j h =>
+    have left : FlatEnv d g i dom f := fun j h =>
       env j (Nat.lt_of_lt_of_le h (Nat.le_max_left ..))
-    have right : FlatEnv g i a := fun j h =>
+    have right : FlatEnv d g i dom a := fun j h =>
       env j (Nat.lt_of_lt_of_le h (Nat.le_max_right ..))
     obtain ⟨tf,hf,hfb⟩ := ihf (i := i) (g := g) fnf lf left
     obtain ⟨ta,ha,hab⟩ := iha (i := i) (g := g) anf la right
@@ -71,13 +72,14 @@ private theorem flat_type (active : Active v) (nf : redexes m = 0)
       rw [if_pos rfl] at head
       obtain ⟨noLam,noVar,_⟩ := call rfl active
       have arg := hab noLam noVar
-      have appTy : F1.HasType [] g (.app (.var i) a) bottom := .app head arg
+      have appTy : F1.HasType d g (.app (.var i) a) bottom :=
+        .app head (.inst arg kdom)
       exact ⟨bottom,appTy,by
         intro _ _
         exact appTy⟩
     · have head := hfb fnot eq
       have kt := F1.Boundary.typing_is_proper ha
-      have appTy : F1.HasType [] g (.app f a) bottom :=
+      have appTy : F1.HasType d g (.app f a) bottom :=
         .app (.inst head (.arr kt kb)) ha
       exact ⟨bottom,appTy,by
         intro _ _
@@ -89,7 +91,7 @@ theorem flat_operator (active : Active v) (lim : Limits v 1 c)
     ∀ n, freeWidth (.lam (.lam c)) ≤ n →
       F1.HasType [] (context n) (.lam (.lam c)) (.arr arrow arrow) := by
   intro n size
-  let arrowEnv : FlatEnv (bottom :: arrow :: context n) 1 c := by
+  let arrowEnv : FlatEnv [] (bottom :: arrow :: context n) 1 bottom c := by
     intro j h
     cases j with
     | zero => exact .var rfl kb
@@ -105,8 +107,8 @@ theorem flat_operator (active : Active v) (lim : Limits v 1 c)
           omega
         exact .var (by simp [context,slot]) kb
   have cnf : redexes c = 0 := by simpa [redexes] using nf
-  obtain ⟨_,_,hflat⟩ := flat_type (m := c) (i := 1)
-    (g := bottom :: arrow :: context n) active cnf lim arrowEnv
+  obtain ⟨_,_,hflat⟩ := flat_type (m := c) (i := 1) (dom := bottom)
+    (g := bottom :: arrow :: context n) kb active cnf lim arrowEnv
   have cty := hflat nonlam xne
   apply F1.HasType.lam (.arr kb kb)
   apply F1.HasType.lam kb
@@ -115,13 +117,44 @@ theorem flat_operator (active : Active v) (lim : Limits v 1 c)
 theorem direct_operator (active : Active v) (lim : Limits v 0 b)
     (once : BatchSpec.Once 0 b) (nf : redexes b = 0) (width : freeWidth b ≤ n+1) :
     F1.HasType [] (context n) (.lam b) (.arr arrow bottom) := by
-  have env : FlatEnv (arrow :: context n) 0 b := by
+  have env : FlatEnv [] (arrow :: context n) 0 bottom b := by
     rintro (_|j) lt
     · exact .var rfl (.arr kb kb)
     · exact .var (by simp [context,show j < n by omega]) kb
-  obtain ⟨_,_,res⟩ := flat_type active nf lim env
+  obtain ⟨_,_,res⟩ := flat_type (dom := bottom) kb active nf lim env
   obtain ⟨a,rfl⟩ := once
   exact .lam (.arr kb kb) (res (by simp) (by simp))
+
+/-- An active eligible image allows any proper domain for the parameter.
+The universal domain is useful when the operator is supplied to itself. -/
+theorem universal_operator (active : Active v) (lim : Limits v 0 b)
+    (nonlam : ∀ c, b ≠ .lam c) (xne : b ≠ .var 0)
+    (nf : redexes b = 0) :
+    ∀ n, freeWidth (.lam b) ≤ n →
+      F1.HasType [] (context n) (.lam b)
+        (.all .star (.arr (.arr (.var 0) bottom) bottom)) := by
+  intro n size
+  have width : freeWidth b ≤ n+1 := by
+    simp only [freeWidth] at size
+    omega
+  let env : FlatEnv [.star] (.arr (.var 0) bottom :: context n) 0 (.var 0) b := by
+    intro j h
+    cases j with
+    | zero => exact .var rfl (.arr (.var rfl) kb)
+    | succ j => exact .var (by simp [context,show j < n by omega]) kb
+  have cnf : redexes b = 0 := nf
+  obtain ⟨_,_,res⟩ := flat_type (d := [.star]) (dom := .var 0)
+    (.var rfl) active cnf lim env
+  have body : F1.HasType [.star] (context n) (.lam b)
+      (.arr (.arr (.var 0) bottom) bottom) :=
+    .lam (.arr (.var rfl) kb) (res nonlam xne)
+  have ctx : (context n).map (Ty.rename Nat.succ) = context n := by
+    simp [context,bottom,Ty.rename,upRen]
+  have inner : F1.HasType [.star] ((context n).map (Ty.rename Nat.succ))
+      (.lam b) (.arr (.arr (.var 0) bottom) bottom) := by
+    rw [ctx]
+    exact body
+  exact .gen inner
 
 private def PolyEnv (g : List Ty) (x y : Nat) (m : Term) : Prop :=
   ∀ j, j < freeWidth m →

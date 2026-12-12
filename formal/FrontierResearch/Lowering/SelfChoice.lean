@@ -184,16 +184,32 @@ private theorem constant_domain (cv : Constant q) :
       (iter (.arr (pair (K q) A B) (pair (K q) (.app J A) A))) (delta q) :=
   .all (.all (.arr (cv ka kB) (cv (.app kj ka) ka)))
 
-theorem self (out : Output direct r) : SelfSpec.AcceptsSelf (op r) := by
-  intro g f fn
-  have ww := right_instance fn out
-  have all : F1.HasType [] g f (delta W) :=
+/-- The head itself and every subsequent self-call can supply W → W.
+The second projection gives the initial arrow. Then use F constantly W. -/
+theorem self (out : Output direct r) : SelfSpec.Repeats (op r) := by
+  intro g f fn j
+  refine iterate (fun z => F1.HasType [] g z (.arr W W)) (right_instance fn out) ?_ j
+  intro z ww
+  obtain ⟨u,v,rfl,_⟩ := out
+  have all : F1.HasType [] g z (delta W) :=
     .gen (.gen (shift (shift ww)))
   have head := F1.HasType.inst (.inst fn
     (show F1.HasKind [] (K W) binary from .abs (.abs kw))) kj
   have cv := constant_domain atW
   have arg := F1.HasType.conv all cv.sym (F1.conv_wellKinded cv).1
-  exact ⟨_,.app head arg⟩
+  have result := F1.HasType.app head arg
+  have take {s t} (h : F1.HasType [] g (.app f z) (iter (pair (K W) s t))) :
+      F1.HasType [] g (.app f z) (.arr W W) := by
+    cases F1.Boundary.typing_is_proper h with
+    | all k => cases k with
+      | all body => cases body with
+        | app l kt => cases l with
+          | app _ ks =>
+            have res : F1.HasType [] g (.app f z) (iter W) :=
+              .conv h (.all (.all (atW ks kt))) (.all (.all kw))
+            have w : F1.HasType [] g (.app f z) W := .inst (.inst res kb) kb
+            exact .inst (.inst w kw) kw
+  exact ⟨take result,_,result⟩
 
 private theorem mono_step (fn : F1.HasType [] g f (op r)) (out : Output direct r)
     (arg : F1.HasType [] g m arrow) : F1.HasType [] g (.app f m) bottom := by
