@@ -1,6 +1,8 @@
 # TLCA 12 literature guide
 
-Research date: 2026-12-08. The status of the problem is recorded separately
+**12 December 2026.** [Xuyang Peng, Theorem 1.1](peng26.md) gives a positive answer. We [checked the theorem](../bridge/README.md) against the original repository predicates. Its key step combines two uses of a variable by choosing a fresh binary operator. Either projection recovers one use. The [1993 occurrence condition](ghr93.md) remains unverified.
+
+The initial search was on 8 December 2026. The status of the problem is recorded separately
 from the historical claims of individual papers. The bracketed source keys in
 this guide are the exact keys in [`references.bib`](references.bib); access
 levels and stable links are indexed in [`README.md`](README.md).
@@ -209,11 +211,7 @@ abstract remain the authoritative evidence used here.
 
 ## Current status
 
-The original TLCA page presents the question as an open problem and flags the
-Malecki proof as incorrect. OpenTCS labels the entry Unverified and explicitly
-dates its background to the 2014 TLCA snapshot. In the bounded searches logged
-below, no newer primary resolution was found as of 8 December 2026. This is a
-search result with stated limits, not a proof that no later paper exists.
+The [TLCA page](https://tlca.di.unito.it/opltlca/opltlcasu19.html) dates to the 2014 snapshot. It flags the incorrect 1997 argument. Our first search on 8 December 2026 found no later solution. The new [PENG26 proof](peng26.md) answers the Curry-style question by a different method. We checked its [exact conclusion](../bridge/TLCA12.lean) independently.
 
 ## Open obligations
 

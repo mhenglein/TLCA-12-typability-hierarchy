@@ -6,6 +6,7 @@ For proof work, start with the [literature guide](literature.md). Its sections m
 
 | Key | Source and access | What was read |
 | --- | --- | --- |
+| PENG26 | [Peng, Collapse and Separation in the System Fω Typability Hierarchy](https://hexagonmath.org/pdf/2612.01358v1) | Theorem 1.1, §§5–7 and the formalization guide. [Reading notes](peng26.md) · [Pinned Lean code](https://github.com/Galuisss/fomega-typability-lean/tree/2225cccf2680b0c17fd527a4fefc0938a7318b00) |
 | GIR86 | [Girard, The system F of variable types, fifteen years later](https://www.sciencedirect.com/science/article/pii/0304397586900447/pdf) | The complete open PDF, including Appendix A.1 on pages 185–186. |
 | BAKEL97 | [van Bakel, Liquori, Ronchi della Rocca, and Urzyczyn, Comparing Cubes of Typed and Type Assignment Systems](https://www.doc.ic.ac.uk/~svb/Research/Papers/APAL97.pdf) | The complete author-hosted PDF, especially the type-assignment rules and the F1/F2/Fomega cube on pages 267–303. |
 | BAKEL94 | [Comparing Cubes, conference version](https://www.doc.ic.ac.uk/~svb/Research/Papers/LFCS94.pdf#page=8) | The proof of Theorem 2.8 on PDF p. 8 names the dependency-erasure result from GHR93. |

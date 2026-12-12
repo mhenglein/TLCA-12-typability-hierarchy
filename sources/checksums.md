@@ -1,9 +1,10 @@
 # Checksums for inspected source files
 
-We inspected these files in temporary directories on 8–11 December 2026. Each SHA-256 value identifies the edition used for its page references.
+We inspected these files in temporary directories on 8–12 December 2026. Each SHA-256 value identifies the edition used for its page references.
 
 | Key | URL | Bytes | SHA-256 | Inspected locator |
 | --- | --- | ---: | --- | --- |
+| PENG26 | [Hexagon 2612.01358v1](https://hexagonmath.org/pdf/2612.01358v1) | 498607 | `cacd2a7bb6c8d725516c1b7cb97bf0928af7c41b5d574d5799182e754b9b4091` | Theorem 1.1 on p. 1, §§5–7 and the Lean verification section. |
 | FPT99 | [Edinburgh author copy](https://www.dcs.ed.ac.uk/home/dt/FiorePlotkinTuri.pdf) | 216159 | `c6cff15f955eb5ee23fd3b05e020c4940d786e111a2e7f17b1abe634fa089928` | PDF pp. 4–6, syntax in context, binding signatures and substitution. |
 | Robinson65 | [Stanford course copy](https://web.stanford.edu/class/linguist289/robinson65.pdf) | 1103738 | `757c6bcef2e07fdae1e604cea0556413b82ad46f3f26d62dbc20f30675b9886b` | §5, printed pp. 32 and 34, the first disagreement, occurrence check and unification theorem. |
 | CambridgeL281718 | [Cambridge L28 course notes](https://www.cl.cam.ac.uk/teaching/1718/L28/04-lambda-notes.pdf) | 248387 | `cbac6f23fb6a3db1dac5023e8ab6fc86cbe7f4b77dec1d73700ee6804052b870` | §1.5, printed p. 24, PDF p. 6, encoding equality in System Fω. |
