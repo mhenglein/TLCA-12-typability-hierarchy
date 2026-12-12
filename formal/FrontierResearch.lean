@@ -155,6 +155,11 @@ import FrontierResearch.Lowering.ProbeLiveTwice
 import FrontierResearch.Lowering.ProbeLiveWidths
 import FrontierResearch.Lowering.ProbeSingle
 import FrontierResearch.Lowering.ProbeSingleDevelop
+import FrontierResearch.Lowering.CriticalPositiveCall
+import FrontierResearch.Lowering.CriticalPositiveLimits
+import FrontierResearch.Lowering.CriticalPositiveHead
+import FrontierResearch.Lowering.CriticalPositiveBody
+import FrontierResearch.Lowering.CriticalPositive
 import FrontierResearch.Lowering.CriticalSpine
 import FrontierResearch.Lowering.CriticalTwoSteps
 import FrontierResearch.Lowering.ProbeSingleLocal

@@ -6,7 +6,11 @@
 (λx.(λ_.I) b) u   →   (λ_.I) (b[u/x])   →   I
 ```
 
-The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. The open question is whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md) · [Next test without erasure](research/questions/Q179.md)
+The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. The open question is whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md)
+
+**Every two-step path from a critical counterexample to normal form must erase an argument.** If both calls use their arguments, the original term already types in F₁. The key is that one non-erasing step can finish only when exactly one redex remains. Duplicating an argument that contains a redex would leave at least two. [Two-step proof](research/claims/C206.md) · [Why erasure matters](research/claims/C207.md)
+
+**One type can serve a whole round of new calls.** Start with a normal body and a normal operand. If substitution creates calls that finish in one non-erasing parallel round, we can compute the shared declaration from the operand alone. For a lambda, substitute I for its parameter and check whether this creates a redex. [The identity test](research/claims/C205.md) · [Next question](research/questions/Q184.md)
 
 The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
 
@@ -117,7 +121,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#179 · Two steps without erasure](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/179) | Can a critical term reach full normal form in two steps when both use their arguments? [Cases](research/questions/Q179.md) |
+| [#184 · Two parallel rounds](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/184) | Can the first round copy an operand that still contains redexes and still supply one declaration for all calls? [Cases](research/questions/Q184.md) |
 | [#166 · Closed lambda](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/166) | Can a closed argument force two first-order binders even when all types can change? [Test](research/questions/Q166.md) |
 | [#162 · One bare use of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | Can the bare use require a short, incompatible list in every retyping? [Limits](research/questions/Q162.md) |
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |

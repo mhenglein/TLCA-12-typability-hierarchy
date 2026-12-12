@@ -12,6 +12,9 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 | Do these rules preserve Fω typability? | `hasKind_embed`, `conv_embed`, `hasType_embed` and `typable_embed` | [Inclusion into Fω](FrontierResearch/Problem5/F1/Embedding.lean) |
 | Can every failure be reduced to a critical root application? | `CriticalSpine.root` and `CriticalSpine.collapse_iff` | [Move trailing applications and descend](FrontierResearch/Lowering/CriticalSpine.lean) |
 | Can a critical term return I in two steps? | `CriticalTwoSteps.critical_iff`, `fixed_witness`, `two_iff` and `collapse_iff` | [Exactly when collapse fails](FrontierResearch/Lowering/CriticalTwoSteps.lean) |
+| Can two non-erasing steps reach normal form from a critical term? | `CriticalPositive.typable` and `erases` | [General typing proof](FrontierResearch/Lowering/CriticalPositive.lean) · [Head step](FrontierResearch/Lowering/CriticalPositiveHead.lean) · [Old redex](FrontierResearch/Lowering/CriticalPositiveBody.lean) |
+| Can all newly created calls use one type? | `CriticalPositiveCall.declaration`, `identity_test`, `uniform`, `round` and `parallel` | [Computed declaration and guarded round](FrontierResearch/Lowering/CriticalPositiveCall.lean) |
+| Why guard the erased arguments? | `CriticalPositiveLimits.erase_first`, `erase_second` and `unrestricted` | [Three raw failures](FrontierResearch/Lowering/CriticalPositiveLimits.lean) · [Examples and controls](../reviews/2026-12-12-positive-steps.lean) |
 
 ## Binary functions at one application
 

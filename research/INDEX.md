@@ -826,7 +826,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C202: After a single contraction to normal form, only the operand needs a typing](../research/claims/C202.md) (established)
   - Owner: unassigned
-  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
+  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
 
 - [C203: A failure has a critical root application with no trailing arguments](../research/claims/C203.md) (established)
   - Owner: unassigned
@@ -834,7 +834,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C204: A critical term can reach the identity in two steps exactly if collapse fails](../research/claims/C204.md) (established)
   - Owner: unassigned
-  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
+  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+
+- [C205: One computed declaration serves a whole round of calls created by substitution](../research/claims/C205.md) (established)
+  - Owner: unassigned
+  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+
+- [C206: Two non-erasing β-steps to full normal form give the original term an F₁ typing](../research/claims/C206.md) (established)
+  - Owner: unassigned
+  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+
+- [C207: Unrestricted erasure defeats both unconditional typing tests](../research/claims/C207.md) (established)
+  - Owner: unassigned
+  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
 
 ## Experiments
 
@@ -1546,12 +1558,32 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q177: Does a normal one-step reduct reduce F₁ typability to the operand alone at any depth?](../research/questions/Q177.md) (resolved)
   - Owner: unassigned
-  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
+  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
 
 - [Q178: Can a critical TLCA term reach full normal form in exactly two β-steps?](../research/questions/Q178.md) (open)
   - Owner: unassigned
-  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
+  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
 
-- [Q179: Can a critical term normalize in two steps when both use their arguments?](../research/questions/Q179.md) (open)
+- [Q179: Can a critical term normalize in two steps when both use their arguments?](../research/questions/Q179.md) (resolved)
   - Owner: unassigned
-  - Next: In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.
+  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+
+- [Q180: Does one declaration suffice for a whole round of calls created by a normal operand?](../research/questions/Q180.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+
+- [Q181: Does every raw term with a positive two-step path to normal form have an F₁ typing?](../research/questions/Q181.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+
+- [Q182: Can the parallel round erase an argument that still contains a redex?](../research/questions/Q182.md) (resolved)
+  - Owner: unassigned
+  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+
+- [Q183: Can one test with the identity compute the shared declaration before any calls?](../research/questions/Q183.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.
+
+- [Q184: Do two non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q184.md) (open)
+  - Owner: unassigned
+  - Next: In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.

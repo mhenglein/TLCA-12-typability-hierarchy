@@ -6,7 +6,11 @@
 (λx.(λ_.I) b) u   →   (λ_.I) (b[u/x])   →   I
 ```
 
-The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. The open question is whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md) · [Next test without erasure](research/questions/Q179.md)
+The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. The open question is whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md)
+
+**Every two-step path from a critical counterexample to normal form must erase an argument.** If both calls use their arguments, the original term already types in F₁. The key is that one non-erasing step can finish only when exactly one redex remains. Duplicating an argument that contains a redex would leave at least two. [Two-step proof](research/claims/C206.md) · [Why erasure matters](research/claims/C207.md)
+
+**One type can serve a whole round of new calls.** Start with a normal body and a normal operand. If substitution creates calls that finish in one non-erasing parallel round, we can compute the shared declaration from the operand alone. For a lambda, substitute I for its parameter and check whether this creates a redex. [The identity test](research/claims/C205.md) · [Next question](research/questions/Q184.md)
 
 **One β-step to normal form gives an exact test.** If (λx.b) v occurs anywhere in a program and contracting it makes the whole program normal, the original program has an F₁ typing exactly when v does. This includes an unused v that refers to a surrounding parameter. Every immediate reduct of a critical term must therefore still contain a redex. [Proof](research/claims/C202.md)
 

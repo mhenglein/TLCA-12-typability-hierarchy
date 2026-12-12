@@ -179,7 +179,10 @@
         "research/claims/C200.md",
         "research/claims/C202.md",
         "research/claims/C203.md",
-        "research/claims/C204.md"
+        "research/claims/C204.md",
+        "research/claims/C205.md",
+        "research/claims/C206.md",
+        "research/claims/C207.md"
       ],
       "reviews": [
         "reviews/2026-12-12-live-inputs.md",
@@ -187,7 +190,9 @@
         "reviews/2026-12-12-singleton-development.md",
         "reviews/2026-12-12-singleton-development.lean",
         "reviews/2026-12-12-two-steps.md",
-        "reviews/2026-12-12-two-steps.lean"
+        "reviews/2026-12-12-two-steps.lean",
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
       ]
     },
     {
@@ -7631,7 +7636,7 @@
       "status": "established",
       "path": "research/claims/C202.md",
       "owner": "",
-      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
+      "next_step": "In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.",
       "depends_on": [
         "C143",
         "C145",
@@ -7651,7 +7656,7 @@
       "status": "resolved",
       "path": "research/questions/Q177.md",
       "owner": "",
-      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
+      "next_step": "In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.",
       "depends_on": [
         "C202"
       ],
@@ -7669,22 +7674,29 @@
       "status": "open",
       "path": "research/questions/Q178.md",
       "owner": "",
-      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
+      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
       "depends_on": [
         "C145",
         "C200",
         "C202",
         "C203",
-        "C204"
+        "C204",
+        "C206",
+        "C207"
       ],
       "evidence": [
         "research/claims/C202.md",
         "research/claims/C203.md",
-        "research/claims/C204.md"
+        "research/claims/C204.md",
+        "research/claims/C205.md",
+        "research/claims/C206.md",
+        "research/claims/C207.md"
       ],
       "reviews": [
         "reviews/2026-12-12-two-steps.md",
-        "reviews/2026-12-12-two-steps.lean"
+        "reviews/2026-12-12-two-steps.lean",
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
       ]
     },
     {
@@ -7713,7 +7725,7 @@
       "status": "established",
       "path": "research/claims/C204.md",
       "owner": "",
-      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
+      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
       "depends_on": [
         "C202",
         "C203"
@@ -7729,18 +7741,182 @@
     {
       "id": "Q179",
       "title": "Can a critical term normalize in two steps when both use their arguments?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q179.md",
       "owner": "",
-      "next_step": "In Q179 require both selected steps to use their arguments. Separate an exposed call from a single positive parallel development.",
+      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
       "depends_on": [
-        "C143",
-        "C147",
-        "C204"
+        "C204",
+        "C206"
       ],
       "evidence": [
         "research/claims/C204.md",
-        "reviews/2026-12-12-two-steps.lean"
+        "research/claims/C206.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ]
+    },
+    {
+      "id": "C205",
+      "title": "One computed declaration serves a whole round of calls created by substitution",
+      "status": "established",
+      "path": "research/claims/C205.md",
+      "owner": "",
+      "next_step": "In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.",
+      "depends_on": [
+        "C145",
+        "C147"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CriticalPositiveCall.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ]
+    },
+    {
+      "id": "C206",
+      "title": "Two non-erasing β-steps to full normal form give the original term an F₁ typing",
+      "status": "established",
+      "path": "research/claims/C206.md",
+      "owner": "",
+      "next_step": "In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.",
+      "depends_on": [
+        "C070",
+        "C143",
+        "C147",
+        "C203",
+        "C205"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CriticalPositiveHead.lean",
+        "formal/FrontierResearch/Lowering/CriticalPositiveBody.lean",
+        "formal/FrontierResearch/Lowering/CriticalPositive.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ]
+    },
+    {
+      "id": "C207",
+      "title": "Unrestricted erasure defeats both unconditional typing tests",
+      "status": "established",
+      "path": "research/claims/C207.md",
+      "owner": "",
+      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
+      "depends_on": [
+        "C204",
+        "C205",
+        "C206"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/CriticalPositiveLimits.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ]
+    },
+    {
+      "id": "Q180",
+      "title": "Does one declaration suffice for a whole round of calls created by a normal operand?",
+      "status": "resolved",
+      "path": "research/questions/Q180.md",
+      "owner": "",
+      "next_step": "In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.",
+      "depends_on": [
+        "C205"
+      ],
+      "evidence": [
+        "research/claims/C205.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ]
+    },
+    {
+      "id": "Q181",
+      "title": "Does every raw term with a positive two-step path to normal form have an F₁ typing?",
+      "status": "resolved",
+      "path": "research/questions/Q181.md",
+      "owner": "",
+      "next_step": "In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.",
+      "depends_on": [
+        "C206"
+      ],
+      "evidence": [
+        "research/claims/C206.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ]
+    },
+    {
+      "id": "Q182",
+      "title": "Can the parallel round erase an argument that still contains a redex?",
+      "status": "resolved",
+      "path": "research/questions/Q182.md",
+      "owner": "",
+      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
+      "depends_on": [
+        "C207"
+      ],
+      "evidence": [
+        "research/claims/C207.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ]
+    },
+    {
+      "id": "Q183",
+      "title": "Can one test with the identity compute the shared declaration before any calls?",
+      "status": "resolved",
+      "path": "research/questions/Q183.md",
+      "owner": "",
+      "next_step": "In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.",
+      "depends_on": [
+        "C205"
+      ],
+      "evidence": [
+        "research/claims/C205.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-positive-steps.md",
+        "reviews/2026-12-12-positive-steps.lean"
+      ]
+    },
+    {
+      "id": "Q184",
+      "title": "Do two non-erasing parallel developments to normal form guarantee an F₁ typing?",
+      "status": "open",
+      "path": "research/questions/Q184.md",
+      "owner": "",
+      "next_step": "In Q184 allow the first of two non-erasing parallel developments to copy arguments that still contain redexes.",
+      "depends_on": [
+        "C147",
+        "C205",
+        "C206",
+        "C207"
+      ],
+      "evidence": [
+        "research/claims/C147.md",
+        "research/claims/C205.md",
+        "research/claims/C206.md",
+        "research/claims/C207.md",
+        "reviews/2026-12-12-positive-steps.lean"
       ],
       "reviews": []
     }
