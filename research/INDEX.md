@@ -826,7 +826,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C202: After a single contraction to normal form, only the operand needs a typing](../research/claims/C202.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [C203: A failure has a critical root application with no trailing arguments](../research/claims/C203.md) (established)
   - Owner: unassigned
@@ -838,11 +838,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C205: One computed declaration serves a whole round of calls created by substitution](../research/claims/C205.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [C206: Two non-erasing β-steps to full normal form give the original term an F₁ typing](../research/claims/C206.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [C207: Unrestricted erasure defeats both unconditional typing tests](../research/claims/C207.md) (established)
   - Owner: unassigned
@@ -850,27 +850,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C208: Two non-erasing parallel developments to normal form give an F₁ typing](../research/claims/C208.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [C209: One first-order declaration serves any finite list of self-application calls](../research/claims/C209.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [C210: One type for a normal operator works before any list of inputs is chosen](../research/claims/C210.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [C211: One declaration works even for inputs that still need a round](../research/claims/C211.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [C212: The same declaration can accept the result of its own call](../research/claims/C212.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [C213: The two-call test suffices at every positive depth](../research/claims/C213.md) (established)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
+
+- [C214: The call restrictions suffice for a normal used lambda other than identity](../research/claims/C214.md) (established)
+  - Owner: unassigned
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
+
+- [C215: The two-call test gives a three-round path at every positive depth](../research/claims/C215.md) (established)
+  - Owner: unassigned
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
+
+- [C216: Single and nested calls can share one declaration for three classes of operators](../research/claims/C216.md) (established)
+  - Owner: unassigned
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 ## Experiments
 
@@ -1582,7 +1594,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q177: Does a normal one-step reduct reduce F₁ typability to the operand alone at any depth?](../research/questions/Q177.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q178: Can a critical TLCA term reach full normal form in exactly two β-steps?](../research/questions/Q178.md) (open)
   - Owner: unassigned
@@ -1594,11 +1606,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q180: Does one declaration suffice for a whole round of calls created by a normal operand?](../research/questions/Q180.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q181: Does every raw term with a positive two-step path to normal form have an F₁ typing?](../research/questions/Q181.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q182: Can the parallel round erase an argument that still contains a redex?](../research/questions/Q182.md) (resolved)
   - Owner: unassigned
@@ -1606,36 +1618,48 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q183: Can one test with the identity compute the shared declaration before any calls?](../research/questions/Q183.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q184: Do two non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q184.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q185: Can a single F₁ declaration serve a third round of self-application calls?](../research/questions/Q185.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q186: Do three non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q186.md) (open)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q187: Can one normal operator serve all its one-round inputs at a shared F₁ declaration?](../research/questions/Q187.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q188: Can the shared normal operator also take inputs that need a round of their own?](../research/questions/Q188.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q189: Can the same declaration accept its own call results in three parallel rounds?](../research/questions/Q189.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q190: Does the two-call test suffice for arbitrarily deep iteration of the same declaration?](../research/questions/Q190.md) (resolved)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
 
 - [Q191: Can one declaration mix single calls and nested calls under their own tests?](../research/questions/Q191.md) (open)
   - Owner: unassigned
-  - Next: In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
+
+- [Q192: Does the two-call test suffice for a three-round path at every positive depth?](../research/questions/Q192.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
+
+- [Q193: Are the call restrictions sufficient for a normal used lambda other than identity?](../research/questions/Q193.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.
+
+- [Q194: Can a passive intermediate lambda first become active at the next call?](../research/questions/Q194.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.

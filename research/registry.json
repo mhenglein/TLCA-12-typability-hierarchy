@@ -188,7 +188,9 @@
         "research/claims/C210.md",
         "research/claims/C211.md",
         "research/claims/C212.md",
-        "research/claims/C213.md"
+        "research/claims/C213.md",
+        "research/claims/C215.md",
+        "research/claims/C216.md"
       ],
       "reviews": [
         "reviews/2026-12-12-live-inputs.md",
@@ -7644,7 +7646,7 @@
       "status": "established",
       "path": "research/claims/C202.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C143",
         "C145",
@@ -7664,7 +7666,7 @@
       "status": "resolved",
       "path": "research/questions/Q177.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C202"
       ],
@@ -7773,7 +7775,7 @@
       "status": "established",
       "path": "research/claims/C205.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C145",
         "C147"
@@ -7792,7 +7794,7 @@
       "status": "established",
       "path": "research/claims/C206.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C070",
         "C143",
@@ -7836,7 +7838,7 @@
       "status": "resolved",
       "path": "research/questions/Q180.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C205"
       ],
@@ -7855,7 +7857,7 @@
       "status": "resolved",
       "path": "research/questions/Q181.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C206"
       ],
@@ -7893,7 +7895,7 @@
       "status": "resolved",
       "path": "research/questions/Q183.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C205"
       ],
@@ -7912,7 +7914,7 @@
       "status": "resolved",
       "path": "research/questions/Q184.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C208"
       ],
@@ -7931,7 +7933,7 @@
       "status": "established",
       "path": "research/claims/C208.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C147",
         "C205",
@@ -7954,7 +7956,7 @@
       "status": "established",
       "path": "research/claims/C209.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C174",
         "C208"
@@ -7974,7 +7976,7 @@
       "status": "resolved",
       "path": "research/questions/Q185.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C208",
         "C209"
@@ -7995,7 +7997,7 @@
       "status": "open",
       "path": "research/questions/Q186.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C147",
         "C208",
@@ -8003,7 +8005,9 @@
         "C210",
         "C211",
         "C212",
-        "C213"
+        "C213",
+        "C215",
+        "C216"
       ],
       "evidence": [
         "research/claims/C147.md",
@@ -8013,7 +8017,9 @@
         "research/claims/C210.md",
         "research/claims/C211.md",
         "research/claims/C212.md",
-        "research/claims/C213.md"
+        "research/claims/C213.md",
+        "research/claims/C215.md",
+        "research/claims/C216.md"
       ],
       "reviews": []
     },
@@ -8023,7 +8029,7 @@
       "status": "established",
       "path": "research/claims/C210.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C147",
         "C205",
@@ -8047,7 +8053,7 @@
       "status": "resolved",
       "path": "research/questions/Q187.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C210"
       ],
@@ -8066,7 +8072,7 @@
       "status": "resolved",
       "path": "research/questions/Q188.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C211"
       ],
@@ -8085,7 +8091,7 @@
       "status": "established",
       "path": "research/claims/C211.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C208",
         "C210",
@@ -8110,7 +8116,7 @@
       "status": "resolved",
       "path": "research/questions/Q189.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C212"
       ],
@@ -8129,7 +8135,7 @@
       "status": "established",
       "path": "research/claims/C212.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C205",
         "C208",
@@ -8165,7 +8171,7 @@
       "status": "established",
       "path": "research/claims/C213.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C212",
         "C147"
@@ -8190,13 +8196,15 @@
       "status": "resolved",
       "path": "research/questions/Q190.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C213"
       ],
       "evidence": [
         "research/claims/C213.md",
-        "reviews/2026-12-12-nest.lean"
+        "reviews/2026-12-12-nest.lean",
+        "research/claims/C215.md",
+        "research/claims/C216.md"
       ],
       "reviews": [
         "reviews/2026-12-12-nest.md",
@@ -8209,17 +8217,160 @@
       "status": "open",
       "path": "research/questions/Q191.md",
       "owner": "",
-      "next_step": "In Q191 mix single calls with repeated calls, requiring each input to pass only its own test.",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
       "depends_on": [
         "C211",
-        "C213"
+        "C213",
+        "C215",
+        "C216"
       ],
       "evidence": [
         "research/claims/C211.md",
         "research/claims/C213.md",
-        "reviews/2026-12-12-nest.lean"
+        "reviews/2026-12-12-nest.lean",
+        "research/claims/C215.md",
+        "research/claims/C216.md",
+        "reviews/2026-12-12-nest-depth.md",
+        "reviews/2026-12-12-nest-depth.lean",
+        "reviews/2026-12-12-nest-index.lean",
+        "reviews/2026-12-12-nest-powers.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C214",
+      "title": "The call restrictions suffice for a normal used lambda other than identity",
+      "status": "established",
+      "path": "research/claims/C214.md",
+      "owner": "",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "depends_on": [
+        "C210",
+        "C147"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NestSufficient.lean",
+        "formal/FrontierResearch/Lowering/NestDepth.lean",
+        "formal/FrontierResearch/Lowering/BatchShape.lean",
+        "formal/FrontierResearch/Lowering/BatchSpec.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-nest-depth.md",
+        "reviews/2026-12-12-nest-depth.lean"
+      ]
+    },
+    {
+      "id": "C215",
+      "title": "The two-call test gives a three-round path at every positive depth",
+      "status": "established",
+      "path": "research/claims/C215.md",
+      "owner": "",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "depends_on": [
+        "C212",
+        "C213",
+        "C214"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NestDepth.lean",
+        "formal/FrontierResearch/Lowering/NestClosure.lean",
+        "formal/FrontierResearch/Lowering/NestPassivity.lean",
+        "formal/FrontierResearch/Lowering/NestUse.lean",
+        "formal/FrontierResearch/Lowering/NestSufficient.lean",
+        "formal/FrontierResearch/Lowering/NestPath.lean",
+        "formal/FrontierResearch/Lowering/NestSpec.lean",
+        "formal/FrontierResearch/Lowering/Nest.lean",
+        "formal/FrontierResearch/Lowering/BatchAdvance.lean",
+        "formal/FrontierResearch/Lowering/BatchVisible.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-nest-depth.md",
+        "reviews/2026-12-12-nest-depth.lean"
+      ]
+    },
+    {
+      "id": "C216",
+      "title": "Single and nested calls can share one declaration for three classes of operators",
+      "status": "established",
+      "path": "research/claims/C216.md",
+      "owner": "",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "depends_on": [
+        "C211",
+        "C213",
+        "C215"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/NestDepth.lean",
+        "formal/FrontierResearch/Lowering/NestSpec.lean",
+        "formal/FrontierResearch/Lowering/NestPath.lean",
+        "reviews/2026-12-12-nest-depth.lean",
+        "reviews/2026-12-12-nest-index.lean",
+        "reviews/2026-12-12-nest-powers.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-nest-depth.md",
+        "reviews/2026-12-12-nest-depth.lean",
+        "reviews/2026-12-12-nest-index.lean",
+        "reviews/2026-12-12-nest-powers.lean"
+      ]
+    },
+    {
+      "id": "Q192",
+      "title": "Does the two-call test suffice for a three-round path at every positive depth?",
+      "status": "resolved",
+      "path": "research/questions/Q192.md",
+      "owner": "",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "depends_on": [
+        "C215"
+      ],
+      "evidence": [
+        "research/claims/C215.md",
+        "reviews/2026-12-12-nest-depth.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-nest-depth.md",
+        "reviews/2026-12-12-nest-depth.lean"
+      ]
+    },
+    {
+      "id": "Q193",
+      "title": "Are the call restrictions sufficient for a normal used lambda other than identity?",
+      "status": "resolved",
+      "path": "research/questions/Q193.md",
+      "owner": "",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "depends_on": [
+        "C214"
+      ],
+      "evidence": [
+        "research/claims/C214.md",
+        "reviews/2026-12-12-nest-depth.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-nest-depth.md",
+        "reviews/2026-12-12-nest-depth.lean"
+      ]
+    },
+    {
+      "id": "Q194",
+      "title": "Can a passive intermediate lambda first become active at the next call?",
+      "status": "resolved",
+      "path": "research/questions/Q194.md",
+      "owner": "",
+      "next_step": "In Q191 reconcile single-call exceptions with repeated calls for direct calls x a and active lambda bodies.",
+      "depends_on": [
+        "C215"
+      ],
+      "evidence": [
+        "research/claims/C215.md",
+        "reviews/2026-12-12-nest-depth.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-nest-depth.md",
+        "reviews/2026-12-12-nest-depth.lean"
+      ]
     }
   ]
 }
