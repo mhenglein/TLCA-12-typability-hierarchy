@@ -7,7 +7,7 @@ open Problem5 Problem5.Omega Subject SingleRedex FixedOperator NormalHead
 open CriticalDemands (context)
 open FreeHeadLowering (bottom)
 
-private theorem at_bottom (w : Term) (e : Nat → Ty) :
+theorem at_bottom (w : Term) (e : Nat → Ty) :
     PairResult.code e bottom w = PairType.code e w := by
   induction w generalizing e with
   | var | app => rfl

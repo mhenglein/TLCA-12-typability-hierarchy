@@ -21,7 +21,7 @@ theorem develops (m : Term) : Develop m (step m) := by
   · exact .app (.lam (by assumption)) (by assumption)
   · exact .app (by assumption) (by assumption)
 
-private theorem grows (e : Develop m n) (i : Nat) : occurrences i m ≤ occurrences i n := by
+theorem grows (e : Develop m n) (i : Nat) : occurrences i m ≤ occurrences i n := by
   induction e generalizing i with
   | var => exact Nat.le_refl _
   | lam _ ih => exact ih (i+1)
