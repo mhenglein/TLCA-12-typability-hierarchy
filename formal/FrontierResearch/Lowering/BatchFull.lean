@@ -98,7 +98,7 @@ private theorem visible_input (first : Develop m (.lam b)) (last : Develop b c)
     rw [decl no]
     exact mono no
 
-private theorem supplies (nf : redexes b = 0) (act : Active (.lam b))
+theorem supplies (nf : redexes b = 0) (act : Active (.lam b))
     (first : Develop m V) (step : Develop V W) (nw : redexes W = 0)
     (last : Develop (inst b V) w) (endNF : redexes w = 0) (sz : freeWidth m ≤ n) :
     Offers n m W := by

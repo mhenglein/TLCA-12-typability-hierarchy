@@ -327,4 +327,10 @@ theorem at_input (first : Develop m V) (last : Develop V W)
   rw [eq] at fit
   exact ⟨p,FreeOperand.grow typed width,fit⟩
 
+/-- Reconstruct a term under an assignment of normal images to its free
+variables, keeping the outer shape of the result. -/
+theorem replay (env : Env d g e s b) (step : Develop (subst s b) w)
+    (ok : Good e w) : ∃ p, F1.HasType d g b p ∧ Fits e (subst s b) w p :=
+  restore (.refl b) env step ok
+
 end FrontierResearch.Lowering.RoundPair
