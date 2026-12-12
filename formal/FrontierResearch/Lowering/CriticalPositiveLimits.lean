@@ -56,10 +56,11 @@ private abbrev bad := Term.app (.lam b) u
 private abbrev pair := Term.app u u
 
 /-- b = x ((x x) (x x)), u = λ_.Δ. The two inner calls develop to Δ.
-An unrestricted final erasure hides the resulting Δ Δ. -/
+An unrestricted final erasure hides the resulting Δ Δ.
+This example fails the Fω premise, leaving source-typed erasure open. -/
 theorem unrestricted :
     ∃ b u w, redexes b = 0 ∧ redexes u = 0 ∧ freeWidth (.app (.lam b) u) = 0 ∧
-      ParallelHead.Round (inst b u) w ∧ redexes w = 0 ∧
+      ParallelHead.Round (inst b u) w ∧ Steps (.app (.lam b) u) w ∧ redexes w = 0 ∧
       ¬ Omega.Typable (.app (.lam b) u) ∧ ¬ F1.Typable (.app (.lam b) u) := by
   have small : ParallelHead.Round pair D := .beta (.refl D) (.refl u)
   have full : ParallelHead.Round (inst b u) D :=
@@ -68,6 +69,6 @@ theorem unrestricted :
   have inner : Step pair D := .beta D u
   have path : Steps bad (.app u loop) :=
     .cons top (.cons (.right (.left inner)) (.cons (.right (.right inner)) (.refl _)))
-  exact ⟨b,u,D,rfl,rfl,rfl,full,rfl,reject path (.right repeats)⟩
+  exact ⟨b,u,D,rfl,rfl,rfl,full,.cons top full.steps,rfl,reject path (.right repeats)⟩
 
 end FrontierResearch.Lowering.CriticalPositiveLimits

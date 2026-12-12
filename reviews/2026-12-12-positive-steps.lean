@@ -25,6 +25,12 @@ example : declaration (.lam (.lam (.app y x))) =
 example : declaration (.lam (.lam (.app x y))) =
     .all .star (.arr (.var 0) (.arr bot bot)) := rfl
 
+-- The two directions of the probe are live even at the non-identity
+-- operand Δ. Returning the parameter passes. Calling it fails.
+example : redexes (inst x D) = 0 := (identity_test x xx rfl).mpr rfl
+example : redexes (inst xx D) ≠ 0 := by
+  exact fun h => (show redexes (inst xx I) ≠ 0 by decide) ((identity_test xx xx rfl).mp h)
+
 -- Any number of nested calls, ending with the function itself as argument.
 private def nested : Nat → Term
   | 0 => x
@@ -57,10 +63,11 @@ private theorem mixSteps : Develop (inst mixed I) mixedResult := by
   exact .lam (.app (.app (.refl x) a) b)
 
 theorem mixedDeclaration :
-    ∃ p t, F1.HasType [] [] I p ∧ F1.HasType [] [p] mixed t := by
+    let p := declaration I
+    F1.HasType [] [] I p ∧ ∃ t, F1.HasType [] [p] mixed t := by
   obtain ⟨hi,ok⟩ := uniform (n := 0) (b := mixed) (u := I) rfl rfl (by decide) (by decide)
   obtain ⟨t,typed,_⟩ := ok _ (of_develop mixSteps) rfl
-  exact ⟨declaration I,t,hi,typed⟩
+  exact ⟨hi,t,typed⟩
 
 -- A function that calls its parameter. Both arguments become neutral.
 private abbrev active := Term.lam (.app y (.app y x))
