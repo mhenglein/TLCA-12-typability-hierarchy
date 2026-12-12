@@ -3693,3 +3693,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.FreshAtomUsed.delta
 #print axioms FrontierResearch.Lowering.FreshAtomUsed.accepted
 #print axioms FrontierResearch.Lowering.FreshAtomUsed.counterexample
+#print axioms FrontierResearch.Lowering.FreshAtomProbes.calls
+#print axioms FrontierResearch.Lowering.FreshAtomProbes.test
+#print axioms FrontierResearch.Lowering.FreshAtomProbes.empty
+#print axioms FrontierResearch.Lowering.FreshAtomProbes.scheme
+#print axioms FrontierResearch.Lowering.FreshAtomProbes.accept
+#print axioms FrontierResearch.Lowering.FreshAtomProbes.extract
+#print axioms FrontierResearch.Lowering.FreshAtomProbes.probes_iff

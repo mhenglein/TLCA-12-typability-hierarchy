@@ -18455,6 +18455,41 @@
       "name": "FrontierResearch.Lowering.FreshAtomUsed.counterexample",
       "module": "FrontierResearch.Lowering.FreshAtomUsed",
       "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomProbes.calls",
+      "module": "FrontierResearch.Lowering.FreshAtomProbes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomProbes.test",
+      "module": "FrontierResearch.Lowering.FreshAtomProbes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomProbes.empty",
+      "module": "FrontierResearch.Lowering.FreshAtomProbes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomProbes.scheme",
+      "module": "FrontierResearch.Lowering.FreshAtomProbes",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomProbes.accept",
+      "module": "FrontierResearch.Lowering.FreshAtomProbes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomProbes.extract",
+      "module": "FrontierResearch.Lowering.FreshAtomProbes",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.FreshAtomProbes.probes_iff",
+      "module": "FrontierResearch.Lowering.FreshAtomProbes",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }
