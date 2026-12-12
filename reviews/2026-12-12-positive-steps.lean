@@ -1,3 +1,4 @@
+import FrontierResearch.Lowering.CriticalPositive
 import FrontierResearch.Lowering.CriticalPositiveLimits
 
 namespace PositiveStepsReview
@@ -87,6 +88,51 @@ theorem discardNormal : F1.Typable (root xx K) := by
 example : NormalHead.normalDevelopment (inst xx K) = none := by decide
 example : NormalHead.normalDevelopment (root xx I) = none := by decide
 
+-- The first step creates precisely the second call.
+theorem creates : F1.Typable (.app D I) := by
+  have s : Hit xx I (.app D I) (.app I I) := .beta
+  have t : Hit x I (.app I I) I := .beta
+  exact CriticalPositive.typable s (by decide) t (by decide) rfl
+
+-- An old call under a binder, in both orders. The outer x occurs twice.
+private abbrev hxx := Term.app (.app x y) y
+private abbrev hII := Term.app (.app x I) I
+private abbrev oldBody := Term.lam (.app I hxx)
+private abbrev oldInput := root oldBody I
+
+theorem existing : F1.Typable oldInput := by
+  have s : Hit oldBody I oldInput (.lam (.app I hII)) := .beta
+  have t : Hit x hII (.lam (.app I hII)) (.lam hII) := .lam .beta
+  exact CriticalPositive.typable s (by decide) t (by decide) rfl
+
+theorem headLast : F1.Typable oldInput := by
+  have a : Hit x hxx oldInput (root (.lam hxx) I) := .left (.lam (.lam .beta))
+  have b : Hit (.lam hxx) I (root (.lam hxx) I) (.lam hII) := .beta
+  exact CriticalPositive.typable a (by decide) b (by decide) rfl
+
+-- The head contraction exposes a lambda to a trailing free variable.
+theorem trailing : F1.Typable (.app (root (.lam hxx) I) x) := by
+  have s : Hit (.lam hxx) I (.app (root (.lam hxx) I) x) (root hII x) := .left .beta
+  have t : Hit hII x (root hII x) hII := .beta
+  exact CriticalPositive.typable s (by decide) t (by decide) rfl
+
+-- The two hits lie in different arguments of a variable under a binder.
+private abbrev splitTerm := Term.lam (.app (.app x (.app I x)) (.app I x))
+theorem split : F1.Typable splitTerm := by
+  have s : Hit x x splitTerm (.lam (.app xx (.app I x))) := .lam (.left (.right .beta))
+  have t : Hit x x (.lam (.app xx (.app I x))) (.lam (.app xx x)) := .lam (.right .beta)
+  exact CriticalPositive.typable s (by decide) t (by decide) rfl
+
+-- Omitting full normality admits two positive self-steps of the loop.
+private abbrev loop := Term.app D D
+example : Hit xx D loop loop ∧ 0 < occurrences 0 xx ∧
+    Hit xx D loop loop ∧ 0 < redexes loop ∧ ¬ F1.Typable loop :=
+  ⟨.beta,by decide,.beta,by decide,HeadNormalization.loop_not_typable⟩
+
+#print axioms CriticalPositive.typable
+#print axioms CriticalPositive.erases
+#print axioms CriticalPositiveLimits.erase_first
+#print axioms CriticalPositiveLimits.erase_second
 #print axioms CriticalPositiveCall.identity_test
 #print axioms CriticalPositiveCall.declaration_type
 #print axioms CriticalPositiveCall.uniform
