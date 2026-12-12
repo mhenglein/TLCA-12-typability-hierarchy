@@ -1,9 +1,10 @@
 import FrontierResearch.Lowering.CriticalSpine
 import FrontierResearch.Lowering.ProbeSingleStep
+import FrontierResearch.Lowering.NormalHead
 
-/-! A call created by substituting a normal operand into a normal
-body. The call site selects a declaration. All other copies can use
-that very declaration, including copies inside the actual argument. -/
+/-! Choose one declaration before inspecting any call. It can serve
+a whole parallel round of applications created by a substitution,
+including nested calls and copies inside the actual arguments. -/
 namespace FrontierResearch.Lowering.CriticalPositiveCall
 
 open Problem5 Problem5.Omega Subject SubjectPreservation CriticalDemands
@@ -75,44 +76,108 @@ private def Accepts (p : Ty) (c a : Term) :=
   ∀ {g i v}, F1.HasType [] g (.var i) p → Ready [] g v a →
     Ready [] g (.app (.var i) v) (inst c a)
 
-/-- Select the declaration before typing the actual argument. When a
-lambda is supplied, type c at a fresh proper variable X. Its type can
-then be instantiated even at a type containing the declaration itself. -/
-private theorem choose (c a : Term) (nf : redexes (inst c a) = 0) :
-    ∃ p, F1.HasType [] (context (freeWidth c)) (.lam c) p ∧ Accepts p c a := by
-  by_cases ne : Neutral a
-  · obtain ⟨t,body,ok⟩ := parameter c a (d := []) kb (fun _ => rfl) nf
-    refine ⟨_,.lam kb body,?_⟩
+/-- One p works at every call of this image that can finish immediately. -/
+private def Uniform (u : Term) (p : Ty) :=
+  (Neutral u → p = bottom) ∧
+  ∀ {c a}, u = .lam c → redexes (inst c a) = 0 → Accepts p c a
+
+private theorem neutral_rename (v : Term) (r : Nat → Nat) :
+    Neutral (rename r v) ↔ Neutral v := by
+  cases v <;> simp [Neutral,rename]
+
+private theorem renamed (r : Nat → Nat) (h : Ready d g m v) :
+    Ready d g m (rename r v) := by
+  obtain ⟨p,ht,ok⟩ := h
+  exact ⟨p,ht,fun ne => ok ((neutral_rename _ _).mp ne)⟩
+
+private theorem remove_rename (h : Ready d g m (rename r v)) :
+    Ready d g m v := by
+  obtain ⟨p,ht,ok⟩ := h
+  exact ⟨p,ht,fun ne => ok ((neutral_rename _ _).mpr ne)⟩
+
+private theorem shifted (h : Uniform u p) : Uniform (rename Nat.succ u) p := by
+  refine ⟨fun ne => h.1 ((neutral_rename _ _).mp ne),?_⟩
+  intro c a eq nf
+  cases u with
+  | var | app => contradiction
+  | lam b =>
+    obtain rfl := Term.lam.inj eq
+    have cancel : rename Nat.pred (inst (rename (upRen Nat.succ) b) a) =
+        inst b (rename Nat.pred a) := by
+      simp only [inst,TermCandidates.rename_subst,TermCandidates.subst_rename]
+      congr 1
+      funext i
+      cases i <;> rfl
+    have good : redexes (inst b (rename Nat.pred a)) = 0 := by
+      rw [← cancel,VariableSpine.redexes_rename]
+      exact nf
     intro g i v fn arg
-    obtain ⟨q,h,force⟩ := arg
-    exact ⟨_,.app fn (show F1.HasType [] g v bottom from force ne ▸ h),ok⟩
-  · have kx : F1.HasKind [.star] (.var 0) .star := .var rfl
-    obtain ⟨t,body,ok⟩ := parameter c a kx (fun h => (ne h).elim) nf
-    have op : F1.HasType [] (context (freeWidth c)) (.lam c) (.all .star (.arr (.var 0) t)) := by
-      apply F1.HasType.gen
-      simpa [context,bottom] using F1.HasType.lam kx body
-    refine ⟨_,op,?_⟩
-    intro g i v fn arg
-    obtain ⟨q,h,_⟩ := arg
-    refine ⟨instantiate t q,.app (.inst fn (F1.Boundary.typing_is_proper h)) h,?_⟩
-    intro neutral
-    rw [ok neutral]
-    rfl
+    have ready := h.2 rfl good fn (renamed Nat.pred arg)
+    rw [← cancel] at ready
+    exact remove_rename ready
 
-/-- Evidence carried back from a use to the head operand. -/
-private def Input (u : Term) (n : Nat) (p : Ty) : Prop :=
-  (∃ b, u = .lam b) ∧ F1.HasType [] (context n) u p
+/-- If a lambda can be the argument, use a fresh X for the parameter.
+The type of the body can then be specialized at the actual argument.
+A bare parameter as result is the identity case. -/
+private theorem generic (nf : redexes (inst c (.lam b)) = 0) :
+    ∃ p, F1.HasType [] (context (freeWidth c)) (.lam c) p ∧ Uniform (.lam c) p := by
+  by_cases ident : c = .var 0
+  · subst c
+    have op : F1.HasType [] (context (freeWidth (.var 0))) Term.identity Rigid.unitTy :=
+      .gen (.lam (.var rfl) (.var rfl (.var rfl)))
+    refine ⟨_,op,fun ne => (ne _ rfl).elim,?_⟩
+    intro z a eq
+    cases eq
+    rintro _ g i v fn ⟨q,h,ok⟩
+    exact ⟨q,.app (.inst fn (F1.Boundary.typing_is_proper h)) h,ok⟩
+  have kx : F1.HasKind [.star] (.var 0) .star := .var rfl
+  obtain ⟨t,body,ok⟩ := parameter c (.lam b) kx (fun ne => (ne _ rfl).elim) nf
+  have op : F1.HasType [] (context (freeWidth c)) (.lam c) (.all .star (.arr (.var 0) t)) := by
+    apply F1.HasType.gen
+    simpa [context,bottom] using F1.HasType.lam kx body
+  refine ⟨_,op,fun ne => (ne _ rfl).elim,?_⟩
+  intro z a eq
+  cases eq
+  rintro _ g i v fn ⟨q,h,_⟩
+  refine ⟨instantiate t q,.app (.inst fn (F1.Boundary.typing_is_proper h)) h,?_⟩
+  intro result
+  have ne : Neutral (inst c (.lam b)) := by
+    cases c with
+    | var i =>
+      cases i with
+      | zero => exact (ident rfl).elim
+      | succ => exact fun _ eq => by cases eq
+    | lam => exact (result _ rfl).elim
+    | app => exact fun _ eq => by cases eq
+  rw [ok ne]
+  rfl
 
-/-- The environment is a function of the declaration still to be
-chosen. A slot whose image is a lambda can force that choice. -/
-private def Slot (u : Term) (n : Nat) (g : Ty → List Ty) (i : Nat) (v : Term) : Prop :=
-  redexes v = 0 ∧
-  (∀ {p}, Input u n p → Ready [] (g p) (.var i) v) ∧
-  ∀ {c p j}, v = .lam c → F1.HasType [] (context j) v p →
-    Input u n p ∧ F1.HasType [] (g p) (.var i) p
-
-private def Slots (u : Term) (n : Nat) (g : Ty → List Ty) (s : Nat → Term) (m : Term) :=
-  ∀ i, i < freeWidth m → Slot u n g i (s i)
+/-- Otherwise, only neutral arguments can give a normal result.
+They all supply the same type ∀Z.Z. -/
+private theorem specific (old : redexes c = 0)
+    (no : ¬ ∃ b, redexes (inst c (.lam b)) = 0) :
+    ∃ p, F1.HasType [] (context (freeWidth c)) (.lam c) p ∧ Uniform (.lam c) p := by
+  have forget : inst c (.var 0) = rename Nat.pred c := by
+    rw [inst,← VariableSpine.subst_vars]
+    congr 1
+    funext i
+    cases i <;> rfl
+  have nf : redexes (inst c (.var 0)) = 0 := by
+    rw [forget,VariableSpine.redexes_rename,old]
+  obtain ⟨t,body,ok⟩ := parameter c (.var 0) (d := []) kb (fun _ => rfl) nf
+  refine ⟨_,.lam kb body,fun ne => (ne _ rfl).elim,?_⟩
+  intro z a eq
+  cases eq
+  rintro norm g i v fn ⟨q,h,force⟩
+  have ne : Neutral a := by
+    rintro b rfl
+    exact no ⟨b,norm⟩
+  refine ⟨t,.app fn (show F1.HasType [] g v bottom from force ne ▸ h),?_⟩
+  intro result
+  apply ok
+  rw [forget,neutral_rename]
+  rintro d rfl
+  exact result _ rfl
 
 private theorem unshift (h : F1.HasType [] (context j) (rename r v) p)
     (le : freeWidth v ≤ n) : F1.HasType [] (context n) v p := by
@@ -126,116 +191,199 @@ private theorem unshift (h : F1.HasType [] (context j) (rename r v) p)
   subst a
   simp [context,lt]
 
-private theorem shiftSlot (h : Slot u n g i v) :
-    Slot u n (fun p => bottom :: g p) (i+1) (rename Nat.succ v) := by
-  refine ⟨by rw [VariableSpine.redexes_rename]; exact h.1,fun input => older (h.2.1 input),?_⟩
-  intro c p j eq ht
-  have back := unshift ht (Nat.le_refl _)
-  cases v with
-  | var | app => contradiction
-  | lam b =>
-    obtain ⟨chosen,lookup⟩ := h.2.2 rfl back
-    exact ⟨chosen,typing_weaken_head lookup bottom⟩
+private def Slot (g : List Ty) (i : Nat) (v : Term) : Prop :=
+  redexes v = 0 ∧ ∃ p, F1.HasType [] g (.var i) p ∧ Uniform v p
 
-private theorem under (e : Slots u n g s (.lam b)) :
-    Slots u n (fun p => bottom :: g p) (lift s) b := by
+private def Slots (g : List Ty) (s : Nat → Term) (m : Term) : Prop :=
+  ∀ i, i < freeWidth m → Slot g i (s i)
+
+private theorem variableSlot (look : g[i]? = some bottom) : Slot g i (.var j) :=
+  ⟨rfl,bottom,.var look kb,(fun _ => rfl),by intro c _ eq; cases eq⟩
+
+private theorem under (e : Slots g s (.lam b)) :
+    Slots (bottom :: g) (lift s) b := by
   intro i lt
   cases i with
-  | zero =>
-    refine ⟨rfl,fun _ => ⟨_,.var rfl kb,fun _ => rfl⟩,?_⟩
-    intro c p j eq
-    contradiction
-  | succ i => exact shiftSlot (e i (by simp only [freeWidth]; omega))
+  | zero => exact variableSlot rfl
+  | succ i =>
+    obtain ⟨nf,p,h,ok⟩ := e i (by simp only [freeWidth]; omega)
+    exact ⟨by simp [lift,VariableSpine.redexes_rename,nf],p,typing_weaken_head h bottom,
+      shifted ok⟩
+
+private theorem defaultType (nf : redexes u = 0) (su : freeWidth u ≤ n)
+    (ne : Neutral u) : F1.HasType [] (context n) u bottom := by
+  have same : subst Term.var u = u := (VariableSpine.subst_vars u id).trans (rename_id u)
+  have e : Env [] (context n) Term.var u := by
+    intro i lt
+    have pos := Nat.lt_of_lt_of_le lt su
+    exact ⟨_,.var (by simp [context,pos]) kb,fun _ => rfl⟩
+  obtain ⟨p,h,ok⟩ := normal u e (by rw [same,nf])
+  rw [same] at ok
+  exact ok ne ▸ h
+
+private theorem choose (nf : redexes u = 0) (su : freeWidth u ≤ n) :
+    ∃ p, F1.HasType [] (context n) u p ∧ Uniform u p := by
+  by_cases ne : Neutral u
+  · exact ⟨_,defaultType nf su ne,fun _ => rfl,by intro c _ hit; exact (ne c hit).elim⟩
+  obtain ⟨c,rfl⟩ := Classical.not_forall.mp (show ¬ ∀ c, u ≠ .lam c from ne) |>.imp
+    (fun _ h => Classical.byContradiction h)
+  have canon : ∃ p, F1.HasType [] (context (freeWidth c)) (.lam c) p ∧ Uniform (.lam c) p := by
+    by_cases existsLam : ∃ b, redexes (inst c (.lam b)) = 0
+    · obtain ⟨_,h⟩ := existsLam
+      exact generic h
+    · exact specific nf existsLam
+  obtain ⟨p,typed,ok⟩ := canon
+  have lifted : F1.HasType [] (context (freeWidth c)) (rename id (.lam c)) p := by
+    rw [rename_id]; exact typed
+  exact ⟨p,unshift lifted su,ok⟩
 
 private theorem start (nf : redexes u = 0) (su : freeWidth u ≤ n)
-    (sb : freeWidth b ≤ n+1) : Slots u n (fun p => p :: context n) (one u) b := by
+    (sb : freeWidth b ≤ n+1) :
+    ∃ p, F1.HasType [] (context n) u p ∧ Slots (p :: context n) (one u) b := by
+  obtain ⟨p,hu,ok⟩ := choose nf su
+  refine ⟨p,hu,?_⟩
   intro i lt
   cases i with
-  | zero =>
-    refine ⟨nf,?_,?_⟩
-    · rintro p ⟨⟨c,eq⟩,typed⟩
-      exact ⟨p,.var rfl (F1.Boundary.typing_is_proper typed),fun ne => (ne c eq).elim⟩
-    · intro c p j eq ht
-      have h : F1.HasType [] (context j) (rename id u) p := by rw [rename_id]; exact ht
-      exact ⟨⟨⟨c,eq⟩,unshift h su⟩,.var rfl (F1.Boundary.typing_is_proper ht)⟩
+  | zero => exact ⟨nf,p,.var rfl (F1.Boundary.typing_is_proper hu),ok⟩
   | succ i =>
     have pos : i < n := by omega
-    refine ⟨rfl,fun _ => ⟨bottom,.var (by simp [context,pos]) kb,fun _ => rfl⟩,?_⟩
-    intro c p j eq
-    contradiction
+    exact variableSlot (by simp [context,pos])
 
-private theorem ordinary (e : Slots u n g s b) (chosen : Input u n p)
-    (nf : redexes (subst s b) = 0) : Ready [] (g p) b (subst s b) :=
-  normal b (fun i lt => (e i lt).2.1 chosen) nf
+/-- A parallel round may erase a developed argument if that argument
+is already normal. At a used binder there is no extra restriction. -/
+inductive Round : Term → Term → Prop where
+  | var (i : Nat) : Round (.var i) (.var i)
+  | lam : Round b B → Round (.lam b) (.lam B)
+  | app : Round f F → Round v V → Round (.app f v) (.app F V)
+  | beta : Round b B → Round v V → (0 < occurrences 0 B ∨ redexes V = 0) →
+      Round (.app (.lam b) v) (inst B V)
 
-private theorem present (e : Hit c a m w) : 0 < redexes m := by
-  induction e with
-  | beta => change 0 < 1 + _ + _; omega
-  | lam _ ih => exact ih
-  | left _ ih | right _ ih => unfold redexes; omega
+theorem Round.refl (m : Term) : Round m m := by
+  induction m with
+  | var i => exact .var i
+  | lam _ ih => exact .lam ih
+  | app _ _ l r => exact .app l r
 
-/-- Locate the new call. The marked step chooses the declaration.
-In every unchanged branch the image is normal, so it can be typed
-after making that choice. -/
-private theorem followCall (b : Term) (e : Slots u n g s b) (old : redexes b = 0)
-    (bound : redexes (subst s b) ≤ 1) (step : Hit c a (subst s b) w)
-    (nf : redexes w = 0) : ∃ p, Input u n p ∧ Ready [] (g p) b w := by
+theorem of_develop (d : NormalHead.Develop m w) : Round m w := by
+  induction d with
+  | var i => exact .var i
+  | lam _ ih => exact .lam ih
+  | app _ _ l r => exact .app l r
+  | beta _ _ pos l r => exact .beta l r (.inl pos)
+
+private theorem fixed (r : Round m w) (nf : redexes m = 0) : m = w := by
+  induction r with
+  | var => rfl
+  | lam _ ih => rw [ih nf]
+  | app _ _ l r =>
+    obtain ⟨f,a,_⟩ := parts nf
+    rw [l f,r a]
+  | beta => exact ((parts nf).2.2 _ rfl).elim
+
+private theorem survives (m : Term) (nf : redexes (subst s m) = 0)
+    (use : 0 < occurrences i m) : redexes (s i) = 0 := by
+  induction m generalizing i s with
+  | var j =>
+    by_cases same : i = j
+    · subst j; exact nf
+    simp [occurrences,same] at use
+  | lam b ih =>
+    have below := ih (s := lift s) (i := i+1) nf use
+    simpa [lift, VariableSpine.redexes_rename] using below
+  | app f v l r =>
+    obtain ⟨a,b,_⟩ := parts nf
+    change 0 < occurrences i f + occurrences i v at use
+    by_cases left : 0 < occurrences i f
+    · exact l a left
+    exact r b (by omega)
+
+/-- Every actual call uses the declaration chosen at the start.
+The recursive argument may contain further calls to the same function. -/
+private theorem replay (b : Term) (e : Slots g s b) (old : redexes b = 0)
+    (rnd : Round (subst s b) w) (nf : redexes w = 0) : Ready [] g b w := by
   induction b generalizing s g w with
   | var i =>
-    have seen : 0 < redexes (s i) := present step
-    exact (Nat.ne_of_gt seen (e i (Nat.lt_succ_self i)).1).elim
+    obtain ⟨normal,_,h,ok⟩ := e i (Nat.lt_succ_self i)
+    rw [← fixed rnd normal]
+    exact ⟨_,h,ok.1⟩
   | lam b ih =>
-    change Hit c a (.lam (subst (lift s) b)) w at step
-    cases step with
+    change Round (.lam (subst (lift s) b)) w at rnd
+    cases rnd with
     | lam t =>
-      obtain ⟨p,choice,_,typed,_⟩ := ih (under e) old bound t nf
-      exact ⟨p,choice,_,.lam kb typed,fun ne => (ne _ rfl).elim⟩
+      obtain ⟨_,typed,_⟩ := ih (under e) old t nf
+      exact ⟨_,.lam kb typed,fun ne => (ne _ rfl).elim⟩
   | app f v l r =>
     obtain ⟨ofn,oarg,notLam⟩ := parts old
-    have left : Slots u n g s f := fun i lt => e i (Nat.lt_of_lt_of_le lt (Nat.le_max_left ..))
-    have right : Slots u n g s v := fun i lt => e i (Nat.lt_of_lt_of_le lt (Nat.le_max_right ..))
-    change redexes (.app (subst s f) (subst s v)) ≤ 1 at bound
-    change Hit c a (.app (subst s f) (subst s v)) w at step
-    generalize lf : subst s f = F, rv : subst s v = V at step bound
-    cases step with
-    | left t =>
-      subst F V
+    have left : Slots g s f := fun i lt => e i (Nat.lt_of_lt_of_le lt (Nat.le_max_left ..))
+    have right : Slots g s v := fun i lt => e i (Nat.lt_of_lt_of_le lt (Nat.le_max_right ..))
+    change Round (.app (subst s f) (subst s v)) w at rnd
+    generalize lf : subst s f = F at rnd
+    cases rnd with
+    | app t z =>
+      subst F
       obtain ⟨nw,nv,ne⟩ := parts nf
-      obtain ⟨p,choice,op⟩ := l left ofn (by unfold redexes at bound; omega) t nw
-      exact ⟨p,choice,combine op (ordinary right choice nv) ne⟩
-    | right t =>
-      subst F V
-      obtain ⟨nf,nw,ne⟩ := parts nf
-      obtain ⟨p,choice,arg⟩ := r right oarg (by unfold redexes at bound; omega) t nw
-      exact ⟨p,choice,combine (ordinary left choice nf) arg ne⟩
-    | beta =>
-      have nav : redexes (subst s v) = 0 := by
-        rw [rv]
-        change 1 + redexes (.lam c) + redexes a ≤ 1 at bound
-        omega
+      exact combine (l left ofn t nw) (r right oarg z nv) ne
+    | @beta c C _ A t z ok =>
+      have na : redexes A = 0 := ok.elim
+        (fun pos => survives C (s := one A) (i := 0) nf pos) id
+      have arg := r right oarg z na
       cases f with
       | app => contradiction
       | lam d => exact (notLam d rfl).elim
       | var i =>
-        obtain ⟨p,typed,applyAt⟩ := choose c a nf
+        obtain ⟨nc,p,typed,can⟩ := left i (Nat.lt_succ_self i)
         have eq : s i = .lam c := lf
-        obtain ⟨choice,var⟩ := (left i (Nat.lt_succ_self i)).2.2 eq
-          (j := freeWidth c) (p := p) (by rw [eq]; exact typed)
-        have arg := ordinary right choice nav
-        rw [rv] at arg
-        exact ⟨p,choice,applyAt var arg⟩
+        rw [eq] at nc
+        have same := fixed t nc
+        subst C
+        exact can.2 eq nf typed arg
 
-/-- Both pieces are normal. A single redex in the substitution result
-can be contracted to full normal form. The original root types in F₁.
-The second contraction may even discard its normal argument. -/
-theorem created (body : redexes b = 0) (arg : redexes u = 0)
-    (oneRedex : redexes (inst b u) = 1) (step : Hit c a (inst b u) w)
-    (nf : redexes w = 0) : F1.Typable (.app (.lam b) u) := by
+/-- One declaration simultaneously serves all such rounds and
+normal endpoints. The uncontracted term keeps its original syntax. -/
+theorem uniform (body : redexes b = 0) (arg : redexes u = 0)
+    (su : freeWidth u ≤ n) (sb : freeWidth b ≤ n+1) :
+    ∃ p, F1.HasType [] (context n) u p ∧
+      ∀ w, Round (inst b u) w → redexes w = 0 →
+        ∃ t, F1.HasType [] (p :: context n) b t ∧
+          ((∀ c, w ≠ .lam c) → t = bottom) := by
+  obtain ⟨p,hu,e⟩ := start arg su sb
+  exact ⟨p,hu,fun _ rnd nf => replay b e body rnd nf⟩
+
+theorem round (body : redexes b = 0) (arg : redexes u = 0)
+    (rnd : Round (inst b u) w) (nf : redexes w = 0) :
+    F1.Typable (.app (.lam b) u) := by
   let n := max (freeWidth u) (freeWidth b)
-  have e := start (n := n) (b := b) arg (Nat.le_max_left ..)
+  obtain ⟨p,hu,applyAt⟩ := uniform (n := n) body arg (Nat.le_max_left ..)
     (Nat.le_succ_of_le (Nat.le_max_right ..))
-  obtain ⟨p,⟨_,hu⟩,t,hb,_⟩ := followCall b e body (Nat.le_of_eq oneRedex) step nf
+  obtain ⟨t,hb,_⟩ := applyAt _ rnd nf
   have wf : WellFormed [] (context n) := fun _ h => (List.mem_replicate.mp h).2 ▸ kb
   exact ⟨[],context n,t,trivial,wf,.app (.lam (F1.Boundary.typing_is_proper hu) hb) hu⟩
+
+/-- Q180. One positive parallel development after the outer
+substitution can include any number of nested or separate calls. -/
+theorem parallel (body : redexes b = 0) (arg : redexes u = 0)
+    (dev : NormalHead.Develop (inst b u) w) (nf : redexes w = 0) :
+    F1.Typable (.app (.lam b) u) :=
+  round body arg (of_develop dev) nf
+
+private theorem oneStep (step : Hit c a m w) (only : redexes m ≤ 1) : Round m w := by
+  induction step with
+  | beta =>
+    change 1 + redexes (.lam c) + redexes a ≤ 1 at only
+    exact .beta (.refl _) (.refl _) (.inr (by omega))
+  | lam _ ih => exact .lam (ih only)
+  | left _ ih =>
+    unfold redexes at only
+    exact .app (ih (by omega)) (.refl _)
+  | right _ ih =>
+    unfold redexes at only
+    exact .app (.refl _) (ih (by omega))
+
+/-- Q179 when the second call was created by the head contraction.
+Even erasure is allowed when there is only one redex left. -/
+theorem created (body : redexes b = 0) (arg : redexes u = 0)
+    (oneRedex : redexes (inst b u) = 1) (step : Hit c a (inst b u) w)
+    (nf : redexes w = 0) : F1.Typable (.app (.lam b) u) :=
+  round body arg (oneStep step (Nat.le_of_eq oneRedex)) nf
 
 end FrontierResearch.Lowering.CriticalPositiveCall
