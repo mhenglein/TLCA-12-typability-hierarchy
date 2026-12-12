@@ -254,6 +254,39 @@ theorem typable_of_scope_and_support (first : Develop m n) (second : Develop n w
   have eq : subst Term.var n = n := (VariableSpine.subst_vars n id).trans (rename_id n)
   obtain ⟨q,hq,_⟩ := restore under_bottom under_fresh fresh_good support first (begin_env m) (by rwa [eq]) (w := w) ⟨nf,by simp⟩
   exact ⟨[],_,q,trivial,fun _ h => (List.mem_replicate.mp h).2 ▸ kb,hq⟩
+
+/-- When V can be applied to itself in the last round, its supplier
+either takes bottom or has a universally quantified arrow. -/
+theorem self_input_of_scope_and_support (first : Develop m V) (last : Develop (.app V V) w)
+    (nf : redexes w = 0) (width : freeWidth m ≤ k) :
+    F1.HasType [] (context k) m bottom ∨
+      ∃ r, F1.HasType [] (context k) m (.all .star (.arr (.var 0) r)) := by
+  have ok : Good (fun _ => bottom) w := ⟨nf,by simp⟩
+  have eq : subst Term.var V = V := (VariableSpine.subst_vars V id).trans (rename_id V)
+  have ih : ∀ {v}, Develop V v → Good (fun _ => bottom) v →
+      Typed [] (context (freeWidth m)) (fun _ => bottom) m V v := by
+    intro v dev good
+    simpa only [eq] using (restore under_bottom under_fresh fresh_good support first (begin_env m)
+      (w := v) (by rwa [eq]) good)
+  cases last with
+  | app l _ =>
+    obtain ⟨good,_,head⟩ := good_app ok
+    obtain ⟨p,typed,fit⟩ := ih l good
+    obtain rfl := operator_type head fit.1
+    exact .inl (FreeOperand.grow typed width)
+  | @beta b B _ A l a used =>
+    obtain ⟨good,_,op⟩ := good_beta ok used
+    obtain ⟨p,typed,fit⟩ := ih (.lam l) ⟨good.1,by simp⟩
+    have uncalled : calls 0 B ≠ true := by
+      intro t
+      have head := op t
+      cases a
+      contradiction
+    have type := fit.2 b B rfl rfl
+    unfold Scheme at type
+    rw [if_neg uncalled] at type
+    obtain ⟨r,rfl,_⟩ := type
+    exact .inr ⟨r,FreeOperand.grow typed width⟩
 end
 
 end FrontierResearch.Lowering.RoundPair
