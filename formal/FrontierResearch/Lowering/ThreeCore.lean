@@ -204,6 +204,18 @@ private theorem free_spine (vs : List Term) (free : FreeHeadLowering.freeHead 0 
 def Redex (m : Term) :=
   ∃ b a vs, m = Splice.apps (.app (.lam b) a) vs
 
+theorem early_redex (h : Early m) : Redex m := by
+  obtain ⟨f,a,b,rfl,eq⟩ := h
+  rcases CriticalHead.head_cases (.app f a) with ⟨_,abs⟩|⟨i,vs,same⟩|red
+  · cases abs
+  · have free : FreeHeadLowering.freeHead 0 (.app f a) = true := by
+      rw [same]
+      exact free_spine _ rfl
+    have no := free_step (f := f) free
+    rw [eq] at no
+    cases no
+  · exact red
+
 theorem head (p : Path 3 m w) (nf : redexes w = 0)
     (ok : BelowPass AnyType m) (bad : ¬ F1.Typable m) : Redex m := by
   rcases CriticalHead.head_cases m with ⟨b,rfl⟩|⟨i,vs,rfl⟩|h
@@ -219,7 +231,7 @@ def Last (P : Term → Term → Prop) (m w : Term) :=
   Path 3 m w ∧ redexes w = 0 ∧ redexes (run 2 m) ≠ 0 ∧
     BelowPass P m ∧ ∀ {n}, Step m n → P n w
 
-private theorem two_good (p : Path 3 m w) (nf : redexes w = 0)
+theorem two_good (p : Path 3 m w) (nf : redexes w = 0)
     (small : redexes (run 2 m) = 0) : Uniform m w := by
   have q : Path 3 m (run 2 m) := ⟨m,.refl _,Sweep.trace 2 m⟩
   have same := (Sweep.optimal q small).symm.trans (Sweep.optimal p nf)

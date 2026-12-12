@@ -83,23 +83,28 @@ theorem source (h : Omega.Typable (Splice.apps (.app (.lam b) u) vs)) :
 private theorem contexts (n : Nat) : WellFormed d (context n) :=
   fun _ h => (List.mem_replicate.mp h).2 ▸ F1.HasKind.all (.var rfl)
 
-private theorem outside (hu : F1.HasType [] (context n) u p)
-    (h : F1.HasType d g m t) (eqg : g = p :: context n) :
-    ∀ vs, m = inside b vs → F1.HasType d (context n) (Splice.apps (.app (.lam b) u) vs) t := by
-  have base {d m t} (hb : F1.HasType d (p :: context n) m t) :
-      F1.HasType d (context n) (.app (.lam m) u) t := by
-    have use : F1.HasType d (context n) u p := CriticalHead.empty_to_kinds hu
-    exact .app (.lam (F1.Boundary.typing_is_proper use) hb) use
-  have fixed : p.rename Nat.succ = p := by
-    rw [← ConversionNormal.substVarRename, Shared.closed_sub (F1.Boundary.typing_is_proper hu)]
-  induction h with
+private theorem shift {k : Kind} (h : F1.HasType d g m p) :
+    F1.HasType (k :: d) (g.map (Ty.rename Nat.succ)) m (p.rename Nat.succ) := by
+  have up := F1Abstraction.type_subst (e := k :: d)
+    (s := fun i => .var (Nat.succ i)) h (by intro i k look _; exact .var look)
+  have rename : Ty.subst (fun i => .var (Nat.succ i)) = Ty.rename Nat.succ :=
+    funext fun t => ConversionNormal.substVarRename t Nat.succ
+  rwa [rename] at up
+
+private theorem outside (h : F1.HasType d g m t) (eqg : g = p :: G)
+    (hu : F1.HasType d G u p) :
+    ∀ vs, m = inside b vs → F1.HasType d G (Splice.apps (.app (.lam b) u) vs) t := by
+  have base {d G m t p} (arg : F1.HasType d G u p) (hb : F1.HasType d (p :: G) m t) :
+      F1.HasType d G (.app (.lam m) u) t :=
+    .app (.lam (F1.Boundary.typing_is_proper arg) hb) arg
+  induction h generalizing G p with
   | var look kind =>
     intro vs eq
     subst eqg
     rcases List.eq_nil_or_concat vs with rfl | ⟨ws,v,rfl⟩
     · change Term.var _ = b at eq
       subst b
-      exact base (.var look kind)
+      exact base hu (.var look kind)
     · rw [List.concat_eq_append,snoc] at eq
       contradiction
   | lam ka h _ =>
@@ -108,7 +113,7 @@ private theorem outside (hu : F1.HasType [] (context n) u p)
     rcases List.eq_nil_or_concat vs with rfl | ⟨ws,v,rfl⟩
     · change Term.lam _ = b at eq
       subst b
-      exact base (.lam ka h)
+      exact base hu (.lam ka h)
     · rw [List.concat_eq_append,snoc] at eq
       contradiction
   | @app d g f a t v hf hv ih _ =>
@@ -117,30 +122,40 @@ private theorem outside (hu : F1.HasType [] (context n) u p)
     rcases List.eq_nil_or_concat vs with rfl | ⟨ws,w,rfl⟩
     · change Term.app f v = b at eq
       subst b
-      exact base (.app hf hv)
+      exact base hu (.app hf hv)
     rw [List.concat_eq_append,snoc] at eq
     obtain ⟨rfl,rfl⟩ := Term.app.inj eq
-    have arg : F1.HasType d (context n) w a := drop_head hv
+    have arg : F1.HasType d G w a := drop_head hv
     simpa [List.concat_eq_append,Splice.apps,List.foldl_append] using
-      F1.HasType.app (ih rfl ws rfl) arg
-  | gen h ih =>
+      F1.HasType.app (ih rfl hu ws rfl) arg
+  | gen _ ih =>
     intro vs eq
     subst eqg
-    apply F1.HasType.gen
-    simpa [context,FreeHeadLowering.bottom] using
-      ih (by simp [fixed,context,FreeHeadLowering.bottom]) vs eq
-  | inst _ kind ih => exact fun vs eq => .inst (ih eqg vs eq) kind
-  | conv _ cv kind ih => exact fun vs eq => .conv (ih eqg vs eq) cv kind
+    exact .gen (ih rfl (shift hu) vs eq)
+  | inst _ kind ih => exact fun vs eq => .inst (ih eqg hu vs eq) kind
+  | conv _ cv kind ih => exact fun vs eq => .conv (ih eqg hu vs eq) cv kind
+
+/-- Reflect the exact judgment through any trailing spine, even if
+the shared argument uses open term or type variables. -/
+theorem reflect_exact (h : F1.HasType d g (.app (.lam (inside b vs)) u) t) :
+    F1.HasType d g (Splice.apps (.app (.lam b) u) vs) t := by
+  generalize eq : Term.app (.lam (inside b vs)) u = m at h
+  induction h with
+  | var | lam => cases eq
+  | app op arg _ _ =>
+    cases eq
+    obtain ⟨p,r,hb,dom,cod⟩ := F1Abstraction.arrow_view op
+    have hu := F1.HasType.conv arg dom (F1.conv_wellKinded dom).2
+    exact .conv (outside hb rfl hu vs rfl) cod (F1.conv_wellKinded cod).2
+  | gen _ ih => exact .gen (ih eq)
+  | inst _ k ih => exact .inst (ih eq) k
+  | conv _ cv k ih => exact .conv (ih eq) cv k
 
 /-- Moving the arguments cannot turn an F₁ failure into a success. -/
 theorem reflect (h : F1.Typable (.app (.lam (inside b vs)) u)) :
     F1.Typable (Splice.apps (.app (.lam b) u) vs) := by
-  let n := freeWidth (.app (.lam (inside b vs)) u)
-  obtain ⟨t,ht⟩ := CriticalHead.common_context (n := n) h (Nat.le_refl _)
-  obtain ⟨_,_,op,arg⟩ := SpliceFirst.app_parts ht rfl
-  obtain ⟨p,r,hb,dom,_⟩ := F1Abstraction.arrow_view op
-  have hu := F1.HasType.conv arg dom (F1.conv_wellKinded dom).2
-  exact ⟨[],context n,r,trivial,contexts n,outside hu hb rfl vs rfl⟩
+  obtain ⟨d,g,t,first,wf,ht⟩ := h
+  exact ⟨d,g,t,first,wf,reflect_exact ht⟩
 
 private theorem only_body (r : Reads n b u d vs t xs) (eq : vs = []) :
     BodyReads n u d [] b t xs := by
