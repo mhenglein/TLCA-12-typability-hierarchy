@@ -13,6 +13,8 @@ CORE = [
     "TLCA12.readFits", "TLCA12.lowerRanked", "TLCA12.lower", "TLCA12.collapse",
     "TLCA12.typable_iff", "TLCA12.Controls.openInput", "TLCA12.Controls.polymorphic",
     "TLCA12.Controls.illKinded", "TLCA12.Controls.detour",
+    "TLCA12.satOpen", "TLCA12.fromSaturated", "TLCA12.toBinary", "TLCA12.saturated_iff",
+    "TLCA12.encodeRanked", "TLCA12.toSaturated", "TLCA12.Controls.partialApplication",
 ]
 EXTRA = ["TLCA12.Consequences." + name for name in
          ("original", "noCritical", "pair", "last", "canonical", "twoProjections")]

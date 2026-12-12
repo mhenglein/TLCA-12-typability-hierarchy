@@ -8,7 +8,7 @@ open FomegaCollapse (KVar Con OCtx)
 
 variable {d : List Kind} {g : List Ty} {a : Ty} {k : Kind} {m : Term}
 
-private theorem lookup {i : Nat} (h : d[i]? = some k) :
+theorem lookup {i : Nat} (h : d[i]? = some k) :
     ∃ x : KVar (d.map encodeKind) (encodeKind k), idx x = i := by
   induction d generalizing i with
   | nil => simp at h

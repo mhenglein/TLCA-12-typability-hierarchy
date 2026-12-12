@@ -1,4 +1,4 @@
-import TLCA12
+import TLCA12.Normalize
 
 /-! Inhabited regression tests for both boundaries of the comparison. -/
 namespace TLCA12.Controls
@@ -37,5 +37,29 @@ theorem detour : F1.Typable (.var 0) := by
   have src : HasType [.star] [.var 0] (.var 0) (.var 0) := .var rfl (.var rfl)
   have h := HasType.conv src (.trans (.sym erase) erase) (.var rfl)
   exact collapse _ ⟨_, _, _, fun t ht => by simp at ht; subst t; exact .var rfl, h⟩
+
+/-- Instantiation at H X when H is binary. H X still expects one more
+argument. The second term slot is unused and must also be translated. -/
+private abbrev bin := Kind.arr .star (.arr .star .star)
+private abbrev d : List Kind := [bin, .star]
+private abbrev q := Ty.all (.arr .star .star) (.app (.var 0) (.var 2))
+private abbrev two := Ty.app (.app (.var 0) (.var 1)) (.var 1)
+
+theorem partialApplication :
+    ∃ (Δ : FomegaCollapse.Ctx (Connectives d)) (B : FomegaCollapse.Ty (Connectives d)),
+      FomegaCollapse.Has Δ (.var 0) B ∧ F1.Conv d .star two (normalRead d B) ∧
+      Δ.length = 2 ∧ ∀ (i : Nat) t, [q, Ty.var 1][i]? = some t →
+        ∃ T, Δ[i]? = some T ∧ F1.Conv d .star t (normalRead d T) := by
+  have k : F1.HasKind d q .star := .all (.app (.var rfl) (.var rfl))
+  have f : F1.HasKind d (.app (.var 0) (.var 1)) (.arr .star .star) :=
+    .app (.var rfl) (.var rfl)
+  have t : F1.HasType d [q, .var 1] (.var 0) q := .var rfl k
+  have ht : F1.HasType d [q, .var 1] (.var 0) two := .inst t f
+  apply toSaturated _ ht
+  intro a ha
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+  rcases ha with rfl | rfl
+  · exact k
+  · exact .var rfl
 
 end TLCA12.Controls
