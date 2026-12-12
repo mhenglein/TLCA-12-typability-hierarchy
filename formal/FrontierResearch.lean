@@ -173,6 +173,17 @@ import FrontierResearch.Lowering.Batch
 import FrontierResearch.Lowering.BatchAdvance
 import FrontierResearch.Lowering.BatchVisible
 import FrontierResearch.Lowering.BatchFull
+import FrontierResearch.Lowering.NestSpec
+import FrontierResearch.Lowering.NestLink
+import FrontierResearch.Lowering.NestNeutral
+import FrontierResearch.Lowering.NestCore
+import FrontierResearch.Lowering.NestIdentity
+import FrontierResearch.Lowering.NestFlat
+import FrontierResearch.Lowering.NestUse
+import FrontierResearch.Lowering.NestFamily
+import FrontierResearch.Lowering.NestReturn
+import FrontierResearch.Lowering.NestPath
+import FrontierResearch.Lowering.Nest
 import FrontierResearch.Lowering.CriticalSpine
 import FrontierResearch.Lowering.CriticalTwoSteps
 import FrontierResearch.Lowering.ProbeSingleLocal
