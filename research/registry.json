@@ -73,7 +73,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Find one source declaration for actual first-order requests of a supplier with a higher-order input, allowing alternative typings of the body.",
+      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
       "depends_on": [],
       "evidence": [
         "research/claims/C003.md",
@@ -115,7 +115,12 @@
         "research/claims/C158.md",
         "research/claims/C161.md",
         "reviews/2026-12-11-free-operand-order-two.lean",
-        "research/claims/C165.md"
+        "research/claims/C165.md",
+        "research/claims/C191.md",
+        "research/claims/C192.md",
+        "research/claims/C193.md",
+        "research/claims/C194.md",
+        "research/claims/C197.md"
       ],
       "reviews": []
     },
@@ -149,7 +154,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Test two uses outside free argument positions. For the identity, both must also be bare.",
+      "next_step": "Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
@@ -169,9 +174,14 @@
         "research/claims/C154.md",
         "research/claims/C155.md",
         "research/claims/C158.md",
-        "research/claims/C159.md"
+        "research/claims/C159.md",
+        "research/claims/C198.md",
+        "research/claims/C200.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-steps.lean"
+      ]
     },
     {
       "id": "Q008",
@@ -6990,24 +7000,32 @@
       "status": "open",
       "path": "research/questions/Q162.md",
       "owner": "",
-      "next_step": "Relate the bare request across all retypings. Test a closed argument in Q166.",
+      "next_step": "Test whether the bare use can require an empty list in every retyping when the other arguments pass C195.",
       "depends_on": [
         "C176",
         "C186",
         "C187",
         "C188",
         "C189",
-        "C190"
+        "C190",
+        "C195",
+        "C199",
+        "C200"
       ],
       "evidence": [
         "research/claims/C187.md",
         "research/claims/C188.md",
         "research/claims/C189.md",
-        "research/claims/C190.md"
+        "research/claims/C190.md",
+        "research/claims/C195.md",
+        "research/claims/C199.md",
+        "research/claims/C200.md"
       ],
       "reviews": [
         "reviews/2026-12-11-probe-mixed.md",
-        "reviews/2026-12-11-probe-mixed.lean"
+        "reviews/2026-12-11-probe-mixed.lean",
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-retyping.lean"
       ]
     },
     {
@@ -7153,14 +7171,420 @@
       "status": "open",
       "path": "research/questions/Q166.md",
       "owner": "",
-      "next_step": "Test the one-binder claim for closed lambda inputs with a locally bound receiver.",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
       "depends_on": [
         "C188",
+        "C189",
+        "C190",
+        "C192",
+        "C195",
+        "C196",
+        "C197",
+        "C199",
+        "C200"
+      ],
+      "evidence": [
+        "research/claims/C190.md",
+        "research/claims/C192.md",
+        "research/claims/C195.md",
+        "research/claims/C196.md",
+        "research/claims/C197.md",
+        "research/claims/C199.md",
+        "research/claims/C200.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-retyping.lean"
+      ]
+    },
+    {
+      "id": "C191",
+      "title": "Unequal dependence in one lookup fixes an endpoint for every lookup",
+      "status": "established",
+      "path": "research/claims/C191.md",
+      "owner": "",
+      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
+      "depends_on": [
         "C189",
         "C190"
       ],
       "evidence": [
-        "research/claims/C190.md"
+        "formal/FrontierResearch/Lowering/ProbeLiveSupport.lean",
+        "formal/FrontierResearch/Lowering/ProbeLiveFamily.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs.lean"
+      ]
+    },
+    {
+      "id": "C192",
+      "title": "One first-order binder cannot supply both identity and constant-result requests",
+      "status": "established",
+      "path": "research/claims/C192.md",
+      "owner": "",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "depends_on": [
+        "C189",
+        "C191"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeLiveTwice.lean",
+        "formal/FrontierResearch/Lowering/ProbeLivePowers.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-powers.lean"
+      ]
+    },
+    {
+      "id": "C193",
+      "title": "A bare variable as input forces one output template across callers",
+      "status": "established",
+      "path": "research/claims/C193.md",
+      "owner": "",
+      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
+      "depends_on": [
+        "C190",
+        "C191"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeLiveHead.lean",
+        "formal/FrontierResearch/Lowering/ProbeLiveTemplate.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs.lean"
+      ]
+    },
+    {
+      "id": "C194",
+      "title": "One order-two declaration serves every iterate at two fixed observations",
+      "status": "established",
+      "path": "research/claims/C194.md",
+      "owner": "",
+      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
+      "depends_on": [
+        "C192",
+        "C193"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeLivePowers.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-powers.lean"
+      ]
+    },
+    {
+      "id": "C195",
+      "title": "Every closed normal lambda fits every nonempty first-order list",
+      "status": "established",
+      "path": "research/claims/C195.md",
+      "owner": "",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "depends_on": [
+        "C184",
+        "C187",
+        "C188"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeSingle.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-retyping.lean"
+      ]
+    },
+    {
+      "id": "C196",
+      "title": "One redex and one use of each visible parameter test every closed lambda input",
+      "status": "established",
+      "path": "research/claims/C196.md",
+      "owner": "",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "depends_on": [
+        "C048",
+        "C053",
+        "C195"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeSingleRedex.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-retyping.lean"
+      ]
+    },
+    {
+      "id": "C197",
+      "title": "Exact first-order width for a receiver with two variable-input requests",
+      "status": "established",
+      "path": "research/claims/C197.md",
+      "owner": "",
+      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
+      "depends_on": [
+        "C189",
+        "C192",
+        "C193",
+        "C194"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeLiveWidths.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-powers.lean"
+      ]
+    },
+    {
+      "id": "C198",
+      "title": "No redex of a critical TLCA term can have a variable operand",
+      "status": "established",
+      "path": "research/claims/C198.md",
+      "owner": "",
+      "next_step": "Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.",
+      "depends_on": [
+        "C070",
+        "C072",
+        "C143"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeSingleStep.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-steps.lean"
+      ]
+    },
+    {
+      "id": "C199",
+      "title": "Any failure of the singleton test has a last failing reduct",
+      "status": "established",
+      "path": "research/claims/C199.md",
+      "owner": "",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "depends_on": [
+        "C189",
+        "C195",
+        "C196",
+        "C198"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeSingleLoss.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-steps.lean"
+      ]
+    },
+    {
+      "id": "C200",
+      "title": "A critical redex with normal operand must duplicate a lambda or call an enclosing parameter",
+      "status": "established",
+      "path": "research/claims/C200.md",
+      "owner": "",
+      "next_step": "Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.",
+      "depends_on": [
+        "C143",
+        "C198",
+        "C199"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/ProbeSingleLocal.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-steps.lean"
+      ]
+    },
+    {
+      "id": "Q167",
+      "title": "Can one first-order binder supply both identity and constant-identity requests?",
+      "status": "resolved",
+      "path": "research/questions/Q167.md",
+      "owner": "",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "depends_on": [
+        "C192",
+        "C194",
+        "C197"
+      ],
+      "evidence": [
+        "research/claims/C192.md",
+        "research/claims/C194.md",
+        "research/claims/C197.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-powers.lean"
+      ]
+    },
+    {
+      "id": "Q168",
+      "title": "Does unequal dependence in one lookup force a fixed endpoint in all lookups?",
+      "status": "resolved",
+      "path": "research/questions/Q168.md",
+      "owner": "",
+      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
+      "depends_on": [
+        "C191"
+      ],
+      "evidence": [
+        "research/claims/C191.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs.lean"
+      ]
+    },
+    {
+      "id": "Q169",
+      "title": "Does one fresh input determine the output across every one-binder lookup?",
+      "status": "resolved",
+      "path": "research/questions/Q169.md",
+      "owner": "",
+      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
+      "depends_on": [
+        "C193",
+        "C194"
+      ],
+      "evidence": [
+        "research/claims/C193.md",
+        "research/claims/C194.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs.lean",
+        "reviews/2026-12-12-live-inputs-powers.lean"
+      ]
+    },
+    {
+      "id": "Q170",
+      "title": "When may the parameter and its local receivers be retyped together at one binder?",
+      "status": "resolved",
+      "path": "research/questions/Q170.md",
+      "owner": "",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "depends_on": [
+        "C195"
+      ],
+      "evidence": [
+        "research/claims/C195.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-retyping.lean"
+      ]
+    },
+    {
+      "id": "Q171",
+      "title": "Does one use each of y and z in λy.(λz.z P K y) I test every closed paired input?",
+      "status": "resolved",
+      "path": "research/questions/Q171.md",
+      "owner": "",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "depends_on": [
+        "C196"
+      ],
+      "evidence": [
+        "research/claims/C196.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-retyping.lean"
+      ]
+    },
+    {
+      "id": "Q172",
+      "title": "What is the exact minimum first-order width of two fixed bare-input requests?",
+      "status": "resolved",
+      "path": "research/questions/Q172.md",
+      "owner": "",
+      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
+      "depends_on": [
+        "C197"
+      ],
+      "evidence": [
+        "research/claims/C197.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-powers.lean"
+      ]
+    },
+    {
+      "id": "Q173",
+      "title": "Can any critical term contain a redex with a variable operand?",
+      "status": "resolved",
+      "path": "research/questions/Q173.md",
+      "owner": "",
+      "next_step": "Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.",
+      "depends_on": [
+        "C198"
+      ],
+      "evidence": [
+        "research/claims/C198.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-steps.lean"
+      ]
+    },
+    {
+      "id": "Q174",
+      "title": "Must a failure at one binder disappear on contracting an innermost redex?",
+      "status": "resolved",
+      "path": "research/questions/Q174.md",
+      "owner": "",
+      "next_step": "Test whether a single innermost contraction to normal form suffices for a singleton in Q176.",
+      "depends_on": [
+        "C199"
+      ],
+      "evidence": [
+        "research/claims/C199.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-steps.lean"
+      ]
+    },
+    {
+      "id": "Q175",
+      "title": "Must an innermost redex duplicate a lambda or call an enclosing parameter?",
+      "status": "resolved",
+      "path": "research/questions/Q175.md",
+      "owner": "",
+      "next_step": "Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.",
+      "depends_on": [
+        "C200"
+      ],
+      "evidence": [
+        "research/claims/C200.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-live-inputs.md",
+        "reviews/2026-12-12-live-inputs-steps.lean"
+      ]
+    },
+    {
+      "id": "Q176",
+      "title": "Does a normal result after one innermost step already guarantee a singleton?",
+      "status": "open",
+      "path": "research/questions/Q176.md",
+      "owner": "",
+      "next_step": "Track bare variables and arrows while rebuilding a contraction to normal form.",
+      "depends_on": [
+        "C145",
+        "C195",
+        "C199",
+        "C200"
+      ],
+      "evidence": [
+        "research/claims/C145.md",
+        "research/claims/C195.md",
+        "research/claims/C199.md",
+        "research/claims/C200.md"
       ],
       "reviews": []
     }

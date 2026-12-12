@@ -780,6 +780,46 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine whether a closed lambda can require two first-order binders in Q166.
 
+- [C191: Unequal dependence in one lookup fixes an endpoint for every lookup](../research/claims/C191.md) (established)
+  - Owner: unassigned
+  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
+
+- [C192: One first-order binder cannot supply both identity and constant-result requests](../research/claims/C192.md) (established)
+  - Owner: unassigned
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [C193: A bare variable as input forces one output template across callers](../research/claims/C193.md) (established)
+  - Owner: unassigned
+  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
+
+- [C194: One order-two declaration serves every iterate at two fixed observations](../research/claims/C194.md) (established)
+  - Owner: unassigned
+  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
+
+- [C195: Every closed normal lambda fits every nonempty first-order list](../research/claims/C195.md) (established)
+  - Owner: unassigned
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [C196: One redex and one use of each visible parameter test every closed lambda input](../research/claims/C196.md) (established)
+  - Owner: unassigned
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [C197: Exact first-order width for a receiver with two variable-input requests](../research/claims/C197.md) (established)
+  - Owner: unassigned
+  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
+
+- [C198: No redex of a critical TLCA term can have a variable operand](../research/claims/C198.md) (established)
+  - Owner: unassigned
+  - Next: Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.
+
+- [C199: Any failure of the singleton test has a last failing reduct](../research/claims/C199.md) (established)
+  - Owner: unassigned
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [C200: A critical redex with normal operand must duplicate a lambda or call an enclosing parameter](../research/claims/C200.md) (established)
+  - Owner: unassigned
+  - Next: Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -798,7 +838,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Find one source declaration for actual first-order requests of a supplier with a higher-order input, allowing alternative typings of the body.
+  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
 
 - [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
   - Owner: unassigned
@@ -810,7 +850,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Test two uses outside free argument positions. For the identity, both must also be bare.
+  - Next: Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
@@ -1430,7 +1470,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q162: Can a single bare use of N and one call on a lambda force incompatible prefixes?](../research/questions/Q162.md) (open)
   - Owner: unassigned
-  - Next: Relate the bare request across all retypings. Test a closed argument in Q166.
+  - Next: Test whether the bare use can require an empty list in every retyping when the other arguments pass C195.
 
 - [Q163: Exactly which inner prefixes allow N to take the self-application lambda?](../research/questions/Q163.md) (resolved)
   - Owner: unassigned
@@ -1446,4 +1486,44 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q166: Can a closed lambda force two first-order binders without a fixed free receiver?](../research/questions/Q166.md) (open)
   - Owner: unassigned
-  - Next: Test the one-binder claim for closed lambda inputs with a locally bound receiver.
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [Q167: Can one first-order binder supply both identity and constant-identity requests?](../research/questions/Q167.md) (resolved)
+  - Owner: unassigned
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [Q168: Does unequal dependence in one lookup force a fixed endpoint in all lookups?](../research/questions/Q168.md) (resolved)
+  - Owner: unassigned
+  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
+
+- [Q169: Does one fresh input determine the output across every one-binder lookup?](../research/questions/Q169.md) (resolved)
+  - Owner: unassigned
+  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
+
+- [Q170: When may the parameter and its local receivers be retyped together at one binder?](../research/questions/Q170.md) (resolved)
+  - Owner: unassigned
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [Q171: Does one use each of y and z in λy.(λz.z P K y) I test every closed paired input?](../research/questions/Q171.md) (resolved)
+  - Owner: unassigned
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [Q172: What is the exact minimum first-order width of two fixed bare-input requests?](../research/questions/Q172.md) (resolved)
+  - Owner: unassigned
+  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
+
+- [Q173: Can any critical term contain a redex with a variable operand?](../research/questions/Q173.md) (resolved)
+  - Owner: unassigned
+  - Next: Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.
+
+- [Q174: Must a failure at one binder disappear on contracting an innermost redex?](../research/questions/Q174.md) (resolved)
+  - Owner: unassigned
+  - Next: Test whether a single innermost contraction to normal form suffices for a singleton in Q176.
+
+- [Q175: Must an innermost redex duplicate a lambda or call an enclosing parameter?](../research/questions/Q175.md) (resolved)
+  - Owner: unassigned
+  - Next: Restore a duplicated lambda or a call using an enclosing parameter, allowing a new typing of the reduct.
+
+- [Q176: Does a normal result after one innermost step already guarantee a singleton?](../research/questions/Q176.md) (open)
+  - Owner: unassigned
+  - Next: Track bare variables and arrows while rebuilding a contraction to normal form.

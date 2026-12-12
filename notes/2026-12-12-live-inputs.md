@@ -44,3 +44,12 @@ For Q174 start with a closed paired lambda failing every singleton. Descend alon
 ## Q175 and enclosing binders
 
 The operand of an innermost contraction is normal. Count the surrounding lambdas at that position. Inside the operand, distinguish variables bound by those lambdas from variables bound inside the operand and variables free in the whole program. If none in the first group heads an application, use the actual surrounding types, and ⊥ everywhere else. Show that the operand then has some type and each application can have ⊥. Reinsert an unused parameter at that type, or substitute a variable at ⊥ for every copy. Lift this construction to the entire program under the original local declarations. An application headed by a protected variable is a possible obstruction, not evidence of failure.
+
+## Results and handoff
+
+All proposed implications in Q167–Q175 have checked proofs. The initial one-position exclusion alone left the empty case untested. C197 now proves the full minimum from zero upwards. The two fixed-result examples stop giving lower bounds once the receiver is allowed to change. A negative syntactic test is also insufficient. The encoded self-application provides a positive singleton outside that test.
+
+- [One-binder lookups](../research/claims/C191.md), [bare inputs](../research/claims/C193.md), [one high declaration](../research/claims/C194.md) and [the exact numerical minimum](../research/claims/C197.md) address the prescribed receiver. Q004 still needs a replacement that the original supplier can inhabit.
+- [Normal inputs](../research/claims/C195.md), [one-redex encoding](../research/claims/C196.md) and [last failing reducts](../research/claims/C199.md) address Q166. The two reductions have different uses. The one-use encoding itself cannot be a last failure.
+- [Variable restoration](../research/claims/C198.md) and [protected calls](../research/claims/C200.md) apply to the full problem. The remaining alternatives are necessary conditions. The [clients and review](../reviews/2026-12-12-live-inputs.md) show why they cannot by themselves certify a failure.
+- Next try [Q176](../research/questions/Q176.md). For Q162 the outstanding point is still the choice of a compatible declaration across alternative typings. The [1993 predicate](../sources/ghr93.md) remains unverified. The proofs above do not use that predicate.

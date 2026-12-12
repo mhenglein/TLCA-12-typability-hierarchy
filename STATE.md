@@ -4,6 +4,10 @@
 
 The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
 
+**Which β-steps could matter?** A critical term cannot contain a redex with a variable argument. At an innermost redex (λx.b) v, either b duplicates a lambda or v calls a variable bound by a surrounding lambda. For example, under λy, the operand λz.y z calls y while λz.z y just passes y. Both remaining cases can still have F₁ typings. [Proof and exact scope](research/claims/C200.md) · [Lean examples](reviews/2026-12-12-live-inputs-steps.lean)
+
+**A last failure of the closed one-binder test would have to disappear at every contraction.** All closed normal lambdas already fit every nonempty first-order list. Choose a last failure before taking an innermost step. The same restrictions on the operand apply there. Separately, for a fixed two-use receiver asking for ∀X.X → Gⁿ X, the minimum is one when the outputs agree and two otherwise. Changing the receiver can make even zero work. [Last failure](research/claims/C199.md) · [Exact counts](research/claims/C197.md) · [Next test](research/questions/Q176.md)
+
 **Two binders are enough, and a fixed receiver can require both.** Given an F₁ typing of a call on a literal lambda, its input can be retyped at any first-order inner list of length at least two. Even a longer list can be replaced. For λy.k y with k expecting ∀A B.A→B, the bound is sharp. One order-two binder can answer two projection queries, but one first-order binder of any arity cannot. Changing k removes the obstruction. [Upper bound](research/claims/C189.md) · [Sharpness](research/claims/C190.md) · [Closed case](research/questions/Q166.md)
 
 **A mixed call with exactly one remaining use is more constrained.** Scan the marked typing of the reduct. Ignore each operator taking a literal lambda, check inside the argument, and ignore direct arguments to free heads. If a critical example with N has one remaining use, its inner list has length at most one in every marked typing. With calls only on Δ = λy.y y, it must be empty. In (λx.λh.h x (x Δ)) N the two systems agree exactly at (A → B → C) → C for first-order A, B and C under z at ⊥. [Retained uses](research/claims/C187.md) · [Self-application](research/claims/C188.md) · [Remaining gap](research/questions/Q162.md)
@@ -105,6 +109,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
+| [#176 · Normal reduct](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/176) | Does one innermost step to a normal body guarantee a singleton? [Test](research/questions/Q176.md) |
 | [#166 · Closed lambda](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/166) | Can a closed argument force two first-order binders even when all types can change? [Test](research/questions/Q166.md) |
 | [#162 · One bare use of N](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | Can the bare use require a short, incompatible list in every retyping? [Limits](research/questions/Q162.md) |
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |
