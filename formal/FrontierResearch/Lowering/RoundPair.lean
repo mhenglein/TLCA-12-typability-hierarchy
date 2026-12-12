@@ -261,11 +261,14 @@ theorem as_argument (h : F1.HasType [.star] g m p)
 /-- The first endpoint is a literal lambda *before* substituting s.
 This excludes a mere variable whose declaration might force its result.
 A beta step yielding such a lambda can also project its operand directly. -/
-private theorem at_identity (dev : Develop m n) (visible : ∃ b, n = .lam b)
+private theorem at_visible (p : Ty)
+    (make : ∀ {g t z}, F1.HasType [.star] (.var 0 :: g.map (Ty.rename Nat.succ)) z t →
+      Result (fresh (fun _ => bottom)) c t → F1.HasType [] g (.lam z) p)
+    (dev : Develop m n) (visible : ∃ b, n = .lam b)
     (env : Env [] g (fun _ => bottom) s m)
     (last : Develop (subst s n) (.lam c)) (nf : redexes c = 0)
-    (passive : calls 0 c = false) (neutral : ∀ b, c ≠ .lam b) :
-    F1.HasType [] g m ident := by
+    (passive : calls 0 c = false) :
+    F1.HasType [] g m p := by
   have ok : Good (fun _ => bottom) (.lam c) := ⟨nf,by simp⟩
   induction dev generalizing s g with
   | var | app => obtain ⟨_,eq⟩ := visible; contradiction
@@ -274,7 +277,7 @@ private theorem at_identity (dev : Develop m n) (visible : ∃ b, n = .lam b)
     cases last with
     | lam second =>
       obtain ⟨p,typed,fit⟩ := restore body (under_fresh env) second (fresh_good ok passive)
-      exact .gen (.lam (.var rfl) (as_argument typed fit.1 neutral))
+      exact make typed fit.1
   | @beta b B u U db du used l r =>
     have argEnv : Env [] g (fun _ => bottom) s u :=
       fun i use => env i (by simp only [occurrences]; omega)
@@ -286,7 +289,7 @@ private theorem at_identity (dev : Develop m n) (visible : ∃ b, n = .lam b)
       | zero =>
         have arg := r visible argEnv last
         have k := F1.Boundary.typing_is_proper arg
-        have prev : F1.HasType [] (ident :: g) (.var 0) ident := .var rfl k
+        have prev : F1.HasType [] (p :: g) (.var 0) p := .var rfl k
         exact .app (.lam k (projection db rfl prev)) arg
     | lam B =>
       have pos : 0 < occurrences 0 (subst (lift s) (.lam B)) := by
@@ -314,7 +317,38 @@ theorem identity_input (first : Develop m (.lam b)) (last : Develop b c)
     (VariableSpine.subst_vars _ id).trans (rename_id _)
   have step : Develop (subst Term.var (.lam b)) (.lam c) := by rw [same]; exact .lam last
   exact FreeOperand.grow
-    (at_identity first ⟨_,rfl⟩ (begin_env m) step nf passive neutral) width
+    (at_visible ident (fun h ok => .gen (.lam (.var rfl) (as_argument h ok neutral)))
+      first ⟨_,rfl⟩ (begin_env m) step nf passive) width
+
+/-- For an image other than I, a passive, neutral body can be typed
+at bottom before abstracting. Choose an independent result type there,
+while the arrow is still being built. -/
+theorem independent_input (first : Develop m (.lam b)) (last : Develop b c)
+    (nf : redexes c = 0) (passive : calls 0 c = false) (neutral : ∀ a, c ≠ .lam a)
+    (other : c ≠ .var 0) (width : freeWidth m ≤ k) :
+    F1.HasType [] (context k) m (.all .star (.all .star (.arr (.var 1) (.var 0)))) := by
+  have same : subst Term.var (.lam b) = .lam b :=
+    (VariableSpine.subst_vars _ id).trans (rename_id _)
+  have step : Develop (subst Term.var (.lam b)) (.lam c) := by rw [same]; exact .lam last
+  apply FreeOperand.grow _ width
+  refine at_visible _ ?_ first ⟨_,rfl⟩ (begin_env m) step nf passive
+  intro g t z h ok
+  have eq : t = bottom := by
+    cases c with
+    | app => exact ok
+    | lam => exact (neutral _ rfl).elim
+    | var i => cases i with
+      | zero => exact (other rfl).elim
+      | succ => exact ok
+  subst t
+  have up := F1Abstraction.type_subst (e := [.star,.star])
+    (s := fun i => .var (Nat.succ i)) h (by
+      intro i k look _
+      exact .var look)
+  have shift : Ty.subst (fun i => .var (Nat.succ i)) = Ty.rename Nat.succ :=
+    funext fun a => ConversionNormal.substVarRename a Nat.succ
+  rw [shift] at up
+  exact .gen (.gen (.lam (.var rfl) (.inst up (.var rfl))))
 
 /-- Read both result and lambda information from the two-round proof
 in the uniform bottom context. -/
