@@ -221,4 +221,99 @@ theorem critical (h : CriticalHead.Critical m) (first : Develop m n) (second : D
     0 < redexes w :=
   Nat.pos_of_ne_zero (fun nf => h.fails (typable first second nf))
 
+
+/-- A positive development to a bare variable preserves every choice
+of type for that variable, under the original context. -/
+theorem projection (dev : Develop m n) (eq : n = .var i)
+    (h : F1.HasType d g (.var i) t) : F1.HasType d g m t := by
+  induction dev generalizing i g with
+  | var => exact eq.symm ▸ h
+  | lam | app => contradiction
+  | @beta b B u U db du used l r =>
+    cases B with
+    | lam | app => contradiction
+    | var j =>
+      cases j with
+      | succ => simp [occurrences] at used
+      | zero =>
+        have arg := r eq h
+        have kt := F1.Boundary.typing_is_proper h
+        have prev : F1.HasType d (t :: g) (.var 0) t := .var rfl kt
+        exact .app (.lam kt (l rfl prev)) arg
+
+private abbrev ident := Ty.all .star (.arr (.var 0) (.var 0))
+
+private theorem as_argument (h : F1.HasType [.star] g m p)
+    (ok : Result (fresh (fun _ => bottom)) c p) (neutral : ∀ b, c ≠ .lam b) :
+    F1.HasType [.star] g m (.var 0) := by
+  have alt : p = .var 0 ∨ p = bottom := by
+    cases c with
+    | var i =>
+      cases i with
+      | zero => exact .inl ok
+      | succ => exact .inr ok
+    | app => exact .inr ok
+    | lam b => exact (neutral b rfl).elim
+  rcases alt with rfl | rfl
+  · exact h
+  · exact .inst h (.var rfl)
+
+/-- The first endpoint is a literal lambda *before* substituting s.
+This excludes a mere variable whose declaration might force its result.
+A beta step yielding such a lambda can also project its operand directly. -/
+private theorem at_identity (dev : Develop m n) (visible : ∃ b, n = .lam b)
+    (env : Env [] g (fun _ => bottom) s m)
+    (last : Develop (subst s n) (.lam c)) (nf : redexes c = 0)
+    (passive : calls 0 c = false) (neutral : ∀ b, c ≠ .lam b) :
+    F1.HasType [] g m ident := by
+  have ok : Good (fun _ => bottom) (.lam c) := ⟨nf,by simp⟩
+  induction dev generalizing s g with
+  | var | app => obtain ⟨_,eq⟩ := visible; contradiction
+  | @lam b B body _ =>
+    change Develop (.lam (subst (lift s) B)) (.lam c) at last
+    cases last with
+    | lam second =>
+      obtain ⟨p,typed,fit⟩ := restore body (under_fresh env) second (fresh_good ok passive)
+      exact .gen (.lam (.var rfl) (as_argument typed fit.1 neutral))
+  | @beta b B u U db du used l r =>
+    have argEnv : Env [] g (fun _ => bottom) s u :=
+      fun i use => env i (by simp only [occurrences]; omega)
+    cases B with
+    | app => obtain ⟨_,eq⟩ := visible; contradiction
+    | var j =>
+      cases j with
+      | succ => simp [occurrences] at used
+      | zero =>
+        have arg := r visible argEnv last
+        have k := F1.Boundary.typing_is_proper arg
+        have prev : F1.HasType [] (ident :: g) (.var 0) ident := .var rfl k
+        exact .app (.lam k (projection db rfl prev)) arg
+    | lam B =>
+      have pos : 0 < occurrences 0 (subst (lift s) (.lam B)) := by
+        rwa [RelevantSupport.occurrences_lift]
+      have image := last
+      rw [as_instance] at image
+      obtain ⟨v,sub,good⟩ := support _ pos image ok
+      obtain ⟨p,hp,fit⟩ := restore du argEnv sub good
+      have kp := F1.Boundary.typing_is_proper hp
+      have inner : Env [] (p :: g) (fun _ => bottom) (extend (subst s U) s) b := by
+        rintro (_ | i) use
+        · exact ⟨p,v,rfl,kp,sub,good.1,fit⟩
+        · exact env i (by simp only [occurrences]; omega)
+      rw [under_substitution] at last
+      exact .app (.lam kp (l ⟨_,rfl⟩ inner last)) hp
+
+/-- The supplier itself can be a redex. Reaching a lambda in the first
+round and a neutral body that never calls its parameter in the second
+round suffices for the polymorphic identity type on the original term. -/
+theorem identity_input (first : Develop m (.lam b)) (last : Develop b c)
+    (nf : redexes c = 0) (passive : calls 0 c = false) (neutral : ∀ a, c ≠ .lam a)
+    (width : freeWidth m ≤ k) :
+    F1.HasType [] (context k) m (.all .star (.arr (.var 0) (.var 0))) := by
+  have same : subst Term.var (.lam b) = .lam b :=
+    (VariableSpine.subst_vars _ id).trans (rename_id _)
+  have step : Develop (subst Term.var (.lam b)) (.lam c) := by rw [same]; exact .lam last
+  exact FreeOperand.grow
+    (at_identity first ⟨_,rfl⟩ (begin_env m) step nf passive neutral) width
+
 end FrontierResearch.Lowering.RoundPair
