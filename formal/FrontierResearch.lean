@@ -184,6 +184,15 @@ import FrontierResearch.Lowering.NestFamily
 import FrontierResearch.Lowering.NestReturn
 import FrontierResearch.Lowering.NestPath
 import FrontierResearch.Lowering.Nest
+import FrontierResearch.Lowering.MixResults
+import FrontierResearch.Lowering.MixLambda
+import FrontierResearch.Lowering.MixPassive
+import FrontierResearch.Lowering.MixDirect
+import FrontierResearch.Lowering.MixSupply
+import FrontierResearch.Lowering.MixChoice
+import FrontierResearch.Lowering.MixReplay
+import FrontierResearch.Lowering.MixIdentity
+import FrontierResearch.Lowering.Mix
 import FrontierResearch.Lowering.NestDepth
 import FrontierResearch.Lowering.NestSufficient
 import FrontierResearch.Lowering.NestPassivity

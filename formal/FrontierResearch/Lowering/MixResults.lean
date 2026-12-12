@@ -47,14 +47,8 @@ private abbrev J := Ty.abs .star A
 
 private theorem kb : F1.HasKind d bottom .star := .all (.var rfl)
 
-private theorem mono_step
-    (fn : F1.HasType [] g f
-      (.all unary (.all unary (.arr mixed (.app (.var 1) t)))))
-    (h : F1.HasType [] g m (.arr bottom bottom)) :
-    F1.HasType [] g (.app f m) bottom := by
-  have head := F1.HasType.inst (F1.HasType.inst fn
-    (show F1.HasKind [] K unary from .abs kb))
-    (show F1.HasKind [] J unary from .abs (.var rfl))
+private theorem as_mixed (h : F1.HasType [] g m (.arr bottom bottom)) :
+    F1.HasType [] g m (.all .star (.arr (.app K A) (.app K (.app J A)))) := by
   have lift := F1Abstraction.type_subst (e := [.star])
     (s := fun i => .var (Nat.succ i)) h (by simp)
   have eq : Ty.subst (fun i => .var (Nat.succ i)) = Ty.rename Nat.succ :=
@@ -68,7 +62,17 @@ private theorem mono_step
       (.all .star (.arr (.app K A) (.app K (.app J A)))) :=
     .all (.arr (.sym (.beta kb ka kb))
       (.sym (.beta kb kj kb)))
-  have arg := F1.HasType.conv (.gen lift) cv (F1.conv_wellKinded cv).2
+  exact F1.HasType.conv (.gen lift) cv (F1.conv_wellKinded cv).2
+
+private theorem mono_step
+    (fn : F1.HasType [] g f
+      (.all unary (.all unary (.arr mixed (.app (.var 1) t)))))
+    (h : F1.HasType [] g m (.arr bottom bottom)) :
+    F1.HasType [] g (.app f m) bottom := by
+  have head := F1.HasType.inst (F1.HasType.inst fn
+    (show F1.HasKind [] K unary from .abs kb))
+    (show F1.HasKind [] J unary from .abs (.var rfl))
+  have arg := as_mixed h
   have call := F1.HasType.app head arg
   have take {s} (res : F1.HasType [] g (.app f m) (.app K s)) :
       F1.HasType [] g (.app f m) bottom := by
@@ -84,20 +88,7 @@ private theorem mono_step_arr
   have head := F1.HasType.inst (F1.HasType.inst fn
     (show F1.HasKind [] K unary from .abs kb))
     (show F1.HasKind [] J unary from .abs (.var rfl))
-  have lift := F1Abstraction.type_subst (e := [.star])
-    (s := fun i => .var (Nat.succ i)) h (by simp)
-  have eq : Ty.subst (fun i => .var (Nat.succ i)) = Ty.rename Nat.succ :=
-    funext fun a => ConversionNormal.substVarRename a Nat.succ
-  rw [eq] at lift
-  have ka : F1.HasKind [.star] (.var 0) .star := .var rfl
-  have kj : F1.HasKind [.star] (.app J A) .star :=
-    .app (.abs (.var rfl)) ka
-  have cv : F1.Conv [] .star
-      (.all .star (.arr bottom bottom))
-      (.all .star (.arr (.app K A) (.app K (.app J A)))) :=
-    .all (.arr (.sym (.beta kb ka kb))
-      (.sym (.beta kb kj kb)))
-  have arg := F1.HasType.conv (.gen lift) cv (F1.conv_wellKinded cv).2
+  have arg := as_mixed h
   have call := F1.HasType.app head arg
   simp [Ty.subst, liftSub, K, J, A] at call
   let q := Ty.subst (fun | 0 => J | n+1 => .var n)
@@ -121,7 +112,6 @@ theorem mono_all {r : Ty} (h : F1.HasType [] (context n) m (.arr bottom bottom))
       z (.arr bottom bottom))
     (SubjectPreservation.typing_weaken_head h _) ?_ k
   intro z hz
-  refine ?_
   rcases shape with ⟨t, rfl⟩ | ⟨t, rfl⟩
   · have out := mono_step fn hz
     exact ⟨.inst out (.arr kb kb), _, out⟩

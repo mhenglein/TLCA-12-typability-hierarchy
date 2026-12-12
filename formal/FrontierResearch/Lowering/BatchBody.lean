@@ -84,30 +84,44 @@ private theorem body (rule : Rule d p chain u) (ret : Returns v) (m : Term)
 private theorem start (rule : Rule d p chain u) (kp : F1.HasKind d p .star)
     (ret : Returns v) (nf : redexes b = 0) (width : freeWidth b ≤ n+1)
     (one : Limits v 0 b) (args : Limits u 0 b) :
-    ∃ t, F1.HasType d (context n) (.lam b) (.arr p t) ∧ Out 0 b t := by
+    ∃ t, F1.HasType d (context n) (.lam b) (.arr p t) ∧ Out 0 b t ∧ (Once 0 b → chain t) := by
   have env : Env d (p :: context n) 0 p b := by
     rintro (_ | j) lt
     · exact .var rfl kp
     · have jn : j < n := by omega
       exact .var (by simp [context,jn]) kb
-  obtain ⟨t,ht,_,out⟩ := body rule ret b nf one args env
-  exact ⟨t,.lam kp ht,out⟩
+  obtain ⟨t,ht,next,out⟩ := body rule ret b nf one args env
+  exact ⟨t,.lam kp ht,out,next⟩
 
 private theorem ctx (n : Nat) : (context n).map (Ty.rename Nat.succ) = context n := by
   simp [context,bottom,Ty.rename,upRen]
 
 /-- The same input both returns a lambda and calls its parameter.
 Every argument of x is headed by another variable, so ⊥ is available. -/
-theorem precise_fixed (ret : Returns v) (act : Active v) (nf : redexes b = 0)
+private theorem fixed_info (ret : Returns v) (act : Active v) (nf : redexes b = 0)
     (width : freeWidth b ≤ n+1) (lim : Limits v 0 b) :
-    ∃ t, F1.HasType [] (context n) (.lam b) (.all .star (.arr fixed t)) ∧ Out 0 b t := by
-  have rule : Rule [.star] fixed (fun _ => True) v := by
+    ∃ t, F1.HasType [] (context n) (.lam b) (.all .star (.arr fixed t)) ∧ Out 0 b t ∧ (Once 0 b → t = .var 0) := by
+  have rule : Rule [.star] fixed (fun t => t = .var 0) v := by
     rintro g i a fn ⟨q,val,_,force⟩ cond
     obtain ⟨ne,other,stop⟩ := cond act
     rw [force.1 ⟨ne,other,stop ret⟩] at val
-    exact ⟨_,.app fn val,trivial⟩
-  obtain ⟨t,h,out⟩ := start rule (.arr kb (.var rfl)) ret nf width lim lim
-  exact ⟨t,.gen (by rw [ctx]; exact h),out⟩
+    exact ⟨_,.app fn val,rfl⟩
+  obtain ⟨t,h,out,next⟩ := start rule (.arr kb (.var rfl)) ret nf width lim lim
+  exact ⟨t,.gen (by rw [ctx]; exact h),out,next⟩
+
+theorem precise_fixed (ret : Returns v) (act : Active v) (nf : redexes b = 0)
+    (width : freeWidth b ≤ n+1) (lim : Limits v 0 b) :
+    ∃ t, F1.HasType [] (context n) (.lam b) (.all .star (.arr fixed t)) ∧ Out 0 b t := by
+  obtain ⟨t,h,out,_⟩ := fixed_info ret act nf width lim
+  exact ⟨t,h,out⟩
+
+theorem precise_fixed_root (ret : Returns v) (act : Active v)
+    (nf : redexes (.app (.var 0) q) = 0) (width : freeWidth (.app (.var 0) q) ≤ n+1)
+    (lim : Limits v 0 (.app (.var 0) q)) :
+    F1.HasType [] (context n) (.lam (.app (.var 0) q)) (.all .star (.arr fixed (.var 0))) := by
+  obtain ⟨t,h,_,next⟩ := fixed_info ret act nf width lim
+  rw [next ⟨q,rfl⟩] at h
+  exact h
 
 theorem supply_fixed (ret : Returns v) (act : Active v) (nf : redexes b = 0)
     (width : freeWidth b ≤ n+1) (lim : Limits v 0 b) :
@@ -115,47 +129,30 @@ theorem supply_fixed (ret : Returns v) (act : Active v) (nf : redexes b = 0)
   obtain ⟨t,ht,_⟩ := precise_fixed ret act nf width lim
   exact ⟨t,ht⟩
 
-/- A direct root call has the exact result variable supplied by fixed.
-This is the root-call refinement of precise_fixed. -/
-theorem precise_fixed_root (ret : Returns v) (act : Active v)
-    (nf : redexes (.app (.var 0) q) = 0)
-    (width : freeWidth (.app (.var 0) q) ≤ n+1)
-    (lim : Limits v 0 (.app (.var 0) q)) :
-    F1.HasType [] (context n) (.lam (.app (.var 0) q))
-      (.all .star (.arr fixed (.var 0))) := by
-  have rule : Rule [.star] fixed (fun t => t = .var 0) v := by
-    rintro g i a fn ⟨q,val,_,force⟩ cond
-    obtain ⟨ne,other,stop⟩ := cond act
-    rw [force.1 ⟨ne,other,stop ret⟩] at val
-    exact ⟨.var 0,.app fn val,rfl⟩
-  have kp : F1.HasKind [.star] fixed .star := .arr kb (.var rfl)
-  have env : Env [.star] (fixed :: context n) 0 fixed
-      (.app (.var 0) q) := by
-    rintro (_ | j) lt
-    · exact .var rfl kp
-    · have jn : j < n := by
-        simp only [freeWidth] at width lt
-        omega
-      exact .var (by simp [context,jn]) kb
-  obtain ⟨t,ht,chain,_⟩ := body rule ret (.app (.var 0) q) nf lim lim env
-  have eq := chain ⟨q,rfl⟩
-  cases eq
-  have hlam : F1.HasType [.star] (context n)
-      (.lam (.app (.var 0) q)) (.arr fixed (.var 0)) :=
-    .lam kp ht
-  exact .gen (by rw [ctx]; exact hlam)
+private theorem flexible_rule (v : Term) : Rule [unary] flexible (fun _ => True) v := by
+  rintro g i a fn ⟨q,val,_⟩ _
+  exact ⟨.app (.var 0) q,.app (.inst fn (F1.Boundary.typing_is_proper val)) val,trivial⟩
+
+/-- Keep the open derivation so a client can extend a chain of calls
+before abstracting its unary constructor. -/
+theorem flexible_term (ret : Returns v) (nf : redexes b = 0)
+    (width : freeWidth b ≤ n+1) (lim : Limits v 0 b) :
+    ∃ t, F1.HasType [unary] (flexible :: context n) b t ∧ Out 0 b t := by
+  have env : Env [unary] (flexible :: context n) 0 flexible b := by
+    rintro (_|i) lt
+    · exact .var rfl (.all (.arr (.var rfl) (.app (.var rfl) (.var rfl))))
+    · exact .var (by simp [context,show i < n by omega]) kb
+  obtain ⟨t,h,_,out⟩ := body (flexible_rule v) ret b nf lim lim env
+  exact ⟨t,h,out⟩
 
 /-- Every argument type works. The result can depend on that type. -/
 theorem precise_flexible (ret : Returns v) (nf : redexes b = 0)
     (width : freeWidth b ≤ n+1) (lim : Limits v 0 b) :
     ∃ t, F1.HasType [] (context n) (.lam b) (.all unary (.arr flexible t)) ∧ Out 0 b t := by
-  have rule : Rule [unary] flexible (fun _ => True) v := by
-    rintro g i a fn ⟨q,val,_⟩ _
-    exact ⟨.app (.var 0) q,.app (.inst fn (F1.Boundary.typing_is_proper val)) val,trivial⟩
   have k : F1.HasKind [unary] flexible .star :=
     .all (.arr (.var rfl) (.app (.var rfl) (.var rfl)))
-  obtain ⟨t,h,out⟩ := start rule k ret nf width lim lim
-  exact ⟨t,.gen (by rw [ctx]; exact h),out⟩
+  obtain ⟨t,h,out⟩ := flexible_term ret nf width lim
+  exact ⟨t,.gen (.lam k (by rw [ctx]; exact h)),out⟩
 
 theorem supply_flexible (ret : Returns v) (nf : redexes b = 0)
     (width : freeWidth b ≤ n+1) (lim : Limits v 0 b) :
@@ -166,142 +163,73 @@ theorem supply_flexible (ret : Returns v) (nf : redexes b = 0)
 private def Chain (t : Ty) :=
   ∃ q, F1.HasKind [unary,unary] q .star ∧ t = .app (.var 1) q
 
+private theorem mixed_rule (act : Active u) : Rule [unary,unary] mixed Chain u := by
+  rintro g i a fn ⟨q,val,prev,force⟩ cond
+  have next : ∀ r, F1.HasKind [unary,unary] r .star →
+      F1.HasType [unary,unary] g a (.app (.var 1) r) →
+      ∃ t, F1.HasType [unary,unary] g (.app (.var i) a) t ∧ Chain t := by
+    intro r kr hr
+    exact ⟨.app (.var 1) (.app (.var 0) r),.app (.inst fn kr) hr,
+      _,.app (.var rfl) kr,rfl⟩
+  by_cases called : Once i a
+  · obtain ⟨r,kr,rfl⟩ := prev called
+    exact next r kr val
+  · obtain ⟨ne,other,_⟩ := cond act
+    rw [force.1 ⟨ne,other,called⟩] at val
+    exact next bottom kb (.inst val (.app (.var rfl) kb))
+
+/-- Different inputs can impose the restrictions. The first call in
+a chain gets F ⊥. Each successive call takes F A to F (G A). -/
+private theorem mixed_info (ret : Returns v) (act : Active u) (nf : redexes b = 0)
+    (width : freeWidth b ≤ n+1) (one : Limits v 0 b) (args : Limits u 0 b) :
+    ∃ t, F1.HasType [] (context n) (.lam b) (.all unary (.all unary (.arr mixed t))) ∧ Out 0 b t ∧ (Once 0 b → Chain t) := by
+  have k : F1.HasKind [unary,unary] mixed .star :=
+    .all (.arr (.app (.var rfl) (.var rfl)) (.app (.var rfl) (.app (.var rfl) (.var rfl))))
+  obtain ⟨t,h,out,next⟩ := start (mixed_rule act) k ret nf width one args
+  refine ⟨t,.gen (.gen ?_),out,next⟩
+  rw [ctx,ctx]
+  exact h
+
 /-- Different inputs can impose the restrictions. The first call in
 a chain gets F ⊥. Each successive call takes F A to F (G A). -/
 theorem precise_mixed (ret : Returns v) (act : Active u) (nf : redexes b = 0)
     (width : freeWidth b ≤ n+1) (one : Limits v 0 b) (args : Limits u 0 b) :
     ∃ t, F1.HasType [] (context n) (.lam b) (.all unary (.all unary (.arr mixed t))) ∧ Out 0 b t := by
-  have rule : Rule [unary,unary] mixed Chain u := by
-    rintro g i a fn ⟨q,val,prev,force⟩ cond
-    have next : ∀ r, F1.HasKind [unary,unary] r .star →
-        F1.HasType [unary,unary] g a (.app (.var 1) r) →
-        ∃ t, F1.HasType [unary,unary] g (.app (.var i) a) t ∧ Chain t := by
-      intro r kr hr
-      exact ⟨.app (.var 1) (.app (.var 0) r),.app (.inst fn kr) hr,
-        _,.app (.var rfl) kr,rfl⟩
-    by_cases called : Once i a
-    · obtain ⟨r,kr,rfl⟩ := prev called
-      exact next r kr val
-    · obtain ⟨ne,other,_⟩ := cond act
-      rw [force.1 ⟨ne,other,called⟩] at val
-      exact next bottom kb (.inst val (.app (.var rfl) kb))
-  have k : F1.HasKind [unary,unary] mixed .star :=
+  obtain ⟨t,h,out,_⟩ := mixed_info ret act nf width one args
+  exact ⟨t,h,out⟩
+
+theorem precise_mixed_root (ret : Returns v) (act : Active u)
+    (nf : redexes (.app (.var 0) q) = 0) (width : freeWidth (.app (.var 0) q) ≤ n+1)
+    (one : Limits v 0 (.app (.var 0) q)) (args : Limits u 0 (.app (.var 0) q)) :
+    ∃ t, F1.HasType [] (context n) (.lam (.app (.var 0) q))
+      (.all unary (.all unary (.arr mixed (.app (.var 1) t)))) := by
+  obtain ⟨t,h,_,next⟩ := mixed_info ret act nf width one args
+  obtain ⟨s,_,rfl⟩ := next ⟨q,rfl⟩
+  exact ⟨s,h⟩
+
+theorem precise_mixed_under (ret : Returns v) (act : Active u) (nf : redexes (.lam c) = 0)
+    (width : freeWidth (.lam c) ≤ n+1) (one : Limits v 1 c) (args : Limits u 1 c)
+    (once : Once 1 c) :
+    ∃ t, F1.HasType [] (context n) (.lam (.lam c))
+      (.all unary (.all unary (.arr mixed (.arr bottom (.app (.var 1) t))))) := by
+  have km : F1.HasKind [unary,unary] mixed .star :=
     .all (.arr (.app (.var rfl) (.var rfl)) (.app (.var rfl) (.app (.var rfl) (.var rfl))))
-  obtain ⟨t,h,out⟩ := start rule k ret nf width one args
-  refine ⟨t,.gen (.gen ?_),out⟩
+  have env : Env [unary,unary] (bottom :: mixed :: context n) 1 mixed c := by
+    rintro (_|_|j) lt
+    · exact .var rfl kb
+    · exact .var rfl km
+    · have jn : j < n := by simp only [freeWidth] at width; omega
+      exact .var (by simp [context,jn]) kb
+  obtain ⟨_,ht,next,_⟩ := body (mixed_rule act) ret c nf one args env
+  obtain ⟨s,_,rfl⟩ := next once
+  refine ⟨s,.gen (.gen (.lam km (.lam kb ?_)))⟩
   rw [ctx,ctx]
-  exact h
+  exact ht
 
 theorem supply_mixed (ret : Returns v) (act : Active u) (nf : redexes b = 0)
     (width : freeWidth b ≤ n+1) (one : Limits v 0 b) (args : Limits u 0 b) :
     ∃ t, F1.HasType [] (context n) (.lam b) (.all unary (.all unary (.arr mixed t))) := by
   obtain ⟨t,ht,_⟩ := precise_mixed ret act nf width one args
   exact ⟨t,ht⟩
-
-private def ChainRoot (t : Ty) :=
-  ∃ q, F1.HasKind [unary,unary] q .star ∧ t = .app (.var 1) q
-
-/-- A root call exposes the mixed result constructor exactly. -/
-theorem precise_mixed_root (ret : Returns v) (act : Active u)
-    (nf : redexes (.app (.var 0) q) = 0)
-    (width : freeWidth (.app (.var 0) q) ≤ n+1)
-    (one : Limits v 0 (.app (.var 0) q))
-    (args : Limits u 0 (.app (.var 0) q)) :
-    ∃ t, F1.HasType [] (context n) (.lam (.app (.var 0) q))
-      (.all unary (.all unary (.arr mixed (.app (.var 1) t)))) := by
-  have rule : Rule [unary,unary] mixed ChainRoot u := by
-    rintro g i a fn ⟨q,val,prev,force⟩ cond
-    have next : ∀ r, F1.HasKind [unary,unary] r .star →
-        F1.HasType [unary,unary] g a (.app (.var 1) r) →
-        ∃ t, F1.HasType [unary,unary] g (.app (.var i) a) t ∧ ChainRoot t := by
-      intro r kr hr
-      exact ⟨.app (.var 1) (.app (.var 0) r),.app (.inst fn kr) hr,
-        _,.app (.var rfl) kr,rfl⟩
-    by_cases called : Once i a
-    · obtain ⟨r,kr,rfl⟩ := prev called
-      exact next r kr val
-    · obtain ⟨ne,other,_⟩ := cond act
-      rw [force.1 ⟨ne,other,called⟩] at val
-      exact next bottom kb (.inst val (.app (.var rfl) kb))
-  have km : F1.HasKind [unary,unary] mixed .star :=
-    .all (.arr (.app (.var rfl) (.var rfl))
-      (.app (.var rfl) (.app (.var rfl) (.var rfl))))
-  have env : Env [unary,unary] (mixed :: context n) 0 mixed
-      (.app (.var 0) q) := by
-    rintro (_ | j) lt
-    · exact .var rfl km
-    · have jn : j < n := by
-        simp only [freeWidth] at width lt
-        omega
-      exact .var (by simp [context,jn]) kb
-  obtain ⟨t,ht,chain,_⟩ :=
-    body rule ret (.app (.var 0) q) nf one args env
-  obtain ⟨s,ks,eq⟩ := chain ⟨q,rfl⟩
-  cases eq
-  have hlam : F1.HasType [unary,unary] (context n)
-      (.lam (.app (.var 0) q)) (.arr mixed (.app (.var 1) s)) :=
-    .lam km ht
-  refine ⟨s,.gen (.gen ?_)⟩
-  rw [ctx,ctx]
-  exact hlam
-
-/-- The same constructor result beneath two term binders. The first binder
-is the declaration parameter and the second is an ordinary bottom argument. -/
-theorem precise_mixed_under (ret : Returns v) (act : Active u)
-    (nf : redexes (.lam c) = 0)
-    (width : freeWidth (.lam c) ≤ n+1)
-    (one : Limits v 1 c) (args : Limits u 1 c) (once : Once 1 c) :
-    ∃ t, F1.HasType [] (context n) (.lam (.lam c))
-      (.all unary (.all unary (.arr mixed
-        (.arr bottom (.app (.var 1) t))))) := by
-  have rule : Rule [unary,unary] mixed ChainRoot u := by
-    rintro g i a fn ⟨q,val,prev,force⟩ cond
-    have next : ∀ r, F1.HasKind [unary,unary] r .star →
-        F1.HasType [unary,unary] g a (.app (.var 1) r) →
-        ∃ t, F1.HasType [unary,unary] g (.app (.var i) a) t ∧ ChainRoot t := by
-      intro r kr hr
-      exact ⟨.app (.var 1) (.app (.var 0) r),.app (.inst fn kr) hr,
-        _,.app (.var rfl) kr,rfl⟩
-    by_cases called : Once i a
-    · obtain ⟨r,kr,rfl⟩ := prev called
-      exact next r kr val
-    · obtain ⟨ne,other,_⟩ := cond act
-      rw [force.1 ⟨ne,other,called⟩] at val
-      exact next bottom kb (.inst val (.app (.var rfl) kb))
-  have km : F1.HasKind [unary,unary] mixed .star :=
-    .all (.arr (.app (.var rfl) (.var rfl))
-      (.app (.var rfl) (.app (.var rfl) (.var rfl))))
-  have env : Env [unary,unary] (bottom :: mixed :: context n) 1 mixed c := by
-    intro j lt
-    by_cases j0 : j = 0
-    · subst j
-      exact .var rfl kb
-    by_cases j1 : j = 1
-    · subst j
-      exact .var rfl km
-    cases j with
-    | zero => contradiction
-    | succ j =>
-      cases j with
-      | zero => contradiction
-      | succ j =>
-        have jn : j < n := by
-          simp only [freeWidth] at width lt
-          omega
-        exact .var (by simp [context,jn]) kb
-  have cnf : redexes c = 0 := by simpa [redexes] using nf
-  obtain ⟨t,ht,chain,_⟩ := body rule ret c cnf one args env
-  obtain ⟨q,eq0⟩ := once
-  obtain ⟨s,ks,eq⟩ := chain ⟨q,eq0⟩
-  cases eq
-  have inner : F1.HasType [unary,unary] (mixed :: context n)
-      (.lam c) (.arr bottom (.app (.var 1) s)) :=
-    .lam kb ht
-  have outer : F1.HasType [unary,unary] (context n)
-      (.lam (.lam c)) (.arr mixed (.arr bottom (.app (.var 1) s))) :=
-    .lam km inner
-  refine ⟨s,.gen (.gen ?_)⟩
-  rw [ctx,ctx]
-  exact outer
 
 end FrontierResearch.Lowering.BatchBody
