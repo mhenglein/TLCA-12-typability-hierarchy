@@ -185,7 +185,8 @@
         "research/claims/C207.md",
         "research/claims/C208.md",
         "research/claims/C209.md",
-        "research/claims/C210.md"
+        "research/claims/C210.md",
+        "research/claims/C211.md"
       ],
       "reviews": [
         "reviews/2026-12-12-live-inputs.md",
@@ -7641,7 +7642,7 @@
       "status": "established",
       "path": "research/claims/C202.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C143",
         "C145",
@@ -7661,7 +7662,7 @@
       "status": "resolved",
       "path": "research/questions/Q177.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C202"
       ],
@@ -7770,7 +7771,7 @@
       "status": "established",
       "path": "research/claims/C205.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C145",
         "C147"
@@ -7789,7 +7790,7 @@
       "status": "established",
       "path": "research/claims/C206.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C070",
         "C143",
@@ -7833,7 +7834,7 @@
       "status": "resolved",
       "path": "research/questions/Q180.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C205"
       ],
@@ -7852,7 +7853,7 @@
       "status": "resolved",
       "path": "research/questions/Q181.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C206"
       ],
@@ -7890,7 +7891,7 @@
       "status": "resolved",
       "path": "research/questions/Q183.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C205"
       ],
@@ -7909,7 +7910,7 @@
       "status": "resolved",
       "path": "research/questions/Q184.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C208"
       ],
@@ -7928,7 +7929,7 @@
       "status": "established",
       "path": "research/claims/C208.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C147",
         "C205",
@@ -7951,7 +7952,7 @@
       "status": "established",
       "path": "research/claims/C209.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C174",
         "C208"
@@ -7971,7 +7972,7 @@
       "status": "resolved",
       "path": "research/questions/Q185.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C208",
         "C209"
@@ -7992,19 +7993,21 @@
       "status": "open",
       "path": "research/questions/Q186.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C147",
         "C208",
         "C209",
-        "C210"
+        "C210",
+        "C211"
       ],
       "evidence": [
         "research/claims/C147.md",
         "research/claims/C208.md",
         "research/claims/C209.md",
         "reviews/2026-12-12-round-pair.lean",
-        "research/claims/C210.md"
+        "research/claims/C210.md",
+        "research/claims/C211.md"
       ],
       "reviews": []
     },
@@ -8014,7 +8017,7 @@
       "status": "established",
       "path": "research/claims/C210.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C147",
         "C205",
@@ -8038,7 +8041,7 @@
       "status": "resolved",
       "path": "research/questions/Q187.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
         "C210"
       ],
@@ -8054,19 +8057,61 @@
     {
       "id": "Q188",
       "title": "Can the shared normal operator also take inputs that need a round of their own?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q188.md",
       "owner": "",
-      "next_step": "In Q188 allow the inputs of a shared normal operator to develop once before their last calls.",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
       "depends_on": [
-        "C208",
-        "C209",
-        "C210"
+        "C211"
       ],
       "evidence": [
-        "research/claims/C208.md",
-        "research/claims/C209.md",
-        "research/claims/C210.md"
+        "research/claims/C211.md",
+        "reviews/2026-12-12-batch-full.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-batch-full.md",
+        "reviews/2026-12-12-batch-full.lean"
+      ]
+    },
+    {
+      "id": "C211",
+      "title": "One declaration works even for inputs that still need a round",
+      "status": "established",
+      "path": "research/claims/C211.md",
+      "owner": "",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
+      "depends_on": [
+        "C208",
+        "C210",
+        "C205"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/RoundPair.lean",
+        "formal/FrontierResearch/Lowering/BatchAdvance.lean",
+        "formal/FrontierResearch/Lowering/BatchVisible.lean",
+        "formal/FrontierResearch/Lowering/BatchInput.lean",
+        "formal/FrontierResearch/Lowering/Batch.lean",
+        "formal/FrontierResearch/Lowering/BatchFull.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-batch-full.md",
+        "reviews/2026-12-12-batch-full.lean"
+      ]
+    },
+    {
+      "id": "Q189",
+      "title": "Can the same declaration accept its own call results in three parallel rounds?",
+      "status": "open",
+      "path": "research/questions/Q189.md",
+      "owner": "",
+      "next_step": "In Q189 feed each result back into the same shared normal operator.",
+      "depends_on": [
+        "C211",
+        "C205"
+      ],
+      "evidence": [
+        "research/claims/C211.md",
+        "research/claims/C205.md"
       ],
       "reviews": []
     }

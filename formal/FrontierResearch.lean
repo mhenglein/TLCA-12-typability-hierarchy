@@ -170,6 +170,9 @@ import FrontierResearch.Lowering.BatchBody
 import FrontierResearch.Lowering.BatchShape
 import FrontierResearch.Lowering.BatchInput
 import FrontierResearch.Lowering.Batch
+import FrontierResearch.Lowering.BatchAdvance
+import FrontierResearch.Lowering.BatchVisible
+import FrontierResearch.Lowering.BatchFull
 import FrontierResearch.Lowering.CriticalSpine
 import FrontierResearch.Lowering.CriticalTwoSteps
 import FrontierResearch.Lowering.ProbeSingleLocal

@@ -1,8 +1,9 @@
 import FrontierResearch.Lowering.BatchSpec
 
 /-! The identity probe is exactly the syntactic test for a normal body to
-call its parameter.  A normal one-round input cannot become a lambda after
-the call unless it already was one. -/
+call its parameter. If the body calls it and the substituted term finishes
+in one round, an input developing to a normal lambda must already be a
+lambda at the start of that round. -/
 namespace FrontierResearch.Lowering.BatchVisible
 
 open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
