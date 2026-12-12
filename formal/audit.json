@@ -14892,6 +14892,41 @@
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     },
     {
+      "name": "FrontierResearch.Lowering.ProbeSingleLoss.Small",
+      "module": "FrontierResearch.Lowering.ProbeSingleLoss",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLoss.Last",
+      "module": "FrontierResearch.Lowering.ProbeSingleLoss",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLoss.Last.after",
+      "module": "FrontierResearch.Lowering.ProbeSingleLoss",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLoss.find",
+      "module": "FrontierResearch.Lowering.ProbeSingleLoss",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLoss.Last.hard",
+      "module": "FrontierResearch.Lowering.ProbeSingleLoss",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLoss.Last.rejected",
+      "module": "FrontierResearch.Lowering.ProbeSingleLoss",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLoss.one_iff",
+      "module": "FrontierResearch.Lowering.ProbeSingleLoss",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
       "name": "FrontierResearch.Lowering.ProbeSingleRedex.spine",
       "module": "FrontierResearch.Lowering.ProbeSingleRedex",
       "allowed_axioms": []
@@ -14953,6 +14988,11 @@
     },
     {
       "name": "FrontierResearch.Lowering.ProbeSingleStep.Hit.step",
+      "module": "FrontierResearch.Lowering.ProbeSingleStep",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleStep.Hit.descendant",
       "module": "FrontierResearch.Lowering.ProbeSingleStep",
       "allowed_axioms": []
     },

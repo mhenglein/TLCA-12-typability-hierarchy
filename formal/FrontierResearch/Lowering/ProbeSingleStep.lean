@@ -22,19 +22,20 @@ theorem Hit.step (h : Hit b v m n) : Step m n := by
   | left _ ih => exact .left ih
   | right _ ih => exact .right ih
 
+theorem Hit.descendant (h : Hit b v m n) : Descendant v m := by
+  induction h with
+  | beta => exact .right .here
+  | lam _ ih => exact .lam ih
+  | left _ ih => exact .left ih
+  | right _ ih => exact .right ih
+
 /-- The operand is a proper subterm, even under binders. -/
 theorem Hit.inside (h : Hit b v m n) : ∃ u, Below u m ∧ Descendant v u := by
-  have path {x y} (a : Hit b v x y) : Descendant v x := by
-    induction a with
-    | beta => exact .right .here
-    | lam _ ih => exact .lam ih
-    | left _ ih => exact .left ih
-    | right _ ih => exact .right ih
   cases h with
   | beta => exact ⟨_,.argument,.here⟩
-  | lam h => exact ⟨_,.body,path h⟩
-  | left h => exact ⟨_,.function,path h⟩
-  | right h => exact ⟨_,.argument,path h⟩
+  | lam h => exact ⟨_,.body,h.descendant⟩
+  | left h => exact ⟨_,.function,h.descendant⟩
+  | right h => exact ⟨_,.argument,h.descendant⟩
 
 def Scoped (m n : Term) : Prop :=
   ∀ {d g t}, WellFormed d g → freeWidth m ≤ g.length →

@@ -2980,6 +2980,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeSingle.test
 #print axioms FrontierResearch.Lowering.ProbeSingle.flexible
 #print axioms FrontierResearch.Lowering.ProbeSingle.critical
+#print axioms FrontierResearch.Lowering.ProbeSingleLoss.Small
+#print axioms FrontierResearch.Lowering.ProbeSingleLoss.Last
+#print axioms FrontierResearch.Lowering.ProbeSingleLoss.Last.after
+#print axioms FrontierResearch.Lowering.ProbeSingleLoss.find
+#print axioms FrontierResearch.Lowering.ProbeSingleLoss.Last.hard
+#print axioms FrontierResearch.Lowering.ProbeSingleLoss.Last.rejected
+#print axioms FrontierResearch.Lowering.ProbeSingleLoss.one_iff
 #print axioms FrontierResearch.Lowering.ProbeSingleRedex.spine
 #print axioms FrontierResearch.Lowering.ProbeSingleRedex.run
 #print axioms FrontierResearch.Lowering.ProbeSingleRedex.wrap
@@ -2993,6 +3000,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Lowering.ProbeSingleRedex.reduction
 #print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit
 #print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit.step
+#print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit.descendant
 #print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit.inside
 #print axioms FrontierResearch.Lowering.ProbeSingleStep.Scoped
 #print axioms FrontierResearch.Lowering.ProbeSingleStep.Hit.lift
