@@ -16,3 +16,9 @@ Can one closed declaration ∀F:k.L → R, allowing any first-order kind k inclu
 ## Checks to run
 
 Build the new files and inspect their statements and axioms. Check inhabited examples and alternative typings through independent review. Run the repository checker, standalone clients and kernel replay on the actual revision. Keep the general question open unless the original raw subject works in one system and fails under all choices in the other, or the general implication is proved.
+
+## Stronger test for Q169
+
+Dependence alone cannot distinguish X → X from X → (X → X). Test the head of the input instead. Under any common prefix, if one instance of L gives the bare proper variable X, mark only X at the root and ignore every arrow and universal. Use this model to show that the argument to F must normalize to the constant returning X. The argument can have unrestricted redexes. Reuse it across different lookups by congruence. For the opposite direction supply the common first-order type directly.
+
+For an order-two control try H at the identity and any closed unary G. The same declaration should answer all ∀X.X → Gⁿ X, including n = 0, by choosing H = λf.fⁿ X. Test reduction in the constructor, equal and unequal outputs and the unchanged closed receiver. An exact restriction on preserving the number of binders would still permit widening the declaration.

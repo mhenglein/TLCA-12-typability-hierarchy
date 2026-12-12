@@ -147,7 +147,10 @@ import FrontierResearch.Lowering.ProbeWide
 import FrontierResearch.Lowering.ProbeWidth
 import FrontierResearch.Lowering.ProbeTwoSlots
 import FrontierResearch.Lowering.ProbeLiveFamily
+import FrontierResearch.Lowering.ProbeLiveHead
 import FrontierResearch.Lowering.ProbeLiveSupport
+import FrontierResearch.Lowering.ProbeLiveTemplate
+import FrontierResearch.Lowering.ProbeLiveTwice
 
 /-!
 # TLCA Problem 12 formal lane
