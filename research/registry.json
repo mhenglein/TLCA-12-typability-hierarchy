@@ -73,8 +73,10 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Recover a replacement declaration also inhabited by the original supplier in Q004.",
-      "depends_on": [],
+      "next_step": "Determine whether the specified local finite replacement method works, beyond term typability.",
+      "depends_on": [
+        "C258"
+      ],
       "evidence": [
         "research/claims/C003.md",
         "research/claims/C004.md",
@@ -120,20 +122,30 @@
         "research/claims/C192.md",
         "research/claims/C193.md",
         "research/claims/C194.md",
-        "research/claims/C197.md"
+        "research/claims/C197.md",
+        "research/claims/C258.md",
+        "bridge/TLCA12/Consequences.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
     },
     {
       "id": "Q005",
       "title": "Can shared uses force an order-two constructor in every typing?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Construct an Fω typing and vary the candidate F₁ declarations.",
-      "depends_on": [],
-      "evidence": [],
-      "reviews": []
+      "next_step": "Exclude separation by raw typability. Require a specified type property for stronger tests.",
+      "depends_on": [
+        "C258"
+      ],
+      "evidence": [
+        "research/claims/C258.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
     },
     {
       "id": "Q006",
@@ -151,11 +163,13 @@
     {
       "id": "Q007",
       "title": "Does Fω typability collapse to F₁ on all pure terms?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Find one declaration serving every use in some typing of the contractum of a critical root, or rule out every such typing.",
-      "depends_on": [],
+      "next_step": "Use the same-term theorem in place of a collapse hypothesis. Test fixed-type refinements separately.",
+      "depends_on": [
+        "C258"
+      ],
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedResultReduction.lean",
         "formal/FrontierResearch/Lowering/SingleRedex.lean",
@@ -191,7 +205,8 @@
         "research/claims/C213.md",
         "research/claims/C215.md",
         "research/claims/C216.md",
-        "research/claims/C219.md"
+        "research/claims/C219.md",
+        "research/claims/C258.md"
       ],
       "reviews": [
         "reviews/2026-12-12-live-inputs.md",
@@ -203,7 +218,8 @@
         "reviews/2026-12-12-positive-steps.md",
         "reviews/2026-12-12-positive-steps.lean",
         "reviews/2026-12-12-round-pair.md",
-        "reviews/2026-12-12-round-pair.lean"
+        "reviews/2026-12-12-round-pair.lean",
+        "reviews/2026-12-12-collapse-bridge.md"
       ]
     },
     {
@@ -224,15 +240,20 @@
     {
       "id": "Q009",
       "title": "Can the saturated and curried rules be related on the same pure term?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q009.md",
       "owner": "",
-      "next_step": "Encode a saturated connective application and prove that its substitution is a well-kinded conversion.",
+      "next_step": "Use toSaturated when the statement must retain types up to constructor conversion.",
       "depends_on": [
-        "Q001"
+        "Q001",
+        "C259"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/claims/C259.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
     },
     {
       "id": "C001",
@@ -7689,10 +7710,10 @@
     {
       "id": "Q178",
       "title": "Can a critical TLCA term reach full normal form in exactly two β-steps?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q178.md",
       "owner": "",
-      "next_step": "For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.",
+      "next_step": "No critical separator exists at any step count.",
       "depends_on": [
         "C145",
         "C200",
@@ -7700,7 +7721,8 @@
         "C203",
         "C204",
         "C206",
-        "C207"
+        "C207",
+        "C258"
       ],
       "evidence": [
         "research/claims/C202.md",
@@ -7708,13 +7730,16 @@
         "research/claims/C204.md",
         "research/claims/C205.md",
         "research/claims/C206.md",
-        "research/claims/C207.md"
+        "research/claims/C207.md",
+        "research/claims/C258.md",
+        "bridge/TLCA12/Consequences.lean"
       ],
       "reviews": [
         "reviews/2026-12-12-two-steps.md",
         "reviews/2026-12-12-two-steps.lean",
         "reviews/2026-12-12-positive-steps.md",
-        "reviews/2026-12-12-positive-steps.lean"
+        "reviews/2026-12-12-positive-steps.lean",
+        "reviews/2026-12-12-collapse-bridge.md"
       ]
     },
     {
@@ -9390,7 +9415,7 @@
       "status": "established",
       "path": "research/claims/C241.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/LiveApply.lean",
@@ -9409,7 +9434,7 @@
       "status": "established",
       "path": "research/claims/C242.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C053",
         "C208",
@@ -9586,7 +9611,7 @@
       "status": "resolved",
       "path": "research/questions/Q221.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C242"
       ],
@@ -9605,7 +9630,7 @@
       "status": "resolved",
       "path": "research/questions/Q222.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C241"
       ],
@@ -9624,7 +9649,7 @@
       "status": "resolved",
       "path": "research/questions/Q223.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C242"
       ],
@@ -9640,16 +9665,17 @@
     {
       "id": "Q224",
       "title": "Does every closed normal λx.x b c at V admit two F₁ typings R and R → S?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q224.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Use Consequences.pair for both empty-context judgments.",
       "depends_on": [
         "C242",
         "C243",
         "C244",
         "C245",
-        "C246"
+        "C246",
+        "C258"
       ],
       "evidence": [
         "research/claims/C242.md",
@@ -9658,11 +9684,14 @@
         "research/claims/C244.md",
         "research/claims/C245.md",
         "research/claims/C246.md",
-        "research/claims/C248.md"
+        "research/claims/C248.md",
+        "research/claims/C258.md",
+        "bridge/TLCA12/Consequences.lean"
       ],
       "reviews": [
         "reviews/2026-12-12-threeuses.md",
-        "reviews/2026-12-12-threeuses.lean"
+        "reviews/2026-12-12-threeuses.lean",
+        "reviews/2026-12-12-collapse-bridge.md"
       ]
     },
     {
@@ -9689,7 +9718,7 @@
       "status": "established",
       "path": "research/claims/C243.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C053",
         "C070",
@@ -9713,7 +9742,7 @@
       "status": "established",
       "path": "research/claims/C244.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C055"
       ],
@@ -9734,7 +9763,7 @@
       "status": "established",
       "path": "research/claims/C245.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C053",
         "C070",
@@ -9759,7 +9788,7 @@
       "status": "established",
       "path": "research/claims/C246.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C048",
         "C053",
@@ -9783,7 +9812,7 @@
       "status": "resolved",
       "path": "research/questions/Q226.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C243"
       ],
@@ -9802,7 +9831,7 @@
       "status": "resolved",
       "path": "research/questions/Q227.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C244"
       ],
@@ -9821,7 +9850,7 @@
       "status": "resolved",
       "path": "research/questions/Q228.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C245"
       ],
@@ -9840,7 +9869,7 @@
       "status": "resolved",
       "path": "research/questions/Q229.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C246"
       ],
@@ -9859,7 +9888,7 @@
       "status": "resolved",
       "path": "research/questions/Q230.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C246",
         "C248"
@@ -9881,7 +9910,7 @@
       "status": "established",
       "path": "research/claims/C247.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C055",
         "C052"
@@ -9902,7 +9931,7 @@
       "status": "established",
       "path": "research/claims/C248.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C246",
         "C247",
@@ -9999,7 +10028,7 @@
       "status": "resolved",
       "path": "research/questions/Q231.md",
       "owner": "",
-      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "next_step": "Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.",
       "depends_on": [
         "C247"
       ],
@@ -10221,14 +10250,235 @@
       "status": "open",
       "path": "research/questions/Q239.md",
       "owner": "",
-      "next_step": "In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.",
+      "next_step": "Check alignment and the one-declaration test separately in Q241 and Q242.",
       "depends_on": [
-        "C254"
+        "C254",
+        "C255"
       ],
       "evidence": [
-        "research/claims/C254.md"
+        "research/claims/C254.md",
+        "research/claims/C255.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-endo.md",
+        "reviews/2026-12-12-endo.lean"
+      ]
+    },
+    {
+      "id": "C255",
+      "title": "Uniform insertion of unused quantifiers preserves F₁ derivations",
+      "status": "established",
+      "path": "research/claims/C255.md",
+      "owner": "",
+      "next_step": "Use the padding lemma to test the common quantifier lists of Q241.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/FreshEndoPad.lean",
+        "formal/FrontierResearch/Lowering/VacuousPrefix.lean",
+        "reviews/2026-12-12-endo.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-endo.md",
+        "reviews/2026-12-12-endo.lean"
+      ]
+    },
+    {
+      "id": "C256",
+      "title": "Every raw Fω typing has an intrinsic representation on the identical term",
+      "status": "established",
+      "path": "research/claims/C256.md",
+      "owner": "",
+      "next_step": "Use encodeTyping for unrestricted inputs, including non-normal constructor conversion.",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/Basic.lean",
+        "bridge/TLCA12/Conversion.lean",
+        "bridge/TLCA12/Source.lean",
+        "formal/FrontierResearch/Lowering/ConversionCore.lean",
+        "bridge/TLCA12/Controls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
+    },
+    {
+      "id": "C257",
+      "title": "Order-one judgments read back into the restricted F₁ rules",
+      "status": "established",
+      "path": "research/claims/C257.md",
+      "owner": "",
+      "next_step": "Check ambient contexts separately whenever reusing lowerRanked.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Basic.lean",
+        "bridge/TLCA12/Target.lean",
+        "formal/FrontierResearch/Lowering/ConversionReflection.lean",
+        "bridge/TLCA12/Controls.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
+    },
+    {
+      "id": "C258",
+      "title": "Fω and F₁ type exactly the same pure terms",
+      "status": "established",
+      "path": "research/claims/C258.md",
+      "owner": "",
+      "next_step": "Use the same-term theorem in place of a collapse hypothesis. Test fixed-type refinements separately.",
+      "depends_on": [
+        "C002",
+        "C256",
+        "C257"
+      ],
+      "evidence": [
+        "bridge/TLCA12.lean",
+        "bridge/TLCA12/Saturated.lean",
+        "bridge/TLCA12/Consequences.lean",
+        "sources/peng26.md",
+        "bridge/TLCA12/Controls.lean",
+        "bridge/check.py",
+        "bridge/nanoda.json",
+        "bridge/lake-manifest.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
+    },
+    {
+      "id": "C259",
+      "title": "Saturated and curried F₁ derivations agree on pure terms",
+      "status": "established",
+      "path": "research/claims/C259.md",
+      "owner": "",
+      "next_step": "Use toSaturated when the statement must retain types up to constructor conversion.",
+      "depends_on": [
+        "C004",
+        "C256",
+        "C257",
+        "C258"
+      ],
+      "evidence": [
+        "bridge/TLCA12/RankedInput.lean",
+        "bridge/TLCA12/Saturated.lean",
+        "bridge/TLCA12/Normalize.lean",
+        "bridge/TLCA12/Controls.lean",
+        "bridge/check.py",
+        "bridge/nanoda.json",
+        "bridge/lake-manifest.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
+    },
+    {
+      "id": "Q240",
+      "title": "Can extra type binders be inserted uniformly throughout an F₁ derivation?",
+      "status": "resolved",
+      "path": "research/questions/Q240.md",
+      "owner": "",
+      "next_step": "Use the padding lemma to test the common quantifier lists of Q241.",
+      "depends_on": [
+        "C255"
+      ],
+      "evidence": [
+        "research/claims/C255.md",
+        "notes/2026-12-12-endos.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-endo.md",
+        "reviews/2026-12-12-endo.lean"
+      ]
+    },
+    {
+      "id": "Q241",
+      "title": "Can finitely many arrow-ended domains be given identical leading quantifier kinds?",
+      "status": "open",
+      "path": "research/questions/Q241.md",
+      "owner": "",
+      "next_step": "Align leading binders for arrow-ended domains.",
+      "depends_on": [
+        "C255"
+      ],
+      "evidence": [
+        "research/claims/C255.md",
+        "notes/2026-12-12-endos.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "Q242",
+      "title": "Does one first-order selector cover all the aligned functions in the fresh-atom test?",
+      "status": "open",
+      "path": "research/questions/Q242.md",
+      "owner": "",
+      "next_step": "Check the joint selector on the full test including self-application.",
+      "depends_on": [
+        "C255"
+      ],
+      "evidence": [
+        "research/claims/C255.md",
+        "notes/2026-12-12-endos.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q243",
+      "title": "Does the new external collapse theorem prove the precise TLCA #12 target in this repository?",
+      "status": "resolved",
+      "path": "research/questions/Q243.md",
+      "owner": "",
+      "next_step": "Use the same-term theorem in place of a collapse hypothesis. Test fixed-type refinements separately.",
+      "depends_on": [
+        "C258"
+      ],
+      "evidence": [
+        "research/claims/C258.md",
+        "notes/2026-12-12-collapse-bridge.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
+    },
+    {
+      "id": "Q244",
+      "title": "Can our entire raw Fω judgment be mapped into the intrinsic source calculus?",
+      "status": "resolved",
+      "path": "research/questions/Q244.md",
+      "owner": "",
+      "next_step": "Use encodeTyping for unrestricted inputs, including non-normal constructor conversion.",
+      "depends_on": [
+        "C256"
+      ],
+      "evidence": [
+        "research/claims/C256.md",
+        "notes/2026-12-12-collapse-bridge.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
+    },
+    {
+      "id": "Q245",
+      "title": "Does the new external target imply our exact F₁ typing judgment?",
+      "status": "resolved",
+      "path": "research/questions/Q245.md",
+      "owner": "",
+      "next_step": "Check ambient contexts separately whenever reusing lowerRanked.",
+      "depends_on": [
+        "C257"
+      ],
+      "evidence": [
+        "research/claims/C257.md",
+        "notes/2026-12-12-collapse-bridge.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-collapse-bridge.md"
+      ]
     }
   ]
 }

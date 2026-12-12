@@ -1,6 +1,33 @@
 # TLCA 12 · The Fω typability hierarchy
 
-**TLCA #12 remains open.** We can now isolate the first call that might fail in the [last identity test](research/claims/C246.md). Write I = λx.x and v = λr s t.m. If every use of s and t takes at most **three arguments**, Lean proves that v v I I has an F₁ typing. With s taking none and t taking exactly **four**, the universal question already covers all of TLCA #12. [Why the fourth argument matters](research/claims/C248.md)
+**TLCA #12 has a positive answer.** Every pure λ-term that has an Fω typing also has an F₁ typing. This includes open terms. The term stays exactly the same, down to every variable index and unreduced application. The assumption types and result type can change.
+
+[Xuyang Peng, Theorem 1.1](https://hexagonmath.org/pdf/2612.01358v1#page=1) gives the mathematical proof. This repository connects [Peng’s pinned Lean development](https://github.com/Galuisss/fomega-typability-lean/tree/2225cccf2680b0c17fd527a4fefc0938a7318b00) to our original definitions and checks the comparison in both Lean and Nanoda.
+
+[Original question](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Main theorem](bridge/TLCA12.lean) · [Proof guide](bridge/README.md) · [Independent review](reviews/2026-12-12-collapse-bridge.md)
+
+## How can two calls share a declaration?
+
+Suppose one use needs `A → A` and another needs `B → B`. Give the variable one type, `∀c. (c A B) → (c A B)`. Choosing the first projection at one call gives A on both sides. Choosing the second at the other gives B. The arrow is visible before either choice. Peng shows how to combine the uses even when they request different higher-order constructors under a quantifier. [How the example generalizes](sources/peng26.md).
+
+## Verify the answer
+
+Use Python 3.11 or later, Git and Lean 4.36.0. From the repository root run
+
+```sh
+python3 bridge/check.py
+```
+
+The [comparison](research/claims/C258.md) preserves the number of term declarations. It also gives a derivation using only [saturated binary choices](research/claims/C259.md). Add `--consequences` to replay the earlier reductions, including [the two types in #224](research/questions/Q224.md). The separate 4.33.1 codebase and its GitHub audit do not include this command.
+
+The original [1993 restriction](sources/ghr93.md) remains unavailable. It is independent of this proof. The question of a particular [finite specialization algorithm](research/questions/Q004.md) is stronger than asking whether a typing exists.
+
+<details>
+<summary>Earlier research and the questions it motivated, before the general proof</summary>
+
+The following entries record the earlier search as of [8df1adad](https://github.com/mhenglein/TLCA-12-typability-hierarchy/tree/8df1adad54c90c46538c40ad39ec256cd62cbf3c). References to a possible separator or an open collapse question describe that stage of the work. [C258](research/claims/C258.md) now rules out every separator.
+
+We isolated the first call that might fail in the [last identity test](research/claims/C246.md). Write I = λx.x and v = λr s t.m. If every use of s and t takes at most **three arguments**, Lean proves that v v I I has an F₁ typing. With s taking none and t taking exactly **four**, the universal question already covers all of TLCA #12. [Why the fourth argument matters](research/claims/C248.md)
 
 **Two uses of a projection suffice.** Let K = λa b.a, which returns its first input. In q = λr.r p I (λx.r x), r occurs twice. Supplying K gives q K, which reduces to p K. Lean also proves the reverse typing step, so the two calls have exactly the same F₁ judgments. [Two uses](research/claims/C250.md) · [What one use would require](research/claims/C251.md) · [Independent checks](reviews/2026-12-12-threeuses.md)
 
@@ -16,7 +43,7 @@ If any counterexample exists, one reaches the identity function I in exactly two
 (λx.(λ_.I) b) u   →   (λ_.I) (b[u/x])   →   I
 ```
 
-The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. The open question is whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md)
+The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. We asked whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md)
 
 **Every two-step path from a critical counterexample to normal form must erase an argument.** If both calls use their arguments, the original term already types in F₁. The key is that one non-erasing step can finish only when exactly one redex remains. Duplicating an argument that contains a redex would leave at least two. [Two-step proof](research/claims/C206.md) · [Why erasure matters](research/claims/C207.md)
 
@@ -78,7 +105,7 @@ What happens when the input is itself a type function F? If the source calls F o
 
 For one fixed source declaration of λf.λx.f x, a single F₁ declaration serves an infinite family of callers. For every positive m, some caller needs exactly m stored type observations to reconstruct the higher-order calculation. The proof gives the same raw term the type each caller requests. [Shared declaration and genuine calls](research/claims/C113.md) · [Exact lower bound](research/claims/C112.md) · [Repeated targets and the third test](research/claims/C114.md)
 
-A higher-order type function that gives equal outputs on two distinct closed monomorphic unary inputs must give equal outputs everywhere. This rules out selective collisions on the inputs in issue #4. A shared first-order declaration for an arbitrary source term remains open. [Rigidity proof](research/claims/C111.md) · [General question](research/questions/Q004.md)
+A higher-order type function that gives equal outputs on two distinct closed monomorphic unary inputs must give equal outputs everywhere. This rules out selective collisions on the inputs in issue #4. For unrestricted term typability, the needed declarations now follow from [C258](research/claims/C258.md). [Rigidity proof](research/claims/C111.md) · [General question](research/questions/Q004.md)
 
 For the raw application E = λf.λx.f x, let f and x each choose a separate unary type function. If their choices match at two different outputs, one function factors through the other on every proper input. For the two-probe interface, three fixed F₁ declarations suffice. The original typing chooses one before any caller is known. The examples include two incomparable calls in one unreduced closed program. [Why the functions must be related](research/claims/C107.md) · [Exact source class](research/claims/C108.md) · [Two-call program](research/claims/C109.md)
 
@@ -106,7 +133,9 @@ A finite list of type observations has an exact limit. A closed type function ca
 
 **Every Church numeral pair from TLCA #5 fits F₁.** Lean checks the same unreduced term `(Nₘ Nₙ) K` for all natural numbers `m,n`, including zero. Its result has exactly `n^m` extra arguments of one fixed type. [Read the proof](research/claims/C001.md) · [Open the Lean theorem](formal/FrontierResearch/Problem5/F1/Q010.lean) · [Read the independent review](reviews/2026-12-08-first-order.md)
 
-TLCA #12 asks whether **every** pure lambda term typable in Fω is also typable in F₁. F₁ lets type constructors take types as arguments. Fω also lets them take other constructors. The numeral proof works because each step needs only a unary constructor: even `λa. fⁿ(a)` takes an ordinary type as its input. The question for all terms remains open. [Original problem](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Precise statement](research/problem.md)
+TLCA #12 asks whether **every** pure lambda term typable in Fω is also typable in F₁. F₁ lets type constructors take types as arguments. Fω also lets them take other constructors. The numeral proof works because each step needs only a unary constructor: even `λa. fⁿ(a)` takes an ordinary type as its input. The general answer is now [C258](research/claims/C258.md). [Original problem](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Precise statement](research/problem.md)
+
+</details>
 
 ## Find the evidence
 
@@ -114,9 +143,9 @@ TLCA #12 asks whether **every** pure lambda term typable in Fω is also typable 
 - [Literature guide](sources/literature.md) explains the original F₁ rules, Urzyczyn's 1991 observation about 22K, the 1993 partial result, and the disputed 1997 proof. [BibTeX](sources/references.bib) · [Search log](sources/search-log.md)
 - [Current work](STATE.md) links each open hypothesis to a GitHub issue with its own first test. [Research index](research/INDEX.md) · [Contribution guide](CONTRIBUTING.md)
 
-## Reproduce
+## Replay the earlier research
 
-With Python 3.11 or later and Lean 4.33.1 installed, run from the repository root:
+For the original library, use Python 3.11 or later and Lean 4.33.1. Run from the repository root.
 
 ```sh
 python3 scripts/check_formal.py

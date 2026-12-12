@@ -1,6 +1,20 @@
 # Current research state
 
-**TLCA #12 remains open.** We can now isolate the first call that might fail in the [last identity test](research/claims/C246.md). Write I = λx.x and v = λr s t.m. If every use of s and t takes at most **three arguments**, Lean proves that v v I I has an F₁ typing. With s taking none and t taking exactly **four**, the universal question already covers all of TLCA #12. [Why the fourth argument matters](research/claims/C248.md)
+**Resolved on 12 December 2026.** [C258](research/claims/C258.md) proves the same-term implication for every open or closed subject, with the [original definitions](research/problem.md). The reverse is [C002](research/claims/C002.md). Xuyang Peng supplied [the collapse theorem](sources/peng26.md). This project verifies the two translations, constructor conversion, order bound and all declarations.
+
+- [Run the comparison](bridge/README.md) with Lean 4.36.0. The existing Lean 4.33.1 audit is separate.
+- [C259](research/claims/C259.md) connects saturated and curried F₁. [C255](research/claims/C255.md) proves uniform padding, independently of the external proof.
+- [Q007](research/questions/Q007.md) and [Q224](research/questions/Q224.md) have positive answers. [Q005](research/questions/Q005.md) and [Q178](research/questions/Q178.md) have negative answers. No critical counterexample exists. The [old reductions](bridge/TLCA12/Consequences.lean) now give corollaries.
+- [Q008](research/questions/Q008.md) remains a historical source question. [Q004](research/questions/Q004.md) concerns a particular transformation. Neither is needed to prove collapse.
+
+[Remaining investigations](#where-to-contribute) · [Review and reproduction](reviews/2026-12-12-collapse-bridge.md)
+
+<details>
+<summary>Earlier research and the questions it motivated, before the general proof</summary>
+
+The following entries record the earlier search as of [8df1adad](https://github.com/mhenglein/TLCA-12-typability-hierarchy/tree/8df1adad54c90c46538c40ad39ec256cd62cbf3c). References to a possible separator or an open collapse question describe that stage of the work. [C258](research/claims/C258.md) now rules out every separator.
+
+We isolated the first call that might fail in the [last identity test](research/claims/C246.md). Write I = λx.x and v = λr s t.m. If every use of s and t takes at most **three arguments**, Lean proves that v v I I has an F₁ typing. With s taking none and t taking exactly **four**, the universal question already covers all of TLCA #12. [Why the fourth argument matters](research/claims/C248.md)
 
 **Two uses of a projection suffice.** Let K = λa b.a, which returns its first input. In q = λr.r p I (λx.r x), r occurs twice. Supplying K gives q K, which reduces to p K. Lean also proves the reverse typing step, so the two calls have exactly the same F₁ judgments. [Two uses](research/claims/C250.md) · [What one use would require](research/claims/C251.md) · [Independent checks](reviews/2026-12-12-threeuses.md)
 
@@ -16,7 +30,7 @@ If any counterexample exists, one reaches the identity function I in exactly two
 (λx.(λ_.I) b) u   →   (λ_.I) (b[u/x])   →   I
 ```
 
-The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. The open question is whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md)
+The program discards the computation b[u/x]. The type checker still has to check b using one declaration of x that u can supply. We can [reduce any failure](research/claims/C203.md) to a single critical call (λx.b) u. We asked whether **some** typing of b[u/x] always lets all copies of u share a declaration. A conflict in one typing can disappear in another. [Exact criterion](research/claims/C144.md) · [Example](research/claims/C146.md)
 
 **Every two-step path from a critical counterexample to normal form must erase an argument.** If both calls use their arguments, the original term already types in F₁. The key is that one non-erasing step can finish only when exactly one redex remains. Duplicating an argument that contains a redex would leave at least two. [Two-step proof](research/claims/C206.md) · [Why erasure matters](research/claims/C207.md)
 
@@ -92,7 +106,7 @@ What happens when the input is itself a type function F? If the source calls F o
 
 For one fixed source declaration of λf.λx.f x, a single F₁ declaration serves an infinite family of callers. For every positive m, some caller needs exactly m stored type observations to reconstruct the higher-order calculation. The proof gives the same raw term the type each caller requests. [Shared declaration and genuine calls](research/claims/C113.md) · [Exact lower bound](research/claims/C112.md) · [Repeated targets and the third test](research/claims/C114.md)
 
-A higher-order type function that gives equal outputs on two distinct closed monomorphic unary inputs must give equal outputs everywhere. This rules out selective collisions on the inputs in issue #4. A shared first-order declaration for an arbitrary source term remains open. [Rigidity proof](research/claims/C111.md) · [General question](research/questions/Q004.md)
+A higher-order type function that gives equal outputs on two distinct closed monomorphic unary inputs must give equal outputs everywhere. This rules out selective collisions on the inputs in issue #4. For unrestricted term typability, the needed declarations now follow from [C258](research/claims/C258.md). [Rigidity proof](research/claims/C111.md) · [General question](research/questions/Q004.md)
 
 For the raw application E = λf.λx.f x, let f and x each choose a separate unary type function. If their choices match at two different outputs, one function factors through the other on every proper input. For the two-probe interface, three fixed F₁ declarations suffice. The original typing chooses one before any caller is known. The examples include two incomparable calls in one unreduced closed program. [Why the functions must be related](research/claims/C107.md) · [Exact source class](research/claims/C108.md) · [Two-call program](research/claims/C109.md)
 
@@ -118,11 +132,13 @@ One observation H G can be replaced by a proper variable at the result and at an
 
 A closed producer can now take independently chosen proper types on any finite family of β-distinct closed monomorphic unary constructors. One observer reads their arrow trees in the translated derivation. Its order stays four as the family grows. Both judgments are in Fω. The rule for an open variable with its original declaration still has the obstruction in C045. [Finite-family theorem and example](research/claims/C050.md) · [Open variable](research/claims/C045.md) · [Exact F₁ type for normal producers](research/questions/Q050.md)
 
-**The full numeral family fits F₁.** For every pair of naturals, the raw term `(Nₘ Nₙ) K` has a first-order typing. The proof uses unary type constructors and preserves the result type from #5. The general implication for arbitrary Fω-typable terms remains open. [Ordinary proof](research/claims/C001.md) · [Lean proof](formal/FrontierResearch/Problem5/F1/Q010.lean) · [Independent checks](reviews/2026-12-08-first-order.md)
+**The full numeral family fits F₁.** For every pair of naturals, the raw term `(Nₘ Nₙ) K` has a first-order typing. The proof uses unary type constructors and preserves the result type from #5. [C258](research/claims/C258.md) proves the general implication while allowing the result type to change. [Ordinary proof](research/claims/C001.md) · [Lean proof](formal/FrontierResearch/Problem5/F1/Q010.lean) · [Independent checks](reviews/2026-12-08-first-order.md)
 
 For the closed unary inputs in #4, one fresh proper variable distinguishes exactly the β-conversion classes. Packaging that observation as a universal type loses the ability to evaluate it by a fixed type constructor. The inputs λZ.Z and λZ.Z→Z already rule out this decoder inside #4’s closed monomorphic fragment. [Unary code theorem](research/claims/C036.md)
 
 A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed unary G exactly when B is already one of the test points up to β-conversion. Every fixed finite list misses an inhabited B, even for the two monomorphic inputs above. The remaining lowering problem allows the list and surrounding types to depend on the source derivation. [Recovering a monomorphic input from one observation](research/claims/C037.md) · [Finite observation theorem](research/claims/C038.md)
+
+</details>
 
 ## What is checked
 
@@ -141,12 +157,15 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 ## Where to contribute
 
+Only take a remaining question on its own terms. With an Fω premise, plain F₁ typability follows immediately. A specific translation, a fixed type or an input without an Fω typing may still require a separate proof. Historical work on critical separators is now conditional on an impossible premise.
+
 | Issue | Independent next question |
 |---|---|
+| [#241 · Align domains](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/241) | Do [uniform insertions](research/claims/C255.md) suffice for a finite family with arrow-ended domains? |
+| [#242 · Joint selection](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/242) | Given aligned domains, can one declaration supply every call in [the test](research/questions/Q242.md)? |
 | [#239 · Forcing an atomic declaration](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/239) | Can extra calls on closed functions from a type to itself enforce the missing restriction? [Proposed test](research/questions/Q239.md) |
 | [#235 · Two uses in the same scope](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/235) | Can both uses of r sit under the same binders in λr.r p I (r I)? [Proposed test](research/questions/Q235.md) |
 | [#232 · Exact operator type](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/232) | Would collapse imply exact retyping at W → W for every non-erasing operator whose longest call takes three arguments? [Missing converse](research/questions/Q232.md) |
-| [#224 · Full TLCA question](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/224) | Find an arrow and its domain on every closed normal L of the required type. [Exact target](research/questions/Q224.md) |
 | [#225 · Failure of sharing](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/225) | Can every pair fail when a a is already typable? [Test](research/questions/Q225.md) |
 | [#212 · Unfinished self-call](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/212) | Equivalent to #186 even for closed operands requiring exactly three rounds. [Proof](research/claims/C238.md) |
 | [#203 · Three-round endpoint](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/203) | Does the normal result still give a usable type after one more round? [Statement and first test](research/questions/Q203.md) |
@@ -156,8 +175,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 | [#132 · Two bare identity uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | Can the two remaining receiving contexts be retyped to accept one identity declaration? [Exact criterion](research/claims/C159.md) |
 | [#134 · Forced constraint paths](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/134) | Does a conflict that survives every retyping force incompatible constraints at the same address? [Source and test](research/questions/Q134.md) |
 | [#121 · A locally bound consumer](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | Can a source-typable call force incompatible uses of I or K after all free declarations and result types may change? [Current boundary](research/claims/C155.md) |
-| [#116 · Exactly two uses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/116) | Can another exactly-two-use head retain typable subterms and reducts? The fixed identity wrapper always shares every typing with its proper reduct. [Hypothesis](research/questions/Q116.md) |
-| [#4 · Specialization](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | For a rejected higher-order declaration, find one replacement that works at its computed uses and at its supplier. [Exact criterion](research/claims/C076.md) · [Checked whole proofs](research/claims/C077.md) |
+| [#4 · Specialization](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | Can the specified finite replacement method preserve all required uses? [Scope](research/questions/Q004.md) |
 | [#21 · Recovering a whole derivation](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/21) | Which additional raw proofs can be retyped when the finite-table test fails? [Checked condition](research/claims/C017.md) |
 | [#26 · Distinct observations](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/26) | Track an input that can depend on the higher-order binder itself, or a family passed through more than one generic function. [Known cases](research/questions/Q026.md) |
 | [#30 · Introductions](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/30) | Recover the declaration of a producer that uses type instantiation inside its body. [Checked fragment](research/questions/Q030.md) |
@@ -170,10 +188,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 | [#48 · Terms using every binder](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/48) | The operator uses every binder. Applying it to K produces one redex and leaves one unused binder in K. Can the complete test use every binder? [Exact reduction](research/claims/C051.md) · [Earlier counterexample](research/claims/C049.md) |
 | [#24 · Ordinary constructors](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/24) | Extend the mixed ordinary g X and finite-scheme rules to every ordinary substitution. [Exact obstruction](research/claims/C029.md) [Checked case](research/claims/C025.md) |
 | [#25 · Separate tables](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/25) | Nested finite schemes can return themselves at every depth. Determine when different high binders need coordinated choices. [Source conditions](research/questions/Q025.md) |
-| [#5 · Separation](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/5) | Can shared uses of one declaration force order two under *every* choice of typing? The numeral family provides a control. |
 | [#6 · Prior proof](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/6) | Which step in Małecki's 1997 argument fails? The editorial warning gives no lemma or counterexample. |
-| [#7 · General conjecture](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/7) | Combine the types of the duplicated occurrences in a critical head redex, or find a source term where every declaration fails. [Critical heads](research/claims/C143.md) · [Earlier fixed test](research/claims/C073.md) |
 | [#8 · Partial lowering](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/8) | Find the theorem pages for the 1992 manuscript or the 1993 publication. The source audit lists verified print holdings. [Source audit](sources/ghr93.md) |
-| [#9 · Presentation comparison](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/9) | Which direction relates Girard's saturated connective syntax and the curried formal syntax? Prove the direction a general result needs. |
 
 See the [contribution guide](CONTRIBUTING.md) before claiming an issue and the [research index](research/INDEX.md) for the record behind it.

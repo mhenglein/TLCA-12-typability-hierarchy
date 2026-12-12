@@ -982,35 +982,35 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C241: Every application can be expressed as a self-call with the same typing judgment](../research/claims/C241.md) (established)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [C242: TLCA #12 is equivalent to two matching F₁ types for a closed normal term](../research/claims/C242.md) (established)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [C243: Two projections separate the source judgments and two contractions expose the target](../research/claims/C243.md) (established)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [C244: A closed normal function with a fresh input type still accepts every F₁ argument](../research/claims/C244.md) (established)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [C245: The first argument after b b can already test the full conjecture](../research/claims/C245.md) (established)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [C246: One last identity argument carries the full problem even with fixed typings for every prefix](../research/claims/C246.md) (established)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [C247: Normal terms keep projection declarations through two arguments and their consumers through three](../research/claims/C247.md) (established)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [C248: Three arguments suffice in the last identity test and four recover the full question](../research/claims/C248.md) (established)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [C249: A normal operator at W → W keeps its type through two arguments per use](../research/claims/C249.md) (established)
   - Owner: unassigned
@@ -1036,6 +1036,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.
 
+- [C255: Uniform insertion of unused quantifiers preserves F₁ derivations](../research/claims/C255.md) (established)
+  - Owner: unassigned
+  - Next: Use the padding lemma to test the common quantifier lists of Q241.
+
+- [C256: Every raw Fω typing has an intrinsic representation on the identical term](../research/claims/C256.md) (established)
+  - Owner: unassigned
+  - Next: Use encodeTyping for unrestricted inputs, including non-normal constructor conversion.
+
+- [C257: Order-one judgments read back into the restricted F₁ rules](../research/claims/C257.md) (established)
+  - Owner: unassigned
+  - Next: Check ambient contexts separately whenever reusing lowerRanked.
+
+- [C258: Fω and F₁ type exactly the same pure terms](../research/claims/C258.md) (established)
+  - Owner: unassigned
+  - Next: Use the same-term theorem in place of a collapse hypothesis. Test fixed-type refinements separately.
+
+- [C259: Saturated and curried F₁ derivations agree on pure terms](../research/claims/C259.md) (established)
+  - Owner: unassigned
+  - Next: Use toSaturated when the statement must retain types up to constructor conversion.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
@@ -1054,27 +1074,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q004: Can finite specialization eliminate one order-two constructor?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Recover a replacement declaration also inhabited by the original supplier in Q004.
+  - Next: Determine whether the specified local finite replacement method works, beyond term typability.
 
-- [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (open)
+- [Q005: Can shared uses force an order-two constructor in every typing?](../research/questions/Q005.md) (resolved)
   - Owner: unassigned
-  - Next: Construct an Fω typing and vary the candidate F₁ declarations.
+  - Next: Exclude separation by raw typability. Require a specified type property for stronger tests.
 
 - [Q006: Which step of the published collapse argument fails?](../research/questions/Q006.md) (open)
   - Owner: unassigned
   - Next: Read the cited argument and obtain direct evidence for the disputed step.
 
-- [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (open)
+- [Q007: Does Fω typability collapse to F₁ on all pure terms?](../research/questions/Q007.md) (resolved)
   - Owner: unassigned
-  - Next: Find one declaration serving every use in some typing of the contractum of a critical root, or rule out every such typing.
+  - Next: Use the same-term theorem in place of a collapse hypothesis. Test fixed-type refinements separately.
 
 - [Q008: Which derivations does the 1993 lowering theorem already cover?](../research/questions/Q008.md) (open)
   - Owner: unassigned
   - Next: Locate the occurrence definition in the printed 1993 article or its 1992 preprint and test it on Q004.
 
-- [Q009: Can the saturated and curried rules be related on the same pure term?](../research/questions/Q009.md) (open)
+- [Q009: Can the saturated and curried rules be related on the same pure term?](../research/questions/Q009.md) (resolved)
   - Owner: unassigned
-  - Next: Encode a saturated connective application and prove that its substitution is a well-kinded conversion.
+  - Next: Use toSaturated when the statement must retain types up to constructor conversion.
 
 - [Q010: When can rigid applications share first-order representatives?](../research/questions/Q010.md) (resolved)
   - Owner: unassigned
@@ -1748,9 +1768,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: In Q203 try to preserve the endpoint type for three rounds while varying the shared input declaration.
 
-- [Q178: Can a critical TLCA term reach full normal form in exactly two β-steps?](../research/questions/Q178.md) (open)
+- [Q178: Can a critical TLCA term reach full normal form in exactly two β-steps?](../research/questions/Q178.md) (resolved)
   - Owner: unassigned
-  - Next: For an Fω-typable critical candidate, find a shared declaration that still works when a later step erases a reducible argument.
+  - Next: No critical separator exists at any step count.
 
 - [Q179: Can a critical term normalize in two steps when both use their arguments?](../research/questions/Q179.md) (resolved)
   - Owner: unassigned
@@ -1922,19 +1942,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q221: Can one closed normal self-application test the full TLCA conjecture?](../research/questions/Q221.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [Q222: Can any application be expressed as a self-call preserving the exact judgment?](../research/questions/Q222.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [Q223: Is TLCA #12 equivalent to finding any arrow and its domain on one normal term at a fixed source type?](../research/questions/Q223.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
-- [Q224: Does every closed normal λx.x b c at V admit two F₁ typings R and R → S?](../research/questions/Q224.md) (open)
+- [Q224: Does every closed normal λx.x b c at V admit two F₁ typings R and R → S?](../research/questions/Q224.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Use Consequences.pair for both empty-context judgments.
 
 - [Q225: Can all pairs fail to share for a minimal three-round self-call with a typed reduct?](../research/questions/Q225.md) (open)
   - Owner: unassigned
@@ -1942,27 +1962,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q226: Can the two fixed source components in #224 be recovered by projection, and can the target be tested as b b c c?](../research/questions/Q226.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [Q227: Does a closed normal Fω term at ∀X.X → T accept every F₁ argument after lowering?](../research/questions/Q227.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [Q228: Does adding just one argument after b b already recover the full TLCA question?](../research/questions/Q228.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [Q229: Can the final identity argument alone carry all of TLCA #12 after every proper prefix already types?](../research/questions/Q229.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [Q230: Must one of the two identity inputs take at least four arguments in any failure of the last application?](../research/questions/Q230.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [Q231: Can normal derivations keep every W → W declaration whose uses take at most three arguments?](../research/questions/Q231.md) (resolved)
   - Owner: unassigned
-  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+  - Next: Q224 is settled by C258 and the forward direction of C242. See Consequences.pair.
 
 - [Q232: At W → W can two arguments always be lowered exactly while three recover full collapse?](../research/questions/Q232.md) (open)
   - Owner: unassigned
@@ -1994,4 +2014,28 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q239: Can closed functions of type A → A distinguish the fresh-atom test in F₁?](../research/questions/Q239.md) (open)
   - Owner: unassigned
-  - Next: In Q239 allow independent calls to y on arbitrary closed functions from a type to itself.
+  - Next: Check alignment and the one-declaration test separately in Q241 and Q242.
+
+- [Q240: Can extra type binders be inserted uniformly throughout an F₁ derivation?](../research/questions/Q240.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the padding lemma to test the common quantifier lists of Q241.
+
+- [Q241: Can finitely many arrow-ended domains be given identical leading quantifier kinds?](../research/questions/Q241.md) (open)
+  - Owner: unassigned
+  - Next: Align leading binders for arrow-ended domains.
+
+- [Q242: Does one first-order selector cover all the aligned functions in the fresh-atom test?](../research/questions/Q242.md) (open)
+  - Owner: unassigned
+  - Next: Check the joint selector on the full test including self-application.
+
+- [Q243: Does the new external collapse theorem prove the precise TLCA #12 target in this repository?](../research/questions/Q243.md) (resolved)
+  - Owner: unassigned
+  - Next: Use the same-term theorem in place of a collapse hypothesis. Test fixed-type refinements separately.
+
+- [Q244: Can our entire raw Fω judgment be mapped into the intrinsic source calculus?](../research/questions/Q244.md) (resolved)
+  - Owner: unassigned
+  - Next: Use encodeTyping for unrestricted inputs, including non-normal constructor conversion.
+
+- [Q245: Does the new external target imply our exact F₁ typing judgment?](../research/questions/Q245.md) (resolved)
+  - Owner: unassigned
+  - Next: Check ambient contexts separately whenever reusing lowerRanked.
