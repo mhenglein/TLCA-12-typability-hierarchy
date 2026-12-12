@@ -122,12 +122,6 @@ private theorem bound (v : Term) (vs : List Term) (mem : v ∈ vs) :
     have := ih tail
     omega
 
-section
-variable (sufficient : ∀ {m V w : Term} {k : Nat}, Develop m V → Develop (.app V V) w →
-    redexes w = 0 → freeWidth m ≤ k → F1.HasType [] (context k) m bottom ∨
-      ∃ r, F1.HasType [] (context k) m (.all .star (.arr (.var 0) r)))
-include sufficient
-
 /-- Each input selects its own unary constructor. The function keeps
 one declaration, independent of the other calls and their number. -/
 theorem call (ready : Ready v) (width : freeWidth v ≤ k)
@@ -135,7 +129,7 @@ theorem call (ready : Ready v) (width : freeWidth v ≤ k)
     ∃ t, F1.HasType [] (scheme :: context k) (.app f (rename Nat.succ v)) t := by
   obtain ⟨V,w,first,last,nf⟩ := ready
   apply serve head
-  rcases sufficient first last nf width with h | ⟨r,h⟩
+  rcases RoundPair.self_input first last nf width with h | ⟨r,h⟩
   · exact .inl (typing_weaken_head h scheme)
   · exact .inr ⟨r,typing_weaken_head h scheme⟩
 
@@ -150,12 +144,12 @@ theorem shared (vs : List Term) (inputs : ∀ v ∈ vs, Ready v ∧ freeWidth v 
     have prior := ih (fun u hm => inputs u (by simp [hm]))
     obtain ⟨ready,width⟩ := inputs v (by simp)
     have ks := F1.Boundary.typing_is_proper (supply (g := []))
-    obtain ⟨t,ht⟩ := call sufficient ready width (f := .var 0) (.var rfl ks)
+    obtain ⟨t,ht⟩ := call ready width (f := .var 0) (.var rfl ks)
     exact .app (.inst prior (.arr (F1.Boundary.typing_is_proper ht) kb)) ht
 
 theorem at_bottom (vs : List Term) (inputs : ∀ v ∈ vs, Ready v ∧ freeWidth v ≤ k+1) :
     F1.HasType [] (context (k+1)) (program vs) bottom := by
-  obtain ⟨hd,hb⟩ := shared sufficient vs inputs
+  obtain ⟨hd,hb⟩ := shared vs inputs
   exact .app (.lam (F1.Boundary.typing_is_proper hd) hb) hd
 
 theorem typable (vs : List Term) (ready : ∀ v ∈ vs, Ready v) : F1.Typable (program vs) := by
@@ -164,8 +158,7 @@ theorem typable (vs : List Term) (ready : ∀ v ∈ vs, Ready v) : F1.Typable (p
     intro v mem
     apply Nat.le_succ_of_le
     exact bound _ _ mem
-  have h := at_bottom sufficient vs (fun v mem => ⟨ready v mem,fit v mem⟩)
+  have h := at_bottom vs (fun v mem => ⟨ready v mem,fit v mem⟩)
   exact ⟨[],_,_,trivial,fun _ hm => (List.mem_replicate.mp hm).2 ▸ kb,h⟩
-end
 
 end FrontierResearch.Lowering.RoundPairSelf

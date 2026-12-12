@@ -155,4 +155,39 @@ theorem notTwoRounds (p : Develop oneCall u) (q : Develop u w) : 0 < redexes w :
   · rw [show normalDevelopment midCall = none by decide] at test
     contradiction
 
+-- Apply each theorem to its actual hypotheses, including the new
+-- final-parameter cases and a two-round example with no short path.
+example : F1.Typable exampleTerm := RoundPair.typable witness.1 witness.2.1 witness.2.2
+example : F1.Typable (.app (.lam mix) R) := RoundPair.typable mixed.1 mixed.2.1 mixed.2.2
+example : F1.Typable ret := RoundPair.typable returned.1 returned.2.1 returned.2.2
+
+private abbrev bot := FreeHeadLowering.bottom
+example : F1.HasType [] [bot] D scheme ∧
+    F1.HasType [] [scheme,bot] (body sample) bot :=
+  RoundPairSelf.shared (k := 0) sample varied
+
+example : F1.HasType [] [] (.lam (program sample)) (.arr bot bot) :=
+  .lam (.all (.var rfl)) (RoundPairSelf.at_bottom (k := 0) sample varied)
+
+example : F1.Typable oneCall := by
+  apply RoundPairSelf.typable
+  intro v mem
+  obtain rfl := List.mem_singleton.mp mem
+  exact identityReady
+
+example : F1.Typable (program []) := RoundPairSelf.typable [] (by simp)
+example (j : Nat) : F1.Typable (program (List.replicate j I)) := by
+  apply RoundPairSelf.typable
+  intro v mem
+  rw [(List.mem_replicate.mp mem).2]
+  exact identityReady
+
+#print axioms RoundPair.typable
+#print axioms RoundPair.self_input
+#print axioms RoundPairSelf.shared
+#print axioms RoundPairSelf.three
+#print axioms RoundPairSelf.typable
+#print axioms noPair
+#print axioms notTwoRounds
+
 end RoundPairReview

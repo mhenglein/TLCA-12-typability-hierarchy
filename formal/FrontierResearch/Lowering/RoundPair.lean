@@ -1,10 +1,11 @@
-import FrontierResearch.Lowering.RoundPairTyping
+import FrontierResearch.Lowering.RoundPairScope
+import FrontierResearch.Lowering.RoundPairSupport
 
 /-! Carry a declaration back through the first development. A redex
 contracted in the second development can ask only for the first arrow
 of a lambda that was already present when that development began. -/
 namespace FrontierResearch.Lowering.RoundPair
-open RoundPairTyping
+open RoundPairTyping RoundPairScope RoundPairSupport
 open Problem5 Problem5.Omega Subject SingleRedex FixedOperator
 open FreeHeadLowering (bottom)
 open UniformArrowOperand (calls)
@@ -12,69 +13,6 @@ open NormalHead (Develop)
 open CriticalDemands SubjectPreservation
 
 private theorem kb : F1.HasKind d bottom .star := .all (.var rfl)
-
-private theorem call_map (m : Term) (r : Nat → Nat) (hit : calls i m = true) :
-    calls (r i) (rename r m) = true := by
-  induction m generalizing r i with
-  | var => contradiction
-  | lam b ih => exact ih (upRen r) (i := i+1) hit
-  | app f u l a =>
-    simp only [calls,Bool.or_eq_true,decide_eq_true_eq] at hit
-    rcases hit with (rfl | h) | h
-    · simp [rename,calls]
-    · simp [rename,calls,l r h]
-    · simp [rename,calls,a r h]
-
-private theorem unshift_good (h : Good (extendTypes bottom e) (rename Nat.succ m)) : Good e m := by
-  exact ⟨by simpa [VariableSpine.redexes_rename] using h.1,
-    fun i used => h.2 (i+1) (call_map _ _ used)⟩
-
-private theorem unshift_head (h : Head (extendTypes bottom e) (rename Nat.succ m)) :
-    Head e m := by cases m <;> exact h
-
-/-- Each inserted image that occurs in a good result is good itself.
-Each inserted operator is allowed at the head of an application. -/
-private theorem scan (c : Term) (h : Good e (subst s c)) :
-    redexes c = 0 ∧ (∀ i, 0 < occurrences i c → Good e (s i)) ∧
-      ∀ i, calls i c = true → Head e (s i) := by
-  induction c generalizing e s with
-  | var j =>
-    refine ⟨rfl,?_,by simp [calls]⟩
-    intro i pos
-    by_cases eq : i = j
-    · subst j; exact h
-    simp [occurrences,eq] at pos
-  | lam b ih =>
-    obtain ⟨nb,safe,ok⟩ := ih (s := lift s) (good_lam h)
-    exact ⟨nb,fun i use => unshift_good (safe (i+1) use),
-      fun i use => unshift_head (ok (i+1) use)⟩
-  | app f u l a =>
-    obtain ⟨hf,hu,head⟩ := good_app h
-    obtain ⟨nf,sf,ofn⟩ := l hf
-    obtain ⟨nu,su,oa⟩ := a hu
-    refine ⟨?_,?_,?_⟩
-    · cases f with
-      | lam => contradiction
-      | var | app => unfold redexes; rw [nf,nu]; rfl
-    · intro i pos
-      change 0 < occurrences i f + occurrences i u at pos
-      by_cases yes : 0 < occurrences i f
-      · exact sf i yes
-      · exact su i (by omega)
-    · intro i use
-      simp only [calls,Bool.or_eq_true,decide_eq_true_eq] at use
-      rcases use with (rfl | call) | call
-      · exact head
-      · exact ofn i call
-      · exact oa i call
-
-theorem good_beta (h : Good e (inst c a)) (used : 0 < occurrences 0 c) :
-    Good (extendTypes bottom e) c ∧ Good e a ∧ (calls 0 c = true → Head e a) := by
-  obtain ⟨nf,safe,op⟩ := scan c (s := one a) h
-  refine ⟨⟨nf,?_⟩,safe 0 used,op 0⟩
-  rintro (_ | i) call
-  · rfl
-  · exact op (i+1) call
 
 private def Typed (d : List Kind) (g : List Ty) (e : Nat → Ty) (m n w : Term) :=
   ∃ p, F1.HasType d g m p ∧ Fits e n w p
@@ -180,18 +118,6 @@ private theorem begin_env (m : Term) :
     exact Nat.lt_of_not_ge (fun far => (Nat.ne_of_gt use) (OneUnusedSplice.no_far_use m i far))
   exact ⟨bottom,.var i,by simp [context,bound],kb,.var i,rfl,rfl,by simp⟩
 
-/- The four independent scope and support obligations are explicit
-parameters until their proofs are integrated. -/
-section
-variable (under_bottom : ∀ {d g e s b}, Env d g e s (.lam b) →
-    Env d (bottom :: g) (extendTypes bottom e) (lift s) b)
-  (under_fresh : ∀ {d g e s b}, Env d g e s (.lam b) →
-    Env (.star :: d) (.var 0 :: g.map (Ty.rename Nat.succ)) (fresh e) (lift s) b)
-  (fresh_good : ∀ {e c}, Good e (.lam c) → calls 0 c = false → Good (fresh e) c)
-  (support : ∀ {B U W} (e : Nat → Ty), 0 < occurrences 0 B →
-    Develop (inst B U) W → Good e W → ∃ V, Develop U V ∧ Good e V)
-include under_bottom under_fresh fresh_good support
-
 private theorem restore (dev : Develop m n) : Route m n := by
   induction dev with
   | var i =>
@@ -250,15 +176,15 @@ private theorem restore (dev : Develop m n) : Route m n := by
 
 /-- Two successive positive developments to full β-normal form suffice
 to type the original raw term, including terms with free variables. -/
-theorem typable_of_scope_and_support (first : Develop m n) (second : Develop n w) (nf : redexes w = 0) :
+theorem typable (first : Develop m n) (second : Develop n w) (nf : redexes w = 0) :
     F1.Typable m := by
   have eq : subst Term.var n = n := (VariableSpine.subst_vars n id).trans (rename_id n)
-  obtain ⟨q,hq,_⟩ := restore under_bottom under_fresh fresh_good support first (begin_env m) (by rwa [eq]) (w := w) ⟨nf,by simp⟩
+  obtain ⟨q,hq,_⟩ := restore first (begin_env m) (by rwa [eq]) (w := w) ⟨nf,by simp⟩
   exact ⟨[],_,q,trivial,fun _ h => (List.mem_replicate.mp h).2 ▸ kb,hq⟩
 
 /-- When V can be applied to itself in the last round, its supplier
 either takes bottom or has a universally quantified arrow. -/
-theorem self_input_of_scope_and_support (first : Develop m V) (last : Develop (.app V V) w)
+theorem self_input (first : Develop m V) (last : Develop (.app V V) w)
     (nf : redexes w = 0) (width : freeWidth m ≤ k) :
     F1.HasType [] (context k) m bottom ∨
       ∃ r, F1.HasType [] (context k) m (.all .star (.arr (.var 0) r)) := by
@@ -267,7 +193,7 @@ theorem self_input_of_scope_and_support (first : Develop m V) (last : Develop (.
   have ih : ∀ {v}, Develop V v → Good (fun _ => bottom) v →
       Typed [] (context (freeWidth m)) (fun _ => bottom) m V v := by
     intro v dev good
-    simpa only [eq] using (restore under_bottom under_fresh fresh_good support first (begin_env m)
+    simpa only [eq] using (restore first (begin_env m)
       (w := v) (by rwa [eq]) good)
   cases last with
   | app l _ =>
@@ -288,6 +214,11 @@ theorem self_input_of_scope_and_support (first : Develop m V) (last : Develop (.
     rw [if_neg uncalled] at type
     obtain ⟨r,rfl,_⟩ := type
     exact .inr ⟨r,FreeOperand.grow typed width⟩
-end
+
+/-- Every pair of non-erasing developments from a critical term
+leaves a redex. No minimality premise is needed beyond failure. -/
+theorem critical (h : CriticalHead.Critical m) (first : Develop m n) (second : Develop n w) :
+    0 < redexes w :=
+  Nat.pos_of_ne_zero (fun nf => h.fails (typable first second nf))
 
 end FrontierResearch.Lowering.RoundPair
