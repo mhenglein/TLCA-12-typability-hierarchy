@@ -1,0 +1,15 @@
+name = "tlca12-bridge"
+version = "0.1.0"
+defaultTargets = ["TLCA12"]
+
+[[require]]
+name = "fomega-typability"
+git = "https://github.com/Galuisss/fomega-typability-lean.git"
+rev = "2225cccf2680b0c17fd527a4fefc0938a7318b00"
+
+[[lean_lib]]
+name = "FrontierResearch"
+srcDir = "../formal"
+
+[[lean_lib]]
+name = "TLCA12"

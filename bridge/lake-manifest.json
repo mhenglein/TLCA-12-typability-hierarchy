@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/Galuisss/fomega-typability-lean.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "2225cccf2680b0c17fd527a4fefc0938a7318b00",
+   "name": "«fomega-typability»",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "2225cccf2680b0c17fd527a4fefc0938a7318b00",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "«tlca12-bridge»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
