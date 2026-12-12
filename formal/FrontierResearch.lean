@@ -211,6 +211,8 @@ import FrontierResearch.Lowering.LiveSelector
 import FrontierResearch.Lowering.LiveBound
 import FrontierResearch.Lowering.LiveThree
 import FrontierResearch.Lowering.LiveGuard
+import FrontierResearch.Lowering.LiveTwin
+import FrontierResearch.Lowering.LiveOnce
 import FrontierResearch.Lowering.SelfSpec
 import FrontierResearch.Lowering.SelfChoice
 import FrontierResearch.Lowering.SelfMixed

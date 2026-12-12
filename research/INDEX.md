@@ -982,27 +982,47 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C241: Every application can be expressed as a self-call with the same typing judgment](../research/claims/C241.md) (established)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [C242: TLCA #12 is equivalent to two matching F₁ types for a closed normal term](../research/claims/C242.md) (established)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [C243: Two projections separate the source judgments and two contractions expose the target](../research/claims/C243.md) (established)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [C244: A closed normal function with a fresh input type still accepts every F₁ argument](../research/claims/C244.md) (established)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [C245: The first argument after b b can already test the full conjecture](../research/claims/C245.md) (established)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [C246: One last identity argument carries the full problem even with fixed typings for every prefix](../research/claims/C246.md) (established)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+
+- [C247: Normal terms keep projection declarations through two arguments and their consumers through three](../research/claims/C247.md) (established)
+  - Owner: unassigned
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+
+- [C248: Three arguments suffice in the last identity test and four recover the full question](../research/claims/C248.md) (established)
+  - Owner: unassigned
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+
+- [C249: A normal operator at W → W keeps its type through two arguments per use](../research/claims/C249.md) (established)
+  - Owner: unassigned
+  - Next: In Q232 test whether existential collapse suffices for the exact operator type outside the canonical family.
+
+- [C250: Two applied uses of one projection suffice to test all of TLCA #12](../research/claims/C250.md) (established)
+  - Owner: unassigned
+  - Next: In Q235 test whether r I can replace the second use under a lambda by changing the type of p.
+
+- [C251: The single-use projection question is equivalent to one non-erasing identity call](../research/claims/C251.md) (established)
+  - Owner: unassigned
+  - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
 
 ## Experiments
 
@@ -1214,7 +1234,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q052: Does a single use of W suffice for exact F₁ retyping at W→W?](../research/questions/Q052.md) (open)
   - Owner: unassigned
-  - Next: Handle non-erasing selected applications in Q056 and the operators with fewer than two result lambdas.
+  - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
 
 - [Q053: Does splicing the selected branch characterize saturated one-use operators?](../research/questions/Q053.md) (resolved)
   - Owner: unassigned
@@ -1230,7 +1250,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q056: Does a non-erasing selected redex keep its exact atomic result?](../research/questions/Q056.md) (open)
   - Owner: unassigned
-  - Next: Test repeated uses beyond C064 when the reduct requires polymorphism and the proof needs a declaration that fails the exact U test.
+  - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
 
 - [Q057: Can exact retyping be proved for every list of trailing atomic variables?](../research/questions/Q057.md) (resolved)
   - Owner: unassigned
@@ -1890,19 +1910,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q221: Can one closed normal self-application test the full TLCA conjecture?](../research/questions/Q221.md) (resolved)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [Q222: Can any application be expressed as a self-call preserving the exact judgment?](../research/questions/Q222.md) (resolved)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [Q223: Is TLCA #12 equivalent to finding any arrow and its domain on one normal term at a fixed source type?](../research/questions/Q223.md) (resolved)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [Q224: Does every closed normal λx.x b c at V admit two F₁ typings R and R → S?](../research/questions/Q224.md) (open)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [Q225: Can all pairs fail to share for a minimal three-round self-call with a typed reduct?](../research/questions/Q225.md) (open)
   - Owner: unassigned
@@ -1910,20 +1930,40 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q226: Can the two fixed source components in #224 be recovered by projection, and can the target be tested as b b c c?](../research/questions/Q226.md) (resolved)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [Q227: Does a closed normal Fω term at ∀X.X → T accept every F₁ argument after lowering?](../research/questions/Q227.md) (resolved)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [Q228: Does adding just one argument after b b already recover the full TLCA question?](../research/questions/Q228.md) (resolved)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
 - [Q229: Can the final identity argument alone carry all of TLCA #12 after every proper prefix already types?](../research/questions/Q229.md) (resolved)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
 
-- [Q230: Must one of the two identity inputs take at least four arguments in any failure of the last application?](../research/questions/Q230.md) (open)
+- [Q230: Must one of the two identity inputs take at least four arguments in any failure of the last application?](../research/questions/Q230.md) (resolved)
   - Owner: unassigned
-  - Next: In Q230 test whether three arguments per identity input suffice for F₁ typing.
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+
+- [Q231: Can normal derivations keep every W → W declaration whose uses take at most three arguments?](../research/questions/Q231.md) (resolved)
+  - Owner: unassigned
+  - Next: Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.
+
+- [Q232: At W → W can two arguments always be lowered exactly while three recover full collapse?](../research/questions/Q232.md) (open)
+  - Owner: unassigned
+  - Next: In Q232 test whether existential collapse suffices for the exact operator type outside the canonical family.
+
+- [Q233: Do two applied occurrences of r suffice for the full non-erasing operator test at W → W?](../research/questions/Q233.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q235 test whether r I can replace the second use under a lambda by changing the type of p.
+
+- [Q234: Is the one-use projection problem exactly the non-erasing selected computation?](../research/questions/Q234.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
+
+- [Q235: Can the two uses be in one scope with the last argument fixed to r I?](../research/questions/Q235.md) (open)
+  - Owner: unassigned
+  - Next: In Q235 test whether r I can replace the second use under a lambda by changing the type of p.

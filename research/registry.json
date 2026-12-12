@@ -2094,7 +2094,7 @@
       "status": "open",
       "path": "research/questions/Q052.md",
       "owner": "",
-      "next_step": "Handle non-erasing selected applications in Q056 and the operators with fewer than two result lambdas.",
+      "next_step": "In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.",
       "depends_on": [
         "C052",
         "C053"
@@ -2102,10 +2102,13 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/FixedOperator.lean",
         "formal/FrontierResearch/Lowering/NormalProducer.lean",
-        "formal/FrontierResearch/Lowering/OneUseSpine.lean"
+        "formal/FrontierResearch/Lowering/OneUseSpine.lean",
+        "research/claims/C251.md"
       ],
       "reviews": [
-        "reviews/2026-12-09-one-use-spine.md"
+        "reviews/2026-12-09-one-use-spine.md",
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
       ]
     },
     {
@@ -2254,7 +2257,7 @@
       "status": "open",
       "path": "research/questions/Q056.md",
       "owner": "",
-      "next_step": "Test repeated uses beyond C064 when the reduct requires polymorphism and the proof needs a declaration that fails the exact U test.",
+      "next_step": "In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.",
       "depends_on": [
         "Q052",
         "C056",
@@ -2262,9 +2265,13 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Lowering/SelectedBranch.lean",
-        "formal/FrontierResearch/Lowering/RelevantSupport.lean"
+        "formal/FrontierResearch/Lowering/RelevantSupport.lean",
+        "research/claims/C251.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
     },
     {
       "id": "C058",
@@ -9383,7 +9390,7 @@
       "status": "established",
       "path": "research/claims/C241.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [],
       "evidence": [
         "formal/FrontierResearch/Lowering/LiveApply.lean",
@@ -9402,7 +9409,7 @@
       "status": "established",
       "path": "research/claims/C242.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C053",
         "C208",
@@ -9579,7 +9586,7 @@
       "status": "resolved",
       "path": "research/questions/Q221.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C242"
       ],
@@ -9598,7 +9605,7 @@
       "status": "resolved",
       "path": "research/questions/Q222.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C241"
       ],
@@ -9617,7 +9624,7 @@
       "status": "resolved",
       "path": "research/questions/Q223.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C242"
       ],
@@ -9636,7 +9643,7 @@
       "status": "open",
       "path": "research/questions/Q224.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C242",
         "C243",
@@ -9650,9 +9657,13 @@
         "research/claims/C243.md",
         "research/claims/C244.md",
         "research/claims/C245.md",
-        "research/claims/C246.md"
+        "research/claims/C246.md",
+        "research/claims/C248.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
     },
     {
       "id": "Q225",
@@ -9678,7 +9689,7 @@
       "status": "established",
       "path": "research/claims/C243.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C053",
         "C070",
@@ -9702,7 +9713,7 @@
       "status": "established",
       "path": "research/claims/C244.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C055"
       ],
@@ -9723,7 +9734,7 @@
       "status": "established",
       "path": "research/claims/C245.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C053",
         "C070",
@@ -9748,7 +9759,7 @@
       "status": "established",
       "path": "research/claims/C246.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C048",
         "C053",
@@ -9772,7 +9783,7 @@
       "status": "resolved",
       "path": "research/questions/Q226.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C243"
       ],
@@ -9791,7 +9802,7 @@
       "status": "resolved",
       "path": "research/questions/Q227.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C244"
       ],
@@ -9810,7 +9821,7 @@
       "status": "resolved",
       "path": "research/questions/Q228.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C245"
       ],
@@ -9829,7 +9840,7 @@
       "status": "resolved",
       "path": "research/questions/Q229.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
         "C246"
       ],
@@ -9845,16 +9856,237 @@
     {
       "id": "Q230",
       "title": "Must one of the two identity inputs take at least four arguments in any failure of the last application?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q230.md",
       "owner": "",
-      "next_step": "In Q230 test whether three arguments per identity input suffice for F₁ typing.",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
       "depends_on": [
-        "C246"
+        "C246",
+        "C248"
       ],
       "evidence": [
         "research/claims/C246.md",
-        "reviews/2026-12-12-components.lean"
+        "research/claims/C248.md",
+        "reviews/2026-12-12-components.lean",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "C247",
+      "title": "Normal terms keep projection declarations through two arguments and their consumers through three",
+      "status": "established",
+      "path": "research/claims/C247.md",
+      "owner": "",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "depends_on": [
+        "C055",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveSelector.lean",
+        "formal/FrontierResearch/Lowering/LiveBound.lean",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "C248",
+      "title": "Three arguments suffice in the last identity test and four recover the full question",
+      "status": "established",
+      "path": "research/claims/C248.md",
+      "owner": "",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "depends_on": [
+        "C246",
+        "C247",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveThree.lean",
+        "formal/FrontierResearch/Lowering/LiveBound.lean",
+        "formal/FrontierResearch/Lowering/LiveLast.lean",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "C249",
+      "title": "A normal operator at W → W keeps its type through two arguments per use",
+      "status": "established",
+      "path": "research/claims/C249.md",
+      "owner": "",
+      "next_step": "In Q232 test whether existential collapse suffices for the exact operator type outside the canonical family.",
+      "depends_on": [
+        "C247",
+        "C051",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveGuard.lean",
+        "formal/FrontierResearch/Lowering/ProjectionGuard.lean",
+        "formal/FrontierResearch/Lowering/FixedOperator.lean",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "C250",
+      "title": "Two applied uses of one projection suffice to test all of TLCA #12",
+      "status": "established",
+      "path": "research/claims/C250.md",
+      "owner": "",
+      "next_step": "In Q235 test whether r I can replace the second use under a lambda by changing the type of p.",
+      "depends_on": [
+        "C249",
+        "C053",
+        "C149",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveTwin.lean",
+        "formal/FrontierResearch/Lowering/SaturatedCalls.lean",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "C251",
+      "title": "The single-use projection question is equivalent to one non-erasing identity call",
+      "status": "established",
+      "path": "research/claims/C251.md",
+      "owner": "",
+      "next_step": "In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.",
+      "depends_on": [
+        "C249",
+        "C054",
+        "C056",
+        "C058",
+        "C062",
+        "C139"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lowering/LiveOnce.lean",
+        "formal/FrontierResearch/Lowering/RelevantIdentity.lean",
+        "formal/FrontierResearch/Lowering/RelevantSupport.lean",
+        "formal/FrontierResearch/Lowering/SelectedBranch.lean",
+        "formal/FrontierResearch/Lowering/OmegaNormalization.lean",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "Q231",
+      "title": "Can normal derivations keep every W → W declaration whose uses take at most three arguments?",
+      "status": "resolved",
+      "path": "research/questions/Q231.md",
+      "owner": "",
+      "next_step": "Use C248 to focus Q224 on v v I I with s taking no arguments and t taking exactly four.",
+      "depends_on": [
+        "C247"
+      ],
+      "evidence": [
+        "research/claims/C247.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "Q232",
+      "title": "At W → W can two arguments always be lowered exactly while three recover full collapse?",
+      "status": "open",
+      "path": "research/questions/Q232.md",
+      "owner": "",
+      "next_step": "In Q232 test whether existential collapse suffices for the exact operator type outside the canonical family.",
+      "depends_on": [
+        "C249",
+        "C250",
+        "C251"
+      ],
+      "evidence": [
+        "research/claims/C249.md",
+        "research/claims/C250.md",
+        "research/claims/C251.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "Q233",
+      "title": "Do two applied occurrences of r suffice for the full non-erasing operator test at W → W?",
+      "status": "resolved",
+      "path": "research/questions/Q233.md",
+      "owner": "",
+      "next_step": "In Q235 test whether r I can replace the second use under a lambda by changing the type of p.",
+      "depends_on": [
+        "C250"
+      ],
+      "evidence": [
+        "research/claims/C250.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "Q234",
+      "title": "Is the one-use projection problem exactly the non-erasing selected computation?",
+      "status": "resolved",
+      "path": "research/questions/Q234.md",
+      "owner": "",
+      "next_step": "In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.",
+      "depends_on": [
+        "C251"
+      ],
+      "evidence": [
+        "research/claims/C251.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-threeuses.md",
+        "reviews/2026-12-12-threeuses.lean"
+      ]
+    },
+    {
+      "id": "Q235",
+      "title": "Can the two uses be in one scope with the last argument fixed to r I?",
+      "status": "open",
+      "path": "research/questions/Q235.md",
+      "owner": "",
+      "next_step": "In Q235 test whether r I can replace the second use under a lambda by changing the type of p.",
+      "depends_on": [
+        "C051",
+        "C250"
+      ],
+      "evidence": [
+        "research/claims/C051.md",
+        "research/claims/C250.md"
       ],
       "reviews": []
     }

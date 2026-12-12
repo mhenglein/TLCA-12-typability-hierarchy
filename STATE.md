@@ -1,6 +1,8 @@
 # Current research state
 
-**TLCA #12 remains open.** It is enough to settle one last application to the identity I. In `v v I I`, take a closed normal v = λr s t.m using r, s and t once each, with [two specified types](research/claims/C246.md). We already have an F₁ typing of `v v I` and one of I. That prefix typing expects a last argument at ⊥, a type no closed term can have. Can we always find a typing that does? [Why this is the full question](research/claims/C246.md) · [Lean proof](formal/FrontierResearch/Lowering/LiveLast.lean) · [Next case](research/questions/Q230.md)
+**TLCA #12 remains open.** We can now isolate the first call that might fail in the [last identity test](research/claims/C246.md). Write I = λx.x and v = λr s t.m. If every use of s and t takes at most **three arguments**, Lean proves that v v I I has an F₁ typing. With s taking none and t taking exactly **four**, the universal question already covers all of TLCA #12. [Why the fourth argument matters](research/claims/C248.md)
+
+**Two uses of a projection suffice.** Let K = λa b.a, which returns its first input. In q = λr.r p I (λx.r x), r occurs twice. Supplying K gives q K, which reduces to p K. Lean also proves the reverse typing step, so the two calls have exactly the same F₁ judgments. [Two uses](research/claims/C250.md) · [What one use would require](research/claims/C251.md) · [Independent checks](reviews/2026-12-12-threeuses.md)
 
 **What works so far.** A closed normal function with Fω type ∀X.X → T still [accepts every F₁ argument](research/claims/C244.md), even itself. Its result type may change. [Two projections](research/claims/C243.md) expose the applications where the result matters. [The order of the arguments matters too](research/claims/C245.md). [Independent checks](reviews/2026-12-12-components.md)
 
@@ -139,7 +141,8 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 
 | Issue | Independent next question |
 |---|---|
-| [#230 · Last identity](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/230) | Does a failure require a call taking four arguments? [Exact test](research/questions/Q230.md) |
+| [#235 · Two uses in the same scope](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/235) | Can both uses of r sit under the same binders in λr.r p I (r I)? [Proposed test](research/questions/Q235.md) |
+| [#232 · Exact operator type](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/232) | Would collapse imply exact retyping at W → W for every non-erasing operator whose longest call takes three arguments? [Missing converse](research/questions/Q232.md) |
 | [#224 · Full TLCA question](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/224) | Find an arrow and its domain on every closed normal L of the required type. [Exact target](research/questions/Q224.md) |
 | [#225 · Failure of sharing](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/225) | Can every pair fail when a a is already typable? [Test](research/questions/Q225.md) |
 | [#212 · Unfinished self-call](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/212) | Equivalent to #186 even for closed operands requiring exactly three rounds. [Proof](research/claims/C238.md) |
@@ -159,7 +162,7 @@ A finite list of stored values G A₁,…,G Aₙ can supply G B for every closed
 | [#89 · Shared application types](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/89) | One constructor works for every caller in the two-test case. The general joint use remains open. [Uniform case](research/claims/C101.md) · [Finite case](research/claims/C103.md) |
 | [#93 · Two quantified operands](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/93) | The independent unary and binary two-probe classes are settled. Other quantified templates remain open. [Binary theorem](research/claims/C121.md) |
 | [#34 · Shared function declarations](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/34) | Derive one declaration that supports the original function body and every caller, including an argument used at several high instances. [Checked function class](research/claims/C039.md) · [All-width counterexample](research/claims/C040.md) |
-| [#52 · A single use](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/52) | Does exact retyping hold when every binder is used, including the forms with fewer than two result lambdas? [Head and arity](research/claims/C054.md) · [Saturated case](research/claims/C056.md) |
+| [#52 · A single use](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/52) | Can one occurrence taking exactly three arguments keep the operator type W → W? This is equivalent to #56. [Proof](research/claims/C251.md) |
 | [#56 · A non-erasing redex](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/56) | Can every non-erasing normal head s keep type A when applied to I? This one operand tests every non-erasing computation in the fixed context. [Equivalence](research/claims/C062.md) · [Repeated-use example](research/claims/C059.md) |
 | [#48 · Terms using every binder](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/48) | The operator uses every binder. Applying it to K produces one redex and leaves one unused binder in K. Can the complete test use every binder? [Exact reduction](research/claims/C051.md) · [Earlier counterexample](research/claims/C049.md) |
 | [#24 · Ordinary constructors](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/24) | Extend the mixed ordinary g X and finite-scheme rules to every ordinary substitution. [Exact obstruction](research/claims/C029.md) [Checked case](research/claims/C025.md) |

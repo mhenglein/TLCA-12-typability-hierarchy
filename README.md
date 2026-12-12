@@ -1,6 +1,8 @@
 # TLCA 12 · The Fω typability hierarchy
 
-**TLCA #12 remains open.** It is enough to settle one last application to the identity I. In `v v I I`, take a closed normal v = λr s t.m using r, s and t once each, with [two specified types](research/claims/C246.md). We already have an F₁ typing of `v v I` and one of I. That prefix typing expects a last argument at ⊥, a type no closed term can have. Can we always find a typing that does? [Why this is the full question](research/claims/C246.md) · [Lean proof](formal/FrontierResearch/Lowering/LiveLast.lean) · [Next case](research/questions/Q230.md)
+**TLCA #12 remains open.** We can now isolate the first call that might fail in the [last identity test](research/claims/C246.md). Write I = λx.x and v = λr s t.m. If every use of s and t takes at most **three arguments**, Lean proves that v v I I has an F₁ typing. With s taking none and t taking exactly **four**, the universal question already covers all of TLCA #12. [Why the fourth argument matters](research/claims/C248.md)
+
+**Two uses of a projection suffice.** Let K = λa b.a, which returns its first input. In q = λr.r p I (λx.r x), r occurs twice. Supplying K gives q K, which reduces to p K. Lean also proves the reverse typing step, so the two calls have exactly the same F₁ judgments. [Two uses](research/claims/C250.md) · [What one use would require](research/claims/C251.md) · [Independent checks](reviews/2026-12-12-threeuses.md)
 
 **What works so far.** A closed normal function with Fω type ∀X.X → T still [accepts every F₁ argument](research/claims/C244.md), even itself. Its result type may change. [Two projections](research/claims/C243.md) expose the applications where the result matters. [The order of the arguments matters too](research/claims/C245.md). [Independent checks](reviews/2026-12-12-components.md)
 
