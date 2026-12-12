@@ -62,10 +62,10 @@ private theorem finish_app (kx : F1.HasKind d x .star)
     obtain ⟨q,hu,val⟩ := r arg gr
     exact ⟨_,LiveUse.apply_neutral hf hu fit.1 val.1 can,rfl,by simp⟩
   | beta fn arg used =>
-    obtain ⟨gl,gr,admit⟩ := LiveRoles.beta ok used
+    obtain ⟨gl,gr,allowed⟩ := LiveRoles.beta ok used
     obtain ⟨p,hf,fit⟩ := l (.lam fn) gl
     obtain ⟨q,hu,val⟩ := r arg gr
-    obtain ⟨res,app,check⟩ := LiveUse.apply_scheme kx hf hu (fit.2 _ _ rfl rfl) val.1 admit
+    obtain ⟨res,app,check⟩ := LiveUse.apply_scheme kx hf hu (fit.2 _ _ rfl rfl) val.1 allowed
     exact ⟨res,app,check,by simp⟩
 
 private def Route (m n : Term) : Prop :=
