@@ -12,7 +12,9 @@ The program discards the computation b[u/x]. The type checker still has to check
 
 **One type can serve a whole round of new calls.** Start with a normal body and a normal operand. If substitution creates calls that finish in one non-erasing parallel round, we can compute the shared declaration from the operand alone. For a lambda, substitute I for its parameter and check whether this creates a redex. [The identity test](research/claims/C205.md)
 
-**Reaching full normal form in two non-erasing parallel rounds gives an F₁ typing.** The first round can copy an unfinished function. Before any of these copies is applied in the final round, each must develop to the same normal function. That lets us type the original function once for all its uses. The proof allows open terms and needs no Fω assumption. A family of self-application calls even admits a third round. [Two-round theorem](research/claims/C208.md) · [Self-application](research/claims/C209.md) · [Next question](research/questions/Q186.md)
+**Reaching full normal form in two non-erasing parallel rounds gives an F₁ typing.** The first round can copy an unfinished function. Before any of these copies is applied in the final round, each must develop to the same normal function. That lets us type the original function once for all its uses. The proof allows open terms and needs no Fω assumption. [Two-round theorem](research/claims/C208.md)
+
+**One declaration can serve every eligible input of a normal operator.** Choose it before seeing any list of inputs. Each input must be normal and its substituted call must finish in one non-erasing parallel round. With a free variable receiving the results this covers a family of three-round programs. [General operator](research/claims/C210.md) · [Self-application](research/claims/C209.md) · [Unfinished inputs](research/questions/Q188.md) · [General three-round question](research/questions/Q186.md)
 
 The test term is N = (λf.f (z (f D))) G. Here I = λx.x, D = λx.(λ_.x) (x I), and G = λx.(λ_.x) (x x). Both D and G return x. The erased calls inside them still have to typecheck. [Definition and two rounds of reduction](research/claims/C175.md)
 

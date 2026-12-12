@@ -15500,6 +15500,121 @@
       "name": "FrontierResearch.Lowering.RoundPairSelf.typable",
       "module": "FrontierResearch.Lowering.RoundPairSelf",
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.Active",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.Returns",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.Ready",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.Once",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.Limits",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.unary",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.fixed",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.flexible",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.mixed",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.Serves",
+      "module": "FrontierResearch.Lowering.BatchSpec",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.supply_fixed",
+      "module": "FrontierResearch.Lowering.BatchBody",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.supply_flexible",
+      "module": "FrontierResearch.Lowering.BatchBody",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.supply_mixed",
+      "module": "FrontierResearch.Lowering.BatchBody",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.limits",
+      "module": "FrontierResearch.Lowering.BatchShape",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.serve_fixed",
+      "module": "FrontierResearch.Lowering.BatchInput",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.serve_flexible",
+      "module": "FrontierResearch.Lowering.BatchInput",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.serve_mixed",
+      "module": "FrontierResearch.Lowering.BatchInput",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.uniform",
+      "module": "FrontierResearch.Lowering.Batch",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.program",
+      "module": "FrontierResearch.Lowering.Batch",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.shared",
+      "module": "FrontierResearch.Lowering.Batch",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.at_bottom",
+      "module": "FrontierResearch.Lowering.Batch",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.typable",
+      "module": "FrontierResearch.Lowering.Batch",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.Batch.three",
+      "module": "FrontierResearch.Lowering.Batch",
+      "allowed_axioms": ["propext", "Quot.sound"]
     }
   ]
 }

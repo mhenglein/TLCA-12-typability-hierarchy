@@ -17,6 +17,7 @@ The package uses the raw terms and unrestricted Fω rules from TLCA #5. Term var
 | Why guard the erased arguments? | `CriticalPositiveLimits.erase_first`, `erase_second` and `unrestricted` | [Three raw failures](FrontierResearch/Lowering/CriticalPositiveLimits.lean) · [Examples and controls](../reviews/2026-12-12-positive-steps.lean) |
 | Can the first round copy a reducible argument? | `RoundPair.typable` and `critical` | [Induction](FrontierResearch/Lowering/RoundPair.lean) · [Declaration invariant](FrontierResearch/Lowering/RoundPairTyping.lean) · [Binder shifts](FrontierResearch/Lowering/RoundPairScope.lean) · [Support](FrontierResearch/Lowering/RoundPairSupport.lean) |
 | Can a list of self-application calls use one type? | `RoundPair.self_input`, `RoundPairSelf.shared`, `at_bottom`, `three` and `typable` | [Shared unary constructor scheme](FrontierResearch/Lowering/RoundPairSelf.lean) · [Two and three rounds](../reviews/2026-12-12-round-pair.lean) |
+| Can one declaration serve every eligible normal input? | `Batch.uniform`, `shared`, `at_bottom`, `typable` and `three` | [Types](FrontierResearch/Lowering/BatchSpec.lean) · [Shapes](FrontierResearch/Lowering/BatchShape.lean) · [Operator](FrontierResearch/Lowering/BatchBody.lean) · [Inputs](FrontierResearch/Lowering/BatchInput.lean) · [Assembly](FrontierResearch/Lowering/Batch.lean) · [Tests](../reviews/2026-12-12-batch.lean) |
 
 ## Binary functions at one application
 

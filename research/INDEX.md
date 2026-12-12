@@ -826,7 +826,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C202: After a single contraction to normal form, only the operand needs a typing](../research/claims/C202.md) (established)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [C203: A failure has a critical root application with no trailing arguments](../research/claims/C203.md) (established)
   - Owner: unassigned
@@ -838,11 +838,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C205: One computed declaration serves a whole round of calls created by substitution](../research/claims/C205.md) (established)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [C206: Two non-erasing β-steps to full normal form give the original term an F₁ typing](../research/claims/C206.md) (established)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [C207: Unrestricted erasure defeats both unconditional typing tests](../research/claims/C207.md) (established)
   - Owner: unassigned
@@ -850,11 +850,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C208: Two non-erasing parallel developments to normal form give an F₁ typing](../research/claims/C208.md) (established)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [C209: One first-order declaration serves any finite list of self-application calls](../research/claims/C209.md) (established)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
+
+- [C210: One type for a normal operator works before any list of inputs is chosen](../research/claims/C210.md) (established)
+  - Owner: unassigned
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 ## Experiments
 
@@ -1566,7 +1570,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q177: Does a normal one-step reduct reduce F₁ typability to the operand alone at any depth?](../research/questions/Q177.md) (resolved)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [Q178: Can a critical TLCA term reach full normal form in exactly two β-steps?](../research/questions/Q178.md) (open)
   - Owner: unassigned
@@ -1578,11 +1582,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q180: Does one declaration suffice for a whole round of calls created by a normal operand?](../research/questions/Q180.md) (resolved)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [Q181: Does every raw term with a positive two-step path to normal form have an F₁ typing?](../research/questions/Q181.md) (resolved)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [Q182: Can the parallel round erase an argument that still contains a redex?](../research/questions/Q182.md) (resolved)
   - Owner: unassigned
@@ -1590,16 +1594,24 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q183: Can one test with the identity compute the shared declaration before any calls?](../research/questions/Q183.md) (resolved)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [Q184: Do two non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q184.md) (resolved)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [Q185: Can a single F₁ declaration serve a third round of self-application calls?](../research/questions/Q185.md) (resolved)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
 
 - [Q186: Do three non-erasing parallel developments to normal form guarantee an F₁ typing?](../research/questions/Q186.md) (open)
   - Owner: unassigned
-  - Next: In Q186 replace the shared self-application function by a general operator while keeping three non-erasing developments.
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
+
+- [Q187: Can one normal operator serve all its one-round inputs at a shared F₁ declaration?](../research/questions/Q187.md) (resolved)
+  - Owner: unassigned
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.
+
+- [Q188: Can the shared normal operator also take inputs that need a round of their own?](../research/questions/Q188.md) (open)
+  - Owner: unassigned
+  - Next: In Q188 allow the inputs of a shared normal operator to develop once before their last calls.

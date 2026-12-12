@@ -165,6 +165,11 @@ import FrontierResearch.Lowering.RoundPairScope
 import FrontierResearch.Lowering.RoundPairSupport
 import FrontierResearch.Lowering.RoundPair
 import FrontierResearch.Lowering.RoundPairSelf
+import FrontierResearch.Lowering.BatchSpec
+import FrontierResearch.Lowering.BatchBody
+import FrontierResearch.Lowering.BatchShape
+import FrontierResearch.Lowering.BatchInput
+import FrontierResearch.Lowering.Batch
 import FrontierResearch.Lowering.CriticalSpine
 import FrontierResearch.Lowering.CriticalTwoSteps
 import FrontierResearch.Lowering.ProbeSingleLocal
