@@ -14892,6 +14892,86 @@
       "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
     },
     {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.shift",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.passive",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.Outside",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.normal",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.bottom_restore",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.AtDepth",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.AtDepth.hit",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.locate",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.BackAt",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.restore",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.Required",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.critical",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.last",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.Restricted",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.collapse_iff",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "FrontierResearch.Lowering.ProbeSingleLocal.one_iff",
+      "module": "FrontierResearch.Lowering.ProbeSingleLocal",
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
       "name": "FrontierResearch.Lowering.ProbeSingleLoss.Small",
       "module": "FrontierResearch.Lowering.ProbeSingleLoss",
       "allowed_axioms": ["propext"]

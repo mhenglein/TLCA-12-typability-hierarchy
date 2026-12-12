@@ -81,9 +81,9 @@ theorem one_iff : (∀ b, One (.lam b)) ↔
     ∀ b x v n, Hit x v (.lam b) n → redexes x = 0 → redexes v = 0 →
       (∀ {a u z}, Hit a u (.lam b) z → Hard a u) →
       ProbeSingle.allowed b = false → Fits [.star,.star] [] [] (.lam b) →
-      (∀ u, Step (.lam b) u → Small u) → Small n → Small (.lam b) := by
+      (∀ u, Step (.lam b) u → Small u) → Small (.lam b) := by
   constructor
-  · exact fun all b _ _ _ _ _ _ _ _ old _ _ => all b _ old
+  · exact fun all b _ _ _ _ _ _ _ _ old _ => all b _ old
   · intro restore b r typed
     apply Classical.byContradiction
     intro bad
@@ -94,6 +94,6 @@ theorem one_iff : (∀ b, One (.lam b)) ↔
       rw [h.rejected] at ok
       contradiction
     exact restore _ _ _ _ e l r (fun hit => h.hard hit)
-      h.rejected h.wide h.afterStep (h.afterStep n e.step)
+      h.rejected h.wide h.afterStep
 
 end FrontierResearch.Lowering.ProbeSingleLoss

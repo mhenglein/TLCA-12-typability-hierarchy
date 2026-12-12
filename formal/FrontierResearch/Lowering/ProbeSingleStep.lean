@@ -166,10 +166,10 @@ theorem innermost (m : Term) : redexes m = 0 ∨
 at a single innermost contraction under the indicated hypotheses. -/
 theorem collapse_iff : (∀ m, Omega.Typable m → F1.Typable m) ↔
     ∀ b v m n, Hit b v m n → redexes b = 0 → redexes v = 0 →
-      Hard b v → (∀ {a u z}, Hit a u m z → Hard a u) →
-      Omega.Typable m → (∀ z, Below z m → F1.Typable z) → F1.Typable n → F1.Typable m := by
+      (∀ {a u z}, Hit a u m z → Hard a u) →
+      Omega.Typable m → (∀ z, Below z m → F1.Typable z) → F1.Typable m := by
   constructor
-  · exact fun all _ _ m _ _ _ _ _ _ src _ _ => all m src
+  · exact fun all _ _ m _ _ _ _ _ src _ => all m src
   · intro solve m src
     apply Classical.byContradiction
     intro bad
@@ -177,7 +177,6 @@ theorem collapse_iff : (∀ m, Omega.Typable m → F1.Typable m) ↔
     apply h.fails
     rcases innermost (Splice.apps (.app (.lam b) u) vs) with norm | ⟨x,v,n,e,l,r⟩
     · exact normal_typable norm
-    exact solve _ _ _ _ e l r (critical h e) (fun hit => critical h hit)
-      h.source h.smaller (h.smaller _ (.step e.step))
+    exact solve _ _ _ _ e l r (fun hit => critical h hit) h.source h.smaller
 
 end FrontierResearch.Lowering.ProbeSingleStep
