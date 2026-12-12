@@ -2373,7 +2373,7 @@ endobj
 endobj
 58 0 obj
 <<
-/Length 6350
+/Length 6495
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -2443,11 +2443,13 @@ BT 1 0 0 1 49 239.2898 Tm /F5+0 11.2 Tf 13.44 TL (projection.) Tj T* ET
 0 .411765 .376471 rg
 BT 1 0 0 1 49 211.0898 Tm /F2+0 12.2 Tf 14.64 TL (What this companion checks) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 191.0898 Tm /F5+0 11.2 Tf 13.44 TL (We work through two programs, then show where the conclusion fails if one requires) Tj T* ET
+BT 1 0 0 1 49 191.0898 Tm /F5+0 11.2 Tf 13.44 TL (The two examples that follow grew out of our own attempt to solve Problem 12.) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 174.8898 Tm /F5+0 11.2 Tf 13.44 TL (equal input and output types. The source links below each page connect Peng\002s proofs) Tj T* ET
+BT 1 0 0 1 49 174.8898 Tm /F5+0 11.2 Tf 13.44 TL (Xuyang Peng got there first. We use these examples to explain his result, then show) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 158.6898 Tm /F5+0 11.2 Tf 13.44 TL (and our examples to the project\002s Lean definitions.) Tj T* ET
+BT 1 0 0 1 49 158.6898 Tm /F5+0 11.2 Tf 13.44 TL (what changes when the input and output types must agree. The links below each page) Tj T* ET
+.090196 .160784 .262745 rg
+BT 1 0 0 1 49 142.4898 Tm /F5+0 11.2 Tf 13.44 TL (lead to the corresponding Lean proofs.) Tj T* ET
 .74902 .811765 .827451 RG
 .65 w
 n 49 97.88976 m 546.2756 97.88976 l S
@@ -2860,9 +2862,9 @@ xref
 0000156759 00000 n 
 0000157539 00000 n 
 0000157621 00000 n 
-0000164023 00000 n 
-0000170333 00000 n 
-0000176906 00000 n 
+0000164168 00000 n 
+0000170478 00000 n 
+0000177051 00000 n 
 trailer
 <<
 /ID 
@@ -2874,5 +2876,5 @@ trailer
 /Size 62
 >>
 startxref
-183698
+183843
 %%EOF

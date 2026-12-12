@@ -173,9 +173,10 @@ def compose():
            "His target needs just one free ground type and binary operator variables, "
            "instantiated by variables or either projection.")
     p.heading("What this companion checks")
-    p.para("We work through two programs, then show where the conclusion fails if "
-           "one requires equal input and output types. The source links below each page "
-           "connect Peng’s proofs and our examples to the project’s Lean definitions.")
+    p.para("The two examples that follow grew out of our own attempt to solve "
+           "Problem 12. Xuyang Peng got there first. We use these examples to explain "
+           "his result, then show what changes when the input and output types must "
+           "agree. The links below each page lead to the corresponding Lean proofs.")
     p.finish([("Sources", [("Urzyczyn · TLCA 12", TLCA), ("Peng · Theorem 1.1", PAPER + "#page=1"),
                            ("Peng · §6.2", PAPER + "#page=11")]),
               ("Lean", [("projections", bridge("Paper", "projections")), ("lower", bridge("", "lower")),

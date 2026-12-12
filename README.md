@@ -12,7 +12,7 @@ There is a sharp limit. For [one short closed term](research/claims/C260.md), F�
 
 ## What is proved here?
 
-[Xuyang Peng, *Collapse and Separation in the System Fω Typability Hierarchy*](https://hexagonmath.org/pdf/2612.01358v1) supplies both mathematical results and the [upstream Lean proofs](https://github.com/Galuisss/fomega-typability-lean/tree/2225cccf2680b0c17fd527a4fefc0938a7318b00). This project checks how those proofs apply to the [original local definitions](research/problem.md).
+[Xuyang Peng, *Collapse and Separation in the System Fω Typability Hierarchy*](https://hexagonmath.org/pdf/2612.01358v1) supplies both mathematical results and the [upstream Lean proofs](https://github.com/Galuisss/fomega-typability-lean/tree/2225cccf2680b0c17fd527a4fefc0938a7318b00). The companion’s two examples grew out of [our own attempt to solve Problem 12](HISTORY.md). We now check Peng’s proofs against the [original local definitions](research/problem.md).
 
 | Result | Lean |
 | --- | --- |
