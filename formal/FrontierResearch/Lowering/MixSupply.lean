@@ -76,6 +76,36 @@ private theorem double (nf : redexes b = 0) (act : Active (.lam b))
     | zero => exact act rfl
     | succ => contradiction
 
+theorem fixed_client (nf : redexes b = 0) (act : Active (.lam b))
+    (used : 0 < occurrences 0 b)
+    (h : F1.HasType [] (context (freeWidth (.lam b))) (.lam b) p)
+    (one : ∀ {v n m}, Ready b v → Provides n m v → Serves n p m)
+    (many : ∀ {v u n m}, Pair b v u → (Neutral b → Neutral u) → Provides n m v → Iterates n p m)
+    (xs : List (Nat × Term)) (n : Nat) (sz : freeWidth (.lam b) ≤ n+1)
+    (ok : ∀ a ∈ xs, 0 < a.1 ∧ Ends b a.1 a.2 ∧ freeWidth a.2 ≤ n+1) :
+    F1.HasType [] (p :: context (n+1)) (NestPath.body xs) bottom := by
+  have src := FreeOperand.grow h sz
+  have kp := F1.Boundary.typing_is_proper src
+  have fn : F1.HasType [] (p :: context (n+1)) (.var 0) p := .var rfl kp
+  induction xs with
+  | nil => exact .var rfl kb
+  | cons a xs ih =>
+    obtain ⟨k,m⟩ := a
+    obtain ⟨pos,pass,width⟩ := ok (k,m) (by simp)
+    have prev := ih (fun a h => ok a (by simp [h]))
+    have arg : ∃ s, F1.HasType [] (p :: context (n+1))
+        (NestSpec.chain (.var 0) k (rename Nat.succ m)) s := by
+      match k with
+      | 0 => exact (Nat.lt_irrefl _ pos).elim
+      | 1 =>
+        obtain ⟨v,hv,off⟩ := single nf act used pass width
+        exact one hv off fn
+      | j+2 =>
+        obtain ⟨v,u,pair,off,ne⟩ := double nf act used pass width
+        exact many pair ne off fn (j+1)
+    obtain ⟨_,typed⟩ := arg
+    exact .app (.inst prev (.arr (F1.Boundary.typing_is_proper typed) kb)) typed
+
 theorem uniform (nf : redexes b = 0) (act : Active (.lam b))
     (used : 0 < occurrences 0 b) (joint : Joint b) : Uniform b (Ends b) := by
   obtain ⟨p,h,one,many⟩ := joint
@@ -83,26 +113,7 @@ theorem uniform (nf : redexes b = 0) (act : Active (.lam b))
   intro xs n sz ok
   have src := FreeOperand.grow h sz
   have kp := F1.Boundary.typing_is_proper src
-  have fn : F1.HasType [] (p :: context (n+1)) (.var 0) p := .var rfl kp
-  have client : F1.HasType [] (p :: context (n+1)) (NestPath.body xs) bottom := by
-    induction xs with
-    | nil => exact .var rfl kb
-    | cons a xs ih =>
-      obtain ⟨k,m⟩ := a
-      obtain ⟨pos,pass,width⟩ := ok (k,m) (by simp)
-      have prev := ih (fun a h => ok a (by simp [h]))
-      have arg : ∃ s, F1.HasType [] (p :: context (n+1))
-          (NestSpec.chain (.var 0) k (rename Nat.succ m)) s := by
-        match k with
-        | 0 => exact (Nat.lt_irrefl _ pos).elim
-        | 1 =>
-          obtain ⟨v,hv,off⟩ := single nf act used pass width
-          exact one hv off fn
-        | j+2 =>
-          obtain ⟨v,u,pair,off,ne⟩ := double nf act used pass width
-          exact many pair ne off fn (j+1)
-      obtain ⟨_,typed⟩ := arg
-      exact .app (.inst prev (.arr (F1.Boundary.typing_is_proper typed) kb)) typed
+  have client := fixed_client nf act used h one many xs n sz ok
   exact ⟨src,client,.app (.lam kp client) src,fun ne => NestPath.three used ne
     (fun a ha => ⟨(ok a ha).1,(ok a ha).2.1⟩)⟩
 

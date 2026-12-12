@@ -250,4 +250,28 @@ theorem generalized_fixed (ret : Returns v) (act : Active v) (nf : redexes b = 0
   rw [ctx,ctx]
   exact h
 
+/-- With separate returning and active witnesses, each argument of
+x has type bottom or is the result of another direct call. A client
+can choose how to index this chain. -/
+theorem chains (chain : Ty → Prop) (kp : F1.HasKind d p .star)
+    (ret : Returns v) (act : Active u) (nf : redexes b = 0)
+    (width : freeWidth b ≤ n+1) (one : Limits v 0 b) (args : Limits u 0 b)
+    (step : ∀ {g i a}, F1.HasType d g (.var i) p →
+      (F1.HasType d g a bottom ∨ ∃ t, F1.HasType d g a t ∧ chain t) →
+      ∃ t, F1.HasType d g (.app (.var i) a) t ∧ chain t) :
+    ∃ t, F1.HasType d (p :: context n) b t ∧ (Once 0 b → chain t) ∧ Out 0 b t := by
+  have rule : Rule d p chain u := by
+    rintro g i a fn ⟨q,val,prev,out⟩ cond
+    apply step fn
+    by_cases called : Once i a
+    · exact .inr ⟨_,val,prev called⟩
+    · obtain ⟨ne,other,_⟩ := cond act
+      rw [out.1 ⟨ne,other,called⟩] at val
+      exact .inl val
+  have env : Env d (p :: context n) 0 p b := by
+    rintro (_|i) lt
+    · exact .var rfl kp
+    · exact .var (by simp [context,show i < n by omega]) kb
+  exact body rule ret b nf one args env
+
 end FrontierResearch.Lowering.BatchBody

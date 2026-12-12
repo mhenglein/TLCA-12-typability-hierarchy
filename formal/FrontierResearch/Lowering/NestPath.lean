@@ -61,7 +61,7 @@ private theorem prepare (used : 0 < occurrences 0 b) (step : Develop v V) (k : N
     exact step
   | succ k ih => exact .beta (.refl b) ih used
 
-private theorem rounds (used : 0 < occurrences 0 b) (xs : List (Nat × Term))
+theorem rounds (used : 0 < occurrences 0 b) (xs : List (Nat × Term))
     (ok : ∀ x ∈ xs, Ends b x.1 x.2) :
     ∃ n w, Develop (inst (body xs) (.lam b)) n ∧ Develop n w ∧
       redexes w = 0 ∧ ∀ c, w ≠ .lam c := by

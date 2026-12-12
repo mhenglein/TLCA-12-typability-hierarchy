@@ -37,7 +37,7 @@ private theorem active_images (nf : redexes b = 0) (used : 0 < occurrences 0 b)
     | zero => exact act rfl
     | succ => contradiction
 
-private theorem passive (used : 0 < occurrences 0 b) (test : ¬ Active (.lam b))
+theorem passive (used : 0 < occurrences 0 b) (test : ¬ Active (.lam b))
     (ready : Ready b m) (width : freeWidth m ≤ n) :
     Iterates n (declaration (.lam b)) m := by
   obtain ⟨V,w,step,last,nw⟩ := ready

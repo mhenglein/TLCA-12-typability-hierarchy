@@ -63,7 +63,7 @@ theorem normal_family (nf : redexes v = 0) (width : freeWidth v ≤ n)
     rw [declaration,if_pos test] at hv
     exact ⟨_,hv⟩
 
-private theorem family_input
+theorem family_input
     (hv : F1.HasType [] g v (.all .star (.arr (.var 0) r))) :
     ∃ f, F1.HasKind [] f unary ∧ F1.HasType [] g v (input f) := by
   have kr : F1.HasKind [.star] r .star := by
