@@ -184,6 +184,14 @@ import FrontierResearch.Lowering.NestFamily
 import FrontierResearch.Lowering.NestReturn
 import FrontierResearch.Lowering.NestPath
 import FrontierResearch.Lowering.Nest
+import FrontierResearch.Lowering.Sweep
+import FrontierResearch.Lowering.SweepSafe
+import FrontierResearch.Lowering.SweepStrong
+import FrontierResearch.Lowering.ThreeUniform
+import FrontierResearch.Lowering.ThreeCore
+import FrontierResearch.Lowering.ThreeDelay
+import FrontierResearch.Lowering.ThreeSpine
+import FrontierResearch.Lowering.ThreeRoot
 import FrontierResearch.Lowering.SelfSpec
 import FrontierResearch.Lowering.SelfChoice
 import FrontierResearch.Lowering.SelfMixed
