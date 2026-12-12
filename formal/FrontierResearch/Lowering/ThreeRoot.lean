@@ -24,7 +24,7 @@ theorem argument (used : 0 < occurrences 0 b) (low : F1.Typable (inst b a)) :
   obtain ⟨xs,r⟩ := requests_of_reduct (b := b) (u := a) (vs := []) h
   obtain ⟨len,each,_⟩ := r.result trivial
   cases xs with
-  | nil => simp at len; omega
+  | nil => exact (Nat.ne_of_gt used len.symm).elim
   | cons p _ => exact ⟨[],_,p,trivial,wf _,each p (by simp)⟩
 
 /-- A normal argument to Δ already meets the self-call test. -/
