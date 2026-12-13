@@ -3,6 +3,9 @@ import TLCA12.OffsetCut
 import TLCA12.Rejoin
 import TLCA12.Cyclic
 import TLCA12.ReturnExamples
+import TLCA12.FoldExact
+import TLCA12.FoldExample
+import TLCA12.FoldProject
 import TLCA12.DualExamples
 
 /-! Simultaneous substitution paths, shared declarations and cut. -/

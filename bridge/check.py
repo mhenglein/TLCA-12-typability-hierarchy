@@ -131,6 +131,21 @@ OFFSETS += ["TLCA12.Offset.Return." + n for n in (
     "path_iff", "concat", "scan_iff", "check_iff", "loop_iff", "strict",
     "mismatch", "check_loops",
 )]
+OFFSETS += ["TLCA12.Offset.Fold." + n for n in (
+    "split", "let_iff", "Fields.length", "Fields.fits", "Fields.read",
+    "Fields.of_get", "shift", "lets_iff", "lookup", "restrict", "bind_iff",
+    "pair_fits", "unit_typed", "pair_typed", "pack_fits", "pack_typed",
+    "left_typed", "right_typed", "project_typed", "project_cut", "project_ren",
+    "project_steps", "get", "fields", "unpack", "Layout.local_iff",
+    "Layout.forward", "alone", "oneProjection", "expose", "Layout.reflect",
+    "Layout.backward", "idle_iff", "Layout.exact_order", "Tour.val", "Tour.before",
+    "Tour.pin_exists", "Tour.pin_spec", "Tour.atVisit", "Tour.segment", "Tour.lap",
+    "Tour.feedback", "Layout.threshold", "Tour.threshold", "Tour.obstruct",
+    "alternating", "no_simple", "strict", "Layout.project_lap", "Layout.feedback_iff",
+)]
+FOLD_FILES = ("FoldLet", "FoldList", "FoldBind", "FoldTuple", "FoldLayout",
+              "FoldProgram", "FoldExpose", "FoldReflect", "FoldExact",
+              "FoldWalk", "FoldLap", "FoldHierarchy", "FoldExample", "FoldProject")
 RETURN_FILES = ("ReturnJoin", "ReturnPath", "ReturnPower", "ReturnSlots",
                 "ReturnCircuit", "ReturnHierarchy", "ReturnCoverage", "ReturnTest",
                 "ReturnFinite", "ReturnExamples")
@@ -276,7 +291,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -299,7 +314,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
