@@ -41,7 +41,12 @@ def package(sources):
 
 
 def check_link(url):
-    if url.startswith(EXTERNAL) or url == "https://doi.org/10.4230/LIPIcs.ICALP.2016.127":
+    if url.startswith(EXTERNAL) or url in {
+        "https://doi.org/10.4230/LIPIcs.ICALP.2016.127",
+        "https://doi.org/10.1017/S144678870900010X",
+        "https://arxiv.org/abs/2502.11630",
+        "https://doi.org/10.46298/fi.16091",
+    }:
         return
     if not url.startswith(LOCAL):
         raise ValueError(f"Unexpected reference {url}")

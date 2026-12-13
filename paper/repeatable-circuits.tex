@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{Two traversals suffice for repeatable feedback\\ in polymorphic typing}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose a program passes its result around a circuit of type
+comparisons. A port may apply one sequence of substitutions to
+the supplier type and another to the receiving type. We give a finite
+test for when the words permit arbitrarily many traversals of a
+specified circuit. Two consecutive traversals suffice, even though
+the initial word may depend on the number of traversals.
+Every successful circuit forces a strict hierarchy of constructor
+orders for normal programs, with the comparisons retained in the
+target. The test includes earlier commutation and scheduling
+conditions and applies in cases where both fail. We leave open
+whether all order obstructions admit such a circuit.
+\end{abstract}
+
+\section{A loop that cannot be removed}
+
+Consider a definition whose input comes from its own output. In an
+ordinary typing, a single declaration \(A\) serves both purposes.
+Suppose instead that its input may have type \(B\), provided
+\[
+                         A\cdot x=B\cdot xy .
+\]
+The dot means successive type substitutions. Take \(x,y\) distinct
+and dependent, so they need not commute. A definition returning
+its input under one fresh binder can pass this test with \(B=X\)
+and \(A=I\to X\), where \(I=\forall Z.Z\to Z\). Let \(x\) act as
+the identity and \(y\) send \(X\) to \(I\to X\).
+Ordinary sharing would require an endomorphism typing of
+\(\lambda z\,w.z\), impossible at any order by the right spine
+argument of our
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/b7d07f6dca5bf496d8a4143fe4851f07f7a047c7/output/pdf/small-endomorphisms.pdf}{\emph{paper on small endomorphisms}},
+using Peng's measure~\cite{lean}.
+
+Yet this weaker condition still detects every positive order.
+At the word level one step sends \(xw\) to \(xyw\), so a second
+step is always available. We show that even for many ports and
+partially commuting substitutions, the ability to complete two
+consecutive traversals implies the full hierarchy.
+
+Peng solved Urzyczyn's TLCA Problem 12~\cite{tlca,peng}.
+Every pure term typable in \(F_\omega\) remains typable in \(F_1\).
+Peng also showed that requiring an endomorphism type can force any
+positive order. We build on his witnesses and the compatible
+arrow theorem from
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/b7d07f6dca5bf496d8a4143fe4851f07f7a047c7/output/pdf/substitution-paths.pdf}{\emph{Which substitution paths preserve typability?}}
+The new step is to extract such an arrow from the uses of a selected
+circuit. The terms remain unchanged when comparing orders.
+
+\section{Networks and the hierarchy theorem}
+
+Use Curry assignment with constructor \(\beta\)-conversion.
+The ground kind has order zero. The order of a function kind
+\(\kappa\to\lambda\) is
+\(\max(1+\operatorname{ord}(\kappa),\operatorname{ord}(\lambda))\).
+In \(F_i\) the constructors, quantified kinds and instantiations
+used in a typing have order at most \(i\). Here \(F_0\) is
+System F.
+
+An alphabet has decidable equality and a reflexive symmetric
+dependence relation \(D\). A trace is a word modulo swaps of
+adjacent independent letters, written \(s\sim t\). An action
+chooses a finite kind context and assigns a simultaneous
+kind-preserving substitution of the context into itself to each
+letter. Images of parameters of order at most \(i\) must fit \(i\).
+Independent letters commute up to conversion on every proper type.
+Thus equivalent words act alike up to conversion. We read
+\(A\cdot uv=(A\cdot u)\cdot v\).
+
+\begin{definition}\label{def:graph}
+A diagram has vertices and ports. Each vertex \(v\) has a finite
+ordered list of slots, each occupied by a port. A port \(e\) has
+a supplier \(u\), giving word \(a_e\) and taking word \(b_e\).
+An occurrence at \(v\) gives a directed edge \(u\to v\).
+Repeated ports and several ports from one supplier are allowed.
+
+A labelling \(p\) assigns a term to each defined vertex. Other
+vertices are external. For the test \(V_i(p)\), choose one action,
+proper types \(A_v,B_e\), and typings of each definition at
+\(A_v\) under its list of \(B_e\)'s, all at order \(i\).
+Every port, even an unused one, must admit
+\begin{equation}\label{eq:use}
+              z:A_u\cdot a_e\ \vdash_i\ z:B_e\cdot b_e .
+\end{equation}
+The test \(L_i(p)\) replaces \cref{eq:use} by literal equality
+\(A_u\cdot a_e=B_e\cdot b_e\). Ordinary sharing \(O_i(p)\) uses \(B_e=A_u\) and the
+identity action. We have \(O_i\Rightarrow L_i\Rightarrow V_i\).
+\end{definition}
+
+\begin{definition}\label{def:lap}
+A circuit selects one slot at each vertex on a directed simple
+cycle, possibly a loop, and marks a root. List the ports in order
+of traversal, beginning with the input of the root. This list is
+the selected lap. Extra relays allowed by the formal definition
+do not enter it. A port \(e\)
+acts on traces by the partial map
+\[
+                         a_e w\longmapsto b_e w.
+\]
+For the selected list \(C\), write \(s\leadsto_C t\) when these
+steps take \(s\) to \(t\). We say that \(C\) passes the two-traversal
+test if \(s\leadsto_C m\leadsto_C t\) for some traces \(s,m,t\).
+\end{definition}
+
+\begin{theorem}\label{thm:hierarchy}
+Suppose a diagram contains a circuit passing the two-traversal test.
+Let \(R_i\) be any family of predicates on labellings with
+\(O_i\Rightarrow R_i\Rightarrow V_i\) for all \(i\).
+For each \(j\ge0\) there exists one total labelling \(p_j\)
+by \(\beta\)-normal terms such that
+\[
+                    R_i(p_j)\quad\Longleftrightarrow\quad j<i
+                    \qquad(i\ge0).
+\]
+The same construction works for all such families, in particular
+for both \(L\) and \(V\).
+\end{theorem}
+
+The theorem tests a circuit inside a larger network. The other slots
+remain present in the typing problem. In contrast to the question
+of replacing every comparison by ordinary sharing, the lower bound
+keeps the original tests available at the smaller order.
+
+\section{A finite test for any proposed circuit}
+
+Project a word onto a dependent pair by keeping only those letters,
+allowing a repeated letter in the pair. Call two traces compatible
+when their projections are comparable by prefix on each such pair.
+The direction may vary with the pair. A trace prefix of \(v\)
+is a word \(u\) with \(v\sim uw\) for some \(w\).
+
+\begin{lemma}\label{lem:join}
+Compatible traces \(u,v\) have a least common extension
+\(ux\sim vy\). Every equality \(us\sim vt\) factors as
+\(s\sim xq,\ t\sim yq\) for one \(q\). Incompatible traces have
+no common extension.
+\end{lemma}
+\begin{proof}
+Use the trace factorization of~\cite[Lemma~3.1]{messner}.
+Write \(u\sim ph,\ v\sim pk\) with every letter of \(h\)
+independent of every letter of \(k\). To see the factorization,
+move the first letter of \(u\) to the front of \(v\) if it occurs
+there. An intervening dependent letter before its first occurrence
+would violate comparability. Cancel and continue. If it is absent,
+it is independent of all of \(v\). Remove it, recurse, then move
+it past the common part to the start of the first remainder.
+The empty case is immediate. Thus \(phk\sim pkh\) is a common
+extension projecting to the longer word on each pair.
+
+Trace prefix is detected by these projections. Indeed if the first
+projections are always prefixes of the second, this extension
+adds nothing to \(v\), by the diagonal projections. Equal
+projections therefore imply equal traces, and left cancellation
+follows from cancellation on every pair. Every common extension
+projects to an extension of the longer projections. Hence it
+extends \(phk\), giving the claimed factorization by cancellation.
+Incompatibility rules out an extension already on one pair.
+\end{proof}
+
+\begin{lemma}\label{lem:compress}
+For any finite port list the composite is empty or takes exactly
+the form \(uw\mapsto vw\) for fixed traces \(u,v\) and arbitrary
+suffix \(w\).
+\end{lemma}
+\begin{proof}
+The empty list acts by the identity. Compose \(uw\mapsto vw\)
+with \(az\mapsto bz\). If \(v,a\) are incompatible the result
+is empty. Otherwise take their least extension \(vx\sim ay\).
+The middle equation \(vw\sim az\) holds precisely when
+\(w\sim xq,\ z\sim yq\) for some \(q\). The composite is
+\(uxq\mapsto byq\).
+\end{proof}
+
+\begin{proposition}\label{prop:power}
+For any finite list \(C\) the following are equivalent.
+\begin{enumerate}
+\item Two consecutive traversals are possible.
+\item There is a traversal \(s\leadsto_C t\) with \(s,t\) compatible.
+\item For every \(n\) there is a sequence of \(n\) consecutive
+traversals.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+An empty relation has none of the properties. In the other case
+write the map as in \cref{lem:compress}. Two traversals require a
+common extension of \(v,u\). Conversely, compatibility of \(u,v\)
+gives a traversal with compatible endpoints, namely \(u\leadsto_C v\).
+Any compatible endpoints extend \(u,v\), so imply their compatibility.
+Write \(u\sim ph,\ v\sim pk\) as in \cref{lem:join}. From \(ph^n\)
+we may replace one \(h\) by \(k\) at a time, commuting the new
+\(k\) past all remaining \(h\)'s. This gives \(n\) traversals ending
+at \(pk^n\). Finally take \(n=2\).
+\end{proof}
+
+The initial trace can depend on \(n\). For instance, \(xw\mapsto w\)
+admits every finite length of run but no infinite one from a fixed
+finite word. The replacement \(xw\mapsto yw\) for distinct dependent
+letters has a nonempty domain and cannot run twice.
+
+\begin{proposition}\label{prop:test}
+For each dependent pair read \(C\) twice in succession, starting
+with pending word \(p=\epsilon\). At each port let \(\alpha,\beta\)
+be the projected giving and taking words. Reject if \(p,\alpha\)
+are incomparable. Otherwise update
+\[
+                 p\ \gets\ \beta\,\operatorname{drop}_{|\alpha|}(p).
+\]
+Dropping past the end gives the empty word. Two traversals are
+possible exactly when every such scan succeeds.
+\end{proposition}
+\begin{proof}
+More generally start with the projections of a trace \(z\) and
+read a list once. Success means that the list has a traversal
+starting at some extension of \(z\). For necessity keep each pending
+word a prefix of the projection of the current trace. An actual
+step from \(aw\) to \(bw\) forces comparability and carries the
+invariant forward.
+
+For sufficiency induct on the list. For a first step \(a,b\), take
+the least extension \(ax\sim zy\). On each pair the projection of
+\(x\) is what remains after dropping \(|\alpha|\) letters from
+the projection of \(z\). Thus all new pending words are precisely
+the projections of \(bx\). By induction the remaining list accepts
+some \(bxq\). The first step takes \(zyq\sim axq\) there.
+For an empty list start at \(z\). Apply this result to the doubled
+list. Pairs using one absent letter reduce to diagonals, and pairs
+using two absent letters see only empty words. With decidable
+dependence, testing the letters in the list suffices.
+\end{proof}
+
+\section{From a traversal to a typing}
+
+We recall the precise form of the compatible arrow theorem we
+need. Peng's closed normal witnesses~\cite{peng,lean} are
+\[
+  M_j=\lambda z\,f\,u.\,u\,(z\,a_j)\,
+                (z\,(\lambda x.f(fx)))\,(b_j(f)),
+\]
+where \(a_0=\lambda x\,y.x\), \(a_{j+1}=\lambda f\,x.f(fx)\),
+\(b_0(f)=f\) and \(b_{j+1}(f)=b_j(f\,a_j)\).
+For compatible traces \(s,t\) the earlier theorem gives
+\begin{equation}\label{eq:pattern}
+ \bigl[\exists S,P\quad
+    \vdash_i M_j:(P\cdot_S s)\to(P\cdot_S t)\bigr]
+                 \quad\Longleftrightarrow\quad j<i .
+\end{equation}
+Here \(S\) is an action at order \(i\), and \(P\) is a proper
+type fitting \(i\) in its context.
+The upper bound is Peng's endomorphism typing with the identity
+action. For the lower bound, the compatible arrow theorem absorbs
+the common prefix into \(P\). The two residual substitutions commute.
+Consequently one may iterate the arrow \(n\) times with a uniform
+bound on quantifier rules per derivation branch and at most linear
+growth in the raw depth of the charged types. Peng's witnesses
+violate these bounds at every \(i\le j\). The proof and cost model
+are given in the earlier paper cited in the introduction.
+We use \cref{eq:pattern} as an established result.
+
+\begin{proof}[Proof of \cref{thm:hierarchy}]
+Write \(M_j=\lambda z.N_j\). Put \(N_j\) at the root, with \(z\)
+read from the selected slot. Each other vertex of the circuit
+returns its selected input. Outside the circuit use the identity.
+All terms are normal. The port occurrence matters because distinct
+ports from one supplier can have different words.
+
+If \(j<i\), choose Peng's endomorphism declaration \(P\) for
+\(M_j:P\to P\). Use \(P\) around the circuit and \(P\to P\)
+elsewhere. Weakening the body and variable typings gives ordinary
+sharing, hence \(R_i\).
+
+Conversely an \(R_i\) solution supplies the variable judgments
+\eqref{eq:use} and the local typings in one action.
+The selected slot is the only possible free variable of each
+circuit term. Thus we can remove all unused assumptions and
+rename the selected variable to \(z\).
+If the input is \(e:u\to v\), and its definition is \(N\), this gives
+\(z:B_e\vdash_i N:A_v\).
+For any step \(s\sim a_e w\mapsto b_e w\sim t\), act on
+\cref{eq:use} by \(w\) and on the definition by \(t\).
+By conversion and substitution we obtain
+\begin{equation}\label{eq:transmit}
+                 z:A_u\cdot s\ \vdash_i N:A_v\cdot t .
+\end{equation}
+In particular this uses the full variable judgment, even if it
+involves polymorphic instantiation.
+
+Take a traversal with compatible endpoints \(s,t\) from
+\cref{prop:power}. Let \(P\) be the declaration of the supplier
+of the root's chosen slot. Beginning with the root, compose
+\cref{eq:transmit} around the circuit. Each relay is a variable
+derivation. Substituting the preceding term for that variable
+changes the result type while leaving the term \(N_j\) unchanged.
+At the end we have \(z:P\cdot s\vdash_i N_j:P\cdot t\).
+Abstracting \(z\) gives \cref{eq:pattern}, hence \(j<i\).
+\end{proof}
+
+\section{Comparison and limits}
+
+The test includes two previous ways for a circuit to force the
+hierarchy. First suppose every giving word commutes as a trace
+with every taking word. One traversal starts at the product of the
+giving words in execution order and ends at the product of the
+taking words in reverse order. At each step commute the next
+giving word past the taking words already introduced. The two
+products commute, hence are compatible.
+
+Second, a schedule assigns a word \(z_v\) to every vertex
+so that at each occurrence \(e:u\to v\) there are \(w,q\) with
+\[
+                    z_v\sim b_e w,\qquad a_e w\sim z_u q .
+\]
+For every suffix \(d\), the step takes \(z_u qd\) to \(z_v d\).
+Let \(z_*\) be the word of the root's supplier. To construct a
+traversal ending at \(z_*\), process the ports in reverse order.
+Each required output extends the client's word, so the formula
+gives a sufficient input extending the supplier's word.
+The traversal thus starts at an extension of \(z_*\) and ends at
+\(z_*\). Its endpoints are compatible.
+Both arguments apply to any selected cycle. See
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2d71038914d37ff7b856f82646428cce766392b6/output/pdf/substitution-networks.pdf}{\emph{When do separate type checks compose?}}
+for the commutation condition and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2d71038914d37ff7b856f82646428cce766392b6/output/pdf/two-sided-substitutions.pdf}{\emph{When do substitutions on both sides preserve sharing?}}
+for the exact scope of schedules.
+
+In the introductory loop \(x\) and \(xy\) do not commute.
+The schedule equations would force \(|z|\ge |z|+1\).
+Yet the endpoints \(x,xy\) are compatible. Thus the hierarchy
+test applies strictly beyond the union of the two conditions.
+For one loop, compatibility of the two words is exactly the
+two-traversal condition. With \(x,y\) distinct and dependent the
+loop \(xw\mapsto yw\) fails it. Whether an unrelated typing argument
+can still force a hierarchy there remains open.
+
+The algebra of \cref{lem:compress} is classical.
+Fountain and Kambites~\cite{fk} study principal ideals and inverse
+hulls of graph monoids, using the opposite left--right convention.
+Prefix replacement is the partial map obtained by removing one
+prefix and adding another. Results on reachability in trace-pushdown
+systems~\cite{kk,kuske} concern entire transition systems under
+specific structural assumptions. Here we consider one prescribed
+finite list and its powers. The typing conclusion depends on
+transmitting the same term through its slots. We claim no general
+decision procedure for descent with the tests retained.
+
+\section{Formal verification}
+
+The Lean definitions of
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnPath.lean\#L10}{replacement} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnPath.lean\#L13}{traversal}
+use words modulo adjacent swaps. See the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnJoin.lean\#L33}{least extension}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnPath.lean\#L20}{composition},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnPower.lean\#L48}{unbounded traversal} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnPower.lean\#L54}{compatible endpoints} theorems.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnTest.lean\#L12}{projected scan} and its
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnTest.lean\#L89}{characterization} lead to the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnFinite.lean\#L50}{Boolean procedure}.
+Its \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnFinite.lean\#L54}{correctness theorem} assumes decidable
+letter equality and decidable dependence. It tests the supplied list. A caller must separately
+establish that the list is a \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnCircuit.lean\#L30}{lap}.
+
+The formal circuit may also have extra active relays whose chosen
+inputs lead back to the root. Natural levels strictly decrease on
+following suppliers outside the root. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnSlots.lean\#L27}{program} uses the actual selected slots.
+Its \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnSlots.lean\#L52}{ordinary typing} and the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnCircuit.lean\#L39}{transmission} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnCircuit.lean\#L64}{arrow} lemmas reduce the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnHierarchy.lean\#L16}{hierarchy theorem} to the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/SchemeWords.lean\#L107}{compatible arrow theorem}.
+See also the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnCoverage.lean\#L55}{commutation} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnCoverage.lean\#L90}{schedule} cases, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnExamples.lean\#L28}{single-loop criterion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnExamples.lean\#L49}{strict extension} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2e05c57cb18ade031847167ca5d66f16f4074ffa/bridge/TLCA12/ReturnExamples.lean\#L71}{executable examples}.
+The existence proof uses classical choice.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
