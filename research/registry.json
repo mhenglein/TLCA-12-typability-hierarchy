@@ -10583,6 +10583,151 @@
       "reviews": [
         "reviews/2026-12-12-companion.md"
       ]
+    },
+    {
+      "id": "A004",
+      "title": "Type sharing in finite systems of judgments",
+      "status": "completed",
+      "path": "research/approaches/A004.md",
+      "owner": "",
+      "next_step": "See C262 and C263. Test several producers for one declaration.",
+      "depends_on": [
+        "C258",
+        "C260"
+      ],
+      "evidence": [
+        "research/claims/C262.md",
+        "research/claims/C263.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-networks.md"
+      ]
+    },
+    {
+      "id": "C262",
+      "title": "Exact least orders for finite systems of shared declarations",
+      "status": "established",
+      "path": "research/claims/C262.md",
+      "owner": "",
+      "next_step": "Test systems with several definitions sharing one output.",
+      "depends_on": [
+        "C258",
+        "C260"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Network.lean",
+        "bridge/TLCA12/NetworkSpectrum.lean",
+        "bridge/TLCA12/NetworkChecks.lean",
+        "output/pdf/when-types-feed-back.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-networks.md"
+      ]
+    },
+    {
+      "id": "C263",
+      "title": "A uniform order bound exactly when prescribed arrow shapes meet every cycle",
+      "status": "established",
+      "path": "research/claims/C263.md",
+      "owner": "",
+      "next_step": "Test whether literal simple types and distinct free names can survive.",
+      "depends_on": [
+        "C262"
+      ],
+      "evidence": [
+        "bridge/TLCA12/InterfaceProfile.lean",
+        "bridge/TLCA12/InterfaceCriterion.lean",
+        "bridge/TLCA12/InterfaceChecks.lean",
+        "output/pdf/arrow-shapes.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-networks.md"
+      ]
+    },
+    {
+      "id": "C264",
+      "title": "A tower of explicit proof size for each drop in constructor order",
+      "status": "established",
+      "path": "research/claims/C264.md",
+      "owner": "",
+      "next_step": "Compare syntax and proof sharing and seek matching upper bounds.",
+      "depends_on": [
+        "C258"
+      ],
+      "evidence": [
+        "bridge/TLCA12/CostProof.lean",
+        "bridge/TLCA12/CostGap.lean",
+        "bridge/TLCA12/CostWritten.lean",
+        "bridge/TLCA12/Cost.lean",
+        "bridge/TLCA12/Tower.lean",
+        "output/pdf/the-cost-of-lowering-order.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cost.md"
+      ]
+    },
+    {
+      "id": "C265",
+      "title": "Normal judgment height for every source order above one",
+      "status": "established",
+      "path": "research/claims/C265.md",
+      "owner": "",
+      "next_step": "Find order-one upper bounds for the higher witnesses and test intermediate targets.",
+      "depends_on": [
+        "C264"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Tower.lean",
+        "output/pdf/the-cost-of-lowering-order.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cost.md"
+      ]
+    },
+    {
+      "id": "C266",
+      "title": "Literal free ground names and uniformly padded simple interfaces",
+      "status": "established",
+      "path": "research/claims/C266.md",
+      "owner": "",
+      "next_step": "Decide whether all literal simple interfaces can be kept unpadded.",
+      "depends_on": [
+        "C263"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ColorCriterion.lean",
+        "bridge/TLCA12/ColorTests.lean",
+        "bridge/TLCA12/ColorSequent.lean",
+        "notes/2026-12-13-colors.md",
+        "paper/keeping-type-names.tex",
+        "output/pdf/keeping-type-names.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-names-and-sharing.md"
+      ]
+    },
+    {
+      "id": "C267",
+      "title": "Linear source proofs and tower lower bounds with shared entries",
+      "status": "established",
+      "path": "research/claims/C267.md",
+      "owner": "",
+      "next_step": "Find upper bounds for minimum target tables.",
+      "depends_on": [
+        "C264"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Shared.lean",
+        "bridge/TLCA12/SharedBuild.lean",
+        "bridge/TLCA12/SharedTable.lean",
+        "bridge/TLCA12/SharedCount.lean",
+        "notes/2026-12-13-shared.md",
+        "paper/sharing-proofs.tex",
+        "output/pdf/sharing-proofs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-names-and-sharing.md"
+      ]
     }
   ]
 }

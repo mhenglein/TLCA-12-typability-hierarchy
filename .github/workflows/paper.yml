@@ -1,4 +1,4 @@
-name: Companion paper
+name: LaTeX papers
 
 on:
   workflow_dispatch:
@@ -32,13 +32,28 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Rebuild the four pages and check theorem links
+      - name: Install Tectonic 0.17.0
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          url="https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-gnu.tar.gz"
+          curl --proto '=https' -fsSL --retry 3 "$url" -o tectonic.tar.gz
+          echo "1a715688baf591e650c8aeb160ae934e181685eecbb38b317de30b269ac5d606  tectonic.tar.gz" | sha256sum -c -
+          tar -xzf tectonic.tar.gz tectonic
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Rebuild each LaTeX paper and check its PDF and proof links
         run: |
           python3 -m pip install -r paper/requirements.txt
           python3 paper/build.py --check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: tlca12-companion
-          path: output/pdf/why-higher-order-types-can-disappear.pdf
+          name: tlca12-papers
+          path: |
+            paper/*.tex
+            paper/tlca12.sty
+            paper/build.py
+            paper/README.md
+            paper/requirements.txt
+            output/pdf/*.pdf
           if-no-files-found: error
           retention-days: 30

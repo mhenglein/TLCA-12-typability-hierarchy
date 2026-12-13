@@ -18,6 +18,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Historical finite-table search. Q004 is a separate method question. See C258 for the completed solution.
 
+- [A004: Type sharing in finite systems of judgments](../research/approaches/A004.md) (completed)
+  - Owner: unassigned
+  - Next: See C262 and C263. Test several producers for one declaration.
+
 ## Claims
 
 - [C001: Every pair of Church numerals applied to K has an F₁ typing](../research/claims/C001.md) (established)
@@ -1063,6 +1067,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C261: Compatible requests follow by retyping the original application first](../research/claims/C261.md) (established)
   - Owner: unassigned
   - Next: Distinguish one suitable marked typing from every prescribed typing.
+
+- [C262: Exact least orders for finite systems of shared declarations](../research/claims/C262.md) (established)
+  - Owner: unassigned
+  - Next: Test systems with several definitions sharing one output.
+
+- [C263: A uniform order bound exactly when prescribed arrow shapes meet every cycle](../research/claims/C263.md) (established)
+  - Owner: unassigned
+  - Next: Test whether literal simple types and distinct free names can survive.
+
+- [C264: A tower of explicit proof size for each drop in constructor order](../research/claims/C264.md) (established)
+  - Owner: unassigned
+  - Next: Compare syntax and proof sharing and seek matching upper bounds.
+
+- [C265: Normal judgment height for every source order above one](../research/claims/C265.md) (established)
+  - Owner: unassigned
+  - Next: Find order-one upper bounds for the higher witnesses and test intermediate targets.
+
+- [C266: Literal free ground names and uniformly padded simple interfaces](../research/claims/C266.md) (established)
+  - Owner: unassigned
+  - Next: Decide whether all literal simple interfaces can be kept unpadded.
+
+- [C267: Linear source proofs and tower lower bounds with shared entries](../research/claims/C267.md) (established)
+  - Owner: unassigned
+  - Next: Find upper bounds for minimum target tables.
 
 ## Experiments
 

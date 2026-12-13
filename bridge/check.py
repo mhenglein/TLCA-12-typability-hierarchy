@@ -29,6 +29,47 @@ EXTRA += ["FrontierResearch.Lowering.FiniteMixedClients.whole_program",
           "TLCA12.Paper.repaired", "TLCA12.Paper.finalIdentity"]
 EXTRA += ["TLCA12.Requests." + name for name in ("compatible", "twoBare", "probe", "control")]
 
+NETWORKS = ["TLCA12.Network." + name for name in (
+    "schedule", "exactOrder", "lower", "circuit", "Circuit.exactEnd",
+    "hierarchy", "finiteOrder", "classification", "normalCriterion", "asArrows",
+    "independent", "edge", "spectrum", "unrestrictedSpectrum",
+    "Checks.diamondBound", "Checks.twoCycle", "Checks.loop", "Checks.empty", "Checks.oneEdge",
+)]
+
+INTERFACES = ["TLCA12.Interface." + name for name in (
+    "collect", "backward", "directed", "forward", "observeNetwork", "shape",
+    "truncate", "preserve", "obstruction", "arrow", "endomorphism", "witnessNeedsQuantifier",
+    "Matches.observe", "Shows.read", "Shows.matches", "sameEnd", "noShape",
+    "keep", "descend", "route", "extend", "recover", "strict", "criterion",
+    "Checks.markedCycle", "Checks.missed", "Checks.nested",
+)]
+
+COST = ["TLCA12.Cost." + name for name in (
+    "adequate", "Proof.sub", "Proof.split", "Proof.application", "Proof.view",
+    "View.fresh", "link", "thread", "extract", "unrolled", "expand", "lower",
+    "uniform", "upper", "firstOrder", "rawGap", "polynomial", "separation",
+    "Written.charged", "writable", "writtenLower", "writtenIteration", "writtenUpper",
+    "hierarchy", "adjacent",
+)]
+
+HEIGHT = ["TLCA12.Tower." + name for name in (
+    "extract", "lower", "size", "form", "high", "heightGap",
+)]
+
+COLORS = ["TLCA12.Color." + name for name in (
+    "lookup", "real", "namedOk", "Simple.seen", "Simple.rigid", "readCoat",
+    "decode_atom", "decode_coat", "decode_tree", "realize", "bare", "padded",
+    "exactAtoms", "choose", "common", "preserve", "strict", "criterion", "literal",
+    "reflect", "noCoercion", "relay", "implementations",
+    "Checks.separate", "Checks.repeated", "Checks.missed",
+)]
+
+SHARED = ["TLCA12.Shared." + name for name in (
+    "Table.bounds", "ProofAt.charged", "Table.append", "Table.fields", "collect",
+    "allocate", "build", "adequate", "Rule.subject", "Table.split", "ProofAt.twice",
+    "Table.ap", "Table.lam", "linear", "rawLower", "gap", "hierarchy",
+)]
+
 
 def run(*args, **opts):
     return subprocess.run(args, cwd=ROOT, check=True, **opts)
@@ -101,7 +142,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--theorem", action="store_true", help="Export just collapse and its dependencies")
-    mode.add_argument("--consequences", action="store_true", help="Include earlier reductions and page 3")
+    mode.add_argument("--networks", action="store_true", help="Replay the network classification and controls")
+    mode.add_argument("--interfaces", action="store_true", help="Replay the prescribed shape theorem and controls")
+    mode.add_argument("--cost", action="store_true", help="Replay the proof-size hierarchy")
+    mode.add_argument("--height", action="store_true", help="Replay the normalized height comparison")
+    mode.add_argument("--colors", action="store_true", help="Replay literal atoms and labelled arrow trees")
+    mode.add_argument("--shared", action="store_true", help="Replay proof size with shared entries")
+    mode.add_argument("--consequences", action="store_true", help="Replay all results, examples and reductions")
     cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
     if args.receipt and args.receipt.exists():
@@ -112,10 +159,28 @@ def main():
         raise SystemExit("Use the Lean version pinned in bridge/lean-toolchain")
     module, roots = ("TLCA12", ["TLCA12.collapse"]) if args.theorem else (
         "TLCA12.Paper", CORE + BOUNDARY)
+    if args.networks:
+        module, roots = "TLCA12.NetworkChecks", NETWORKS
+    if args.interfaces:
+        module, roots = "TLCA12.InterfaceChecks", INTERFACES
+    if args.cost:
+        module, roots = "TLCA12.Cost", COST
+    if args.height:
+        module, roots = "TLCA12.Tower", HEIGHT
+    if args.colors:
+        module, roots = "TLCA12.ColorTests", COLORS
+    if args.shared:
+        module, roots = "TLCA12.Shared", SHARED
     run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
-        module, roots = "TLCA12.Replay", roots + EXTRA
+        run("lake", "build", "--wfail", "TLCA12.NetworkChecks")
+        run("lake", "build", "--wfail", "TLCA12.InterfaceChecks")
+        run("lake", "build", "--wfail", "TLCA12.Tower")
+        run("lake", "build", "--wfail", "TLCA12.ColorTests")
+        run("lake", "build", "--wfail", "TLCA12.Shared")
+        module = "TLCA12.Replay"
+        roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Replay"):

@@ -20,6 +20,31 @@ There is a sharp limit. For [one short closed term](research/claims/C260.md), F�
 | The first separation above order one | [M₁ and both judgments](bridge/TLCA12/Boundary.lean) |
 | Worked examples | [One declaration, two uses](bridge/TLCA12/Paper.lean) · [the final identity](bridge/TLCA12/Last.lean) |
 
+## What does higher order add?
+
+The following investigations build on Peng’s theorems in his intrinsically kinded Curry system. They concern simultaneous judgments and the sizes of proofs.
+
+| Question | Result | Standalone paper |
+| --- | --- | --- |
+| Can many clients keep one declaration per producer? | [Any finite acyclic system lowers to order one](research/claims/C262.md). On every cycle normal programs can force any finite order. | [When types feed back](output/pdf/when-types-feed-back.pdf) |
+| When do prescribed arrow shapes restore the guarantee? | [Exactly when they meet every cycle](research/claims/C263.md). Leaves hide their arguments and the shapes allow unused quantifiers. Labellings may include external inputs. | [Where an arrow shape breaks a cycle](output/pdf/arrow-shapes.pdf) |
+| Can free type names stay distinct? | [Literal ground assignments](research/claims/C266.md) survive when they meet every cycle. For simple arrows the result allows uniform padding. [Review status](STATE.md) | [Which type names can stay fixed?](output/pdf/keeping-type-names.pdf) |
+| How much can a shorter proof save? | At fixed orders s > r ≥ 1, a quadratic source proof can require a tower of s−r exponentials at the target. This counts unshared explicit proof trees. [Explicit size](research/claims/C264.md) · [Normal height](research/claims/C265.md) | [The cost of lowering constructor order](output/pdf/the-cost-of-lowering-order.pdf) |
+| Does the gap survive full sharing of syntax and proof steps? | [Yes](research/claims/C267.md). A linear source table, optimal up to a fixed additive constant, can still require a tower at the lower order. | [How much can sharing save?](output/pdf/sharing-proofs.pdf) |
+
+## Papers and editable sources
+
+| Paper | LaTeX | PDF | Lean replay |
+| --- | --- | --- | --- |
+| Why higher-order types can disappear | [Source](paper/why-higher-order-types-can-disappear.tex) | [PDF](output/pdf/why-higher-order-types-can-disappear.pdf) | `--consequences` |
+| When types feed back | [Source](paper/when-types-feed-back.tex) | [PDF](output/pdf/when-types-feed-back.pdf) | `--networks` |
+| Where an arrow shape breaks a cycle | [Source](paper/arrow-shapes.tex) | [PDF](output/pdf/arrow-shapes.pdf) | `--interfaces` |
+| Which type names can stay fixed? | [Source](paper/keeping-type-names.tex) | [PDF](output/pdf/keeping-type-names.pdf) | `--colors` |
+| The cost of lowering constructor order | [Source](paper/the-cost-of-lowering-order.tex) | [PDF](output/pdf/the-cost-of-lowering-order.pdf) | `--cost` and `--height` |
+| How much can sharing save? | [Source](paper/sharing-proofs.tex) | [PDF](output/pdf/sharing-proofs.pdf) | `--shared` |
+
+[Build all papers](paper/README.md) with `python3 paper/build.py` after installing the listed dependencies. The [local LaTeX style](paper/tlca12.sty) is shared across papers. Use `python3 paper/build.py --check` to compare the committed PDFs.
+
 ## Verify the answer
 
 With Git, Python 3.11 or later and Lean 4.36.0, run this from the repository root.

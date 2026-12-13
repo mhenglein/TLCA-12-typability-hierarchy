@@ -1,0 +1,248 @@
+% Build from the repository root with python3 paper/build.py
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\paperinfo{Why higher-order types can disappear}{COMPANION}{4}%
+  {12 December 2026\quad/\quad Companion to Xuyang Peng (2026)}
+\begin{document}
+
+\paperpage{The question}{Why higher-order types can disappear}
+
+\lead{If a program can be typed using operators that take other operators as inputs,
+can we type it using only operators on types? Xuyang Peng proved that it can. The key
+is to give each shared variable one type that all its callers can use.}
+
+\heading{What has to stay the same?}
+
+Paweł Urzyczyn’s 1993 question concerns pure terms M built from variables, application
+and λ-abstraction. Types live in the derivation. No annotation appears in M. System F
+(F₀) quantifies over types. F₁ also permits operators taking any finite number of
+types. Fω allows operators of every finite order.
+
+\highlight{
+  \text{For every }M,\quad M\text{ is typable in }F_\omega \iff M\text{ is typable in }F_1.}
+
+Typable means there exist well-formed assumptions and a result type. Even for an open
+M, the positions of free variables stay fixed. Their types and the result may change.
+Every application stays in place, including those that could reduce. The reverse
+implication just reuses the F₁ rules in Fω.
+
+\heading{The choice belongs inside the arrow}
+
+Suppose two uses of the identity need A → A and B → B. A fresh binary operator c can
+choose either type. But c (A → A) (B → B) hides the arrow until c is chosen. How could
+we type the abstraction with c still unknown?
+
+\highlight{
+  I = \lambda x.\,x\qquad\qquad I : \forall c.\,(c\,A\,B)\to(c\,A\,B)}
+
+Give x type c A B. Returning x works before anyone chooses c. At one use, take c = λX
+Y. X. At the other, take c = λX Y. Y. Each choice affects both ends of the arrow
+together. The two uses agree on a declaration without agreeing on a choice.
+
+For the identity alone, ∀X. X → X would also work. Peng shows how to keep the same
+freedom when callers supply different higher-order constructors. His target needs just
+one free ground type and binary operator variables, instantiated by variables or either
+projection.
+
+\heading{What this companion checks}
+
+The two examples that follow grew out of our own attempt to solve Problem 12. Xuyang
+Peng got there first. We use these examples to explain his result, then show what
+changes when the input and output types must agree. The links below each page lead to
+the corresponding Lean proofs.
+
+\startrefs
+\refrow{SOURCES}{%
+  \href{https://tlca.di.unito.it/opltlca/opltlcasu19.html}{Urzyczyn · TLCA 12}\hspace{13bp}%
+  \href{https://hexagonmath.org/pdf/2612.01358v1\#page=1}{Peng · Theorem 1.1}\hspace{13bp}%
+  \href{https://hexagonmath.org/pdf/2612.01358v1\#page=11}{Peng · §6.2}}
+\refrow{LEAN}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Paper.lean\#L18}{projections}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12.lean\#L13}{lower}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12.lean\#L35}{typable\_iff}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Saturated.lean\#L43}{toBinary}}
+\finishpage
+
+\paperpage{One binder, two uses}{What the two calls share}
+
+\lead{Here is a complete program. The outer application supplies e once. Inside the
+body, k receives the same e twice, at different types.}
+
+\highlight{
+  (\lambda e\,k.\,k\,e\,e)\,(\lambda f\,x.\,f\,x)}
+
+Arrows group to the right and applications to the left. Give k the type R(U) → R(V) →
+U, using the following abbreviations.
+
+\formula{
+  U=\forall A.\,A\to A\quad V=U\to U\quad F(X)=U\to V\to X\quad R(X)=F(X)\to F(X)}
+
+\heading{How an order-two choice disappears}
+
+In Fω let H take a unary type operator to a type. The supplier λf x. f x works at ∀H.
+∀X. G(H,X) → G(H,X), where
+
+\formula{
+  G(H,X)=H(\lambda Z.\,Z)\to H(\lambda Z.\,Z\to Z)\to H(\lambda Z.\,X).}
+
+Indeed, give f type G(H,X) and x its first input type. Then f x has the remaining
+function type. Both calls take H = λP. P U. The three parts reduce to U, V and X,
+respectively. Each call can still choose its own X.
+
+\highlight{
+  e : \forall X.\,R(X)\qquad e\text{ at }X=U : R(U)\qquad e\text{ at }X=V : R(V)}
+
+Use the leftmost declaration for the one λe binder. The same supplier has this type by
+taking f at F(X) and x at U. The two variable lookups start there, then specialize
+separately. Now k e e has type U, so both systems type the whole program at (R(U) →
+R(V) → U) → U.
+
+\heading{What if the calls disagree on H too?}
+
+Peng calls a description of what a caller needs a test. For an application, the input
+value and the test of the result determine a test of the input. This makes the type
+delivered by the argument match the function’s domain.
+
+At a universal type, join the two chosen constructors along a fresh binary choice c.
+The body type now varies with c. Join its tests along that very same c. Each projection
+recovers both the constructor and its test. Repeating this operation combines the
+demands on each variable into one declaration.
+
+The order matters. First combine what the uses ask for. Then the proof for the supplier
+produces a typing for that combined test, with the arrow still visible. Simply putting
+two finished derivations side by side would leave the binder without a type.
+
+\startrefs
+\refrow{EXAMPLES}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/formal/FrontierResearch/Lowering/FiniteMixedClients.lean\#L173}{Fω and F₁ · whole\_program}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Paper.lean\#L50}{F₁ · client}}
+\refrow{PENG}{%
+  \href{https://hexagonmath.org/pdf/2612.01358v1\#page=10}{Lemma 5.2}\hspace{13bp}%
+  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Context.lean\#L523}{Context · good\_join}\hspace{13bp}%
+  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/App.lean\#L128}{Interp.ap}\hspace{13bp}%
+  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Extract.lean\#L32}{extract}}
+\finishpage
+
+\paperpage{The last argument}{Why the last identity matters}
+
+\lead{A typing can work until the very last argument. When it fails, the mistake may
+lie several applications earlier. Consider this closed term.}
+
+\highlight{
+  v\,v\,I\,I\qquad\text{where}\quad v=\lambda r\,s\,t.\,t\,K\,I\,(\lambda g.\,g\,r\,s)\,K}
+
+Let I = λx. x and K = λa b. a. Give K the type W = ∀A B. A → B → A. Then I can have
+type D = W → W. Write ⊥ = ∀Z. Z. No closed term has type ⊥ in the empty F₁ context.
+
+\heading{A valid choice that gets stuck}
+
+Take r of type X, s of type D and t of type ⊥. For each next argument of type L,
+instantiate ⊥ at L → ⊥. The application again has type ⊥. Even the pair λg. g r s has a
+type, Q = (X → D → D) → D.
+
+\formula{
+  v : T=\forall X.\,X\to D\to\bot\to\bot\quad v\,v:D\to\bot\to\bot\quad v\,v\,I:\bot\to\bot}
+
+The first v takes X = T, so it accepts the second v. The first I fits D. The second I
+would need type ⊥. This particular derivation stops here.
+
+\heading{Change the choice at the start}
+
+Give t type D instead. Then t K has type W. Instantiate W at D and Q, giving D → Q → D.
+Feed it I and the pair to get D. The final K gives W. The very same v therefore also
+has this F₁ typing.
+
+\highlight{
+  v : B=\forall X.\,X\to D\to D\to W\quad v\,v:D\to D\to W\quad v\,v\,I\,I : W}
+
+Choose X = B for the first v. Both identities now fit. We typed the original
+application without reducing it or changing a single argument.
+
+\heading{How much can one last argument hide?}
+
+Range over all closed normal v = λr s t. m using each of r, s and t once, with B in Fω
+and T in F₁, both in empty contexts. Asking for some F₁ typing of every v v I I is
+equivalent to \#12. Indeed, B supplies the Fω typing of the whole term, so collapse
+applies. The example above has the extra property that B itself works in F₁.
+
+For the converse, a separate reduction shows it suffices to type p K in F₁ for every
+closed normal p of Fω type D that uses all its binders. Replace the inner I of v by p.
+Its type D supplies B in Fω as above. Normality gives p some F₁ type, enough for T. The
+assumed typing of v v I I now survives reduction to K p (λg. g v I) K and then to p K.
+
+\startrefs
+\refrow{EXAMPLE}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/formal/FrontierResearch/Lowering/LiveLast.lean\#L227}{stuck prefix}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/formal/FrontierResearch/Lowering/Inhabitation.lean\#L392}{no closed ⊥}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Last.lean\#L19}{repaired}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Last.lean\#L36}{finalIdentity}}
+\refrow{GENERAL}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/formal/FrontierResearch/Lowering/LiveLast.lean\#L217}{exact class}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/formal/FrontierResearch/Lowering/LiveLast.lean\#L236}{collapse\_iff}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/formal/FrontierResearch/Lowering/LiveLast.lean\#L220}{witness}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/formal/FrontierResearch/Lowering/FixedOperator.lean\#L94}{p K tests}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Consequences.lean\#L21}{last}}
+\finishpage
+
+\paperpage{The boundary}{What a type can still tell us}
+
+\lead{Suppose we ask for just one extra fact. Can the input and the output of a
+function have the same type? Now the order of type operators matters.}
+
+\heading{Peng’s first separation above order one}
+
+Write N = λf x. f (f x) for Church two, and K = λa b. a as before. Peng’s Theorem 1.2
+gives this closed term in normal form.
+
+\highlight{
+  M_1=\lambda z\,f\,k.\,k\,(z\,N)\,(z\,(\lambda x.\,f\,(f\,x)))\,(f\,K)}
+
+At order two, M₁ has type A → A for some A. In F₁ it still has a type. Yet there is no
+B at all for which M₁ has type B → B in F₁, even allowing free type operators. The
+equality of the two ends is what we lose.
+
+Why? Equal ends let the output play the role of z again. The two calls supply a
+starting value N and a step that squares a function. The call f K exposes the growth as
+a run of initial lambdas. Peng shows that their count grows doubly exponentially, while
+the available type heights at order one grow at most exponentially. Section 8 proves
+these bounds.
+
+\heading{How the Lean proofs fit together}
+
+For collapse, encodeTyping translates all six local rules into Peng’s syntax, where
+constructors carry their kinds. Peng interprets the derivation and extracts a binary
+typing. lowerRanked reads it at order one. Reading back the term restores every index.
+The local theorem lower also checks the number of assumptions, so an empty term context
+remains empty.
+
+For separation, encode\_m₁ checks the witness by definition. We read Peng’s positive
+typing back into Fω. In the other direction we encode a hypothetical F₁ typing at order
+one. Reading constructors is injective, so the two endpoints still agree. Peng’s
+exclusion now applies.
+
+Thus two questions with different answers use the same program. Some typing survives
+every time. A typing that lets us feed the result straight back as input can require
+higher order.
+
+\heading{Check it}
+
+With Lean 4.36.0 and Python 3.11 or later, run python3 bridge/check.py --theorem for
+collapse alone. Use --consequences instead for both results and the examples. Lean and
+Nanoda check the same export.
+
+\startrefs
+\refrow{PENG}{%
+  \href{https://hexagonmath.org/pdf/2612.01358v1\#page=2}{Collapse and Separation in the System Fω Typability Hierarchy (2026)}\hspace{13bp}%
+  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse.lean\#L41}{Lean}}
+\refrow{LOCAL}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Source.lean\#L58}{encodeTyping}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Target.lean\#L52}{lowerRanked}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12.lean\#L30}{collapse}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Boundary.lean\#L23}{witness}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Boundary.lean\#L68}{Fω}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Boundary.lean\#L78}{F₁}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/TLCA12/Boundary.lean\#L91}{exclusion}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/check.py}{checker}}
+\finishpage
+
+\end{document}

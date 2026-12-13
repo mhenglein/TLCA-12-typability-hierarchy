@@ -1,0 +1,61 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tlca12}[2026/12/13 TLCA 12 companion and research notes]
+
+\RequirePackage[a4paper,left=49bp,right=49bp,top=31bp,bottom=28bp]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[no-math]{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage[unicode,colorlinks,breaklinks]{hyperref}
+
+% The build command unpacks the checked DejaVu 2.37 archive next to this file.
+\setmainfont{DejaVuSerif}[Path=fonts/,Extension=.ttf,BoldFont=*-Bold,
+    ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{DejaVuSans}[Path=fonts/,Extension=.ttf,BoldFont=*-Bold,
+    ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Ligatures=TeX]
+\definecolor{ink}{HTML}{172943}
+\definecolor{sea}{HTML}{006960}
+\definecolor{slate}{HTML}{40576A}
+\definecolor{rulegray}{HTML}{BFCFD3}
+\definecolor{pale}{HTML}{EEF6F4}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdfauthor={TLCA 12 typability hierarchy project}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\paperinfo}[4]{%
+  \hypersetup{pdftitle={#1}}%
+  \def\papertype{#2}\def\pagecount{#3}\def\papercredit{#4}}
+\newcommand{\thinrule}{\par{\color{rulegray}\hrule height .65bp}}
+\newcommand{\bodyfont}{\rmfamily\fontsize{11.2bp}{16.2bp}\selectfont}
+\newcommand{\paperpage}[2]{%
+  \color{ink}\raggedright\bodyfont
+  \noindent\begin{minipage}[t][\textheight][t]{\textwidth}
+  \raggedright\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}%
+  {\sffamily\bfseries\fontsize{9bp}{11bp}\selectfont
+    \textcolor{sea}{TLCA\quad/\quad12\quad\textbullet\quad\papertype}\hfill
+    \textcolor{slate}{\MakeUppercase{#1}}\par}
+  \vspace{10bp}\thinrule\vspace{16bp}
+  {\rmfamily\bfseries\fontsize{22.2bp}{26bp}\selectfont #2\par}
+  \vspace{11bp}\bodyfont\setlength{\parskip}{7bp}
+  \hyphenpenalty=10000\exhyphenpenalty=10000}
+\newcommand{\lead}[1]{{\sffamily\fontsize{12.25bp}{17.4bp}\selectfont #1\par}}
+\newcommand{\heading}[1]{\par\vspace{1bp}%
+  {\color{sea}\sffamily\bfseries\fontsize{12.2bp}{15bp}\selectfont #1\par}
+  \vspace{-3bp}}
+\newcommand{\equations}[1]{\(\displaystyle\begin{gathered}#1\end{gathered}\)}
+\newcommand{\formula}[1]{\par
+  {\centering\fontsize{13.2bp}{18bp}\selectfont\equations{#1}\par}}
+\newcommand{\highlight}[1]{\par\begingroup
+  \setlength{\fboxsep}{9bp}%
+  \colorbox{pale}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{%
+    \color{sea}\fontsize{13.2bp}{18bp}\selectfont\equations{#1}}}\par\endgroup}
+\newcommand{\startrefs}{\par\setlength{\parskip}{0pt}\vspace{4bp}\vfill
+  \thinrule\vspace{9bp}\sffamily\fontsize{9.1bp}{12bp}\selectfont}
+\newcommand{\refrow}[2]{%
+  \makebox[60bp][l]{\color{slate}\bfseries\fontsize{8.7bp}{10bp}\selectfont #1}#2\par
+  \vspace{5bp}}
+\newcommand{\pengref}{\refrow{PENG}{%
+  \href{https://hexagonmath.org/pdf/2612.01358v1}{Collapse and Separation in the System Fω Typability Hierarchy (2026)}}}
+\newcommand{\finishpage}{\vspace{9bp}%
+  {\fontsize{8.6bp}{11bp}\selectfont\textcolor{slate}{\papercredit}\hfill
+   {\bfseries\thepage\quad/\quad\pagecount}\par}%
+  \end{minipage}\par\newpage}
