@@ -7,5 +7,6 @@ import TLCA12.ColorTests
 import TLCA12.Shared
 import TLCA12.SchemeExamples
 import TLCA12.Selected
+import TLCA12.Offsets
 
 /-! Entry point for all optional consequences. The main theorem is in TLCA12. -/
