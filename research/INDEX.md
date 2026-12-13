@@ -1138,7 +1138,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C279: A projected prefix test for arbitrary two-sided substitutions](../research/claims/C279.md) (established)
   - Owner: unassigned
-  - Next: Test whether schedules are necessary for universal equivalence at a fixed order on cyclic graphs.
+  - Next: Use the cyclic extension in C280 and the finite test in C281 to distinguish ordinary sharing from retained substituted comparisons.
+
+- [C280: Exact same-order sharing on finite substitution networks](../research/claims/C280.md) (established)
+  - Owner: unassigned
+  - Next: Determine when retained substitution tests can still force a strict hierarchy on a cycle that has no schedule.
+
+- [C281: Least schedules and a sharp bound on synchronous prefix tests](../research/claims/C281.md) (established)
+  - Owner: unassigned
+  - Next: Measure the size of translated types and derivations when using the least schedule, allowing shared intermediate computations.
 
 ## Experiments
 

@@ -10988,7 +10988,7 @@
       "status": "established",
       "path": "research/claims/C279.md",
       "owner": "",
-      "next_step": "Test whether schedules are necessary for universal equivalence at a fixed order on cyclic graphs.",
+      "next_step": "Use the cyclic extension in C280 and the finite test in C281 to distinguish ordinary sharing from retained substituted comparisons.",
       "depends_on": [
         "C262",
         "C273",
@@ -11009,6 +11009,63 @@
       ],
       "reviews": [
         "reviews/2026-12-13-two-sided.md"
+      ]
+    },
+    {
+      "id": "C280",
+      "title": "Exact same-order sharing on finite substitution networks",
+      "status": "established",
+      "path": "research/claims/C280.md",
+      "owner": "",
+      "next_step": "Determine when retained substitution tests can still force a strict hierarchy on a cycle that has no schedule.",
+      "depends_on": [
+        "C273",
+        "C275",
+        "C278",
+        "C279"
+      ],
+      "evidence": [
+        "bridge/TLCA12/CyclicLength.lean",
+        "bridge/TLCA12/CyclicMax.lean",
+        "bridge/TLCA12/CyclicGain.lean",
+        "bridge/TLCA12/CyclicSync.lean",
+        "bridge/TLCA12/CyclicChoice.lean",
+        "bridge/TLCA12/CyclicTriple.lean",
+        "bridge/TLCA12/CyclicUnfold.lean",
+        "bridge/TLCA12/CyclicRoute.lean",
+        "bridge/TLCA12/CyclicTables.lean",
+        "bridge/TLCA12/CyclicGrowth.lean",
+        "bridge/TLCA12/CyclicCriterion.lean",
+        "notes/2026-12-13-cyclic.md",
+        "paper/two-sided-substitutions.tex",
+        "output/pdf/two-sided-substitutions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cyclic.md"
+      ]
+    },
+    {
+      "id": "C281",
+      "title": "Least schedules and a sharp bound on synchronous prefix tests",
+      "status": "established",
+      "path": "research/claims/C281.md",
+      "owner": "",
+      "next_step": "Measure the size of translated types and derivations when using the least schedule, allowing shared intermediate computations.",
+      "depends_on": [
+        "C280"
+      ],
+      "evidence": [
+        "bridge/TLCA12/CyclicValid.lean",
+        "bridge/TLCA12/CyclicScan.lean",
+        "bridge/TLCA12/CyclicTest.lean",
+        "bridge/TLCA12/CyclicSharp.lean",
+        "bridge/TLCA12/CyclicLeast.lean",
+        "bridge/TLCA12/Cyclic.lean",
+        "paper/two-sided-substitutions.tex",
+        "output/pdf/two-sided-substitutions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cyclic.md"
       ]
     }
   ]
