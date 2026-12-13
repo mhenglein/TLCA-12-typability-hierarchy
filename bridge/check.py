@@ -29,6 +29,13 @@ EXTRA += ["FrontierResearch.Lowering.FiniteMixedClients.whole_program",
           "TLCA12.Paper.repaired", "TLCA12.Paper.finalIdentity"]
 EXTRA += ["TLCA12.Requests." + name for name in ("compatible", "twoBare", "probe", "control")]
 
+NETWORKS = ["TLCA12.Network." + name for name in (
+    "schedule", "exactOrder", "lower", "circuit", "Circuit.exactEnd",
+    "hierarchy", "finiteOrder", "classification", "normalCriterion", "asArrows",
+    "independent", "edge", "spectrum", "unrestrictedSpectrum",
+    "Checks.diamondBound", "Checks.twoCycle", "Checks.loop", "Checks.empty", "Checks.oneEdge",
+)]
+
 
 def run(*args, **opts):
     return subprocess.run(args, cwd=ROOT, check=True, **opts)
@@ -101,6 +108,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--theorem", action="store_true", help="Export just collapse and its dependencies")
+    mode.add_argument("--networks", action="store_true", help="Replay the network classification and controls")
     mode.add_argument("--consequences", action="store_true", help="Include earlier reductions and page 3")
     cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
@@ -112,10 +120,13 @@ def main():
         raise SystemExit("Use the Lean version pinned in bridge/lean-toolchain")
     module, roots = ("TLCA12", ["TLCA12.collapse"]) if args.theorem else (
         "TLCA12.Paper", CORE + BOUNDARY)
+    if args.networks:
+        module, roots = "TLCA12.NetworkChecks", NETWORKS
     run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
-        module, roots = "TLCA12.Replay", roots + EXTRA
+        run("lake", "build", "--wfail", "TLCA12.NetworkChecks")
+        module, roots = "TLCA12.Replay", roots + EXTRA + NETWORKS
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Replay"):
