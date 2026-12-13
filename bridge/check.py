@@ -141,11 +141,11 @@ OFFSETS += ["TLCA12.Offset.Fold." + n for n in (
     "Layout.backward", "idle_iff", "Layout.exact_order", "Tour.val", "Tour.before",
     "Tour.pin_exists", "Tour.pin_spec", "Tour.atVisit", "Tour.segment", "Tour.lap",
     "Tour.feedback", "Layout.threshold", "Tour.threshold", "Tour.obstruct",
-    "alternating", "no_simple", "strict",
+    "alternating", "no_simple", "strict", "Layout.project_lap", "Layout.feedback_iff",
 )]
 FOLD_FILES = ("FoldLet", "FoldList", "FoldBind", "FoldTuple", "FoldLayout",
               "FoldProgram", "FoldExpose", "FoldReflect", "FoldExact",
-              "FoldWalk", "FoldLap", "FoldHierarchy", "FoldExample")
+              "FoldWalk", "FoldLap", "FoldHierarchy", "FoldExample", "FoldProject")
 RETURN_FILES = ("ReturnJoin", "ReturnPath", "ReturnPower", "ReturnSlots",
                 "ReturnCircuit", "ReturnHierarchy", "ReturnCoverage", "ReturnTest",
                 "ReturnFinite", "ReturnExamples")
