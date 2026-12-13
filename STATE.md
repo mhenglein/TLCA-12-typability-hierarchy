@@ -2,13 +2,19 @@
 
 **TLCA #12 is settled.** Xuyang Peng proved collapse and separation. Start with the [four-page companion](output/pdf/why-higher-order-types-can-disappear.pdf), [original question](research/problem.md) and [local verification](bridge/README.md). The source rule definitions and the approved problem statement are unchanged.
 
+## Publication
+
+Every current paper and subsequent update requires editable LaTeX, its matching PDF, a reproducible build and direct links in the README. Keep working papers explicit about proof coverage, prior work and open problems. Check the public files on the default branch before recording publication. [Publication checklist and ownership](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/257)
+
 ## Beyond the collapse
 
 **[C262](research/claims/C262.md) and [C263](research/claims/C263.md) are proved and reviewed.** Every solvable labelling of a finite system with one declaration per producer descends to order one iff the graph is acyclic. With partially prescribed arrow shapes and possible external declarations, the exact condition is that every cycle meets a mark. A missed cycle can force every positive order. [Sharing paper](output/pdf/when-types-feed-back.pdf) · [Shape paper](output/pdf/arrow-shapes.pdf) · [Independent checks](reviews/2026-12-13-networks.md) · [#248](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/248) · [#249](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/249)
 
 **[C264](research/claims/C264.md) and [C265](research/claims/C265.md) are proved and reviewed.** [Explicit proof trees](bridge/TLCA12/Cost.lean) exhibit a tower lower bound at every fixed pair of positive orders. [Normalized judgment heights](bridge/TLCA12/Tower.lean) give a different tower bound when the target is order one. Both passed scoped dependency audits and Lean and Nanoda replays. [Paper](output/pdf/the-cost-of-lowering-order.pdf) · [#254](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/254) · [#251](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/251)
 
-[Independent checks](reviews/2026-12-13-cost.md) cover the unshared cost and normalized height results. A separate investigation tests shared proofs on #254. [Literal ground assignments](output/pdf/keeping-type-names.pdf) passed both kernel replays and are under independent review on #249.
+[Independent checks](reviews/2026-12-13-cost.md) cover unshared cost and normalized height. **[C266](research/claims/C266.md) and [C267](research/claims/C267.md) are proved and reviewed.** The [literal ground assignments](output/pdf/keeping-type-names.pdf) result preserves all prescribed names. [Sharing syntax and proof steps](output/pdf/sharing-proofs.pdf) permits optimal linear source proofs while all lower positive orders still incur a tower. [Review and replay evidence](reviews/2026-12-13-names-and-sharing.md)
+
+**Current investigations.** [#255](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/255) tests two different instances of one type, including partially commuting substitutions. [#250](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250) seeks minimal witnesses. Work in progress stays separate from the results above.
 
 **Active integration** is on `codex/p12-networks`, owner tlca12-networks. The results above use Xuyang Peng’s pinned intrinsic syntax. We have no priority finding beyond the cited comparison. Open questions include exact unpadded arrows, multiple definitions sharing an unmarked output, [minimal witnesses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250), [proof simplification](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/252) and [other calculi](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/253).
 

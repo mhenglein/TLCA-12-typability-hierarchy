@@ -1084,6 +1084,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Find order-one upper bounds for the higher witnesses and test intermediate targets.
 
+- [C266: Literal free ground names and uniformly padded simple interfaces](../research/claims/C266.md) (established)
+  - Owner: unassigned
+  - Next: Decide whether all literal simple interfaces can be kept unpadded.
+
+- [C267: Linear source proofs and tower lower bounds with shared entries](../research/claims/C267.md) (established)
+  - Owner: unassigned
+  - Next: Find upper bounds for minimum target tables.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

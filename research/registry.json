@@ -10683,6 +10683,51 @@
       "reviews": [
         "reviews/2026-12-13-cost.md"
       ]
+    },
+    {
+      "id": "C266",
+      "title": "Literal free ground names and uniformly padded simple interfaces",
+      "status": "established",
+      "path": "research/claims/C266.md",
+      "owner": "",
+      "next_step": "Decide whether all literal simple interfaces can be kept unpadded.",
+      "depends_on": [
+        "C263"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ColorCriterion.lean",
+        "bridge/TLCA12/ColorTests.lean",
+        "bridge/TLCA12/ColorSequent.lean",
+        "notes/2026-12-13-colors.md",
+        "paper/keeping-type-names.tex",
+        "output/pdf/keeping-type-names.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-names-and-sharing.md"
+      ]
+    },
+    {
+      "id": "C267",
+      "title": "Linear source proofs and tower lower bounds with shared entries",
+      "status": "established",
+      "path": "research/claims/C267.md",
+      "owner": "",
+      "next_step": "Find upper bounds for minimum target tables.",
+      "depends_on": [
+        "C264"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Shared.lean",
+        "bridge/TLCA12/SharedBuild.lean",
+        "bridge/TLCA12/SharedTable.lean",
+        "bridge/TLCA12/SharedCount.lean",
+        "notes/2026-12-13-shared.md",
+        "paper/sharing-proofs.tex",
+        "output/pdf/sharing-proofs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-names-and-sharing.md"
+      ]
     }
   ]
 }

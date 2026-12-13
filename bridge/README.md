@@ -19,6 +19,7 @@ This exports just [TLCA12.collapse](TLCA12.lean) and its dependencies. The compl
 | `python3 bridge/check.py --colors` | [Literal names](TLCA12/ColorSequent.lean), [labelled arrows](TLCA12/ColorCriterion.lean), [equality reflection and controls](TLCA12/ColorTests.lean). |
 | `python3 bridge/check.py --cost` | [Unshared proof sizes](TLCA12/Cost.lean), [quantifier paths and raw depth](TLCA12/CostGap.lean) at all pairs of positive orders. |
 | `python3 bridge/check.py --height` | [Normalized heights, term size and form](TLCA12/Tower.lean) for the same family. |
+| `python3 bridge/check.py --shared` | [Shared tables](TLCA12/SharedTable.lean), [adequacy](TLCA12/SharedBuild.lean), [depth counts](TLCA12/SharedCount.lean) and [the hierarchy](TLCA12/Shared.lean). |
 | `python3 bridge/check.py --consequences` | All of the above, [page 3](TLCA12/Last.lean), [marked uses](TLCA12/Requests.lean) and [earlier reductions](TLCA12/Consequences.lean). |
 
 Add `--receipt /tmp/tlca12.json` with a new filename to save a JSON result. The [checker](check.py) verifies the external checkout and [manifest](lake-manifest.json), treats new proof warnings as errors and lists axioms for each root. Some imported 4.33.1 files emit deprecation warnings in the last mode. We check the new modules individually there. Lean’s `leanchecker` and Nanoda both read the same export. The [policy](nanoda.json) permits only `propext`, `Classical.choice` and `Quot.sound`.

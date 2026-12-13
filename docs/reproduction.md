@@ -2,7 +2,7 @@
 
 ## Release verification
 
-Use Git, Python 3.12 and the two [pinned Lean toolchains](../bridge/README.md). From a new clone of this repository, check out the release tag. With Elan the Lean version comes from the nested toolchain file for each package. Otherwise put Lean 4.36.0 first on PATH for the bridge, and 4.33.1 for the older library.
+Use Git, Python 3.12, Tectonic 0.17.0 and the two [pinned Lean toolchains](../bridge/README.md). From a new clone of this repository, check out the release tag. With Elan the Lean version comes from the nested toolchain file for each package. Otherwise put Lean 4.36.0 first on PATH for the bridge, and 4.33.1 for the older library.
 
 ```sh
 git checkout --detach v1.0.0
@@ -18,7 +18,7 @@ python3 -m venv "$tmpdir/paper"
 
 The checkout should be clean. Compare the commit with the release and `bridge.json`. The focused export and the full export differ. Check each against its own list of roots, the [fixed upstream commit](../bridge/lake-manifest.json), the allowed axioms and both kernel verdicts. The checker needs GitHub access on its first run. The [PDF recipe](../paper/README.md) explains its font archive and link checks.
 
-The [bridge workflow](../.github/workflows/bridge.yml) produces the full JSON receipt. A [separate paper workflow](../.github/workflows/paper.yml) verifies the four pages. Paper-only edits leave the Lean jobs idle. The [research workflow](../.github/workflows/research.yml) still checks repository consistency and replays registered experiments. Its receipt field `formal` concerns only the historical library.
+The [bridge workflow](../.github/workflows/bridge.yml) produces the full JSON receipt. A [separate paper workflow](../.github/workflows/paper.yml) rebuilds all LaTeX papers and verifies the corresponding PDFs. Paper-only edits leave the Lean jobs idle. The [research workflow](../.github/workflows/research.yml) still checks repository consistency and replays registered experiments. Its receipt field `formal` concerns only the historical library.
 
 ## Earlier research and the 4.33.1 library
 
