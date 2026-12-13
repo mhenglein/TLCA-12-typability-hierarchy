@@ -11,20 +11,16 @@ open FomegaCollapse Scheme Network Return Spine Cost Fold
 variable {V E X : Type} [DecidableEq X] {G : Diagram V E X}
   {D : Alphabet X} {r j : Nat}
 
-theorem lower (fin : FiniteGraph V) (ports : FiniteGraph E) (many : Long D G)
-    (h : At D r G (fun v => some (labels G.d j v))) : j < r := by
-  apply Nat.lt_of_not_ge
-  intro le
-  obtain ⟨K,S,A,B,h⟩ := h
-  obtain ⟨H,q,L,b⟩ := budget fin ports h
-  obtain ⟨w,hw⟩ := weights S
-  obtain ⟨k,d⟩ := finiteBound
-    (P := fun e k => mass w (G.give e) ≤ k ∧ mass w (G.take e) ≤ k)
-    ports (fun _ _ _ u m => ⟨Nat.le_trans u.1 m,Nat.le_trans u.2 m⟩)
-    (fun e => ⟨_,Nat.le_max_left ..,Nat.le_max_right ..⟩)
-  apply impossible (q := q) le ((L+1)*(H+(k+k))) ((L+1)*(k+k))
-  intro n
-  obtain ⟨v,z,es,_,_,size,walk,path⟩ := many (n+1)
+/-- Even a single feasible walk of length n+1 imposes a cost.
+Here k bounds each giving and taking word in substitution depth. -/
+theorem finiteCost {K : List Kind} {S : Action D r K} {A : V → Con K .star}
+    {B : E → Con K .star} {H q L k n : Nat} {w : X → Nat}
+    {v z : V} {es : List E} {s t : List X}
+    (b : Budget G S A B j H q L) (hw : ∀ x, Shallow (w x) (S.op x))
+    (d : ∀ e, mass w (G.give e) ≤ k ∧ mass w (G.take e) ≤ k)
+    (size : es.length = n+1) (walk : Route G v es z)
+    (path : Path D G.give G.take es s t) :
+    Done r j q ((L+1)*(H+(k+k))+(L+1)*(k+k)*n) n := by
   obtain ⟨s,t,start,run⟩ := short_weight w (fun e => (d e).1) path
   let M := (k+k)*(n+1)
   have room : mass w s + k*es.length ≤ M := by
@@ -42,6 +38,22 @@ theorem lower (fin : FiniteGraph V) (ports : FiniteGraph E) (many : Long D G)
     rw [Nat.mul_succ, Nat.add_comm ((k+k)*n), ← Nat.add_assoc,
       Nat.mul_add (L+1),Nat.mul_assoc]
   rwa [eq] at p
+
+theorem lower (fin : FiniteGraph V) (ports : FiniteGraph E) (many : Long D G)
+    (h : At D r G (fun v => some (labels G.d j v))) : j < r := by
+  apply Nat.lt_of_not_ge
+  intro le
+  obtain ⟨K,S,A,B,h⟩ := h
+  obtain ⟨H,q,L,b⟩ := budget fin ports h
+  obtain ⟨w,hw⟩ := weights S
+  obtain ⟨k,d⟩ := finiteBound
+    (P := fun e k => mass w (G.give e) ≤ k ∧ mass w (G.take e) ≤ k)
+    ports (fun _ _ _ u m => ⟨Nat.le_trans u.1 m,Nat.le_trans u.2 m⟩)
+    (fun e => ⟨_,Nat.le_max_left ..,Nat.le_max_right ..⟩)
+  apply impossible (q := q) le ((L+1)*(H+(k+k))) ((L+1)*(k+k))
+  intro n
+  obtain ⟨v,z,es,_,_,size,walk,path⟩ := many (n+1)
+  exact finiteCost b hw d size walk path
 
 theorem hierarchy (fin : FiniteGraph V) (ports : FiniteGraph E) (many : Long D G) (j : Nat) :
     (∀ v, (labels G.d j v).Normal) ∧ Threshold D G j (labels G.d j) := by
