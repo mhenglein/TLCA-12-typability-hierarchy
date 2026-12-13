@@ -1,24 +1,11 @@
-import TLCA12
-import FomegaCollapse.Negative
-import FomegaCollapse.PositiveNormal
+import TLCA12.Scheme
 
 /-!
-This file records a shorter, still closed and normal, endomorphism family.
-The construction is the small variant suggested by Xuyang Peng's pinned
-`Positive`/`Negative` development.  The proof below does not claim that these
-terms are globally minimal.
+Remove the extra continuation from Xuyang Peng’s normal witnesses.
+Use the exact reduction in C270 to keep only the requested calls.
 -/
 namespace TLCA12.Small
-
-open FomegaCollapse
-open FomegaCollapse.Tm
-open FomegaCollapse.Positive
-
-def bottom (V : List Kind) : Con V .star :=
-  .all .star (.var .top)
-
-def tau (r : Nat) (V : List Kind) : Con V .star :=
-  .all (κ (r+1)) (.arr (L (r+1) (.var .top)) (bottom _))
+open FomegaCollapse Tm Positive
 
 /-- The two-call base case omits the continuation used by the positive tail. -/
 def small : Nat → Tm
@@ -30,266 +17,73 @@ def small : Nat → Tm
         (.ap (.var 1) (Tm.square (.var 0))))
         (tail (r+1) (.var 0))))
 
-@[simp] theorem bottom_ren {V W : List Kind} (ρ : KRen V W) :
-    (bottom V).ren ρ = bottom W := by
-  rfl
+private def checks : Nat → List Scheme.Item
+  | 0 => []
+  | j+1 => [.test (tail (j+1) (.var 0))]
 
-@[simp] theorem bottom_sub {V W : List Kind} (s : KSub V W) :
-    (bottom V).sub s = bottom W := by
-  rfl
+private theorem reduce (i j : Nat) :
+    EndAt i (small j) ↔ Scheme.Solution i
+      (.step (seed j) :: .step (Tm.square (.var 0)) :: checks j) := by
+  rw [← Scheme.iff_solution]
+  cases j with
+  | zero => rfl
+  | succ j =>
+    simp only [small,checks,Scheme.term,Scheme.feed,Scheme.arg,Scheme.send,
+      seed_ren,tail_ren]
+    rfl
 
-@[simp] theorem tau_ren {V W : List Kind} (r : Nat) (ρ : KRen V W) :
-    (tau r V).ren ρ = tau r W := by
-  simp only [tau, Con.ren, Positive.L_ren, bottom_ren, KRen.lift]
+private def assign {k : Kind} (g : Con [k] k) : KSub [k] [k]
+  | _, .top => g
+  | _, .old y => nomatch y
 
-@[simp] theorem tau_open {V : List Kind} (r : Nat)
-    (h : Con V (κ (r+1))) :
-    Con.openAt (.arr (L (r+1) (.var .top)) (bottom _)) h =
-      .arr (L (r+1) h) (bottom V) := by
-  unfold Con.openAt
-  simp only [Con.sub, Positive.L_sub]
-  rw [show KSub.first h KVar.top = h by rfl, bottom_sub]
+private theorem assignFits {k : Kind} {g : Con [k] k} {i : Nat} (f : g.Fits i) :
+    KSub.Fits i (assign g) := by
+  intro _ x _
+  cases x with
+  | top => exact f
+  | old y => cases y
 
-private theorem bottom_fits (r : Nat) (V : List Kind) :
-    (bottom V).Fits r := by
-  simp [bottom, Con.Fits, Kind.order]
+/-- The generic input is L h. The two calls instantiate h separately. -/
+theorem positive (j : Nat) : EndAt (j+1) (small j) := by
+  let V := [κ (j+1)]
+  let h : Con V (κ (j+1)) := .var .top
+  let P := L (j+1) h
+  have hh : h.Fits (j+1) := by simp [h,Con.Fits]
+  have p : P.Fits (j+1) := L_fits (Nat.le_refl _) hh
+  have use {m : Tm} {g : Con V (κ (j+1))} (hg : g.Fits (j+1))
+      (f : Ranked (j+1) [P] m (L (j+1) g)) : Scheme.Step (j+1) P m := by
+    refine ⟨assign g,assignFits hg,?_⟩
+    unfold P
+    rw [L_sub]
+    exact f
+  apply (reduce _ _).mpr
+  refine ⟨V,P,by simp [V,Scheme.Bounded],p,List.forall_mem_cons.mpr
+    ⟨use (initial_fits (Nat.le_refl _) V) (seed_typed (Nat.le_refl _) _),
+      List.forall_mem_cons.mpr
+        ⟨use (square_fits (Nat.le_refl _) hh) (twice (Nat.le_refl _) hh rfl),?_⟩⟩⟩
+  obtain ⟨B,b,_⟩ := tail_typed (Nat.le_refl _) hh
+    (Ranked.var (Γ := [P]) (i := 0) rfl p)
+  cases j with
+  | zero => simp [checks]
+  | succ j => exact List.forall_mem_cons.mpr ⟨⟨B,b⟩,by simp⟩
 
-private theorem tau_fits (r l : Nat) (hr : r+1 ≤ l) (V : List Kind) :
-    (tau r V).Fits l := by
-  refine ⟨?_, ?_⟩
-  · simpa [tau, κ_order] using hr
-  · have hh :
-        (Con.var (KVar.top : KVar (κ (r+1) :: V) (κ (r+1)))).Fits l := by
-      simpa [Con.Fits, κ_order] using hr
-    exact ⟨Positive.L_fits hr hh, bottom_fits l (κ (r+1) :: V)⟩
-
-private theorem bottom_inst {r : Nat} {V : List Kind} {Γ : OCtx V}
-    {t : Tm} (h : Ranked r Γ t (bottom V))
-    (B : Con V .star) (hB : B.Fits r) :
-    Ranked r Γ t B := by
-  have h' := Ranked.inst B h hB
-  change Ranked r Γ t B at h'
-  exact h'
-
-private theorem positive_zero : EndAt 1 (small 0) := by
-  let V : List Kind := [κ 1]
-  let h : Con V (κ 1) := .var .top
-  let fTy : Con V .star := L 1 h
-  let zTy : Con V .star := (tau 0 []).ren KRen.wk
-  let Γ : OCtx V := [fTy, zTy]
-  have hh : h.Fits 1 := by
-    simp [h, Con.Fits, κ_order]
-  have hzfit : zTy.Fits 1 := by
-    simpa [zTy] using tau_fits 0 1 (by omega) V
-  have hffit : fTy.Fits 1 := by
-    dsimp [fTy]
-    exact Positive.L_fits (by omega) hh
-  have hz : Ranked 1 Γ (.var 1) zTy := .var rfl hzfit
-  have hf : Ranked 1 Γ (.var 0) fTy := .var rfl hffit
-  have hseed : Ranked 1 Γ (seed 0) (L 1 (initial 0 V)) :=
-    Positive.seed_typed (r := 0) (l := 1) (by omega) Γ
-  have hi : (initial 0 V).Fits 1 :=
-    Positive.initial_fits (r := 0) (l := 1) (by omega) V
-  have hzseed : Ranked 1 Γ (.ap (.var 1) (seed 0)) (bottom V) := by
-    have hzV : Ranked 1 Γ (.var 1) (tau 0 V) := by
-      simpa [zTy] using hz
-    have hz'' := Ranked.inst (initial 0 V) hzV hi
-    change Ranked 1 Γ (.var 1)
-      (Con.openAt (.arr (L 1 (.var .top)) (bottom _)) (initial 0 V)) at hz''
-    rw [tau_open] at hz''
-    exact .ap hz'' hseed
-  have hsq : Ranked 1 Γ (Tm.square (.var 0))
-      (L 1 (Positive.square 0 h)) :=
-    Positive.twice (r := 0) (l := 1) (h := h) (by omega) hh
-      (Γ := Γ) (i := 0) rfl
-  have hsqf : (Positive.square 0 h).Fits 1 :=
-    Positive.square_fits (r := 0) (l := 1) (by omega) hh
-  have hzsquare : Ranked 1 Γ (.ap (.var 1) (Tm.square (.var 0))) (bottom V) := by
-    have hzV : Ranked 1 Γ (.var 1) (tau 0 V) := by
-      simpa [zTy] using hz
-    have hz''' := Ranked.inst (Positive.square 0 h) hzV hsqf
-    change Ranked 1 Γ (.var 1)
-      (Con.openAt (.arr (L 1 (.var .top)) (bottom _)) (Positive.square 0 h))
-      at hz'''
-    rw [tau_open] at hz'''
-    exact .ap hz''' hsq
-  let B : Con V .star := .arr (bottom V) (bottom V)
-  have hB : B.Fits 1 := by
-    exact ⟨bottom_fits 1 V, bottom_fits 1 V⟩
-  have hfirst : Ranked 1 Γ (.ap (.var 1) (seed 0)) B :=
-    bottom_inst hzseed B hB
-  have hbody : Ranked 1 Γ
-      (.ap (.ap (.var 1) (seed 0))
-        (.ap (.var 1) (Tm.square (.var 0)))) (bottom V) :=
-    .ap hfirst hzsquare
-  have hlam : Ranked 1 [zTy]
-      (.lam (.ap (.ap (.var 1) (seed 0))
-        (.ap (.var 1) (Tm.square (.var 0)))))
-      (.arr fTy (bottom V)) := .lam hbody hffit
-  have hgen : Ranked 1 [tau 0 []]
-      (.lam (.ap (.ap (.var 1) (seed 0))
-        (.ap (.var 1) (Tm.square (.var 0))))) (tau 0 []) := by
-    have h := Ranked.gen (Γ := [tau 0 []]) (i := κ 1) hlam (by simp [κ_order])
-    simpa [tau, bottom, zTy] using h
-  refine ⟨[], tau 0 [], ?_⟩
-  exact .lam hgen (tau_fits 0 1 (by omega) [])
-
-private theorem positive_succ (r : Nat) : EndAt (r+2) (small (r+1)) := by
-  let l : Nat := r+2
-  let V : List Kind := [κ l]
-  let h : Con V (κ l) := .var .top
-  let fTy : Con V .star := L l h
-  let zTy : Con V .star := (tau (r+1) []).ren KRen.wk
-  let Γ : OCtx V := [fTy, zTy]
-  have hh : h.Fits l := by
-    simp [h, l, Con.Fits, κ_order]
-  have hzfit : zTy.Fits l := by
-    simpa [zTy] using tau_fits (r+1) l (by dsimp [l]; omega) V
-  have hffit : fTy.Fits l := by
-    dsimp [fTy]
-    exact Positive.L_fits (by dsimp [l]; omega) hh
-  have hz : Ranked l Γ (.var 1) zTy := .var rfl hzfit
-  have hf : Ranked l Γ (.var 0) fTy := .var rfl hffit
-  have hseed : Ranked l Γ (seed (r+1))
-      (L l (initial (r+1) V)) :=
-    Positive.seed_typed (r := r+1) (l := l) (by dsimp [l]; omega) Γ
-  have hi : (initial (r+1) V).Fits l :=
-    Positive.initial_fits (r := r+1) (l := l) (by dsimp [l]; omega) V
-  have hzseed : Ranked l Γ (.ap (.var 1) (seed (r+1))) (bottom V) := by
-    have hzV : Ranked l Γ (.var 1) (tau (r+1) V) := by
-      simpa [zTy] using hz
-    have hz' := Ranked.inst (initial (r+1) V) hzV hi
-    change Ranked l Γ (.var 1)
-      (Con.openAt (.arr (L l (.var .top)) (bottom _))
-        (initial (r+1) V)) at hz'
-    rw [tau_open] at hz'
-    exact .ap hz' hseed
-  have hsq : Ranked l Γ (Tm.square (.var 0))
-      (L l (Positive.square (r+1) h)) :=
-    Positive.twice (r := r+1) (l := l) (h := h)
-      (by dsimp [l]; omega) hh (Γ := Γ) (i := 0) rfl
-  have hsqf : (Positive.square (r+1) h).Fits l :=
-    Positive.square_fits (r := r+1) (l := l) (by dsimp [l]; omega) hh
-  have hzsquare : Ranked l Γ
-      (.ap (.var 1) (Tm.square (.var 0))) (bottom V) := by
-    have hzV : Ranked l Γ (.var 1) (tau (r+1) V) := by
-      simpa [zTy] using hz
-    have hz' := Ranked.inst (Positive.square (r+1) h) hzV hsqf
-    change Ranked l Γ (.var 1)
-      (Con.openAt (.arr (L l (.var .top)) (bottom _))
-        (Positive.square (r+1) h)) at hz'
-    rw [tau_open] at hz'
-    exact .ap hz' hsq
-  obtain ⟨B, htail, hBfit⟩ :=
-    Positive.tail_typed (r := r+1) (l := l)
-      (by dsimp [l]; omega) (h := h) hh hf
-  let C : Con V .star := .arr (bottom V) (.arr B (bottom V))
-  have hCfit : C.Fits l := by
-    exact ⟨bottom_fits l V, ⟨hBfit, bottom_fits l V⟩⟩
-  have hfirst : Ranked l Γ (.ap (.var 1) (seed (r+1))) C :=
-    bottom_inst hzseed C hCfit
-  have hmid : Ranked l Γ
-      (.ap (.ap (.var 1) (seed (r+1)))
-        (.ap (.var 1) (Tm.square (.var 0))))
-      (.arr B (bottom V)) := .ap hfirst hzsquare
-  have hbody : Ranked l Γ
-      (.ap (.ap (.ap (.var 1) (seed (r+1)))
-        (.ap (.var 1) (Tm.square (.var 0))))
-        (tail (r+1) (.var 0))) (bottom V) := .ap hmid htail
-  have hlam : Ranked l [zTy]
-      (.lam (.ap (.ap (.ap (.var 1) (seed (r+1)))
-        (.ap (.var 1) (Tm.square (.var 0))))
-        (tail (r+1) (.var 0))))
-      (.arr fTy (bottom V)) := .lam hbody hffit
-  have hgen : Ranked l [tau (r+1) []]
-      (.lam (.ap (.ap (.ap (.var 1) (seed (r+1)))
-        (.ap (.var 1) (Tm.square (.var 0))))
-        (tail (r+1) (.var 0)))) (tau (r+1) []) := by
-    have h := Ranked.gen (Γ := [tau (r+1) []]) (i := κ l) hlam
-      (by dsimp [l]; simp [κ_order])
-    simpa [tau, bottom, zTy, l] using h
-  refine ⟨[], tau (r+1) [], ?_⟩
-  exact .lam hgen (tau_fits (r+1) l (by dsimp [l]; omega) [])
-
-private def keepFirst : Nat → Nat
-  | 0 => 0
-  | i+1 => i+2
-
-private theorem dropSecond {r : Nat} {W : List Kind} {P R : Con W .star}
-    {t : Tm} {A : Con W .star} (h : Ranked r [P, R] t A)
-    (e : t.ren keepFirst = t) : Ranked r [P] t A := by
-  have h' : Ranked r [P, R] (t.ren keepFirst) A := by
-    simpa [e] using h
-  apply Ranked.unrename keepFirst h'
-  intro i T hi
-  cases i with
-  | zero => exact hi
-  | succ i => simp [keepFirst] at hi
-
-private theorem keepFirst_square :
-    (Tm.square (.var 0)).ren keepFirst = Tm.square (.var 0) := by
-  simp [Tm.square, Tm.ren, Tm.up, keepFirst]
-
-private theorem keepFirst_tail (r : Nat) :
-    (tail r (.var 0)).ren keepFirst = tail r (.var 0) := by
-  rw [Tm.tail_ren]
-  rfl
-
-private theorem negative_zero : ¬ EndAt 0 (small 0) := by
-  rintro ⟨V, A, h⟩
-  change Ranked 0 []
-      (.lam (.lam
-        (.ap (.ap (.var 1) (seed 0))
-          (.ap (.var 1) (Tm.square (.var 0)))))) (.arr A A) at h
-  obtain ⟨W, ρ, P, Q, hP, hd, hb⟩ := h.inv_lam.body.opening
-  obtain ⟨C, _, h₁, hmove⟩ := hb.inv_ap
-  have d := hd.ren ρ
-  obtain ⟨z, hz, h₀⟩ := h₁.arg (i := 1) (by simp) d hP
-  obtain ⟨s, hs, h₁⟩ := hmove.arg (i := 1) (by simp) d hP
+theorem negative (j : Nat) : ¬ EndAt j (small j) := by
+  intro h
+  obtain ⟨V,P,_,p,f⟩ := (reduce _ _).mp h
+  obtain ⟨a,f⟩ := List.forall_mem_cons.mp f
+  obtain ⟨b,f⟩ := List.forall_mem_cons.mp f
+  obtain ⟨z,hz,start⟩ := a
+  obtain ⟨s,hs,step⟩ := b
+  have endTest : ∃ C, Ranked j [P] (tail j (.var 0)) C := by
+    cases j with
+    | zero => exact ⟨P,.var rfl p⟩
+    | succ j => exact f _ List.mem_cons_self
+  obtain ⟨C,finish⟩ := endTest
   apply Negative.Calls.impossible
-    (⟨P, P, s, z, hs, hz, ?_, ?_, ?_⟩ : Negative.Calls 0 W)
-  · apply Ranked.unrename (fun i => i+2) (Γ := [P, A.ren ρ])
-    · rw [seed_ren]
-      exact h₀
-    · intro i T hi
-      simp at hi
-  · exact dropSecond h₁ keepFirst_square
-  · change Ranked 0 [P] (tail 0 (.var 0)) P
-    simpa [tail] using (Ranked.var (Γ := [P]) (i := 0) (a := P) rfl hP)
-
-private theorem negative_succ (r : Nat) :
-    ¬ EndAt (r+1) (small (r+1)) := by
-  rintro ⟨V, A, h⟩
-  change Ranked (r+1) []
-      (.lam (.lam
-        (.ap (.ap (.ap (.var 1) (seed (r+1)))
-          (.ap (.var 1) (Tm.square (.var 0))))
-          (tail (r+1) (.var 0))))) (.arr A A) at h
-  obtain ⟨W, ρ, P, Q, hP, hd, hb⟩ := h.inv_lam.body.opening
-  obtain ⟨C, _, h₂, hfinish⟩ := hb.inv_ap
-  obtain ⟨_, _, h₁, hmove⟩ := h₂.inv_ap
-  have d := hd.ren ρ
-  obtain ⟨z, hz, h₀⟩ := h₁.arg (i := 1) (by simp) d hP
-  obtain ⟨s, hs, h₁⟩ := hmove.arg (i := 1) (by simp) d hP
-  apply Negative.Calls.impossible
-    (⟨P, C, s, z, hs, hz, ?_, ?_, ?_⟩ : Negative.Calls (r+1) W)
-  · apply Ranked.unrename (fun i => i+2) (Γ := [P, A.ren ρ])
-    · rw [seed_ren]
-      exact h₀
-    · intro i T hi
-      simp at hi
-  · exact dropSecond h₁ keepFirst_square
-  · exact dropSecond hfinish (keepFirst_tail (r+1))
-
-theorem positive (r : Nat) : EndAt (r+1) (small r) := by
-  cases r with
-  | zero => exact positive_zero
-  | succ r => exact positive_succ r
-
-theorem negative (r : Nat) : ¬ EndAt r (small r) := by
-  cases r with
-  | zero => exact negative_zero
-  | succ r => exact negative_succ r
+    (⟨P,C,s,z,hs,hz,?_,step,finish⟩ : Negative.Calls j V)
+  apply Ranked.unrename Nat.succ (Γ := [P])
+  · rwa [seed_ren]
+  · simp
 
 theorem exact_order (r i : Nat) : EndAt i (small r) ↔ r < i := by
   constructor
@@ -365,8 +159,11 @@ theorem normal (r : Nat) : (small r).Normal := by
       simp [Tm.square, Normal, Tm.ren]
     simp [small, Normal, ht, hs, hq]
 
+theorem orderZero (j : Nat) : ∃ A : Con [] .star, Ranked 0 [] (small j) A :=
+  normal_typable (closed j) (normal j)
+
 theorem omega_typable (r : Nat) : OmegaTypable (small r) := by
-  obtain ⟨A, hA⟩ := normal_typable (closed r) (normal r)
+  obtain ⟨A, hA⟩ := orderZero r
   exact ⟨[], [], A, hA.omega⟩
 
 end TLCA12.Small
