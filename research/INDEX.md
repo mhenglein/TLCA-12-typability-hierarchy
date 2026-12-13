@@ -234,7 +234,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C053: Collapse is equivalent to exact retyping of canonical normal operators at W→W](../research/claims/C053.md) (established)
   - Owner: unassigned
-  - Next: Determine whether one use of the polymorphic input suffices in Q052, or whether shared uses matter.
+  - Next: C271 resolves the single-use case. Test repeated uses in Q232.
 
 - [C054: A used input heads every normal W→W operator, and a single use can have any arity](../research/claims/C054.md) (established)
   - Owner: unassigned
@@ -246,19 +246,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C056: Exact typing of a saturated projection use splits into two open judgments](../research/claims/C056.md) (established)
   - Owner: unassigned
-  - Next: Q056 asks for exact retyping of the non-erasing selected application.
+  - Next: C271 handles arbitrary scoped arguments without a free projection. Study the dependence on r in Q232.
 
 - [C057: One unused binder and one outer projection call give a fixed test for full collapse](../research/claims/C057.md) (established)
   - Owner: unassigned
-  - Next: Keep every binder used in the contrasting test Q056.
+  - Next: C271 covers the erasing and non-erasing atomic cases. Study repeated uses of r in Q232.
 
 - [C058: Non-erasing reduction preserves free variables and cannot decrease their counts](../research/claims/C058.md) (established)
   - Owner: unassigned
-  - Next: Use the unique original occurrence of x in Q056; the Lean normalization consequence takes an explicit reduction.
+  - Next: Compare the support proof in C251 with the direct two-atom lowering in C271.
 
 - [C059: A normal head applied to arbitrary atomic variables lowers at its exact result](../research/claims/C059.md) (established)
   - Owner: unassigned
-  - Next: At least one compound trailing operand is needed in a remaining Q056 counterexample.
+  - Next: C271 covers all compound operands at this atomic boundary. Study repeated calls in Q232.
 
 - [C060: A beta contraction with a once-used parameter is reversible at the exact simple type](../research/claims/C060.md) (established)
   - Owner: unassigned
@@ -266,7 +266,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C061: Linearly bound terms retain their exact ordinary result for arbitrary compound arguments](../research/claims/C061.md) (established)
   - Owner: unassigned
-  - Next: Q056 still allows the same bound term variable to occur several times.
+  - Next: C271 allows repeated uses of internal variables. Study repeated projection calls in Q232.
 
 - [C062: Exact retyping at one atom for non-erasing programs reduces to one identity operand](../research/claims/C062.md) (established)
   - Owner: unassigned
@@ -1026,7 +1026,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C251: The single-use projection question is equivalent to one non-erasing identity call](../research/claims/C251.md) (established)
   - Owner: unassigned
-  - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
+  - Next: Determine whether several uses of W at arity three still preserve W → W in Q232.
 
 - [C252: The System F context for forcing a fresh atom accepts a linear counterexample in F₁](../research/claims/C252.md) (established)
   - Owner: unassigned
@@ -1103,6 +1103,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C270: Compiling instance demands to one endomorphism](../research/claims/C270.md) (established)
   - Owner: unassigned
   - Next: Exploit the compiler to shorten witnesses and prove lower bounds.
+
+- [C271: Atomic judgments and the single-use polymorphic projection descend exactly](../research/claims/C271.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether several uses of W at arity three still preserve W → W in Q232.
 
 ## Experiments
 
@@ -1306,19 +1310,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q050: Can a normal closed producer keep its exact prenex arrow result in F₁?](../research/questions/Q050.md) (resolved)
   - Owner: unassigned
-  - Next: Use C052 for normal programs at ordinary prenex results. Test one polymorphic input at W→W in Q052.
+  - Next: C052 treats ordinary prenex results. C271 also covers one projection input. Compare Q232 for repeated uses.
 
 - [Q051: Does collapse reduce to exact retyping at one closed normal operator type?](../research/questions/Q051.md) (resolved)
   - Owner: unassigned
   - Next: Use C053 to isolate which uses of the polymorphic input require higher-order instantiation.
 
-- [Q052: Does a single use of W suffice for exact F₁ retyping at W→W?](../research/questions/Q052.md) (open)
+- [Q052: Does a single use of W suffice for exact F₁ retyping at W→W?](../research/questions/Q052.md) (resolved)
   - Owner: unassigned
-  - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
+  - Next: Determine whether several uses of W at arity three still preserve W → W in Q232.
 
 - [Q053: Does splicing the selected branch characterize saturated one-use operators?](../research/questions/Q053.md) (resolved)
   - Owner: unassigned
-  - Next: For normal operators C055 handles the discarded term; Q056 is the exact selected-argument obligation.
+  - Next: C271 settles the selected computation and preserves the discarded argument context. Study repeated calls in Q232.
 
 - [Q054: Can a normal term keep fixed atomic assumptions when lowered at some result type?](../research/questions/Q054.md) (resolved)
   - Owner: unassigned
@@ -1328,9 +1332,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: C057 proves the equivalence with a single trailing argument.
 
-- [Q056: Does a non-erasing selected redex keep its exact atomic result?](../research/questions/Q056.md) (open)
+- [Q056: Does a non-erasing selected redex keep its exact atomic result?](../research/questions/Q056.md) (resolved)
   - Owner: unassigned
-  - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
+  - Next: Determine whether several uses of W at arity three still preserve W → W in Q232.
 
 - [Q057: Can exact retyping be proved for every list of trailing atomic variables?](../research/questions/Q057.md) (resolved)
   - Owner: unassigned
@@ -1346,7 +1350,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q060: Does one fixed identity operand suffice to test all non-erasing computations at A?](../research/questions/Q060.md) (resolved)
   - Owner: unassigned
-  - Next: C062 reduces the universal question in Q056 to a single fixed identity operand.
+  - Next: C271 answers both the identity test and its generalization. Compare Q232.
 
 - [Q061: Where do head applications at U→U become sufficient to encode full collapse?](../research/questions/Q061.md) (resolved)
   - Owner: unassigned
@@ -2034,7 +2038,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q232: At W → W can two arguments always be lowered exactly while three recover full collapse?](../research/questions/Q232.md) (open)
   - Owner: unassigned
-  - Next: In Q232 test whether existential collapse suffices for the exact operator type outside the canonical family.
+  - Next: Settle exact W → W for repeated calls at maximum arity three beyond C271.
 
 - [Q233: Do two applied occurrences of r suffice for the full non-erasing operator test at W → W?](../research/questions/Q233.md) (resolved)
   - Owner: unassigned
@@ -2042,7 +2046,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q234: Is the one-use projection problem exactly the non-erasing selected computation?](../research/questions/Q234.md) (resolved)
   - Owner: unassigned
-  - Next: In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.
+  - Next: Determine whether several uses of W at arity three still preserve W → W in Q232.
 
 - [Q235: Can the two uses be in one scope with the last argument fixed to r I?](../research/questions/Q235.md) (open)
   - Owner: unassigned
