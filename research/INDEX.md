@@ -1148,6 +1148,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Measure the size of translated types and derivations when using the least schedule, allowing shared intermediate computations.
 
+- [C282: A finite test for arbitrarily many traversals of a port list](../research/claims/C282.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether repeatability of some closed walk is decidable beyond a supplied finite list.
+
+- [C283: A repeatable circuit forces all positive orders with the tests retained](../research/claims/C283.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether an unrolled closed walk can still force the hierarchy when a single vertex must implement several visits.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

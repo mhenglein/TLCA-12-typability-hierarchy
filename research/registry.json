@@ -11067,6 +11067,58 @@
       "reviews": [
         "reviews/2026-12-13-cyclic.md"
       ]
+    },
+    {
+      "id": "C282",
+      "title": "A finite test for arbitrarily many traversals of a port list",
+      "status": "established",
+      "path": "research/claims/C282.md",
+      "owner": "",
+      "next_step": "Determine whether repeatability of some closed walk is decidable beyond a supplied finite list.",
+      "depends_on": [
+        "C268",
+        "C279",
+        "C280"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ReturnJoin.lean",
+        "bridge/TLCA12/ReturnPath.lean",
+        "bridge/TLCA12/ReturnPower.lean",
+        "bridge/TLCA12/ReturnTest.lean",
+        "bridge/TLCA12/ReturnFinite.lean",
+        "notes/2026-12-13-return.md",
+        "paper/repeatable-circuits.tex",
+        "output/pdf/repeatable-circuits.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-return.md"
+      ]
+    },
+    {
+      "id": "C283",
+      "title": "A repeatable circuit forces all positive orders with the tests retained",
+      "status": "established",
+      "path": "research/claims/C283.md",
+      "owner": "",
+      "next_step": "Determine whether an unrolled closed walk can still force the hierarchy when a single vertex must implement several visits.",
+      "depends_on": [
+        "C268",
+        "C273",
+        "C280",
+        "C282"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ReturnSlots.lean",
+        "bridge/TLCA12/ReturnCircuit.lean",
+        "bridge/TLCA12/ReturnHierarchy.lean",
+        "bridge/TLCA12/ReturnCoverage.lean",
+        "bridge/TLCA12/ReturnExamples.lean",
+        "paper/repeatable-circuits.tex",
+        "output/pdf/repeatable-circuits.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-return.md"
+      ]
     }
   ]
 }
