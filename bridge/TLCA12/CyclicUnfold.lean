@@ -1,6 +1,6 @@
-import TLCA12.CyclicPair
+import TLCA12.CyclicTriple
 
-/-! Why the paired instrument works in an arbitrary ordinary solution.
+/-! Why the three projections work in an arbitrary ordinary solution.
 No inversion of an alleged product type is involved. All unfoldings are
 finite substitutions into ordinary open judgments. -/
 namespace TLCA12.Offset.Cyclic
@@ -10,7 +10,7 @@ variable {V : Type} {d : V → List V} {t : V → Nat} {n : Nat}
   {f c : V → Tm} {v : V}
 
 def labels (n : Nat) (f c : V → Tm) (v : V) :=
-  some (test (pair (f v) (badTerm n)) (c v))
+  some (triple (f v) (badTerm n) (c v))
 
 /-- Which projection to use. Only a left projection needs a rank check. -/
 def Feed (d : V → List V) (t : V → Nat) (n : Nat) (f : V → Tm) :=
@@ -36,21 +36,21 @@ private theorem localCut {K : List Kind} {A : V → Con K .star} {Γ : OCtx K}
   simpa only [inputs,hu,Option.map_some,Option.getD_some] using hy u
 
 private theorem atRight (n : Nat) (x w : Tm) (σ : Nat → Tm) :
-    Steps (right ((test (pair x (badTerm n)) w).sub σ)) (badTerm n) := by
-  rw [testCut,pairCut,badSub]
-  exact (Steps.ap (testSteps ..) (.refl _)).trans (rightSteps ..)
+    Steps (right ((triple x (badTerm n) w).sub σ)) (badTerm n) := by
+  rw [tripleCut,badSub]
+  exact rightSteps ..
 
 private theorem atLeft (n : Nat) (x w : Tm) (σ : Nat → Tm) :
-    Steps (left ((test (pair x (badTerm n)) w).sub σ)) (x.sub σ) := by
-  rw [testCut,pairCut,badSub]
-  exact (Steps.ap (testSteps ..) (.refl _)).trans (leftSteps ..)
+    Steps (left ((triple x (badTerm n) w).sub σ)) (x.sub σ) := by
+  rw [tripleCut,badSub]
+  exact leftSteps ..
 
 private theorem expand {K : List Kind} {A : V → Con K .star} {r : Nat} {Γ : OCtx K}
     (feed : Feed d t n f) (sol : ∀ u, Node r d (labels n f c) A u)
     (init : ∃ z : V → Tm, ∀ u, Ranked r Γ (z u) (A u)) (k : Nat) :
     ∃ y : V → Tm, ∀ u, Ranked r Γ (y u) (A u) ∧ Steps (right (y u)) (badTerm n) ∧
       (t u < k → Steps (left (y u)) (badTerm n)) := by
-  let next (z : V → Tm) (u : V) := (test (pair (f u) (badTerm n)) (c u)).sub (inputs d z u)
+  let next (z : V → Tm) (u : V) := (triple (f u) (badTerm n) (c u)).sub (inputs d z u)
   have typed (z : V → Tm) (hz : ∀ u, Ranked r Γ (z u) (A u)) (u : V) :
       Ranked r Γ (next z u) (A u) := localCut ((sol u).2 _ rfl) hz
   induction k with
@@ -72,7 +72,7 @@ private theorem expand {K : List Kind} {A : V → Con K .star} {r : Nat} {Γ : O
       change Steps (left (inputs d z u i)) _
       simpa only [inputs,hw,Option.map_some,Option.getD_some] using (hz w).2.2 (by omega)
 
-/-- Inversion retains the erased test. Two chosen projections would
+/-- Inversion recovers the third field. Two chosen projections would
 give a typing of a closed, nonnormalizing self-application. -/
 theorem impossible (fin : FiniteGraph V) (feed : Feed d t n f) (bad : Challenge d n c v) :
     ¬ Unbounded d (labels n f c) := by
@@ -98,12 +98,14 @@ theorem impossible (fin : FiniteGraph V) (feed : Feed d t n f) (bad : Challenge 
         exact .ap (read i u hu) (.refl _)
       · rw [eq,Tm.sub]
         exact .ap (read i u hu) (read j w hw)
-    have main : Ranked r ((d v).map A) (test (pair (f v) (badTerm n)) (c v)) (A v) :=
+    have main : Ranked r ((d v).map A) (triple (f v) (badTerm n) (c v)) (A v) :=
       (sol v).2 _ rfl
-    obtain ⟨B,_,_,arg⟩ := main.inv_ap
-    have gg := wrong.ranked (localCut arg (fun u => (hy u).1))
+    have built := localCut main (fun u => (hy u).1)
+    rw [tripleCut] at built
+    obtain ⟨L,Δ,B,arg⟩ := lastField built
+    have gg := wrong.ranked arg
     apply forbidden n (r := r) (T := B)
-    apply Ranked.unrename (Γ := Γ) (fun _ => Γ.length)
+    apply Ranked.unrename (Γ := Δ) (fun _ => Δ.length)
     · simpa only [Tm.ren,badRen] using gg
     · intro i T h
       simp at h
