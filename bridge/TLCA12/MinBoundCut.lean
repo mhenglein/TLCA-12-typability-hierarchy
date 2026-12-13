@@ -11,7 +11,7 @@ namespace TLCA12.MinBoundCut
 open FomegaCollapse
 open FomegaCollapse.Tm
 
-private theorem nodes_pos (t : Tm) : 0 < t.nodes := by
+theorem nodes_pos (t : Tm) : 0 < t.nodes := by
   induction t <;> simp [Tm.nodes] <;> omega
 
 private theorem applyArgs_nodes (f : Tm) (xs : List Tm) :
@@ -144,7 +144,7 @@ theorem z_z : EndAt 0 (.lam (.lam (.ap (.var 1) (.var 1)))) := by
 
 open TLCA12.MinBound (NoAt unused_endAt_zero)
 
-private theorem closed_lam {t : Tm} (hc : t.Below 0) (hn : t.Normal) :
+theorem closed_lam {t : Tm} (hc : t.Below 0) (hn : t.Normal) :
     ∃ b, t = .lam b := by
   induction t with
   | var i => simp [Tm.Below] at hc
@@ -153,7 +153,7 @@ private theorem closed_lam {t : Tm} (hc : t.Below 0) (hn : t.Normal) :
     obtain ⟨b, eb⟩ := ihf hc.1 hn.1
     exact (hn.2.2 b eb).elim
 
-private theorem nodes_one {t : Tm} (h : t.nodes = 1) :
+theorem nodes_one {t : Tm} (h : t.nodes = 1) :
     ∃ i, t = .var i := by
   cases t with
   | var i => exact ⟨i, rfl⟩

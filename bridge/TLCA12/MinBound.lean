@@ -14,10 +14,10 @@ namespace TLCA12.MinBound
 open FomegaCollapse
 open FomegaCollapse.Tm
 
-private def bottom (V : List Kind) : Con V .star :=
+def bottom (V : List Kind) : Con V .star :=
   .all .star (.var .top)
 
-private theorem bottom_fits (V : List Kind) : (bottom V).Fits 0 := by
+theorem bottom_fits (V : List Kind) : (bottom V).Fits 0 := by
   simp [bottom, Con.Fits, Kind.order]
 
 -- Adapted from Xuyang Peng’s private proof in FomegaCollapse.NormalTerms.
@@ -247,11 +247,11 @@ theorem spineBound {m r : Nat} {xs : List Tm} (h : EndAt r (spine m xs)) :
   apply Left.binders
   simpa only [Nat.zero_add] using (Left.here (i := m)).args xs
 
-private def receiver : Nat → Con [] .star
+def receiver : Nat → Con [] .star
   | 0 => bottom []
   | m+1 => .arr (bottom []) (receiver m)
 
-private theorem fits (n : Nat) : (receiver n).Fits 0 := by
+theorem fits (n : Nat) : (receiver n).Fits 0 := by
   induction n with
   | zero => exact bottom_fits _
   | succ n ih => exact ⟨bottom_fits _,ih⟩
@@ -276,7 +276,7 @@ private theorem run {Γ : OCtx []} {xs : List Tm} {f : Tm} {m : Nat}
     | succ m =>
       exact ih (m := m) (.ap op a) (Nat.le_of_succ_le_succ num) b
 
-private theorem wrap {Γ : OCtx []} {t : Tm} {m : Nat}
+theorem wrap {Γ : OCtx []} {t : Tm} {m : Nat}
     (h : Ranked 0 (List.replicate m (bottom []) ++ Γ) t (bottom [])) :
     Ranked 0 Γ (Nat.repeat Tm.lam m t) (receiver m) := by
   induction m generalizing Γ with
