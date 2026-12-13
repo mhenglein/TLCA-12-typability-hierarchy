@@ -64,7 +64,7 @@ private theorem potential (ng : ¬ Growing G a b) (h : Justified G a b l t)
     rw [Nat.succ_mul]
     omega
 
-private theorem ceiling {Y : Type} (f : Y → Nat) (ys : List Y) :
+theorem ceiling {Y : Type} (f : Y → Nat) (ys : List Y) :
     ∃ n, ∀ y ∈ ys, f y ≤ n := by
   induction ys with
   | nil => exact ⟨0,by simp⟩

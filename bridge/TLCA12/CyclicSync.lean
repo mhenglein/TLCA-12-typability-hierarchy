@@ -22,7 +22,7 @@ def Complete (D : Alphabet X) (G : Diagram V E X) :=
   ∀ a b, D.dep a b → ∃ s t, Solved a b G s t
 
 omit [DecidableEq X] in
-private theorem dropMono {u v : List X} (h : u <+: v) (n : Nat) :
+theorem dropMono {u v : List X} (h : u <+: v) (n : Nat) :
     u.drop n <+: v.drop n := by
   obtain ⟨w,rfl⟩ := h
   by_cases le : n ≤ u.length
@@ -31,7 +31,7 @@ private theorem dropMono {u v : List X} (h : u <+: v) (n : Nat) :
     exact List.nil_prefix
 
 omit [DecidableEq X] in
-private theorem comparableLeft {u v w : List X} (h : Comparable u v)
+theorem comparableLeft {u v w : List X} (h : Comparable u v)
     (p : w <+: v) : Comparable u w := by
   rcases h with hu|hu
   · exact List.prefix_or_prefix_of_prefix hu p
