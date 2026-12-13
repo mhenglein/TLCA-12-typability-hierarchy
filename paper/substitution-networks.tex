@@ -1,0 +1,329 @@
+% Build from the repository root with python3 paper/build.py
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\paperinfo{When do separate type checks compose?}{RESEARCH NOTE}{6}%
+  {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
+\begin{document}
+
+\paperpage{Composition}{When do separate type checks compose?}
+
+\lead{A program expects an input of type A. Its supplier has a type
+obtained from A by substitution. When is it safe to plug the two programs
+together? The answer depends on entire paths through the program, even
+if every individual check is in System F.}
+
+\heading{The rule under test}
+
+Use Curry assignment with constructor β-conversion. In Fᵣ every
+constructor used has order at most r, including those used to
+instantiate quantifiers. The base kind has
+order zero and \(i\to j\) has order \(\max(\mathrm{ord}(i)+1,\mathrm{ord}(j))\).
+Thus F₀ is System F. Xuyang Peng proved that every Fω-typable term has
+an F₁ typing. Here we ask which typings can work together.
+
+Fix a finite ordered tree. Give each node a raw program with one input
+slot per child and no other free variables. Write a word on each edge. A letter denotes a simultaneous
+kind-preserving substitution of a finite parameter context into itself.
+Use one interpretation throughout the tree. Read words left to right,
+so \(A\cdot ab=(A\cdot a)\cdot b\).
+
+At a node with children \(1,\ldots,n\), check the program M as follows.
+\formula{x_1:B_1,\ldots,x_n:B_n\vdash M:T,\qquad
+          \text{child }i\text{ returns }B_i\cdot w_i.}
+Choose declarations, parameters and actions jointly. All typing rules
+must fit r, as must slot types and the images of parameters of order
+at most r. An ordinary check uses identity substitutions.
+
+\heading{Theorem 1. Exact criterion for trees}
+
+Use the compatibility test on page 2. For any fixed \(r\ge0\), the
+following conditions are equivalent.
+
+1. All root-to-node words, including the empty path, are pairwise
+compatible.
+
+2. For every labelling of the tree by raw programs, the two checks
+agree at r. The declarations and derivations may change.
+
+3. Whenever β-normal node programs pass the joint check at r, the
+closed term obtained by simultaneous, capture-free substitution from
+the leaves upwards is typable at some finite order.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetTree.lean}{Programs and checks}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetCut.lean}{Both directions}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetFan.lean}{One layer}}
+\pengref
+\finishpage
+
+\paperpage{Positive direction}{Find one continuation for all paths}
+
+\lead{Substituting in a typing changes all its declarations together.
+The task is to choose one substitution at a parent which every child
+can match.}
+
+\heading{Compatibility of words}
+
+The alphabet has decidable equality and a reflexive symmetric dependence
+relation. Adjacent independent letters may trade places. Write \(\sim\)
+for equality up to these swaps. Require their actions to commute up to
+constructor conversion on every proper type. No equation is required
+for a dependent pair.
+
+Project two words onto each dependent pair of letters by deleting all
+other letters. Include pairs of equal letters. Call the words compatible
+if one projection is a prefix of the other for each pair. The direction can
+change from pair to pair. For example, two independent letters a,b
+have the common continuation \(ab\sim ba\). With dependence, a and b
+are incompatible when distinct.
+
+Classical trace theory gives the two-word argument. Compatible words
+are \(px,py\) up to swaps, with all letters of x independent of all
+letters of y. To see this, move the first letter of one word to the front
+of the other if present. Any dependent letter before it would violate
+the prefix test. Cancel this common letter. If absent, it commutes
+past the whole other word and goes into x. Induct on the first word.
+
+The common extension \(pxy\) projects to one of the two old projections
+on each dependent pair. Hence it remains compatible with every word
+compatible with both. Induction gives a common extension z for the
+entire finite family. Conversely, prefixes of z pass the test. Equal
+projections imply equal traces by the same factorization, so a common
+left prefix can be cancelled.
+
+\heading{Use the continuation}
+
+Apply z to the entire root judgment. For a child edge w, write
+\(z\sim ws\). Each path u from that child has \(wu\) as a prefix of z
+up to swaps. Cancellation gives u as a prefix of s. Repeat with s below
+the child. Its result is now \((B\cdot w)\cdot s\), convertible to
+\(B\cdot z\). This gives an ordinary check with root result \(T\cdot z\).
+Identity actions give the converse. Ordinary substitution proves
+condition 3, even without normality.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/SchemeTrace.lean}{Factorization}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetJoin.lean}{Finite joins}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetTree.lean}{Cancellation and typing}}
+\refrow{TRACES}{%
+  \href{https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui/Ulmer_Informatik_Berichte/1997/UIB_1997-01.pdf\#page=7}{Messner, Pattern Matching in Trace Monoids (1997), Lemma 3.1}}
+\pengref
+\finishpage
+
+\paperpage{Negative direction}{Two legal checks can produce a loop}
+
+\lead{Every failure has a uniform explanation. One slot is used as a
+function, a second as its argument. Both can be supplied by the very
+same closed abstraction.}
+
+\heading{The two branches}
+
+Write \(\Delta=\lambda x.x\,x\), \(I=\forall X.X\to X\) and \(H=I\to I\).
+In F₀, \(\Delta:H\) by taking \(x:I\) and instantiating its first occurrence
+at I. Suppose two paths conflict. Ignore their shared edges at the top.
+The remaining words u,v are still incompatible, since a common extension
+would also work after restoring the common prefix.
+
+Choose a proper P with \(P\cdot u=I\) and \(P\cdot v=H\).
+Here is the finite interpolation argument in this case. Watch a dependent
+pair whose projections first disagree at some position. Use a finite
+machine which follows their common prefix, then chooses I or H at that
+position. An earlier mismatch can go straight to I. Labels stay fixed.
+Give each pending state its own
+ground variable. A letter sends that variable to the next variable or
+to the chosen closed type. Unwatched letters act identically. Independent
+letters commute because at most one changes anything. Take P to be the
+initial variable. These substitutions already fit order zero.
+
+At the fork type the program \(x\,y:I\) with \(x:P\to I,\ y:P\).
+Along each branch use the appropriate input variable to relay the
+required type. At the selected endpoints both demands have become H,
+so put Δ there. Unused branches can be filled with Δ throughout at H.
+Relay I back to the root. Every local program is normal. The assembled
+program is literally
+\highlight{\Delta\,\Delta=(\lambda x.x\,x)(\lambda x.x\,x).}
+It cannot be typed at any order. The formal proof uses Peng’s collapse
+and the earlier F₁ head normalization theorem.
+
+\heading{Why one level can miss the problem}
+
+Let distinct a,b be dependent. Label both edges leaving the root by a.
+Continue one with b and the other with a. Each group of siblings passes
+the test. The paths ab and aa fail. The fault lies in checking different
+instances independently. Ordinary typed substitution remains valid.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetTreeBad.lean}{All shapes}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetLoop.lean}{No loop}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetChecks.lean}{Deeper example}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/SchemeCriterion.lean}{Two closed labels}}
+\pengref
+\finishpage
+
+\paperpage{Shared programs}{What changes when a supplier is shared?}
+
+\lead{A tree gives each occurrence its own proof. In a finite directed
+graph ask for one declaration per vertex. We can now also test a
+relationship between two types along each edge.}
+
+\heading{A more general edge condition}
+
+Each vertex v has an ordered input list and at most one raw definition.
+A missing definition is an external input. Choose one proper type
+\(A_v\) per vertex and a type \(B_e\) for each port e. A slot lists a port, which can recur. For a defined
+vertex check its program at \(A_v\) under these slots. Port e has a
+supplier u and words \(a_e,b_e\). Its occurrence at v adds an edge
+\(u\to v\). Even an unused port must pass the test
+\formula{x:A_u\cdot a_e\ \vdash x:B_e\cdot b_e.}
+Use the same substitutions everywhere. This variable judgment permits
+all ordinary polymorphic rules. A cycle imposes constraints on typings.
+It gives no rule of recursive computation.
+
+Ordinary sharing takes \(B_e=A_u\) and identity actions. Let \(R_i(p)\)
+be any condition on labelling p at order i such that for every i and p,
+\formula{\text{ordinary solvability}\Rightarrow R_i(p)
+  \Rightarrow\text{joint solvability with the port tests}.}
+For example, one may require conversion in place of the variable judgment.
+
+\heading{Theorem 2. A hierarchy between these two bounds}
+
+Suppose every b word commutes with every a and every b word up to
+independent swaps. There is no condition between two a words.
+For fixed \(r\ge1\),
+\highlight{\big[\forall p.\;(\exists i.\,R_i(p))\Rightarrow R_r(p)\big]
+  \quad\Longleftrightarrow\quad\text{the graph is acyclic}.}
+
+On an acyclic graph, R and ordinary sharing agree at every order,
+including zero. On a cyclic graph, for each \(j\ge0\) there is a total
+labelling by β-normal programs satisfying R at i exactly for \(i>j\).
+This last assertion needs only commutation between a and b words.
+
+For ordinary sharing the corresponding dichotomy was proved in
+\emph{When types feed back}. Acyclic definitions can be assembled as
+nested lets, lowered by Peng’s theorem, then recovered by inversion.
+The issue here is whether the edge tests lose that distinction.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/Offset.lean}{Definitions}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetCriterion.lean}{Theorem 2}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/NetworkLet.lean}{Nested lets}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/output/pdf/when-types-feed-back.pdf}{Ordinary sharing}}
+\pengref
+\finishpage
+
+\paperpage{The construction}{Align one whole judgment at a time}
+
+\heading{From a schedule to exact sharing}
+
+Choose a word \(s_v\) for each vertex v. For every edge \(e:u\to v\)
+seek words w,z with
+\highlight{s_v\sim b_e w,\qquad a_e w\sim s_u z.}
+Apply \(s_v\) to the consumer’s entire typing. The edge proof acted on
+by w now allows a variable of type \((A_u\cdot s_u)\cdot z\) to serve
+the required input \(B_e\cdot s_v\).
+
+Declare u at the universal closure of \(A_u\cdot s_u\). Instantiate
+this closed declaration by z at the use. Cut in the resulting variable
+derivation for every slot. All inputs are now closed, so generalize the
+output over the parameters as well. Unused higher kinds are dropped
+before closing. This construction works at the original order, on any
+graph admitting the displayed schedule.
+
+Visit suppliers before consumers on a finite acyclic graph. Sources
+take the empty word. For \(s_v\) concatenate the blocks \(b_e s_u\)
+for the incoming edges. By induction each \(s_u\) is a product of b
+words. Thus any block can move first. If the rest is y,
+take \(w=s_u y\) and \(z=a_e y\). Moving \(a_e\) past \(s_u\) proves
+the second equation.
+
+\heading{A sharper test when every a word is empty}
+
+Trace paths backwards from each vertex through its suppliers. Append
+whole b words in encounter order. A finite acyclic graph admits a
+schedule exactly when the paths starting at each vertex are pairwise
+compatible. Necessity follows by following the equations backwards.
+For sufficiency choose at v the finite join of the incoming blocks
+instead of concatenating them. Every dependent projection of a block
+is the projection of an actual path by induction. The blocks therefore
+pass the test on page 2. Their join has the same property and extends
+each block, giving the two equations.
+
+For example, take one supplier and two ports with b words \(x,xy\)
+for distinct dependent letters x,y. They fail to commute. The consumer
+can still use \(xy\) and the supplier the empty word.
+
+This characterizes the existence of a schedule. When branches meet
+again, Theorem 1 can assign their copies different programs. It leaves
+open the necessity of this scheduling test for equality of solvability
+with one definition per vertex.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetPlan.lean}{Construction}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetClose.lean}{Parameters}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetLower.lean}{Types}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetTrail.lean}{Shared paths}}
+\pengref
+\finishpage
+
+\paperpage{Lower bounds}{A cycle still forces iteration}
+
+\heading{Collect the two products in opposite orders}
+
+Route the body of Peng’s normal witness \(M_j=\lambda x.m_j\) at one
+vertex on a cycle. Relay the chosen input variable at the others.
+Elsewhere use identities or further relays from the cycle. Ordinary
+sharing works above j by
+Peng’s endomorphism typing. For the lower bound, invert the renaming
+at each program. Acting by its incoming b word and using the edge
+test gives one segment \(x:A\cdot a\vdash m:B\cdot b\).
+
+Suppose the next segment is \(x:B\cdot c\vdash x:C\cdot d\).
+Act on the first by c, the second by b. Commuting b past c aligns the
+two middle types. Cut gives \(x:A\cdot ac\vdash m:C\cdot db\).
+Thus traversing the cycle gives
+\formula{M_j:(P\cdot u)\to(P\cdot v),}
+where u is a product of a words and v a reversed product of b words.
+They commute even when neither group commutes internally.
+
+The iteration bound from \emph{Which substitution paths preserve
+typability?} now rules out order \(i\le j\). In brief, moving u past v
+gives n composable instances from \(P\cdot u^n\) to \(P\cdot v^n\),
+with powers denoting repetition. The context, argument variable and
+types may depend on n. Each substitution adds at most a constant to
+raw type depth. The number of quantifier rules per branch stays bounded.
+At \(i\le j\), the depth bound for the unrolled term
+would then bound \(2^n\) by a fixed quadratic for all n (path paper, p. 5).
+This proves the cyclic part of Theorem 2.
+
+\heading{Several judgments from one unknown type}
+
+Take finitely many vertices and ports. Give every output and port
+its own word from a single root type.
+Assume compatible occurrences have the same supplier, counting an
+output as its own supplier. For each port require that the output word
+followed by \(a_e\) equals the port word followed by \(b_e\) up to swaps.
+
+These judgments fall between the bounds on page 4. The equalities
+give the edge tests. Conversely close an ordinary solution by replacing
+all free parameters uniformly by closed constructors of fitting order.
+Assign each occurrence its supplier’s closed type. Compatible words
+agree, so the earlier finite interpolation theorem realizes them all
+from one root up to conversion. Theorem 2 applies whenever its
+commutations hold. Arbitrary simultaneous equations remain open.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetCycle.lean}{Circuit}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/SchemeRun.lean}{Iteration}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetPaths.lean}{One root}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/SchemeLabels.lean}{Interpolation}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/output/pdf/substitution-paths.pdf}{Path paper}}
+\pengref
+\finishpage
+
+\end{document}

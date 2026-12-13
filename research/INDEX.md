@@ -1108,6 +1108,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine whether several uses of W at arity three still preserve W → W in Q232.
 
+- [C272: Exact safety for composition trees of substitution instances](../research/claims/C272.md) (established)
+  - Owner: unassigned
+  - Next: Does the test remain necessary with one program for each shared supplier?
+
+- [C273: Constructor order for networks with substituted input and output types](../research/claims/C273.md) (established)
+  - Owner: unassigned
+  - Next: Find the weakest equations on the two families of words that still force the cyclic hierarchy.
+
+- [C274: Compatible paths characterize simultaneous schedules on acyclic graphs](../research/claims/C274.md) (established)
+  - Owner: unassigned
+  - Next: Decide when all programs can be shared without a common schedule.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
