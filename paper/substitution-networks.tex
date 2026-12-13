@@ -1,7 +1,7 @@
 % Build from the repository root with python3 paper/build.py
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca12}
-\paperinfo{When do separate type checks compose?}{RESEARCH NOTE}{6}%
+\paperinfo{When do separate type checks compose?}{RESEARCH NOTE}{8}%
   {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
 \begin{document}
 
@@ -48,6 +48,9 @@ agree at r. The declarations and derivations may change.
 3. Whenever β-normal node programs pass the joint check at r, the
 closed term obtained by simultaneous, capture-free substitution from
 the leaves upwards is typable at some finite order.
+
+For shared suppliers, pages 4–8 also ask when we can lower the order
+and recover one ordinary declaration per supplier at the same time.
 
 \startrefs
 \refrow{PROOFS}{%
@@ -257,9 +260,9 @@ for distinct dependent letters x,y. They fail to commute. The consumer
 can still use \(xy\) and the supplier the empty word.
 
 This characterizes the existence of a schedule. When branches meet
-again, Theorem 1 can assign their copies different programs. It leaves
-open the necessity of this scheduling test for equality of solvability
-with one definition per vertex.
+again, Theorem 1 can assign their copies different programs. Pages 7–8
+give a separate proof that the schedule is necessary for universal
+agreement with ordinary sharing, for finitely many ports.
 
 \startrefs
 \refrow{PROOFS}{%
@@ -323,6 +326,117 @@ commutations hold. Arbitrary simultaneous equations remain open.
   \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/OffsetPaths.lean}{One root}\hspace{13bp}%
   \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/bridge/TLCA12/SchemeLabels.lean}{Interpolation}\hspace{13bp}%
   \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe9ab79bf7a947bf1354cfd937aeeb578b509673/output/pdf/substitution-paths.pdf}{Path paper}}
+\pengref
+\finishpage
+
+\paperpage{Rejoining paths}{The converse with shared suppliers}
+
+\lead{Unfolding a graph into a tree lets us give two copies of a
+supplier different programs. We can avoid that freedom. One closed
+program will do for all sources feeding the conflict.}
+
+\heading{Theorem 3. Exact sharing on acyclic graphs}
+
+Take finite sets of vertices and ports, an acyclic graph and empty
+producing words \(a_e\). Receiving words \(b_e\) are arbitrary. At
+any fixed \(r\ge0\) the following are equivalent.
+
+1. All backwards paths starting at the same vertex are pairwise
+compatible. Equivalently, there is a schedule (page 5).
+
+2. For every labelling, solvability of the variable tests at r agrees
+with ordinary sharing at r.
+
+3. Every total β-normal labelling that passes with literal equality
+in each port test at r admits ordinary sharing at some order.
+
+The schedule proves \(1\Rightarrow2\), and \(2\Rightarrow3\) is immediate.
+We prove the converse by constructing a single total normal labelling
+passing the literal tests at every order and failing ordinary sharing
+at every order.
+
+\textbf{Descent on any finite graph.} Keep the empty producing words.
+Every labelling passing at some order admits ordinary sharing at a fixed
+\(r\ge1\) exactly when the graph is acyclic and condition 1 holds.
+Indeed condition 2 permits ordinary lowering on acyclic graphs.
+A cycle violates descent by Theorem 2, since ordinary solutions pass
+even the literal tests. Total normal labels detect both failures.
+
+\heading{Select one path per vertex}
+
+Choose a dependent pair witnessing failure. Work with projected
+words. Visit suppliers first. At a source set \(s_v\) empty. Else choose
+a longest block \(b_e s_u\) among all incoming edges \(e:u\to v\), and set
+\(s_v\) equal to it. If the blocks at every vertex were prefix-comparable,
+every projected path from v would be a prefix of \(s_v\), by induction.
+Thus two blocks at some vertex clash. Call them \(pL,pR\), removing
+the longest common prefix p and orienting so \(|L|\le|R|\).
+
+Write \(F(A)=A\to I\) for the operation on page 3’s identity type I.
+We need types K for the blocks and their suffixes such that
+\highlight{K(cw)\cdot c=K(w),\qquad K(pL)=F(K(pR)).}
+For example, let a supplier relay a single input marked x. Use its
+output twice at a client, with words empty and y. For distinct dependent
+x,y the two paths are x and yx. Take \(K(x)=F^2(X), K(yx)=F(X)\) and
+\(K(\epsilon)=F^3(I)\). Send X to \(F(I)\) under x and to \(F(X)\) under y.
+The client can apply the first slot to the second. Both receive the
+same supplier declaration after their respective substitutions.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e2f269cab699b5b188f4e764cf573bb4f20561cc/bridge/TLCA12/Rejoin.lean}{Equivalences}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e2f269cab699b5b188f4e764cf573bb4f20561cc/bridge/TLCA12/RejoinChoice.lean}{Selection}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e2f269cab699b5b188f4e764cf573bb4f20561cc/bridge/TLCA12/RejoinRoute.lean}{Relays and cut}}
+\pengref
+\finishpage
+
+\paperpage{Construction}{How one type serves both paths}
+
+\heading{Levels and equivalence classes}
+
+Identify \(tL\) with \(tR\) for every word t and take equivalence closure.
+Let \(d=|R|-|L|\). If \(d>0\), put \(h(w)=\lfloor |w|/d\rfloor\).
+If \(d=0\), use \(2|w|\) plus one if w ends in R. Prepending never
+lowers h, and \(h(tR)=h(tL)+1\).
+
+Tag a nonempty word cw by \((c,[w],h(cw)-h(w))\). Each generating
+pair with nonempty t has equal tags. The sole exception \(L,R\) has
+different first letters. Thus along any chain the tag either stays fixed
+or switches between these two exceptional tags. Two equivalent words
+beginning with c have identical tags. The empty word is alone in its class.
+
+Choose an odd \(N=2n+1\) at least as large as every level in the finite
+list of all port blocks and their suffixes, including unused ports. Give each represented nonempty class a
+ground name X and set \(X_{[\epsilon]}=I\). Put
+\highlight{K(w)=F^{N-h(w)}(X_{[w]}).}
+Letter c sends \(X_{[cw]}\) to \(F^{h(cw)-h(w)}(X_{[w]})\).
+Equal tags make the rule unambiguous. Unspecified images can be I.
+Unwatched letters act identically, so independent letters commute.
+The extra arrows restore the level drop exactly. The two blocks
+share their name and differ by one arrow, as required on page 7.
+
+\heading{Force a loop}
+
+Use \(g_0=\Delta,\ g_{j+1}=\lambda x.x\,g_j\). Induction gives
+\(g_j:F^{2j+1}(I)\), and \(g_{j+1}\,g_{j+1}\) reduces in two steps to
+\(g_j\,g_j\). Thus \(g_n:K(\epsilon)\), but \(g_n\,g_n\) has no typing.
+
+At strict predecessors of the conflict declare \(K(s_v)\). Return
+\(g_n\) at an empty path and relay the chosen slot otherwise. Any port
+from such a predecessor u gets \(K(b_e s_u)\), even at other clients.
+At the conflict, the application has type I. Give all remaining
+vertices the identity at I and all remaining ports type I. All literal
+tests hold. Ordinary sharing would let us substitute \(g_n\) at the
+predecessors in topological order and type \(g_n\,g_n\) at the conflict.
+This contradicts subject reduction and page 3.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e2f269cab699b5b188f4e764cf573bb4f20561cc/bridge/TLCA12/RejoinLevels.lean}{Levels}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e2f269cab699b5b188f4e764cf573bb4f20561cc/bridge/TLCA12/RejoinClasses.lean}{Classes}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e2f269cab699b5b188f4e764cf573bb4f20561cc/bridge/TLCA12/RejoinTable.lean}{Finite table}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e2f269cab699b5b188f4e764cf573bb4f20561cc/bridge/TLCA12/RejoinAction.lean}{Substitutions}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e2f269cab699b5b188f4e764cf573bb4f20561cc/bridge/TLCA12/RejoinLoop.lean}{Inhabitants}}
 \pengref
 \finishpage
 
