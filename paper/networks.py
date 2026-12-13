@@ -16,6 +16,8 @@ BASE = ("https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/"
 
 
 class Sheet(Page):
+    pages = 4
+
     def __init__(self, pdf, page, topic, title, links):
         self.pdf, self.number, self.links = pdf, page, links
         self.put(L, 39, "TLCA   /   12     •     RESEARCH NOTE", "Bold", 9, SEA)
@@ -38,7 +40,7 @@ class Sheet(Page):
         self.put(L + 59, 783, "Collapse and Separation in the System Fω Typability Hierarchy (2026)",
                  "Sans", 9.1, SEA, url=PAPER)
         self.put(L, 811, "13 December 2026     /     TLCA 12 typability hierarchy project", "Sans", 8.6, GREY)
-        self.put(R, 811, f"{self.number}   /   4", "Bold", 9, INK, "right")
+        self.put(R, 811, f"{self.number}   /   {self.pages}", "Bold", 9, INK, "right")
         self.pdf.showPage()
 
     def spectrum(self):
