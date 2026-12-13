@@ -145,7 +145,7 @@ def compose():
            "The middle judgment allows B to be an instance of A. Equating the three "
            "types would discard valid solutions.")
     p.heading("Lemma 3. An exact reduction for any abstraction")
-    p.para("Fix the cycle and input positions once. For every body b the resulting system "
+    p.para("Take b with at most x free. With the routing fixed, the system "
            "has an Fᵢ solution exactly when λx.b has type T → T for some T in Fᵢ. "
            "This holds at all finite orders with the same terms.")
     p.para("Proof. From an endomorphism typing, assign T around the cycle. Use the "
@@ -208,7 +208,7 @@ def compose():
     return stream.getvalue(), links
 
 
-def main():
+def render(compose, out, keys):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--fonts", type=Path)
     cli.add_argument("--check", action="store_true")
@@ -218,7 +218,6 @@ def main():
     data, links = compose()
     pages = PdfReader(BytesIO(data), strict=True).pages
     actual = []
-    keys = [TITLE, "Lemma 2", "Lemma 3", "Lemma 4"]
     for page, key in zip(pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 1000:
@@ -227,13 +226,13 @@ def main():
     if actual != links:
         raise ValueError("Missing link")
     if args.check:
-        if OUT.read_bytes() != data:
-            raise SystemExit("Rebuild with python3 paper/networks.py")
+        if out.read_bytes() != data:
+            raise SystemExit(f"Rebuild {out.name} using this script without --check")
     else:
-        OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_bytes(data)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
     print("PASS", sha256(data).hexdigest())
 
 
 if __name__ == "__main__":
-    main()
+    render(compose, OUT, [TITLE, "Lemma 2", "Lemma 3", "Lemma 4"])
