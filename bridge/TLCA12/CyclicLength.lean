@@ -4,8 +4,8 @@ import TLCA12.Dual
 Arithmetic boundary cases for the length abstraction used in cyclic
 two-sided substitution networks.
 
-The general finite-graph dichotomy is tracked in issue #268.  The unit
-self-loop below is fully checked here.  It isolates the sign convention:
+CyclicMax proves the general finite-graph dichotomy. The unit
+self-loop below isolates the sign convention.
 the loop is stable exactly when its giving length is at least its taking
 length.  In the opposite direction the loop itself is a growing witness.
 -/
