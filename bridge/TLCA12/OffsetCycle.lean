@@ -78,22 +78,4 @@ theorem backwards (cross : Cross D G) (h : At D r G (fun v => some (c.label b v)
     exact relay cross (h.out _) ih f
   exact runs cross (h.out _) (c.propagate P base step _ (c.link _ c.start).2)
 
-omit [DecidableEq V] in
-theorem hierarchy (cross : Cross D G) (cyc : ¬ Acyclic G.d) (j : Nat) :
-    ∃ t : V → Tm, (∀ v, (t v).Normal) ∧
-      ∀ i, At D i G (fun v => some (t v)) ↔ j < i := by
-  classical
-  obtain ⟨c⟩ := circuit cyc
-  obtain ⟨b,hb⟩ : ∃ b, Tm.witness j = .lam b := ⟨_,rfl⟩
-  have hn := Tm.witness_normal j
-  rw [hb] at hn
-  refine ⟨c.label b,c.normal hn,fun i => ⟨fun h => ?_,fun e => ?_⟩⟩
-  · have run := backwards c cross h
-    rw [← hb] at run
-    exact (Scheme.hierarchy i j).2.2.mp run
-  · apply free
-    apply c.forward
-    rw [← hb]
-    exact (witness_exact_order j i).mpr e
-
 end TLCA12.Offset
