@@ -184,6 +184,25 @@ OFFSETS += ["TLCA12.Offset.LongPath." + n for n in (
     "finiteCost", "lower", "hierarchy", "obstruct", "callsSize", "sizeZero",
     "sizeSucc", "Route.append", "Route.take", "cycle", "fromTour", "uniform_iff",
 )]
+OFFSETS += ["TLCA12.Offset.Aperiodic." + n for n in (
+    "same_side", "apart_side", "push_append", "load_same", "load_append", "fixed",
+    "Machine.events_length", "Machine.events_add", "Machine.step_load", "Machine.simulate",
+    "Machine.periodic_of_twice", "Machine.periodic_of_tour", "front", "window",
+    "Machine.window_step", "Machine.finite_path", "Machine.route", "Machine.long",
+    "Machine.advance", "Machine.orbit", "Machine.sequence", "Machine.tour_of_period",
+    "Machine.tour_iff", "Table.moving", "Table.staying", "Table.stretch", "Table.shrink",
+    "Table.periodic_iff", "Table.tour_iff", "finite_list", "pairs_all", "Machine.orders",
+    "Machine.single", "Table.all", "Table.reduction", "Smart.zeros_succ", "Smart.split",
+    "Smart.searches", "Smart.expose", "Smart.first", "Smart.zeros_add", "Smart.zeros_blank",
+    "Smart.unique", "Smart.finite_bound", "Smart.turn", "Smart.start", "Smart.extend",
+    "Smart.escape", "Smart.unframe", "Smart.no_period", "Smart.all", "Smart.counts",
+    "Smart.arity", "Smart.long", "Smart.hierarchy", "Smart.no_tour", "Smart.separation",
+)]
+APERIODIC_FILES = (
+    "AperiodicWord", "AperiodicMachine", "AperiodicWindow", "AperiodicPeriod", "AperiodicStay",
+    "AperiodicFinite", "AperiodicMotion", "AperiodicSearch", "AperiodicZeros",
+    "AperiodicEscape", "AperiodicSmart", "AperiodicExample",
+)
 LONG_PATH_FILES = (
     "LongPathTerm", "LongPathPositive", "LongPathOpen", "LongPathWindow",
     "LongPathBudget", "LongPathRoute", "LongPathChain", "LongPathGrowth",
@@ -352,7 +371,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -375,7 +394,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
