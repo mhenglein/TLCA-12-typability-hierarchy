@@ -43,9 +43,11 @@ def compose():
            "external. Choose a proper type per vertex in one common kind context. Each "
            "term must have its vertex type under the list of input declarations. External "
            "vertices still need types. Every mark must match.")
-    p.para("Fix any r ≥ 1. Every labelling solvable in Fω has a solution in Fᵣ with "
-           "the same marks if and only if every directed cycle contains a mark. In the "
-           "positive case the binary calculus of Xuyang Peng suffices. In the negative "
+    p.para("Fix any r ≥ 1. The following two conditions are equivalent.")
+    p.para("1. For every labelling, if it has an Fω solution respecting the marks, it "
+           "has an Fᵣ solution respecting those same marks.")
+    p.para("2. Every directed cycle contains at least one mark.")
+    p.para("In the positive case the binary calculus of Xuyang Peng suffices. In the negative "
            "case normal definitions can force every positive order, even if we forget "
            "all marks in the target.")
     p.para("We use Curry assignment. F₀ is System F. Constructor order starts at zero "
@@ -92,7 +94,7 @@ def compose():
     p.para("Proof. Normalize type constructors. A variable head in the base environment "
            "ignores all arguments and returns the ground observation. An arrow gives "
            "a block over the arrow between its two observations. At an unused binder "
-           "the caller supplies a constructor, but the body ignores it. This adds a "
+           "the caller supplies a constructor, and the body ignores it. This adds a "
            "block over the same body observation. Formally these statements hold in "
            "every dimension, so shifting the body under a block leaves the conclusion "
            "unchanged. Conversion preserves denotation. This proves the lemma.")
@@ -128,8 +130,8 @@ def compose():
            "last vertex as x. Each other vertex on the cycle returns its predecessor. "
            "Leave other vertices external. A loop needs just b.")
     p.math("C ⊢ b : A               A ⊢ x : B               B ⊢ x : C", highlight=True)
-    p.para("At order r + 1 give the cycle type T throughout. Use a fresh ground "
-           "variable at every leaf of every prescribed shape. Extra inputs may be "
+    p.para("At order r + 1 give the cycle type T throughout. Reuse one fresh ground "
+           "variable for all leaves of all prescribed shapes. Extra inputs may be "
            "ignored. The routed bodies are normal. The formal construction also permits "
            "unmarked branches that copy a predecessor and receive T.")
     p.para("Conversely, take any solution, even one ignoring the marks. Restrict the "
