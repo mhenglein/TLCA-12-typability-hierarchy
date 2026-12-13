@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{Long walks force high constructor order}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a finite network of polymorphic type assignments.
+A port compares two types after applying prescribed words of
+substitutions. Reading the port as a prefix replacement gives
+a notion of feasible walk. If feasible walks have unbounded
+length, then the network supports every positive least
+constructor order, even on normal programs. At a given order
+the program for a vertex depends only on its number of inputs.
+No circuit, route or substitution word enters the program.
+A weighted bound on starting words and a quantitative inversion
+of Xuyang Peng's witness give a proof that also bounds the
+cost of a solution along a single finite walk.
+\end{abstract}
+
+\section{A program independent of the walk}
+
+Xuyang Peng solved Urzyczyn's TLCA Problem 12~\cite{tlca,peng}.
+Every pure term typable in Curry-style \(F_\omega\) has an
+\(F_1\) typing. Requiring its type to have the form \(A\to A\)
+can force any positive constructor order. We ask when partial
+connections between outputs and inputs recover this hierarchy.
+
+Consider feeding each output to the next input after
+specializing the two types separately. If a circuit of such
+steps can run twice, our earlier
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/10fffa26607386d04b312b7a4377c6069fad19a9/output/pdf/finite-copies.pdf}{closed-walk theorem}
+gives normal programs of every positive least order.
+That construction chooses the walk first and gives separate
+tuple components to repeated visits. Here we give one fixed
+program for each arity and order. It works for all diagrams
+that admit arbitrarily long feasible walks. The walks may
+start at different vertices and words, follow different
+routes and end without returning.
+
+\begin{theorem}\label{thm:main}
+For \(j,d\geq0\) there is a \(\beta\)-normal term \(N_{j,d}\)
+in \(d\) slots with the following property.
+In any finite network as in \cref{sec:model} admitting feasible
+walks of every length, label each vertex \(w\) with
+\(N_{j,d(w)}\), where \(d(w)\) is its number of slots. At
+order \(r\) this labelling admits ordinary sharing exactly
+when \(r>j\). The same equivalence holds for the substituted
+variable tests and for every requirement between these two.
+The size, counting variables, applications and abstractions,
+is
+\[
+ |N_{j,d}|=
+ \begin{cases}
+   9+17d & j=0,\\
+   8j+5+21d & j>0.
+ \end{cases}
+\]
+\end{theorem}
+
+The program tests every incoming value with the same two
+arguments. The first argument starts an iteration. The second
+squares a function shared across all the tests. A typing must
+justify \emph{every} call. We can therefore follow a walk after
+the typing is given. The resulting iteration grows too fast
+for any solution at an order \(r\leq j\).
+
+\section{Networks and walks}\label{sec:model}
+
+Use the ordinary Curry rules for variables, application,
+abstraction, generalization over fresh constructor variables,
+instantiation and constructor \(\beta\)-conversion. Kinds have
+orders
+\[
+ \operatorname{ord}(\star)=0,\qquad
+ \operatorname{ord}(I\Rightarrow J)=
+ \max\{\operatorname{ord}(I)+1,\operatorname{ord}(J)\}.
+\]
+The bound \(r\) applies throughout the typing, including
+binder kinds, instantiations and conversion endpoints.
+A proper type has kind \(\star\). Types include arrows and
+universal quantification over constructors. A constructor
+\emph{fits} \(r\) if its kind and every kind in its derivation
+have order at most \(r\). Unused context entries need no such
+bound. Order zero is System~F.
+
+Fix an alphabet with decidable equality and reflexive symmetric
+dependence. Independent letters may be swapped when adjacent.
+Write \(s\sim t\) for equality modulo these swaps. Two
+words \(u,v\) have a \emph{common right extension} if
+\(u a\sim v b\) for some words \(a,b\), possibly empty.
+An action assigns to each letter a simultaneous kind-preserving
+substitution on one finite kind context. Images of variables
+of order at most \(r\) must fit \(r\). Independent substitutions
+commute on all proper types up to conversion. Write \(A\cdot s\)
+for the action of a word, from left to right.
+
+There are finite sets of vertices and ports. Each port \(e\)
+has a supplier \(b(e)\), a giving word \(u_e\) and a taking
+word \(v_e\). Each vertex \(w\) has a finite list of ports
+\(e_1,\ldots,e_{d(w)}\), possibly empty or with repetitions.
+Each occurrence gives an edge \(b(e_i)\to w\).
+For a labelling by terms \(p_w\), the variable tests ask for
+one action and types \(A_w,B_e\) fitting \(r\) with
+\begin{equation}\label{eq:rules}
+\begin{aligned}
+ (z_i:B_{e_i})_i&\vdash_r p_w:A_w &&\text{at every definition},\\
+ z:A_{b(e)}\cdot u_e&\vdash_r z:B_e\cdot v_e &&\text{at every port}.
+\end{aligned}
+\end{equation}
+An undefined vertex is an external input. Our witnesses define
+every vertex. Ordinary sharing uses \(A_{b(e_i)}\) directly at
+each slot. It implies the variable tests by the identity action.
+An intermediate requirement must follow from ordinary sharing
+and imply \cref{eq:rules} at every order and labelling. Examples
+require literal equality or conversion between the compared types.
+
+\begin{definition}
+A feasible walk follows actual slot occurrences in the indicated
+edge direction. It admits a word at each visit so that a step at
+\(e\) changes \(s\) to \(t\) with
+\[
+                 s\sim u_e a,\qquad t\sim v_e a
+\]
+for some word \(a\) depending on the step. There is no fixed
+initial word. A walk of length zero consists of one vertex.
+\end{definition}
+
+\begin{example}\label{ex:alt}
+Let \(a,b\) be distinct dependent letters. A single vertex with
+two slots giving the replacements \(a\mapsto b\) and
+\(b\mapsto a\) admits arbitrarily long alternating walks.
+Each port alone permits just one step. For the two-slot
+network, \cref{thm:main} uses the same term in either order
+of the slots. It also works if both slots are changed to
+\(a\mapsto aa\). No alternation then needs to be encoded.
+\end{example}
+
+\section{The normal program}
+
+Use the notation
+\[
+\begin{gathered}
+ K=\lambda x\,y.x,\qquad D=\lambda f\,x.f(fx),\qquad
+ S(f)=\lambda x.f(fx),\\
+ a_0=K,\qquad a_{i+1}=D,\qquad
+ t_0(f)=f,\qquad t_{i+1}(f)=t_i(f\,a_i).
+\end{gathered}
+\]
+Application associates to the left. The notation \(t_i(M)\)
+means capture-avoiding replacement of the free \(f\) by \(M\).
+Take \(x\) fresh in \(S(f)\). Peng's normal witness is
+\[
+   \lambda z\,f\,k.k\,(z\,a_j)\,(z\,S(f))\,\bigl(t_j(f)\bigr).
+\]
+With \(z_1,\ldots,z_d\) the input variables, put
+\begin{equation}\label{eq:program}
+\begin{aligned}
+ C_0 &= k,\\
+ C_{i+1} &= k\,(z_{i+1}\,a_j)\,(z_{i+1}\,S(f))\,C_i,\\
+ N_{j,d} &= \lambda f\,k.k\,C_d\,k\,t_j(f).
+\end{aligned}
+\end{equation}
+All the calls have variable heads. The seed, the square and the
+tail with variable \(f\) are normal. Each new slot adds
+\(14+|a_j|\) nodes. The tail has one node for \(j=0\) and
+\(8j-3\) nodes for \(j>0\). Adding eight nodes for the
+fixed part gives the size in \cref{thm:main}.
+
+\begin{lemma}\label{lem:upper}
+The indicated labelling admits ordinary sharing at order \(j+1\)
+on every graph.
+\end{lemma}
+
+\begin{proof}
+Use Peng's common type for the endomorphism. Write
+\(\kappa_0=\star,\ \kappa_{i+1}=\kappa_i\Rightarrow\kappa_i\).
+Set \(J=\forall X.X\to X\),
+\(C=\forall X\,Y\,Z.X\to Y\to Z\to J\), and
+\[
+\begin{aligned}
+ L_0(x)&=x,\\
+ L_{i+1}(h)&=\forall x{:}\kappa_i.L_i(x)\to L_i(h\,x),\\
+ \sigma_j&=\forall h{:}\kappa_{j+1}.L_{j+1}(h)\to C\to J.
+\end{aligned}
+\]
+Assign \(\sigma_j\) to all vertices. For fresh \(h\), assume
+\(f:L_{j+1}(h)\) and \(k:C\).
+The seed has type \(L_{j+1}(h_0)\), where \(h_0\) sends \(X\)
+to \(J\to X\) if \(j=0\), and sends \(g\) to
+\(\lambda x.g(gx)\) otherwise. For \(K\) this is immediate.
+For \(D\), instantiate the function argument first at \(x\),
+then at \(g\,x\). The same two instantiations give
+\(S(f):L_{j+1}(\lambda x.h(hx))\). Thus each call of
+\(z_i\) has type \(C\to J\). Instantiating \(f\) successively
+at the lower seed constructors also types \(t_j(f)\).
+Since \(k\) accepts three arguments of arbitrary types,
+\(C_0\) has type \(C\), all other \(C_i\) have type \(J\),
+and the body in \cref{eq:program} has type \(J\).
+Abstract and generalize.
+\end{proof}
+
+\section{Restarting a finite walk}
+
+Give each letter a nonnegative integer weight. Write
+\(\mu(s)\) for the sum along a word. Swaps preserve this sum.
+Weights may vary without a global bound on the alphabet.
+
+\begin{lemma}\label{lem:restart}
+Suppose every giving word has weight at most \(B\).
+Every feasible walk of length \(m\) can run from a word of
+weight at most \(Bm\). If the taking words also have weight
+at most \(B\), every intermediate word and every suffix used
+in this run has weight at most \(2Bm\).
+\end{lemma}
+
+\begin{proof}
+We recall the prefix property of traces~\cite{messner}.
+Two words with a common right extension have decompositions
+\(p\sim h x,\ q\sim h y\) with every letter of \(x\)
+independent of every letter of \(y\). Their least common
+extension is \(p y\sim q x\). One can see this by representing
+each word by the partial order of its occurrences generated by
+putting earlier dependent letters first. Prefixes are downward
+closed subsets. Inside a common extension the intersection
+gives \(h\), and elements of the two differences are incomparable.
+The union is a prefix of every common extension, since
+occurrences of each letter are ordered and hence canonically
+identified by their indices.
+
+A fixed feasible list of replacements acts as a single
+replacement \(U\mapsto V\). For the empty list both words
+are empty. If the tail acts as \(P\mapsto Q\) and we prepend
+\(u\mapsto v\), join \(v\sim h x\) and \(P\sim h y\).
+Then the whole list acts as
+\[
+                       u y\longmapsto Q x .
+\]
+Indeed every intermediate word extends the least common
+extension \(v y\sim P x\), and the same arbitrary suffix
+remains on both sides by left cancellation.
+
+Inductively there is a start for the tail of weight at most
+\(B(m-1)\). This bounds the weight of \(P\), a prefix of
+that start. As \(\mu(y)\leq\mu(P)\), the word \(u y\)
+meets the claimed bound. Each step adds at most \(B\)
+to the current weight, which proves the second part.
+\end{proof}
+
+\section{Following a walk through one typing}\label{sec:follow}
+
+Fix a solution of \cref{eq:rules} for the labelling
+\cref{eq:program} at order \(r\). We derive a bound for
+\emph{each} feasible walk. All constants below can be
+chosen before the walk. In particular \(H,q,B,L\) below are
+fixed by the solution and the graph. The derived bounds
+\(N,D_N\) will depend on the length \(m\).
+
+\subsection{Charges and arrow domains}
+
+We recall the argument for raw constructor depth in our
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/10fffa26607386d04b312b7a4377c6069fad19a9/output/pdf/the-cost-of-lowering-order.pdf}{paper on the cost of lowering order}.
+Depth is zero at variables and one plus the maximum child
+depth otherwise, ignoring kind annotations. Choose \(H\)
+bounding the depths of application domains and instantiating
+constructors in all chosen vertex and port proofs. Include
+one plus the length of the right spine of each generalized
+kind. Choose \(q\) bounding the number of generalizations and
+instantiations on any branch. These bounds exist by finiteness.
+Conversion needs no charge.
+
+We use substitutions preserving kinds and sending each variable
+of order at most \(r\) to a constructor fitting \(r\).
+Their depth bounds \emph{all} images, including any at unused
+kinds. Let a letter's weight bound this depth for its
+substitution. There are finitely many parameters. A substitution
+of depth \(d\) adds at most \(d\) to raw depth, by structural
+induction before any reduction. Lifting through a binder costs
+nothing extra. Acting by a word \(s\) thus gives proof bounds
+\(H+\mu(s),q\). Choose \(B\) bounding the weights of all the
+port words. For a walk of length \(m\) choose the run in
+\cref{lem:restart}. All vertex proofs acted on by their visit
+words and all port proofs acted on by their step suffixes have
+bounds \(H+2Bm,q\).
+
+Call a type \(P\) an \emph{origin} of a type \(U\) at cost \(d\)
+if, after opening leading universals of \(U\) at fresh names,
+one reaches an arrow with domain \(P[\theta]\), up to
+conversion, for an order-bounded substitution \(\theta\) of
+raw depth at most \(d\). The context of \(P\) may differ from
+the context of \(U\). In the uses below, \(P\) and the types
+in the judgements are proper types fitting \(r\).
+We use the following three inversion facts.
+\begin{enumerate}
+\item In a proof with bounds \(h,q\), exposing an abstraction
+gives its body under a fresh universal prefix with depth bound
+\(g(h)=(1+q)h\). Its input type is an origin of the result at
+cost zero.
+\item Recovering the premises of an application, if its result
+may be forgotten, costs at most the same factor \(1+q\).
+The depth of the recovered argument type is at most \(g(h)\).
+\item A variable judgement with bounds \(h,q\) carries
+an origin of its declaration at cost \(d\) to one of its
+result at cost at most \(d+qh\).
+\end{enumerate}
+For the first fact follow the typing from arrow introduction.
+A generalization extends the prefix, an instantiation acts on
+the body as well, charging at most \(h\) each time.
+For the second fact, remove final conversions and instantiations.
+Discharge a generalized parameter by a constant constructor
+ending in \(\forall X.X\). Its abstractions follow the right
+spine of its kind. The same method closes a fresh prefix if
+needed in the first fact, at the cost of one more factor.
+For the third fact follow the variable use, keeping the origin
+under generalization and composing substitutions at elimination.
+Conversion preserves the description by confluence and
+injectivity of the arrow and universal constructors.
+None of these operations increases \(q\).
+
+\subsection{A common parameter at each visit}
+
+Put \(L=\max_w (1+q)^{3(d(w)+2)}\), with value one for
+an empty graph. Use the bounds
+\begin{equation}\label{eq:bounds}
+ N=(L+1)(H+2Bm),\qquad D_N=qN+q(1+q)N .
+\end{equation}
+A larger \(L\) is also harmless. At a visit to \(w\) with
+word \(s\) expose the first abstraction of the specialized
+vertex term, keeping the prefix fresh. Denote the domain of
+\(f\) by \(P\). It is an origin of \(A_w\cdot s\) at cost
+zero. Expose the second abstraction and close its prefix.
+Peel the three applications of \(k\) in each group of
+\cref{eq:program} to recover
+\[
+   f:P\vdash_r t_j(f):T,\qquad \operatorname{depth}(T)\leq N
+\]
+and separate proofs of the two calls at any requested slot.
+The two abstractions and closing the second prefix cost three
+factors. The outer group and at most \(d(w)\) inner groups
+cost at most \(3(1+d(w))\) further factors. Thus \(N\)
+bounds all the recovered proofs and their charged arguments.
+Crucially, the same \(P\) serves all incoming occurrences.
+
+Now follow an edge \(e\) to the next visit. Denote its new word
+by \(t\) and the next domain by \(P'\). Act on the port proof
+by the suffix \(a\) in the step from \(s\) to \(t\).
+The endpoint conversions follow from independence. We get
+\[
+ z:A_w\cdot s\vdash_r z:B_e\cdot t .
+\]
+Hence \(P\) is an origin of \(B_e\cdot t\) at cost at most
+\(qN\). Weaken it to the fresh context of the next visit.
+The two calls of that slot use the variable as a function.
+Recover their argument typings, then follow the function
+variable proofs to their arrows. By the third fact there
+are order-bounded substitutions \(\theta,\eta\) from the
+context of \(P\) to that of \(P'\), of depth at most \(D_N\),
+such that
+\begin{equation}\label{eq:step}
+       \vdash_r a_j:P[\theta],\qquad
+       f:P'\vdash_r S(f):P[\eta] .
+\end{equation}
+Here the remaining cost is at most \(qg(N)\). Conversion
+gives the indicated instances and strengthening drops the
+other term variables. The two substitutions need not agree.
+
+\section{A quantitative obstruction}
+
+Write \(E(0,x)=x\) and \(E(i+1,x)=2^{E(i,x)}\).
+
+\begin{theorem}\label{thm:finite}
+Given the solution and bounds in \cref{sec:follow}, every
+feasible walk of length \(m=n+1\) satisfies
+\[
+             E(j+1,n)+1\ \leq\ E(r,N+(n+1)D_N).
+\]
+\end{theorem}
+
+\begin{proof}
+At the first visit use the typing of \(t_j(f)\) at a type
+of depth at most \(N\). At each of the first \(n\) steps use
+the second judgement in \cref{eq:step}. Apply \(\eta\) to the
+accumulated typing and substitute \(S(f)\) for its one free
+term variable. After \(i\) such steps the term is
+\(t_j(S^i(f))\), its input has the domain of the current
+visit, and its result type has raw depth at most \(N+iD_N\).
+This induction uses substitution on the result type before
+any normalization.
+
+At the final step use the first judgement in \cref{eq:step}
+instead. We obtain a closed term typing
+\[
+         \vdash_r t_j(S^n(a_j)):U,\qquad
+         \operatorname{depth}(U)\leq N+(n+1)D_N .
+\]
+We use two results from Peng's separation proof~\cite{peng}.
+The term reduces to one with \(E(j+1,n)+1\) leading lambdas,
+and a proper result type fitting \(r\) of raw depth \(h\)
+allows at most \(E(r,h)\) leading lambdas in a term typed
+at order \(r\). The first statement
+counts repeated squaring, then application to the lower seeds.
+The second bounds the arrow count after constructor reduction.
+Subject reduction at the same type and monotonicity give
+the conclusion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Suppose \(r\leq j\) and a solution exists. For \(m=n+1\)
+the bound \(N\) is affine in \(n\), and \(D_N\) is a
+constant multiple of \(N\). In fact,
+\[
+ N+(n+1)D_N =
+ (L+1)\bigl(H+2B(n+1)\bigr)
+ \bigl(1+(n+1)q(2+q)\bigr).
+\]
+Take \(n=2\ell\) with \(2^\ell\) greater than each of
+the two affine factors, counting \(L+1\) in the first.
+This is possible by exponential growth. Hence
+\[
+  N+(n+1)D_N<2^n,\qquad
+  E(r,2^n)=E(r+1,n)\leq E(j+1,n).
+\]
+A feasible walk of length \(n+1\) contradicts
+\cref{thm:finite}. The upper typing from \cref{lem:upper}
+is available at all larger orders by monotonicity.
+The two implications defining an intermediate requirement
+complete the proof.
+\end{proof}
+
+\section{Comparison and scope}
+
+A nonempty closed walk that can run twice consecutively
+can run any finite number of times by the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/89a7a80d5afe2b0b84c9f2cc668ed8d6fe7e282f/output/pdf/repeatable-circuits.pdf}{two-traversal theorem}.
+Truncating the repetitions supplies all lengths. Thus the
+present construction works whenever the earlier closed-walk
+construction does. In particular it gives a size bound with
+no dependence on the period, even when a vertex is visited
+many times. We claim no minimality for this bound.
+
+For a common pair \(u,v\) on every port, arbitrarily long
+feasible walks exist exactly when the graph contains a cycle
+and \(u,v\) have a common right extension. Indeed these
+conditions give a repeatable tour by the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/89a7a80d5afe2b0b84c9f2cc668ed8d6fe7e282f/output/pdf/one-slot.pdf}{uniform network theorem}.
+Conversely, \cref{thm:main} with \(j=1\) rules out universal
+descent to order one with variable tests retained. The
+classification in Theorem~8.1 of that paper therefore gives
+both conditions.
+
+For arbitrary pairs the hypothesis concerns a family of finite
+walks. It does not specify a single starting word for all lengths,
+an infinite run or a fixed repeating circuit. We do not infer a
+strict enlargement of the class of diagrams solely from this
+change of quantifiers. Nor does the theorem decide whether
+arbitrarily long walks exist. The converse for typing is open.
+If feasible walks have bounded length, must every solution of
+the variable tests descend to order one?
+
+\section{Formal verification}
+
+In Lean the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathTerm.lean\#L17}{program} has proofs of
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathTerm.lean\#L27}{normality},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathSize.lean\#L25}{size at zero},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathSize.lean\#L29}{size at positive indices} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathPositive.lean\#L43}{ordinary typing}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathRoute.lean\#L18}{walk hypothesis} allows the starting word to
+depend on the length. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathShort.lean\#L20}{weighted restart lemma} uses the exact
+compression of the remaining replacements.
+
+The proof extracts \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathBudget.lean\#L38}{finite bounds} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathBudget.lean\#L62}{letter weights}. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathWindow.lean\#L23}{common domain} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathRoute.lean\#L36}{transport through a port} yield the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathChain.lean\#L26}{chain typing}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathHierarchy.lean\#L16}{finite cost} conclusion and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathGrowth.lean\#L11}{tower inequality} imply the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathHierarchy.lean\#L58}{simultaneous threshold} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathHierarchy.lean\#L66}{failure of normal descent}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathPeriod.lean\#L42}{tour implication} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ceee1ce35d0ac45db5c4849c90eea7b594605ace/bridge/TLCA12/LongPathPeriod.lean\#L65}{uniform equivalence} are checked separately.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

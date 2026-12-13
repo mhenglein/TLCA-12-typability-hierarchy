@@ -1176,6 +1176,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: When different ports have different word pairs, is a closed walk passing twice necessary for failure of descent?
 
+- [C289: Unbounded feasible walks force every positive least order](../research/claims/C289.md) (established)
+  - Owner: unassigned
+  - Next: Do bounded feasible lengths suffice for descent with variable tests retained? Can all repeatable circuits fail even with unbounded lengths?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
