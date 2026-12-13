@@ -110,6 +110,22 @@ OFFSETS += ["TLCA12.Offset.Dual." + n for n in (
     "descent", "normalDescent", "chainAcyclic", "chainFailure", "chainCriterion",
     "layer", "twoLetters",
 )]
+OFFSETS += ["TLCA12.Offset.Cyclic." + n for n in (
+    "stable_of_edgeless", "unitLoop_stable_iff", "unitLoop_growing_of_lt",
+    "unitLoop_not_growing_of_le", "unitLoop_dichotomy", "ceiling", "lengths",
+    "growing_not_acyclic", "dropMono", "comparableLeft", "divides", "alignedBelow",
+    "synchronize", "projected", "realize", "prodSub", "prodFits", "tripleType",
+    "leftType", "rightType", "tripleNormal", "tripleCut", "leftSteps", "rightSteps",
+    "lastField", "impossible", "supply", "Wiring.compile", "mismatch", "split",
+    "conflict", "leastPair", "Growth.counter", "counter", "failure", "schedule_iff",
+    "criterion", "normalTest", "separation", "blockMono", "least", "noGrowth",
+    "solve", "valid_iff", "scan_le", "scan_eq", "scan_iff", "checkPair_iff",
+    "check_iff", "chain_alignment", "sharp", "scan_size", "canonical", "test_loops",
+)]
+CYCLIC_FILES = ("CyclicLength", "CyclicMax", "CyclicGain", "CyclicSync",
+                "CyclicChoice", "CyclicTriple", "CyclicUnfold", "CyclicRoute",
+                "CyclicTables", "CyclicGrowth", "CyclicCriterion", "CyclicValid",
+                "CyclicScan", "CyclicTest", "CyclicSharp", "CyclicLeast", "Cyclic")
 REJOIN_FILES = ("RejoinLoop", "RejoinAction", "Rejoin")
 DUAL_FILES = ("DualSync", "DualChoice", "DualDelay", "DualRoute",
               "DualFork", "DualSingle", "Dual", "DualExamples")
@@ -248,7 +264,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -271,7 +287,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))

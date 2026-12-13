@@ -41,7 +41,7 @@ def package(sources):
 
 
 def check_link(url):
-    if url.startswith(EXTERNAL):
+    if url.startswith(EXTERNAL) or url == "https://doi.org/10.4230/LIPIcs.ICALP.2016.127":
         return
     if not url.startswith(LOCAL):
         raise ValueError(f"Unexpected reference {url}")

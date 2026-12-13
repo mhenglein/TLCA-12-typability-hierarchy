@@ -10,16 +10,16 @@
 
 \begin{abstract}
 A producer and a client may agree on a type only after each has
-applied a sequence of substitutions. We characterize the finite
-networks for which such local checks always suffice to assign one
-ordinary declaration per producer at a fixed positive order.
-The graph must be acyclic and a prefix test must succeed on every
-dependent pair of substitution letters. On an acyclic graph the test
-either preserves each constructor order exactly or admits a single
-normal labelling that passes all local equations in System F but
-has no ordinary solution in \(F_\omega\). Even a chain can fail.
-The proof synchronizes the separately computed words and constructs
-typed counterexamples for both ways the test can fail.
+applied a sequence of substitutions. When can we replace all these
+comparisons by ordinary shared declarations? For a finite network,
+even with cycles, we give an exact test independent of the terms and
+of the constructor order. It computes a least schedule of substitutions
+by prefix comparisons on pairs of dependent letters. One parallel
+round per vertex suffices, and the bound is sharp. Failure yields
+a single family of normal terms satisfying every local equation in
+System F but admitting no ordinary solution in \(F_\omega\).
+To lower arbitrary source orders to a fixed positive order as well,
+one must also exclude directed cycles.
 \end{abstract}
 
 \section{A conflict on a chain}
@@ -57,6 +57,15 @@ The new operation is to remove the part of a supplier's requirement
 already met by the producing word. The remaining suffix passes on to
 the client. This explains both the chain above and the success of
 the test when the letters \(a,b\) must commute.
+
+There are two distinct questions. The first asks whether we can
+remove substitutions at the order we have. The second also asks
+to lower the order. A loop on one vertex illustrates the distinction.
+Using the same letter at both ends always permits ordinary sharing
+at the given order. The loop can still enforce an endomorphism
+constraint. Using a letter only at the receiving end can prevent
+ordinary sharing altogether. We give a finite criterion for each
+question and construct normal counterexamples whenever it fails.
 
 \section{Judgments and the criterion}
 
@@ -144,6 +153,43 @@ On an acyclic graph there is a dichotomy.
 \(L_i(p)\) holds for every \(i\ge0\) and \(O_\omega(p)\) fails.
 \end{enumerate}
 \end{theorem}
+
+\begin{definition}[Synchronous test]\label{def:scan}
+On any finite graph let \(m\) be its number of vertices.
+For each dependent pair start with \(s_v^0=\epsilon\) everywhere.
+In round \(k+1\) form the blocks in \cref{eq:block} using \(s^k\).
+Take \(s^{k+1}_v\) to be a longest incoming block, using
+\(\epsilon\) at vertices without inputs. Break ties arbitrarily.
+Check only the final vector \(s=s^m\). We call a vector \emph{valid}
+when for every incident \(e:u\to v\),
+\begin{equation}\label{eq:valid}
+  \alpha_e\text{ and }s_u\text{ are comparable by prefix},
+  \qquad d_e(s)\preceq s_v ,
+\end{equation}
+where \(\preceq\) denotes prefix. Write \(\mathcal S\) for validity
+of the final vector on every dependent pair, including diagonals.
+\end{definition}
+
+\begin{theorem}[Same-order sharing]\label{thm:cyclic}
+Fix \(i\ge0\) and \(L_i\Rightarrow R_i\Rightarrow V_i\) pointwise.
+On every finite network the following are equivalent.
+\begin{enumerate}
+\item \(\mathcal S\) holds.
+\item A schedule exists in the sense of \cref{def:schedule}.
+\item For all \(p\), \(R_i(p)\iff O_i(p)\).
+\item For all total normal \(p\), \(L_i(p)\Rightarrow O_\omega(p)\).
+\end{enumerate}
+On success there is a least schedule in trace prefix order at every
+vertex simultaneously. Its projections are precisely the final words.
+On failure one total normal \(p\) satisfies all \(L_j(p)\), \(j\ge0\),
+and fails \(O_\omega(p)\). The round bound \(m\) in \cref{def:scan}
+is best possible even on a one-letter alphabet.
+\end{theorem}
+
+We first prove \cref{thm:main}. Its topological construction
+supplies the type assignments needed for \cref{thm:cyclic}.
+The additional argument in \cref{sec:cycles} separates unbounded
+length growth from disagreements between words of bounded length.
 
 \section{Synchronizing the projections}
 
@@ -416,19 +462,291 @@ self-loop with no relays. Thus \(O_{r+1}(p)\) holds, implying
 \(L_{r+1}(p)\), while \(O_r(p)\) fails.
 \end{proof}
 
+\section{Ordinary sharing in the presence of cycles}\label{sec:cycles}
+
+A cycle may be harmless. With one self-loop labelled \((x,x)\),
+the word \(x\) already gives a schedule. Changing the labels to
+\((\epsilon,x)\) forces the impossible requirement that \(xs\)
+be a prefix of \(s\). Changing them to \((x,y)\) for distinct
+dependent letters keeps the lengths bounded but forces the word
+to start with \(y\) and to be comparable with \(x\).
+We treat these last two obstructions separately.
+
+\subsection{A finite alternative for lengths}
+
+Fix one projection and abbreviate \(p_e=|\alpha_e|\),
+\(q_e=|\beta_e|\). A valid vector has lengths satisfying
+\begin{equation}\label{eq:length}
+  \ell_v\ge f_e(\ell_u),\qquad
+  f_e(x)=q_e+\max(0,x-p_e)\qquad(e:u\to v).
+\end{equation}
+For natural vectors \(\ell,r\) call an edge a \emph{link} if
+\begin{equation}\label{eq:link}
+ \ell_v+p_e<\ell_u+q_e
+ \quad\text{or}\quad
+ \bigl(\ell_v+p_e=\ell_u+q_e\ \text{and}\ r_u<r_v\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:length}
+Exactly one of the following holds.
+\begin{enumerate}
+\item There are \(\ell,r\) satisfying \cref{eq:length}, with every
+positive \(\ell_v\) equal to \(f_e(\ell_u)\) for some input for
+which either \(\ell_v=q_e\) or \(r_u<r_v\).
+\item There are \(\ell,r\) and a nonempty set \(P\) such that
+every \(v\in P\) has an incoming link from \(P\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose \(h\) is any vector of natural numbers satisfying
+\cref{eq:length} in place of \(\ell\). In the second case choose
+\(N\) above all \(\ell_v\). For a link from \(u\) to \(v\),
+\(h_v+p_e\ge h_u+q_e\). Combining this with \cref{eq:link} gives
+\[
+   (h_u+N-\ell_u,r_u)<_{\mathrm{lex}}(h_v+N-\ell_v,r_v).
+\]
+The offset keeps both differences nonnegative. Since \(P\) is finite
+and nonempty, choose \(v\in P\) minimizing the displayed pair.
+Its incoming link from \(P\) gives a strictly smaller pair.
+
+Suppose the second case is absent. Call \((\ell,r)\) justified if
+each positive entry has an input with \(\ell_v\le q_e\) or a link.
+The zero vector qualifies. In any nonempty set of remaining vertices,
+remove a vertex with no link from that set. If all previously removed
+lengths are at most \(K\), the next one is at most \(K+B\), where
+\(B=\max(\{0\}\cup\{q_e\})\). Thus \(\ell_v\le mB\).
+
+Choose a justified pair maximizing \(\sum_v\ell_v\).
+If \cref{eq:length} fails, raise \(\ell_v\) to \(f_e(\ell_u)\)
+using the old values, and set \(r_v\) to one plus the old \(r_u\).
+The new value is justified by \(q_e\) or a link. For a self-loop,
+a value above \(q_e\) that increased requires \(q_e>p_e\), giving
+a strict link. At every other vertex an old link from \(v\)
+now has strict inequality, so changing \(r_v\) does no harm.
+This contradicts maximality. Finally \cref{eq:length} forces
+every justification of a positive entry to be tight, with the
+claimed rank condition.
+\end{proof}
+
+\subsection{Growth forces a normal counterexample}
+
+In the second case choose one such link into each \(v\in P\).
+Take \(N\) at least all \(\ell_v\) and all \(\ell_u+q_e\).
+With a free type parameter \(X\) write \(T_0=X\),
+\(T_{j+1}=I\to T_j\). Each watched letter maps \(X\) to \(I\to X\).
+The other letters act identically. Put
+\[
+ A_v=T_{N-\ell_v}\quad(v\in P),\qquad
+ B_e=T_{N-\ell_u+p_e-q_e}\quad(u\in P).
+\]
+All remaining types are \(I\). The exponents after applying the
+two words agree. At \(v\in P\) return the chosen input under
+\(k=\ell_u+q_e-\ell_v-p_e\) fresh abstractions with domain \(I\).
+This is well typed since \(k\ge0\) and the \(k\) extra arguments
+give precisely \(A_v\). Elsewhere return the identity.
+All terms are normal and all literal equations hold at order zero.
+
+Suppose ordinary declarations \(C_v\) exist. Peng's right spine
+value \(\sigma\)~\cite{lean} counts an arrow as one plus the value
+of its codomain. Interpret ground kind by the natural numbers,
+function kinds by function spaces, and all free and quantified
+parameters at zero, using constant zero at higher kinds. Constructor
+conversion preserves evaluation. Instantiation can only increase
+the value. Indeed relate numbers by \(\le\) and functions by
+\(f\sqsubseteq g\) if \(f(x)\sqsubseteq g(y)\) whenever
+\(x\sqsubseteq y\). Zero is below every value by induction on kinds,
+and evaluation preserves related assignments by induction on
+constructors. Compare the zero assignment with the substituted one.
+By induction on typing a variable returned under \(k\) abstractions
+therefore satisfies
+\(\sigma(C_u)+k\le\sigma(C_v)\). Each abstraction adds one,
+and generalization leaves the value unchanged.
+Following the chosen link backwards strictly decreases
+\((\sigma(C_v),r_v)\), an impossibility.
+
+\subsection{Finite explanations for projected words}
+
+In the first case of \cref{lem:length} choose a witnessing input at
+each positive entry. Call \(s\) supported by \(r\) if at each vertex
+it has one of the following explanations.
+\begin{enumerate}
+\item \(s_v=\epsilon\).
+\item \(s_v=\beta_e\) for some input \(e\).
+\item \(s_v=d_e(s)\) for some input \(e:u\to v\) with
+\(r_u<r_v\) and \(\alpha_e,s_u\) comparable.
+\end{enumerate}
+Even a self-loop can justify the second case. Only the third
+explanation needs an earlier supplier.
+
+Use the empty word at length zero and the second explanation
+when the chosen \(\ell_v=q_e\). Otherwise follow the third
+explanation in increasing rank. If its comparison fails, use
+\(\epsilon\) there instead. This produces a supported vector.
+Call a failed giving comparison or two incomparable blocks from
+matched edges a \emph{conflict}. In the absence of a conflict every
+chosen length is achieved, by induction on rank. All incoming
+blocks are comparable and have length at most \(\ell_v\).
+When \(s_v=\beta_e\), the corresponding block extends \(\beta_e\)
+and cannot be longer. Thus a positive entry equals a longest
+block, and the vector is valid.
+
+Every supported vector is below every valid one in pointwise prefix
+order. Indeed, dropping a fixed number of letters preserves prefix
+order, so induction on rank proves the assertion for each of the
+three explanations. In particular if any valid vector exists, no
+supported vector can present a conflict. The giving comparisons
+are inherited on shortening, and all blocks at a client are prefixes
+of the valid word there. By \cref{lem:length} growth is then
+impossible as well. We conclude that a valid vector exists exactly
+when a supported valid vector exists. The latter is least.
+
+\subsection{Convergence and synchronization}
+
+Suppose \(s\) is supported and valid. Every iterate of
+\cref{def:scan} is below \(s\), by induction from the empty words.
+Thus at every round the incoming blocks are prefixes of one word.
+A longest block extends all of them. After \(k\) rounds a vertex
+\(v\) has reached \(s_v\) if at most \(k\) vertices have rank at
+most \(r_v\). To prove this by induction, the empty word needs no
+round, the second explanation needs one, and in the third explanation
+the supplier has strictly fewer vertices at or below its rank.
+One more round transmits its block. Thus \(s^k=s\) for every
+\(k\ge m\). Conversely a successful final check provides a valid
+vector. The previous subsection gives a supported valid vector,
+so this very run has computed the least one.
+
+A schedule projects to valid vectors by \cref{eq:schedule}.
+Conversely assume every projection has a valid vector. Starting
+with empty words, perform the same \(m\) rounds on traces.
+Inductively the words at round \(k\) project to \(s^k\) on each
+pair. For an input \(e:u\to v\), \(s^k_u\) is a prefix of the
+least valid word there, so it is comparable with \(\alpha_e\).
+Join the supplier word and \(a_e\) by \cref{lem:join}.
+As in \cref{prop:sync}, the resulting \(b_e w_e\) projects to
+\(d_e(s^k)\). At a client these are prefixes of its least valid
+word. The second join therefore exists and projects to
+\(s^{k+1}_v\). This establishes the invariant without choosing
+one supplier to serve every projection. In particular rounds
+\(m\) and \(m+1\) agree on all projections.
+
+Trace prefix is detected on the dependent pairs. In fact if
+every projection of \(p\) is a prefix of the corresponding
+projection of \(q\), the join of \(p,q\) extends \(q\) by a word
+whose diagonal projections are all empty. Hence it is \(q\) up
+to swaps. Apply this to the last two rounds. Their words agree
+up to swaps and the last transition gives \cref{eq:schedule}.
+Every other schedule projects to valid vectors, so each of its
+projections extends the computed minimum. The same trace prefix
+argument proves leastness.
+
+Only pairs drawn from letters on incident edges need checking.
+An absent member of a pair gives a diagonal projection on the
+other, and two absent letters give the empty solution.
+On a given projection let \(B\) be the greatest \(q_e\) on
+incident ports, or zero if there are none. Each step prepends
+at most \(B\) letters, so round \(k\) has word lengths at most
+\(kB\).
+For sharpness take vertices \(0,\ldots,m-1\), \(m>0\), with
+a loop \((x,x)\) at \(0\) and an edge \((\epsilon,x)\)
+from \(j-1\) to \(j\) for \(0<j<m\). The words \(x^{j+1}\)
+give a schedule. At round \(k\) the words are
+\(x^{\min(k,j+1)}\), by induction. For \(k<m\) the last vertex
+fails the incoming prefix requirement, including the loop case
+\(m=1\). This is a lower bound for the specified synchronous rule.
+
+\subsection{A conflict inside a cycle}
+
+It remains to convert a supported conflict into a normal labelling.
+A relay may lie on a cycle, so we cannot substitute all its
+predecessors first. We transmit two values. The first follows the
+finite explanation of the word, and the second supplies \(g_n\)
+immediately. A third field carries the application that will
+contradict ordinary sharing. Keeping it as a field makes the
+entire term normal.
+
+If any incident giving comparison fails, use the wrong-letter table.
+Otherwise select the conflicting blocks and use \cref{eq:force}.
+Include \emph{all} taking projections \(\beta_e\) and their suffixes
+in the finite table. Write \(S=K(\epsilon)\), and let \(D_e\)
+be \(K(d_e)\) at a matched port and \(H\to I\) at a mismatch.
+For a fresh \(R\) use the Church triple
+\[
+  [A,B]=\forall R.(A\to B\to I\to R)\to R,\qquad
+  \langle f,g,c\rangle=\lambda h.h\,f\,g\,c .
+\]
+At \(v\) give the result type \([K(s_v),S]\) and at each incident
+port use \([D_e,K(\beta_e)]\). The first coordinates agree after
+substitution by the table equations. The second agree because
+\(S\) is closed and \(K(\beta_e)\cdot b_e=S\).
+Use \cref{lem:delay} for any unused ports.
+
+Write \(\pi_1 x=x\,(\lambda a b c.a)\) and
+\(\pi_2 x=x\,(\lambda a b c.b)\) as syntactic abbreviations.
+In the term \(\langle f_v,g_n,c_v\rangle\), take
+\(f_v=g_n,\ \pi_2 x_e,\ \pi_1 x_e\), respectively, in the three
+support cases. At the chosen conflict take
+\[
+ c_v=(\pi_1 x_e)\,g_0
+ \quad\text{or}\quad
+ c_v=(\pi_1 x_e)\,(\pi_1 x_f),
+\]
+using the wrong letter or the oriented pair, respectively.
+In the first case \(n=0\). At every other vertex take the identity
+as the last field. These terms have the stated types in System F.
+Every projection has a variable at its head, so the terms are normal.
+
+An ordinary solution need not give the triples any of the types
+just used. Instead put one variable per vertex in a common context
+at the assumed declarations. Starting with those variables, form
+each next family by simultaneously replacing the inputs of each
+definition by the previous family of suppliers. Every finite
+unfolding preserves the declarations by substitution. After
+\(k+1\) unfoldings all second projections reduce to \(g_n\), as
+do the first projections at vertices of rank below \(k\).
+Indeed a second projection needs just one unfolding. A first
+projection either gives \(g_n\) directly, asks for a second
+projection, or follows a strictly smaller rank. This proves
+the assertion by induction on \(k\).
+
+Choose \(k\) above all ranks and substitute this family into the
+definition at the conflict. Inverting the abstraction and the
+last application of its body yields a typing of the third field,
+possibly in a changed type context. The fresh binder is unused
+there. By subject reduction the field types \(g_n\,g_n\), and
+this term is closed, contradicting the earlier impossibility.
+
+\begin{proof}[Proof of \cref{thm:cyclic}]
+We proved the equivalence of the first two assertions by
+synchronization. A schedule gives the third by \cref{lem:close},
+and this implies the fourth. If the scan fails, some projection
+has no valid vector. Either growth or a supported conflict supplies
+one total normal \(p\) satisfying all the \(L_j\) and failing
+\(O_\omega\). Thus assertion~4 fails and \(L_i(p)\) implies
+\(R_i(p)\) while \(O_i(p)\) fails, refuting assertion~3 as well.
+\end{proof}
+
 \section{Scope and verification}
 
-For ordinary sharing with empty giving words,
+On an acyclic graph with empty giving words,
 \cref{eq:block} reduces to prefixing the full supplier word by
 \(\beta_e\). Iteration then tests exactly the compatibility of
 backwards paths. The commutation theorem in \emph{When do separate
 type checks compose?} allows the target to retain the substituted
 tests. That classification remains open for general words. Our test
 concerns all labellings of a fixed diagram. It does not decide
-typability of a given program. An implementation would need to
-decide dependence on the finitely many relevant letters.
+typability of a given program. The test only queries
+dependence on the finitely many relevant letters.
 
-The Lean proof of the schedule converse uses the impossibility of
+The equations in \cref{eq:schedule} form a special system of trace
+equations. Deleting all letters absent from the diagram takes
+solutions to solutions. General decision procedures go
+much further in the equations they allow. For example, Diekert,
+Je\.z and Kufleitner~\cite{djk} describe solution sets of systems
+over partially commutative monoids with involution and recognizable
+constraints. Here the special form yields a least vector, a sharp
+bound on synchronous rounds and a converse in terms of typing.
+
+The Lean proof of the acyclic schedule converse uses the impossibility of
 an ordinary solution to the constructed counterexample. The direct
 prefix induction in \cref{prop:sync} gives an alternative paper proof.
 The Lean development formalizes the
@@ -451,9 +769,32 @@ See also the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blo
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualExamples.lean\#L130}{two-letter failure}.
 The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/OffsetClose.lean\#L67}{restriction}
 and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/OffsetClose.lean\#L80}{generalization}
-lemmas justify closing declarations. The proofs use classical choice.
-The finite alphabet reduction is a paper observation. We have not
-verified a running time bound or extracted a decision program.
+lemmas justify closing declarations.
+
+For \cref{thm:cyclic} see the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicCriterion.lean\#L37}{equivalence},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicCriterion.lean\#L50}{normal test} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicCriterion.lean\#L27}{uniform counterexample}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicMax.lean\#L182}{length alternative} leads to
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicGrowth.lean\#L130}{growth} or
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicChoice.lean\#L56}{supported words}.
+The latter use \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicTables.lean\#L113}{the two tables} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicUnfold.lean\#L77}{finite unfolding}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicValid.lean\#L60}{validity criterion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicLeast.lean\#L28}{least schedule} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicScan.lean\#L78}{round bound} explain the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicTest.lean\#L73}{Boolean procedure}.
+Its \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicTest.lean\#L82}{correctness theorem} assumes finite ports, decidable
+dependence and a complete vertex list without duplicates. The
+caller supplies this list. Omitting a vertex can hide a failing loop.
+See also the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/Cyclic.lean\#L16}{loop checks},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicLeast.lean\#L11}{word bound} and the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicSharp.lean\#L14}{schedulable chain} proving
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/c9df5d53f354880bf012236982607f1a37cdc731/bridge/TLCA12/CyclicSharp.lean\#L40}{sharpness}.
+The existence proofs use classical choice. The Boolean procedure
+checks a diagram without constructing typing derivations.
+The bound counts rounds. The Lean code may recompute intermediate
+values. We have neither verified a runtime bound nor extracted a
+standalone program.
 
 \verification{offsets}
 

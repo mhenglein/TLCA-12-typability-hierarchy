@@ -34,7 +34,7 @@ With `--check`, the ZIP and every PDF must match the committed bytes. The script
 
 ## Publication and scope
 
-Follow the [permanent publication rules](../AGENTS.md#publication-standard). Preserve paths and authorship. Keep source, bibliography, PDF and archive together. Each verification section links the formal dependencies. The article on substitution networks proves the exact descent criterion for receiving substitutions. The [two-sided paper](two-sided-substitutions.tex) covers descent to ordinary sharing without word commutation hypotheses. The earlier commutation result also treats descent with the same substituted tests. The article on type names preserves atoms literally. The simple-type result may introduce unused binders below arrows.
+Follow the [permanent publication rules](../AGENTS.md#publication-standard). Preserve paths and authorship. Keep source, bibliography, PDF and archive together. Each verification section links the formal dependencies. The article on substitution networks proves the exact descent criterion for receiving substitutions. The [two-sided paper](two-sided-substitutions.tex) also treats cycles at fixed order. It gives an exact same-order test and a least schedule. Descent from arbitrary orders additionally requires an acyclic graph. The earlier commutation result also treats descent with the same substituted tests. The article on type names preserves atoms literally. The simple-type result may introduce unused binders below arrows.
 
 [Journal edition and review](../reviews/2026-12-13-journal.md) · [Publication record](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/264)
 
