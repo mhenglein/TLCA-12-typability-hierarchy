@@ -48,39 +48,46 @@ private theorem powers (h : Proof r H q [] t (.arr A B)) (hs : KSub.Fits r s)
     rw [Nat.mul_succ,← Nat.add_assoc]
     exact ih.sub hs d0
 
-theorem outRuns (h : Out r t) : Runs r t := by
-  obtain ⟨V,P,s,fit,f⟩ := h
+/-- The square may commute only up to constructor conversion. -/
+def Commute (s u : KSub V V) :=
+  ∀ A : Con V .star, ((A.sub s).sub u).Conv ((A.sub u).sub s)
+
+theorem commutingRuns {u : KSub V V} (p : P.Fits r)
+    (hs : KSub.Fits r s) (hu : KSub.Fits r u) (eq : Commute s u)
+    (f : Ranked r [] t (.arr (P.sub s) (P.sub u))) : Runs r t := by
   obtain ⟨H,q,step⟩ := adequate.mp f
-  obtain ⟨d,d0⟩ := sub_bound s
-  let a := max H (height P)
-  have go (n : Nat) :
-      Proof r (a+d*n) q [P] (rep t (.var 0) n) (iterate s n P) := by
+  obtain ⟨i,si⟩ := sub_bound s
+  obtain ⟨j,uj⟩ := sub_bound u
+  let d := max i j
+  let a := max H (height (P.sub s))
+  have ds : Shallow d s := fun ⦃_⦄ x => Nat.le_trans (si x) (Nat.le_max_left ..)
+  have du : Shallow d u := fun ⦃_⦄ x => Nat.le_trans (uj x) (Nat.le_max_right ..)
+  have swap (n : Nat) : (iterate u n (P.sub s)).Conv ((iterate u n P).sub s) := by
     induction n with
-    | zero => exact .var rfl f.fits.1
+    | zero => exact .refl _
+    | succ n ih => exact .trans (ih.sub u) (eq _)
+  have go (n : Nat) :
+      Proof r (a+d*n) q [iterate s n P] (rep t (.var 0) n) (iterate u n P) := by
+    induction n with
+    | zero => exact .var rfl p
     | succ n ih =>
-      have p := powers step fit d0 n
-      rw [iterate_sub] at p
-      have bound := iterate_height P d0 n
-      rw [Nat.mul_succ]
-      unfold a at *
-      exact .ap ((under p P).weaken (by omega) (Nat.le_refl _))
-        (ih.weaken (by omega) (Nat.le_refl _)) (by omega)
+      have w := powers step hu du n
+      rw [iterate_sub] at w
+      have h := iterate_height (P.sub s) du n
+      rw [Nat.mul_succ,← Nat.add_assoc]
+      exact .ap ((under w _).weaken (by unfold a; omega) (Nat.le_refl _))
+        (.conv (ih.sub hs ds) (swap n).symm (iterate_fits f.fits.1 hu n)) (by unfold a; omega)
   exact ⟨a,d,q,fun n => ⟨V,_,_,_,go n⟩⟩
 
+theorem outRuns (h : Out r t) : Runs r t := by
+  obtain ⟨V,P,s,hs,f⟩ := h
+  exact commutingRuns (s := KSub.identity) (P := P) f.fits.1
+    (fun ⦃_⦄ _ h => h) hs (by intro A; simp only [Con.sub_id]; exact .refl _) (by rwa [Con.sub_id])
+
 theorem inRuns (h : In r t) : Runs r t := by
-  obtain ⟨V,P,s,fit,f⟩ := h
-  obtain ⟨H,q,step⟩ := adequate.mp f
-  obtain ⟨d,d0⟩ := sub_bound s
-  let a := max H (height (P.sub s))
-  have go (n : Nat) :
-      Proof r (a+d*n) q [iterate s n P] (rep t (.var 0) n) P := by
-    induction n with
-    | zero => exact .var rfl f.fits.2
-    | succ n ih =>
-      rw [Nat.mul_succ,← Nat.add_assoc]
-      exact .ap ((under step _).weaken (by unfold a; omega) (Nat.le_refl _))
-        (ih.sub fit d0) (by unfold a; omega)
-  exact ⟨a,d,q,fun n => ⟨V,_,_,_,go n⟩⟩
+  obtain ⟨V,P,s,hs,f⟩ := h
+  exact commutingRuns (u := KSub.identity) (P := P) f.fits.2
+    hs (fun ⦃_⦄ _ h => h) (by intro A; simp only [Con.sub_id]; exact .refl _) (by rwa [Con.sub_id])
 
 private theorem scalePayload (q H : Nat) :
     payload q H = payload q 1 * H := by
