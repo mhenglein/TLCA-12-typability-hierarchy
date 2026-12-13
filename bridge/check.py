@@ -177,6 +177,18 @@ OFFSETS += ["TLCA12.Offset.Adapter." + n for n in (
     "successful", "hierarchy", "lower", "necessary", "criterion", "normalCriterion",
     "walk_iff", "failure_iff", "compatible_schedule", "compatible_sharing",
 )]
+OFFSETS += ["TLCA12.Offset.LongPath." + n for n in (
+    "normal", "upper", "base", "scale", "splitThree", "inspect", "openNode",
+    "finiteBound", "budget", "weights", "actProof", "observe", "through", "follow",
+    "growth", "impossible", "same_weight", "short_weight", "same_length", "short",
+    "finiteCost", "lower", "hierarchy", "obstruct", "callsSize", "sizeZero",
+    "sizeSucc", "Route.append", "Route.take", "cycle", "fromTour", "uniform_iff",
+)]
+LONG_PATH_FILES = (
+    "LongPathTerm", "LongPathPositive", "LongPathOpen", "LongPathWindow",
+    "LongPathBudget", "LongPathRoute", "LongPathChain", "LongPathGrowth",
+    "LongPathShort", "LongPathHierarchy", "LongPathSize", "LongPathPeriod",
+)
 ADAPTER_FILES = (
     "AdapterTerm", "AdapterTable", "AdapterPack", "AdapterNetwork",
     "AdapterIncompatible", "AdapterCopy", "AdapterSharing", "AdapterSchedule",
@@ -340,7 +352,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -363,7 +375,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
