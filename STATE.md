@@ -2,6 +2,10 @@
 
 **TLCA #12 is settled.** Xuyang Peng proved collapse and separation. Start with the [four-page companion](output/pdf/why-higher-order-types-can-disappear.pdf), [original question](research/problem.md) and [local verification](bridge/README.md). The source rule definitions and the approved problem statement are unchanged.
 
+## Beyond the collapse
+
+[Type sharing in finite networks](research/approaches/A004.md) is active on [#248](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/248), branch `codex/p12-networks`, owner tlca12-networks. The acyclicity criterion is a hypothesis. See also [fixed annotations](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/249), [minimal witnesses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250), [cost](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/251), [simplification](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/252) and [other calculi](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/253).
+
 ## Checked results
 
 - [C258](research/claims/C258.md) and [C002](research/claims/C002.md) give the two directions for every pure term. [C259](research/claims/C259.md) checks the saturated and curried presentations. [Independent comparison review](reviews/2026-12-12-collapse-bridge.md)

@@ -10583,6 +10583,20 @@
       "reviews": [
         "reviews/2026-12-12-companion.md"
       ]
+    },
+    {
+      "id": "A004",
+      "title": "Type sharing in finite systems of judgments",
+      "status": "active",
+      "path": "research/approaches/A004.md",
+      "owner": "tlca12-networks",
+      "next_step": "Prove or refute the acyclicity criterion and a uniform reduction on cycles.",
+      "depends_on": [
+        "C258",
+        "C260"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

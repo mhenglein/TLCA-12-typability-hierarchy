@@ -18,6 +18,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Historical finite-table search. Q004 is a separate method question. See C258 for the completed solution.
 
+- [A004: Type sharing in finite systems of judgments](../research/approaches/A004.md) (active)
+  - Owner: tlca12-networks
+  - Next: Prove or refute the acyclicity criterion and a uniform reduction on cycles.
+
 ## Claims
 
 - [C001: Every pair of Church numerals applied to K has an F₁ typing](../research/claims/C001.md) (established)
