@@ -331,9 +331,8 @@ commutations hold. Arbitrary simultaneous equations remain open.
 
 \paperpage{Rejoining paths}{The converse with shared suppliers}
 
-\lead{Unfolding a graph into a tree lets us give two copies of a
-supplier different programs. We can avoid that freedom. One closed
-program will do for all sources feeding the conflict.}
+\lead{Unfolding a graph into a tree could give one supplier two
+different programs. We use one program for every source instead.}
 
 \heading{Theorem 3. Exact sharing on acyclic graphs}
 
@@ -350,17 +349,20 @@ with ordinary sharing at r.
 3. Every total β-normal labelling that passes with literal equality
 in each port test at r admits ordinary sharing at some order.
 
-The schedule proves \(1\Rightarrow2\), and \(2\Rightarrow3\) is immediate.
-We prove the converse by constructing a single total normal labelling
-passing the literal tests at every order and failing ordinary sharing
-at every order.
+The schedule gives \(1\Rightarrow2\), and \(2\Rightarrow3\) is immediate.
+If 1 fails we refute 3 with one labelling passing at every order.
 
 \textbf{Descent on any finite graph.} Keep the empty producing words.
-Every labelling passing at some order admits ordinary sharing at a fixed
-\(r\ge1\) exactly when the graph is acyclic and condition 1 holds.
-Indeed condition 2 permits ordinary lowering on acyclic graphs.
-A cycle violates descent by Theorem 2, since ordinary solutions pass
-even the literal tests. Total normal labels detect both failures.
+Allow any test T such that for each order and labelling
+\highlight{\text{literal port tests}\ \Longrightarrow\ T\
+ \Longrightarrow\ \text{variable tests}.}
+Literal tests keep the local typings, order bounds and shared action,
+requiring \(A_u=B_e\cdot b_e\) even at unused ports. Fix \(r\ge1\).
+Every labelling passing T at some finite order admits ordinary sharing
+at r iff the graph is acyclic and 1 holds. Then 2 permits ordinary
+lowering. A cycle violates descent by Theorem 2 since identity
+substitutions give literal equations. Total normal labels detect both
+failures.
 
 \heading{Select one path per vertex}
 
@@ -375,12 +377,6 @@ the longest common prefix p and orienting so \(|L|\le|R|\).
 Write \(F(A)=A\to I\) for the operation on page 3’s identity type I.
 We need types K for the blocks and their suffixes such that
 \highlight{K(cw)\cdot c=K(w),\qquad K(pL)=F(K(pR)).}
-For example, let a supplier relay a single input marked x. Use its
-output twice at a client, with words empty and y. For distinct dependent
-x,y the two paths are x and yx. Take \(K(x)=F^2(X), K(yx)=F(X)\) and
-\(K(\epsilon)=F^3(I)\). Send X to \(F(I)\) under x and to \(F(X)\) under y.
-The client can apply the first slot to the second. Both receive the
-same supplier declaration after their respective substitutions.
 
 \startrefs
 \refrow{PROOFS}{%
@@ -396,14 +392,15 @@ same supplier declaration after their respective substitutions.
 
 Identify \(tL\) with \(tR\) for every word t and take equivalence closure.
 Let \(d=|R|-|L|\). If \(d>0\), put \(h(w)=\lfloor |w|/d\rfloor\).
-If \(d=0\), use \(2|w|\) plus one if w ends in R. Prepending never
-lowers h, and \(h(tR)=h(tL)+1\).
+If \(d=0\), use \(2|w|\) plus one if the whole word R is a suffix of w.
+Prepending never lowers h, and \(h(tR)=h(tL)+1\).
 
 Tag a nonempty word cw by \((c,[w],h(cw)-h(w))\). Each generating
 pair with nonempty t has equal tags. The sole exception \(L,R\) has
-different first letters. Thus along any chain the tag either stays fixed
-or switches between these two exceptional tags. Two equivalent words
-beginning with c have identical tags. The empty word is alone in its class.
+different first letters. Merge only these two tags. Each step now
+preserves the merged tag. If both endpoints start with c, their
+original tags must also agree, since at most one exceptional tag
+starts with c. The empty word is alone in its class.
 
 Choose an odd \(N=2n+1\) at least as large as every level in the finite
 list of all port blocks and their suffixes, including unused ports. Give each represented nonempty class a
@@ -414,6 +411,12 @@ Equal tags make the rule unambiguous. Unspecified images can be I.
 Unwatched letters act identically, so independent letters commute.
 The extra arrows restore the level drop exactly. The two blocks
 share their name and differ by one arrow, as required on page 7.
+
+For example, suppose one supplier relays a port marked x. A client
+uses that supplier twice with words empty and y. For dependent
+\(x\ne y\), the paths x and yx conflict. Take \(K(x)=F^2(X)\),
+\(K(yx)=F(X)\) and \(K(\epsilon)=F^3(I)\). Send X to \(F(I)\) under x
+and to \(F(X)\) under y. Both slots then agree with the same supplier.
 
 \heading{Force a loop}
 
