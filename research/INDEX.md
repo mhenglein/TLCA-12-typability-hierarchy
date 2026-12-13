@@ -1136,6 +1136,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Classify the additional application and abstraction cases at eight nodes.
 
+- [C279: A projected prefix test for arbitrary two-sided substitutions](../research/claims/C279.md) (established)
+  - Owner: unassigned
+  - Next: Test whether schedules are necessary for universal equivalence at a fixed order on cyclic graphs.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

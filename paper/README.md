@@ -13,6 +13,7 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | Which substitution paths preserve typability? | [Source](substitution-paths.tex) | [PDF](../output/pdf/substitution-paths.pdf) | `--schemes` |
 | When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
 | Short normal witnesses for the endomorphism hierarchy | [Source](small-endomorphisms.tex) | [PDF](../output/pdf/small-endomorphisms.pdf) | `--small` |
+| When do substitutions on both sides preserve sharing? | [Source](two-sided-substitutions.tex) | [PDF](../output/pdf/two-sided-substitutions.pdf) | `--offsets` |
 
 ## Build from source
 
@@ -33,7 +34,7 @@ With `--check`, the ZIP and every PDF must match the committed bytes. The script
 
 ## Publication and scope
 
-Follow the [permanent publication rules](../AGENTS.md#publication-standard). Preserve paths and authorship. Keep source, bibliography, PDF and archive together. Each verification section links the formal dependencies. The article on substitution networks proves the exact descent criterion for receiving substitutions. Producing words are covered under the separate commutation hypotheses. The article on type names preserves atoms literally. The simple-type result may introduce unused binders below arrows.
+Follow the [permanent publication rules](../AGENTS.md#publication-standard). Preserve paths and authorship. Keep source, bibliography, PDF and archive together. Each verification section links the formal dependencies. The article on substitution networks proves the exact descent criterion for receiving substitutions. The [two-sided paper](two-sided-substitutions.tex) covers descent to ordinary sharing without word commutation hypotheses. The earlier commutation result also treats descent with the same substituted tests. The article on type names preserves atoms literally. The simple-type result may introduce unused binders below arrows.
 
 [Journal edition and review](../reviews/2026-12-13-journal.md) · [Publication record](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/264)
 
