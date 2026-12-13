@@ -14,9 +14,13 @@ Every current paper and subsequent update requires editable LaTeX, its matching 
 
 [Independent checks](reviews/2026-12-13-cost.md) cover unshared cost and normalized height. **[C266](research/claims/C266.md) and [C267](research/claims/C267.md) are proved and reviewed.** The [literal ground assignments](output/pdf/keeping-type-names.pdf) result preserves all prescribed names. [Sharing syntax and proof steps](output/pdf/sharing-proofs.pdf) permits optimal linear source proofs while all lower positive orders still incur a tower. [Review and replay evidence](reviews/2026-12-13-names-and-sharing.md)
 
-**Current investigations.** [#255](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/255) tests two different instances of one type, including partially commuting substitutions. [#250](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250) seeks minimal witnesses. Work in progress stays separate from the results above.
+**[Substitution paths](output/pdf/substitution-paths.pdf).** [C268](research/claims/C268.md) classifies single judgments where an unknown type supplies all inputs and the output through words of shared substitutions. Incompatible paths allow ordinary typability at the same order. One compatible input can force any positive least order on normal terms. [C269](research/claims/C269.md) gives the simultaneous closed-type criterion. [C270](research/claims/C270.md) compiles independent instance demands to one endomorphism. [Review and limitations](reviews/2026-12-13-paths.md) · [#255](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/255)
 
-**Active integration** is on `codex/p12-networks`, owner tlca12-networks. The results above use Xuyang Peng’s pinned intrinsic syntax. We have no priority finding beyond the cited comparison. Open questions include exact unpadded arrows, multiple definitions sharing an unmarked output, [minimal witnesses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250), [proof simplification](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/252) and [other calculi](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/253).
+**[C271](research/claims/C271.md) is proved and reviewed.** Keep all atomic declarations literally. An atomic result can stay fixed too. In the original Curry rules this solves [#56](research/questions/Q056.md) and [#52](research/questions/Q052.md), including exact W → W for normal non-erasing operators using the argument once. [Paper, page 5](output/pdf/keeping-type-names.pdf) · [Independent review](reviews/2026-12-13-atomic.md) · [Repeated uses remain open](research/questions/Q232.md)
+
+**Current investigations.** [#250](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250) seeks minimal witnesses. [#249](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/249) includes exact unpadded arrows and multiple producers. [#251](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/251) retains open bounds for normalized judgment height. [#252](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/252) and [#253](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/253) track a shorter proof and comparisons with the other TLCA problems.
+
+The extensions use Xuyang Peng’s pinned intrinsic syntax. C271 also returns to the original raw rules. Priority beyond the cited comparisons is unverified. See the [branch and issue review](reviews/2026-12-13-reconciliation.md) and [integration log](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/258).
 
 ## Checked results
 
@@ -27,7 +31,7 @@ Every current paper and subsequent update requires editable LaTeX, its matching 
 
 ## Where to contribute
 
-[The issue review](research/closeout.md) classifies all 30 pre-release questions. The 26 remaining investigations ask for a particular construction, stronger assumptions on the result, a conclusion without an Fω premise, or a source audit. None blocks #12. [Q004](research/questions/Q004.md) asks about finite specialization and [Q008](research/questions/Q008.md) is deferred.
+[The issue review](research/closeout.md) classifies all 30 pre-release questions. The 24 remaining investigations ask for a particular construction, stronger assumptions on the result, a conclusion without an Fω premise, or a source audit. None blocks #12. [Q004](research/questions/Q004.md) asks about finite specialization and [Q008](research/questions/Q008.md) is deferred.
 
 Work on the main question is complete. Before taking any side question, check its latest issue comments for file ownership and follow the [contribution guide](CONTRIBUTING.md). The [research registry](research/registry.json) records the current statuses. [Earlier search](HISTORY.md) · [Index](research/INDEX.md)
 
