@@ -44,6 +44,14 @@ INTERFACES = ["TLCA12.Interface." + name for name in (
     "Checks.markedCycle", "Checks.missed", "Checks.nested",
 )]
 
+COST = ["TLCA12.Cost." + name for name in (
+    "adequate", "Proof.sub", "Proof.split", "Proof.application", "Proof.view",
+    "View.fresh", "link", "thread", "extract", "unrolled", "expand", "lower",
+    "uniform", "upper", "firstOrder", "rawGap", "polynomial", "separation",
+    "Written.charged", "writable", "writtenLower", "writtenIteration", "writtenUpper",
+    "hierarchy", "adjacent",
+)]
+
 
 def run(*args, **opts):
     return subprocess.run(args, cwd=ROOT, check=True, **opts)
@@ -118,6 +126,7 @@ def main():
     mode.add_argument("--theorem", action="store_true", help="Export just collapse and its dependencies")
     mode.add_argument("--networks", action="store_true", help="Replay the network classification and controls")
     mode.add_argument("--interfaces", action="store_true", help="Replay the prescribed shape theorem and controls")
+    mode.add_argument("--cost", action="store_true", help="Replay the proof-size hierarchy")
     mode.add_argument("--consequences", action="store_true", help="Replay all results, examples and reductions")
     cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
@@ -133,12 +142,15 @@ def main():
         module, roots = "TLCA12.NetworkChecks", NETWORKS
     if args.interfaces:
         module, roots = "TLCA12.InterfaceChecks", INTERFACES
+    if args.cost:
+        module, roots = "TLCA12.Cost", COST
     run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
         run("lake", "build", "--wfail", "TLCA12.NetworkChecks")
         run("lake", "build", "--wfail", "TLCA12.InterfaceChecks")
-        module, roots = "TLCA12.Replay", roots + EXTRA + NETWORKS + INTERFACES
+        run("lake", "build", "--wfail", "TLCA12.Cost")
+        module, roots = "TLCA12.Replay", roots + EXTRA + NETWORKS + INTERFACES + COST
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Replay"):
