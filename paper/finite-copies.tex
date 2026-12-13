@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{Finite copies and closed walks\\ in polymorphic type assignment}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose one definition supplies several others, and its type may
+undergo a specified sequence of substitutions at each use.
+We give a way to implement finitely many copies of each definition
+by a single term. At every constructor order this translation
+preserves and reflects ordinary shared typing. From a typing with
+substitutions we recover a typing of the copies with the very same
+substitutions. As an application, a closed walk that can perform
+its prescribed prefix replacements twice forces every positive
+least order, even if it visits a vertex through different slots.
+Two loops at one vertex show why simple circuits alone do not suffice.
+\end{abstract}
+
+\section{The difficulty with repeated visits}
+
+Give a definition two input slots. Both refer back to its own output.
+Write \(A\) for its result type and \(B_0,B_1\) for its input types.
+Suppose the only equations on them are
+\begin{equation}\label{eq:opposite}
+        A\cdot x=B_0\cdot y,\qquad A\cdot y=B_1\cdot x .
+\end{equation}
+Here \(x,y\) stand for two simultaneous type substitutions, chosen
+once for the whole typing. Acting by a further word \(w\) gives
+a comparison between \(A\cdot xw\) and \(B_0\cdot yw\).
+Thus the first slot transports information from \(xw\) to \(yw\).
+The second transports it back. For distinct letters with no
+commutation rule neither step can follow itself.
+
+We prove that for each \(j\geq 0\) there is a single term in these
+two slots whose least constructor order under \cref{eq:opposite}
+is \(j+1\). Even replacing both equalities by variable typings
+leaves this lower bound intact. The argument needs different
+definitions at the two visits, though the problem permits just
+one. We first prove a general theorem on representing several
+definitions by one. The key is to bind the components separately
+\emph{before} pairing them. An arbitrary typing need not use the
+intended product type. We recover each type by substituting a
+tuple into a projection and reducing to a variable.
+
+Peng solved Urzyczyn's TLCA Problem 12~\cite{tlca,peng}. Every
+pure term typable in \(F_\omega\) has some typing in \(F_1\).
+Peng also proved a strict hierarchy for endomorphism types. We
+use his witnesses and our earlier result for a selected circuit.
+Our new question concerns many uses of a definition subject to
+different tests. The program stays fixed as the order varies.
+The programs constructed below contain redexes.
+
+\section{Programs and their typings}
+
+Use Curry-style type assignment with arrows, universal types and
+constructor \(\beta\)-conversion. Write \(\Gamma\vdash_i M:A\)
+over a finite kind context \(K\) for a typing at constructor order
+at most \(i\). The ground kind has order zero and
+\(\operatorname{ord}(\kappa\to\lambda)=
+\max(1+\operatorname{ord}(\kappa),\operatorname{ord}(\lambda))\).
+Declarations are proper types. All constructors in the typing,
+quantified kinds and instances must respect the bound. In these
+indices \(F_0\) is System F. We use the usual weakening, renaming,
+substitution and subject reduction rules at the same bound.
+
+\begin{definition}\label{def:tests}
+A diagram \(G\) has vertices \(v\) and ports \(e\). Each vertex
+has a finite ordered list of ports, its \emph{slots}. A port has
+a supplier \(u(e)\) and two finite words \(a_e,b_e\) over an
+alphabet with decidable equality and a reflexive symmetric
+dependence relation. Letters outside the relation are independent.
+A program \(m\) assigns a pure term to each vertex. The free
+variables available to a term are its slots in order.
+
+An action on \(K\) assigns to each letter a kind-preserving
+substitution of \(K\) into itself. Images of variables of order
+at most \(i\) must respect that bound. Independent letters commute
+up to conversion on every proper type. Write
+\(A\cdot st=(A\cdot s)\cdot t\) for successive substitutions,
+with the empty word acting as identity.
+
+Write \(V_i(G,m)\) if there exist \(K\), one such action, output
+declarations \(A_v\), and input declarations \(B_e\), all types
+respecting the order bound, such that
+\begin{align}
+ (B_e)_{e\text{ in slots of }v}&\vdash_i m_v:A_v
+       &&\text{for every vertex }v,\label{eq:node}\\
+ z:A_{u(e)}\cdot a_e&\vdash_i z:B_e\cdot b_e
+       &&\text{for every port }e.\label{eq:edge}
+\end{align}
+The latter includes unused ports. Repetitions of one port in a
+list have separate term variables and a common declaration.
+The literal test \(L_i\) replaces \cref{eq:edge} by
+\(A_{u(e)}\cdot a_e=B_e\cdot b_e\). Ordinary sharing \(O_i\)
+simply uses \(B_e=A_{u(e)}\) in \cref{eq:node}, with no action
+needed. Thus \(O_i\Rightarrow L_i\Rightarrow V_i\) by the idle
+action and the variable rule.
+\end{definition}
+
+We impose no finiteness condition on the vertex or port sets.
+The translation takes total programs as input. In the formal
+statement a family of tests is defined also on partial programs.
+There, an undefined vertex still has a declaration, but imposes
+no condition of the form \cref{eq:node}.
+
+\begin{definition}\label{def:layout}
+A \emph{layout} chooses a finite list of copies of every vertex
+\(v\), indexed by \(0\leq j<d_v\). It also chooses one finite list
+of requests at \(v\), shared by all these copies. Each request \(k\)
+selects a slot of \(v\), say with port \(e\), and an index
+\(h(v,k)<d_{u(e)}\). In the expanded diagram \(H\) the vertices
+are the pairs \((v,j)\). Each has the requests at \(v\) as slots.
+Request \((v,k)\) is a distinct port with supplier
+\((u(e),h(v,k))\) and words \(a_e,b_e\).
+\end{definition}
+
+Either list may be empty. A slot may be selected repeatedly or
+omitted. Different copies can read different parts of the common
+list. The list itself, including the declaration for each request,
+is fixed across the copies.
+
+\begin{theorem}[Finite copies]\label{thm:fold}
+For each layout there is an explicit translation \(m\mapsto C(m)\)
+from total programs on \(H\) to total programs on \(G\), independent
+of the types and order. For every \(i\geq 0\),
+\begin{align}
+ O_i(H,m)&\iff O_i(G,C(m)),\label{eq:exact}\\
+ V_i(G,C(m))&\implies V_i(H,m).\label{eq:reflect}
+\end{align}
+In \cref{eq:reflect} the kind context and action can be kept
+unchanged.
+\end{theorem}
+
+Thus ordinary upper bounds and variable-test lower bounds transfer
+together. We leave open the reverse implication in \cref{eq:reflect}
+and reflection of literal equality.
+
+\section{How to recover the component types}
+
+\subsection{Exact inversion of a binding}
+
+We abbreviate \((\lambda x.M)\,N\) by
+\(\mathop{\mathrm{let}}x=N\mathbin{\mathrm{in}}M\).
+The following inversion retains the exact result type. This
+matters when that type is used in other comparisons.
+
+\begin{lemma}\label{lem:let}
+With capture avoided, at fixed \(K\) and \(i\),
+\[
+ \Gamma\vdash_i(\lambda x.M)\,N:A
+ \iff
+ \exists P\;
+    (\Gamma\vdash_i N:P\ \land\ \Gamma,x:P\vdash_i M:A).
+\]
+\end{lemma}
+
+\begin{proof}
+Abstraction and application give the reverse direction. For the
+forward implication induct on the derivation. At application use
+inversion of a lambda at an arrow type. Final instantiation and
+conversion apply to the result of the body alone.
+
+Suppose the last step generalizes a fresh parameter
+\(\alpha:\kappa\), giving \(A=\forall\alpha:\kappa.\,A'\).
+The induction hypothesis in the extended kind context gives
+\(N:P'\) and \(M:A'\) under \(x:P'\). The type \(P'\) may contain
+\(\alpha\). Generalize the argument in the original kind
+context, taking \(P=\forall\alpha:\kappa.\,P'\). In the extended
+context a variable
+of the weakened type \(P\) can be instantiated at \(\alpha\)
+to give \(P'\). Substitute this variable judgement into the body.
+The new assumptions are weakenings from the original context, so
+generalizing the body gives \(A\) as required. The bound on
+\(\kappa\) comes from the last rule. These cases exhaust the
+possible final rules.
+\end{proof}
+
+For a list \(\vec N\) use simultaneous nonrecursive bindings
+with a body closed over the new variables.
+All right-hand sides see only \(\Gamma\), and the body sees only
+the new variables. Write this operation as \(\mathcal B(\vec N;M)\).
+Implement it by nested lets with fresh names, renaming each
+right-hand side past the intervening binders. Repeated use of
+\cref{lem:let}, weakening and removal of unused assumptions give
+\begin{equation}\label{eq:bind}
+ \Gamma\vdash_i\mathcal B(\vec N;M):A
+ \iff
+ \exists\vec P\;
+ \bigl((\forall k\ \Gamma\vdash_i N_k:P_k)
+       \land \vec P\vdash_i M:A\bigr).
+\end{equation}
+Both lists have the same length. With numeric indices the
+translation moves any index beyond the new variables past all
+of \(\Gamma\). An out-of-range variable cannot accidentally become
+bound. With an empty list the right side requires \(M\) to type in
+the empty context.
+
+\subsection{Pairing variables}
+
+Use the usual Church pair and unit
+\[
+ \langle s,t\rangle=\lambda f.f\,s\,t,\quad
+ P\times Q=\forall R.\,(P\to Q\to R)\to R,\quad
+ I=\lambda x.x:\forall R.\,R\to R .
+\]
+Here \(R\) has ground kind and is fresh. Write \(D(\vec x)\) for the
+right-nested tuple ending in \(I\), and \(D(\vec P)\) for the
+corresponding type. In particular \(D(\varnothing)=I\) for terms,
+with no fields to type. Projection \(\pi_j\) takes \(j\) right projections
+then one left projection, using the second and first selectors.
+We need three elementary facts.
+\begin{enumerate}
+\item Variables at \(\vec P\) form a tuple at \(D(\vec P)\).
+\item From \(t:D(\vec P)\) one can derive \(\pi_j(t):P_j\)
+      for every valid \(j\).
+\item \(\pi_j(D(\vec x))\longrightarrow_\beta^* x_j\),
+      regardless of any types.
+\end{enumerate}
+The first follows by pairing from the right. For the second,
+instantiate each pair at the desired component type and give
+the selector its ordinary arrow type. The third follows by two
+selector reductions after the pair is applied, repeated along
+the list. Only ground-kind quantification is used.
+
+\subsection{The translation and its two directions}
+
+At \(v\), let \(z_\ell\) denote original slot \(\ell\) and write
+\(\ell(k)\) for the slot selected by request \(k\). Set
+\[
+  C(m)_v =
+  \mathcal B\Bigl(
+   \bigl(\pi_{h(v,k)}(z_{\ell(k)})\bigr)_k\ ;
+   \mathcal B\bigl((m_{v,j})_j\,;\,D(\vec x)\bigr)
+  \Bigr).
+\]
+The first list binds inputs for the terms \(m_{v,j}\). The second
+binds their results to \(\vec x\). In each nested binding the
+indices of the outer slots shift past the intervening variables.
+
+\begin{proof}[Proof of \cref{thm:fold}]
+First suppose \(H\) has an ordinary typing. Let \(T_{v,j}\)
+be the type of copy \(j\) at \(v\). Assign to \(v\) the tuple
+type \(D((T_{v,j})_j)\). Each projection has the type of the
+requested supplier. The inner bindings therefore type the
+components at \(T_{v,j}\). Pairing the variables and applying
+\cref{eq:bind} twice finishes the ordinary typing.
+
+Now assume \cref{eq:node,eq:edge} on \(G\) for \(C(m)\).
+Applying \cref{eq:bind} twice at each vertex supplies types
+\(U_{v,k}\) and \(T_{v,j}\) with
+\begin{align}
+ z:B_e&\vdash_i \pi_{h(v,k)}(z):U_{v,k},\label{eq:read}\\
+ (U_{v,k})_k&\vdash_i m_{v,j}:T_{v,j},\label{eq:part}\\
+ (T_{v,j})_j&\vdash_i D(\vec x):A_v.\label{eq:pack}
+\end{align}
+In \cref{eq:read} we kept only the selected slot. We make no
+assumption about the shape of \(A_v\) or \(B_e\).
+
+Fix request \(k\) at \(v\) with port \(e\), supplier \(u=u(e)\)
+and index \(h=h(v,k)\). Act by \(b_e\) on \cref{eq:read} and
+substitute the variable judgement \cref{eq:edge}. This gives
+\[
+ z:A_u\cdot a_e\vdash_i\pi_h(z):U_{v,k}\cdot b_e .
+\]
+Act by \(a_e\) on \cref{eq:pack} at \(u\). Its result type now
+matches the assumption exactly. Substituting the tuple for \(z\)
+and reducing gives
+\[
+ (T_{u,j}\cdot a_e)_j\vdash_i
+       \pi_h(D(\vec x)):U_{v,k}\cdot b_e
+ \quad\Longrightarrow\quad
+ x_h:T_{u,h}\cdot a_e\vdash_i x_h:U_{v,k}\cdot b_e .
+\]
+Here we used subject reduction and removed the unused assumptions.
+This is the required edge on \(H\). Together with \cref{eq:part}
+it proves \cref{eq:reflect} for the original action.
+
+Finally, start from an ordinary typing of \(C(m)\) and use the
+idle action. The recovered edge then types the variable at
+\(U_{v,k}\) under \(T_{u,h}\). Substitute these variable derivations
+simultaneously into \cref{eq:part}, keeping each slot variable in
+its original position. This yields ordinary sharing on \(H\)
+and proves the remaining direction of \cref{eq:exact}.
+\end{proof}
+
+\section{Which walks does copying expose?}
+
+Read a word modulo swaps of adjacent independent letters. Its
+equivalence class is a trace. Each port gives a partial operation
+on traces
+\[
+                     a_e w\longmapsto b_e w.
+\]
+A list of ports \emph{passes twice} if two consecutive applications
+of the list are defined for some initial trace. The second starts
+at the result of the first. It need not return to the initial trace.
+Our earlier paper
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/cc5b54e3ce8e8d89f38fccffd464c5d855d42bc4/output/pdf/repeatable-circuits.pdf}{\emph{Two traversals suffice for repeatable feedback in polymorphic typing}}
+gives a finite test on a given list when dependence is decidable.
+Two traversals then suffice for arbitrarily long finite runs, with
+a possibly different initial trace for each length.
+
+\begin{definition}
+A closed walk has positions \(0,\ldots,n\), with \(n\geq 0\).
+Position \(i\) names a vertex \(v_i\) and a slot there with port
+\(e_i\). Write \(i^-=i-1\) for \(i>0\) and \(0^-=n\).
+We require \(u(e_i)=v_{i^-}\). The order of the port list starts
+at position zero. A \emph{simple circuit} has distinct vertices,
+including the one-vertex case. A successful walk or circuit is one
+whose port list passes twice.
+\end{definition}
+
+\begin{theorem}\label{thm:walk}
+Some layout of \(G\) has a successful simple circuit in its
+expansion if and only if \(G\) has a successful closed walk.
+The two constructions preserve the ordered list of word pairs.
+\end{theorem}
+
+\begin{proof}
+Project the vertices of an expanded circuit to their owners.
+For each selected request take the slot from which it was formed.
+Its supplier is the owner of the preceding copy. The words agree
+position by position, so both traversals carry over.
+
+Conversely, give every vertex \(n+1\) copies. At each visited
+vertex \(v\) provide \(n+1\) requests. For \(v_i=v\), request \(i\)
+selects the slot at position \(i\) and copy \(i^-\) of its supplier.
+Fill the remaining requests at \(v\) by repeating the choice for
+any one visit to \(v\). Give unvisited vertices no requests.
+The vertices \((v_i,i)\) are distinct. Reading request \(i\) at
+\((v_i,i)\) selects exactly \((v_{i^-},i^-)\). This is a simple
+circuit with the prescribed words.
+\end{proof}
+
+The formal version of a selected circuit permits extra active
+vertices outside its lap. For each active nonroot
+vertex the supplier at its chosen slot has strictly lower level.
+Hence
+starting at the root's supplier and following parents reaches the
+root without repetitions. In the construction above, make just
+the displayed copies active and take \(i\) as level.
+
+\section{The hierarchy with the comparisons retained}
+
+We recall the ingredient about a simple circuit. It uses Peng's
+closed normal terms \(M_j=\lambda z.N_j\)~\cite{peng,lean}, where
+\[
+   N_j=\lambda f\,u.\,u\,(z\,a_j)\,(z\,(\lambda x.f(fx)))\,(b_j(f)),
+\]
+\(a_0=\lambda x\,y.x\), \(a_{j+1}=\lambda f\,x.f(fx)\),
+\(b_0(f)=f\), and \(b_{j+1}(f)=b_j(f\,a_j)\).
+We also use the compatible arrow theorem of
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/b7d07f6dca5bf496d8a4143fe4851f07f7a047c7/output/pdf/substitution-paths.pdf}{\emph{Which substitution paths preserve typability?}}.
+Two traces are compatible if their projections on every dependent
+pair of letters are comparable by prefix, including diagonal pairs.
+
+\begin{lemma}[Selected circuit]\label{lem:old}
+On a successful simple circuit in a diagram \(H\), for each \(j\)
+there is a total normal program \(m\) on \(H\) such that for
+every \(i\)
+\[
+  j<i\ \Longrightarrow\ O_i(H,m),\qquad
+  V_i(H,m)\ \Longrightarrow\ j<i .
+\]
+\end{lemma}
+
+\begin{proof}
+We recall the reduction from the two-traversal paper. Put \(N_j\)
+at the root, reading \(z\) from its chosen slot. Each other circuit
+vertex returns its chosen input. Use the closed identity elsewhere.
+For \(j<i\), Peng gives an endomorphism typing \(M_j:P\to P\).
+Use \(P\) on the circuit and \(P\to P\) elsewhere.
+
+For the converse, two traversals supply a single traversal with
+compatible start and end traces \(s,t\), by the prefix replacement
+lemma of that paper. For a step \(a_e w\mapsto b_e w\), act by
+\(w\) on \cref{eq:edge} and substitute the resulting variable
+derivation into the vertex typing acted on by \(b_e w\).
+Only the chosen input is used. The nonroot vertices simply pass on
+the term, so composing the derivations around the lap gives
+\[
+              z:P\cdot s\vdash_i N_j:P\cdot t ,
+\]
+where \(P\) is the output declaration of the root's supplier.
+Abstract \(z\). The compatible arrow theorem says that such a
+typing of \(M_j\) requires \(j<i\).
+\end{proof}
+
+\begin{theorem}\label{thm:threshold}
+Suppose \(G\) has a successful closed walk. For each \(j\geq0\)
+there is one total program \(t_j\) on \(G\) such that for every
+family \(R_i\) satisfying \(O_i\Rightarrow R_i\Rightarrow V_i\)
+pointwise on all partial labellings of the diagram,
+\[
+                    R_i(G,t_j)\iff j<i
+                    \qquad (i\geq0).
+\]
+\end{theorem}
+
+\begin{proof}
+Choose the expansion in \cref{thm:walk} and the program \(m\)
+of \cref{lem:old}. Take \(t_j=C(m)\). For \(j<i\) use
+\cref{eq:exact} and \(O_i\Rightarrow R_i\). In the other direction
+use \(R_i\Rightarrow V_i\), \cref{eq:reflect} and \cref{lem:old}.
+The program is total and chosen before the family. The latter
+need not be monotone in \(i\).
+\end{proof}
+
+\begin{example}\label{ex:two}
+In \cref{eq:opposite} take the alphabet \(\{x,y\}\) with every
+pair dependent. Every simple circuit consists of a single slot,
+so no simple circuit succeeds. Positions zero and one with slots
+zero and one form a successful closed walk, since
+\(x\mapsto y\mapsto x\). In its two-copy expansion, component zero
+reads component one through the first slot, and component one
+reads component zero through the second. The translation gives
+\[
+ \mathop{\mathrm{let}}(p,q)=(\pi_1(z_0),\pi_0(z_1))\mathbin{\mathrm{in}}
+ \mathop{\mathrm{let}}(s,t)=(N_j[p/z],q)\mathbin{\mathrm{in}}
+       \langle s,\langle t,I\rangle\rangle .
+\]
+Each list denotes separate bindings as in \cref{eq:bind}.
+By \cref{thm:threshold}, both the literal and the variable tests
+have least order \(j+1\) for this term.
+\end{example}
+
+\section{Scope and open questions}
+
+Encoding constraints by pure terms has a long history. For example,
+Dudenhefner~\cite{dudenhefner} reduces two-inequality
+semi-unification to System F typability. Our use of bindings
+and Church pairs addresses the recovery of an entire family of
+declarations under a fixed substitution action. We make no
+priority claim for the encoding devices. The earlier selected
+circuit theorem already gives normal programs on its own class
+of diagrams.
+
+\Cref{thm:walk} characterizes exactly when finite copying supplies
+that certificate. It does not show that every failure of order
+descent admits a successful closed walk. We have no bound here on
+the length of a shortest successful walk in terms of the diagram.
+In particular the one-slot diagram \(x\mapsto y\) with distinct
+dependent letters has no successful closed walk, and the hierarchy
+question for its variable test remains open. Nor have we proved
+that a normal program suffices in \cref{ex:two}. Reducing away
+the bindings preserves an upper typing, but a new lower-order
+typing of the reduct need not give one of the original term.
+
+\section{Formal verification}
+
+The Lean development uses the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldProgram.lean\#L15}{translation}
+and exact inversion for a
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldLet.lean\#L52}{single binding},
+a \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldBind.lean\#L29}{list} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldProgram.lean\#L19}{both lists}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldTuple.lean\#L224}{projection reduction}
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldExpose.lean\#L32}{substitution argument}
+give \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldReflect.lean\#L14}{reflection at fixed action}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldProgram.lean\#L40}{forward construction}
+and the idle action give the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldExact.lean\#L39}{ordinary equivalence}.
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldLap.lean\#L101}{lift of a walk}
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldProject.lean\#L51}{projection of a lap}
+prove the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldProject.lean\#L80}{certificate equivalence}.
+The formal
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldHierarchy.lean\#L15}{transfer from the expanded circuit}
+uses the earlier \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/ReturnCircuit.lean\#L64}{arrow lemma}
+directly. See the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldHierarchy.lean\#L12}{quantifiers},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldHierarchy.lean\#L31}{walk theorem},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldHierarchy.lean\#L35}{failure of uniform descent}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldExample.lean\#L46}{two-port separation}.
+The existential constructions use classical choice. The formal
+separation uses the general construction. The displayed term in
+\cref{ex:two} spells out its bindings in named notation.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

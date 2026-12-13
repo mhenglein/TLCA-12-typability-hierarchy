@@ -11100,7 +11100,7 @@
       "status": "established",
       "path": "research/claims/C283.md",
       "owner": "",
-      "next_step": "Determine whether an unrolled closed walk can still force the hierarchy when a single vertex must implement several visits.",
+      "next_step": "C285 handles repeated visits with general programs. Can normal definitions also suffice?",
       "depends_on": [
         "C268",
         "C273",
@@ -11118,6 +11118,59 @@
       ],
       "reviews": [
         "reviews/2026-12-13-return.md"
+      ]
+    },
+    {
+      "id": "C284",
+      "title": "Finitely many copies per vertex preserve ordinary typing and reflect variable tests",
+      "status": "established",
+      "path": "research/claims/C284.md",
+      "owner": "",
+      "next_step": "Decide whether a normal translation can preserve the two implications on normal inputs.",
+      "depends_on": [
+        "C273"
+      ],
+      "evidence": [
+        "bridge/TLCA12/FoldLet.lean",
+        "bridge/TLCA12/FoldList.lean",
+        "bridge/TLCA12/FoldBind.lean",
+        "bridge/TLCA12/FoldTuple.lean",
+        "bridge/TLCA12/FoldLayout.lean",
+        "bridge/TLCA12/FoldProgram.lean",
+        "bridge/TLCA12/FoldExpose.lean",
+        "bridge/TLCA12/FoldReflect.lean",
+        "bridge/TLCA12/FoldExact.lean",
+        "paper/finite-copies.tex",
+        "output/pdf/finite-copies.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-fold.md"
+      ]
+    },
+    {
+      "id": "C285",
+      "title": "Closed walks characterize repeatable circuits after finite copying and force every positive order",
+      "status": "established",
+      "path": "research/claims/C285.md",
+      "owner": "",
+      "next_step": "Classify descent with the tests retained when there is no repeatable closed walk, starting with one mismatched loop.",
+      "depends_on": [
+        "C268",
+        "C282",
+        "C283",
+        "C284"
+      ],
+      "evidence": [
+        "bridge/TLCA12/FoldWalk.lean",
+        "bridge/TLCA12/FoldLap.lean",
+        "bridge/TLCA12/FoldProject.lean",
+        "bridge/TLCA12/FoldHierarchy.lean",
+        "bridge/TLCA12/FoldExample.lean",
+        "paper/finite-copies.tex",
+        "output/pdf/finite-copies.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-fold.md"
       ]
     }
   ]
