@@ -17,3 +17,9 @@ Try a self-loop, a two-cycle and duplicate inputs. Treat quantifier insertion un
 ## Validation
 
 Check the exact judgment against the intrinsic source, variable scope, the order of the two choices, the single shared declaration and the uniform bound. Require a clean Lean build, axiom audit, replay by two kernels and an independent adversarial review. Keep a literal simple-interface theorem open unless proved separately.
+
+## Second question and outline, before proof
+
+Can marked declarations keep a prescribed arrow tree *on both sides* of descent? Permit arbitrary unused quantifiers at any node and opaque neutral heads at leaves. The class should be closed under the output translation. Extend the observation lemma through vacuous quantifiers using naturality, prove that evaluation merely adds vacuous blocks to these trees, then apply the two passes. This also tests whether an endotype can hide behind vacuous binders.
+
+For a fixed partial prescription, remove the marked vertices for cycle detection only. If a cycle remains, choose Peng's witness on that cycle. Omit the marked definitions, fill their declarations by their prescribed trees over a fresh variable, and show that recovering an endomorphism only needs the definitions on the routed cycle. This should prove necessity even with normal bodies wherever there is a definition. For total systems choose the identity shape on all marks instead. A prescription that demands an uninhabited closed result at a defined vertex could make a total test vacuous.
