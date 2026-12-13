@@ -95,3 +95,14 @@ Record commands, inputs, seeds, limits, tool versions, source hashes, and the
 commit used. Run the repository checks after organizational changes and the
 experiment commands relevant to changed files. Run `scripts/reproduce.py` from
 a clean committed checkout before calling a result reproducible.
+
+## Publication standard
+
+Use this standard for every article, technical companion, appendix and revision.
+
+- Treat editable LaTeX in `paper/` as the authoritative text. Keep public PDF paths stable, including `output/pdf/why-higher-order-types-can-disappear.pdf`. Commit matching PDFs, bibliography, local styles, any figures and the standalone source ZIP. Link the main PDF, every source, the archive and short build instructions in the README.
+- Use the standard single-column `article` class at 11 pt on A4 with about 3 cm margins. Use Latin Modern or Computer Modern with matching mathematics. Keep black text, a white background, justified indented paragraphs and ordinary page numbers. Use a title, actual author credit, date, abstract, numbered sections and automatic pagination. Keep links discreet. Omit decorative headers, boxes, banners, forced page designs and fixed page counts.
+- Use standard theorem and proof environments, labels, cross-references, mathematical notation in math mode, aligned derivations and a proper bibliography. Keep shared styling small. Explain the main result and its idea early. Give the mathematical argument independently of the implementation. State definitions, assumptions, quantifiers, proof dependencies, counterexamples and limitations. Separate proved claims, computer evidence, conjectures and open questions.
+- Preserve authorship, disclosure, priority and citations. Credit Peng for collapse and endomorphism separation. Collect declaration links, exact Lean coverage, toolchain, axiom policy and replay commands in one verification section or appendix. Preserve past reviews and audit evidence. Update current references to moved statements.
+- Compare each revision with its predecessor and the formal declarations. Have a reader independent of the writer check mathematical fidelity and readability. Record findings and repairs. Use bounded resources. Compile cleanly, resolve missing glyphs, broken links or citations, overflow and significant warnings. Render and inspect every page. Test the extracted source archive and run `python3 paper/build.py --check`, the repository checks and relevant proof checks.
+- Follow the ownership and integration rules above. Verify the public default-branch files, source package and README links before declaring publication complete. Repository publication does not authorize journal submission, preprint upload, contacting authors or changing authorship.
