@@ -1118,7 +1118,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C274: Compatible paths characterize simultaneous schedules on acyclic graphs](../research/claims/C274.md) (established)
   - Owner: unassigned
-  - Next: Decide when all programs can be shared without a common schedule.
+  - Next: See C275 for the converse on finite graphs with empty producing words.
+
+- [C275: Acyclicity and compatible paths characterize descent to ordinary sharing](../research/claims/C275.md) (established)
+  - Owner: unassigned
+  - Next: Classify arbitrary producing words as well as receiving words in #260.
 
 ## Experiments
 

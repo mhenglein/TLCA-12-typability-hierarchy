@@ -10878,7 +10878,7 @@
       "status": "established",
       "path": "research/claims/C274.md",
       "owner": "",
-      "next_step": "Decide when all programs can be shared without a common schedule.",
+      "next_step": "See C275 for the converse on finite graphs with empty producing words.",
       "depends_on": [
         "C273",
         "C272"
@@ -10893,6 +10893,30 @@
       ],
       "reviews": [
         "reviews/2026-12-13-substitution-networks.md"
+      ]
+    },
+    {
+      "id": "C275",
+      "title": "Acyclicity and compatible paths characterize descent to ordinary sharing",
+      "status": "established",
+      "path": "research/claims/C275.md",
+      "owner": "",
+      "next_step": "Classify arbitrary producing words as well as receiving words in #260.",
+      "depends_on": [
+        "C262",
+        "C273",
+        "C274"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Rejoin.lean",
+        "bridge/TLCA12/RejoinRoute.lean",
+        "bridge/TLCA12/RejoinAction.lean",
+        "notes/2026-12-13-rejoin.md",
+        "paper/substitution-networks.tex",
+        "output/pdf/substitution-networks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-rejoining.md"
       ]
     }
   ]
