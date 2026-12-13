@@ -155,6 +155,23 @@ OFFSETS += ["TLCA12.Offset.Fold.Walk." + n for n in (
     "program_normal", "forward", "backward", "expanded", "hierarchy", "obstruct",
     "strict",
 )]
+OFFSETS += ["TLCA12.Offset.Mismatch." + n for n in (
+    "leftFit", "rightFit", "Range.conv", "Range.sub", "Range.ren", "Range.inst",
+    "range_var", "templates", "sol_iff", "useAt", "encode", "lower_twice", "Link.gen",
+    "rowAtFits", "rowAtName", "rowAtMatch", "rowAtCommute", "closedFixedAt", "runAt_seq",
+    "MachineAt.realize", "realizeTwo", "inner", "recover", "singletonFit", "specialize",
+    "realize", "Selector.fromConv", "Selector.chain", "Selector.move",
+    "Selector.abstractTest", "Selector.properSub", "Selector.fitsPair", "Selector.pairSub",
+    "Selector.fstC", "Selector.sndC", "Selector.cancel", "Selector.laws",
+    "Selector.blendTypes", "Selector.links", "select", "characterize", "transport",
+    "descendSlot", "lower", "criterion", "normalCriterion", "mismatchLowers", "bad_normal",
+    "bad_typable", "bad_impossible", "no_schedule", "strict_sharing",
+)]
+MISMATCH_FILES = (
+    "MismatchFlag", "MismatchRange", "MismatchDouble", "MismatchGeneralize",
+    "MismatchLabels", "MismatchRecover", "MismatchRealize", "MismatchBlend",
+    "MismatchCriterion", "MismatchStrict",
+)
 NORMAL_WALK_FILES = (
     "WalkNormalSub", "WalkNormalField", "WalkNormalApply", "WalkNormalPair",
     "WalkNormalTuple", "WalkNormalSyntax", "WalkNormalRoute", "WalkNormalCell",
@@ -308,7 +325,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -331,7 +348,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
