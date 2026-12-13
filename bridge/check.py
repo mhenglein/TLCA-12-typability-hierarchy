@@ -70,6 +70,11 @@ SHARED = ["TLCA12.Shared." + name for name in (
     "Table.ap", "Table.lam", "linear", "rawLower", "gap", "hierarchy",
 )]
 
+ATOMIC = ["TLCA12.Atomic." + n for n in ("lower", "context", "two", "repeated")]
+ATOMIC += ["TLCA12.Selected." + n for n in (
+    "saturated", "projection", "splice", "one", "atThree", "atIdentity",
+)]
+
 SCHEMES = ["TLCA12.Scheme." + name for name in (
     "opening", "introduce", "eliminate", "pack", "unpack", "iff_solution", "compile",
     "commutingRuns", "outRuns", "inRuns", "noRuns", "hierarchy", "factor", "exchange",
@@ -160,6 +165,7 @@ def main():
     mode.add_argument("--colors", action="store_true", help="Replay literal atoms and labelled arrow trees")
     mode.add_argument("--shared", action="store_true", help="Replay proof size with shared entries")
     mode.add_argument("--schemes", action="store_true", help="Replay substitution paths and receiver constraints")
+    mode.add_argument("--atomic", action="store_true", help="Replay exact atomic and projection judgments")
     mode.add_argument("--consequences", action="store_true", help="Replay all results, examples and reductions")
     cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
@@ -185,7 +191,14 @@ def main():
         module, roots = "TLCA12.Shared", SHARED
     if args.schemes:
         module, roots = "TLCA12.SchemeTests", SCHEMES
-    run("lake", "build", "--wfail", module)
+    if args.atomic or args.consequences:
+        run("lake", "build", "--wfail", "TLCA12.Atomic")
+    if args.atomic:
+        module, roots = "TLCA12.Selected", ATOMIC
+        run("lake", "build", module)
+        run("lake", "env", "lean", "-DwarningAsError=true", "TLCA12/Selected.lean")
+    else:
+        run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
         run("lake", "build", "--wfail", "TLCA12.NetworkChecks")
@@ -195,10 +208,10 @@ def main():
         run("lake", "build", "--wfail", "TLCA12.Shared")
         run("lake", "build", "--wfail", "TLCA12.SchemeTests")
         module = "TLCA12.Replay"
-        roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED + SCHEMES
+        roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED + SCHEMES + ATOMIC
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
-        for name in ("Consequences", "Last", "Requests", "Replay"):
+        for name in ("Consequences", "Last", "Requests", "Selected", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
