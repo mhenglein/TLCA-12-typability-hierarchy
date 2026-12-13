@@ -1124,6 +1124,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Classify arbitrary producing words as well as receiving words in #260.
 
+- [C276: Shorter normal endomorphisms at every order](../research/claims/C276.md) (established)
+  - Owner: unassigned
+  - Next: Test whether the tail or the square can be shorter at positive j.
+
+- [C277: A thirteen-node endomorphism for the first jump](../research/claims/C277.md) (established)
+  - Owner: unassigned
+  - Next: Test normal candidates with 8–12 nodes against both sides of the rigidity argument.
+
+- [C278: A path inequality and the lower bound of eight nodes](../research/claims/C278.md) (established)
+  - Owner: unassigned
+  - Next: Classify the additional application and abstraction cases at eight nodes.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

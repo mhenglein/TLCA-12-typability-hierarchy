@@ -29,6 +29,18 @@ EXTRA += ["FrontierResearch.Lowering.FiniteMixedClients.whole_program",
           "TLCA12.Paper.repaired", "TLCA12.Paper.finalIdentity"]
 EXTRA += ["TLCA12.Requests." + name for name in ("compatible", "twoBare", "probe", "control")]
 
+SMALL = ["TLCA12.Small." + n for n in (
+    "exact_order", "endomorphism_omega", "node_count", "closed", "normal", "orderZero",
+    "Identity.reduce", "Identity.negative", "Identity.positive", "Identity.exact_order",
+    "Identity.nodes", "Identity.closed", "Identity.normal", "Identity.ordinary",
+    "Left.self", "Left.impossible", "lower", "upper", "remaining",
+)]
+SMALL += ["TLCA12.MinBound." + n for n in (
+    "balance", "endBound", "neutral_endAt_zero", "unused_endAt_zero", "spineBound", "spine_iff",
+)]
+SMALL += ["TLCA12.MinBoundCut.spine_endAt_nodes", "TLCA12.MinBoundEight.many",
+          "TLCA12.MinBoundEight.low_lt_eight"]
+
 NETWORKS = ["TLCA12.Network." + name for name in (
     "schedule", "exactOrder", "lower", "circuit", "Circuit.exactEnd",
     "hierarchy", "finiteOrder", "classification", "normalCriterion", "asArrows",
@@ -187,6 +199,7 @@ def main():
     mode.add_argument("--colors", action="store_true", help="Replay literal atoms and labelled arrow trees")
     mode.add_argument("--shared", action="store_true", help="Replay proof size with shared entries")
     mode.add_argument("--schemes", action="store_true", help="Replay substitution paths and receiver constraints")
+    mode.add_argument("--small", action="store_true", help="Replay short witnesses and size lower bounds")
     mode.add_argument("--offsets", action="store_true", help="Replay substitution networks and composition")
     mode.add_argument("--atomic", action="store_true", help="Replay exact atomic and projection judgments")
     mode.add_argument("--consequences", action="store_true", help="Replay all results, examples and reductions")
@@ -214,6 +227,8 @@ def main():
         module, roots = "TLCA12.Shared", SHARED
     if args.schemes:
         module, roots = "TLCA12.SchemeExamples", SCHEMES
+    if args.small:
+        module, roots = "TLCA12.SmallCheck", SMALL
     if args.offsets or args.consequences:
         run("lake", "build", "--wfail", "TLCA12.OffsetChecks", "TLCA12.RejoinChoice",
             "TLCA12.RejoinTable", "TLCA12.RejoinRoute")
@@ -239,8 +254,9 @@ def main():
         run("lake", "build", "--wfail", "TLCA12.ColorTests")
         run("lake", "build", "--wfail", "TLCA12.Shared")
         run("lake", "build", "--wfail", "TLCA12.SchemeExamples")
+        run("lake", "build", "--wfail", "TLCA12.SmallCheck")
         module = "TLCA12.Replay"
-        roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED + SCHEMES + ATOMIC + OFFSETS
+        roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED + SCHEMES + ATOMIC + OFFSETS + SMALL
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",

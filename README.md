@@ -12,6 +12,7 @@ It can preserve relationships between types and shorten proofs. The following re
 - **Composition.** When substitutions act only on receiving types, [two conditions](research/claims/C275.md) characterize descent to ordinary sharing at any fixed positive order. The graph must have no cycle, and backwards paths from each vertex must be compatible. Even when paths meet again, a conflict permits local System F checks with no ordinary solution at any order.
 - **Exact types.** [Atomic assumptions](bridge/TLCA12/Atomic.lean) can all stay fixed. So can an atomic result. This settles the [single-use projection question](bridge/TLCA12/Selected.lean).
 - **Shared declarations.** With one producer per vertex, every solvable [finite network](research/claims/C262.md) descends exactly when it has no directed cycle. [Prescribed arrow shapes](research/claims/C263.md) can break cycles.
+- **Small examples.** [Thirteen syntax nodes](research/claims/C277.md) suffice for an endomorphism at order one that System F cannot type as an endomorphism. [At least eight](research/claims/C278.md) are necessary for closed normal terms. [Shorter witnesses](research/claims/C276.md) also separate every higher pair of adjacent orders.
 - **Proof size.** At fixed orders s > r ≥ 1, [linear proofs with sharing](research/claims/C267.md) at s can require a tower of s−r exponentials at r. [Explicit trees](research/claims/C264.md) and [normalized type heights](research/claims/C265.md) have separate bounds.
 
 **Open.** What if substitutions act at [both ends](research/claims/C273.md) without any commutation assumptions? Arbitrary type equations, literal unpadded simple arrows, repeated projection calls and minimum witness sizes remain open. [Research status](STATE.md)
@@ -28,6 +29,7 @@ It can preserve relationships between types and shorten proofs. The following re
 | [Where an arrow shape breaks a cycle](output/pdf/arrow-shapes.pdf) | [Source](paper/arrow-shapes.tex) | `--interfaces` |
 | [The cost of lowering constructor order](output/pdf/the-cost-of-lowering-order.pdf) | [Source](paper/the-cost-of-lowering-order.tex) | `--cost`, `--height` |
 | [How much can sharing save?](output/pdf/sharing-proofs.pdf) | [Source](paper/sharing-proofs.tex) | `--shared` |
+| [Short normal witnesses for the endomorphism hierarchy](output/pdf/small-endomorphisms.pdf) | [Source](paper/small-endomorphisms.tex) | `--small` |
 
 ## Verify the answer
 
