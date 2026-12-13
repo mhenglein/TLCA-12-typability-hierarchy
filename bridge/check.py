@@ -64,6 +64,12 @@ COLORS = ["TLCA12.Color." + name for name in (
     "Checks.separate", "Checks.repeated", "Checks.missed",
 )]
 
+SHARED = ["TLCA12.Shared." + name for name in (
+    "Table.bounds", "ProofAt.charged", "Table.append", "Table.fields", "collect",
+    "allocate", "build", "adequate", "Rule.subject", "Table.split", "ProofAt.twice",
+    "Table.ap", "Table.lam", "linear", "rawLower", "gap", "hierarchy",
+)]
+
 
 def run(*args, **opts):
     return subprocess.run(args, cwd=ROOT, check=True, **opts)
@@ -141,6 +147,7 @@ def main():
     mode.add_argument("--cost", action="store_true", help="Replay the proof-size hierarchy")
     mode.add_argument("--height", action="store_true", help="Replay the normalized height comparison")
     mode.add_argument("--colors", action="store_true", help="Replay literal atoms and labelled arrow trees")
+    mode.add_argument("--shared", action="store_true", help="Replay proof size with shared entries")
     mode.add_argument("--consequences", action="store_true", help="Replay all results, examples and reductions")
     cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
@@ -162,6 +169,8 @@ def main():
         module, roots = "TLCA12.Tower", HEIGHT
     if args.colors:
         module, roots = "TLCA12.ColorTests", COLORS
+    if args.shared:
+        module, roots = "TLCA12.Shared", SHARED
     run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
@@ -169,7 +178,9 @@ def main():
         run("lake", "build", "--wfail", "TLCA12.InterfaceChecks")
         run("lake", "build", "--wfail", "TLCA12.Tower")
         run("lake", "build", "--wfail", "TLCA12.ColorTests")
-        module, roots = "TLCA12.Replay", roots + EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS
+        run("lake", "build", "--wfail", "TLCA12.Shared")
+        module = "TLCA12.Replay"
+        roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Replay"):
