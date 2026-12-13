@@ -166,11 +166,12 @@ private theorem rounds (all : Complete D G) (n : Nat) :
       obtain ⟨q,hq⟩ := dropMono lb (watch a b (G.give e)).length
       exact ⟨q,by unfold block; rw [List.append_assoc,hq]⟩
 
-theorem synchronize (fin : FiniteGraph V) (all : Complete D G) : Schedulable D G := by
+theorem alignedBelow (fin : FiniteGraph V) (all : Complete D G) :
+    ∃ z, Below D G z ∧ ∀ v, Aligned D G z v := by
   obtain ⟨xs,_,cover⟩ := fin
   obtain ⟨z,lo,ready⟩ := rounds all xs.length
   obtain ⟨y,bound,h⟩ := step all lo
-  refine ⟨z,?_⟩
+  refine ⟨z,lo,?_⟩
   intro v e he
   have sufficesAt : ∀ a b, D.dep a b → watch a b (y v) <+: watch a b (z v) := by
     intro a b dep
@@ -180,5 +181,20 @@ theorem synchronize (fin : FiniteGraph V) (all : Complete D G) : Schedulable D G
   obtain ⟨q,eq⟩ := divides sufficesAt
   obtain ⟨w,r,hw,hr⟩ := h v e he
   exact ⟨w ++ q,r ++ q,by simpa using eq.trans (hw.post q),by simpa using hr.post q⟩
+
+theorem synchronize (fin : FiniteGraph V) (all : Complete D G) : Schedulable D G := by
+  obtain ⟨z,_,ok⟩ := alignedBelow fin all
+  exact ⟨z,ok⟩
+
+theorem projected {z : V → List X} (ok : ∀ v, Aligned D G z v) (dep : D.dep a b)
+    (v : V) (e : E) (he : e ∈ G.slots v) :
+    Matches a b G (fun u => watch a b (z u)) e ∧
+      block a b G (fun u => watch a b (z u)) e <+: watch a b (z v) := by
+  refine ⟨?_,advances (z := z) (y := z) ok dep he⟩
+  obtain ⟨w,r,_,hr⟩ := ok v e he
+  have eq := hr.watch_eq dep
+  simp only [watch,List.filter_append] at eq
+  exact List.prefix_or_prefix_of_prefix (List.prefix_append (watch a b (G.give e))
+    (watch a b w)) ⟨watch a b r,eq.symm⟩
 
 end TLCA12.Offset.Cyclic
