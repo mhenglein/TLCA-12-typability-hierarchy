@@ -43,15 +43,15 @@ private theorem chosen {T : V → Con K .star} {U : E → Con K .star}
     (h : Realizes G (fun v => some (c.label b v)) S T U)
     (v : V) (hv : c.live v) :
     Route G S (T (c.parent v)) (if v = c.root then b else .var 0) (T v) := by
-  let f := slots [c.parent v] (G.d v)
+  let f := Network.slots [c.parent v] (G.d v)
   have eq (i) : ((G.slots v)[f i]?).map G.src = [c.parent v][i]? := by
     rw [← List.getElem?_map]
     change (G.d v)[f i]? = _
     cases i with
     | zero =>
       have hv' := (c.link v hv).1
-      simp [f,slots,List.idxOf_lt_length_iff.mpr hv',List.getElem_idxOf (List.idxOf_lt_length_iff.mpr hv')]
-    | succ i => simp [f,slots]
+      simp [f,Network.slots,List.idxOf_lt_length_iff.mpr hv',List.getElem_idxOf (List.idxOf_lt_length_iff.mpr hv')]
+    | succ i => simp [f,Network.slots]
   have base : ((G.slots v)[f 0]?).map G.src = some (c.parent v) := eq 0
   obtain ⟨e,he,es⟩ := Option.map_eq_some_iff.mp base
   have use := h.edge e

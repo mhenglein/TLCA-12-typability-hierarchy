@@ -2,15 +2,13 @@ import TLCA12.SchemeExamples
 
 /-!
 Finite joins for the partially commuting words used by the substitution
-criterion.  The useful invariant is stronger than a common extension: every
-dependent projection of the join is already a projection of one input.
+criterion.  The useful invariant is stronger than mere existence. For nonempty
+families each dependent projection is already a projection of one input.
 -/
 namespace TLCA12.Offset
 open TLCA12.Scheme
 
 variable {X : Type} [DecidableEq X] {D : Alphabet X} {ws : List (List X)}
-
-private def Comparable (a b : List X) := a <+: b ∨ b <+: a
 
 private theorem watch_append (a b : X) (u v : List X) :
     watch a b (u ++ v) = watch a b u ++ watch a b v := by
@@ -32,17 +30,12 @@ private theorem apart_watch_empty {x y : List X}
     have zy := (List.mem_filter.mp hp).2
     simp only [decide_eq_true_eq] at zy
     have qm := (List.mem_filter.mp hp).1
-    rcases zx with eqa | eqb
-    · rcases zy with epa | epb
-      · exact (h _ (by simpa [epa] using qm) _ (by simpa [eqa] using zm)
-          (by simpa [eqa, epa] using D.same a)).elim
-      · exact (h _ (by simpa [epb] using qm) _ (by simpa [eqa] using zm)
-          (by simpa [eqa, epb] using D.flip dep)).elim
-    · rcases zy with epa | epb
-      · exact (h _ (by simpa [epa] using qm) _ (by simpa [eqb] using zm)
-          (by simpa [eqb, epa] using dep)).elim
-      · exact (h _ (by simpa [epb] using qm) _ (by simpa [eqb] using zm)
-          (by simpa [eqb, epb] using D.same b)).elim
+    apply h p qm q zm
+    rcases zy with rfl | rfl <;> rcases zx with e | e <;> subst q
+    · exact D.same _
+    · exact dep
+    · exact D.flip dep
+    · exact D.same _
 
 private theorem join_suffix {x y p : List X} (h : Apart D x y)
     (a b : X) (dep : D.dep a b) :

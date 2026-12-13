@@ -31,7 +31,7 @@ private theorem gather (joint : Joint D G) (es : List E)
     · obtain ⟨y,hy⟩ := all f he
       have flip := Product.swap joint.2 block pa
       refine ⟨y ++ (G.take e ++ s (G.src e)),Same.trans flip ?_⟩
-      simpa only [List.append_assoc] using post hy (G.take e ++ s (G.src e))
+      simpa only [List.append_assoc] using Same.post hy (G.take e ++ s (G.src e))
 
 private theorem extend (joint : Joint D G) (plan : Plan G.d past todo)
     (old : ∀ u ∈ past, Product G.take (s u)) :
@@ -63,7 +63,7 @@ private theorem extend (joint : Joint D G) (plan : Plan G.d past todo)
       rw [top,same _ (prior e he)]
       refine ⟨_,G.give e ++ y,hy,?_⟩
       have flip := Product.swap joint.1 (.one e) (old _ (prior e he))
-      simpa only [List.append_assoc] using post flip y
+      simpa only [List.append_assoc] using Same.post flip y
     · exact done u later
 
 theorem possible (fin : FiniteGraph V) (acyclic : Acyclic G.d) (joint : Joint D G) :

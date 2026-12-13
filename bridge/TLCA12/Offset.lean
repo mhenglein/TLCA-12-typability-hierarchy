@@ -1,5 +1,5 @@
 import TLCA12.Network
-import TLCA12.SchemeWords
+import TLCA12.SchemeExamples
 
 /-!
 Each slot and its producer may have different declarations.
@@ -47,13 +47,6 @@ def Swap (D : Alphabet X) (a b : List X) := Same D (a ++ b) (b ++ a)
 
 variable {a b c : List X}
 
-theorem post (h : Same D a b) (w : List X) : Same D (a ++ w) (b ++ w) := by
-  induction h with
-  | refl => exact .refl _
-  | cons _ ih => exact .cons ih
-  | swap e => exact .swap e
-  | trans _ _ ih jh => exact .trans ih jh
-
 theorem Swap.flip (h : Swap D a b) : Swap D b a := Same.symm h
 
 theorem Swap.nil (D : Alphabet X) (a : List X) : Swap D a [] := by
@@ -63,7 +56,7 @@ theorem Swap.nil (D : Alphabet X) (a : List X) : Swap D a [] := by
 theorem Swap.cat (h : Swap D a b) (g : Swap D a c) : Swap D a (b ++ c) := by
   unfold Swap at *
   rw [← List.append_assoc,List.append_assoc b]
-  apply Same.trans (post h c)
+  apply Same.trans (Same.post h c)
   rw [List.append_assoc]
   exact g.pre b
 
