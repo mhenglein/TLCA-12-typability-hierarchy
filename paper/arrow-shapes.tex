@@ -1,203 +1,219 @@
 % Build from the repository root with python3 paper/build.py
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca12}
-\paperinfo{Where an arrow shape breaks a cycle}{RESEARCH NOTE}{4}%
-  {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
+
+\title{Where an arrow shape breaks a cycle}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
 \begin{document}
+\maketitle
 
-\paperpage{Constrained typability}{Where an arrow shape breaks a cycle}
+\begin{abstract}
+Unrestricted typability collapses from \(F_\omega\) to \(F_1\), but a type
+constraint can retain a strict order hierarchy. This paper studies a finite
+network of shared declarations with a prescribed simple arrow shape on some
+vertices. The exact criterion is graph-theoretic. Every directed cycle must
+contain a marked vertex whose type has the prescribed shape. If this holds,
+every \(F_\omega\) solution lowers to \(F_1\) while preserving the marks. If a
+cycle avoids the marks, Peng's endomorphism witnesses force every positive
+order. The result identifies a structural purpose of higher-order
+polymorphism. It preserves a relationship between types that a free
+typability translation may change.
+\end{abstract}
 
-\lead{Suppose two functions use each other’s results. Asking for some common assignment
-of types can require any order. But if even one of those two types has a prescribed
-simple arrow shape, order one suffices whenever the requirements can be met at all.}
+\section{Network model and shape constraints}
 
-\highlight{
-  y:B\vdash M:A\qquad\qquad x:A\vdash N:B}
+We use Curry assignment. A finite directed graph gives each vertex an ordered
+list of inputs, with repeated and unused inputs allowed. A labelling assigns a
+pure \(\lambda\)-term to a vertex or leaves it external. A solution chooses one
+proper type for every vertex in one common kind context and types each term
+under the declarations of its input list. External vertices still receive
+types. In the two-vertex case these constraints read
+\[
+          y:B\vdash M:A,\qquad x:A\vdash N:B .
+\]
+A mark on just one of \(A,B\) will suffice.
 
-\heading{What can be prescribed?}
+\(F_0\) is System F. \(F_i\) allows constructors of order at most \(i\), and
+\(F_\omega\) allows all finite orders. Constructor order starts at zero and
+\[
+ \operatorname{ord}(*)=0,
+ \qquad
+ \operatorname{ord}(j\to k)=\max(\operatorname{ord}(j)+1,\operatorname{ord}(k)).
+\]
+No term changes during a lowering translation.
 
-An arrow shape is an ordered binary tree with unlabelled leaves. At a leaf allow a
-proper type whose constructor β-normal form is headed by a free variable. Its arguments
-are opaque. At a fork require an arrow with the two given shapes. Close these rules
-under constructor β-conversion and insertion of unused universal quantifiers of any
-kind at any node.
+\begin{definition}[Arrow shape]
+An arrow shape is an ordered binary tree with unlabelled leaves. A leaf matches
+a proper type whose constructor normal form is headed by a free variable.
+Its arguments are opaque. At
+an internal node, matching requires an arrow whose domain and codomain match
+the two child shapes. The definition is closed under constructor conversion
+and insertion of unused universal quantifiers of any kind at any node. Thus
+\(a\to b\) and \(\forall c.(F(\forall X.X)\to a)\) have the same shape when
+\(c\) is unused. The type \(\forall X.X\to X\) does not have this shape
+because its binder is used.
+\end{definition}
 
-Thus a → b and ∀c. (F (∀X.X) → a) have the same shape when c is unused. The type ∀X. X
-→ X does not have this shape. Its binder is used.
+Mark any subset of the vertices with a shape. A solution respects the marks
+when each marked type matches its assigned shape.
 
-\heading{Theorem 1. An exact test}
+\section{The exact criterion}
 
-Fix a finite directed graph. Each vertex has an ordered input list, possibly empty,
-repeated or partly unused. Fix shapes on any subset of the vertices, called marks. A
-labelling puts a pure λ-term at each vertex or leaves it external. Choose a proper type
-per vertex in one common kind context. Each term must have its vertex type under the
-list of input declarations. External vertices still need types. Every mark must match.
+\begin{theorem}[Shape-preserving lowering]
+\label{thm:main}
+Fix a finite directed graph, a partial assignment of arrow shapes, and a
+positive order \(r\geq1\). The following are equivalent.
+\begin{enumerate}
+\item Every labelling that has an \(F_\omega\) solution respecting the marks
+      has an \(F_r\) solution respecting the same marks.
+\item Every directed cycle contains at least one marked vertex.
+\end{enumerate}
+In the positive case \(F_1\) suffices in Peng's binary calculus. If a cycle avoids the marks,
+normal labellings can force every positive order even after dropping the marks
+from the lower-order target.
+\end{theorem}
 
-Fix any r ≥ 1. The following two conditions are equivalent.
+\section{The observation calculus}
 
-1. For every labelling, if it has an Fω solution respecting the marks, it has an Fᵣ
-solution respecting those same marks.
+Peng's collapse proof~\cite[Sections~5--7]{peng} describes what a caller needs by a test. Fix the base
+interpretation of the free constructor variables. Each type has nonempty sets
+of values and tests. A pair determines a finite observation tree. It can
+contain arrows, one ground atom, binary choices, and blocks that bind private
+choices. For sufficiently large binary dimension, interpreting each block
+gives an ordinary typing uniformly in the free choices. Each block receives the
+same sufficiently large number of binary binders. Quantification
+uses only binary variables, instantiated by variables or either
+projection.
 
-2. Every directed cycle contains at least one mark.
+Write \(\Gamma\Vdash M:T\) for a judgment on observation trees. Say that
+\(U\) refines \(T\) when every judgment at \(U\) also holds at \(T\), with
+the same term and assumptions. The context rule lets a refined input replace
+an earlier input while preserving a judgment. The variable with the refined declaration still has its
+requested type by specialization. This applies even to repeated
+occurrences of an input.
 
-In the positive case the binary calculus of Xuyang Peng suffices. In the negative case
-normal definitions can force every positive order, even if we forget all marks in the
-target.
+Two facts drive the construction. At a fixed value, any two observations of a
+type have a common refinement. Joining their tests produces the refinement,
+and the two projections recover the original requests. Also, every typing
+derivation computes an output value from its input values. For each test of
+that output, it returns input tests so that the same term has the output
+observation under those input observations. The output value is selected before
+the output test.
 
-We use Curry assignment. F₀ is System F. Constructor order starts at zero and ord(j →
-k) = max(ord(j) + 1, ord(k)). No term changes during translation.
+\section{The upper bound}
 
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceCriterion.lean}{Definitions and criterion}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceProfile.lean}{Shapes}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceChecks.lean}{Two cycles tested}}
-\pengref
-\finishpage
+\begin{lemma}[A marked declaration has one observation]\label{lem:marked}
+For a matching declaration, the observation is independent of the chosen value
+and test. Deleting the blocks leaves the prescribed arrow shape.
+Its interpreted type also matches that shape.
+\end{lemma}
 
-\paperpage{Proof ingredients}{What a caller can ask for}
+\begin{proof}
+Normalize the type constructors. A variable head ignores its arguments and
+returns the ground observation. An arrow contributes a block over the arrow
+between its two observations. An unused binder contributes another block over
+the same body observation. Conversion preserves the denotation. Since the
+result contains no choice node, interpreting it only inserts unused binders,
+so the mark still matches.
+\end{proof}
 
-We use the observation model in Peng’s proof of collapse, §§5–7. His theorem for a
-single judgment can change both declarations freely. To keep several connected
-judgments consistent we need the following ingredients of that proof.
+\begin{proof}[Sufficiency in \cref{thm:main}]
+Start from a solution. Ignore edges out of marked vertices when sorting
+the remaining graph. The second condition makes this residual graph acyclic.
+Choose arbitrary valid values at all vertices. Process definitions in supplier
+order and compute each value from its current inputs. Keep external values
+unchanged.
 
-\heading{Observations and specialization}
+For each final value collect all observations over all tests. The output-value
+property supplies a supporting judgment whose inputs belong to the corresponding
+sets. A marked input can have changed its provisional value, but the lemma
+ensures that its observation is available at the final value.
 
-Fix Peng’s base interpretation of all free constructor variables. For each type A there
-are nonempty sets of values x and tests n. A pair determines an observation O(A,x,n), a
-finite type tree. It can contain arrows, one ground atom, binary choices and blocks
-that bind private choices.
+Process the definitions in reverse order. For the current output choose a
+supporting judgment. Join every input request with the current observation of
+its supplier. Only unmarked earlier vertices can change, so processed outputs
+remain fixed. Refinement keeps every processed judgment valid.
 
-Write Γ ⊩ M : T for a judgment on these trees. For every sufficiently large k,
-interpreting each block with k binary binders gives a typing, uniformly in the free
-choices. Only binary variables are quantified. Instantiations use variables or the two
-projections. We say U refines T if every judgment at U also holds at T, with the same
-term and assumptions.
+Only finitely many chosen observations and thresholds remain. Choose one common binary
+dimension at least as large as all thresholds, using one ground name. The
+interpreted types form an \(F_1\) solution and the marked observations retain
+their shapes.
+\end{proof}
 
-\formula{
-  U\text{ refines }T\quad\text{if}\quad\Gamma\Vdash M:U\;\Longrightarrow\;\Gamma\Vdash M:T\quad\text{for all }\Gamma,M.}
+\section{The converse and the feedback witness}
 
-Refining an input preserves a judgment. The new variable at U still has the requested
-type T by specialization. Apply Peng’s context rule to all slots, including multiple
-occurrences of the same declaration.
+\begin{proof}[Proof of necessity]
+Assume a directed cycle avoids every mark. Fix \(r\geq0\). Peng's Theorem 1.2
+provides a closed \(\beta\)-normal abstraction \(\lambda x.b\) with an
+endomorphism type at order \(r+1\) and no endomorphism type at order \(r\).
+Place \(b\) at one cycle vertex, reading the last vertex as \(x\), and let
+the other cycle vertices return their predecessors. At order \(r+1\), if the
+endomorphism type is \(T\to T\), assign \(T\) around the cycle.
+Reuse one fresh ground name at all leaves of all marked shapes.
+Leave other vertices external, or let unmarked branches copy a
+predecessor. Extra inputs may be ignored.
 
-\heading{Two facts from Peng}
+Conversely, any solution on this cycle can change the type of a variable at
+each lookup. Restrict the cycle judgments to their chosen inputs and substitute
+successively. The body \(b\) remains unchanged, and the cycle yields
+\(C\vdash b:C\). Abstraction therefore gives an endomorphism typing at the
+same order. Hence order \(r\) is impossible.
+\end{proof}
 
-1. At a fixed value x, any two observations of A have a common refinement at x. Join
-their tests. The projections recover the two requests. This works even when the two
-tests supply different constructors.
+\begin{corollary}[One-term consequence]
+If a closed term \(M\) has an \(F_\omega\) endomorphism type \(A\to A\), and
+\(A\) matches a prescribed arrow shape, then \(M\) has an \(F_1\)
+endomorphism type \(B\to B\) with the same shape.
+\end{corollary}
 
-2. Each typing derivation computes an output value from input values. For every test of
-that output, it returns input tests so that the same term has the output observation
-under the resulting input observations. The output value is chosen before the output
-test.
+\begin{proof}
+The two copies of \(A\) have one observation by \cref{lem:marked}.
+Soundness gives \(M\) at a block over \(U\to U\). The outer block is unused,
+so it can be instantiated away while preserving the same shape. Interpret both copies at the same depth.
+No \(\eta\)-rule is needed.
+\end{proof}
 
-We use these facts at each vertex separately. The next step makes their choices agree
-across the whole graph.
+Consequently no endotype of a Peng separator above order one can
+match such a shape. The result permits
+leaf names to merge and unused binders to appear inside arrows. Literal simple
+annotations and other fixed annotations remain open variants.
 
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse.lean}{Soundness}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Observe.lean}{Joining tests}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Target.lean}{Context rule}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceOrder.lean}{Refinement}}
-\pengref
-\finishpage
+\section{Formal verification and scope}
 
-\paperpage{Upper bound}{Two passes give one assignment}
+The formal definitions and criterion are
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceCriterion.lean}{\texttt{Interface\allowbreak{}Criterion}},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceProfile.lean}{\texttt{Interface\allowbreak{}Profile}},
+and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceChecks.lean}{\texttt{Interface\allowbreak{}Checks}}.
+The checks include two concrete cycles.
 
-\heading{Lemma 2. A mark gives a single observation}
+These ingredients are from Peng's
+\href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse.lean}{soundness development},
+\href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Observe.lean}{joining construction},
+and
+\href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Target.lean}{context rule}.
+The local refinement statement is
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceOrder.lean}{\texttt{Interface\allowbreak{}Order}}.
 
-For a matching declaration the observation is independent of the value and test. It has
-the specified arrow shape after deleting blocks.
+The two-pass construction is formalized in
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceFlow.lean}{\texttt{Interface\allowbreak{}Flow}}.
+The common dimension, vacuous blocks, and neutral heads are in
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/Interface.lean}{\texttt{Interface}},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceProfile.lean}{\texttt{Interface\allowbreak{}Profile}},
+and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceShape.lean}{\texttt{Interface\allowbreak{}Shape}}.
 
-Proof. Normalize type constructors. A variable head in the base environment ignores all
-arguments and returns the ground observation. An arrow gives a block over the arrow
-between its two observations. At an unused binder the caller supplies a constructor,
-and the body ignores it. This adds a block over the same body observation. Formally
-these statements hold in every dimension, so shifting the body under a block leaves the
-conclusion unchanged. Conversion preserves denotation. This proves the lemma.
+The converse construction is formalized in
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceCriterion.lean}{\texttt{Interface\allowbreak{}Criterion}}.
+The endomorphism part is linked to
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceProfile.lean}{\texttt{Interface\allowbreak{}Profile}}
+and
+\href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Hierarchy.lean}{Peng's hierarchy witnesses}.
 
-These trees contain no choice nodes. Interpreting a block therefore inserts only unused
-binders. In particular a mark matches again after interpretation.
+\verification{interfaces}
 
-\heading{Forward pass. Fix a value at every vertex}
-
-Take an Fω solution. Ignore edges out of marks only when sorting. The remaining graph
-is acyclic, so order it with suppliers before clients. Start with arbitrary valid
-values everywhere. At each defined vertex compute its value from the current inputs.
-Keep external values unchanged.
-
-For each final value collect its observations over all tests. Each possible output in
-this set has a supporting judgment with inputs from the corresponding sets, by fact 2.
-A marked input might still have had a provisional value. Lemma 2 ensures that its
-observation is also available at the final value.
-
-\heading{Backward pass. Agree on the types}
-
-Start with one observation per vertex. Process definitions in reverse order. For the
-current output take a supporting judgment. Join each input request with that supplier’s
-current observation using fact 1. Repeat for every slot. Only earlier vertices can
-change, since every other request is at a mark. Hence every processed output stays
-fixed. Input refinement keeps all processed judgments valid, including the one just
-added.
-
-Finally take the maximum of the finitely many thresholds for k, using zero if none
-occur. Interpret all trees together with one ground name. This is the promised binary
-solution and proves sufficiency.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceFlow.lean}{Two passes}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/Interface.lean}{Common depth}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceProfile.lean}{Vacuous blocks}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceShape.lean}{Neutral heads}}
-\pengref
-\finishpage
-
-\paperpage{Converse and consequence}{Where higher order can still enter}
-
-\heading{A cycle that avoids the marks}
-
-Fix r ≥ 0. Peng’s Theorem 1.2 gives a closed β-normal abstraction λx.b that has some
-type T → T at order r + 1 and none at order r. Choose a simple cycle missing all marks.
-At its first vertex place b, reading the last vertex as x. Each other vertex on the
-cycle returns its predecessor. Leave other vertices external. A loop needs just b.
-
-\highlight{
-  C\vdash b:A\qquad\qquad A\vdash x:B\qquad\qquad B\vdash x:C}
-
-At order r + 1 give the cycle type T throughout. Reuse one fresh ground variable for
-all leaves of all prescribed shapes. Extra inputs may be ignored. The routed bodies are
-normal. The formal construction also permits unmarked branches that copy a predecessor
-and receive T.
-
-Conversely, take any solution, even one ignoring the marks. Restrict the cycle
-judgments to their chosen inputs. A variable may change type through instantiation, so
-A, B and C above need not be equal. Substitute b into each successive variable
-judgment. This keeps the body b unchanged and derives C ⊢ b : C. Abstraction gives an
-endomorphism without raising the order. Thus order r is impossible. This proves
-necessity and the strictness claim.
-
-\heading{Corollary 3. An obstruction for a single term}
-
-Suppose an arbitrary closed term M has type A → A in Fω, and A matches some arrow
-shape. Then M has a type B → B in F₁ with B of that same shape.
-
-Proof. By Lemma 2 both copies of A have one observation U. Soundness gives M at a block
-over U → U. The outer block is unused, so instantiate it away and interpret both copies
-at the same depth. This needs no η rule. In particular every endotype of each of Peng’s
-separators above order one fails to match any such shape.
-
-The result allows leaf names to merge and unused binders to appear inside arrows.
-Whether literal simple annotations can always survive remains open.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceCriterion.lean}{Converse}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/53db1e560096343d4445d1b97eac1189a02cb3c2/bridge/TLCA12/InterfaceProfile.lean}{Endomorphisms}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Hierarchy.lean}{Peng’s hierarchy}}
-\pengref
-\finishpage
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

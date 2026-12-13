@@ -1,293 +1,299 @@
-% Build from the repository root with python3 paper/build.py
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca12}
-\paperinfo{The cost of lowering constructor order}{RESEARCH NOTE}{6}%
-  {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
+
+\title{The cost of lowering constructor order}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
 \begin{document}
-
-\paperpage{Proof size}{The cost of lowering constructor order}
-
-\lead{Dropping one order can turn a quadratic typing proof into one of exponential
-size. Dropping two can cost a double exponential. This continues at every order, even
-with a free choice of all the new types.}
-
-Use Curry assignment with constructor β-conversion. F₀ is System F. In Fᵣ the bound r
-applies to constructor orders, with ord(*) = 0 and ord(i → k) = max(ord(i) + 1,
-ord(k)). Fω has no such bound. Write E(0,m) = m and E(i+1,m) = 2 raised to E(i,m). All
-numerical parameters are natural numbers.
-
-\heading{Theorem 1. An exponential level per order lost}
-
-Fix target r ≥ 1 and source s > r. Set j = s − 1, n = 64(m+1) and k = n+2. There are
-closed terms W(j,n) of size 2n+8j+29 with exactly one redex, a closed type A and
-constants c,d such that for every m
-
-\highlight{
-  F_s\text{ has a proof of }W(j,n):A\to A\text{ of size }k^2+ck+d. \\
-  F_r\text{ has proofs, and every one has size }>E(s-r,m).}
-
-The lower bound allows arbitrary well-formed contexts and result types. Size counts
-explicit proof trees as defined on page 2. In fact either a written type or kind is
-deep, or a proof path uses many quantifier rules. Constructor conversion certificates
-cost nothing.
-
-\heading{Theorem 2. Normal judgment height at order one}
-
-For the same fixed s ≥ 2 the source proofs need only bounded type height after
-normalization, independently of m. At order one the least possible maximum normal
-judgment height exceeds E(s,m). The two measures are different.
-
-\heading{What comes from earlier work}
-
-Xuyang Peng proved unrestricted collapse, strict endomorphism separation and a sharp
-double exponential for normal height at s = 2, r = 1 (Theorems 1.1–1.3). We use his
-terms and lemmas. We compare explicit proofs at every pair of positive orders and
-extend his normal height lower bound to every source order.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/Cost.lean}{Proof size}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/Tower.lean}{Height and term size}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Witness.lean}{Peng’s witness}}
-\pengref
-\finishpage
-
-\paperpage{Construction}{A short proof at the source order}
-
-Count one node per variable, application and abstraction. Let num(k) = λh x. hᵏ x,
-where hᵏ denotes k nested calls. Put K = λx y. x, D = λf x. f (f x), S(f) = λx. f (f x)
-with x fresh, a₀ = K and aᵢ = D for i > 0. Define
-
-\formula{
-  t_0(f)=f,\qquad t_{i+1}(f)=t_i(f\,a_i), \\
-  M_j=\lambda z\,f\,u.\,u\,(z\,a_j)\,(z\,(S(f)))\,(t_j(f)), \\
-  W(j,n)=\operatorname{num}(n+2)\,M_j.}
-
-Both operands are closed and β-normal. For j > 0 the tail adds j−1 copies of D and one
-K, each with an application. Thus Mⱼ has 8j+21 nodes, also at j = 0 by direct count.
-The numeral has 2k+3 nodes. Peng gives an Fⱼ₊₁ proof of Mⱼ : A → A for fixed closed A.
-Iterate at this one type. His collapse theorem gives an order-one proof of W, hence one
-at every r ≥ 1.
-
-\heading{The explicit measure}
-
-Use variable, application, abstraction, universal introduction and elimination, and
-conversion. Count each sequent’s two contexts, subject, result and one rule tag. Count
-all syntax nodes, including kind annotations on constructor lambdas and quantifiers.
-Each index costs one. Add the raw constructor argument at each elimination. Sum over
-the tree, with no charge for proving conversion. This sum is the final numerical index
-of the relation Written in Lean.
-
-Write X,Y for the line costs of x : A and h : A → A in the numeral body. The ith
-application has line cost X+2i. The body costs k²+k(X+Y+1)+X. Each of the two
-abstractions and the last application adds its cost at k = 0 plus 2k. Add the fixed
-proof of Mⱼ once. This gives the claimed quadratic.
-
-\heading{Two smaller quantities}
-
-Let q bound the number of universal rules on any path. Let H bound the raw depth of
-every application domain and instantiating constructor, and one plus the number of
-arrows on the right spine of each generalized kind. Raw depth is zero for a variable
-and one plus maximum child depth otherwise, ignoring kind annotations. Each proof has
-such bounds, both at most its size. The source can keep both constant.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostWritten.lean}{Counting}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/Cost.lean}{Quadratic sum}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostProof.lean}{Budgets}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostGap.lean}{Fixed iteration}}
-\pengref
-\finishpage
-
-\paperpage{Proof of Theorem 1}{Delay the type substitutions}
-
-\lead{Reducing every type after each call would lose control of its depth. We keep the
-substitutions in ordinary, unreduced syntax and expose just the domains needed by the
-next call.}
-
-\heading{Depth bookkeeping}
-
-A simultaneous constructor substitution of depth d has every image of raw depth at most
-d. It adds at most d to the depth of any expression. Under a binder its lift still
-satisfies the bound. So depths add under composition. Applied to a proof with bounds
-H,q it gives bounds H+d,q by the six rules. All substitutions respect kinds and the
-bound r on constructor order.
-
-Write G(q,H) = (q+1)H. Two operations suffice for a fixed part of the term. First,
-recover premises of an application with bounds G(q,H), q when its result can be
-forgotten. Peel off conversion and elimination. Close each generalization by the
-constant constructor returning ∀a.a, with as many lambdas as its kind requires. Each
-costs at most H and there are at most q.
-
-Second, expose a lambda as a prefix of universals followed by an arrow, up to
-conversion. Start at introduction and read the proof towards the conclusion.
-Generalization adds a binder. Elimination consumes a binder and substitutes its
-argument throughout the remaining prefix and body proof, adding at most H. Confluence
-separates arrows from universals and makes both injective. The body now has bounds
-G(q,H), q with prefix variables fresh. If the prefix must be closed, one more
-application of G suffices.
-
-\heading{Expose the numeral once}
-
-Recover the two operands of W, then expose the two numeral lambdas. The first has an
-arrow type, so its prefix is empty. Close the second prefix. These four operations give
-B = G(q,·)⁴(H). Wherever h was looked up in hᵏ x, insert the operand proof of Mⱼ at its
-declared type, using conversion and weakening as needed. The body contains only
-variables and applications. A path visits at most one insertion, even under universal
-rules. Thus
-
-\highlight{
-  M_j^k\,x\quad\text{has bounds}\quad B,Q\quad\text{where}\quad Q=2q.}
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostProof.lean}{Substitution}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostView.lean}{Inversion}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostNumeral.lean}{Numeral}}
-\pengref
-\finishpage
-
-\paperpage{Proof of Theorem 1}{What one call passes to the next}
-
-Call P an origin of T at cost d if, after a possibly empty prefix of universals, T is
-an arrow whose domain is Pσ up to conversion. The images of σ have depth at most d. P
-may live in another kind context. The images may mention the prefix variables.
-
-\heading{A split that keeps the same B and Q}
-
-Given a proof of F X : T, follow it back to the application rule. Keep the generalized
-variables fresh and retain both premises F : U → V and X : U with their original bounds
-B,Q. An origin of V at cost d is an origin of T at cost d+QB. Indeed, going forward,
-generalization adds a prefix binder, conversion changes no origin, and elimination
-opens one binder by a substitution of depth at most B. The same argument tracks an
-origin from a variable declaration to any of its uses. This is why the bound on the
-argument proof need never increase down the iteration.
-
-\heading{Three pieces from F = Mⱼ}
-
-Expose z at domain U up to conversion. Expose f under fresh variables, at type T′. This
-T′ is an origin of V at cost zero. Expose u and close its prefix. Recover the three
-applications headed by u. These steps take at most seven uses of G(Q,·). Write
-
-\formula{
-  P_0=G(Q,\cdot)^7(B),\qquad L=QB+Q\,G(Q,P_0).}
-
-The last argument gives f : T′ ⊢ tⱼ(f) : C with depth(C) ≤ P₀, since C is a charged
-application domain. The two other arguments are calls of z. Suppose P is an origin of U
-at cost QB. Recover each call’s premises at bound G(Q,P₀). Track that origin through z
-to its arrow type at the call. The cost is now at most L. Arrow injectivity identifies
-the argument domain, so for possibly different substitutions of depth at most L we have
-
-\highlight{
-  \vdash a_j:P\sigma,\qquad\qquad f:T'\vdash S(f):P\tau.}
-
-Delete unused assumptions in all three judgments. This uses ordinary strengthening
-since the displayed terms have no other free variables.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostDomain.lean}{Origins and split}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostLink.lean}{One call}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostRepeat.lean}{Repeated calls}}
-\pengref
-\finishpage
-
-\paperpage{Proof of Theorem 1}{One final comparison}
-
-\heading{Extract a long computation from a short proof}
-
-From a+1 nested calls obtain an origin P of their result at cost QB and a typing of
-tⱼ(Sᵃ(f)) under f : P at a type C of depth at most P₀+aL. For one call use its last
-argument, with the origin supplied by the split. For the induction step split the outer
-call and apply the hypothesis to its argument. Its origin now serves as the P on page
-4. Apply τ throughout the inner typing and substitute S(f) for its variable. This adds
-one squaring and at most L to depth(C). The outer call gives the new origin.
-
-Use this with a = n on the inner n+1 calls. For the last call use σ and aⱼ instead of τ
-and S(f). We get a closed term with a result type C
-
-\formula{
-  \vdash t_j(S^n(a_j)):C,\qquad\operatorname{depth}(C)\le P_0+(n+1)L.}
-
-Peng’s chain reduction gives E(j+1,n)+1 leading lambdas. Subject reduction preserves C.
-His leading-lambda and constructor bounds limit this count to E(r,depth(C)). With g =
-s−r, we have E(s,n) = E(r,E(g,n)). Monotonicity therefore gives the strict lower bound
-below.
-
-\highlight{
-  E(g,n)<P_0+(n+1)L\le(n+2)b^{15}}
-
-Here b ≥ max(H,2q+1,2). Each application of G multiplies by at most b. Thus B ≤ b⁵, P₀
-≤ b¹² and L ≤ 2b¹⁴ ≤ b¹⁵.
-
-\heading{Remove the polynomial loss}
-
-Suppose H,q ≤ E(g,m). Put z = E(g−1,m) and b = \(2^{z+2}\). Then m ≤ z, n+2 ≤
-\(2^{7+z}\), and (n+2)b¹⁵ ≤ \(2^{7+z+15(z+2)}\). This exponent is at most 64(z+1) ≤
-E(g−1,n), a contradiction. The last inequality follows by induction on g−1 from
-64(\(2^x\)+1) ≤ \(2^{7+x}\) ≤ \(2^{64(x+1)}\) for x ≥ 0. This proves Theorem 1,
-including the stronger bound on the two smaller quantities.
-
-\heading{What grows}
-
-At fixed target order, the number of exponential levels in this lower bound is
-unbounded as the source order varies. For example, at s = 4, r = 2 the bound is
-\(2^{2^m}\). This is a lower bound on the cheapest target proof. We do not know a
-matching general upper bound for translation.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostRepeat.lean}{Extraction}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostGap.lean}{Arithmetic}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/RankInversion.lean}{Leading lambdas}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/SpineStep.lean}{Bound}}
-\pengref
-\finishpage
-
-\paperpage{Proof of Theorem 2}{When the types are already normal}
-
-Let h bound the normal height of each judgment’s result type. Normalize constructor
-redexes and count a variable head with its list of arguments as one node above its
-children. Leaves have height one. Arrows and universals add one. Source iteration uses
-only a fixed set of types.
-
-\heading{Use Peng’s order-one inversion lemmas}
-
-At order one Peng’s saturated presentation gives exactly the same attainable bounds.
-Types there are trees with fully applied heads. A substitution uses trees with holes.
-Trimming the images at height D ≥ 2 leaves every substituted type of height at most D
-unchanged. Using such images multiplies height by at most D. This lets us charge the
-visible result of an instantiation even when the original substitution is very large.
-
-Invert W’s application and the numeral’s first lambda. The arrow forces h ≥ 2. Trimming
-at h gives a body proof bounded by h². Open the second lambda with its result
-forgotten. Split the k calls as on page 4, keeping h² and tracking arrow domains
-through universal prefixes, now requiring only some finite bound on the substitutions
-relating the domains.
-
-At each use of the iteration variable, trace its arrow back to the original proof of Mⱼ
-at height h. For z, then f, use Peng’s bounded inversion with both visible endpoint
-heights at most h². Each costs a factor h². Thus the three pieces on page 4 are
-available at height h⁵. In the two calls to z, trim the domain substitution at h⁵ since
-the argument type already fits. Repeating the induction on page 5 now multiplies the
-result bound by h⁵ per call. Peng’s chain height lemma gives
-
-\highlight{
-  E(j+1,n)+2\le h^{5(n+2)}.}
-
-For j ≥ 1 put z = E(j−1,m). Then 5(n+2) ≤ \(2^{9+z}\) and 2z+9 ≤ E(j−1,n) by the
-scaling inequality on page 5. So E(j,m)·5(n+2) ≤ E(j,n). Consequently h > E(j+1,m).
-Existence and well-ordering give the least bound. We leave matching upper bounds for j
-> 1 and other proof encodings open.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/Tower.lean}{Height proof}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/QuantInv.lean}{Inversion}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/LowerFocus.lean}{Domain trimming}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/ChainHeight.lean}{Chain}}
-\pengref
-\finishpage
-
+\maketitle
+
+\begin{abstract}
+Unrestricted typability collapses from $F_\omega$ to $F_1$, but explicit
+derivations can become much larger.  We construct closed terms with one
+redex whose source proofs are quadratic while every proof at a lower
+positive order has a tower lower bound.  The number of exponential levels
+equals the number of constructor orders lost.  A second theorem gives the
+corresponding lower bound for normalized judgment height.  The construction
+builds on Xuyang Peng's collapse, endomorphism separation, and order-one
+height arguments.
+\end{abstract}
+
+\section{Setting and main results}
+
+We use Curry assignment with constructor $\beta$-conversion.  $F_0$ is
+System~F.  In $F_r$, constructor orders are bounded by $r$, with
+\[
+  \operatorname{ord}(*)=0,\qquad
+  \operatorname{ord}(i\to k)=
+  \max(\operatorname{ord}(i)+1,\operatorname{ord}(k)).
+\]
+There is no finite bound in $F_\omega$.  Define
+\[
+  E(0,m)=m,\qquad E(i+1,m)=2^{E(i,m)}.
+\]
+All numerical parameters below are natural numbers.
+
+\begin{theorem}[One exponential level per order lost]\label{thm:written}
+Fix $r\geq1$ and $s>r$. Put $j=s-1$, $n=64(m+1)$, and $k=n+2$. There are
+closed terms $W(j,n)$ of size $2n+8j+29$ with exactly one redex, a closed
+type $A$, and constants $c,d$ such that, for every $m$,
+\[
+\begin{aligned}
+F_s&\text{ has a proof of }W(j,n):A\to A
+       \text{ of size }k^2+ck+d,\\
+F_r&\text{ has proofs, and every one has size } >E(s-r,m).
+\end{aligned}
+\]
+The lower bound allows arbitrary well-formed contexts and result types.
+In every target proof $\max(H,q)>E(s-r,m)$, where $H$ is the
+largest charged depth and $q$ the maximum number of universal rules
+on a branch, as defined in \cref{sec:charges}. Conversion certificates
+have zero cost.
+\end{theorem}
+
+\begin{theorem}[Normal judgment height at order one]\label{thm:normal}
+For the same fixed $s\geq2$, source proofs need only bounded type height
+after normalization, independently of $m$. At order one the least possible
+maximum normal judgment height exceeds $E(s,m)$.
+\end{theorem}
+
+Peng proved unrestricted collapse, strict endomorphism separation, and the
+sharp double-exponential normal-height bound for $s=2,r=1$ in
+\cite{peng}. We use his witness terms and inversion lemmas. The first
+theorem measures explicit proof trees at every pair of positive orders and
+the second extends the height lower bound to every source order.
+
+\section{The source family}
+
+Count one node for each variable, application, and abstraction. Let
+\[
+  \operatorname{num}(k)=\lambda h\,x.\,h^k x,\qquad
+  K=\lambda x\,y.\,x,\qquad
+  D=\lambda f\,x.\,f(fx),
+\]
+and let $S(f)=\lambda x.f(fx)$, with $x$ fresh. Set $a_0=K$ and
+$a_i=D$ for $i>0$, and define
+\[
+  t_0(f)=f,\qquad t_{i+1}(f)=t_i(f\,a_i),
+\]
+\[
+  M_j=\lambda z\,f\,u.\,
+  u\,(z\,a_j)\,(z\,(S(f)))\,(t_j(f)),
+  \qquad
+  W(j,n)=\operatorname{num}(n+2)\,M_j.
+\]
+Both operands are closed and $\beta$-normal. For $j>0$, the tail contributes
+$j-1$ copies of $D$ and one copy of $K$, each with its application. Direct
+counting gives $8j+21$ nodes for $M_j$, also when $j=0$. The numeral has
+$2k+3$ nodes. Peng gives $M_j:A\to A$ at order $j+1$ for a fixed closed
+$A$. Applying his collapse theorem gives an order-one proof of $W$, and
+hence an $F_r$ proof for every $r\geq1$.
+
+\section{Explicit proof size}
+
+The proof size counts variable, application, abstraction, universal
+introduction and elimination, and conversion. It counts both contexts, the
+subject, the result, one rule tag, all syntax nodes, kind annotations on
+constructor lambdas and quantifiers, and each constructor argument at
+elimination. Each index costs one. Sum over the proof tree.
+Conversion certificates have zero cost. This is the numerical
+index of the relation formalized in the Lean development.
+
+Write $X$ and $Y$ for the line costs of $x:A$ and $h:A\to A$ in the numeral
+body. The $i$th application has line cost $X+2i$. The body costs
+\[
+  k^2+k(X+Y+1)+X.
+\]
+Each of the two abstractions and the final application adds its own
+cost at $k=0$ plus $2k$. Adding the fixed proof of $M_j$ gives the quadratic upper bound.
+
+\begin{proposition}[Source-order proof]
+For the family above, a source-order proof has size $k^2+ck+d$ for constants
+$c,d$ independent of $m$.
+\end{proposition}
+
+\section{Bounds carried by a target proof}\label{sec:charges}
+
+Let $q$ bound the number of universal rules on any proof path. Let $H$
+bound the raw depth of every application domain and constructor argument,
+and one plus the right-spine length of each generalized kind. Raw depth is
+zero for a variable and one plus the maximum child depth otherwise,
+ignoring kind annotations. Both bounds are at most the proof size.
+
+A simultaneous constructor substitution of depth $d$ adds at most $d$ to
+raw depth. Lifting under a binder preserves the bound, so depths add under
+composition. A proof with bounds $H,q$ therefore has bounds $H+d,q$ after
+such a substitution. Write
+\[
+  G(q,H)=(q+1)H.
+\]
+To recover application premises when the result can be forgotten,
+peel off conversion and elimination. Close each generalization with
+a constant constructor ending in $\forall a.a$, using as many
+abstractions as its kind requires. Each costs at most $H$, and
+there are at most $q$. This gives bounds $G(q,H),q$.
+
+To expose a lambda, follow the proof forward from introduction.
+Generalization adds a binder to the universal prefix. Elimination
+consumes a binder and substitutes throughout the remaining prefix
+and body proof, adding at most $H$. Confluence separates arrows from
+universals and makes both injective. The body thus has bounds
+$G(q,H),q$ under fresh prefix variables. Closing this prefix, if
+needed, costs one more application of $G$.
+
+Recover the two operands of $W$, expose the two numeral lambdas, and close
+the second prefix. The first prefix is empty since its type is an
+arrow. Four applications of $G$ give
+\[
+  B=G(q,\cdot)^4(H),\qquad Q=2q.
+\]
+Inserting the proof of $M_j$ wherever $h$ is used does not increase the
+bound along a path by more than one insertion. Thus $M_j^k x$ has bounds
+$B,Q$.
+At the source order, both bounds remain constant as $m$ grows.
+
+\subsection{Origins and repeated calls}
+
+Call $P$ an origin of $T$ at cost $d$ when, after a possibly empty
+universal prefix, $T$ is an arrow whose domain is $P\sigma$ up to
+conversion, where images of $\sigma$ have depth at most $d$. Given a proof
+of $F\,X:T$, follow it back to the application rule, keeping the
+generalized variables fresh. Both premises $F:U\to V$ and $X:U$
+retain bounds $B,Q$. An origin of $V$ at cost $d$ is an origin of
+$T$ at cost $d+QB$. Generalization adds a binder and conversion
+changes no origin. Each elimination opens a binder by a substitution
+of depth at most $B$. The same reasoning tracks an origin from a
+declaration to a variable use. The originating type can live in a
+different kind context, and images may mention the prefix variables.
+
+For $F=M_j$ expose $z$ at domain $U$ up to conversion. Expose $f$
+under fresh variables at type $T'$, an origin of $V$ at cost zero.
+Expose $u$, close its prefix and recover the three applications headed by $u$. Seven uses of
+$G(Q,\cdot)$ suffice. Put
+\[
+  P_0=G(Q,\cdot)^7(B),\qquad
+  L=QB+Q\,G(Q,P_0).
+\]
+The final argument gives $f:T'\vdash t_j(f):C$ with
+$\operatorname{depth}(C)\leq P_0$. Here $C$ is a charged application domain. Suppose $P$ is an
+origin of $U$ at cost $QB$. Recover each call to $z$ at bound
+$G(Q,P_0)$ and track that origin to the arrow used at the call.
+Arrow injectivity then gives, for possibly different substitutions
+of depth at most $L$,
+\[
+  \vdash a_j:P\sigma,\qquad
+  f:T'\vdash S(f):P\tau.
+\]
+Unused assumptions are removed by strengthening.
+
+From $a+1$ nested calls, obtain an origin $P$ of the result at cost
+$QB$ and a typing of $t_j(S^a(f))$ under $f:P$ whose result depth is
+at most $P_0+aL$. For one call use the last argument. For the step
+split the outer call and apply induction to its argument. Apply
+$\tau$ throughout the inner typing and substitute $S(f)$ for its
+variable. This adds one squaring and at most $L$ to the depth bound.
+The outer call supplies the new origin. Use $a=n$ on the inner
+$n+1$ calls. For the last call apply $\sigma$ and substitute $a_j$,
+obtaining
+\[
+  \vdash t_j(S^n(a_j)):C,\qquad
+  \operatorname{depth}(C)\leq P_0+(n+1)L.
+\]
+Peng's chain reduction yields $E(j+1,n)+1$ leading lambdas. Subject
+reduction preserves $C$. The leading-lambda and constructor bounds imply
+\[
+  E(s-r,n)<P_0+(n+1)L\leq(n+2)b^{15},
+\]
+where $b\geq\max(H,2q+1,2)$. Indeed $E(s,n)=E(r,E(s-r,n))$,
+and a type of depth $D$ permits at most $E(r,D)$ leading lambdas.
+Each application of $G$ multiplies by at most $b$, so
+$B\leq b^5$, $P_0\leq b^{12}$ and $L\leq2b^{14}\leq b^{15}$.
+
+Suppose $H,q\leq E(g,m)$ with $g=s-r$. Put $z=E(g-1,m)$ and
+$b=2^{z+2}$. Then $m\leq z$, $n+2\leq2^{7+z}$, and
+\[
+  (n+2)b^{15}\leq 2^{7+z+15(z+2)}
+  \leq 2^{64(z+1)}\leq 2^{E(g-1,n)}=E(g,n).
+\]
+Here $7+z+15(z+2)\leq64(z+1)$. The bound
+$64(z+1)\leq E(g-1,n)$ follows by induction from
+$64(2^x+1)\leq2^{7+x}\leq2^{64(x+1)}$. This contradiction proves the
+lower bound in \cref{thm:written}, including the stronger path bounds.
+For example, $s=4,r=2$ gives the lower bound $2^{2^m}$ for proof size.
+
+\section{Normal judgment height}
+
+Let $h$ bound the normalized height of the result type of every judgment
+in the derivation. Normalize constructor redexes and count a variable head with its argument
+list as one node above its children. Leaves have height one, while arrows
+and universals add one. The source iteration uses a fixed set of types.
+
+At order one, Peng's saturated presentation has the same attainable bounds.
+Types are trees with fully applied heads and substitutions are trees with
+holes. Trimming images at height $D\geq2$ leaves every substituted type of
+height at most $D$ unchanged and multiplies height by at most $D$.
+
+Invert the application for $W$ and its first lambda. The arrow forces
+$h\geq2$. Trimming at $h$ gives a body proof bounded by $h^2$. Open the
+second lambda with its result forgotten. At each use of the iteration
+variable, trace its arrow back to the original proof of $M_j$ at height
+$h$. Peng's bounded inversion costs a factor $h^2$ for each of $z$ and
+$f$, so the three pieces above are available at height $h^5$. Trimming the
+two domains of $z$ at $h^5$ and repeating the induction gives
+\[
+  E(j+1,n)+2\leq h^{5(n+2)}.
+\]
+For $j\geq1$, put $z=E(j-1,m)$. The scaling inequality gives
+$5(n+2)\leq2^{9+z}$ and $2z+9\leq E(j-1,n)$, hence
+$E(j,m)5(n+2)\leq E(j,n)$. Therefore $h>E(j+1,m)$.
+Existence and well-ordering give the least bound. Matching upper bounds for
+$j>1$ and other proof encodings remain open. This proves \cref{thm:normal}.
+
+\section{Formal verification and open quantitative questions}
+
+The proof-size and height arguments are formalized in Lean and checked
+against the pinned Peng development. The build records the standard kernel
+assumptions and separate checks for proof size and normalized height.
+For the second theorem, the command
+\texttt{python3 bridge/check.py -{}-height} checks the companion height roots.
+No matching general upper bound for the translation cost is known. The
+lower bound concerns explicit derivation size or normalized height, while
+Peng's typability collapse concerns existence of a derivation.
+
+\verification{cost}
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Source}\\
+\midrule
+Proof-size theorem & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/Cost.lean}{Cost.lean}\\
+Height and term size & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/Tower.lean}{Tower.lean}\\
+Witness & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Witness.lean}{Witness.lean}\\
+Counting & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostWritten.lean}{CostWritten.lean}\\
+Quadratic sum & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/Cost.lean}{Cost.lean}\\
+Budgets & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostProof.lean}{CostProof.lean}\\
+Fixed iteration & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostGap.lean}{CostGap.lean}\\
+Substitution & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostProof.lean}{CostProof.lean}\\
+Inversion & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostView.lean}{CostView.lean}\\
+Numeral & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostNumeral.lean}{CostNumeral.lean}\\
+Origins and split & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostDomain.lean}{CostDomain.lean}\\
+One call & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostLink.lean}{CostLink.lean}\\
+Repeated calls & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostRepeat.lean}{CostRepeat.lean}\\
+Extraction & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostRepeat.lean}{CostRepeat.lean}\\
+Arithmetic & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/CostGap.lean}{CostGap.lean}\\
+Leading lambdas & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/RankInversion.lean}{RankInversion.lean}\\
+Spine bound & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/SpineStep.lean}{SpineStep.lean}\\
+Order-one height & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f92c7e14661ed1de789ffcfef1943145e3608b72/bridge/TLCA12/Tower.lean}{Tower.lean}\\
+Height inversion & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/QuantInv.lean}{QuantInv.lean}\\
+Domain trimming & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/LowerFocus.lean}{LowerFocus.lean}\\
+Chain height & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/ChainHeight.lean}{ChainHeight.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}
