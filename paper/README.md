@@ -6,6 +6,13 @@
 
 [The network paper](../output/pdf/when-types-feed-back.pdf) proves the classification of least orders for simultaneous judgments. [Build source](networks.py) · [Network proof](../bridge/TLCA12/NetworkSpectrum.lean). Use the same dependencies as below, substituting `paper/networks.py` for `paper/build.py`. The PDF links to the checked proof revision. The network replay runs with `python3 bridge/check.py --networks`.
 
+## Further results
+
+- [Where an arrow shape breaks a cycle](../output/pdf/arrow-shapes.pdf) treats partially specified type trees. [Source](interfaces.py) · [Criterion](../bridge/TLCA12/InterfaceCriterion.lean) · `python3 bridge/check.py --interfaces`
+- [The cost of lowering constructor order](../output/pdf/the-cost-of-lowering-order.pdf) compares unshared derivations and normal judgment height. [Source](cost.py) · [Proof size](../bridge/TLCA12/Cost.lean) · [Height](../bridge/TLCA12/Tower.lean) · `python3 bridge/check.py --cost` and `python3 bridge/check.py --height`
+
+For these papers substitute the linked script for `paper/build.py` below. Each script checks its own page count, extracted text, link annotations and exact PDF bytes. The links identify specific code revisions. Use the [replay checker](../bridge/README.md) to verify the formal roots.
+
 ## Follow the companion argument
 
 | Page | Mathematical question | What to inspect |

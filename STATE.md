@@ -4,7 +4,11 @@
 
 ## Beyond the collapse
 
-[Type sharing in finite networks](research/approaches/A004.md) is active on [#248](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/248), branch `codex/p12-networks`, owner tlca12-networks. The acyclicity criterion is a hypothesis. See also [fixed annotations](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/249), [minimal witnesses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250), [cost](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/251), [simplification](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/252) and [other calculi](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/253).
+**[C262](research/claims/C262.md) and [C263](research/claims/C263.md) are proved and reviewed.** Every solvable labelling of a finite system with one declaration per producer descends to order one iff the graph is acyclic. With partially prescribed arrow shapes and possible external declarations, the exact condition is that every cycle meets a mark. A missed cycle can force every positive order. [Sharing paper](output/pdf/when-types-feed-back.pdf) · [Shape paper](output/pdf/arrow-shapes.pdf) · [Independent checks](reviews/2026-12-13-networks.md) · [#248](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/248) · [#249](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/249)
+
+**Proof costs are under review.** [Explicit proof trees](bridge/TLCA12/Cost.lean) exhibit a tower lower bound at every fixed pair of positive orders. [Normalized judgment heights](bridge/TLCA12/Tower.lean) give a different tower bound when the target is order one. Both passed scoped dependency audits and Lean and Nanoda replays. [Paper](output/pdf/the-cost-of-lowering-order.pdf) · [#254](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/254) · [#251](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/251)
+
+**Active integration** is on `codex/p12-networks`, owner tlca12-networks. The results above use Xuyang Peng’s pinned intrinsic syntax. We have no priority finding beyond the cited comparison. Open questions include literal annotations, multiple definitions sharing an output, [minimal witnesses](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250), [proof simplification](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/252) and [other calculi](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/253).
 
 ## Checked results
 

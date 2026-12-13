@@ -10587,16 +10587,62 @@
     {
       "id": "A004",
       "title": "Type sharing in finite systems of judgments",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A004.md",
-      "owner": "tlca12-networks",
-      "next_step": "Prove or refute the acyclicity criterion and a uniform reduction on cycles.",
+      "owner": "",
+      "next_step": "See C262 and C263. Test several producers for one declaration.",
       "depends_on": [
         "C258",
         "C260"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/claims/C262.md",
+        "research/claims/C263.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-networks.md"
+      ]
+    },
+    {
+      "id": "C262",
+      "title": "Exact least orders for finite systems of shared declarations",
+      "status": "established",
+      "path": "research/claims/C262.md",
+      "owner": "",
+      "next_step": "Test systems with several definitions sharing one output.",
+      "depends_on": [
+        "C258",
+        "C260"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Network.lean",
+        "bridge/TLCA12/NetworkSpectrum.lean",
+        "bridge/TLCA12/NetworkChecks.lean",
+        "output/pdf/when-types-feed-back.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-networks.md"
+      ]
+    },
+    {
+      "id": "C263",
+      "title": "A uniform order bound exactly when prescribed arrow shapes meet every cycle",
+      "status": "established",
+      "path": "research/claims/C263.md",
+      "owner": "",
+      "next_step": "Test whether literal simple types and distinct free names can survive.",
+      "depends_on": [
+        "C262"
+      ],
+      "evidence": [
+        "bridge/TLCA12/InterfaceProfile.lean",
+        "bridge/TLCA12/InterfaceCriterion.lean",
+        "bridge/TLCA12/InterfaceChecks.lean",
+        "output/pdf/arrow-shapes.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-networks.md"
+      ]
     }
   ]
 }

@@ -18,9 +18,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Historical finite-table search. Q004 is a separate method question. See C258 for the completed solution.
 
-- [A004: Type sharing in finite systems of judgments](../research/approaches/A004.md) (active)
-  - Owner: tlca12-networks
-  - Next: Prove or refute the acyclicity criterion and a uniform reduction on cycles.
+- [A004: Type sharing in finite systems of judgments](../research/approaches/A004.md) (completed)
+  - Owner: unassigned
+  - Next: See C262 and C263. Test several producers for one declaration.
 
 ## Claims
 
@@ -1067,6 +1067,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C261: Compatible requests follow by retyping the original application first](../research/claims/C261.md) (established)
   - Owner: unassigned
   - Next: Distinguish one suitable marked typing from every prescribed typing.
+
+- [C262: Exact least orders for finite systems of shared declarations](../research/claims/C262.md) (established)
+  - Owner: unassigned
+  - Next: Test systems with several definitions sharing one output.
+
+- [C263: A uniform order bound exactly when prescribed arrow shapes meet every cycle](../research/claims/C263.md) (established)
+  - Owner: unassigned
+  - Next: Test whether literal simple types and distinct free names can survive.
 
 ## Experiments
 
