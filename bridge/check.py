@@ -84,6 +84,7 @@ SCHEMES = ["TLCA12.Scheme." + name for name in (
     "cuts", "labelMachine", "required", "interpolation", "Checks.apart", "Checks.related",
     "Checks.repeated", "Checks.empty", "Checks.exact", "Checks.nested", "Checks.conflict",
     "Checks.allAtZero", "Checks.noItems", "Checks.badIndex",
+    "common", "Checks.inhabited", "Checks.chooseBoth", "Checks.cannotChooseBoth",
 )]
 
 
@@ -190,7 +191,7 @@ def main():
     if args.shared:
         module, roots = "TLCA12.Shared", SHARED
     if args.schemes:
-        module, roots = "TLCA12.SchemeTests", SCHEMES
+        module, roots = "TLCA12.SchemeExamples", SCHEMES
     if args.atomic or args.consequences:
         run("lake", "build", "--wfail", "TLCA12.Atomic")
     if args.atomic:
@@ -206,7 +207,7 @@ def main():
         run("lake", "build", "--wfail", "TLCA12.Tower")
         run("lake", "build", "--wfail", "TLCA12.ColorTests")
         run("lake", "build", "--wfail", "TLCA12.Shared")
-        run("lake", "build", "--wfail", "TLCA12.SchemeTests")
+        run("lake", "build", "--wfail", "TLCA12.SchemeExamples")
         module = "TLCA12.Replay"
         roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED + SCHEMES + ATOMIC
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
