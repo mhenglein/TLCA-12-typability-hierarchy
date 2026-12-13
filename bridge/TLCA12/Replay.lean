@@ -3,5 +3,6 @@ import TLCA12.Requests
 import TLCA12.NetworkChecks
 import TLCA12.InterfaceChecks
 import TLCA12.Tower
+import TLCA12.ColorTests
 
 /-! Entry point for all optional consequences. The main theorem is in TLCA12. -/

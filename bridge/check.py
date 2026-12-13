@@ -56,6 +56,14 @@ HEIGHT = ["TLCA12.Tower." + name for name in (
     "extract", "lower", "size", "form", "high", "heightGap",
 )]
 
+COLORS = ["TLCA12.Color." + name for name in (
+    "lookup", "real", "namedOk", "Simple.seen", "Simple.rigid", "readCoat",
+    "decode_atom", "decode_coat", "decode_tree", "realize", "bare", "padded",
+    "exactAtoms", "choose", "common", "preserve", "strict", "criterion", "literal",
+    "reflect", "noCoercion", "relay", "implementations",
+    "Checks.separate", "Checks.repeated", "Checks.missed",
+)]
+
 
 def run(*args, **opts):
     return subprocess.run(args, cwd=ROOT, check=True, **opts)
@@ -132,6 +140,7 @@ def main():
     mode.add_argument("--interfaces", action="store_true", help="Replay the prescribed shape theorem and controls")
     mode.add_argument("--cost", action="store_true", help="Replay the proof-size hierarchy")
     mode.add_argument("--height", action="store_true", help="Replay the normalized height comparison")
+    mode.add_argument("--colors", action="store_true", help="Replay literal atoms and labelled arrow trees")
     mode.add_argument("--consequences", action="store_true", help="Replay all results, examples and reductions")
     cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
@@ -151,13 +160,16 @@ def main():
         module, roots = "TLCA12.Cost", COST
     if args.height:
         module, roots = "TLCA12.Tower", HEIGHT
+    if args.colors:
+        module, roots = "TLCA12.ColorTests", COLORS
     run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
         run("lake", "build", "--wfail", "TLCA12.NetworkChecks")
         run("lake", "build", "--wfail", "TLCA12.InterfaceChecks")
         run("lake", "build", "--wfail", "TLCA12.Tower")
-        module, roots = "TLCA12.Replay", roots + EXTRA + NETWORKS + INTERFACES + COST + HEIGHT
+        run("lake", "build", "--wfail", "TLCA12.ColorTests")
+        module, roots = "TLCA12.Replay", roots + EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Replay"):
