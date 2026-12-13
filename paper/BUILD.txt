@@ -1,0 +1,21 @@
+TLCA Problem 12, LaTeX sources
+
+Unpack this archive into an empty directory. Each .tex file is an
+independent article. Keep tlca12.sty and references.bib next to it.
+
+With Tectonic 0.17.0, run, for example,
+
+    tectonic why-higher-order-types-can-disappear.tex
+
+For all articles and the exact edition used in the repository, run
+these commands in a POSIX shell. The first run needs access to the
+Tectonic TeX resources. Tectonic runs BibTeX automatically.
+
+    export SOURCE_DATE_EPOCH=1797120000
+    for article in *.tex; do
+        tectonic --untrusted -Z deterministic-mode "$article" || exit 1
+    done
+
+The papers link to proofs. Source code for checking the proofs and the
+byte comparison script are in the separate public repository at
+https://github.com/mhenglein/TLCA-12-typability-hierarchy

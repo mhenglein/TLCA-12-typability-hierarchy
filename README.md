@@ -2,7 +2,7 @@
 
 **Does every Fω-typable pure λ-term have an F₁ typing? Yes.** [Xuyang Peng](https://hexagonmath.org/pdf/2612.01358v1) proved this for open and closed terms. The term stays unchanged, including its redexes. The assumptions and result type can change. Peng also proved that requiring an endomorphism type `A → A` can force any positive constructor order.
 
-**[Read the main PDF](output/pdf/why-higher-order-types-can-disappear.pdf)** · [Editable LaTeX](paper/why-higher-order-types-can-disappear.tex) · [Lean proof](bridge/TLCA12.lean) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Independent review](reviews/2026-12-12-companion.md)
+**[Read the main PDF](output/pdf/why-higher-order-types-can-disappear.pdf)** · [Editable LaTeX](paper/why-higher-order-types-can-disappear.tex) · [All LaTeX sources (ZIP)](output/latex/tlca12-sources.zip) · [Lean proof](bridge/TLCA12.lean) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Independent review](reviews/2026-12-12-companion.md)
 
 ## What does higher order add?
 
@@ -38,7 +38,7 @@ python3 bridge/check.py --theorem
 python3 bridge/check.py --consequences
 ```
 
-With the [paper dependencies](paper/README.md) installed, run `python3 paper/build.py` to typeset all papers or add `--check` to verify the committed PDF bytes. [Reproduction protocol](docs/reproduction.md) · [Proof runs](https://github.com/mhenglein/TLCA-12-typability-hierarchy/actions/workflows/bridge.yml)
+With the [paper dependencies](paper/README.md) installed, run `python3 paper/build.py` to build the PDFs and source ZIP. Add `--check` for a byte comparison. [Edition and independent review](reviews/2026-12-13-journal.md) · [Reproduction protocol](docs/reproduction.md) · [Proof runs](https://github.com/mhenglein/TLCA-12-typability-hierarchy/actions/workflows/bridge.yml)
 
 ## What is proved here?
 

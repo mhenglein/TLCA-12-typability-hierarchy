@@ -1,155 +1,218 @@
-% Build from the repository root with python3 paper/build.py
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca12}
-\paperinfo{How much can sharing save?}{RESEARCH NOTE}{3}%
-  {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
+
+\title{How much can sharing save?}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
 \begin{document}
+\maketitle
 
-\paperpage{Proof size with sharing}{How much can sharing save?}
+\begin{abstract}
+Proof sharing changes the quantitative cost of lowering constructor order.
+For the one-redex family used in the companion cost theorem, a finite proof
+table at the source order is linear in the numeral length, up to a constant.
+At every lower positive order, however, even a shared table has a tower
+lower bound with one exponential level for each order lost.  The result
+separates semantic typability collapse from the size of a reusable explicit
+derivation.
+\end{abstract}
 
-\lead{Allow both sides of a translation to share types, terms, contexts and proof
-steps. For a family with one redex, the shortest source proof is linear to within an
-additive constant. Every lower positive order still costs at least one exponential per
-order lost.}
+\section{Shared proof tables}
 
-Use Curry assignment with constructor β-conversion. F₀ is System F. Fᵣ permits
-constructors up to order r. The order of * is 0 and that of i → j is max(ord(i)+1,
-ord(j)). Define E(0,m) = m and E(i+1,m) as 2 raised to E(i,m). All indices are natural
-numbers.
+We use Curry assignment with constructor $\beta$-conversion. $F_0$ is
+System~F and $F_r$ permits constructors of order at most $r$. The order of
+$*$ is zero and
+\[
+  \operatorname{ord}(i\to j)
+  =\max(\operatorname{ord}(i)+1,\operatorname{ord}(j)).
+\]
+Let $E(0,m)=m$ and $E(i+1,m)=2^{E(i,m)}$.
 
-\heading{Theorem 1. Minimum table size}
+All indices are natural numbers. Fix $s>r\geq1$. Put $j=s-1$, $n=64(m+1)$, and $k=n+2$. Let $W$ be the
+closed term defined below. An order-$i$ proof table is a finite acyclic table
+of syntax nodes, types, contexts, kinds, and inference steps. Entries may
+refer to earlier entries, and references may be reused. Let $N_i$ be the
+least number of entries in any such table for $W$, allowing arbitrary
+well-formed environments and result types.
 
-Fix s > r ≥ 1. Set j = s−1, n = 64(m+1) and k = n+2. For the term W below, let Nᵢ be
-the smallest number of entries in any order i proof table, allowing arbitrary
-well-formed environments and result types. Both minima exist by well-ordering. Lean
-proves the witness and the bounds on all tables. For some constant c independent of m,
+\begin{theorem}[Minimum table size]\label{thm:table}
+For a constant $c$ independent of $m$,
+\[
+  2k+8\leq N_s\leq2k+c,
+  \qquad
+  E(s-r,m)<N_r.
+\]
+The source upper bound uses a fixed closed endomorphism type. The target
+lower bound permits the declaration types and result type to vary with $m$.
+\end{theorem}
 
-\highlight{
-  2k+8\le N_s\le 2k+c,\qquad\qquad E(s-r,m)<N_r.}
+For example, lowering from order three to order one can require
+a doubly exponential table even when the source table is linear.
 
-The upper bound at order s uses a fixed closed endomorphism type. The lower bound at
-order r even allows the declaration types and the result to vary with m. For example,
-lowering from order three to one can turn a linear table into one of at least double
-exponential size.
+\section{The witness and its source table}
 
-\heading{Xuyang Peng’s terms}
+Let
+\[
+  a_0=\lambda x\,y.\,x,\qquad
+  a_i=\lambda f\,x.\,f(fx)\quad(i>0),\qquad
+  S(f)=\lambda x.f(fx).
+\]
+With $x$ fresh, define
+\[
+  t_0(f)=f,\qquad t_{i+1}(f)=t_i(f\,a_i),
+\]
+\[
+  M_j=\lambda z\,f\,u.\,
+  u\,(z\,a_j)\,(z\,(S(f)))\,(t_j(f)),
+  \qquad
+  W=(\lambda h\,x.\,h^k x)\,M_j.
+\]
+Both operands of $W$ are closed and $\beta$-normal, so the outer
+application is the unique redex. Peng~\cite{peng} gives $M_j$ a fixed closed type $A\to A$ at order $s$. His collapse
+theorem gives an order-one typing of $W$, and therefore one at every
+$r\geq1$. His sharp double-exponential height theorem for $s=2,r=1$
+measures normalized type height. Here we measure a shared proof table.
 
-Write a₀ = λx y. x and aᵢ = λf x. f (f x) for i > 0. Let S(f) = λx. f (f x) with x
-fresh. Define t₀(f) = f and tᵢ₊₁(f) = tᵢ(f aᵢ). Write hᵏ x for k nested calls.
+\section{What a table stores}
 
-\formula{
-  M_j=\lambda z\,f\,u.\,u\,(z\,a_j)\,(z\,(S(f)))\,(t_j(f)), \\
-  W=(\lambda h\,x.\,h^k\,x)\,M_j.}
+Allocate one entry for each node of a kind, kind list, constructor, list of
+term declarations, or raw term. A constructor variable refers to its kind
+context. Constructor lambdas and universals also refer to their bound kind.
+The empty term context refers to its kind context. Indices have unit cost,
+and each list has an empty entry and one entry per cons.
 
-Peng gives Mⱼ a fixed closed type A → A at order s. His collapse theorem ensures W has
-an order-one typing. His sharp double exponential at orders two and one measures
-normalized type height. This paper measures the size of the whole proof with sharing.
+Each inference stores references to its context, subject, result type, and
+all premise judgments. Application also references the domain. Universal
+introduction references the kind and elimination references its constructor
+argument. Variable, abstraction, and conversion need no further references.
+Use the usual typing side conditions. Each operation, including
+each inference, costs one entry. We charge neither side-condition
+checking nor conversion certificates. The measure counts nodes
+and ignores bit lengths. It has no instructions that generate further
+syntax. Copies and unused entries are allowed. A table proves a
+judgment if it contains that judgment.
 
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/Shared.lean}{Theorem}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Witness.lean}{Witness}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/output/pdf/the-cost-of-lowering-order.pdf}{Earlier cost paper}}
-\pengref
-\finishpage
+\begin{lemma}[Table adequacy]\label{lem:table}
+An ordinary derivation exists exactly when there is a proof table.
+\end{lemma}
+\begin{proof}
+Read the table in order. Each inference has its premises available
+and is an ordinary rule. Conversely, build syntax by induction.
+For each rule concatenate tables for the required syntax and
+premises, retaining the earlier references with the appropriate
+offsets, then append the inference.
+\end{proof}
 
-\paperpage{Representation and source bound}{One entry per operation}
+By \cref{lem:table}, the displayed source typing and Peng's collapse
+give nonempty sets of table lengths at both orders. Their minima
+exist by well-ordering.
 
-\lead{In a finite table each operation refers only to earlier entries. References can
-repeat without limit. Copies and unused entries are allowed. A proof of a judgment is a
-table containing that judgment.}
+\begin{lemma}[Two entries per iteration]\label{lem:upper}
+There is a constant $c$ independent of $m$ with $N_s\leq 2k+c$.
+\end{lemma}
+\begin{proof}
+Put $B=A\to A$. Build a fixed table for $M_j:B$, both lookups in
+$h:B,x:A$, the context $h:B$, and the type $B\to B$. It already
+contains the empty context, $B$ and $A$. Starting from $x$, each
+step of $h^k x$ adds one application term and its inference. Reuse
+the lookup of $h$ each time. The two lambdas and the final application
+add six entries, two each. This construction works for any fixed
+typable endomorphism in place of $M_j$.
+\end{proof}
 
-\heading{Exactly what is stored}
+\section{Lower bounds for shared tables}
 
-Make one entry for each allocated node of a kind, list of kinds, constructor, list of
-term declarations, or raw term. Reference its children. A constructor variable refers
-to its kind context. Constructor lambdas and universals also reference the bound kind.
-The empty term context refers to its kind context. Indices have unit cost. Each list
-has an empty node and a node per cons.
+\begin{lemma}\label{lem:twice}
+Every table proving a typing of $W$ has at least $2k+8$ entries.
+\end{lemma}
+\begin{proof}
+Let $a$ count entries other than inferences and $b$ count inferences.
+Measure term depth with variables at one and every other node adding
+one to the maximum child depth. Each stored term has depth at most
+$a$ by induction on the syntax entries. Each subject of an inference
+has depth at most $b$. Indeed, variable introduction gives depth one,
+application and abstraction add one to the largest premise depth,
+and all other rules preserve the subject. Each conclusion references
+its subject, so both bounds apply to $W$. The numeral has depth
+$k+3$. Including the outer application gives depth at least $k+4$.
+Adding the two bounds yields $2k+8\leq a+b$.
+\end{proof}
 
-Each inference stores references to its term context, subject, result type and all
-premise judgments. Application also references the domain. Universal introduction
-references the kind and elimination its constructor argument. Variable, abstraction and
-conversion need no further references. Use the usual typing side conditions. Count one
-entry per operation, including each inference. We charge neither for checking side
-conditions nor for conversion certificates. This counts nodes, without bit lengths or
-instructions that generate further syntax.
+\begin{proof}[Completion of the proof of \cref{thm:table}]
+Unfold shared steps for a proof table of length $N$. Let $q$ count the
+largest number of universal rules on one path. Let $H$ bound the raw depth
+of application domains and universal-elimination arguments, together with
+one plus the right-spine length of generalized kinds. Every charged
+constructor or kind has its own reference, so
+\[
+  q\leq N,\qquad H\leq N.
+\]
+Unfolding may duplicate a path, but cannot increase the maximum of these
+lengths.
 
-\heading{Lemma 2. The tables give exactly the ordinary typings}
+Apply the proof-size extraction from the companion cost theorem. In any
+order-$r$ proof, it gives a type for $t_j(S^n(a_j))$ of raw depth at most
+\[
+  (n+2)d^{15},\qquad d=\max(H,2q+1,2).
+\]
+Peng's reduction produces $E(s,n)+1$ leading lambdas, while an order-$r$
+type of depth $D$ permits at most $E(r,D)$ of them. Consequently
+\[
+  E(s-r,n)<(n+2)d^{15}.
+\]
 
-Read a table in order. Each inference is a correct ordinary rule with available
-premises. Conversely, build the syntax by induction. To add an inference, concatenate
-tables for its required syntax and for all premises, then add the inference. All
-earlier references remain valid. This also proves both existence claims on page 1, by
-well-ordering.
+Set $g=s-r$ and $z=E(g-1,m)$. If $N\leq E(g,m)$, then
+$d\leq2^{z+2}$ and $n+2\leq2^{7+z}$. Hence
+\[
+  (n+2)d^{15}
+  \leq 2^{7+z+15(z+2)}
+  \leq 2^{64(z+1)}
+  \leq 2^{E(g-1,n)}=E(g,n).
+\]
+The inequality $64(z+1)\leq E(g-1,n)$ follows by induction using
+$64(2^x+1)\leq2^{64(x+1)}$. This contradicts the preceding strict
+inequality and proves the target lower bound. Combine it with
+\cref{lem:upper,lem:twice}.
+\end{proof}
 
-\heading{Lemma 3. Two entries per iteration suffice}
+\section{Interpretation and limits}
 
-Put B = A → A. Build a fixed table for Mⱼ : B, both lookups in h : B, x : A, the
-context h : B, and B → B. The proof already provides the empty context, B and A.
-Starting at x, each step adds one application term and its inference. Reuse the lookup
-of h each time. The two lambdas and the final application take six further entries, two
-each. Hence 2k+c entries suffice. The same argument works with any fixed typable
-endomorphism in place of Mⱼ.
+Sharing changes the representation cost. The source table reuses the same
+declaration and repeated syntax entries, so its length is linear in $k$.
+The target lower bound survives this reuse because it extracts a long
+computation from path-local depth and quantifier budgets. The lower bound is
+about explicit proof tables, while typability itself still collapses to
+$F_1$. We do not claim a matching general upper bound for shared tables or
+for other encodings.
 
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/SharedTable.lean}{Entries and rules}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/SharedBuild.lean}{Adequacy}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/Shared.lean}{Iteration}}
-\pengref
-\finishpage
+\section{Formal verification and reproducibility}
 
-\paperpage{Two lower bounds}{Sharing cannot shorten a path}
+The table data structure, adequacy theorem, source construction, depth
+counts, and lower-bound extraction are machine checked. The proof uses
+Peng's pinned witness and inversion lemmas. The repository check records
+standard kernel assumptions and the separate shared-table roots.
+\verification{shared}
 
-\heading{Lemma 4. Every proof table pays twice for term depth}
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Source}\\
+\midrule
+Table theorem & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/Shared.lean}{Shared.lean}\\
+Witness & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Witness.lean}{Witness.lean}\\
+Earlier cost argument & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/output/pdf/the-cost-of-lowering-order.pdf}{The cost of lowering constructor order}\\
+Entries and rules & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/SharedTable.lean}{SharedTable.lean}\\
+Adequacy & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/SharedBuild.lean}{SharedBuild.lean}\\
+Iteration & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/Shared.lean}{Shared.lean}\\
+Depth counts & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/SharedCount.lean}{SharedCount.lean}\\
+Table bounds & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/SharedTable.lean}{SharedTable.lean}\\
+Path bound & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/CostGap.lean}{CostGap.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-Let a count all entries other than inferences and b count inferences. Measure term
-depth with variables at one and each other node adding one to the maximum child depth.
-Every stored term has depth at most a. Every subject of a stored inference has depth at
-most b.
-
-Indeed the two bounds hold initially. Adding a syntax node increases a. Adding an
-inference increases b. A variable has depth one, application and abstraction add one to
-the greatest premise depth, and every other rule preserves its subject. Every
-conclusion references its own subject. Hence both bounds apply to W. Its numeral gives
-depth at least k+4 including the last application. Add the bounds to obtain 2k+8.
-
-\heading{Lemma 5. A table of length N bounds two proof quantities}
-
-Unfold all shared steps. Let q count the most universal rules on one proof path. Let H
-bound raw depth of application domains and universal elimination arguments, and one
-plus the right spine length in arrows of each generalized kind. Raw constructor depth
-starts at zero and adds one per node above a variable, ignoring kind annotations. We
-can take
-
-\highlight{
-  q\le N,\qquad\qquad H\le N.}
-
-Each step along a path visits an earlier entry. Each charged constructor or kind has
-its own required reference and the same argument applies to its children. Reusing such
-entries may copy paths when unfolding, but the maximum of their lengths cannot
-increase.
-
-\heading{Apply the earlier depth bound}
-
-Use Theorem 1 and its stronger path bound in The cost of lowering constructor order,
-pages 2–5. In any order r proof of this W, that argument extracts a type for tⱼ(Sⁿ(aⱼ))
-of raw depth at most (n+2)d¹⁵, where d = max(H,2q+1,2). Peng’s reduction produces
-E(s,n)+1 leading lambdas. An order r type of depth D permits at most E(r,D) of them.
-Cancelling r levels gives E(s−r,n) < (n+2)d¹⁵.
-
-Set g = s−r, z = E(g−1,m). If N ≤ E(g,m), Lemma 5 gives d ≤ \(2^{z+2}\). Also n+2 ≤
-\(2^{7+z}\). Hence the exponent on the right is at most 7+z+15(z+2) ≤ 64(z+1) ≤
-E(g−1,n). The last inequality follows by induction on g−1 using 64(\(2^x\)+1) ≤
-\(2^{64(x+1)}\). This contradicts the strict bound above.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/SharedCount.lean}{Depth counts}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/SharedTable.lean}{Table bounds}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/661dcd0f7c07e0fc2a645b86502b9dcd3a26893a/bridge/TLCA12/CostGap.lean}{Path bound}}
-\pengref
-\finishpage
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

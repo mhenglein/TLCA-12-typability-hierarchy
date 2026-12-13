@@ -1,4 +1,4 @@
-"""Typeset all editable LaTeX papers, then check their pages and proof links."""
+"""Build the articles and the self-contained LaTeX source archive."""
 import argparse
 from hashlib import sha256
 from io import BytesIO
@@ -8,42 +8,43 @@ import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 from pypdf import PdfReader
 
 SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parent
 OUTPUT = ROOT / "output/pdf"
+ARCHIVE = ROOT / "output/latex/tlca12-sources.zip"
 LOCAL = "https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/"
-PENG = "https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/"
-PAPER = "https://hexagonmath.org/pdf/2612.01358v1"
-MESSNER = "https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui/Ulmer_Informatik_Berichte/1997/UIB_1997-01.pdf"
-TLCA = "https://tlca.di.unito.it/opltlca/opltlcasu19.html"
-FONT_URL = "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip"
-FONT_HASH = "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+PENG = "https://github.com/Galuisss/fomega-typability-lean/"
+EXTERNAL = (PENG, "https://hexagonmath.org/pdf/2612.01358v1",
+            "https://www.uni-ulm.de/fileadmin/website_uni_ulm/",
+            "https://tlca.di.unito.it/opltlca/opltlcasu19.html")
 ENGINE = "Tectonic 0.17.0"
+BAD_LOG = re.compile(
+    r"Overfull \\[vh]box|Missing character:|^!|(?:LaTeX|Package \S+|Font) Warning:|"
+    r"^Warning--|^I couldn't|^Repeated entry|^Underfull \\hbox \(badness 10000\)", re.M)
 
 
-def fonts(archive, dest):
-    data = archive.read_bytes() if archive else subprocess.check_output(
-        ["curl", "--proto", "=https", "-fsSL", "--retry", "3", "--max-time", "90", FONT_URL],
-        timeout=180)
-    if sha256(data).hexdigest() != FONT_HASH:
-        raise ValueError("Unexpected font archive")
-    dest.mkdir()
-    with ZipFile(BytesIO(data)) as z:
-        for family, slant in [("Sans", "Oblique"), ("Serif", "Italic")]:
-            for suffix in ["", "-Bold", "-" + slant, "-Bold" + slant]:
-                name = f"DejaVu{family}{suffix}.ttf"
-                (dest / name).write_bytes(z.read("dejavu-fonts-ttf-2.37/ttf/" + name))
+def package(sources):
+    """Stable entries, timestamps and permissions, independent of the host."""
+    conventional = [SOURCE / name for name in ("tlca12.sty", "references.bib", "BUILD.txt")]
+    stream = BytesIO()
+    with ZipFile(stream, "w") as archive:
+        for path in sorted(sources + conventional):
+            entry = ZipInfo(path.name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, path.read_bytes())
+    return stream.getvalue()
 
 
 def check_link(url):
-    if not url.startswith(LOCAL):
-        if not url.startswith((PENG, PAPER, TLCA, MESSNER)):
-            raise ValueError(f"Unexpected reference {url}")
+    if url.startswith(EXTERNAL):
         return
+    if not url.startswith(LOCAL):
+        raise ValueError(f"Unexpected reference {url}")
     rev, _, suffix = url.removeprefix(LOCAL).partition("/")
     path, _, anchor = suffix.partition("#")
     target = ROOT / path
@@ -57,36 +58,68 @@ def check_link(url):
 
 
 def verify(source, pdf):
-    text = source.read_text()
-    pages = text.split(r"\paperpage{")[1:]
+    tex = source.read_text()
+    for token in (r"\documentclass[11pt,a4paper]{article}", r"\maketitle",
+                  r"\begin{abstract}", r"\section{", r"\verification{",
+                  r"\bibliography{references}"):
+        if token not in tex:
+            raise ValueError(f"Missing {token} in {source.name}")
     reader = PdfReader(pdf, strict=True)
-    count = int(re.search(r"\\paperinfo\{[^}]+\}\{[^}]+\}\{(\d+)\}", text)[1])
-    if len(reader.pages) != count or len(pages) != count:
-        raise ValueError(f"Expected {count} pages in {source.name}")
-    links = 0
-    for i, (page, tex) in enumerate(zip(reader.pages, pages, strict=True), 1):
-        title = tex.split("}{", 1)[1].split("}", 1)[0]
-        extracted = " ".join(page.extract_text().split())
-        # Text extraction can insert a space at a kerned pair such as “Tw”.
-        if ("".join(title.split()) not in "".join(extracted.split()) or "\ufffd" in extracted or len(extracted) < 800
-                or not extracted.endswith(f"{i} / {count}")):
-            raise ValueError(f"Page text failed for {source.name} p. {i}")
-        expected = [u.replace(r"\#", "#") for u in re.findall(r"\\href\{([^}]+)\}", tex)]
-        if r"\pengref" in tex:
-            expected.append(PAPER)
-        actual = [ref.get_object()["/A"]["/URI"] for ref in page["/Annots"]]
-        if not expected or expected != actual:
-            raise ValueError(f"Check links in {source.name} p. {i}")
-        for url in actual:
-            check_link(url)
-        links += len(actual)
-    return count, links
+    if not reader.pages:
+        raise ValueError(f"Empty document {source.name}")
+    actual = set()
+    for i, page in enumerate(reader.pages, 1):
+        box = page.mediabox
+        if abs(float(box.width) - 595.28) > 1 or abs(float(box.height) - 841.89) > 1:
+            raise ValueError(f"Expected A4 in {source.name} p. {i}")
+        text = page.extract_text().strip()
+        if "\ufffd" in text or "??" in text or len(text) < 10:
+            raise ValueError(f"Check text in {source.name} p. {i}")
+        for ref in page.get("/Annots", []):
+            action = ref.get_object().get("/A")
+            if action and "/URI" in action:
+                actual.add(action["/URI"])
+    # A long link can wrap across lines. Internal links have no URI.
+    authored = tex + "\n" + source.with_suffix(".bbl").read_text()
+    expected = {u.replace(r"\#", "#") for u in re.findall(r"\\href\{([^}]+)\}", authored)}
+    if expected != actual or not any(u.startswith(LOCAL) for u in actual):
+        raise ValueError(f"Check links in {source.name}: {expected ^ actual}")
+    for url in actual:
+        check_link(url)
+    return len(reader.pages), len(actual)
+
+
+def build(payload, cached):
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1797120000")
+    cmd = ["tectonic", "--untrusted", "-Z", "deterministic-mode",
+           "--keep-logs", "--keep-intermediates"]
+    if cached:
+        cmd.append("--only-cached")
+    results = {}
+    with TemporaryDirectory() as folder:
+        work = Path(folder)
+        # The inputs to the compiler are exactly the distributed source files.
+        with ZipFile(BytesIO(payload)) as archive:
+            archive.extractall(work)
+        for source in sorted(work.glob("*.tex")):
+            subprocess.run(cmd + [source.name], cwd=work, env=env, check=True, timeout=300)
+            for ext in (".log", ".blg"):
+                log = source.with_suffix(ext).read_text(errors="replace")
+                issue = BAD_LOG.search(log)
+                if issue:
+                    raise ValueError(f"{source.name}: {log[issue.start():issue.start()+250]}")
+            pdf = source.with_suffix(".pdf")
+            pages, links = verify(source, pdf)
+            data = pdf.read_bytes()
+            results[OUTPUT / pdf.name] = data
+            print(f"PASS {pdf.name} {pages} pages, {links} URLs, SHA-256 {sha256(data).hexdigest()}",
+                  flush=True)
+    return results
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--check", action="store_true", help="Require the committed PDF bytes without writing")
-    cli.add_argument("--fonts", type=Path, help="Use a local copy of the pinned DejaVu 2.37 zip")
+    cli.add_argument("--check", action="store_true", help="Compare all PDF and ZIP bytes without writing")
     cli.add_argument("--only-cached", action="store_true", help="Use cached Tectonic resources only")
     args = cli.parse_args()
     if subprocess.check_output(["tectonic", "--version"], text=True, timeout=15).strip() != ENGINE:
@@ -94,31 +127,17 @@ def main():
     sources = sorted(SOURCE.glob("*.tex"))
     if not sources or {p.stem for p in OUTPUT.glob("*.pdf")} - {p.stem for p in sources}:
         raise SystemExit("Each published paper needs a matching LaTeX source")
-    with TemporaryDirectory() as folder:
-        work = Path(folder)
-        fonts(args.fonts, work / "fonts")
-        shutil.copyfile(SOURCE / "tlca12.sty", work / "tlca12.sty")
-        env = dict(os.environ, SOURCE_DATE_EPOCH="1797120000")
-        cmd = ["tectonic", "--untrusted", "-Z", "deterministic-mode", "--keep-logs"]
-        if args.only_cached:
-            cmd.append("--only-cached")
-        for source in sources:
-            shutil.copyfile(source, work / source.name)
-            subprocess.run(cmd + [source.name], cwd=work, env=env, check=True, timeout=240)
-            log = (work / source.with_suffix(".log").name).read_text(errors="replace")
-            if re.search(r"Overfull \\[vh]box|Missing character:|^!", log, re.M):
-                raise ValueError(f"Check layout, fonts and compilation of {source.name}")
-            pdf = work / source.with_suffix(".pdf").name
-            pages, links = verify(source, pdf)
-            data = pdf.read_bytes()
-            if args.check and (OUTPUT / pdf.name).read_bytes() != data:
-                raise SystemExit(f"{pdf.name} differs. Rebuild with python3 paper/build.py")
-            print(f"PASS {pdf.name} {pages} pages, {links} links, SHA-256 {sha256(data).hexdigest()}",
-                  flush=True)
-        if not args.check:
-            OUTPUT.mkdir(parents=True, exist_ok=True)
-            for pdf in sorted(work.glob("*.pdf")):
-                shutil.copyfile(pdf, OUTPUT / pdf.name)
+    package_bytes = package(sources)
+    files = build(package_bytes, args.only_cached)
+    files[ARCHIVE] = package_bytes
+    for path, data in files.items():
+        if args.check:
+            if not path.is_file() or path.read_bytes() != data:
+                raise SystemExit(f"{path.name} differs. Rebuild with python3 paper/build.py")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+    print(f"PASS {ARCHIVE.name} SHA-256 {sha256(package_bytes).hexdigest()}")
 
 
 if __name__ == "__main__":

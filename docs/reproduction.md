@@ -16,7 +16,7 @@ python3 -m venv "$tmpdir/paper"
 "$tmpdir/paper/bin/python" paper/build.py --check
 ```
 
-The checkout should be clean. Compare the commit with the release and `bridge.json`. The focused export and the full export differ. Check each against its own list of roots, the [fixed upstream commit](../bridge/lake-manifest.json), the allowed axioms and both kernel verdicts. The checker needs GitHub access on its first run. The [PDF recipe](../paper/README.md) explains its font archive and link checks.
+The checkout should be clean. Compare the commit with the release and `bridge.json`. The focused export and the full export differ. Check each against its own list of roots, the [fixed upstream commit](../bridge/lake-manifest.json), the allowed axioms and both kernel verdicts. The checker needs GitHub access on its first run. The [PDF recipe](../paper/README.md) explains how the source archive, PDF bytes and links are checked.
 
 The [bridge workflow](../.github/workflows/bridge.yml) produces the full JSON receipt. A [separate paper workflow](../.github/workflows/paper.yml) rebuilds all LaTeX papers and verifies the corresponding PDFs. Paper-only edits leave the Lean jobs idle. The [research workflow](../.github/workflows/research.yml) still checks repository consistency and replays registered experiments. Its receipt field `formal` concerns only the historical library.
 

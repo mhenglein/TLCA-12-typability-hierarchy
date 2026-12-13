@@ -51,6 +51,9 @@ jobs:
           path: |
             paper/*.tex
             paper/tlca12.sty
+            paper/references.bib
+            paper/BUILD.txt
+            output/latex/tlca12-sources.zip
             paper/build.py
             paper/README.md
             paper/requirements.txt

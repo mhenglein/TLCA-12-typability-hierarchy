@@ -1,225 +1,234 @@
 % Build from the repository root with python3 paper/build.py
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca12}
-\paperinfo{When types feed back}{RESEARCH NOTE}{4}%
-  {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
+
+\title{When types feed back}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
 \begin{document}
+\maketitle
 
-\paperpage{Constructor order and type sharing}{When types feed back}
+\begin{abstract}
+The collapse of unrestricted typability does not make a collection of shared
+typing judgments behave like one judgment. This paper studies finite directed
+networks of pure \(\lambda\)-terms. A vertex has one declaration, and every use of
+that declaration may instantiate it independently. The least constructor
+orders realizable by normal and arbitrary networks are classified. With no
+cycle, normal networks have least order zero or one according to whether an
+edge is present. A directed cycle realizes every finite order. The same
+classification holds for arbitrary bodies with the isolated-vertex case added
+at order one. The proofs compile networks into one term and use Peng's
+collapse and endomorphism separation results.
+\end{abstract}
 
-\lead{When a system is typable, ten clients can share one declared type at order one if
-no cycle occurs. If even one path leads back to the producer, choosing the programs on
-that path can force any finite order.}
+\section{Networks of shared declarations}
 
-We use Curry typing. F₀ is System F, Fᵢ allows constructors up to order i, and Fω
-allows all finite orders. The terms carry no type annotations.
+We use Curry typing with constructor \(\beta\)-conversion. The term carries no type annotations. \(F_0\) is System F,
+\(F_i\) allows constructors of order at most \(i\), and \(F_\omega\) allows
+all finite orders. Let \(d(v)\) be the ordered list of inputs of a vertex
+\(v\). A vertex may repeat an input or leave an input unused. A labelling
+assigns a pure \(\lambda\)-term \(M_v\) to each vertex. A solution chooses one
+proper type \(A(v)\) for every vertex in a common kind context and requires
+\[
+ x_1:A(u_1),\ldots,x_k:A(u_k)\vdash M_v:A(v)
+ \qquad\text{whenever }d(v)=[u_1,\ldots,u_k].
+\]
+Every occurrence starts from the shared declaration and may specialize it
+independently. The terms, edges, and repeated uses remain fixed. A directed
+cycle constrains the declarations but introduces no operational recursion. Constructor order is given by
+\[
+ \operatorname{ord}(*)=0,\qquad
+ \operatorname{ord}(j\to k)=\max\{\operatorname{ord}(j)+1,\operatorname{ord}(k)\}.
+\]
+Any finite \(F_\omega\) solution has a finite maximum order over its
+declarations and derivations. All types may change on lowering.
+We use Peng's collapse and endomorphism separation for single
+judgments~\cite[Theorems~1.1 and~1.2]{peng} to analyze the whole graph.
 
-\heading{One unknown type per vertex}
+\begin{definition}
+For the spectrum we give every vertex a definition. Normality
+means \(\beta\)-normality of each body before connecting the terms.
+For a finite graph \(d\), let \(\mathsf{Realizes}(d,r)\) mean that some
+normal labelling is typable at precisely the finite orders at least \(r\).
+The analogous predicate for arbitrary labellings does not impose normality.
+\end{definition}
 
-Fix a finite directed graph. Vertex v has an ordered list of inputs u₁, …, uₖ. The edge
-u → v makes u available to v. Inputs may repeat or go unused. Give each vertex a pure
-λ-term Mᵥ with these local slots. A solution assigns one proper type A(v) per vertex,
-in one common kind context, so that simultaneously
+\section{The spectrum theorem}
 
-\formula{
-  x_1:A(u_1),\ldots,x_k:A(u_k)\;\vdash\;M_v : A(v).}
+\begin{theorem}[Normal spectrum]
+\label{thm:main}
+For every finite directed graph \(d\) and every finite \(r\),
+\[
+ \mathsf{Realizes}(d,r)\quad\Longleftrightarrow\quad
+ r=0\ \lor\bigl(r=1\land d\text{ has an edge}\bigr)\ \lor\ d\text{ has a directed cycle}.
+\]
+Equivalently, the possible least orders for normal networks are
+\[
+ \begin{array}{c|c}
+ \text{graph condition}&\text{least orders that occur}\\ \hline
+ \text{no vertices or no edges}&\{0\}\\
+ \text{an edge and no cycle}&\{0,1\}\\
+ \text{a directed cycle}&\{0,1,2,\ldots\}.
+ \end{array}
+\]
+\end{theorem}
 
-Every use starts from the shared declaration and may instantiate it independently. All
-types can change when the order changes. Every term, slot and connection stays fixed. A
-cycle constrains types. It gives no operational rule for recursion.
+\begin{theorem}[Unrestricted spectrum]\label{thm:all}
+For arbitrary bodies, the same classification holds with ``has an edge''
+replaced by ``has a vertex.'' Thus an isolated vertex can already realize
+least order one, while the empty graph remains vacuous.
+\end{theorem}
 
-\heading{Theorem 1. All possible least orders}
+Together with the compilation and cycle arguments below,
+\cref{thm:main,thm:all} give a universal criterion. For each fixed \(r\ge1\), every solvable labelling
+has an \(F_r\) solution if and only if the graph is acyclic.
+This criterion still holds if we allow external vertices. Each such
+vertex has a declaration but no defining term.
 
-Fix the graph and vary its terms. Among systems solvable in Fω, the following sets give
-exactly the least finite orders that occur. Normal means β-normal before connecting the
-terms. Every vertex in the table has a definition.
+\section{The upper bound on acyclic graphs}
 
-{\centering\sffamily\fontsize{10.5bp}{14bp}\selectfont
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll}
-\hline
-\textbf{Available edges} & \textbf{Normal bodies} & \textbf{Arbitrary bodies}\\
-\hline
-No vertices & \(\{0\}\) & \(\{0\}\)\\
-Vertices, no edges & \(\{0\}\) & \(\{0,1\}\)\\
-An edge, no cycle & \(\{0,1\}\) & \(\{0,1\}\)\\
-A directed cycle & \(0,1,2,\ldots\) & \(0,1,2,\ldots\)\\
-\hline
-\end{tabular*}\par}
+\begin{lemma}[Exact compilation]
+If a finite graph is acyclic, a labelling has a solution in \(F_i\) exactly
+when its compiled closed \(\lambda\)-term has an \(F_i\) type. The equivalence
+holds for every finite order and for \(F_\omega\).
+\end{lemma}
 
-Thus every solvable system descends to F₁ exactly when the graph is acyclic. The same
-criterion holds at each fixed order above one. It still holds if we allow vertices
-without definitions as extra choices for the labelling.
+\begin{proof}
+Take a topological order with suppliers before clients. Repeatedly
+remove a vertex without incoming edges. If none existed, following
+predecessors would repeat a vertex. Write
+\(\mathbf{let}\ x=N\ \mathbf{in}\ P\) for \((\lambda x.P)N\).
+Use one let per definition and a plain abstraction over the remaining
+term at each external vertex. For example, suppose \(u\) supplies
+both \(v,w\) and \(z\) uses \(v,w,v\) in this order. Compile to
+\[
+ \begin{aligned}
+ &\mathbf{let}\ u=U\ \mathbf{in}\
+  \mathbf{let}\ v=V[u]\ \mathbf{in}\
+  \mathbf{let}\ w=W[u]\ \mathbf{in}\\
+ &\mathbf{let}\ z=Z[v,w,v]\ \mathbf{in}\ \lambda x.x .
+ \end{aligned}
+\]
+The brackets rename slots to earlier binders without capture. Even
+unused definitions remain in the proof. From a solution, abstraction
+and application type each let from the inside out.
 
-\heading{Relation to the original problem}
+Conversely, invert any typing of \((\lambda x.P)N\) to obtain
+\(\lambda x.P:A\to B\) and \(N:A\) for some \(A,B\).
+The final result need not be \(B\). Generation at the arrow gives
+\(P:B\) under \(x:A\). Record \(A\) and continue inside \(P\).
+To remove a generalization over the application, substitute a closed
+constant of its kind ending in \(\forall X.X\). Open leading
+quantifiers of a bare abstraction the same way. Generation at a given
+arrow uses substitution and injectivity of arrows under conversion.
+Restrict each definition to its own slots, preserving the lookups even
+when two positions shared a binder.
+\end{proof}
 
-Xuyang Peng proved collapse for one unrestricted judgment and strictness for equal
-endpoints (Theorems 1.1 and 1.2). We use both results as inputs. The classification
-concerns a whole set of judgments sharing type unknowns.
+\begin{corollary}
+Every solvable acyclic network has an \(F_1\) solution. Apply Peng's collapse
+theorem once to the compiled term and decode the resulting binary typing.
+One available free ground type variable suffices.
+\end{corollary}
 
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkSpectrum.lean}{Normal and arbitrary spectra}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/Network.lean}{Universal criterion}\hspace{13bp}%
-  \href{https://hexagonmath.org/pdf/2612.01358v1\#page=1}{Peng, Theorems 1.1–1.2}}
-\pengref
-\finishpage
+\section{Why a single edge can matter}
 
-\paperpage{Upper bound}{One binding for every client}
+The constant identity body always has an order-zero solution. If there are no
+edges, every normal body can be typed independently in System F. Assign bound variables \(\forall X.X\). A variable
+at the head of an application can instantiate to accept all of its arguments
+and return any chosen type. An induction on normal forms gives the order-zero
+solution in the empty kind context.
 
-Suppose u supplies both v and w, and z uses v, w and v again. Place the definitions in
-dependency order. Write let x = N in P for (λx.P) N, keeping the application intact.
+An edge already permits a normal separation at order one. Let
+\[
+ D=\lambda f\,x.f(fx),\qquad K=\lambda a\,b.a,
+ \qquad u=D,\qquad v=x\ D\ K,
+\]
+where \(x\) reads \(u\). A System F solution would give \(D:T\) and
+\(x:T\vdash x\ D\ K:B\). Substitution would type \(D\ D\ K\), contradicting
+the first separation used in Peng's Example 2.1 and Proposition B.1.
 
-\highlight{
-  \textbf{let}\ u=U\ \textbf{in}\ \textbf{let}\ v=V[u]\ \textbf{in}\ \textbf{let}\ w=W[u]\ \textbf{in} \\
-  \textbf{let}\ z=Z[v,w,v]\ \textbf{in}\ \lambda x.\,x}
+For the positive direction invert Peng's binary typing of
+\(D\,D\,K\) to get \(D\,D:P\to Q\) and \(K:P\).
+At the inner application rule replace the first \(D\) by \(x\)
+at its type \(T\). Instantiations above the rule carry over.
+At a generalization over \(c\), generalize the closed producer
+to \(\forall c.T\), instantiate \(x\) at the fresh \(c\) in the
+client, then generalize the result. This induction gives a type \(U\)
+with \(D:U\) and \(x:U\vdash x\,D:P\to Q\). Apply to \(K\).
+Use \(D\) elsewhere and ignore extra slots. This works on any edge
+between distinct vertices. A loop follows from the cycle argument.
 
-Brackets name local slots, with capture avoided. Both copies of v refer to the same
-binder. No use of V is inlined. The final identity just finishes the term, so even a
-definition used by no client remains in the proof.
+For unrestricted bodies on any nonempty graph, put \(D\,D\,K\)
+at every vertex to force order one. This also handles a graph of
+isolated vertices.
 
-\heading{Lemma 2. Exact compilation at each order}
+\section{Cycles and feedback}
 
-In any acyclic graph, a labelling has a solution in Fᵢ exactly when its compiled closed
-term has some Fᵢ type. Here i is any finite constructor order. Replace a vertex with no
-definition by a plain abstraction over the remaining term.
+Suppose a vertex \(s\) reads \(u\), and a path leads back from \(s\) to \(u\).
+Put the body \(b\) of \(\lambda x.b\) at \(s\), and let every remaining
+vertex on a simple return path return its predecessor. The successive judgments
+have the shape
+\[
+ C\vdash b:A,
+ \qquad A\vdash x:B,
+ \qquad B\vdash x:C.
+\]
+The middle judgment may use an instance of \(A\) as \(B\). Equating the
+declarations would discard that freedom.
 
-Proof. A nonempty finite acyclic graph has a vertex with no incoming edge. Otherwise
-following predecessors eventually repeats a vertex. Remove such vertices in turn to
-obtain the order. From a solution, rename each local slot to the corresponding earlier
-binder. Abstraction and application type each let, from the inside out. The same
-construction also works in Fω.
+\begin{lemma}[Endomorphism reduction]
+With the routing fixed, the network has an \(F_i\) solution exactly when
+\(\lambda x.b\) has an \(F_i\) endomorphism type \(T\to T\). The reduction
+holds at every finite order and does not change the terms.
+\end{lemma}
 
-Conversely, invert a typing of (λx.P) N at any result. Application inversion gives λx.P
-: A → B and N : A in the current context for some A,B. The final result need not be B.
-Abstraction inversion gives P : B with x : A. Record A and continue inside P, keeping
-every earlier declaration.
+\begin{proof}
+One direction assigns \(T\) around the cycle and uses identities elsewhere.
+For the other, substitute each variable judgment into the next one. The body
+\(b\) remains unchanged and the process yields \(C\vdash b:C\). Abstraction
+then gives the endomorphism. Unreachable vertices use identities and do not
+affect the construction.
+\end{proof}
 
-These inversions allow quantifier rules and constructor β-conversion. To forget a
-generalization above the application, substitute a closed constructor of its kind,
-built from constant functions ending in ∀X.X. For a bare abstraction open its leading
-quantifiers the same way. For a specified arrow use generation at that arrow, by
-substitution and injectivity of arrows under conversion.
+Peng's Theorem 1.2 supplies, for every \(r\geq0\), a closed normal abstraction
+whose least endomorphism order is \(r+1\). At the first positive step one may
+use
+\[
+ \lambda z\,f\,k.\,k\,(z\ D)\,(z\,(\lambda x.f(fx)))\,(f\ K).
+\]
+Renaming variables places its body on the cycle and preserves normality. Thus
+every positive order occurs.
 
-Restrict each definition to its own slots. Each variable occurrence still has its
-original lookup, even if two positions shared a binder. This proves the lemma.
+\section{What the result says about higher order}
 
-\heading{Corollary}
+The theorem gives a precise answer for this network model. Acyclic sharing
+does not create a new least order beyond one, while a cycle can recover the
+whole positive hierarchy. The cycle does not make the \(\lambda\)-term recursive.
+It creates a type relationship that behaves like an endomorphism constraint.
 
-Apply Peng’s collapse once to the compiled term. Decode that derivation to obtain an F₁
-solution with a single available free ground type variable.
+The result concerns one declaration per vertex and the stated Curry rules. It
+does not settle fixed type annotations, several producers for one declaration,
+or the two-ended substitution problem. Those variants can preserve more
+structure than unrestricted typability.
 
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkGraph.lean}{Topological order}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkLet.lean}{Compilation and recovery}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/RankInversion.lean}{Inversion}}
-\pengref
-\finishpage
+\section{Formal verification and reproducibility}
 
-\paperpage{Lower bound}{A path back to the input}
+The proofs of the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkSpectrum.lean}{normal spectrum} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkSpectrum.lean}{unrestricted spectrum} give the least orders in
+\cref{thm:main,thm:all}. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/Network.lean}{universal criterion}
+also covers external vertices.
 
-Suppose a vertex s reads u and a path runs from s back to u. At s put the body b of
-λx.b, with x reading u. Each remaining vertex on a simple return path returns its
-predecessor. For example, use three vertices.
+The construction uses a \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkGraph.lean}{topological order},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkLet.lean}{compilation by nested lets} and \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/RankInversion.lean}{Peng's inversion lemmas}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkSpectrum.lean}{factorization argument} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkChecks.lean}{concrete checks} use
+\href{https://hexagonmath.org/pdf/2612.01358v1\#page=4}{Peng's Example~2.1}. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkCycle.lean}{cycle reduction}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/Network.lean}{network theorem} depend on \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Hierarchy.lean}{Peng's hierarchy}.
+See also \href{https://hexagonmath.org/pdf/2612.01358v1\#page=1}{his statement of the two main theorems}.
 
-\highlight{
-  C\vdash b:A\qquad\qquad A\vdash x:B\qquad\qquad B\vdash x:C}
+\verification{networks}
 
-Each left side declares the single free slot x at the displayed type. The middle
-judgment allows B to be an instance of A. Equating the three types would discard valid
-solutions.
-
-\heading{Lemma 3. An exact reduction for any abstraction}
-
-Take b with at most x free. With the routing fixed, the system has an Fᵢ solution
-exactly when λx.b has type T → T for some T in Fᵢ. This holds at all finite orders with
-the same terms.
-
-Proof. From an endomorphism typing, assign T around the cycle. Use the ordinary
-identity at type T → T elsewhere. Ignore unused inputs by weakening. In the
-implementation a tree of extra copies may branch off the cycle. Assign T to those
-copies too.
-
-Conversely, remove unused assumptions. If Γ ⊢ b : A and x : A ⊢ x : B, substitution
-gives Γ ⊢ b : B with exactly the same b. Apply this step along the path. The example
-gives C ⊢ b : C. A loop needs no step. In general abstraction closes the resulting
-judgment at the type of u. No order increases.
-
-To choose the copies, take the vertices reachable from s. Each other reachable vertex
-reads a predecessor one step closer to s. Following parents from u terminates at s. All
-unreachable vertices use the identity.
-
-\heading{Every positive order occurs}
-
-Peng’s Theorem 1.2 gives a closed normal λx.b for each r ≥ 0 whose least endomorphism
-order is r + 1. For r = 1, put D = λf x.f (f x) and K = λx y.x. His abstraction is
-
-\formula{
-  \lambda z\,f\,k.\,k\,(z\,D)\,(z\,(\lambda x.\,f\,(f\,x)))\,(f\,K).}
-
-Placing just its body at s gives a labelling of least order two. The same construction
-works at every positive order. All bodies stay normal because the transformation only
-renames variables. The graph may have chords or other cycles, since a slot only grants
-permission to use its input.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkCycle.lean}{Transport and reduction}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/Network.lean}{All orders}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Hierarchy.lean}{Peng’s witnesses}}
-\pengref
-\finishpage
-
-\paperpage{The bottom two orders}{Why one edge matters}
-
-\lead{A normal definition in isolation has a System F type. Two such definitions can
-already need F₁ if the result type of one must serve as the input declaration of the
-other.}
-
-\heading{Lemma 4. Split a known first jump}
-
-\highlight{
-  u=D\qquad\qquad v=x\,D\,K\quad (x\text{ reads }u)}
-
-Both terms are normal. A System F solution would give D : T and x : T ⊢ x D K : B.
-Substitution would type D D K, contrary to Urzyczyn’s first separation (see Peng,
-Example 2.1 and Proposition B.1).
-
-For the positive direction take Peng’s binary typing of D D K. Application inversion
-gives D D : P → Q and K : P. Factor the inner call while keeping its result. At its
-application rule replace the first D by x at the same type T. Instantiations above the
-rule carry over unchanged.
-
-At a generalization over c, generalize the closed producer to ∀c.T. In the client,
-instantiate x at the fresh c to recover T, then generalize the result. This induction
-gives D : U and x : U ⊢ x D : P → Q. Apply to K. Place D at all other vertices and
-ignore extra slots. This works on any edge between distinct vertices. Page 3 handles a
-loop.
-
-\heading{Completing the table}
-
-Constant identity bodies always give order zero. With no edges every solvable normal
-body is closed. Type its bound variables at ∀X.X. A variable at the head of an
-application can instantiate to accept all its arguments and return any chosen type.
-Induction on normal forms gives independent System F typings in the empty kind context.
-
-With arbitrary bodies and at least one vertex, D D K at every vertex forces order one.
-The empty graph is vacuous. Any finite Fω solution has a finite maximum order over all
-declarations and derivations. This proves Theorem 1.
-
-\heading{Scope}
-
-Order counts constructor kinds, with ord(*) = 0 and ord(j → k) = max(ord(j) + 1,
-ord(k)). The systems use Curry assignment and constructor β-conversion. The theorem
-leaves fixed annotations and several producers for one type open.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkSpectrum.lean}{Factorization and spectra}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/560c9f138e68dd90079830b69a12899e384b79db/bridge/TLCA12/NetworkChecks.lean}{Concrete checks}\hspace{13bp}%
-  \href{https://hexagonmath.org/pdf/2612.01358v1\#page=4}{Peng, Example 2.1}}
-\pengref
-\finishpage
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

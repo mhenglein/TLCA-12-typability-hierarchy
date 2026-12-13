@@ -1,264 +1,298 @@
-% Build from the repository root with python3 paper/build.py
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca12}
-\paperinfo{Which type names can stay fixed?}{RESEARCH NOTE}{5}%
-  {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
+
+\title{Which type names can stay fixed?}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
 \begin{document}
+\maketitle
 
-\paperpage{Literal assignments}{Which type names can stay fixed?}
+\begin{abstract}
+Peng's collapse theorem allows the assumptions and result type of an
+$F_\omega$ typing to change when it is lowered to $F_1$. This paper asks
+which parts of a typing can remain fixed. We prove a graph criterion for
+preserving marked ground type variables and then extend it to all simple
+types by a uniform selector construction. The criterion requires every
+directed cycle to meet a marked vertex. We also record atomic sequents,
+one-use projection calls, and a normal single-use endomorphism as cases
+where the original type can be retained. Repeated calls remain open.
+\end{abstract}
 
-\lead{If every declaration and the result of an Fω typing are free ground variables,
-the whole judgment holds in F₁ unchanged. Names can repeat or differ. The raw term may
-contain arbitrary redexes.}
+\section{Question and setting}
 
-\highlight{
-  \alpha_1,\ldots,\alpha_n\vdash M:\beta\quad\text{in }F_\omega\quad\text{iff}\quad\alpha_1,\ldots,\alpha_n\vdash M:\beta\quad\text{in }F_1.}
+We work with Curry-style typing and constructor $\beta$-conversion. Types
+are formed in a kind context $K$. The order of $*$ is zero and
+\[
+  \operatorname{ord}(i\mathbin\to j)
+  =\max(\operatorname{ord}(i)+1,\operatorname{ord}(j)).
+\]
+$F_0$ is System~F, $F_r$ bounds constructor order by $r$, and $F_\omega$
+has no finite bound. A ground variable is a constructor variable of kind
+$*$. We use the notation and intrinsic rules of \cite{peng,lean}.
 
-The list gives the types of the term variables in slot order. A ground variable is a
-constructor variable of kind *. Keep the same kind context K. The reverse implication
-is inclusion. For the forward implication we prove a stronger statement with shared
-intermediate types.
+Peng proved that every typable pure term remains typable in $F_1$, while
+allowing its context and result type to change \cite{peng}. The present
+question is finer. Given a fixed term and selected type names, when can a
+lower-order derivation preserve those names as well?
+The earlier shape criterion permits leaf names to merge. Here we retain each
+selected name, including equal names at distinct marked vertices.
 
-\heading{Theorem 1. Fixed names and unknowns together}
+\section{Marked ground variables}
 
-Fix finitely many vertices. Each v has a list of input vertices d(v), with repetitions
-allowed. Fix a free ground variable in K at each of any chosen vertices, called marks.
-Give each vertex at most one definition. A vertex without one is external. A solution
-assigns one type Aᵥ in K to each vertex, respecting the marks. At every defined vertex
-require
+Fix finitely many vertices. Each vertex $v$ has a list $d(v)$ of input
+vertices, with repetitions allowed, and at most one definition. Vertices
+without a definition are external. Mark any chosen vertices with free
+ground variables from $K$. A solution assigns one type $A_v$ in $K$ to
+each vertex, respecting every mark, and requires, at each defined vertex,
+\[
+  A_{u_1},\ldots,A_{u_n}\vdash M_v:A_v,
+  \qquad d(v)=[u_1,\ldots,u_n].
+\]
 
-\formula{
-  A_{u_1},\ldots,A_{u_n}\vdash M_v:A_v,\qquad\text{where }d(v)=[u_1,\ldots,u_n].}
+\begin{theorem}[Fixed names and unknowns together]\label{thm:fixed}
+Fix $r\geq 1$. The following property holds if and only if every
+directed cycle contains a mark. For every labelling solvable in
+$F_\omega$ there is an $F_r$ solution with the same kind context
+and prescribed ground names. Here $u\to v$ is an edge whenever $u$
+occurs in $d(v)$. External inputs and repetitions are allowed.
+If a cycle misses the marks, for each $j\ge0$ a labelling can force
+least order $j+1$ even after dropping all the marks in the target.
+\end{theorem}
 
-Fix r ≥ 1. Ask whether every labelling solvable in Fω has a solution in Fᵣ with the
-same prescribed names and K. This guarantee holds if and only if every directed cycle
-contains a mark. An edge goes from u to v when u occurs in d(v). The test includes
-labellings with external inputs. A missed cycle can force any positive least order,
-even when the target drops all prescriptions.
+We deduce \cref{thm:fixed} from a result for simple types. Unused
+higher kinds may remain in the ambient context $K$. The bound on
+order concerns the constructors and kinds actually used.
 
-\heading{Comparison}
+\section{Simple types and uniform padding}
 
-Xuyang Peng proves same-term collapse allowing the entire context and result to change.
-He can use one ground name. Our earlier shape criterion also permits all leaf names to
-merge. We use his semantics to retain each name, including at distinct marked vertices
-with the same type. System F has order zero. Order limits used constructors and kinds.
-The ambient context may contain unused higher kinds. The order of * is zero. That of i
-→ j is max(ord(i)+1, ord(j)). Use Curry assignment with constructor β-conversion
-throughout.
+A simple type is a finite arrow tree over free ground variables in $K$.
+For $k\ge0$ let $V_k(T)$ put $k$ fresh unused binary operator binders
+around $T$. Thus with $\kappa=*\to *\to *$,
+\[
+ V_k(T)=\forall c_1{:}\kappa\ldots\forall c_k{:}\kappa.\,T
+ \qquad(c_1,\ldots,c_k\text{ absent from }T).
+\]
+Set
+\[
+  P_k(\alpha)=\alpha,\qquad
+  P_k(A\to B)=V_k(P_k(A))\to V_k(P_k(B)).
+\]
 
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorSequent.lean}{One judgment}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorCriterion.lean}{Criterion}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/InterfaceCriterion.lean}{Earlier shapes}}
-\pengref
-\finishpage
+\begin{theorem}[Simple-type preservation]\label{thm:simple}
+Prescribe a simple type at each mark. For fixed $r\ge1$ the following
+conditions are equivalent.
+\begin{enumerate}
+\item Every cycle meets a mark.
+\item For every labelling solvable with the prescribed types in
+$F_\omega$, there exists $k_0$ such that for all $k\ge k_0$ the
+labelling is solvable in $F_r$ with each prescribed $S$ replaced
+by exactly $P_k(S)$ in the same context $K$.
+\end{enumerate}
+\end{theorem}
 
-\paperpage{Simple types}{Preserve the entire labelled tree}
+Taking only atoms gives \cref{thm:fixed}, since $P_k$ leaves atoms
+untouched. For a single judgment at simple assumptions and result,
+use an acyclic graph with an external vertex for each input slot.
+A finite set of implementations with a common interface can take
+the maximum threshold. Equal subtrees in corresponding positions
+receive equal translations even in unrelated judgments.
 
-\heading{Theorem 2. A uniform change at arrow children}
+\begin{proposition}\label{prop:rigid}
+For $r\ge1$ and fixed $k$, a variable declared at $P_k(S)$ can be
+used at $P_k(T)$ in $F_r$ if and only if $S=T$.
+\end{proposition}
+\begin{proof}
+These two constructor-normal types start without quantifiers.
+Peng's variable inversion lemma allows only a prefix of unused
+quantifiers up to conversion, which must therefore be empty.
+Arrows are injective. Each $V_k$ is injective as well. Instantiate
+its binders in turn at a closed binary constructor. Vacuity restores
+the body. Induction recovers the original trees including every name.
+The converse is the variable rule.
+\end{proof}
 
-A simple type here is a finite arrow tree over free ground variables in K. Let Vₖ(T)
-bind k fresh unused binary operator variables outside T. Put
+Thus for distinct $\alpha,\beta$ the shapes of $\alpha\to\beta$ and
+$\beta\to\alpha$ agree, but the corresponding types remain distinct
+under the variable test however large the common $k$.
 
-\highlight{
-  P_k(\alpha)=\alpha,\qquad P_k(A\to B)=V_k(P_k(A))\to V_k(P_k(B)).}
+\section{Proof of the preservation theorem}
 
-Prescribe an arbitrary simple type at each mark in Theorem 1. For every Fω-solvable
-labelling, ask for solutions in Fᵣ at all sufficiently large k with each prescribed S
-replaced by exactly Pₖ(S). The threshold may depend on the source solution. This
-guarantee holds if and only if every cycle meets a mark. Theorem 1 follows since Pₖ
-leaves atoms untouched.
+\subsection{Selectors for individual names}
 
-For one arbitrary judgment at simple types in its context and result, the same
-transformation suffices throughout. For any finite collection of implementations with
-this common interface, use one k by taking the largest threshold. The translations of
-equal subtrees in corresponding positions agree even when they occur in unrelated
-judgments.
+A value and a test at a type in Peng's interpretation determine
+a finite observation tree. Its constructors are one base $b$, arrows,
+binary selectors $c(L,R)$ and blocks binding private selectors.
+A judgment on trees requires a typing in the binary calculus for every
+sufficiently large uniform block length and every free selector
+assignment. A coordinate change $u$ renames free selectors or chooses
+projections. Shift old coordinates to even positions by $w$, leaving
+odd positions private, and let $B(t)$ be a block around $t\cdot w$.
+Its private slots are unused. Lifting $u$ through the block acts on
+even positions by $u$ and leaves the odd ones alone. Hence
+\begin{equation}\label{eq:shift}
+  B(t)\cdot u=B(t\cdot u).
+\end{equation}
 
-\heading{Why the names really are different}
+For every ground variable $\alpha$ choose its slot $c$ in $K$ and
+let $L(\alpha)=c(b,b)$. Use singleton value and test spaces with
+readout $L(\alpha)\cdot u$. Naturality follows by composition of
+coordinate changes. Peng's tree action gives a realizing code for
+this readout. Use his default interpretation for the other kinds.
+Put $L(A\to D)=B(L(A))\to B(L(D))$. For every value and test at
+a simple type $S$, the observation at $u$ is
+\[
+   B(L(S))\cdot u .
+\]
+At an atom the observation inserts the block over the shifted readout.
+At an arrow the induction hypotheses make both child observations
+independent of their values and tests. Combine them under a fresh
+block and use \cref{eq:shift}. Constructor conversion leaves this
+observation unchanged.
 
-For fixed k, a variable declared at Pₖ(S) can be used at Pₖ(T) in Fᵣ exactly when S =
-T. Neither translated type starts with a quantifier. Both are constructor normal.
-Peng’s variable inversion lemma says that a variable with such a declaration can
-acquire only a prefix of unused quantifiers, up to conversion. Here the prefix must be
-empty.
+\subsection{One tree at each vertex}
 
-Now arrows are injective. Each Vₖ is injective too. Open the added binders at any
-closed binary constructor, one by one. Vacuity gives back the body. Induction on the
-two trees recovers S = T, including each variable name. The converse is the variable
-rule.
+\begin{proof}[Proof of \cref{thm:simple}]
+Suppose every cycle meets a mark. Ignore edges leaving marks only
+for sorting. The remaining graph is acyclic. Visit suppliers first.
+By Peng's soundness theorem a defining derivation computes an output
+value from its input values before any output test is chosen. Use
+defaults for external inputs and temporarily unknown marked values.
+Changing the latter later cannot affect their observations.
 
-\heading{Example}
+In reverse order request one output test at each definition, using
+a default if necessary. Soundness supplies input tests and a tree
+judgment for the original term. At an unmarked supplier join requests
+at its fixed value. The joined tree specializes by projection to each
+requested tree, so a variable with that declaration serves all the
+earlier uses by context substitution. Marked trees already agree.
 
-If S = α → β and T = β → α with distinct α,β, the unlabelled shapes agree. A variable
-at the new S still cannot be used at the new T, even after choosing an arbitrarily
-large common k.
+At each mark remove only the outer block of $B(L(S))$. In an input
+slot generalization restores the block. At the output instantiate
+the unused binders. Take the maximum of the finitely many thresholds
+for the common block length $k$. All slots remain in place.
 
-\heading{The limit}
+Evaluate at such a $k$ with distinct free binary variables for the
+coordinates used. In one first-order substitution send the variable
+for $\alpha$ to the constant template returning $\alpha$.
+Let $b$ become $\forall a.a$ and let unused coordinates return the
+same type. Thus $c(b,b)$ becomes $\alpha$. Inside $B(t)$ the private
+binders only shift the old variables. Substitution commutes with the
+shift, so $B(t)$ gives exactly $V_k$ of the decoded tree.
+Induction shows that $L(S)$ gives $P_k(S)$. This last substitution
+uses full $F_1$, which suffices for each $r\ge1$.
 
-An internal unused quantifier is still syntax. These results give exact atomic
-assignments. For general simple types they leave open whether k can always be chosen
-zero.
+Conversely take a cycle avoiding the marks. At one cycle vertex put
+the body of Peng's $j$th separating abstraction. Relay the chosen
+variable at the other cycle vertices. Leave all other definitions
+absent. Its closed endomorphism typing at order $j+1$ works in $K$,
+with the prescribed types elsewhere. In any solution, cut along
+the relays to recover an endomorphism typing. Peng's separation
+excludes every order at most $j$, even when dropping the marks.
+Take $j=r$ to refute (2).
+\end{proof}
 
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorRead.lean}{Padding}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorTests.lean}{Equality and implementations}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/RankPrefix.lean}{Variable inversion}}
-\pengref
-\finishpage
+\section{Atomic consequences}
 
-\paperpage{Construction}{Give each name its own selector}
+\begin{corollary}[Exact atomic sequent]\label{cor:atomic}
+For declarations and result given by ground variables in $K$, possibly
+repeated, and arbitrary raw $M$,
+\[
+   \alpha_1,\ldots,\alpha_n\vdash_\omega M:\beta
+    \quad\Longleftrightarrow\quad
+   \alpha_1,\ldots,\alpha_n\vdash_1 M:\beta .
+\]
+The slot order and unused declarations are retained.
+\end{corollary}
+\begin{proof}
+Apply \cref{thm:fixed} to one judgment. Reading back each intrinsic
+variable restores its index. The reverse implication is inclusion.
+\end{proof}
 
-We recall the pieces of Peng’s interpretation used here. At each type a value and a
-test give a finite observation tree. A tree uses one base b, arrows, binary selectors
-c(L,R) and blocks binding private selectors. A tree judgment holds if every
-sufficiently large uniform block length gives a typing in the binary calculus for every
-free selector assignment.
+In particular, for distinct $A,B$,
+\[
+  y:B,\ x:A\vdash_\omega M:A
+  \quad\Longrightarrow\quad
+  y:B,\ x:A\vdash_1 M:A .
+\]
+The result may also be left free. For a nonempty atomic context,
+type $(\lambda u.x)t$ at the atom of a variable $x$ in the context.
+Lower this judgment exactly and invert the application to recover
+some result for $t$ with its original declarations. For an empty list
+close the free constructor name in Peng's target.
 
-A coordinate change u renames free selectors or chooses projections. It acts
-recursively on trees. Write w for shifting old coordinates to the even positions,
-leaving the odds private. Write B(t) for a block around the shifted tree t·w. Its
-private slots are unused. Lifting u through this block acts on even positions by u and
-leaves the odds alone. Thus
+\begin{corollary}[One saturated projection call]\label{cor:call}
+Let $W=\forall A\,B.\,A\to B\to A$. If
+\[
+  \lambda r\,x\,y.\,r\,s\,t\,v_1\cdots v_n
+\]
+has type $W\to W$ in $F_\omega$, it keeps that type in $F_1$ when the
+arguments have no free variables other than $x,y$. Allow $n=0$,
+redexes and unused binders.
+\end{corollary}
+\begin{proof}
+By the projection rule, $s\,v_1\cdots v_n$ has type $A$ under
+$y:B,x:A$ and $t$ has some type there. Apply \cref{cor:atomic} to
+the first and keep the context for $t$. Recover the type of $s$
+by application inversion along the spine. Instantiate $r$ at that
+type and the new type of $t$. Restore the applications and binders
+by the projection rule in the target.
+\end{proof}
 
-\formula{
-  B(t)\cdot u=B(t\cdot u).}
+\begin{corollary}[A single use]
+Let a closed $\beta$-normal $\lambda r.M$ have type $W\to W$ in
+$F_\omega$. If every binder is used and $r$ occurs exactly once,
+the same judgment holds in $F_1$.
+\end{corollary}
+\begin{proof}
+The single-use reduction puts $r$ at the head after at most two
+further lambdas. At arity at most two the short-call theorem applies.
+With more arguments, fewer than two further lambdas would force a
+non-erasing term to normalize with an unused binder, which is
+impossible. Apply \cref{cor:call} to the remaining case.
+\end{proof}
 
-\heading{A different interpretation of the free variables}
+\section{Formal verification and limits}
 
-For each ground variable α choose its slot number c in K. Let its tree be L(α) =
-c(b,b). Give it singleton value and test spaces and the readout L(α)·u at coordinate
-change u. This is a valid formula. Naturality is composition of coordinate changes.
-Peng’s tree action provides a realizing code for this readout. Use his default
-interpretation for all other kinds. The free selector stays a variable until page 4.
+The fixed-name criterion and selector interpretation are machine checked in
+the repository. The principal declarations are linked below. The checks
+use the pinned Peng development and report the standard kernel assumptions.
+The command \texttt{python3 bridge/check.py -{}-atomic} checks the atomic and projection
+roots used for the final corollaries.
 
-Extend the tree assignment by L(A → D) = B(L(A)) → B(L(D)). For any value and test at a
-simple S, the observation at u is
+The result preserves selected declarations and simple-type shapes, while
+Peng's unrestricted theorem preserves only the term and slot count. General
+simple types may still require positive padding, and repeated projection
+calls remain open.
 
-\highlight{
-  B(L(S))\cdot u.}
+\verification{colors}
 
-At an atom, Peng’s observation inserts the block and uses the shifted readout. At an
-arrow the two child observations are independent of their values and tests by
-induction. Combine them under a new block and use the displayed action law. This proves
-the formula. Constructor β-conversion does not change the observation.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Source}\\
+\midrule
+One judgment & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorSequent.lean}{ColorSequent.lean}\\
+Cycle criterion & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorCriterion.lean}{ColorCriterion.lean}\\
+Earlier shape criterion & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/InterfaceCriterion.lean}{InterfaceCriterion.lean}\\
+Padding & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorRead.lean}{ColorRead.lean}\\
+Equality tests & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorTests.lean}{ColorTests.lean}\\
+Variable inversion & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/RankPrefix.lean}{RankPrefix.lean}\\
+Interpretation & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/Color.lean}{Color.lean}\\
+Two passes & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/InterfaceFlow.lean}{InterfaceFlow.lean}\\
+Strip outside & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorFlow.lean}{ColorFlow.lean}\\
+Action & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Track.lean}{Track.lean}\\
+Observation & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Observe.lean}{Observe.lean}\\
+Soundness & \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse.lean}{FomegaCollapse.lean}\\
+Atomic judgments & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/bridge/TLCA12/Atomic.lean}{Atomic.lean}\\
+Projection results & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/bridge/TLCA12/Selected.lean}{Selected.lean}\\
+Single-use reduction & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/formal/FrontierResearch/Lowering/LiveOnce.lean}{LiveOnce.lean}\\
+Projection rule & \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/research/claims/C056.md}{C056.md}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-For a single judgment take any valid input values and any valid output test. Peng’s
-soundness theorem supplies a tree judgment. All simple types have the displayed
-observations at the identity.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/Color.lean}{Interpretation}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Track.lean}{Action}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/Observe.lean}{Observation}\hspace{13bp}%
-  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse.lean}{Soundness}}
-\pengref
-\finishpage
-
-\paperpage{Proof of Theorem 2}{Restore the names simultaneously}
-
-\heading{Get one tree per vertex}
-
-Ignore outgoing edges of marks only for sorting. If all cycles meet marks, the
-remaining graph is acyclic. In forward order choose a value at each vertex. A
-definition computes its value from the input values by Peng’s soundness theorem. Use a
-default for external or still unknown marked values. Changing the latter later cannot
-affect their observations.
-
-In reverse order request one output test at each definition, using a default if needed.
-Soundness gives input tests and the tree judgment. Where several requests reach one
-producer, combine them by Peng’s join at its fixed value. Its joined tree specializes
-to each requested tree by the two projections. A variable at that tree therefore serves
-all the earlier uses, by context substitution. Marked trees already agree.
-
-\heading{Remove only the outer block at marks}
-
-Change each B(L(S)) at a mark to L(S). At an input the variable can regain the vacuous
-outer block by generalization. At an output open it by instantiation. Apply these rules
-to each judgment and take the largest of the finitely many thresholds for k. All
-original slots are retained.
-
-Evaluate at any such k with a distinct free binary variable for each coordinate. In one
-first-order substitution send the variable c for α to the constant template returning
-α. Let b become ∀a.a. Unused coordinates can return that same type. Thus c(b,b) becomes
-α. Inside B(t) each private binder only shifts the old variables. Substitution commutes
-with this shift, so B(t) gives exactly Vₖ of the decoded t. By induction L(S) gives
-Pₖ(S). This last substitution uses full F₁.
-
-\heading{If a cycle misses the marks}
-
-For any j ≥ 0 put the body of Peng’s jth separating abstraction at one cycle vertex and
-variable relays at the others. Leave all other definitions absent. The closed
-order-(j+1) endotype works in K, with the prescribed types elsewhere. Conversely, cut
-along the relays in any solution to recover an endotype. Peng’s strict separation
-excludes every order ≤ j.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/InterfaceFlow.lean}{Two passes}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorFlow.lean}{Strip outside}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorRead.lean}{Restore}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorCriterion.lean}{Cycle}}
-\pengref
-\finishpage
-
-\paperpage{Exact judgments}{A projection used once}
-
-\lead{A bare name has no arrow children to pad. This settles two earlier
-questions in the original Curry rules. One of them fixes a polymorphic
-type at both ends.}
-
-\heading{Corollary 3. Preserve an atomic sequent exactly}
-
-Take a kind context and a list of term declarations whose types are
-variables of kind *. They may repeat. If Fω types a raw term M with
-another such variable as result, F₁ gives the same judgment. Indeed,
-apply the single-judgment construction on page 4 to just these atoms.
-Reading back the intrinsic syntax of each variable gives the original
-index. This keeps the order of the slots, even the unused ones.
-In particular, for distinct variables A,B and arbitrary M,
-\highlight{y:B,\ x:A\vdash_\omega M:A\quad\Longrightarrow\quad
-  y:B,\ x:A\vdash_1 M:A.}
-
-The result can also be left free. If t has any type in such a nonempty
-context, type \((\lambda u.x)\,t\) at x’s atom. Lower exactly and invert
-the application. This gives t some F₁ type with every declaration intact.
-For an empty list, close the free constructor name in Peng’s target.
-
-\heading{Corollary 4. One saturated projection call}
-
-Set \(W=\forall A\,B.\,A\to B\to A\). Every term of the form
-\formula{\lambda r\,x\,y.\ r\,s\,t\,v_1\cdots v_n}
-at \(W\to W\) in Fω keeps that type in F₁, assuming the arguments
-have no free variables except x,y. Allow n zero, redexes and unused
-binders. By the earlier projection rule, the selected computation
-\(s\,v_1\cdots v_n\) has type A in the displayed context and t has
-some type there. Lower the first exactly and keep the context for t.
-Instantiate r at the resulting type of s recovered by application
-inversion along the spine, and at the type of t. Restore the applications
-and binders. The formal proof uses the projection rule in both systems.
-
-\heading{Corollary 5. An arbitrary single use}
-
-Let a closed β-normal \(\lambda r.M\) have type \(W\to W\) in Fω.
-If every binder is used and r occurs exactly once, F₁ gives the same
-type. Indeed, the earlier single-use reduction shows that r heads the body
-after at most two more lambdas. At arity at most two the short-call
-theorem applies. With more arguments, fewer than two further lambdas
-would force the selected non-erasing term to normalize with an unused
-binder, which is impossible. Corollary 4 covers what remains.
-Repeated calls are a separate question.
-
-\startrefs
-\refrow{PROOFS}{%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/bridge/TLCA12/Atomic.lean}{Atomic judgments}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/bridge/TLCA12/Selected.lean}{Projection results}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/formal/FrontierResearch/Lowering/LiveOnce.lean}{Reduction}\hspace{13bp}%
-  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/research/claims/C056.md}{Projection rule}}
-\pengref
-\finishpage
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

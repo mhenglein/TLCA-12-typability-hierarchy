@@ -13,9 +13,11 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | Which substitution paths preserve typability? | [Source](substitution-paths.tex) | [PDF](../output/pdf/substitution-paths.pdf) | `--schemes` |
 | When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
 
-## Build all papers
+## Build from source
 
-Use Python 3.12, curl and [Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) on your PATH. From the repository root run
+[Download all eight sources as a ZIP](../output/latex/tlca12-sources.zip). Unpack the archive and run `tectonic why-higher-order-types-can-disappear.tex` to build the companion. Each article is self-contained with [the shared style](tlca12.sty) and [BibTeX entries](references.bib). [BUILD.txt](BUILD.txt) gives the command for all articles. No separate font archive, figures or repository checkout is needed for the TeX build.
+
+To rebuild the publication in this repository use Python 3.12 and [Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) on your PATH. From the repository root run
 
 ```sh
 python3 -m venv .venv
@@ -24,21 +26,21 @@ python3 -m venv .venv
 .venv/bin/python paper/build.py --check
 ```
 
-Edit the LaTeX directly. [The shared style](tlca12.sty) defines the page layout. Equations and the table are native LaTeX. References are inline. No bibliography database, external figures or generated manuscript files are needed.
+The [builder](build.py) packs the editable files into a deterministic ZIP, unpacks it into a new directory and compiles each article in turn. The first run needs access to Tectonic’s TeX resources. Once cached, add `--only-cached` for an offline build. The engine runs BibTeX automatically. The script sets `SOURCE_DATE_EPOCH=1797120000` and uses deterministic mode.
 
-The [builder](build.py) compiles one manuscript at a time in a temporary directory. It extracts the checked [DejaVu 2.37 font archive](https://github.com/dejavu-fonts/dejavu-fonts/releases/tag/version_2_37) there. Tectonic fetches its TeX resources on the first run. To repeat offline with the Tectonic cache, append `--only-cached --fonts /path/to/dejavu-fonts-ttf-2.37.zip` to either build command. For direct editing in an independent TeX workspace, put the DejaVu Serif and Sans TTF families under `fonts/` next to the selected source and style file, then run `tectonic manuscript.tex` with the actual file name.
+With `--check`, the ZIP and every PDF must match the committed bytes. The script checks compiler and bibliography diagnostics, page size, extracted text, external link annotations, project file targets and declaration line anchors. It does not contact every remote destination. The last column above is for separate [Lean and Nanoda verification](../bridge/README.md) using `python3 bridge/check.py` with the indicated flags, one at a time.
 
-`--check` requires the regenerated PDFs to match the committed bytes. The builder checks the layout log, page titles and numbers, extracted text, ordered PDF link annotations and local proof paths. It checks declaration anchors against the checkout. It does not request every external URL. Run `python3 bridge/check.py` with a flag above for the separate [Lean and Nanoda checks](../bridge/README.md).
+## Publication and scope
 
-## Keeping the papers current
+Follow the [permanent publication rules](../AGENTS.md#publication-standard). Preserve paths and authorship. Keep source, bibliography, PDF and archive together. Each verification section links the formal dependencies. The article on substitution networks proves the exact descent criterion for receiving substitutions. Producing words are covered under the separate commutation hypotheses. The article on type names preserves atoms literally. The simple-type result may introduce unused binders below arrows.
 
-For each publication or update, commit editable LaTeX and its matching PDF together. Update the [main index](../README.md), proof references and research status, then check the public files on the default branch. Credit prior authors. Label working claims and open problems explicitly. [Publication record](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/257)
+[Journal edition and review](../reviews/2026-12-13-journal.md) · [Publication record](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/264)
 
 ## Follow the companion argument
 
-| Page | Mathematical question | What to inspect |
+| Section | Mathematical question | What to inspect |
 | --- | --- | --- |
-| 1 | What stays fixed? | [Urzyczyn’s statement](https://tlca.di.unito.it/opltlca/opltlcasu19.html), [lower and typable_iff](../bridge/TLCA12.lean), [projections](../bridge/TLCA12/Paper.lean) and [toBinary](../bridge/TLCA12/Saturated.lean). The example uses two free type names. The theorem gives a different derivation with just one. |
-| 2 | Why can two uses share one type? | [whole_program and calls](../formal/FrontierResearch/Lowering/FiniteMixedClients.lean) check distinct source requests and the whole program. [client](../bridge/TLCA12/Paper.lean) gives the explicit choice of the one F₁ declaration. For the general proof see [Peng’s argument](../sources/peng26.md). |
-| 3 | Why choose the prefix again? | [finalIdentity and repaired](../bridge/TLCA12/Last.lean) check the example. [Test, witness, boundary, collapse_iff](../formal/FrontierResearch/Lowering/LiveLast.lean) distinguish the class from the example. [FixedOperator](../formal/FrontierResearch/Lowering/FixedOperator.lean) supplies the converse reduction. |
-| 4 | Can equal endpoints always survive? | [Boundary](../bridge/TLCA12/Boundary.lean) checks the local witness and judgments. [Peng’s Theorem 1.2](https://hexagonmath.org/pdf/2612.01358v1#page=2) proves the hierarchy. [C260](../research/claims/C260.md) records exactly which part we transport. |
+| The question and the answer | What stays fixed? | [Urzyczyn’s statement](https://tlca.di.unito.it/opltlca/opltlcasu19.html), [lower and typable_iff](../bridge/TLCA12.lean), [projections](../bridge/TLCA12/Paper.lean) and [toBinary](../bridge/TLCA12/Saturated.lean). The example uses two free type names. The theorem gives a different derivation with just one. |
+| A complete program with two uses | Why can two uses share one type? | [whole_program and calls](../formal/FrontierResearch/Lowering/FiniteMixedClients.lean) check distinct source requests and the whole program. [client](../bridge/TLCA12/Paper.lean) gives the explicit choice of the one F₁ declaration. For the general proof see [Peng’s argument](../sources/peng26.md). |
+| A final argument can expose the difference | Why choose the prefix again? | [finalIdentity and repaired](../bridge/TLCA12/Last.lean) check the example. [Test, witness, boundary, collapse_iff](../formal/FrontierResearch/Lowering/LiveLast.lean) distinguish the class from the example. [FixedOperator](../formal/FrontierResearch/Lowering/FixedOperator.lean) supplies the converse reduction. |
+| The boundary | Can equal endpoints always survive? | [Boundary](../bridge/TLCA12/Boundary.lean) checks the local witness and judgments. [Peng’s Theorem 1.2](https://hexagonmath.org/pdf/2612.01358v1#page=2) proves the hierarchy. [C260](../research/claims/C260.md) records exactly which part we transport. |
