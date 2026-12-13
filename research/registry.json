@@ -11272,6 +11272,42 @@
       "reviews": [
         "reviews/2026-12-13-adapter.md"
       ]
+    },
+    {
+      "id": "C289",
+      "title": "Unbounded feasible walks force every positive least order",
+      "status": "established",
+      "path": "research/claims/C289.md",
+      "owner": "",
+      "next_step": "Do bounded feasible lengths suffice for descent with variable tests retained? Can all repeatable circuits fail even with unbounded lengths?",
+      "depends_on": [
+        "C262",
+        "C264",
+        "C268",
+        "C282",
+        "C285",
+        "C286",
+        "C288"
+      ],
+      "evidence": [
+        "bridge/TLCA12/LongPathTerm.lean",
+        "bridge/TLCA12/LongPathPositive.lean",
+        "bridge/TLCA12/LongPathOpen.lean",
+        "bridge/TLCA12/LongPathWindow.lean",
+        "bridge/TLCA12/LongPathBudget.lean",
+        "bridge/TLCA12/LongPathRoute.lean",
+        "bridge/TLCA12/LongPathChain.lean",
+        "bridge/TLCA12/LongPathGrowth.lean",
+        "bridge/TLCA12/LongPathShort.lean",
+        "bridge/TLCA12/LongPathHierarchy.lean",
+        "bridge/TLCA12/LongPathSize.lean",
+        "bridge/TLCA12/LongPathPeriod.lean",
+        "paper/long-walks.tex",
+        "output/pdf/long-walks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-longpaths.md"
+      ]
     }
   ]
 }
