@@ -18,7 +18,8 @@ substitutions we recover a typing of the copies with the very same
 substitutions. As an application, a closed walk that can perform
 its prescribed prefix replacements twice forces every positive
 least order, even if it visits a vertex through different slots.
-Two loops at one vertex show why simple circuits alone do not suffice.
+The witnessing programs can be chosen in normal form. Two loops
+at one vertex show why simple circuits alone do not suffice.
 \end{abstract}
 
 \section{The difficulty with repeated visits}
@@ -53,7 +54,8 @@ Peng also proved a strict hierarchy for endomorphism types. We
 use his witnesses and our earlier result for a selected circuit.
 Our new question concerns many uses of a definition subject to
 different tests. The program stays fixed as the order varies.
-The programs constructed below contain redexes.
+The general translation uses redexes. For the hierarchy we give
+a second construction in \cref{thm:normal} that avoids them.
 
 \section{Programs and their typings}
 
@@ -429,27 +431,139 @@ By \cref{thm:threshold}, both the literal and the variable tests
 have least order \(j+1\) for this term.
 \end{example}
 
+\section{Normal programs for all successful walks}
+
+The two groups of bindings in \cref{thm:fold} ensure that arbitrary
+components use one common list of input declarations. They also
+introduce redexes. A circuit needs less. Each active component reads
+just one slot, possibly many times. We can therefore act on its
+whole typing at once. The following exact inversion recovers its
+output type without binding the components first.
+
+\begin{lemma}[Application and tuple inversion]\label{lem:tuple}
+At any fixed order and kind context, a typing of an application
+\(\Gamma\vdash_i s\,t:A\) gives types \(P,Q\) such that
+\[
+ \Gamma\vdash_i s:P,\qquad
+ \Gamma\vdash_i t:Q,\qquad
+ x:P,y:Q\vdash_i x\,y:A .
+\]
+For a tuple of arbitrary terms typed as
+\(\Gamma\vdash_i D(\vec t):A\) there are types \(\vec T\) such that
+\begin{equation}\label{eq:split}
+ \Gamma\vdash_i t_j:T_j\quad\text{for all }j,
+ \qquad (x_j:T_j)_j\vdash_i D(\vec x):A .
+\end{equation}
+In particular \(A\) need not be the intended tuple type.
+\end{lemma}
+
+\begin{proof}
+Induct on the application derivation. At the application rule
+use the two premise types and apply the first variable to the
+second. Instantiation and conversion act on the typing of \(x\,y\).
+At generalization quantify \emph{both} premise types and reopen
+the variables at the same fresh parameter as in \cref{lem:let}.
+The last judgement then generalizes at precisely the required type.
+
+For a pair \(\lambda f.f\,s\,t\), choose \(f\) fresh for both
+terms. Induct on the typing once more. The cases outside
+abstraction use exactly the same quantifier and conversion
+argument, now with the pair of variables as result term.
+At abstraction apply the application result first to \((f\,s)\,t\)
+and then to \(f\,s\). This extracts types for \(s,t\) in the
+context extended by \(f\). Remove \(f\) from their typings.
+The extracted typing of \(f\) may itself use polymorphism.
+Keep it, dropping the other assumptions, and substitute it
+into the variable application for \(f\,s\). Substitute this
+derivation into the variable application for \((f\,s)\,t\).
+Abstracting \(f\) gives the pair of variables at the exact result.
+
+At the outermost pair of a nonempty tuple, extract types for the
+head and the tail. Recurse on the tail and substitute its tuple
+of variables for the second variable in the pair.
+The empty tuple is closed, so one can drop all assumptions.
+\end{proof}
+
+\begin{theorem}\label{thm:normal}
+The witness \(t_j\) in \cref{thm:threshold} can always be chosen
+\(\beta\)-normal at every vertex, simultaneously for all the
+families in that theorem.
+\end{theorem}
+
+\begin{proof}
+Use the expansion constructed in the proof of \cref{thm:walk}
+and its selected circuit. Give each
+active copy \(c\) the body \(F_c(z)=N_j\) at the root and \(F_c(z)=z\)
+elsewhere. Its only possible free variable is \(z\).
+If the selected request uses old slot \(\ell\) and index \(h\),
+use the term
+\[
+                  t_c=F_c\bigl(\pi_h(z_\ell)\bigr),
+\]
+where \(F_c(u)\) denotes capture-avoiding substitution for \(z\).
+Inactive copies use \(I\). Each original vertex returns the
+tuple of its component terms directly. The projections of
+variables are neutral, meaning normal with a variable at the
+head. Substitution of a neutral term into a normal term preserves
+normality by structural induction. The pair constructor also
+preserves normality, since its fresh selector is a variable.
+
+If \(j<i\), use Peng's type \(P\) for all active copies and
+\(P\to P\) elsewhere as in \cref{lem:old}. Give every original
+vertex the corresponding tuple type. The projections supply
+the declared inputs, so substitution and pairing give ordinary
+sharing.
+
+Conversely take any variable-test typing on the original graph.
+Apply \cref{lem:tuple} at each vertex, writing \(T_c\) for the
+extracted type of copy \(c\). Consider an active copy, reading
+port \(e\) from vertex \(u\) and copy \(d=(u,h)\).
+Delete unused assumptions in the field typing. Act by \(b_e\)
+and use \cref{eq:edge}, obtaining
+\[
+ z:A_u\cdot a_e\vdash_i F_c\bigl(\pi_h(z)\bigr):T_c\cdot b_e .
+\]
+At \(u\), act by \(a_e\) on the variable tuple in \cref{eq:split}.
+Substitute this tuple for \(z\). Every occurrence of
+\(\pi_h(D(\vec x))\) reduces to \(x_h\), also under binders. Replacing
+\(z\) by itself in the original body leaves it unchanged, since the
+body has no other free variables. Subject reduction and removal of unused assumptions give
+\[
+                 x_h:T_d\cdot a_e\vdash_i F_c(x_h):T_c\cdot b_e .
+\]
+This argument never requires two uses of a projection to have
+the same intermediate type. Acting on these judgements by the
+remaining suffixes of a compatible traversal and composing them
+as in \cref{lem:old} recovers the compatible arrow for \(M_j\).
+Hence \(j<i\). The same two implications as before apply to
+every intermediate family.
+\end{proof}
+
+For \cref{ex:two} the normal definition is simply
+\[
+       \big\langle N_j[\pi_1(z_0)/z],
+                    \langle\pi_0(z_1),I\rangle\big\rangle .
+\]
+Thus even for normal programs a successful simple circuit is
+unnecessary. We proved the lower bound for the normal definition
+directly. Subject reduction alone would only have given the
+upper typing of the reduct.
+
 \section{Scope and open questions}
 
-Encoding constraints by pure terms has a long history. For example,
-Dudenhefner~\cite{dudenhefner} reduces two-inequality
-semi-unification to System F typability. Our use of bindings
-and Church pairs addresses the recovery of an entire family of
-declarations under a fixed substitution action. We make no
-priority claim for the encoding devices. The earlier selected
-circuit theorem already gives normal programs on its own class
-of diagrams.
+Dudenhefner~\cite{dudenhefner} encodes two-inequality semi-unification
+in System F typability. We use familiar bindings and Church pairs
+to recover a family of declarations at a fixed action. Our earlier
+selected circuit result already gave normal programs for simple
+circuits. \Cref{thm:normal} allows different slots on repeated visits.
 
-\Cref{thm:walk} characterizes exactly when finite copying supplies
-that certificate. It does not show that every failure of order
-descent admits a successful closed walk. We have no bound here on
-the length of a shortest successful walk in terms of the diagram.
-In particular the one-slot diagram \(x\mapsto y\) with distinct
-dependent letters has no successful closed walk, and the hierarchy
-question for its variable test remains open. Nor have we proved
-that a normal program suffices in \cref{ex:two}. Reducing away
-the bindings preserves an upper typing, but a new lower-order
-typing of the reduct need not give one of the original term.
+\Cref{thm:walk} characterizes the certificate. Whether every failure
+of order descent admits one is open. We give no search bound on
+walk length. With distinct dependent \(x,y\), the single slot
+\(x\mapsto y\) cannot run twice. Its variable-test hierarchy is
+unknown. A further question is whether both parts of
+\cref{thm:fold} can hold for a translation preserving normality
+on arbitrary normal components.
 
 \section{Formal verification}
 
@@ -477,9 +591,24 @@ directly. See the
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldHierarchy.lean\#L31}{walk theorem},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldHierarchy.lean\#L35}{failure of uniform descent}
 and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4e568e0633dff9e3def8190da07c1e4e3ce85bfb/bridge/TLCA12/FoldExample.lean\#L46}{two-port separation}.
-The existential constructions use classical choice. The formal
-separation uses the general construction. The displayed term in
-\cref{ex:two} spells out its bindings in named notation.
+The existential constructions use classical choice. The notation in \cref{ex:two} names the binders of the formal
+construction.
+
+For normal programs see
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalApply.lean\#L46}{application inversion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalPair.lean\#L31}{pair inversion} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalTuple.lean\#L13}{tuple inversion}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalProgram.lean\#L13}{direct program}
+is \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalProgram.lean\#L16}{normal} by
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalSyntax.lean\#L53}{neutral substitution}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalTuple.lean\#L68}{pairing}.
+Its \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalProgram.lean\#L22}{ordinary typing}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalProgram.lean\#L31}{converse}
+use \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalField.lean\#L32}{field substitution},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalRecover.lean\#L15}{recovery of each comparison}
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalRoute.lean\#L59}{arrow along a lap}.
+See the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalHierarchy.lean\#L34}{normal hierarchy}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/06b6378d35a0a9403fac1c8bdc67cf822f45850b/bridge/TLCA12/WalkNormalHierarchy.lean\#L44}{two-slot separation}.
 
 \verification{offsets}
 

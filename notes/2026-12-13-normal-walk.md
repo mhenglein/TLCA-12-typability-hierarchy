@@ -13,3 +13,18 @@ The two lists of bindings in #270 ensure shared declarations, but introduce rede
 3. Compose these comparisons directly around the selected lap. Recover the compatible arrow and use C268 and Peng's witnesses as before. Alternatively make a full expanded variable-test solution by weakening active and inactive fields with different inputs, only if unused requests can be given valid declarations. Do not assume the latter. Check the two opposite slots where no simple circuit can be repeated on the base. Verify empty lists, index shifts, type substitution and all bounds.
 
 This targets the hierarchy for normal witnesses. It would not show a normal compiler for arbitrary programs with many independent input words or necessity of a repeatable walk. Use strict checks, full replay, two independent readings and editable publication as in #270.
+
+## Outcome
+
+[The stronger theorem](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/06b6378d35a0a9403fac1c8bdc67cf822f45850b) holds for every walk in the question. The ordered slot list, term labelling and substitutions used for each lower-bound comparison are all accounted for. No dummy declaration is needed for unused requests in the recovered expansion. The proof extracts just the active comparisons. Only the original target typing must satisfy every one of its port tests.
+
+### Two failed shortcuts and their repairs
+
+1. Ordinary application inversion can lose the final result through implicit type rules. The [stronger lemma](../bridge/TLCA12/WalkNormalApply.lean) extracts two premise types and a typing of their variable application at precisely the original result. At a final generalization, generalize both intermediate types and reopen both variables at the same fresh parameter. Apply this twice to the selector in a pair. Keep the actual selector derivation. It need not use the variable rule alone.
+2. Typability is preserved by reduction, but this alone cannot transport the lower bound from a program with bindings to its normal form. Recover a type per output component directly. Substitute into each entire field at the selected port before reducing any projection. Repeated uses can have different intermediate types, since the supplier tuple is substituted into the full derivation at its one declared type.
+
+### Checks on the hypotheses
+
+A projection of a variable has a variable head. Replacing a variable by a term with a lambda head could create a redex. Projection of the supplier tuple is allowed to reduce in the proof. No such tuple is supplied at the head of a projection inside the original raw program. Empty tuples use the closed identity. Under the new head declaration the tail shifts by one slot. Generalized tuple typings are handled by exact application and pair inversion. See the [review](../reviews/2026-12-13-normal-walk.md).
+
+The resulting normal two-slot program disproves necessity of successful simple circuits even when all witnesses must be normal. It does not establish necessity of a repeatable closed walk. The use of a single selected port for each component also leaves the normal analogue of the full translation in [C284](../research/claims/C284.md) open. [C286](../research/claims/C286.md) records the exact scope. See [#260](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/260) for the unrestricted criterion.
