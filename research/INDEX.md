@@ -1170,7 +1170,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C287: Exact descent for the retained variable test on a one-slot loop](../research/claims/C287.md) (established)
   - Owner: unassigned
-  - Next: Can a program at the comparison edge encode a network with uniform giving and taking words?
+  - Next: C288 handles uniform networks. Can one retain literal equality instead of a variable judgement?
+
+- [C288: Uniform substitution networks and retained variable tests](../research/claims/C288.md) (established)
+  - Owner: unassigned
+  - Next: When different ports have different word pairs, is a closed walk passing twice necessary for failure of descent?
 
 ## Experiments
 

@@ -11211,7 +11211,7 @@
       "status": "established",
       "path": "research/claims/C287.md",
       "owner": "",
-      "next_step": "Can a program at the comparison edge encode a network with uniform giving and taking words?",
+      "next_step": "C288 handles uniform networks. Can one retain literal equality instead of a variable judgement?",
       "depends_on": [
         "C258",
         "C268",
@@ -11236,6 +11236,41 @@
       ],
       "reviews": [
         "reviews/2026-12-13-mismatch.md"
+      ]
+    },
+    {
+      "id": "C288",
+      "title": "Uniform substitution networks and retained variable tests",
+      "status": "established",
+      "path": "research/claims/C288.md",
+      "owner": "",
+      "next_step": "When different ports have different word pairs, is a closed walk passing twice necessary for failure of descent?",
+      "depends_on": [
+        "C262",
+        "C268",
+        "C280",
+        "C283",
+        "C284",
+        "C285",
+        "C286",
+        "C287"
+      ],
+      "evidence": [
+        "bridge/TLCA12/AdapterTerm.lean",
+        "bridge/TLCA12/AdapterTable.lean",
+        "bridge/TLCA12/AdapterPack.lean",
+        "bridge/TLCA12/AdapterNetwork.lean",
+        "bridge/TLCA12/AdapterIncompatible.lean",
+        "bridge/TLCA12/AdapterCopy.lean",
+        "bridge/TLCA12/AdapterSharing.lean",
+        "bridge/TLCA12/AdapterSchedule.lean",
+        "bridge/TLCA12/AdapterCompatible.lean",
+        "bridge/TLCA12/AdapterCriterion.lean",
+        "paper/one-slot.tex",
+        "output/pdf/one-slot.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-adapter.md"
       ]
     }
   ]

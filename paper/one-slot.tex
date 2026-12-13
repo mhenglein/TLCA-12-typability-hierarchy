@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca12}
 
-\title{When does a single type comparison\\ preserve the order hierarchy?}
+\title{When does a shared type comparison\\ preserve the order hierarchy?}
 \author{TLCA 12 typability hierarchy project}
 \date{13 December 2026}
 
@@ -9,17 +9,19 @@
 \maketitle
 
 \begin{abstract}
-Consider a program with one input. Apply one word of constructor
-substitutions to its output type and another to its input type.
-Require that a variable declared at the first type can be used
-at the second. We characterize when every solution can be replaced
-by one of constructor order one. The two words must have no common
-right extension, up to the prescribed commutations. In that case
-the programs admitted at any positive order are exactly those whose
-abstractions can be iterated twice by a shared function variable.
-When a common extension exists, earlier separation results give
-normal programs of every positive least order. The proof of descent
-must account for generalization between the two calls.
+In a finite network of Curry typings, compare each output type
+with the requested input type after applying two fixed words of
+constructor substitutions. A comparison allows the ordinary
+typing rules at a variable. We prove that all solutions descend
+to order one exactly when the graph is acyclic or the words
+have no common right extension up to prescribed commutations.
+Otherwise normal programs realize every positive least order.
+In the incompatible case one ordinary term tests solvability
+at every positive order. Its two calls to a shared function
+separate the specializations of the outputs and inputs.
+A second criterion identifies when ordinary sharing can replace
+the comparisons at the same order. Even an acyclic graph can
+distinguish the two questions.
 \end{abstract}
 
 \section{One input and one output}
@@ -77,6 +79,15 @@ one selector variable to encode two instances of a common typing.
 Their connection survives generalization at the first call. This
 last point is essential when the second call expects a polymorphic
 argument.
+
+The same dichotomy holds for an arbitrary finite network
+with the same two words at every port, provided the network has
+a cycle. Without cycles there is always descent. The precise
+statement is \cref{thm:network}. The key is to insert a program
+between the two calls in \cref{eq:double}. That program can
+distribute a tuple of outputs to the inputs of the next call.
+We first prove the single comparison result to isolate the only
+step that needs a higher-kind selector.
 
 \section{Conventions and the compatible case}\label{sec:setting}
 
@@ -361,11 +372,342 @@ For distinct dependent letters \(a,b\), each of the slots
 Together they force every positive least order by our
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/19bd9e011b504ea68d177d91886a52b8c74dc5b1/output/pdf/finite-copies.pdf}{closed-walk theorem}.
 Checking slots separately cannot classify larger diagrams.
-Whether a repeatable closed walk is necessary there remains open.
+For arbitrary nonuniform comparisons, necessity of such a walk
+remains open.
 The descent proof yields a variable judgement. Requiring literal
 equality or just conversion in its place is a separate problem.
 Ordinary typability of \(D_m\) is a mathematical criterion and
 gives no decision procedure.
+
+\section{A program between calls}\label{sec:adapter}
+
+A variable test passes one value on unchanged. What if a
+program can process it first? Such a program could duplicate
+the value, ignore it or distribute its components to different
+inputs. Let \(c\) be an arbitrary term with at most \(y\) free.
+We ask for a solution of
+\begin{equation}\label{eq:program}
+ x:B\vdash_i m:A,\qquad y:A\cdot u\vdash_i c:B\cdot v .
+\end{equation}
+Keep a single binding even if \(c\) uses its input many times.
+With fresh \(f,z\), define
+\begin{equation}\label{eq:compile}
+ T(m,c)=(\lambda f.\lambda z.f\,((\lambda y.c)\,(f\,z)))\,H_m .
+\end{equation}
+
+\begin{proposition}\label{prop:program}
+A solution of \cref{eq:program} gives a typing of \(T(m,c)\)
+in the same order with empty term context. If \(u,v\) are
+incompatible, typability of \(T(m,c)\) at any finite order
+gives a solution of \cref{eq:program} at every positive order.
+\end{proposition}
+
+\begin{proof}
+In the proof of \cref{lem:encode} apply \(\lambda y.c\)
+to the inner call. For the converse start, as before, with a
+typing at order one and an empty kind context. The outer call
+supplies a typing of \((\lambda y.c)\,(f\,z)\) at \(P[t]\).
+
+We use exact inversion of a binding. A typing of
+\((\lambda y.c)\,a\) at \(U\) splits into a typing of \(a\)
+at some \(T\) and a typing of \(c\) at \(U\) under \(y:T\)
+in the same ambient context. Indeed, the application rule
+gives the split by abstraction inversion. A final conversion
+or instantiation acts on the body. At generalization
+quantify \(T\) as well, reopen it at the fresh parameter
+inside the body and generalize the result.
+
+This gives \(f\,z:T\) and \(y:T\vdash_1 c:P[t]\), dropping
+the unused \(f,z\) from the second judgement. Use the invariant
+\cref{eq:link} at this \(T\). Cut its two variable judgements on
+opposite sides of the typing of \(c\), obtaining
+\[
+             x:B\vdash_1 m:A,\qquad y:A_L\vdash_1 c:B_R .
+\]
+The same selector as in \cref{lem:words} now suffices.
+\end{proof}
+
+The positive assertion is uniform in \(c\). If one asks for
+descent for \emph{all} \(m,c\), incompatibility is necessary
+by setting \(c=y\) in \cref{eq:program} and applying
+\cref{thm:main}. This argument gives no necessity for a
+particular fixed return program.
+
+\section{Uniform networks}\label{sec:net}
+
+Let \(G\) have finite sets of vertices and ports. Each vertex \(w\)
+has a finite list of slots, each occupied by a port. A port \(e\)
+has a supplier \(s(e)\), a vertex. Each occurrence of \(e\)
+at \(w\) gives a directed edge \(s(e)\to w\). A port may occur
+several times or nowhere. Its declaration is shared by
+all its occurrences, including those at different vertices. Allow loops, empty lists and empty sets.
+
+A labelling \(p\) gives a term \(p_w\) in the listed variables
+at each defined vertex. An undefined vertex is an external input.
+In a \emph{uniform} network every port uses the same ordered pair
+\(u,v\). Write \(V_i(G,p)\) if some common action and types
+\(A_w,B_e\) fitting \(i\) satisfy
+\begin{equation}\label{eq:net}
+\begin{aligned}
+  (x_k:B_{e_k})_{k=1}^d &\vdash_i p_w:A_w
+     &&\text{at each definition with slots }e_1,\ldots,e_d,\\
+  z:A_{s(e)}\cdot u &\vdash_i z:B_e\cdot v
+     &&\text{at every port }e .
+\end{aligned}
+\end{equation}
+In \emph{ordinary sharing}, written \(O_i(G,p)\), each slot
+uses \(A_{s(e)}\) directly, with no separate \(B_e\). A
+\emph{literal} comparison instead requires syntactic equality
+\(A_{s(e)}\cdot u=B_e\cdot v\) at every port. Ordinary sharing
+implies literal comparisons by the identity action, and literal
+comparisons imply \(V_i\) by the variable rule.
+
+\begin{theorem}\label{thm:network}
+Fix \(r\geq 1\) and a uniform network with finite vertex
+and port sets. The following are equivalent.
+\begin{enumerate}
+\item For every labelling \(p\), if \(V_i(G,p)\) holds at some
+\(i\geq 0\), then \(V_r(G,p)\) holds.
+\item The same holds for all total labellings by normal terms.
+\item The graph is acyclic or \(u,v\) are incompatible.
+\end{enumerate}
+Failure of descent to this \(r\) is equivalent to the existence
+of a nonempty closed walk that can be traversed twice in the
+sense of \cref{sec:walk}. In that case, for each \(j\geq 0\)
+there is one total normal labelling \(p\) such that
+\[
+ O_i(G,p)\ \Longleftrightarrow\ R_i(G,p)\
+ \Longleftrightarrow\ V_i(G,p)\ \Longleftrightarrow\ j<i
+\]
+for every \(i\) and every requirement \(R\) between \(O\)
+and \(V\). Here \(O\Rightarrow R\Rightarrow V\) must hold
+on all labellings at all orders. The displayed equivalence
+concerns the chosen \(p\) alone.
+\end{theorem}
+
+\subsection{An ordinary term for incompatible words}
+
+Choose enumerations of the vertices and ports. Add a spare
+position to each list, denoted by \(0\), and put \(s(0)=0\).
+These two positions belong only to the encoding.
+A tuple is a nested Church pair as in \cref{ex:bad}, ending
+with \(\lambda x.x\). Use \(\pi_j\) for its projections,
+formed by taking the right component repeatedly and then
+the left. Define
+\[
+\begin{aligned}
+ m(x)&=\mathbf{let}\ (b_e=\pi_e(x))_e\ \mathbf{in}\
+              \langle d_w\rangle_w,\\
+ c(y)&=\langle \pi_{s(e)}(y)\rangle_e .
+\end{aligned}
+\]
+Here a let means a lambda applied to its argument. Use one
+binding per input position, including the spare. At a definition
+\(d_w\) is \(p_w\) with the variable at slot \(k\) renamed
+to \(b_{e_k}\). At an external vertex and at position \(0\)
+put \(d_w=b_0\). Use capture-free renaming throughout. Write
+\(T_G(p)=T(m,c)\). This construction uses neither the two words
+nor a typing.
+
+\begin{proposition}\label{prop:pack}
+For every uniform pair and every order \(i\), \(V_i(G,p)\)
+implies that \(T_G(p)\) is typable in \(F_i\) with empty term
+context. For incompatible words and \(r\geq1\) we have
+\[
+ V_r(G,p)\quad\Longleftrightarrow\quad
+  T_G(p)\text{ is typable in }F_r\text{ with empty term context}.
+\]
+In particular, a solution at any finite order with any uniform
+pair transfers to every incompatible pair at every positive
+order, even over another alphabet.
+\end{proposition}
+
+\begin{proof}
+We prove that \cref{eq:net,eq:program} are equivalent for
+these \(m,c\) at the same order. Then apply \cref{prop:program}.
+
+Given a network solution, take \(B\) to be the tuple type
+of the inputs \(B_e\) and \(A\) that of the outputs \(A_w\).
+Use \(\forall X.(P\to Q\to X)\to X\) for a pair of types
+\(P,Q\), with fresh \(X\), and \(\forall X.X\to X\) for the
+terminator. Put \(\bot=\forall X.X\) at both spare positions
+and replace each external output by \(\bot\).
+The projections type the bindings and the definitions type the
+output fields. A variable declared at \(\bot\) supplies any
+required field by instantiation. These tuple types commute with
+substitution, so each projection in \(c\) has precisely the
+source type of its comparison, or \(\bot\). This proves the
+forward implication without requiring a closed inhabitant of
+\(\bot\).
+
+Conversely, the types \(A,B\) in \cref{eq:program} may be
+arbitrary. No field is assumed to have type \(\bot\).
+We use the application and tuple inversion lemma from our
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/10fffa26607386d04b312b7a4377c6069fad19a9/output/pdf/finite-copies.pdf}{paper on closed walks}.
+A typing of \(\langle t_j\rangle_j\) at \(P\) gives types \(T_j\)
+of the fields in the original context and a typing of
+\(\langle z_j\rangle_j\) at \(P\) under just \(z_j:T_j\).
+To see this, first split an application into two typed terms
+and a typing of the application of two variables at the original
+result. At generalization quantify both declarations and reopen
+them together. Apply this argument twice under the fresh binder
+in a pair, retaining the typing of the bound function. Abstract
+it again and proceed down the tuple.
+
+Invert the bindings of \(m\) exactly as in \cref{prop:program}.
+Apply tuple inversion to its result and to \(c\), respectively.
+Within the same order, suppressing the subscript, we have
+\[
+\begin{aligned}
+ x:B &\vdash \pi_e(x):U_e,
+ & (b_e:U_e)_e &\vdash d_w:T_w,\\
+ (z_w:T_w)_w &\vdash\langle z_w\rangle_w:A,
+ & y:A\cdot u &\vdash \pi_{s(e)}(y):C_e,\\
+ (a_e:C_e)_e &\vdash\langle a_e\rangle_e:B\cdot v .
+\end{aligned}
+\]
+Apply \(u\) to the tuple of \(z_w\)'s and substitute it for
+\(y\). Reduce the projection and drop unused variables.
+Next apply \(v\) to the typing of \(\pi_e(x)\), substitute
+the tuple of \(a_e\)'s for \(x\) and reduce again. Subject
+reduction gives
+\[
+  z:T_{s(e)}\cdot u\vdash z:C_e,\qquad
+  a:C_e\vdash a:U_e\cdot v .
+\]
+Compose these variable judgements. Restoring the slot names
+in the typing of each definition gives \cref{eq:net} with
+\(A_w=T_w,\ B_e=U_e\), discarding the two spare positions.
+Even when several slots became one variable, each restored
+occurrence has exactly the same declaration.
+\end{proof}
+
+\subsection{Cycles and the two traversals}\label{sec:walk}
+
+A traversal follows actual slot occurrences in the direction
+from supplier to consumer. At every edge, it replaces \(u a\)
+by \(v a\), modulo independent swaps, for some word \(a\).
+Two traversals of the same closed walk must meet at the same
+intermediate word up to swaps. The last word may differ from
+the initial one.
+
+\begin{proof}[Proof of \cref{thm:network}]
+Incompatible words give descent by \cref{prop:pack}.
+For compatible words, factor \(u\sim h x,\ v\sim h y\)
+with every letter of \(x\) independent of every letter of \(y\).
+This is the common prefix decomposition used in
+\cref{sec:setting}.
+
+Suppose the graph is acyclic. In a topological order give
+each vertex \(w\) a number \(d(w)\) strictly increasing on
+edges. Assign it the word \(\sigma_w=h y^{d(w)}\).
+Along an edge \(b\to w\) put \(n=d(w)-1\), so \(n\geq d(b)\).
+Then
+\[
+  \sigma_w\sim v y^n,\qquad
+  u y^n\sim h y^n x=\sigma_b\, y^{n-d(b)} x .
+\]
+These equations give a schedule for the same-order sharing
+theorem cited above. Thus \(V_i\) gives \(O_i\).
+By the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/10fffa26607386d04b312b7a4377c6069fad19a9/output/pdf/when-types-feed-back.pdf}{acyclic sharing theorem},
+\(O_i\) gives \(O_r\) for \(r\geq1\). That theorem binds
+definitions in topological order, applies Peng's collapse to
+the combined term and inverts the bindings. Finally \(O_r\)
+implies \(V_r\).
+
+Now suppose there is a cycle of length \(k>0\).
+Starting with \(h x^{2k}\), take steps
+\[
+          h x^a y^b\ \longmapsto\ h x^{a-1}y^{b+1}
+                  \qquad (a>0).
+\]
+Indeed the replacing suffix is \(x^{a-1}y^b\) and \(y\)
+commutes with \(x\). This works even if a remainder is empty.
+The two traversals meet at \(h x^k y^k\).
+The normal closed-walk theorem of the cited paper on closed
+walks now gives the asserted simultaneous threshold. It
+encodes the visits by tuple fields, places Peng's witness on
+one return and recovers an arrow for it by following the typed
+projections around the walk. Taking \(j=r\) refutes descent
+already for normal labellings. Conversely, any successful
+closed walk gives the same obstruction by that theorem.
+\end{proof}
+
+\section{Keeping and removing the comparisons}
+
+In the last theorem the comparison survives a change of order.
+We can also ask whether every solution permits ordinary sharing
+of the original labelling. For a fixed \(i\geq0\), call removal
+valid if
+\(V_i(G,p)\Leftrightarrow O_i(G,p)\) for all labellings \(p\).
+Write \(v\preceq u\) when \(u\sim v z\) for some \(z\).
+A walk of length two may repeat an edge.
+
+\begin{theorem}\label{thm:remove}
+For finite uniform networks the exact conditions are as follows.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}lll@{}}
+\toprule
+Words & Descent to positive order & Removal at fixed order\\
+\midrule
+Incompatible & Always & No walk of length two\\
+Compatible & Acyclic & Acyclic or \(v\preceq u\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Whenever removal fails, a single total normal labelling
+satisfies even the literal equations at every order and has
+no ordinary sharing solution in \(F_\omega\).
+\end{theorem}
+
+\begin{proof}
+Descent is \cref{thm:network}. By the same-order sharing
+theorem, removal is equivalent to the existence of a schedule.
+This means words \(\sigma_w\) such that for each edge \(b\to w\)
+some \(a,z\) satisfy
+\[
+            \sigma_w\sim v a,\qquad u a\sim\sigma_b z .
+\]
+The counterexample assertion is part of that theorem.
+
+For incompatible words, any edge entering \(b\) would make
+\(\sigma_b\) a right extension of \(v\) up to swaps. The
+second equation would give a common extension of \(u,v\).
+Conversely, if no two edges compose, take \(\sigma_w=v\)
+at vertices with incoming edges and the empty word elsewhere.
+
+For compatible words the acyclic case was proved above, and
+\(v\preceq u\) permits the constant schedule \(v\).
+On a cycle project the two equations onto a dependent pair
+and compare lengths there. At each edge the length of the
+schedule increases by at least the projected length of \(v\)
+minus that of \(u\). Thus \(v\) is no longer than \(u\)
+on any such projection. By compatibility its projection is
+always a prefix. The trace prefix criterion gives
+\(v\preceq u\).
+\end{proof}
+
+\begin{example}
+Take distinct dependent letters \(a,b\). On a single edge
+between distinct vertices with \(u=a,\ v=b\), both descent and
+removal hold. Extend this to a chain of two edges. Descent
+still holds but removal fails.
+On a loop with \(u=a,\ v=ab\), both fail. Two traversals
+take \(a\) to \(ab\) to \(abb\). For the reverse pair
+\(u=ab,\ v=a\), removal holds even on this loop, yet the
+hierarchy persists. Each question can therefore have either
+answer independently of the other.
+\end{example}
+
+The reduction to \(T_G(p)\) concerns the typability of a
+different term, which need not be normal. Even on a single
+loop the tuple construction differs syntactically from \(D_m\). It permits changing
+the action and every declaration. Its proof uses the same
+specialization of all output positions, then the same
+specialization of all input positions. Different pairs on
+different ports need not admit this step. The converse for
+closed walks in that generality remains open.
 
 \section{Formal verification}
 
@@ -389,6 +731,35 @@ bounded constructor kind. See the \href{https://github.com/mhenglein/TLCA-12-typ
 The compatible case uses the earlier
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/SchemeWords.lean\#L107}{arrow theorem} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/ReturnHierarchy.lean\#L16}{circuit construction}.
+
+For networks the formalization uses \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterTerm.lean\#L13}{two judgements}
+and an \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterTerm.lean\#L25}{explicit binding}. See the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterTerm.lean\#L59}{recovery lemma} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterTerm.lean\#L89}{return-program criterion}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterTable.lean\#L55}{slot renaming} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterPack.lean\#L73}{two projections} give
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterNetwork.lean\#L90}{packing in both directions}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterIncompatible.lean\#L11}{compiled term} has its own
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterIncompatible.lean\#L18}{typing criterion} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterIncompatible.lean\#L27}{transfer theorem}.
+The table may have duplicate entries, with a designated
+position for each item. Out-of-range indices stay out of scope.
+For one common action \(S\) the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/10fffa26607386d04b312b7a4377c6069fad19a9/bridge/TLCA12/DualRoute.lean\#L13}{literal predicate}
+requires \(\operatorname{run}_S(v,B_e)=
+\operatorname{run}_S(u,A_{s(e)})\) at every port.
+Here \(\operatorname{run}_S(w,T)\) is the action \(T\cdot w\).
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterSchedule.lean\#L11}{acyclic schedule} uses the common
+prefix and a general commuting-words construction. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterCompatible.lean\#L137}{two traversals},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterCopy.lean\#L37}{cycle lifting} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterCriterion.lean\#L22}{normal hierarchy} yield the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterCriterion.lean\#L44}{full} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterCriterion.lean\#L50}{normal} classifications and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterCriterion.lean\#L64}{equivalence with successful feedback}.
+The removal tests are proved separately for
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterSharing.lean\#L46}{incompatible} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/a22a57773f99986d2ec16f30655a91a760379fc7/bridge/TLCA12/AdapterCriterion.lean\#L86}{compatible} words.
 
 \verification{offsets}
 
