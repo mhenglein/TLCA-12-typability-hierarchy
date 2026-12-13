@@ -12,10 +12,11 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | How much can sharing save? | [Source](sharing-proofs.tex) | [PDF](../output/pdf/sharing-proofs.pdf) | `--shared` |
 | Which substitution paths preserve typability? | [Source](substitution-paths.tex) | [PDF](../output/pdf/substitution-paths.pdf) | `--schemes` |
 | When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
+| Short normal witnesses for the endomorphism hierarchy | [Source](small-endomorphisms.tex) | [PDF](../output/pdf/small-endomorphisms.pdf) | `--small` |
 
 ## Build from source
 
-[Download all eight sources as a ZIP](../output/latex/tlca12-sources.zip). Unpack the archive and run `tectonic why-higher-order-types-can-disappear.tex` to build the companion. Each article is self-contained with [the shared style](tlca12.sty) and [BibTeX entries](references.bib). [BUILD.txt](BUILD.txt) gives the command for all articles. No separate font archive, figures or repository checkout is needed for the TeX build.
+[Download all sources as a ZIP](../output/latex/tlca12-sources.zip). Unpack the archive and run `tectonic why-higher-order-types-can-disappear.tex` to build the companion. Each article is self-contained with [the shared style](tlca12.sty) and [BibTeX entries](references.bib). [BUILD.txt](BUILD.txt) gives the command for all articles. No separate font archive, figures or repository checkout is needed for the TeX build.
 
 To rebuild the publication in this repository use Python 3.12 and [Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) on your PATH. From the repository root run
 

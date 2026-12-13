@@ -10918,6 +10918,69 @@
       "reviews": [
         "reviews/2026-12-13-rejoining.md"
       ]
+    },
+    {
+      "id": "C276",
+      "title": "Shorter normal endomorphisms at every order",
+      "status": "established",
+      "path": "research/claims/C276.md",
+      "owner": "",
+      "next_step": "Test whether the tail or the square can be shorter at positive j.",
+      "depends_on": [
+        "C270"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Small.lean",
+        "notes/2026-12-13-small.md",
+        "paper/small-endomorphisms.tex",
+        "output/pdf/small-endomorphisms.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-short-witnesses.md"
+      ]
+    },
+    {
+      "id": "C277",
+      "title": "A thirteen-node endomorphism for the first jump",
+      "status": "established",
+      "path": "research/claims/C277.md",
+      "owner": "",
+      "next_step": "Test normal candidates with 8–12 nodes against both sides of the rigidity argument.",
+      "depends_on": [
+        "C270"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SmallIdentity.lean",
+        "bridge/TLCA12/SmallLeft.lean",
+        "bridge/TLCA12/SmallRigid.lean",
+        "notes/2026-12-13-minbound.md",
+        "paper/small-endomorphisms.tex",
+        "output/pdf/small-endomorphisms.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-short-witnesses.md"
+      ]
+    },
+    {
+      "id": "C278",
+      "title": "A path inequality and the lower bound of eight nodes",
+      "status": "established",
+      "path": "research/claims/C278.md",
+      "owner": "",
+      "next_step": "Classify the additional application and abstraction cases at eight nodes.",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/MinBound.lean",
+        "bridge/TLCA12/MinBoundCut.lean",
+        "bridge/TLCA12/MinBoundEight.lean",
+        "bridge/TLCA12/SmallCheck.lean",
+        "notes/2026-12-13-minbound.md",
+        "paper/small-endomorphisms.tex",
+        "output/pdf/small-endomorphisms.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-short-witnesses.md"
+      ]
     }
   ]
 }

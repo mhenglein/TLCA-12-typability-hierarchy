@@ -1,6 +1,6 @@
 # Current research state
 
-**TLCA #12 is settled.** Xuyang Peng proved collapse and separation. Start with the [four-page companion](output/pdf/why-higher-order-types-can-disappear.pdf), [original question](research/problem.md) and [local verification](bridge/README.md). The source rule definitions and the approved problem statement are unchanged.
+**TLCA #12 is settled.** Xuyang Peng proved collapse and separation. Start with the [companion paper](output/pdf/why-higher-order-types-can-disappear.pdf), [original question](research/problem.md) and [local verification](bridge/README.md). The source rule definitions and the approved problem statement are unchanged.
 
 ## Publication
 
@@ -19,6 +19,8 @@ Every current paper and subsequent update requires editable LaTeX, its matching 
 **[Substitution paths](output/pdf/substitution-paths.pdf).** [C268](research/claims/C268.md) classifies single judgments where an unknown type supplies all inputs and the output through words of shared substitutions. Incompatible paths allow ordinary typability at the same order. One compatible input can force any positive least order on normal terms. [C269](research/claims/C269.md) gives the simultaneous closed-type criterion. [C270](research/claims/C270.md) compiles independent instance demands to one endomorphism. [Review and limitations](reviews/2026-12-13-paths.md) · [#255](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/255)
 
 **[C271](research/claims/C271.md) is proved and reviewed.** Keep all atomic declarations literally. An atomic result can stay fixed too. In the original Curry rules this solves [#56](research/questions/Q056.md) and [#52](research/questions/Q052.md), including exact W → W for normal non-erasing operators using the argument once. [Paper, atomic consequences](output/pdf/keeping-type-names.pdf) · [Independent review](reviews/2026-12-13-atomic.md) · [Repeated uses remain open](research/questions/Q232.md)
+
+**[Small normal witnesses](output/pdf/small-endomorphisms.pdf).** [C276](research/claims/C276.md) shortens Peng’s family to 8j + 18 nodes for j ≥ 1. [C277](research/claims/C277.md) separates order zero and one with 13 nodes. [C278](research/claims/C278.md) rules out every closed normal term below eight nodes. Smaller candidates for the first jump can only have 8–12 nodes in this class. [Lean](bridge/TLCA12/SmallCheck.lean) · [Review](reviews/2026-12-13-short-witnesses.md) · [#250](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250)
 
 **Current investigations.** [#250](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/250) seeks minimal witnesses. [#249](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/249) includes exact unpadded arrows and multiple producers. [#251](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/251) retains open bounds for normalized judgment height. [#252](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/252) and [#253](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/253) track a shorter proof and comparisons with the other TLCA problems.
 

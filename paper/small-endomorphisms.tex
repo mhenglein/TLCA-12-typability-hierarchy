@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{Short normal witnesses for the endomorphism hierarchy}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A closed normal term of thirteen syntax nodes has a type \(A\to A\)
+at constructor order one and has no such type in System F. No closed
+normal term below eight nodes separates System F from any finite
+order in this way. For every \(j\ge 1\) we also give a normal term of
+\(8j+18\) nodes whose least endomorphism order is \(j+1\).
+The first example uses a rigidity property of the left branch of a
+System F type. The uniform construction shortens Peng's witnesses by
+making one call consume the result of another.
+\end{abstract}
+
+\section{How small can the constraint be?}
+
+Peng proved that every pure term typable in \(F_\omega\) has a
+typing at constructor order one, answering Urzyczyn's question
+\cite{tlca,peng}. He also showed that requiring the \emph{same}
+type on both sides of the outer arrow distinguishes every successive
+order. We ask how much term syntax this second observation requires.
+
+Use Curry typing with constructor \(\beta\)-conversion. Proper types
+have kind \(*\), of order zero. The order of \(i\to k\) is
+\(\max(1+\operatorname{ord}(i),\operatorname{ord}(k))\).
+In \(F_r\) the kinds used by the constructors, quantified variables
+and instantiations in a derivation have order at most \(r\).
+Thus \(F_0\) is System F. Write \(E_r(t)\) if
+\(\vdash_r t:A\to A\) for some proper type \(A\) in some finite
+kind context, with no free term variables. Count one node per
+variable occurrence, application and abstraction. Normality means
+absence of term \(\beta\)-redexes.
+
+\begin{theorem}\label{thm:bounds}
+Put \(I=\lambda x.x\) and
+\[
+  M=\lambda z\,f.\,z\, I\,\bigl(z\,(\lambda x.f\,f)\bigr).
+\]
+Then \(M\) is closed and normal, has thirteen nodes, and satisfies
+\(E_r(M)\) exactly for \(r>0\).
+For every closed normal \(t\) with fewer than eight nodes,
+\((\exists r\, E_r(t))\Rightarrow E_0(t)\).
+\end{theorem}
+
+Every closed normal term here already has an ordinary System F
+typing~\cite{lean}. Indeed, assign \(\bot=\forall X.X\) to each
+variable. By mutual induction every normal term has some type
+and every neutral normal term (a variable applied to zero or more
+normal arguments) can have any type. At each application, first
+type the argument and then request the appropriate arrow from
+the neutral operator.
+
+\section{Two instances of one type}
+
+The two occurrences of \(z\) in \(M\) test two instances of a single
+type. The following special case of the receiver equivalence in
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe73a1170088c4b8afd87e0d69e7eb3a0c2cccb1/output/pdf/substitution-paths.pdf}{\emph{Which substitution paths preserve typability?}}
+makes this precise. The extraction of calls follows Peng~\cite{peng,lean}.
+
+\begin{lemma}\label{lem:receiver}
+Let \(u,v\) and an optional \(w\) have no free term variable except
+possibly \(f\). Then \(E_r(\lambda z\,f.\,z\,u\,(z\,v)\,w)\),
+omitting the final application when \(w\) is absent, is equivalent to
+\begin{equation}\label{eq:calls}
+ f:P\vdash_r u:P[\rho],\qquad
+ f:P\vdash_r v:P[\sigma],\qquad
+ f:P\vdash_r w:C
+\end{equation}
+with the corresponding optional last judgment. The finite kind
+context, \(P,C\) and two simultaneous substitutions of that context
+into itself are existential and respect the order bound. Only the
+result types are substituted.
+\end{lemma}
+
+\begin{proof}
+Given the judgments, take \(z:R\), where \(R=\forall\bar h.(P\to\bot)\)
+binds all the parameters of the common context. To produce \(R\),
+open the parameters and take \(f:P\). Instantiate \(z\) separately
+at \(\rho\) and \(\sigma\). Both calls yield \(\bot\), so the first
+can take the second and the optional argument and still return
+\(\bot\). Abstract \(f\), generalize, and abstract \(z\).
+
+Conversely, eliminate the free type parameters by substituting a closed
+constructor at each kind (start with \(\bot\) and use constant
+functions). Invert the outer abstraction and open the result type
+of \(\lambda f.\,\cdots\) through its leading quantifiers to an arrow
+\(P\to B\). This also exposes the domain of the declaration of \(z\),
+since the outer type is an endomorphism. Inversion of applications
+recovers the arguments of its two calls. The variable inversion
+property used here says that each arrow obtained from this declaration
+has domain convertible to an instance of the opened \(P\).
+Indeed the opened variables are fresh, generalization weakens the
+instance, and elimination composes its substitution with the new
+instance. Constructor conversion respects the exposed arrow and
+quantifier heads by confluence. Both extractions therefore use
+the same \(P\) and the same opened context. Every new parameter and
+instantiating constructor fits \(r\), so both composite substitutions
+fit \(r\) as well. Strengthen away \(z\) from the arguments.
+This gives \cref{eq:calls}. If \(w\) occurs, its type \(C\) also fits
+\(r\), with no requirement that it be an instance of \(P\).
+\end{proof}
+
+For \(M\), choose \(h:*\to *\) and \(P=\forall X.X\to hX\).
+Taking \(\rho(h)=\lambda X.X\) gives the identity type.
+Since \(f\,f:hP\), taking \(\sigma(h)=\lambda X.hP\) gives
+\(\lambda x.f\,f:P[\sigma]\) up to conversion. This proves the
+positive direction at one, hence at every larger order.
+There are five variable occurrences, four abstractions and four
+applications.
+
+\section{Rigidity in System F}
+
+For a System F type \(T\) follow the \emph{domain} at every arrow,
+skipping quantifiers. This path always ends at a variable because
+constructor application and abstraction cannot occur at order zero.
+Let \(d(T)\) count the arrows passed, and
+let \(\ell(T)\) be the terminal variable if it is free in \(T\),
+or undefined if it is bound. A substitution adds \(d(\theta X)\)
+to \(d(T)\) when \(\ell(T)=X\), and adds zero otherwise. In the
+first case the new leaf is \(\ell(\theta X)\). These facts follow
+by induction, renaming bound variables to avoid capture.
+
+\begin{definition}\label{def:guard}
+A type satisfies \(G(n,q)\) if, after opening its leading quantifiers,
+it has form \(A\to B\) and for \emph{every} simultaneous substitution
+\(\theta\) on the enlarged context,
+\[
+ d(A[\theta])\ge n\quad\Longrightarrow\quad d(B[\theta])\ge q .
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:self}
+Suppose \(f:P\) in a System F context. If \(f\,f:T\) is derivable,
+then \(\ell(P)\) is undefined. Moreover, if \(P\) satisfies
+\(G(d(P),q)\), then \(d(T)\ge q\).
+\end{lemma}
+\begin{proof}
+Every use \(f:U\) has \(d(U)\ge d(P)\). If the leaf of \(P\) is free,
+the leaf and depth stay fixed. Also, every \(G(n,q)\) satisfied by
+\(P\) holds of \(U\). Induct on the variable derivation.
+Generalization binds a fresh variable absent from the declaration.
+Instantiation cannot decrease depth, cannot change an exposed
+declaration leaf, and preserves the condition by composition.
+Conversion between System F types is equality up to bound names.
+
+At the application rule write \(f:D\to B\) and \(f:D\).
+A free leaf would give \(d(D)+1=d(P)\le d(D)\).
+Otherwise apply the condition to the operator with
+\(d(D)\ge d(P)\), obtaining \(d(B)\ge q\).
+Subsequent type rules preserve this lower bound, including under
+weakening by fresh parameters.
+\end{proof}
+
+\begin{proof}[Exclusion of order zero in \cref{thm:bounds}]
+Suppose \cref{eq:calls} holds for \(I,\lambda x.f\,f\).
+Inverting the second abstraction after opening its result reveals
+a typing of \(f\,f\) with the declaration \(f:P\) weakened by fresh
+parameters. Thus \(\ell(P)\) is undefined by \cref{lem:self}.
+
+Open the leading quantifiers of \(P\) itself as fresh variables
+\(\bar X\). Its body cannot be a variable. Such a variable would
+belong to \(\bar X\), be fixed by \(\rho\), and give a variable
+type to the identity after opening. Hence write
+\(P=\forall\bar X.(A\to B)\). Put
+\(n=d(P)=1+d(A)\) and \(q=1+d(B[\sigma])\), extending both
+substitutions by the identity on \(\bar X\). Inverting the first
+abstraction gives \(x:A[\rho]\vdash x:B[\rho]\) in the ambient context.
+
+We claim that \(P\) satisfies \(G(n,q)\). If the leaf of \(A\)
+is bound in \(A\), no instance of \(A\) reaches depth \(n\).
+Otherwise \(\ell(A)=X\) for some \(X\in\bar X\).
+The variable judgment fixes both this leaf and its depth.
+Since no old variable can acquire the fresh leaf \(X\) through
+\(\rho\), we have \(\ell(B)=X\) and \(d(B)=d(A)\).
+Thus \(d(B[\sigma])=d(A)\), and every substitution for the opened
+parameters adds the same depth to both sides. This proves the claim.
+But the second abstraction requires \(f\,f:B[\sigma]\).
+By \cref{lem:self} its depth must be at least \(q\), a contradiction.
+\end{proof}
+
+\section{A size obstruction at all orders}
+
+Starting below the first binder in \(\lambda z.t\), follow bodies
+of abstractions and operators of applications down to a variable.
+Write \(m,k\) for the numbers of abstractions and applications
+traversed within \(t\).
+
+\begin{proposition}\label{prop:path}
+If the path ends at \(z\), then \(E_r(\lambda z.t)\) implies
+\(m\le k\), without a normality assumption.
+For \(t=\lambda x_1\cdots x_m.z\,u_1\cdots u_k\), if every \(u_i\)
+is neutral normal with free variables among the \(x_j\), this
+inequality suffices at every order.
+\end{proposition}
+\begin{proof}
+Use Peng's right spine value \(s\)~\cite{lean}. Interpret \(*\)
+by the natural numbers and function kinds by function spaces.
+An arrow has value one plus the value of its codomain.
+A universal quantifier evaluates its body at zero, the constant
+zero function at higher kinds. Evaluate free variables at zero too.
+Constructor abstraction and application have their usual meanings,
+so conversion preserves the value.
+
+Substitution cannot decrease \(s\). To see this at higher kinds,
+relate numbers by \(\le\) and functions by
+\(g\preceq h\) if \(g(a)\preceq h(b)\) whenever \(a\preceq b\).
+Zero relates to every value by induction on kinds. Evaluation
+preserves related assignments by induction on constructors.
+Compare the zero assignment with the values of the substituted terms.
+
+If \(z:A\) and \(t:T\), induction on typing gives
+\(s(A)+m\le s(T)+k\) along the indicated path. Abstraction adds
+one on each side. At application the operator loses one unit of
+value and \(k\) increases by one. Generalization leaves the value
+unchanged, and instantiation can only increase it. Inverting the
+outer arrow makes \(A=T\), proving necessity.
+For sufficiency give the \(x_j\) type \(\bot\) and take \(z\)
+at the type of an \(m\)-argument function from copies of \(\bot\)
+to \(\bot\). The arguments all admit \(\bot\), independently of
+\(z\). After \(m\) arguments the result is \(\bot\), which can
+consume any remaining arguments and return \(\bot\).
+\end{proof}
+
+\begin{proof}[Lower bound in \cref{thm:bounds}]
+A closed normal term has the form
+\(\lambda z\,x_1\cdots x_m.h\,u_1\cdots u_k\)
+with variable head \(h\). If \(m=0\), the neutral body can
+return \(\bot\) under \(z:\bot\).
+If \(m\ge2\), the body has at most four nodes, so \(k\le1\).
+By \cref{prop:path}, \(h\ne z\). Use the same declarations as in
+the sufficiency proof. The head has type \(\bot\), and the possible
+argument is a variable with at most one abstraction in front.
+Such a projection has some type under any declarations, even if
+it mentions \(z\). We can therefore return \(\bot\).
+
+It remains to handle \(\lambda z\,f.t\) with \(|t|\le5\).
+A variable body must be \(f\) by \cref{prop:path}. Take
+\(f:\bot\) and \(z:\bot\to\bot\). Otherwise, \(t\) is a variable
+applied to one or two projections, or \(i\,(j\,l)\) with
+\(i,j,l\in\{z,f\}\). Indeed, two applications already require three
+variable occurrences, leaving no room for a binder. For projections
+and for \(i=j\), give the active head
+\(H=\forall X.X\to\bot\). It accepts any typable argument
+and returns \(\bot\), which can accept a further argument.
+For head \(f\), take \(z:H\to\bot\). For head \(z\), take \(f:X\)
+for a fresh \(X\) and generalize after abstracting \(f\).
+
+For \(z\,(f\,l)\), use \(z:\bot\to\bot,\ f:\bot\).
+For \(f\,(z\,l)\), take
+\[
+ z:\forall X.(X\to\bot)\to\bot,\qquad f:X\to\bot
+\]
+with \(X\) fresh. If \(l=f\), specialize \(z\) at \(X\).
+If \(l=z\), specialize the operator at \(X\to\bot\) and the argument
+at \(X\). In either case instantiate the inner result at \(X\),
+apply \(f\), abstract \(f\) and generalize. The resulting type
+is exactly the declaration of \(z\).
+\end{proof}
+
+\section{Shorter witnesses at higher orders}
+
+Use Peng's terms~\cite{peng,lean}
+\[
+\begin{aligned}
+ a_0&=\lambda x\,y.x,&a_{j+1}&=\lambda g\,x.g(gx),&
+ S(f)&=\lambda x.f(fx),\\
+ b_0(f)&=f,&b_{j+1}(f)&=b_j(f\,a_j).
+\end{aligned}
+\]
+His witness is
+\(\lambda z\,f\,u.u\,(z\,a_j)\,(z\,S(f))\,(b_j(f))\).
+The continuation \(u\) connects the three tests. By
+\cref{lem:receiver} the first call can do this itself.
+
+\begin{theorem}\label{thm:higher}
+Define
+\[
+\begin{aligned}
+ N_0&=\lambda z\,f.z\,a_0\,(z\,S(f)),\\
+ N_j&=\lambda z\,f.z\,a_j\,(z\,S(f))\,(b_j(f)) &&(j\ge1).
+\end{aligned}
+\]
+These terms are closed and normal. For all \(i,j\ge0\),
+\(E_i(N_j)\) holds exactly when \(j<i\). The size of \(N_0\)
+is sixteen and that of \(N_j\) for \(j\ge1\) is \(8j+18\).
+\end{theorem}
+
+\begin{proof}
+Use Peng's kinds \(\kappa_0=*\),
+\(\kappa_{k+1}=\kappa_k\to\kappa_k\) and types
+\[
+ L_0(A)=A,\qquad
+ L_{k+1}(h)=\forall X:\kappa_k.L_k(X)\to L_k(hX).
+\]
+At order \(j+1\) take \(P=L_{j+1}(h)\) with \(h:\kappa_{j+1}\).
+In the first call substitute for \(h\) the constructor
+\(X\mapsto(\forall Y.Y\to Y)\to X\) if \(j=0\), and
+\(g\mapsto(x\mapsto g(gx))\) otherwise. These give the types
+of \(a_j\) by ignoring an argument or composing twice.
+In the second call substitute \(X\mapsto h(hX)\), since two
+instances of \(f\) compose at \(X\) and \(hX\).
+Successively applying \(f\) to \(a_{j-1},\ldots,a_0\) when
+\(j>0\) yields a type for \(b_j(f)\). Each argument realizes
+the initial constructor just described one level lower, so the
+next result is again of the form \(L_k\) at the lower level.
+Apply \cref{lem:receiver} and monotonicity.
+
+Conversely, at order \(j\) the same lemma would give a type \(P\)
+and substitutions with
+\[
+ \vdash_j a_j:P[\rho],\qquad
+ f:P\vdash_j S(f):P[\sigma],\qquad
+ f:P\vdash_j b_j(f):C .
+\]
+Here \(a_j\) is closed, and for \(j=0\) the missing last test
+is the variable judgment \(f:P\vdash_0 f:P\).
+All three judgments share one finite kind context, with both
+substitutions from that context to itself fitting \(j\).
+These are precisely the hypotheses excluded by Peng's
+\emph{Calls} theorem~\cite{lean}. To recall the contradiction,
+write \(T_0(n)=n\) and \(T_{k+1}(n)=2^{T_k(n)}\).
+Starting with \(a_j\), iterate the square \(n\) times and apply
+the tail test. Peng's reduction and spine estimates give fixed
+numbers \(c,d\) such that for all \(n\)
+\[
+ T_{j+1}(n)+1\ \le\ s(C[\sigma^n][\rho])\ \le\ T_j(c+dn).
+\]
+Cancelling \(j\) levels would bound \(2^n\) by a linear function.
+Monotonicity excludes every smaller order too.
+
+All applications have neutral operators. For \(j>0\) the tail
+has \(8j-3\) nodes, since the first \(j-1\) arguments cost eight
+each with their application and the last costs four.
+Peng's original term has \(8j+21\) nodes for all \(j\).
+We save one binder, one variable and one application, plus a
+variable and application when \(j=0\).
+\end{proof}
+
+\section{Scope and verification}
+
+The first minimum among closed normal terms lies in \([8,13]\).
+The exact value, the corresponding minima at higher orders and
+the effect of admitting redexes remain open. For a closed normal \(\lambda z.t\)
+whose body does not begin with an abstraction, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/MinBound.lean\#L209}{neutral body argument}
+gives \(E_0(\lambda z.t)\) at every size.
+
+The Lean proof uses
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/Scheme.lean\#L128}{receiver inversion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/SmallLeft.lean\#L144}{the self-application lemma}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/SmallRigid.lean\#L116}{the rigidity argument}
+for \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/SmallIdentity.lean\#L69}{the first witness}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/MinBound.lean\#L139}{path bound},
+its \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/MinBound.lean\#L291}{converse under the stated restrictions}
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/MinBoundEight.lean\#L201}{case analysis}
+give the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/SmallCheck.lean\#L23}{remaining interval}.
+For \cref{thm:higher} see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/Small.lean\#L88}{order equivalence}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fc83c2d4c59e339bafce04a3abde60bdceb71987/bridge/TLCA12/Small.lean\#L128}{node counts}.
+
+\verification{small}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
