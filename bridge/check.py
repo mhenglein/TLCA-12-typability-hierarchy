@@ -70,6 +70,32 @@ SHARED = ["TLCA12.Shared." + name for name in (
     "Table.ap", "Table.lam", "linear", "rawLower", "gap", "hierarchy",
 )]
 
+OFFSETS = ["TLCA12.Offset." + n for n in (
+    "free", "Product.swap", "bySteps", "possible", "restrict", "bindAll", "lower",
+    "iff_order", "acyclic_iff", "start", "relay", "runs", "backwards", "hierarchy",
+    "Between.iff_order", "Between.hierarchy", "Between.criterion", "Between.normal",
+    "classification", "Completes.test", "Separate.realize", "pathBounds", "pathCriterion",
+    "covers", "schedule_iff", "trailEquivalence", "commonList", "leastList",
+    "Fan.admit", "Fan.cut", "Fan.align", "Fan.noLoop", "Fan.duplicate", "Fan.clash",
+    "notLoop", "Fan.fan", "Fan.exact", "Composition.cut", "Composition.cancel",
+    "Composition.specialize", "Composition.loop", "Composition.sameOrder",
+    "Composition.failure", "Composition.safe_iff", "Composition.exact",
+    "Examples.shifted", "Examples.noJoint", "Examples.stillAligned", "Examples.cyclic",
+    "Examples.localTest", "Examples.deepFailure",
+)]
+OFFSETS += ["TLCA12.Offset.Rejoin." + n for n in (
+    "fork", "Fork.split", "Fork.unit", "Fork.tails", "Fork.next_eq", "Fork.force",
+    "Fork.peel", "typingIn", "normal", "forbidden", "Exact.test", "Exact.ordinary",
+    "Feeds.cut", "Routing.compile", "failure", "criterion", "same", "normalTest",
+    "necessary", "descent", "normalDescent",
+)]
+REJOIN_FILES = ("RejoinLoop", "RejoinAction", "Rejoin")
+
+ATOMIC = ["TLCA12.Atomic." + n for n in ("lower", "context", "two", "repeated")]
+ATOMIC += ["TLCA12.Selected." + n for n in (
+    "saturated", "projection", "splice", "one", "atThree", "atIdentity",
+)]
+
 SCHEMES = ["TLCA12.Scheme." + name for name in (
     "opening", "introduce", "eliminate", "pack", "unpack", "iff_solution", "compile",
     "commutingRuns", "outRuns", "inRuns", "noRuns", "hierarchy", "factor", "exchange",
@@ -79,6 +105,7 @@ SCHEMES = ["TLCA12.Scheme." + name for name in (
     "cuts", "labelMachine", "required", "interpolation", "Checks.apart", "Checks.related",
     "Checks.repeated", "Checks.empty", "Checks.exact", "Checks.nested", "Checks.conflict",
     "Checks.allAtZero", "Checks.noItems", "Checks.badIndex",
+    "common", "Checks.inhabited", "Checks.chooseBoth", "Checks.cannotChooseBoth",
 )]
 
 
@@ -160,6 +187,8 @@ def main():
     mode.add_argument("--colors", action="store_true", help="Replay literal atoms and labelled arrow trees")
     mode.add_argument("--shared", action="store_true", help="Replay proof size with shared entries")
     mode.add_argument("--schemes", action="store_true", help="Replay substitution paths and receiver constraints")
+    mode.add_argument("--offsets", action="store_true", help="Replay substitution networks and composition")
+    mode.add_argument("--atomic", action="store_true", help="Replay exact atomic and projection judgments")
     mode.add_argument("--consequences", action="store_true", help="Replay all results, examples and reductions")
     cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
@@ -184,8 +213,24 @@ def main():
     if args.shared:
         module, roots = "TLCA12.Shared", SHARED
     if args.schemes:
-        module, roots = "TLCA12.SchemeTests", SCHEMES
-    run("lake", "build", "--wfail", module)
+        module, roots = "TLCA12.SchemeExamples", SCHEMES
+    if args.offsets or args.consequences:
+        run("lake", "build", "--wfail", "TLCA12.OffsetChecks", "TLCA12.RejoinChoice",
+            "TLCA12.RejoinTable", "TLCA12.RejoinRoute")
+    if args.atomic or args.consequences:
+        run("lake", "build", "--wfail", "TLCA12.Atomic")
+    if args.offsets or args.atomic:
+        if args.offsets:
+            module, roots = "TLCA12.Offsets", OFFSETS
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, "Offsets")
+        else:
+            module, roots = "TLCA12.Selected", ATOMIC
+            files = ("Selected",)
+        run("lake", "build", module)
+        for name in files:
+            run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
+    else:
+        run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
         run("lake", "build", "--wfail", "TLCA12.NetworkChecks")
@@ -193,12 +238,13 @@ def main():
         run("lake", "build", "--wfail", "TLCA12.Tower")
         run("lake", "build", "--wfail", "TLCA12.ColorTests")
         run("lake", "build", "--wfail", "TLCA12.Shared")
-        run("lake", "build", "--wfail", "TLCA12.SchemeTests")
+        run("lake", "build", "--wfail", "TLCA12.SchemeExamples")
         module = "TLCA12.Replay"
-        roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED + SCHEMES
+        roots += EXTRA + NETWORKS + INTERFACES + COST + HEIGHT + COLORS + SHARED + SCHEMES + ATOMIC + OFFSETS
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
-        for name in ("Consequences", "Last", "Requests", "Replay"):
+        for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
+                     *REJOIN_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))

@@ -1,7 +1,7 @@
 % Build from the repository root with python3 paper/build.py
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca12}
-\paperinfo{Which type names can stay fixed?}{RESEARCH NOTE}{4}%
+\paperinfo{Which type names can stay fixed?}{RESEARCH NOTE}{5}%
   {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
 \begin{document}
 
@@ -202,6 +202,62 @@ excludes every order ≤ j.
   \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorFlow.lean}{Strip outside}\hspace{13bp}%
   \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorRead.lean}{Restore}\hspace{13bp}%
   \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0e6ddca969ad5a881d98dc2f587968666a865312/bridge/TLCA12/ColorCriterion.lean}{Cycle}}
+\pengref
+\finishpage
+
+\paperpage{Exact judgments}{A projection used once}
+
+\lead{A bare name has no arrow children to pad. This settles two earlier
+questions in the original Curry rules. One of them fixes a polymorphic
+type at both ends.}
+
+\heading{Corollary 3. Preserve an atomic sequent exactly}
+
+Take a kind context and a list of term declarations whose types are
+variables of kind *. They may repeat. If Fω types a raw term M with
+another such variable as result, F₁ gives the same judgment. Indeed,
+apply the single-judgment construction on page 4 to just these atoms.
+Reading back the intrinsic syntax of each variable gives the original
+index. This keeps the order of the slots, even the unused ones.
+In particular, for distinct variables A,B and arbitrary M,
+\highlight{y:B,\ x:A\vdash_\omega M:A\quad\Longrightarrow\quad
+  y:B,\ x:A\vdash_1 M:A.}
+
+The result can also be left free. If t has any type in such a nonempty
+context, type \((\lambda u.x)\,t\) at x’s atom. Lower exactly and invert
+the application. This gives t some F₁ type with every declaration intact.
+For an empty list, close the free constructor name in Peng’s target.
+
+\heading{Corollary 4. One saturated projection call}
+
+Set \(W=\forall A\,B.\,A\to B\to A\). Every term of the form
+\formula{\lambda r\,x\,y.\ r\,s\,t\,v_1\cdots v_n}
+at \(W\to W\) in Fω keeps that type in F₁, assuming the arguments
+have no free variables except x,y. Allow n zero, redexes and unused
+binders. By the earlier projection rule, the selected computation
+\(s\,v_1\cdots v_n\) has type A in the displayed context and t has
+some type there. Lower the first exactly and keep the context for t.
+Instantiate r at the resulting type of s recovered by application
+inversion along the spine, and at the type of t. Restore the applications
+and binders. The formal proof uses the projection rule in both systems.
+
+\heading{Corollary 5. An arbitrary single use}
+
+Let a closed β-normal \(\lambda r.M\) have type \(W\to W\) in Fω.
+If every binder is used and r occurs exactly once, F₁ gives the same
+type. Indeed, the earlier single-use reduction shows that r heads the body
+after at most two more lambdas. At arity at most two the short-call
+theorem applies. With more arguments, fewer than two further lambdas
+would force the selected non-erasing term to normalize with an unused
+binder, which is impossible. Corollary 4 covers what remains.
+Repeated calls are a separate question.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/bridge/TLCA12/Atomic.lean}{Atomic judgments}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/bridge/TLCA12/Selected.lean}{Projection results}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/formal/FrontierResearch/Lowering/LiveOnce.lean}{Reduction}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44623ab9f8e758f83d6ff8c081b1839e5f5c59b8/research/claims/C056.md}{Projection rule}}
 \pengref
 \finishpage
 

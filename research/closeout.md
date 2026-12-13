@@ -1,13 +1,15 @@
 # What remains after TLCA #12
 
-This is the disposition of the 30 issues open at [184d56d](https://github.com/mhenglein/TLCA-12-typability-hierarchy/tree/184d56d9d69ff3920489bf3194c8e80e34498543), before the two release tasks. There are three positive corollaries, one impossible premise and 26 questions with work left. None is an obstacle to the [main theorem](claims/C258.md).
+This is the disposition of the 30 issues open at [184d56d](https://github.com/mhenglein/TLCA-12-typability-hierarchy/tree/184d56d9d69ff3920489bf3194c8e80e34498543), before the two release tasks. There are five positive answers, one impossible premise and 24 questions with work left. None is an obstacle to the [main theorem](claims/C258.md).
 
-The distinction is the order of the choices. We may pick a new typing of the whole program, then extract compatible uses in that typing. We cannot first fix arbitrary types for the uses and insist they survive. [C261](claims/C261.md) proves the positive cases. [C260](claims/C260.md) shows why even equal endpoints can fail to survive.
+The distinction is the order of the choices. We may pick a new typing of the whole program, then extract compatible uses in that typing. We cannot first fix arbitrary types for the uses and insist they survive. [C261](claims/C261.md) covers shared requests. [C271](claims/C271.md) adds literal atomic sequents and one use of the projection. [C260](claims/C260.md) shows why even equal endpoints can fail to survive.
 
-## Settled in Lean (3)
+## Settled in Lean (5)
 
 | Issue | Record | Disposition |
 | --- | --- | --- |
+| [#52](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/52) | [Q052](questions/Q052.md) | [C271](claims/C271.md) preserves W → W for one use under the stated normality and non-erasure assumptions. |
+| [#56](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/56) | [Q056](questions/Q056.md) | [C271](claims/C271.md) keeps the atomic result and context even for arbitrary terms. |
 | [#121](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/121) | [Q121](questions/Q121.md) | The whole call yields marked requests that share a closed declaration of I or K. |
 | [#132](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/132) | [Q132](questions/Q132.md) | The same argument selects exactly two bare requests and certifies agreement. |
 | [#162](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/162) | [Q162](questions/Q162.md) | One inner prefix works for every request of the open probe N. |
@@ -31,12 +33,12 @@ The distinction is the order of the choices. We may pick a new typing of the who
 | --- | --- | --- |
 | [#4](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/4) | [Q004](questions/Q004.md) | The same term has an F₁ typing. A prescribed finite substitution table is a separate demand. |
 | [#48](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/48) | [Q048](questions/Q048.md) | An Fω premise suffices for typability. The requested non-erasing wrapper and its reverse implication need a construction. |
-| [#232](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/232) | [Q232](questions/Q232.md) | The application can be typed. Preserving the exact type W → W for every three-argument operator is stronger. |
+| [#232](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/232) | [Q232](questions/Q232.md) | The application can be typed. The single-use case is settled. Preserving W → W under repeated three-argument calls remains open. |
 | [#235](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/235) | [Q235](questions/Q235.md) | The application can be typed. The proposed canonical guard and exact operator equivalence still need proof. |
 
 For #235 use the notation of [Q235](questions/Q235.md). At r of type W, instantiate r at J → W and U to give r p I type J → W. Give r I type J by instantiating r at U and a fresh A, then generalizing A. Thus q has type W → W in Fω and q K has type W there. [C258](claims/C258.md) supplies some F₁ typing for q K. This observation about the whole application leaves the exact canonical question open.
 
-## Separate research questions (20)
+## Separate research questions (18)
 
 | Issue | Record | Disposition |
 | --- | --- | --- |
@@ -46,8 +48,6 @@ For #235 use the notation of [Q235](questions/Q235.md). At r of type W, instanti
 | [#26](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/26) | [Q026](questions/Q026.md) | Align several observations of one binder under application and introduction. |
 | [#30](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/30) | [Q030](questions/Q030.md) | Synthesize a producer when selecting an instance of a variable-headed operator. |
 | [#34](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/34) | [Q034](questions/Q034.md) | Find a declaration that serves both a function body and all specified callers. |
-| [#52](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/52) | [Q052](questions/Q052.md) | Keep the precise type W → W with one use of the argument. |
-| [#56](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/56) | [Q056](questions/Q056.md) | Keep the selected result type and its context. This is equivalent to #52. |
 | [#87](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/87) | [Q087](questions/Q087.md) | Use one declaration across all exact caller families, chosen before seeing the callers. |
 | [#89](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/89) | [Q089](questions/Q089.md) | Preserve dependencies among calls to f x. |
 | [#93](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/93) | [Q093](questions/Q093.md) | Match independently quantified templates. |

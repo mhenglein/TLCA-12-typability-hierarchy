@@ -7,9 +7,11 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | Why higher-order types can disappear | [Source](why-higher-order-types-can-disappear.tex) | [PDF](../output/pdf/why-higher-order-types-can-disappear.pdf) | `--consequences` |
 | When types feed back | [Source](when-types-feed-back.tex) | [PDF](../output/pdf/when-types-feed-back.pdf) | `--networks` |
 | Where an arrow shape breaks a cycle | [Source](arrow-shapes.tex) | [PDF](../output/pdf/arrow-shapes.pdf) | `--interfaces` |
-| Which type names can stay fixed? | [Source](keeping-type-names.tex) | [PDF](../output/pdf/keeping-type-names.pdf) | `--colors` |
+| Which type names can stay fixed? | [Source](keeping-type-names.tex) | [PDF](../output/pdf/keeping-type-names.pdf) | `--colors` and `--atomic` |
 | The cost of lowering constructor order | [Source](the-cost-of-lowering-order.tex) | [PDF](../output/pdf/the-cost-of-lowering-order.pdf) | `--cost` and `--height` |
 | How much can sharing save? | [Source](sharing-proofs.tex) | [PDF](../output/pdf/sharing-proofs.pdf) | `--shared` |
+| Which substitution paths preserve typability? | [Source](substitution-paths.tex) | [PDF](../output/pdf/substitution-paths.pdf) | `--schemes` |
+| When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
 
 ## Build all papers
 

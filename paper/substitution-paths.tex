@@ -1,0 +1,322 @@
+% Build from the repository root with python3 paper/build.py
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\paperinfo{Which substitution paths preserve typability?}{RESEARCH NOTE}{6}%
+  {13 December 2026\quad/\quad TLCA 12 typability hierarchy project}
+\begin{document}
+
+\paperpage{The classification}{Which substitution paths preserve typability?}
+
+\lead{Suppose a program’s inputs and output come from a single type by
+substitution. Which patterns of reuse allow us to lower the order of every
+typing? A test on pairs of letters gives a complete answer for this language
+of constraints. If the test fails, every positive order can be necessary.}
+
+\heading{One type, several uses}
+
+Use Curry assignment with constructor β-conversion. Write Fᵣ for order at
+most r. The order of * is 0 and that of \(i\to j\) is
+\(\max(\mathrm{ord}(i)+1,\mathrm{ord}(j))\). Thus F₀ is System F.
+Xuyang Peng proved that every Fω-typable term has an F₁ typing, and that
+requiring some type \(A\to A\) restores a strict hierarchy at all orders.
+
+Choose finitely many words \(u_1,\ldots,u_k,v\) and a symmetric reflexive dependence
+relation D on their alphabet with decidable equality. A typing chooses a finite kind context, a
+proper type P and one simultaneous substitution of that context into itself
+per letter. Independent letters must commute up to β-conversion on every
+proper type. Dependent letters have no such obligation. Read a word left
+to right, so \(P\cdot ab=(P\cdot a)\cdot b\). Require the judgment
+\formula{x_1:P\cdot u_1,\ \ldots,\ x_k:P\cdot u_k\ \vdash M:P\cdot v.}
+P, the derivation and substitution images of parameters of order at most r
+must respect r. Unused higher kinds in the ambient context do no work.
+
+\heading{Theorem 1. Two outcomes}
+
+Call two words compatible if projecting onto each dependent pair gives
+two strings with one a prefix of the other. The direction may vary by pair.
+Write \(T_i(M)\) for existence of
+the displayed pattern typing in Fᵢ, with all choices made anew.
+For every fixed \(r\ge1\),
+\highlight{\big[\forall M.\,(\exists i.\,T_i(M))\Rightarrow T_r(M)\big]
+  \quad\Longleftrightarrow\quad
+  \text{no input is compatible with }v.}
+
+In this case \(T_i\) equals ordinary typability with k slots for every i,
+including zero.
+Otherwise for each \(j\ge0\) some β-normal M has an ordinary F₀ typing
+but meets the pattern at order i exactly when \(i>j\). The same dichotomy
+holds for a closed term required to have type \((P\cdot u)\to(P\cdot v)\).
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeWords.lean}{Actions}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeJudgment.lean}{Judgments}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeCriterion.lean}{Classification}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeTests.lean}{Tests}}
+\pengref
+\finishpage
+
+\paperpage{Commuting letters}{When two words have a common future}
+
+\lead{Take the input word a and output word b, for distinct letters.
+Without a commutation requirement the two substitutions can send a fresh
+ground variable to any two closed types. Require them to commute and
+the very same pattern can force arbitrarily high order.}
+
+\heading{Lemma 2. The prefix test}
+
+We use the classical factorization of trace prefixes, in the form below.
+Regard words as equal when related by finitely many adjacent swaps of
+independent letters. This is equality of traces. A projection erases
+letters outside the chosen pair. The following conditions are equivalent.
+
+1.\quad The words u and v are compatible.
+
+2.\quad Up to swaps, \(u=px,\ v=py\), with each letter of x independent
+of each letter of y.
+
+3.\quad Some word has both u and v as prefixes up to swaps.
+
+For 2 to 3 use \(pxy=pyx\). For 3 to 1 note that a swap leaves every
+dependent projection unchanged. Two projected prefixes of the same
+string must be comparable.
+
+\heading{Proof from 1 to 2}
+
+Induct on the length of u. For empty u take p and x empty. Otherwise
+write \(u=au'\). If a occurs in v, each letter b before its first occurrence
+is independent of a. A dependence would make the two projections on
+a,b start with different letters. Move a to the front of v, cancel the
+two initial letters and apply induction. Put a back at the start of p.
+
+If a is absent from v, the same argument shows that a is independent of
+every letter of v. Deleting a from the start of u preserves compatibility.
+Indeed, any affected dependent projection is empty on the v side. Factor
+the shorter pair by induction. Move a right across the common prefix,
+whose letters occur in v, and put it at the start of x.
+
+\heading{Why this matters for types}
+
+A swap preserves the resulting type up to conversion since substitution
+preserves conversion. A closed type stays fixed under every subsequent
+letter. So compatible words can reach closed types only if those types
+are convertible. This remains true if the observations themselves hold
+only up to conversion. Substitute closed constants for the ambient
+parameters to read the equality back in the empty context.
+
+For an effective test it suffices to know dependence on the letters
+present. Other projections contain at most one distinct letter and
+are always comparable.
+
+\startrefs
+\refrow{SOURCE}{%
+  \href{https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui/Ulmer_Informatik_Berichte/1997/UIB_1997-01.pdf\#page=7}{Jochen Messner, Pattern Matching in Trace Monoids (1997), Lemma 3.1}}
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeTrace.lean}{Factorization}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeWords.lean}{Swaps}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeSplit.lean}{Closed outcomes}}
+\finishpage
+
+\paperpage{Closed targets}{Finite lists need only pairwise tests}
+
+\lead{Prescribe types at several words at once. Despite the shared root
+and the equations on the substitutions, every obstruction to these
+closed observations already appears on two words.}
+
+\heading{Theorem 3. Finite interpolation}
+
+Fix an order r, possibly zero. Take a finite list of requests \((w_i,A_i)\)
+where each \(A_i\) is closed, of kind * and fits r. There exist one P
+and one family of substitutions as on page 1 satisfying
+\(P\cdot w_i=_{\beta} A_i\) for all i if and only if
+\highlight{w_i,\ w_j\ \text{compatible}\quad\Longrightarrow\quad A_i=_{\beta} A_j.}
+Necessity follows from Lemma 2. Here is a construction for sufficiency.
+
+\heading{First separate one pair}
+
+For incompatible words choose a dependent projection on which they
+disagree before either string ends. In a finite machine, ignore letters
+outside the pair and read the common projected prefix. On the next
+projected letter accept one outcome and reject the other. An earlier
+mismatch can reject. Decisions persist. Two independent letters
+commute on every state because at least one is ignored.
+
+\heading{Then separate each class}
+
+Group the requests by conversion of their labels. For one word in a
+class run a test against every word outside the class, in parallel.
+Accept when all accept and reject when any rejects. For the whole class,
+accept when any member accepts and reject when all reject. Empty
+conjunctions accept. A product preserves commutation. Each classifier
+may stay undecided on other words.
+
+Order the classes. Output the first accepted class with all earlier
+classes rejected. Give it one fixed representative type. Leave other
+states unlabelled. The output, once defined, is stable. Each requested
+word decides every classifier and gets the right label up to conversion.
+Page 4 turns the machine into actual substitutions.
+
+For an inhabited example let \(I=\forall X.\,X\to X\) and \(J=I\to I\).
+Identity inhabits both at order zero. They have different outer heads.
+They can label a,b respectively when these letters are dependent.
+They cannot when the letters must commute.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeDetector.lean}{Pair tests}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeLabels.lean}{Interpolation}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/93c0b93f2b399c98a53232654c03c4b6687dd9e7/bridge/TLCA12/SchemeExamples.lean}{Examples}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeStates.lean}{Realization}}
+\pengref
+\finishpage
+
+\paperpage{Realization and lowering}{Ground variables can store finite states}
+
+\heading{The transition table is a substitution}
+
+Give each state q a fresh variable \(X_q\) of kind *. Write \(T_q\) for
+its closed label if defined and \(X_q\) otherwise. For letter a use the
+simultaneous substitution \(\sigma_a\) sending \(X_q\) to the type of
+the next state. Even at a labelled state,
+\highlight{T_q\sigma_a=T_{\delta(q,a)}.}
+This follows from stability of the label and closedness. Hence commuting
+transitions give equal composite substitutions on every variable and
+therefore on all types. Take the start state’s type as P. Induction on
+words proves Theorem 3 without any increase in constructor order.
+The Lean existence proof uses classical choice.
+
+\heading{The easy side of Theorem 1}
+
+Assume no input word is compatible with v. We can put any one closed
+A on all inputs and any closed B at the output, literally. Use the test
+for v against all inputs, labelling acceptance by B and rejection by A.
+This includes zero inputs. Conversely, the choice
+\(A=\bot\to\bot,\ B=\bot\), with \(\bot=\forall X{:}{*}.\,X\),
+rules out a compatible input by Lemma 2 and disjointness of arrow and
+universal heads under conversion.
+
+Start at a fixed order r with an ordinary typing using k slots. Close its free
+constructor variables by constants returning \(\bot\), respecting kinds.
+Change every declaration to \(\bot\). Its term variable instantiates
+to the old closed declaration wherever needed, by universal elimination. Substitute these
+variable derivations for the old lookups, leaving all raw indices intact. Choose these input and result types as A and B above.
+This proves equivalence at the same order. For descent first forget the
+pattern and apply Peng’s collapse, which preserves the number and order
+of the declaration slots. Use inclusion for any target order at least one.
+
+\heading{A closed function of arbitrary syntax}
+
+For an arrow, close the two ends of any ordinary arrow typing and use
+the same test. To lower an ordinary arrow typing, apply the function
+to a fresh variable. Collapse that application. Inversion gives some arrow
+for the function. The shifted function never uses the fresh
+slot. Undo that shift to get the identical raw function at an arrow.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeStates.lean}{State variables}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeJudgment.lean}{Retyping}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeSplit.lean}{Closed functions}}
+\pengref
+\finishpage
+
+\paperpage{The obstruction}{What a reusable typing implies}
+
+\heading{Lemma 4. A commuting square}
+
+For a compatible arrow, absorb p from Lemma 2 into the root R.
+The suffixes give substitutions s,t which commute up to conversion.
+Suppose \(F:Rs\to Rt\) at order i in the empty term context.
+For every n we can derive
+\highlight{z:Rs^n\ \vdash F^n z:Rt^n.}
+Start with the variable. Apply s to the n-step proof. Its result
+\(Rt^ns\) converts to \(Rst^n\). Apply the original function proof
+instantiated by \(t^n\). This proves the next case.
+
+Let q bound universal rules on each proof path. Let H bound raw depth
+of application domains and instantiating constructors, and one plus
+the right spine length in arrows of each generalized kind. Raw depth counts edges
+to a deepest variable before conversion, ignoring kind annotations.
+Conversion is free. Substitution adds at most the greatest image depth.
+The two proofs at each application are siblings. Thus q can stay fixed
+and \(H_n=a+bn\) suffices. Take b to bound both substitutions and a
+to bound the original charges and the depth of Rs. The new application
+domain \(Rst^n\) then also fits the bound.
+
+\heading{Peng’s normal witnesses violate this bound}
+
+Put \(a_0=\lambda x\,y.x\), \(a_{j+1}=\lambda f\,x.f(fx)\),
+\(S(f)=\lambda x.f(fx)\) with x fresh, \(b_0(f)=f\) and
+\(b_{j+1}(f)=b_j(f\,a_j)\). Peng’s witness is
+\formula{M_j=\lambda z\,f\,u.\ u\,(z\,a_j)\,(z\,S(f))\,(b_j(f)).}
+Write \(E_0(n)=n,\ E_{d+1}(n)=2^{E_d(n)}\). The iteration bound
+on pages 3–5 of our earlier cost paper applies to every derivation
+of \(M_j^{n+2}z\), even with varying arguments, contexts and results.
+For \(c=(1+q)^7,\ d=q+q(1+q)c\), it gives
+\formula{E_{j+1}(n)+1\le E_i\big((c+(n+1)d)H\big).}
+Indeed the extracted type for \(b_j(S^n(a_j))\) has depth at most the
+inner argument on the right. Its initial cost is cH and each substitution
+costs at most dH. Peng’s reduction exposes the left side in leading
+lambdas. Put \(H=a+b(n+2)\). For \(i\le j\), cancelling i levels forces
+a quadratic bound to exceed \(2^n\) for all n. Thus every compatible arrow for
+\(M_j\) needs \(i>j\). Conversely Peng’s order \(j+1\) endomorphism
+works with all substitutions identity.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeRun.lean}{Iteration}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/CostRepeat.lean}{Depth bound}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/output/pdf/the-cost-of-lowering-order.pdf}{Earlier cost paper}}
+\pengref
+\finishpage
+
+\paperpage{Consequences}{Compiling independent demands}
+
+\heading{Finish Theorem 1}
+
+If an input is compatible with v, remove the outer binder of \(M_j\)
+and use that input slot for z. The other slots are unused. Weakening,
+strengthening and arrow inversion give exactly the closed arrow problem
+on these two words. The body is normal and admits an ordinary order-zero
+typing by opening Peng’s ordinary typing of the witness. This proves
+the strict alternative, even if the input list contains duplicates.
+
+\heading{Theorem 5. An exact reduction in the other direction}
+
+Consider a separate language with one input x of unknown type P.
+Fix a finite list of steps N and tests T in any order. Only x may occur free. A step requires
+\(x:P\vdash N:P\sigma_N\), each with a separately chosen substitution.
+A test requires \(x:P\vdash T:B_T\) for some type. Use one finite list
+of constructor parameters, all of order at most r. All types, proofs and
+substitutions must fit r. For each item form an argument Y, using \(z\,N\)
+for a step and T for a test. Bind a fresh z without capturing any index.
+\highlight{\text{Solvable at }r
+  \quad\Longleftrightarrow\quad
+  \exists A.\ \vdash_r\lambda z\,x.\ z\,x\,Y_1\cdots Y_m : A\to A.}
+
+Forwards, give z the closed type \(A=\forall\Delta.(P\to\bot)\),
+quantifying all the parameters. Each call to z returns \(\bot\)
+by the appropriate instantiation. Instantiate the running result at
+the next argument type followed by \(\to\bot\). Abstract x, generalize
+the parameters against closed z, then abstract z.
+
+Backwards, close ambient variables and invert the two abstractions.
+By Peng’s prefix inversion, opening A gives fresh parameters and an
+arrow with domain P. Every call to z must take an instance of this same
+P. Indeed conversion preserves the prefix and arrow decomposition,
+generalization adds a binder and elimination substitutes through it.
+All opened kinds fit r. Recover each argument by application inversion
+and drop z from its subprogram. This yields all the demands. The leading
+\(z\,x\) handles even the empty list. A first step may replace it.
+This reduction imposes no equations between different step substitutions.
+
+\startrefs
+\refrow{PROOFS}{%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemeJudgment.lean}{Used slot}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/SchemePrefix.lean}{Prefix}\hspace{13bp}%
+  \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/96cc3da33d1921e9c3c8dfa33483f4a079a8ca08/bridge/TLCA12/Scheme.lean}{Reduction}\hspace{13bp}%
+  \href{https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/FomegaCollapse/RankInversion.lean}{Peng’s inversion}}
+\pengref
+\finishpage
+
+\end{document}

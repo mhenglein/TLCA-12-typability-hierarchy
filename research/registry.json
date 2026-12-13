@@ -1990,7 +1990,7 @@
       "status": "resolved",
       "path": "research/questions/Q050.md",
       "owner": "",
-      "next_step": "Use C052 for normal programs at ordinary prenex results. Test one polymorphic input at W→W in Q052.",
+      "next_step": "C052 treats ordinary prenex results. C271 also covers one projection input. Compare Q232 for repeated uses.",
       "depends_on": [
         "C050",
         "C048"
@@ -2094,7 +2094,7 @@
       "status": "established",
       "path": "research/claims/C053.md",
       "owner": "",
-      "next_step": "Determine whether one use of the polymorphic input suffices in Q052, or whether shared uses matter.",
+      "next_step": "C271 resolves the single-use case. Test repeated uses in Q232.",
       "depends_on": [
         "Q051",
         "C051"
@@ -2112,10 +2112,10 @@
     {
       "id": "Q052",
       "title": "Does a single use of W suffice for exact F₁ retyping at W→W?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q052.md",
       "owner": "",
-      "next_step": "In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.",
+      "next_step": "Determine whether several uses of W at arity three still preserve W → W in Q232.",
       "depends_on": [
         "C052",
         "C053"
@@ -2124,12 +2124,15 @@
         "formal/FrontierResearch/Lowering/FixedOperator.lean",
         "formal/FrontierResearch/Lowering/NormalProducer.lean",
         "formal/FrontierResearch/Lowering/OneUseSpine.lean",
-        "research/claims/C251.md"
+        "research/claims/C251.md",
+        "research/claims/C271.md",
+        "bridge/TLCA12/Selected.lean"
       ],
       "reviews": [
         "reviews/2026-12-09-one-use-spine.md",
         "reviews/2026-12-12-threeuses.md",
-        "reviews/2026-12-12-threeuses.lean"
+        "reviews/2026-12-12-threeuses.lean",
+        "reviews/2026-12-13-atomic.md"
       ]
     },
     {
@@ -2160,7 +2163,7 @@
       "status": "resolved",
       "path": "research/questions/Q053.md",
       "owner": "",
-      "next_step": "For normal operators C055 handles the discarded term; Q056 is the exact selected-argument obligation.",
+      "next_step": "C271 settles the selected computation and preserves the discarded argument context. Study repeated calls in Q232.",
       "depends_on": [
         "C054",
         "Q052"
@@ -2218,7 +2221,7 @@
       "status": "established",
       "path": "research/claims/C056.md",
       "owner": "",
-      "next_step": "Q056 asks for exact retyping of the non-erasing selected application.",
+      "next_step": "C271 handles arbitrary scoped arguments without a free projection. Study the dependence on r in Q232.",
       "depends_on": [
         "Q053",
         "C055"
@@ -2257,7 +2260,7 @@
       "status": "established",
       "path": "research/claims/C057.md",
       "owner": "",
-      "next_step": "Keep every binder used in the contrasting test Q056.",
+      "next_step": "C271 covers the erasing and non-erasing atomic cases. Study repeated uses of r in Q232.",
       "depends_on": [
         "Q055",
         "C053",
@@ -2275,10 +2278,10 @@
     {
       "id": "Q056",
       "title": "Does a non-erasing selected redex keep its exact atomic result?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q056.md",
       "owner": "",
-      "next_step": "In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.",
+      "next_step": "Determine whether several uses of W at arity three still preserve W → W in Q232.",
       "depends_on": [
         "Q052",
         "C056",
@@ -2287,11 +2290,14 @@
       "evidence": [
         "formal/FrontierResearch/Lowering/SelectedBranch.lean",
         "formal/FrontierResearch/Lowering/RelevantSupport.lean",
-        "research/claims/C251.md"
+        "research/claims/C251.md",
+        "research/claims/C271.md",
+        "bridge/TLCA12/Selected.lean"
       ],
       "reviews": [
         "reviews/2026-12-12-threeuses.md",
-        "reviews/2026-12-12-threeuses.lean"
+        "reviews/2026-12-12-threeuses.lean",
+        "reviews/2026-12-13-atomic.md"
       ]
     },
     {
@@ -2300,7 +2306,7 @@
       "status": "established",
       "path": "research/claims/C058.md",
       "owner": "",
-      "next_step": "Use the unique original occurrence of x in Q056; the Lean normalization consequence takes an explicit reduction.",
+      "next_step": "Compare the support proof in C251 with the direct two-atom lowering in C271.",
       "depends_on": [
         "Q056"
       ],
@@ -2336,7 +2342,7 @@
       "status": "established",
       "path": "research/claims/C059.md",
       "owner": "",
-      "next_step": "At least one compound trailing operand is needed in a remaining Q056 counterexample.",
+      "next_step": "C271 covers all compound operands at this atomic boundary. Study repeated calls in Q232.",
       "depends_on": [
         "Q057",
         "C056"
@@ -2412,7 +2418,7 @@
       "status": "established",
       "path": "research/claims/C061.md",
       "owner": "",
-      "next_step": "Q056 still allows the same bound term variable to occur several times.",
+      "next_step": "C271 allows repeated uses of internal variables. Study repeated projection calls in Q232.",
       "depends_on": [
         "Q059",
         "C060",
@@ -2433,7 +2439,7 @@
       "status": "resolved",
       "path": "research/questions/Q060.md",
       "owner": "",
-      "next_step": "C062 reduces the universal question in Q056 to a single fixed identity operand.",
+      "next_step": "C271 answers both the identity test and its generalization. Compare Q232.",
       "depends_on": [
         "Q056",
         "C048"
@@ -10012,7 +10018,7 @@
       "status": "established",
       "path": "research/claims/C251.md",
       "owner": "",
-      "next_step": "In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.",
+      "next_step": "Determine whether several uses of W at arity three still preserve W → W in Q232.",
       "depends_on": [
         "C249",
         "C054",
@@ -10059,7 +10065,7 @@
       "status": "open",
       "path": "research/questions/Q232.md",
       "owner": "",
-      "next_step": "In Q232 test whether existential collapse suffices for the exact operator type outside the canonical family.",
+      "next_step": "Settle exact W → W for repeated calls at maximum arity three beyond C271.",
       "depends_on": [
         "C249",
         "C250",
@@ -10101,7 +10107,7 @@
       "status": "resolved",
       "path": "research/questions/Q234.md",
       "owner": "",
-      "next_step": "In Q056 test s I when the reduct needs polymorphism and one declaration must cover repeated uses in s.",
+      "next_step": "Determine whether several uses of W at arity three still preserve W → W in Q232.",
       "depends_on": [
         "C251"
       ],
@@ -10727,6 +10733,190 @@
       ],
       "reviews": [
         "reviews/2026-12-13-names-and-sharing.md"
+      ]
+    },
+    {
+      "id": "C268",
+      "title": "A prefix test for lowering shared substitution paths",
+      "status": "established",
+      "path": "research/claims/C268.md",
+      "owner": "",
+      "next_step": "Classify several simultaneous judgments sharing the same actions.",
+      "depends_on": [
+        "C264"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SchemeCriterion.lean",
+        "bridge/TLCA12/SchemeWords.lean",
+        "bridge/TLCA12/SchemeRun.lean",
+        "bridge/TLCA12/SchemeTests.lean",
+        "paper/substitution-paths.tex",
+        "output/pdf/substitution-paths.pdf",
+        "bridge/TLCA12/SchemeExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-paths.md"
+      ]
+    },
+    {
+      "id": "C269",
+      "title": "Finite interpolation of closed types at prescribed words",
+      "status": "established",
+      "path": "research/claims/C269.md",
+      "owner": "",
+      "next_step": "Allow open targets with a distinguished set of rigid constructor variables.",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/SchemeLabels.lean",
+        "bridge/TLCA12/SchemeDetector.lean",
+        "bridge/TLCA12/SchemeStates.lean",
+        "bridge/TLCA12/SchemeTrace.lean",
+        "bridge/TLCA12/SchemeTests.lean",
+        "paper/substitution-paths.tex",
+        "output/pdf/substitution-paths.pdf",
+        "bridge/TLCA12/SchemeExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-paths.md"
+      ]
+    },
+    {
+      "id": "C270",
+      "title": "Compiling instance demands to one endomorphism",
+      "status": "established",
+      "path": "research/claims/C270.md",
+      "owner": "",
+      "next_step": "Exploit the compiler to shorten witnesses and prove lower bounds.",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/Scheme.lean",
+        "bridge/TLCA12/SchemePrefix.lean",
+        "bridge/TLCA12/SchemeTests.lean",
+        "paper/substitution-paths.tex",
+        "output/pdf/substitution-paths.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-paths.md"
+      ]
+    },
+    {
+      "id": "C271",
+      "title": "Atomic judgments and the single-use polymorphic projection descend exactly",
+      "status": "established",
+      "path": "research/claims/C271.md",
+      "owner": "",
+      "next_step": "Determine whether several uses of W at arity three still preserve W → W in Q232.",
+      "depends_on": [
+        "C266",
+        "C056",
+        "C251",
+        "C258"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Atomic.lean",
+        "bridge/TLCA12/Selected.lean",
+        "paper/keeping-type-names.tex",
+        "output/pdf/keeping-type-names.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-atomic.md"
+      ]
+    },
+    {
+      "id": "C272",
+      "title": "Exact safety for composition trees of substitution instances",
+      "status": "established",
+      "path": "research/claims/C272.md",
+      "owner": "",
+      "next_step": "Does the test remain necessary with one program for each shared supplier?",
+      "depends_on": [
+        "C268",
+        "C258"
+      ],
+      "evidence": [
+        "bridge/TLCA12/OffsetJoin.lean",
+        "bridge/TLCA12/OffsetTree.lean",
+        "bridge/TLCA12/OffsetTreeBad.lean",
+        "bridge/TLCA12/OffsetCut.lean",
+        "bridge/TLCA12/OffsetLoop.lean",
+        "bridge/TLCA12/OffsetFan.lean",
+        "paper/substitution-networks.tex",
+        "output/pdf/substitution-networks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-substitution-networks.md"
+      ]
+    },
+    {
+      "id": "C273",
+      "title": "Constructor order for networks with substituted input and output types",
+      "status": "established",
+      "path": "research/claims/C273.md",
+      "owner": "",
+      "next_step": "Find the weakest equations on the two families of words that still force the cyclic hierarchy.",
+      "depends_on": [
+        "C262",
+        "C268",
+        "C269"
+      ],
+      "evidence": [
+        "bridge/TLCA12/OffsetCriterion.lean",
+        "bridge/TLCA12/OffsetCycle.lean",
+        "bridge/TLCA12/OffsetLower.lean",
+        "bridge/TLCA12/OffsetPaths.lean",
+        "bridge/TLCA12/OffsetChecks.lean",
+        "paper/substitution-networks.tex",
+        "output/pdf/substitution-networks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-substitution-networks.md"
+      ]
+    },
+    {
+      "id": "C274",
+      "title": "Compatible paths characterize simultaneous schedules on acyclic graphs",
+      "status": "established",
+      "path": "research/claims/C274.md",
+      "owner": "",
+      "next_step": "See C275 for the converse on finite graphs with empty producing words.",
+      "depends_on": [
+        "C273",
+        "C272"
+      ],
+      "evidence": [
+        "bridge/TLCA12/OffsetTrail.lean",
+        "bridge/TLCA12/OffsetJoin.lean",
+        "bridge/TLCA12/OffsetPlan.lean",
+        "bridge/TLCA12/OffsetChecks.lean",
+        "paper/substitution-networks.tex",
+        "output/pdf/substitution-networks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-substitution-networks.md"
+      ]
+    },
+    {
+      "id": "C275",
+      "title": "Acyclicity and compatible paths characterize descent to ordinary sharing",
+      "status": "established",
+      "path": "research/claims/C275.md",
+      "owner": "",
+      "next_step": "Classify arbitrary producing words as well as receiving words in #260.",
+      "depends_on": [
+        "C262",
+        "C273",
+        "C274"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Rejoin.lean",
+        "bridge/TLCA12/RejoinRoute.lean",
+        "bridge/TLCA12/RejoinAction.lean",
+        "notes/2026-12-13-rejoin.md",
+        "paper/substitution-networks.tex",
+        "output/pdf/substitution-networks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-rejoining.md"
       ]
     }
   ]
