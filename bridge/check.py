@@ -52,6 +52,10 @@ COST = ["TLCA12.Cost." + name for name in (
     "hierarchy", "adjacent",
 )]
 
+HEIGHT = ["TLCA12.Tower." + name for name in (
+    "extract", "lower", "size", "form", "high", "heightGap",
+)]
+
 
 def run(*args, **opts):
     return subprocess.run(args, cwd=ROOT, check=True, **opts)
@@ -127,6 +131,7 @@ def main():
     mode.add_argument("--networks", action="store_true", help="Replay the network classification and controls")
     mode.add_argument("--interfaces", action="store_true", help="Replay the prescribed shape theorem and controls")
     mode.add_argument("--cost", action="store_true", help="Replay the proof-size hierarchy")
+    mode.add_argument("--height", action="store_true", help="Replay the normalized height comparison")
     mode.add_argument("--consequences", action="store_true", help="Replay all results, examples and reductions")
     cli.add_argument("--receipt", type=Path, help="Save a JSON receipt on success (choose a new path)")
     args = cli.parse_args()
@@ -144,13 +149,15 @@ def main():
         module, roots = "TLCA12.InterfaceChecks", INTERFACES
     if args.cost:
         module, roots = "TLCA12.Cost", COST
+    if args.height:
+        module, roots = "TLCA12.Tower", HEIGHT
     run("lake", "build", "--wfail", module)
     check_package()
     if args.consequences:
         run("lake", "build", "--wfail", "TLCA12.NetworkChecks")
         run("lake", "build", "--wfail", "TLCA12.InterfaceChecks")
-        run("lake", "build", "--wfail", "TLCA12.Cost")
-        module, roots = "TLCA12.Replay", roots + EXTRA + NETWORKS + INTERFACES + COST
+        run("lake", "build", "--wfail", "TLCA12.Tower")
+        module, roots = "TLCA12.Replay", roots + EXTRA + NETWORKS + INTERFACES + COST + HEIGHT
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Replay"):
