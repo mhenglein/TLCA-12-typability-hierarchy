@@ -9,11 +9,12 @@
 It can preserve relationships between types and shorten proofs. The following results build on [Peng’s Lean development](https://github.com/Galuisss/fomega-typability-lean/tree/2225cccf2680b0c17fd527a4fefc0938a7318b00).
 
 - **Shared substitutions.** Derive the inputs and result from one type by sequences of substitutions. [A prefix test](research/claims/C268.md) tells exactly when every program can descend to order one. Otherwise even β-normal programs can require every positive order. The same test [classifies finite closed type assignments](research/claims/C269.md).
+- **Composition.** For a [tree of programs](research/claims/C272.md), all root-to-node paths must pass a joint test. Any failure permits System F checks whose combination is the untypable loop `Δ Δ`. For [shared programs](research/claims/C273.md), certain substitutions still leave every cycle able to force any positive order.
 - **Exact types.** [Atomic assumptions](bridge/TLCA12/Atomic.lean) can all stay fixed. So can an atomic result. This settles the [single-use projection question](bridge/TLCA12/Selected.lean).
 - **Shared declarations.** With one producer per vertex, every solvable [finite network](research/claims/C262.md) descends exactly when it has no directed cycle. [Prescribed arrow shapes](research/claims/C263.md) can break cycles.
 - **Proof size.** At fixed orders s > r ≥ 1, [linear proofs with sharing](research/claims/C267.md) at s can require a tower of s−r exponentials at r. [Explicit trees](research/claims/C264.md) and [normalized type heights](research/claims/C265.md) have separate bounds.
 
-**Open.** The path test covers one judgment with shared substitutions. Arbitrary type equations, literal unpadded simple arrows, repeated projection calls and minimum witness sizes remain open. [Research status](STATE.md)
+**Open.** For paths that meet again, the [schedule test](research/claims/C274.md) suffices. Is it necessary for all programs to admit ordinary sharing? Arbitrary type equations, literal unpadded simple arrows, repeated projection calls and minimum witness sizes remain open. [Research status](STATE.md)
 
 ## Papers and editable sources
 
@@ -21,6 +22,7 @@ It can preserve relationships between types and shorten proofs. The following re
 | --- | --- | --- |
 | [Why higher-order types can disappear](output/pdf/why-higher-order-types-can-disappear.pdf) | [Source](paper/why-higher-order-types-can-disappear.tex) | `--consequences` |
 | [Which substitution paths preserve typability?](output/pdf/substitution-paths.pdf) | [Source](paper/substitution-paths.tex) | `--schemes` |
+| [When do separate type checks compose?](output/pdf/substitution-networks.pdf) | [Source](paper/substitution-networks.tex) | `--offsets` |
 | [Which type names can stay fixed?](output/pdf/keeping-type-names.pdf) | [Source](paper/keeping-type-names.tex) | `--colors`, `--atomic` |
 | [When types feed back](output/pdf/when-types-feed-back.pdf) | [Source](paper/when-types-feed-back.tex) | `--networks` |
 | [Where an arrow shape breaks a cycle](output/pdf/arrow-shapes.pdf) | [Source](paper/arrow-shapes.tex) | `--interfaces` |

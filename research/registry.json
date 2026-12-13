@@ -10821,6 +10821,79 @@
       "reviews": [
         "reviews/2026-12-13-atomic.md"
       ]
+    },
+    {
+      "id": "C272",
+      "title": "Exact safety for composition trees of substitution instances",
+      "status": "established",
+      "path": "research/claims/C272.md",
+      "owner": "",
+      "next_step": "Does the test remain necessary with one program for each shared supplier?",
+      "depends_on": [
+        "C268",
+        "C258"
+      ],
+      "evidence": [
+        "bridge/TLCA12/OffsetJoin.lean",
+        "bridge/TLCA12/OffsetTree.lean",
+        "bridge/TLCA12/OffsetTreeBad.lean",
+        "bridge/TLCA12/OffsetCut.lean",
+        "bridge/TLCA12/OffsetLoop.lean",
+        "bridge/TLCA12/OffsetFan.lean",
+        "paper/substitution-networks.tex",
+        "output/pdf/substitution-networks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-substitution-networks.md"
+      ]
+    },
+    {
+      "id": "C273",
+      "title": "Constructor order for networks with substituted input and output types",
+      "status": "established",
+      "path": "research/claims/C273.md",
+      "owner": "",
+      "next_step": "Find the weakest equations on the two families of words that still force the cyclic hierarchy.",
+      "depends_on": [
+        "C262",
+        "C268",
+        "C269"
+      ],
+      "evidence": [
+        "bridge/TLCA12/OffsetCriterion.lean",
+        "bridge/TLCA12/OffsetCycle.lean",
+        "bridge/TLCA12/OffsetLower.lean",
+        "bridge/TLCA12/OffsetPaths.lean",
+        "bridge/TLCA12/OffsetChecks.lean",
+        "paper/substitution-networks.tex",
+        "output/pdf/substitution-networks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-substitution-networks.md"
+      ]
+    },
+    {
+      "id": "C274",
+      "title": "Compatible paths characterize simultaneous schedules on acyclic graphs",
+      "status": "established",
+      "path": "research/claims/C274.md",
+      "owner": "",
+      "next_step": "Decide when all programs can be shared without a common schedule.",
+      "depends_on": [
+        "C273",
+        "C272"
+      ],
+      "evidence": [
+        "bridge/TLCA12/OffsetTrail.lean",
+        "bridge/TLCA12/OffsetJoin.lean",
+        "bridge/TLCA12/OffsetPlan.lean",
+        "bridge/TLCA12/OffsetChecks.lean",
+        "paper/substitution-networks.tex",
+        "output/pdf/substitution-networks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-substitution-networks.md"
+      ]
     }
   ]
 }
