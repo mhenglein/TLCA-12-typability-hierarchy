@@ -101,7 +101,18 @@ OFFSETS += ["TLCA12.Offset.Rejoin." + n for n in (
     "Feeds.cut", "Routing.compile", "failure", "criterion", "same", "normalTest",
     "necessary", "descent", "normalDescent",
 )]
+OFFSETS += ["TLCA12.Offset.Dual." + n for n in (
+    "residual", "synchronize", "longest", "ready", "obstruction", "Table.run_raise",
+    "Table.preimage", "Table.cover", "Literal.test", "Literal.ordinary",
+    "Route.complete", "Route.compile", "Route.failure", "balance", "fork",
+    "Single.peel", "Single.mismatch", "Single.failure", "conflict", "failure",
+    "noFailure", "schedule_iff", "greedy", "criterion", "normalTest", "necessary",
+    "descent", "normalDescent", "chainAcyclic", "chainFailure", "chainCriterion",
+    "layer", "twoLetters",
+)]
 REJOIN_FILES = ("RejoinLoop", "RejoinAction", "Rejoin")
+DUAL_FILES = ("DualSync", "DualChoice", "DualDelay", "DualRoute",
+              "DualFork", "DualSingle", "Dual", "DualExamples")
 
 ATOMIC = ["TLCA12.Atomic." + n for n in ("lower", "context", "two", "repeated")]
 ATOMIC += ["TLCA12.Selected." + n for n in (
@@ -237,7 +248,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -260,7 +271,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
