@@ -92,17 +92,21 @@ theorem ready {v : V} (m : Longest a b G s v) (ok : ¬ Conflict a b G s v) :
     · exact p
     · exact List.prefix_of_prefix_length_le (List.prefix_refl _) p le
 
-theorem obstruction (fin : FiniteGraph V) (ac : Acyclic G.d) (bad : ¬ Schedulable D G) :
+theorem longest (fin : FiniteGraph V) (ac : Acyclic G.d) (a b : X) :
+    ∃ s, ∀ v, Longest a b G s v := by
+  obtain ⟨xs,plan,all⟩ := schedule fin ac
+  obtain ⟨s,_,done⟩ := extend (a := a) (b := b) (G := G) plan (fun _ => [])
+  exact ⟨s,fun v => done v (all v)⟩
+
+theorem obstruction (fin : FiniteGraph V) (ac : Acyclic G.d) (bad : ¬ Projected D G) :
     ∃ a b s v, D.dep a b ∧ (∀ u, Supply a b G s u) ∧ Conflict a b G s v := by
   classical
   apply Classical.byContradiction
   intro h
   apply bad
-  apply synchronize fin ac
   intro a b dep
-  obtain ⟨xs,plan,all⟩ := schedule fin ac
-  obtain ⟨s,_,done⟩ := extend (a := a) (b := b) (G := G) plan (fun _ => [])
-  refine ⟨s,fun v => ready (done v (all v)) ?_⟩
-  exact fun c => h ⟨a,b,s,v,dep,fun u => (done u (all u)).1,c⟩
+  obtain ⟨s,done⟩ := longest fin ac a b
+  refine ⟨s,fun v => ready (done v) ?_⟩
+  exact fun c => h ⟨a,b,s,v,dep,fun u => (done u).1,c⟩
 
 end TLCA12.Offset.Dual
