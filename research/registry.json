@@ -11204,6 +11204,39 @@
       "reviews": [
         "reviews/2026-12-13-normal-walk.md"
       ]
+    },
+    {
+      "id": "C287",
+      "title": "Exact descent for the retained variable test on a one-slot loop",
+      "status": "established",
+      "path": "research/claims/C287.md",
+      "owner": "",
+      "next_step": "Can a program at the comparison edge encode a network with uniform giving and taking words?",
+      "depends_on": [
+        "C258",
+        "C268",
+        "C269",
+        "C280",
+        "C283",
+        "C286"
+      ],
+      "evidence": [
+        "bridge/TLCA12/MismatchFlag.lean",
+        "bridge/TLCA12/MismatchRange.lean",
+        "bridge/TLCA12/MismatchDouble.lean",
+        "bridge/TLCA12/MismatchGeneralize.lean",
+        "bridge/TLCA12/MismatchLabels.lean",
+        "bridge/TLCA12/MismatchRecover.lean",
+        "bridge/TLCA12/MismatchRealize.lean",
+        "bridge/TLCA12/MismatchBlend.lean",
+        "bridge/TLCA12/MismatchCriterion.lean",
+        "bridge/TLCA12/MismatchStrict.lean",
+        "paper/one-slot.tex",
+        "output/pdf/one-slot.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-mismatch.md"
+      ]
     }
   ]
 }

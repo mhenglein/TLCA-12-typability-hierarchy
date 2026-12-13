@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{When does a single type comparison\\ preserve the order hierarchy?}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a program with one input. Apply one word of constructor
+substitutions to its output type and another to its input type.
+Require that a variable declared at the first type can be used
+at the second. We characterize when every solution can be replaced
+by one of constructor order one. The two words must have no common
+right extension, up to the prescribed commutations. In that case
+the programs admitted at any positive order are exactly those whose
+abstractions can be iterated twice by a shared function variable.
+When a common extension exists, earlier separation results give
+normal programs of every positive least order. The proof of descent
+must account for generalization between the two calls.
+\end{abstract}
+
+\section{One input and one output}
+
+Suppose a program \(m\) reads one input \(x\). Its output may
+supply the next input, even when their types differ. The two
+calls may use different specializations, and the first call can
+return a polymorphic value.
+
+Xuyang Peng solved Urzyczyn's TLCA Problem 12~\cite{tlca,peng}.
+Every pure term with a Curry-style \(F_\omega\) typing has an
+\(F_1\) typing. Peng also exhibited normal terms \(M_j\) for which
+the least order of a typing at some \(A\to A\) is \(j+1\).
+What happens between unrestricted typing and this requirement?
+We consider the following pair of judgements at order \(i\).
+\begin{equation}\label{eq:edge}
+     x:B\vdash_i m:A,\qquad
+     z:A\cdot u\vdash_i z:B\cdot v .
+\end{equation}
+The words \(u,v\) are fixed. The types \(A,B\) and the substitutions
+denoted by the letters are existential. Write \(V_i(u,v;m)\)
+for solvability. The second judgement is the \emph{variable test}.
+It allows generalization, instantiation and conversion.
+
+Let \(H_m=\lambda x.m\) and put
+\begin{equation}\label{eq:double}
+        D_m=(\lambda f.\lambda z.f\,(f\,z))\,H_m .
+\end{equation}
+The two uses of \(f\) may instantiate one declaration differently.
+We keep the application in \cref{eq:double} intact.
+
+\begin{theorem}\label{thm:main}
+Fix the alphabet and dependence relation of \cref{sec:setting}.
+For every positive order \(r\), the following are equivalent.
+\begin{enumerate}
+\item The words \(u,v\) are incompatible.
+\item For every \(m\), if \(V_i(u,v;m)\) holds at some \(i\geq 0\),
+then \(V_r(u,v;m)\) holds.
+\item The same implication holds for every \(\beta\)-normal \(m\).
+\end{enumerate}
+In the incompatible case, for every \(m\),
+\begin{equation}\label{eq:exact}
+ V_r(u,v;m)\quad\Longleftrightarrow\quad
+ D_m\text{ is typable in }F_r\text{ with empty term context}.
+\end{equation}
+In the compatible case, for each \(j\geq 0\) there is a normal
+\(m_j\) with \(V_i(u,v;m_j)\) exactly when \(j<i\).
+\end{theorem}
+
+Thus all incompatible pairs give the same class of programs at
+all positive orders. Even the alphabet may change. In fact a
+solution for any initial pair transfers to every incompatible
+pair at each positive order. The proof uses
+one selector variable to encode two instances of a common typing.
+Their connection survives generalization at the first call. This
+last point is essential when the second call expects a polymorphic
+argument.
+
+\section{Conventions and the compatible case}\label{sec:setting}
+
+Terms are unannotated variables, abstractions and applications.
+Only \(x\) may occur free in \(m\). A finite kind context declares
+constructor variables. Kinds are generated from \(\star\) by
+\(\Rightarrow\), with
+\[
+ \operatorname{ord}(\star)=0,\qquad
+ \operatorname{ord}(I\Rightarrow J)
+   =\max\{\operatorname{ord}(I)+1,\operatorname{ord}(J)\}.
+\]
+Proper types have kind \(\star\). Constructors include variables,
+application and abstraction, arrows between proper types and
+universal quantification over constructors. We use the ordinary
+Curry rules for variables, application and abstraction, universal
+introduction at a fresh constructor variable, instantiation and
+constructor \(\beta\)-conversion. The bound \(i\) applies throughout
+a derivation, including binder kinds, instantiations and conversion
+endpoints. Unused ambient variables of larger kind can be dropped.
+
+Let letters have decidable equality and a reflexive symmetric
+dependence relation. Each denotes a simultaneous kind-preserving
+substitution on the same finite context, with images of variables
+of order at most \(i\) fitting \(i\). Independent letters must
+commute up to conversion on all proper types. Words act from left
+to right. Write \(a\sim b\) if independent adjacent letters may be
+exchanged to turn one word into the other.
+
+Two words are \emph{compatible} when there are words \(s,t\)
+with \(us\sim vt\). Equivalently, project onto any dependent
+pair of letters, allowing the two letters to coincide. In each
+projection one word must be a prefix of the other. The direction
+may vary. We use this standard trace property~\cite{messner}
+in the form proved in our
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/19bd9e011b504ea68d177d91886a52b8c74dc5b1/output/pdf/substitution-paths.pdf}{paper on substitution paths}.
+
+\begin{proof}[Compatible case of \cref{thm:main}]
+Take \(m_j\) to be the body of Peng's normal witness
+\(M_j=\lambda x.m_j\). An endomorphism typing gives \cref{eq:edge} with the identity action. Conversely,
+apply \(v\) to the first judgement of \cref{eq:edge} and substitute
+the second judgement for its input. This gives
+\[
+             \vdash_i M_j:(A\cdot u)\to(A\cdot v).
+\]
+The compatible-path theorem in the cited paper implies \(j<i\).
+It uses the common prefix decomposition of compatible words to
+iterate the resulting arrow and Peng's lower bound to exclude
+the smaller orders. For \(j=r\) the normal body passes at \(i=r+1\) and
+fails at \(i=r\).
+\end{proof}
+
+\section{A necessary condition for all word pairs}
+
+\begin{lemma}\label{lem:encode}
+At every order \(i\), including zero, \cref{eq:edge} implies an
+\(F_i\) typing of \(D_m\).
+\end{lemma}
+
+\begin{proof}
+Universally close \(B\to A\) over the relevant constructor
+parameters, after removing unused parameters of order above \(i\).
+Since \(H_m\) is closed it has this type. Give it to \(f\).
+In a context containing the original parameters, instantiate
+\(f\) twice, once at each of the two substitutions.
+\[
+\begin{aligned}
+ z &: B\cdot u,\\
+ f &: (B\cdot u)\to(A\cdot u) &&\text{at the inner call},\\
+ f &: (B\cdot v)\to(A\cdot v) &&\text{at the outer call}.
+\end{aligned}
+\]
+Substitute the inner application for the variable in the second
+judgement of \cref{eq:edge}. The outer application now has the
+required argument. Abstract and apply to \(H_m\).
+\end{proof}
+
+By Peng's collapse it suffices to reconstruct \cref{eq:edge}
+from an order-one typing of \(D_m\). We may start that typing in
+the empty kind context. Indeed we can replace every free parameter
+by a closed constant constructor of the appropriate kind, using
+\(\forall X{:}\star.X\) at ground kind and constant functions
+at arrow kinds.
+
+\section{Selecting two instances}
+
+Let \(q\) be fresh of kind \(\star\Rightarrow\star\Rightarrow\star\)
+and let \(L,R\) be the two closed projections, in that order.
+For \(A\) containing \(q\), write \(A_L,A_R\) for substitution of
+these projections. Peng uses pointwise selectors on templates in
+his finite iteration argument~\cite[Sections 9.1 and 9.3]{peng}.
+We need the following substitution property for arbitrary raw
+first-order constructors, including those below quantifiers.
+
+\begin{lemma}\label{lem:blend}
+Given two order-one substitutions \(s,t\) from one kind context
+into another, there is a single order-one substitution \(d\) into
+the latter context extended by \(q\) such that for every proper
+type \(P\) fitting order one,
+\[
+           (P[d])_L\equiv_\beta P[s],\qquad
+           (P[d])_R\equiv_\beta P[t].
+\]
+\end{lemma}
+
+\begin{proof}
+Combine the images of every variable pointwise by the operation
+\[
+\begin{aligned}
+ C_\star(a,b)&=q\,a\,b,\\
+ C_{I\Rightarrow J}(a,b)&=\lambda y{:}I.\,C_J(a\,y,b\,y).
+\end{aligned}
+\]
+All binders are fresh. For variables of order at most one,
+the resulting constructor also fits one. A bare function variable
+\(Y\) can give \(\lambda y.Y\,y\) after selection. These need
+not be \(\beta\)-convertible, so a stronger conclusion at every
+kind would not follow from this construction.
+
+Define a relation \(a\approx_I b\) by recursion on \(I\).
+At \(\star\) use \(\beta\)-conversion. At \(I\Rightarrow J\)
+require, for every further substitution \(p\) and every common
+argument \(c\) of kind \(I\),
+\[
+                 a[p]\,c\approx_J b[p]\,c .
+\]
+This is an auxiliary relation, with no additional conversion rule.
+It contains conversion, is transitive and is stable under further
+substitution by composition. Induction on the kind, using a
+\(\beta\)-step at each application, proves
+\(C_I(a,b)_L\approx_I a\) and \(C_I(a,b)_R\approx_I b\)
+when \(q\) is fresh for \(a,b\).
+
+Substitutions related on variables give related instances of
+every constructor fitting one. Induct on its syntax.
+In an application the argument must have kind \(\star\), since
+a constructor consuming a function has order at least two.
+Use the function relation with the first argument, then convert
+that argument to the second. For an abstraction extend both
+substitutions under the binder. Test the two abstractions at
+a common argument after a further substitution and use stability
+on the related bodies. At a universal binder the bodies are
+proper types, so conversion passes through the binder. Arrows
+use congruence. At the final proper type the relation is precisely
+the required conversion.
+\end{proof}
+
+\section{Recovering the comparison}
+
+\begin{lemma}\label{lem:recover}
+An order-one typing of \(D_m\) yields an order-one judgement
+\(x:B\vdash_1 m:A\) with only \(q\) free in the kind context and
+\[
+                          z:A_L\vdash_1 z:B_R .
+\]
+\end{lemma}
+
+\begin{proof}
+Invert the application of the numeral to \(H_m\), then its two
+abstractions. Write \(F\) for the shared declaration of \(f\).
+Opening the leading quantifiers of the typing of \(H_m:F\)
+at fresh names gives one derivation
+\[
+                     x:P\vdash_1 m:Q
+\]
+in a parameter context \(W\). Every use of \(f\) at an arrow has
+domain an instance of \(P\) and result an instance of \(Q\), up to
+conversion. For this assertion, follow the leading quantifiers
+to the arrow in the abstraction typing. A variable use starts
+with this prefix. Generalization adds a binder, instantiation
+composes substitutions and conversion preserves the outer
+constructor and its components up to conversion. This is the
+generation argument of Peng~\cite[Lemma 9.2]{peng}, without a
+height estimate. We use the domain at one call and the result at
+the other.
+
+Inverting the outer call gives a derivation of \(f\,z:P[t]\)
+for some \(t\) out of \(W\). The inside of this derivation may
+use fresh variables absent from \(P[t]\). We prove the following
+invariant for any result type \(T\) of the inner application and
+any such \(t\) into its current context. There are types \(A,B\)
+in that context extended by \(q\) with
+\begin{equation}\label{eq:link}
+ x:B\vdash_1 m:A,\qquad y:A_L\vdash_1 y:T,\qquad
+ y:P[t]\vdash_1 y:B_R .
+\end{equation}
+
+Induct on the derivation of the inner application. At the application
+rule the result is \(Q[s]\) up to conversion. Use \cref{lem:blend}
+on \(s,t\) and take \(B=P[d]\), \(A=Q[d]\). Conversion and
+instantiation above the application act on the middle judgement
+of \cref{eq:link} alone.
+
+If the last rule generalizes a fresh \(\alpha\), weaken \(t\)
+under \(\alpha\) and use the induction hypothesis. Bind \(\alpha\)
+in \emph{both} \(A\) and \(B\), keeping \(q\) free. In the first
+judgement reopen the quantified input at the fresh \(\alpha\)
+and then generalize the output. In the middle judgement do the
+same for the selected output and \(T\). In the last judgement
+\(P[t]\) is independent of \(\alpha\), so generalize the result
+directly. This proves the invariant.
+
+Take \(T=P[t]\) and compose the last two variable judgements.
+All parameters except \(q\) have disappeared.
+\end{proof}
+
+\begin{lemma}\label{lem:words}
+For incompatible \(u,v\), a single order-one action can send
+a constructor of the selector kind to \(L\) along \(u\) and to
+\(R\) along \(v\), by syntactic equality.
+\end{lemma}
+
+\begin{proof}
+Choose a dependent pair on which the projected words disagree
+before either ends. A finite machine ignores all other letters.
+It reads the common prefix of the two projections and then uses
+the first differing letter to enter one of two absorbing states.
+Other mismatches may go to an unused sink. Independent letters
+commute since at most one of them is observed.
+Give each unlabelled state a fresh constructor variable of the
+selector kind and label the two absorbing states by \(L,R\).
+Each letter maps a state variable to the expression for the
+next state. The closed projections are fixed. These substitutions
+therefore commute on independent letters, and the initial state
+has the required outcomes.
+\end{proof}
+
+\begin{proof}[Conclusion of \cref{thm:main}]
+Substitute the initial constructor of \cref{lem:words} for \(q\)
+in the typing supplied by \cref{lem:recover}. Applying \(u,v\)
+gives the two specializations in the variable judgement there.
+The construction works at any positive target order.
+Together with \cref{lem:encode} and Peng's collapse this proves
+\cref{eq:exact} and the descent implication. The compatible case
+proved earlier completes the equivalence.
+\end{proof}
+
+\section{Strictness and scope}
+
+At each fixed order and for incompatible words, the variable
+test lies strictly between ordinary sharing and unconstrained
+typing with one free slot. Ordinary sharing requires a judgement
+\(x:A\vdash_i m:A\). It implies the test by the identity action.
+For the first strict inclusion use the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/19bd9e011b504ea68d177d91886a52b8c74dc5b1/output/pdf/two-sided-substitutions.pdf}{same-order sharing theorem}.
+A schedule on this loop would give \(vw\sim s\) and
+\(uw\sim st\) for some \(w,s,t\). Hence \(uw\sim vwt\),
+contrary to incompatibility. The one-slot loop is therefore
+unschedulable. Applying the counterexample part of that theorem
+to this loop gives one normal term passing even the literal equation
+at every order and admitting no ordinary solution at any order.
+
+\begin{example}\label{ex:bad}
+For the other strict inclusion put
+\[
+\begin{gathered}
+ \Delta=\lambda y.y\,y,\qquad
+ \langle a,b\rangle=\lambda h.h\,a\,b,\qquad
+ \pi(t)=t\,(\lambda a.\lambda b.a),\\
+               m(x)=\langle\Delta,\pi(x)\,\pi(x)\rangle .
+\end{gathered}
+\]
+This normal term has an unconstrained System F typing.
+Give \(x\) the type \(\bot=\forall X.X\). Instantiate it at
+\(\forall T.(\bot\to\bot\to T)\to T\), then take \(T=\bot\).
+The first projection has type \(\bot\to\bot\to\bot\) as
+a selector, hence \(\pi(x):\bot\). Instantiate the function
+occurrence of \(\pi(x)\) at \(\bot\to\bot\).
+For \(\Delta\) use \(I\to I\) with \(I=\forall X.X\to X\).
+
+Suppose \cref{eq:edge} holds for any words. Inverting the Church
+pair gives a typing of the second field under \(x:B\).
+Act by \(v\), then use the comparison to replace its input
+by a variable of type \(A\cdot u\). Substitute the entire original
+pair typed after \(u\). Each projection reduces to \(\Delta\).
+Subject reduction would type \(\Delta\,\Delta\), which is
+impossible. No intended pair type was assumed in the inversion.
+\end{example}
+
+For distinct dependent letters \(a,b\), each of the slots
+\((a,b)\) and \((b,a)\) therefore admits universal descent alone.
+Together they force every positive least order by our
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/19bd9e011b504ea68d177d91886a52b8c74dc5b1/output/pdf/finite-copies.pdf}{closed-walk theorem}.
+Checking slots separately cannot classify larger diagrams.
+Whether a repeatable closed walk is necessary there remains open.
+The descent proof yields a variable judgement. Requiring literal
+equality or just conversion in its place is a separate problem.
+Ordinary typability of \(D_m\) is a mathematical criterion and
+gives no decision procedure.
+
+\section{Formal verification}
+
+The formal predicate \(\mathrm{Ordinary}(r,0,D_m)\) requires a term
+context of length zero. The kind context is existential. The
+Lean development defines the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchDouble.lean\#L19}{one-slot judgement}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchDouble.lean\#L41}{encoding}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchRange.lean\#L64}{common opening},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchBlend.lean\#L48}{substitution lemma},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchBlend.lean\#L143}{selector laws} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchGeneralize.lean\#L47}{binder step} give
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchRecover.lean\#L19}{the invariant} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchRecover.lean\#L52}{recovery}.
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchLabels.lean\#L158}{Interpolation} works at arbitrary
+bounded constructor kind. See the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchRealize.lean\#L32}{realization},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchCriterion.lean\#L19}{characterization},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchCriterion.lean\#L24}{transport across alphabets},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchCriterion.lean\#L47}{descent criterion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchCriterion.lean\#L53}{normal restriction} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchStrict.lean\#L40}{strict} \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchStrict.lean\#L63}{inclusions}.
+The compatible case uses the earlier
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/SchemeWords.lean\#L107}{arrow theorem} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/ReturnHierarchy.lean\#L16}{circuit construction}.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
