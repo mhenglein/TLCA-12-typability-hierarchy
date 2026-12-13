@@ -13,7 +13,7 @@ This exports just [TLCA12.collapse](TLCA12.lean) and its dependencies. The compl
 | Command from the repository root | Results exported with their dependencies |
 | --- | --- |
 | `python3 bridge/check.py --theorem` | The forward implication on the local predicates. |
-| `python3 bridge/check.py` | Both directions, the binary fragment, the comparison of the two F₁ presentations, [Peng’s first separation](TLCA12/Boundary.lean) and [pages 1–2](TLCA12/Paper.lean). |
+| `python3 bridge/check.py` | Both directions, the binary fragment, the comparison of the two F₁ presentations, [Peng’s first separation](TLCA12/Boundary.lean) and [the first two worked examples](TLCA12/Paper.lean). |
 | `python3 bridge/check.py --networks` | [Acyclic compilation](TLCA12/NetworkLet.lean), [cycle reduction](TLCA12/NetworkCycle.lean), [the criterion](TLCA12/Network.lean), [least orders](TLCA12/NetworkSpectrum.lean) and [controls](TLCA12/NetworkChecks.lean) in Peng’s intrinsic syntax. |
 | `python3 bridge/check.py --interfaces` | [Partial shape prescriptions](TLCA12/InterfaceCriterion.lean), [endomorphisms](TLCA12/InterfaceProfile.lean) and [tests](TLCA12/InterfaceChecks.lean). |
 | `python3 bridge/check.py --colors` | [Literal names](TLCA12/ColorSequent.lean), [labelled arrows](TLCA12/ColorCriterion.lean), [equality reflection and controls](TLCA12/ColorTests.lean). |
@@ -22,8 +22,9 @@ This exports just [TLCA12.collapse](TLCA12.lean) and its dependencies. The compl
 | `python3 bridge/check.py --shared` | [Shared tables](TLCA12/SharedTable.lean), [adequacy](TLCA12/SharedBuild.lean), [depth counts](TLCA12/SharedCount.lean) and [the hierarchy](TLCA12/Shared.lean). |
 | `python3 bridge/check.py --schemes` | [Substitution paths](TLCA12/SchemeCriterion.lean), [finite interpolation](TLCA12/SchemeLabels.lean), [iteration](TLCA12/SchemeRun.lean), [the receiver](TLCA12/Scheme.lean) [controls](TLCA12/SchemeTests.lean) and [inhabited examples](TLCA12/SchemeExamples.lean). |
 | `python3 bridge/check.py --offsets` | [Simultaneous substitution networks](TLCA12/OffsetCriterion.lean), [one root for many judgments](TLCA12/OffsetPaths.lean), [path schedules](TLCA12/OffsetTrail.lean), [the exact sharing criterion on finite acyclic graphs](TLCA12/Rejoin.lean), [composition](TLCA12/OffsetCut.lean) and [controls](TLCA12/OffsetChecks.lean). |
+| `python3 bridge/check.py --small` | [Normal witnesses](TLCA12/Small.lean), [identity seed](TLCA12/SmallIdentity.lean), [spine obstruction](TLCA12/MinBound.lean) and [size interval](TLCA12/SmallCheck.lean). |
 | `python3 bridge/check.py --atomic` | [Original atomic judgments](TLCA12/Atomic.lean), [projection calls and single-use exact preservation](TLCA12/Selected.lean) via the earlier single-use reduction. |
-| `python3 bridge/check.py --consequences` | All of the above, [page 3](TLCA12/Last.lean), [marked uses](TLCA12/Requests.lean) and [earlier reductions](TLCA12/Consequences.lean). |
+| `python3 bridge/check.py --consequences` | All of the above, [the final argument](TLCA12/Last.lean), [marked uses](TLCA12/Requests.lean) and [earlier reductions](TLCA12/Consequences.lean). |
 
 Add `--receipt /tmp/tlca12.json` with a new filename to save a JSON result. The [checker](check.py) verifies the external checkout and [manifest](lake-manifest.json), treats new proof warnings as errors and lists axioms for each root. Some imported 4.33.1 files emit deprecation warnings in the last three modes. We check the new modules individually there. Lean’s `leanchecker` and Nanoda both read the same export. The [policy](nanoda.json) permits only `propext`, `Classical.choice` and `Quot.sound`.
 
