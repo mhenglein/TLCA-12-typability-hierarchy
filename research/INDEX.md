@@ -1076,6 +1076,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether literal simple types and distinct free names can survive.
 
+- [C264: A tower of explicit proof size for each drop in constructor order](../research/claims/C264.md) (established)
+  - Owner: unassigned
+  - Next: Compare syntax and proof sharing and seek matching upper bounds.
+
+- [C265: Normal judgment height for every source order above one](../research/claims/C265.md) (established)
+  - Owner: unassigned
+  - Next: Find order-one upper bounds for the higher witnesses and test intermediate targets.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

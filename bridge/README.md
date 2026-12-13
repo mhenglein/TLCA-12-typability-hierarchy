@@ -16,6 +16,7 @@ This exports just [TLCA12.collapse](TLCA12.lean) and its dependencies. The compl
 | `python3 bridge/check.py` | Both directions, the binary fragment, the comparison of the two F₁ presentations, [Peng’s first separation](TLCA12/Boundary.lean) and [pages 1–2](TLCA12/Paper.lean). |
 | `python3 bridge/check.py --networks` | [Acyclic compilation](TLCA12/NetworkLet.lean), [cycle reduction](TLCA12/NetworkCycle.lean), [the criterion](TLCA12/Network.lean), [least orders](TLCA12/NetworkSpectrum.lean) and [controls](TLCA12/NetworkChecks.lean) in Peng’s intrinsic syntax. |
 | `python3 bridge/check.py --interfaces` | [Partial shape prescriptions](TLCA12/InterfaceCriterion.lean), [endomorphisms](TLCA12/InterfaceProfile.lean) and [tests](TLCA12/InterfaceChecks.lean). |
+| `python3 bridge/check.py --colors` | [Literal names](TLCA12/ColorSequent.lean), [labelled arrows](TLCA12/ColorCriterion.lean), [equality reflection and controls](TLCA12/ColorTests.lean). |
 | `python3 bridge/check.py --cost` | [Unshared proof sizes](TLCA12/Cost.lean), [quantifier paths and raw depth](TLCA12/CostGap.lean) at all pairs of positive orders. |
 | `python3 bridge/check.py --height` | [Normalized heights, term size and form](TLCA12/Tower.lean) for the same family. |
 | `python3 bridge/check.py --consequences` | All of the above, [page 3](TLCA12/Last.lean), [marked uses](TLCA12/Requests.lean) and [earlier reductions](TLCA12/Consequences.lean). |

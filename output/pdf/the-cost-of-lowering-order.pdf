@@ -2376,7 +2376,7 @@ endobj
 endobj
 55 0 obj
 <<
-/Length 5529
+/Length 5517
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -2418,13 +2418,13 @@ BT 1 0 0 1 131.439 510.2898 Tm /F4+0 13.2 Tf 15.84 TL (F\001 has a proof of W\(j
 0 .411765 .376471 rg
 BT 1 0 0 1 133.7818 490.2898 Tm /F4+0 13.2 Tf 15.84 TL (F\004 has proofs, and every one has size > E\(s\005r,m\).) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 456.2898 Tm /F5+0 11.2 Tf 13.44 TL (The lower bound allows arbitrary kind and term contexts and arbitrary result types.) Tj T* ET
+BT 1 0 0 1 49 456.2898 Tm /F5+0 11.2 Tf 13.44 TL (The lower bound allows arbitrary well-formed contexts and result types. Size counts) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 440.0898 Tm /F5+0 11.2 Tf 13.44 TL (Size counts explicit proof trees as defined on page 2. In fact either a written type or) Tj T* ET
+BT 1 0 0 1 49 440.0898 Tm /F5+0 11.2 Tf 13.44 TL (explicit proof trees as defined on page 2. In fact either a written type or kind is deep,) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 423.8898 Tm /F5+0 11.2 Tf 13.44 TL (kind is deep, or a proof path uses many quantifier rules. Constructor conversion) Tj T* ET
+BT 1 0 0 1 49 423.8898 Tm /F5+0 11.2 Tf 13.44 TL (or a proof path uses many quantifier rules. Constructor conversion certificates cost) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 407.6898 Tm /F5+0 11.2 Tf 13.44 TL (certificates cost nothing.) Tj T* ET
+BT 1 0 0 1 49 407.6898 Tm /F5+0 11.2 Tf 13.44 TL (nothing.) Tj T* ET
 0 .411765 .376471 rg
 BT 1 0 0 1 49 379.4898 Tm /F2+0 12.2 Tf 14.64 TL (Theorem 2. Normal judgment height at order one) Tj T* ET
 .090196 .160784 .262745 rg
@@ -2467,7 +2467,7 @@ endstream
 endobj
 56 0 obj
 <<
-/Length 5799
+/Length 5957
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -2513,27 +2513,29 @@ BT 1 0 0 1 49 459.8898 Tm /F5+0 11.2 Tf 13.44 TL (all syntax nodes, including ki
 .090196 .160784 .262745 rg
 BT 1 0 0 1 49 443.6898 Tm /F5+0 11.2 Tf 13.44 TL (Each index costs one. Add the raw constructor argument at each elimination. Sum) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 427.4898 Tm /F5+0 11.2 Tf 13.44 TL (over the tree, with no charge for proving conversion.) Tj T* ET
+BT 1 0 0 1 49 427.4898 Tm /F5+0 11.2 Tf 13.44 TL (over the tree, with no charge for proving conversion. This sum is the final numerical) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 403.2898 Tm /F5+0 11.2 Tf 13.44 TL (Write X,Y for the line costs of x : A and h : A \004 A in the numeral body. The ith) Tj T* ET
+BT 1 0 0 1 49 411.2898 Tm /F5+0 11.2 Tf 13.44 TL (index of the relation Written in Lean.) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 387.0898 Tm /F5+0 11.2 Tf 13.44 TL (application has line cost X+2i. The body costs k\020+k\(X+Y+1\)+X. Each of the two) Tj T* ET
+BT 1 0 0 1 49 387.0898 Tm /F5+0 11.2 Tf 13.44 TL (Write X,Y for the line costs of x : A and h : A \004 A in the numeral body. The ith) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 370.8898 Tm /F5+0 11.2 Tf 13.44 TL (abstractions and the last application adds its cost at k = 0 plus 2k. Add the fixed proof) Tj T* ET
+BT 1 0 0 1 49 370.8898 Tm /F5+0 11.2 Tf 13.44 TL (application has line cost X+2i. The body costs k\020+k\(X+Y+1\)+X. Each of the two) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 354.6898 Tm /F5+0 11.2 Tf 13.44 TL (of M\014 once. This gives the claimed quadratic.) Tj T* ET
+BT 1 0 0 1 49 354.6898 Tm /F5+0 11.2 Tf 13.44 TL (abstractions and the last application adds its cost at k = 0 plus 2k. Add the fixed proof) Tj T* ET
+.090196 .160784 .262745 rg
+BT 1 0 0 1 49 338.4898 Tm /F5+0 11.2 Tf 13.44 TL (of M\014 once. This gives the claimed quadratic.) Tj T* ET
 0 .411765 .376471 rg
-BT 1 0 0 1 49 326.4898 Tm /F2+0 12.2 Tf 14.64 TL (Two smaller quantities) Tj T* ET
+BT 1 0 0 1 49 310.2898 Tm /F2+0 12.2 Tf 14.64 TL (Two smaller quantities) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 306.4898 Tm /F5+0 11.2 Tf 13.44 TL (Let q bound the number of universal rules on any path. Let H bound the raw depth of) Tj T* ET
+BT 1 0 0 1 49 290.2898 Tm /F5+0 11.2 Tf 13.44 TL (Let q bound the number of universal rules on any path. Let H bound the raw depth of) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 290.2898 Tm /F5+0 11.2 Tf 13.44 TL (every application domain and instantiating constructor, and one plus the number of) Tj T* ET
+BT 1 0 0 1 49 274.0898 Tm /F5+0 11.2 Tf 13.44 TL (every application domain and instantiating constructor, and one plus the number of) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 274.0898 Tm /F5+0 11.2 Tf 13.44 TL (arrows on the right spine of each generalized kind. Raw depth is zero for a variable) Tj T* ET
+BT 1 0 0 1 49 257.8898 Tm /F5+0 11.2 Tf 13.44 TL (arrows on the right spine of each generalized kind. Raw depth is zero for a variable) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 257.8898 Tm /F5+0 11.2 Tf 13.44 TL (and one plus maximum child depth otherwise, ignoring kind annotations. Each proof) Tj T* ET
+BT 1 0 0 1 49 241.6898 Tm /F5+0 11.2 Tf 13.44 TL (and one plus maximum child depth otherwise, ignoring kind annotations. Each proof) Tj T* ET
 .090196 .160784 .262745 rg
-BT 1 0 0 1 49 241.6898 Tm /F5+0 11.2 Tf 13.44 TL (has such bounds, both at most its size. The source can keep both constant.) Tj T* ET
+BT 1 0 0 1 49 225.4898 Tm /F5+0 11.2 Tf 13.44 TL (has such bounds, both at most its size. The source can keep both constant.) Tj T* ET
 .74902 .811765 .827451 RG
 .65 w
 n 49 94.88976 m 546.2756 94.88976 l S
@@ -2990,11 +2992,11 @@ xref
 0000158506 00000 n 
 0000158891 00000 n 
 0000158986 00000 n 
-0000164567 00000 n 
-0000170418 00000 n 
-0000176417 00000 n 
-0000181891 00000 n 
-0000187944 00000 n 
+0000164555 00000 n 
+0000170564 00000 n 
+0000176563 00000 n 
+0000182037 00000 n 
+0000188090 00000 n 
 trailer
 <<
 /ID 
@@ -3006,5 +3008,5 @@ trailer
 /Size 61
 >>
 startxref
-193803
+193949
 %%EOF

@@ -44,8 +44,7 @@ def compose():
            "a closed type A and constants c,d such that for every m")
     p.math("Fₛ has a proof of W(j,n) : A → A of size k² + ck + d.",
            "Fᵣ has proofs, and every one has size > E(s−r,m).", highlight=True)
-    p.para("The lower bound allows arbitrary kind and term contexts and arbitrary "
-           "result types. Size counts explicit proof trees as defined on page 2. In fact "
+    p.para("The lower bound allows arbitrary well-formed contexts and result types. Size counts explicit proof trees as defined on page 2. In fact "
            "either a written type or kind is deep, or a proof path uses many quantifier "
            "rules. Constructor conversion certificates cost nothing.")
     p.heading("Theorem 2. Normal judgment height at order one")
@@ -77,7 +76,8 @@ def compose():
            "and conversion. Count each sequent’s two contexts, subject, result and one rule "
            "tag. Count all syntax nodes, including kind annotations on constructor lambdas "
            "and quantifiers. Each index costs one. Add the raw constructor argument at "
-           "each elimination. Sum over the tree, with no charge for proving conversion.")
+           "each elimination. Sum over the tree, with no charge for proving conversion. "
+           "This sum is the final numerical index of the relation Written in Lean.")
     p.para("Write X,Y for the line costs of x : A and h : A → A in the numeral body. "
            "The ith application has line cost X+2i. The body costs k²+k(X+Y+1)+X. "
            "Each of the two abstractions and the last application adds its cost at k = 0 "

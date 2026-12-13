@@ -10643,6 +10643,46 @@
       "reviews": [
         "reviews/2026-12-13-networks.md"
       ]
+    },
+    {
+      "id": "C264",
+      "title": "A tower of explicit proof size for each drop in constructor order",
+      "status": "established",
+      "path": "research/claims/C264.md",
+      "owner": "",
+      "next_step": "Compare syntax and proof sharing and seek matching upper bounds.",
+      "depends_on": [
+        "C258"
+      ],
+      "evidence": [
+        "bridge/TLCA12/CostProof.lean",
+        "bridge/TLCA12/CostGap.lean",
+        "bridge/TLCA12/CostWritten.lean",
+        "bridge/TLCA12/Cost.lean",
+        "bridge/TLCA12/Tower.lean",
+        "output/pdf/the-cost-of-lowering-order.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cost.md"
+      ]
+    },
+    {
+      "id": "C265",
+      "title": "Normal judgment height for every source order above one",
+      "status": "established",
+      "path": "research/claims/C265.md",
+      "owner": "",
+      "next_step": "Find order-one upper bounds for the higher witnesses and test intermediate targets.",
+      "depends_on": [
+        "C264"
+      ],
+      "evidence": [
+        "bridge/TLCA12/Tower.lean",
+        "output/pdf/the-cost-of-lowering-order.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cost.md"
+      ]
     }
   ]
 }

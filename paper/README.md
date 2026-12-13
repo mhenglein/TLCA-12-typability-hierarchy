@@ -9,6 +9,7 @@
 ## Further results
 
 - [Where an arrow shape breaks a cycle](../output/pdf/arrow-shapes.pdf) treats partially specified type trees. [Source](interfaces.py) · [Criterion](../bridge/TLCA12/InterfaceCriterion.lean) · `python3 bridge/check.py --interfaces`
+- [Which type names can stay fixed?](../output/pdf/keeping-type-names.pdf) retains distinct atoms. [Source](colors.py) · [Criterion](../bridge/TLCA12/ColorCriterion.lean) · `python3 bridge/check.py --colors`
 - [The cost of lowering constructor order](../output/pdf/the-cost-of-lowering-order.pdf) compares unshared derivations and normal judgment height. [Source](cost.py) · [Proof size](../bridge/TLCA12/Cost.lean) · [Height](../bridge/TLCA12/Tower.lean) · `python3 bridge/check.py --cost` and `python3 bridge/check.py --height`
 
 For these papers substitute the linked script for `paper/build.py` below. Each script checks its own page count, extracted text, link annotations and exact PDF bytes. The links identify specific code revisions. Use the [replay checker](../bridge/README.md) to verify the formal roots.

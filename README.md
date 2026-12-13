@@ -28,7 +28,8 @@ The following investigations build on Peng’s theorems in his intrinsically kin
 | --- | --- | --- |
 | Can many clients keep one declaration per producer? | [Any finite acyclic system lowers to order one](research/claims/C262.md). On every cycle normal programs can force any finite order. | [When types feed back](output/pdf/when-types-feed-back.pdf) |
 | When do prescribed arrow shapes restore the guarantee? | [Exactly when they meet every cycle](research/claims/C263.md). Leaves hide their arguments and the shapes allow unused quantifiers. Labellings may include external inputs. | [Where an arrow shape breaks a cycle](output/pdf/arrow-shapes.pdf) |
-| How much can a shorter proof save? | At fixed orders s > r ≥ 1, a quadratic source proof can require a tower of s−r exponentials at the target. This counts unshared explicit proof trees. [Review status](STATE.md) | [The cost of lowering constructor order](output/pdf/the-cost-of-lowering-order.pdf) |
+| Can free type names stay distinct? | [Literal ground assignments](bridge/TLCA12/ColorCriterion.lean) survive when they meet every cycle. For simple arrows the result allows uniform padding. [Review status](STATE.md) | [Which type names can stay fixed?](output/pdf/keeping-type-names.pdf) |
+| How much can a shorter proof save? | At fixed orders s > r ≥ 1, a quadratic source proof can require a tower of s−r exponentials at the target. This counts unshared explicit proof trees. [Explicit size](research/claims/C264.md) · [Normal height](research/claims/C265.md) | [The cost of lowering constructor order](output/pdf/the-cost-of-lowering-order.pdf) |
 
 ## Verify the answer
 
