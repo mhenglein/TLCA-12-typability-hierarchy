@@ -20,6 +20,7 @@ private def bottom (V : List Kind) : Con V .star :=
 private theorem bottom_fits (V : List Kind) : (bottom V).Fits 0 := by
   simp [bottom, Con.Fits, Kind.order]
 
+-- Adapted from Xuyang Peng’s private proof in FomegaCollapse.NormalTerms.
 private theorem normal_aux (m : Tm) (n : Nat) (hn : m.Normal) (hc : m.Below n) :
     ∃ A, Ranked 0 (List.replicate n (bottom [])) m A ∧
       ((∀ b, m ≠ .lam b) → ∀ B, B.Fits 0 →
@@ -95,54 +96,63 @@ private theorem value_sub_ge {V W : List Kind} {a : Con V .star}
     _ = (show Nat from Spine.eval (a.sub s) τ) := e.symm
     _ = (show Nat from Spine.eval (a.sub s) (Spine.zeros W)) := rfl
 
-private theorem var_value {V : List Kind} {Γ : OCtx V} {i : Nat}
-    {A T : Con V .star} (h : Ranked r Γ (.var i) T)
-    (e : Γ[i]? = some A) : Spine.value A ≤ Spine.value T := by
-  generalize he : Tm.var i = v at h
-  induction h with
-  | lam | ap => contradiction
-  | var hx _ =>
-    cases he
-    rw [e] at hx
-    cases hx
+/-- Follow the body of every lambda and the operator of every application.
+The leaf names free variable i under the m binders on this path. -/
+inductive Left : Nat → Nat → Nat → Tm → Prop where
+  | here {i : Nat} : Left i 0 0 (.var i)
+  | lam {i m k t} : Left (i+1) m k t → Left i (m+1) k (.lam t)
+  | ap {i m k f x} : Left i m k f → Left i m (k+1) (.ap f x)
+
+theorem balance {V : List Kind} {Γ : OCtx V} {t : Tm} {A T : Con V .star}
+    {i m k : Nat} (h : Ranked r Γ t T)
+    (e : Γ[i]? = some A) (l : Left i m k t) :
+    Spine.value A + m ≤ Spine.value T + k := by
+  induction h generalizing i m k with
+  | var h _ =>
+    cases l
+    rw [e] at h
+    cases h
     exact Nat.le_refl _
+  | ap _ _ ih _ =>
+    cases l with
+    | ap hf =>
+      have a := ih e hf
+      rw [Spine.value_arr] at a
+      omega
+  | lam _ _ ih =>
+    cases l with
+    | lam ht =>
+      have a := ih (i := i+1) (by exact e) ht
+      rw [Spine.value_arr]
+      omega
   | gen _ _ ih =>
-    have h' := ih (A := A.ren KRen.wk) (by simp [OCtx.wk, e]) he
-    simpa only [Spine.value_all, Spine.value_ren] using h'
-  | @inst V₁ Γ₁ t₁ i₁ a₁ b₁ ht₁ hb₁ ih =>
-    have hs := value_sub_ge (V := i₁ :: V₁) (W := V₁)
-      (a := a₁) (KSub.first b₁)
-    exact Nat.le_trans (ih e he) (by
-      simpa only [Spine.value_all, Con.openAt] using hs)
-  | conv _ hc _ ih =>
-    exact Nat.le_trans (ih e he) (Nat.le_of_eq (Spine.value_conv hc))
+    simpa using ih (i := i) (A := A.ren KRen.wk) (by simp [OCtx.wk,e]) l
+  | inst b _ _ ih =>
+    have a := ih e l
+    rw [Spine.value_all] at a
+    exact Nat.le_trans a (Nat.add_le_add_right (value_sub_ge (KSub.first b)) _)
+  | conv _ eq _ ih =>
+    rw [← Spine.value_conv eq]
+    exact ih e l
 
-private theorem opening_value {V : List Kind} {Γ : OCtx V} {r : Nat} {t : Tm}
-    {A : Con V .star} (h : Ranked.Body r t Γ A) :
-    ∃ (W : List Kind) (ρ : KRen V W) (P Q : Con W .star),
-      P.Fits r ∧ Ranked.Domain r P A ∧
-        Ranked r (P :: Γ.map (Con.ren ρ)) t Q ∧
-          Spine.value A = Spine.value Q + 1 := by
-  induction h with
-  | @arr V Γ _ A B e ha hb =>
-    let ρ : KRen V V := fun ⦃_⦄ y => y
-    have hid : @Con.ren V V .star ρ = id := by
-      funext U
-      rw [Con.ren_eq_sub]
-      exact U.sub_id
-    refine ⟨V, ρ, A, B, ha,
-      .arr e KSub.identity (fun ⦃_⦄ _ h => h) ?_, ?_, ?_⟩
-    · rw [Con.sub_id]
-      exact .refl _
-    · rwa [hid, List.map_id]
-    · exact Spine.value_conv e
-  | all e _ _ ih =>
-    obtain ⟨Z, ρ, P, Q, hP, hD, ht, hv⟩ := ih
-    refine ⟨Z, (fun ⦃_⦄ x => ρ (.old x)), P, Q, hP, .all e hD, ?_, ?_⟩
-    · simpa only [OCtx.wk, List.map_map, Function.comp_def, Con.ren_ren, KRen.wk] using ht
-    · rw [Spine.value_conv e, Spine.value_all, hv]
+/-- No normality, closure or order restrictions on the raw term. -/
+theorem endBound {t : Tm} {m k : Nat} (l : Left 0 m k t)
+    (h : EndAt r (.lam t)) : m ≤ k := by
+  obtain ⟨_,A,g⟩ := h
+  exact Nat.le_of_add_le_add_left (balance g.inv_lam (i := 0) (A := A) rfl l)
 
-private def NoAt (d : Nat) : Tm → Prop
+theorem no_K (r : Nat) : ¬ EndAt r (.lam (.lam (.var 1))) :=
+  fun h => Nat.not_succ_le_zero _ (endBound (.lam .here) h)
+
+theorem no_projection_3 (r : Nat) :
+    ¬ EndAt r (.lam (.lam (.lam (.var 2)))) :=
+  fun h => Nat.not_succ_le_zero _ (endBound (.lam (.lam .here)) h)
+
+theorem no_projection_4 (r : Nat) :
+    ¬ EndAt r (.lam (.lam (.lam (.lam (.var 3))))) :=
+  fun h => Nat.not_succ_le_zero _ (endBound (.lam (.lam (.lam .here))) h)
+
+def NoAt (d : Nat) : Tm → Prop
   | .var i => i ≠ d
   | .lam t => NoAt (d + 1) t
   | .ap f x => NoAt d f ∧ NoAt d x
@@ -178,7 +188,7 @@ private theorem ren_closed_at (d : Nat) (r : Nat → Nat) {m : Tm} (hc : m.Below
     simp only [Tm.ren]
     rw [ihf d r hc.1 hr, ihx d r hc.2 hr]
 
-private theorem unused_endAt_zero {m : Tm} (hc : (.lam m : Tm).Below 0)
+theorem unused_endAt_zero {m : Tm} (hc : (.lam m : Tm).Below 0)
     (hn : (.lam m : Tm).Normal) (hu : NoAt 0 m) :
     EndAt 0 (.lam m) := by
   change m.Below 1 at hc
@@ -196,38 +206,6 @@ private theorem unused_endAt_zero {m : Tm} (hc : (.lam m : Tm).Below 0)
     exact hren
   exact ⟨[], B, .lam hb' hb.fits⟩
 
-theorem no_projection_3 (r : Nat) :
-    ¬ EndAt r (.lam (.lam (.lam (.var 2)))) := by
-  rintro ⟨V, A, h⟩
-  have h₁ : Ranked r [A] (.lam (.lam (.var 2))) A := h.inv_lam
-  obtain ⟨W, ρ, P, Q, hP, hD, h₂, e₂⟩ := opening_value h₁.body
-  obtain ⟨Z, σ, R, S, hR, hD', h₃, e₃⟩ := opening_value h₂.body
-  have hlow := var_value (A := Con.ren σ (Con.ren ρ A)) h₃ (by simp)
-  have hlow' : Spine.value A ≤ Spine.value S := by
-    simpa only [Spine.value_ren] using hlow
-  omega
-
-theorem no_projection_4 (r : Nat) :
-    ¬ EndAt r (.lam (.lam (.lam (.lam (.var 3))))) := by
-  rintro ⟨V, A, h⟩
-  have h₁ : Ranked r [A] (.lam (.lam (.lam (.var 3)))) A := h.inv_lam
-  obtain ⟨W, ρ, P, Q, hP, hD, h₂, e₂⟩ := opening_value h₁.body
-  obtain ⟨Z, σ, R, S, hR, hD', h₃, e₃⟩ := opening_value h₂.body
-  obtain ⟨U, τ, X, Y, hX, hD'', h₄, e₄⟩ := opening_value h₃.body
-  have hlow := var_value (A := Con.ren τ (Con.ren σ (Con.ren ρ A))) h₄ (by simp)
-  have hlow' : Spine.value A ≤ Spine.value Y := by
-    simpa only [Spine.value_ren] using hlow
-  omega
-
-theorem no_K (r : Nat) : ¬ EndAt r (.lam (.lam (.var 1))) := by
-  rintro ⟨V, A, h⟩
-  have hb : Ranked r [A] (.lam (.var 1)) A := h.inv_lam
-  obtain ⟨W, ρ, P, Q, hP, hD, hvb, hv⟩ := opening_value hb.body
-  have hlow := var_value (A := Con.ren ρ A) hvb (by simp)
-  have hlow' : Spine.value A ≤ Spine.value Q := by
-    simpa only [Spine.value_ren] using hlow
-  omega
-
 theorem neutral_endAt_zero {m : Tm} (hc : (.lam m : Tm).Below 0)
     (hn : (.lam m : Tm).Normal) (hneutral : ∀ b, m ≠ .lam b) :
     EndAt 0 (.lam m) := by
@@ -237,5 +215,96 @@ theorem neutral_endAt_zero {m : Tm} (hc : (.lam m : Tm).Below 0)
   have hm := flex hneutral (bottom []) (bottom_fits [])
   have hm' : Ranked 0 [bottom []] m (bottom []) := by simpa using hm
   exact ⟨[], bottom [], .lam hm' (bottom_fits [])⟩
+
+
+/-- A left-associated list of applications. -/
+def applyArgs (f : Tm) (xs : List Tm) := xs.foldl Tm.ap f
+
+/-- λz x₁ ... xₘ. z u₁ ... uₖ in the inner de Bruijn scope. -/
+def spine (m : Nat) (xs : List Tm) :=
+  Tm.lam (Nat.repeat Tm.lam m (applyArgs (.var m) xs))
+
+private theorem Left.args {i m k : Nat} {f : Tm} (h : Left i m k f)
+    (xs : List Tm) : Left i m (k+xs.length) (applyArgs f xs) := by
+  induction xs generalizing f k with
+  | nil => exact h
+  | cons x xs ih =>
+    simpa [applyArgs,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using
+      ih (Left.ap (x := x) h)
+
+private theorem Left.binders {k : Nat} {t : Tm} (m i : Nat) (h : Left (i+m) 0 k t) :
+    Left i m k (Nat.repeat Tm.lam m t) := by
+  induction m generalizing i with
+  | zero => exact h
+  | succ m ih =>
+    apply Left.lam
+    apply ih
+    rwa [Nat.add_assoc,Nat.add_comm 1]
+
+theorem spineBound {m r : Nat} {xs : List Tm} (h : EndAt r (spine m xs)) :
+    m ≤ xs.length := by
+  apply endBound _ h
+  apply Left.binders
+  simpa only [Nat.zero_add] using (Left.here (i := m)).args xs
+
+private def receiver : Nat → Con [] .star
+  | 0 => bottom []
+  | m+1 => .arr (bottom []) (receiver m)
+
+private theorem fits (n : Nat) : (receiver n).Fits 0 := by
+  induction n with
+  | zero => exact bottom_fits _
+  | succ n ih => exact ⟨bottom_fits _,ih⟩
+
+private theorem run {Γ : OCtx []} {xs : List Tm} {f : Tm} {m : Nat}
+    (op : Ranked 0 Γ f (receiver m)) (num : m ≤ xs.length)
+    (arg : ∀ u ∈ xs, Ranked 0 Γ u (bottom [])) :
+    Ranked 0 Γ (applyArgs f xs) (bottom []) := by
+  induction xs generalizing f m with
+  | nil =>
+    have : m = 0 := Nat.eq_zero_of_le_zero num
+    subst m
+    exact op
+  | cons u xs ih =>
+    have a := arg u List.mem_cons_self
+    have b := fun x h => arg x (List.mem_cons_of_mem _ h)
+    cases m with
+    | zero =>
+      have g : Ranked 0 Γ f (.arr (bottom []) (bottom [])) :=
+        .inst _ op ⟨bottom_fits _,bottom_fits _⟩
+      exact ih (m := 0) (.ap g a) (Nat.zero_le _) b
+    | succ m =>
+      exact ih (m := m) (.ap op a) (Nat.le_of_succ_le_succ num) b
+
+private theorem wrap {Γ : OCtx []} {t : Tm} {m : Nat}
+    (h : Ranked 0 (List.replicate m (bottom []) ++ Γ) t (bottom [])) :
+    Ranked 0 Γ (Nat.repeat Tm.lam m t) (receiver m) := by
+  induction m generalizing Γ with
+  | zero => exact h
+  | succ m ih =>
+    apply Ranked.lam _ (bottom_fits _)
+    apply ih
+    rwa [List.replicate_succ',List.append_assoc] at h
+
+/-- If none of the arguments mentions z and all are neutral normal terms,
+the order-independent obstruction is complete, with no size restriction. -/
+theorem spine_iff {m : Nat} {xs : List Tm} (r : Nat)
+    (args : ∀ u ∈ xs, u.Below m ∧ u.Normal ∧ ∀ b, u ≠ .lam b) :
+    EndAt r (spine m xs) ↔ m ≤ xs.length := by
+  refine ⟨spineBound,fun n => EndAt.mono (i := 0) ?_ (Nat.zero_le _)⟩
+  refine ⟨[],receiver m,.lam (wrap ?_) (fits m)⟩
+  have init : Ranked 0 (List.replicate m (bottom []) ++ [receiver m])
+      (.var m) (receiver m) := .var (by rw [List.getElem?_append_right] <;> simp) (fits m)
+  apply run init n
+  intro u hu
+  obtain ⟨scope,norm,head⟩ := args u hu
+  obtain ⟨_,_,body⟩ := normal_aux u m norm scope
+  have ready := body head _ (bottom_fits [])
+  have f := ready.rename (Δ := List.replicate m (bottom []) ++ [receiver m]) id
+    (fun i _ h => by
+      change (_ ++ _)[i]? = _
+      rw [List.getElem?_append_left (List.getElem?_eq_some_iff.mp h).choose]
+      exact h)
+  rwa [ren_closed_at m id scope (fun _ _ => rfl)] at f
 
 end TLCA12.MinBound
