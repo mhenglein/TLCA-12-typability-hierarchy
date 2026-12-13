@@ -1168,6 +1168,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Determine whether every order obstruction for the retained variable tests has a repeatable walk.
 
+- [C287: Exact descent for the retained variable test on a one-slot loop](../research/claims/C287.md) (established)
+  - Owner: unassigned
+  - Next: Can a program at the comparison edge encode a network with uniform giving and taking words?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

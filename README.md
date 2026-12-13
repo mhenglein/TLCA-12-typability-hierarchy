@@ -10,13 +10,13 @@ It can preserve relationships between types and shorten proofs. The following re
 
 - **Shared substitutions.** Derive the inputs and result from one type by sequences of substitutions. [A prefix test](research/claims/C268.md) tells exactly when every program can descend to order one. Otherwise even β-normal programs can require every positive order. The same test [classifies finite closed type assignments](research/claims/C269.md).
 - **Composition.** With substitutions at both ends of a link, a [finite prefix test](research/claims/C281.md) decides when all programs can use ordinary shared types at the same order, [even on cycles](research/claims/C280.md). Failure gives a β-normal example that passes the local equations in System F but has no ordinary solution in Fω. [Lowering arbitrary source orders](research/claims/C279.md) to one fixed positive order also requires acyclicity. [Receiving substitutions alone](research/claims/C275.md) give a simpler path test.
-- **Feedback.** A [closed walk](research/claims/C285.md) that [runs twice](research/claims/C282.md) forces [every positive least order on β-normal programs](research/claims/C286.md) with the substituted tests retained. Two opposite slots can do this together even when neither succeeds alone.
+- **Feedback.** A [closed walk](research/claims/C285.md) that [runs twice](research/claims/C282.md) forces [every positive least order on β-normal programs](research/claims/C286.md) with the substituted tests retained. For [one input](research/claims/C287.md) this criterion is exact for the variable test. If the words have no common extension, every solution descends to order one. Two opposite slots can force every order together even though each admits descent alone.
 - **Exact types.** [Atomic assumptions](bridge/TLCA12/Atomic.lean) can all stay fixed. So can an atomic result. This settles the [single-use projection question](bridge/TLCA12/Selected.lean).
 - **Shared declarations.** With one producer per vertex, every solvable [finite network](research/claims/C262.md) descends exactly when it has no directed cycle. [Prescribed arrow shapes](research/claims/C263.md) can break cycles.
 - **Small examples.** [Thirteen syntax nodes](research/claims/C277.md) suffice for an endomorphism at order one that System F cannot type as an endomorphism. [At least eight](research/claims/C278.md) are necessary for closed normal terms. [Shorter witnesses](research/claims/C276.md) also separate every higher pair of adjacent orders.
 - **Proof size.** At fixed orders s > r ≥ 1, [linear proofs with sharing](research/claims/C267.md) at s can require a tower of s−r exponentials at r. [Explicit trees](research/claims/C264.md) and [normalized type heights](research/claims/C265.md) have separate bounds.
 
-**Open.** When can we lower order while [keeping the same substitution tests](research/claims/C273.md) at both ends? Arbitrary type equations, literal unpadded simple arrows, repeated projection calls and minimum witness sizes remain open. [Research status](STATE.md)
+**Open.** On arbitrary graphs, when can we lower order while [keeping the same substitution tests](research/claims/C273.md) at both ends? Arbitrary type equations, literal unpadded simple arrows, repeated projection calls and minimum witness sizes remain open. [Research status](STATE.md)
 
 ## Papers and editable sources
 
@@ -26,6 +26,7 @@ It can preserve relationships between types and shorten proofs. The following re
 | [Which substitution paths preserve typability?](output/pdf/substitution-paths.pdf) | [Source](paper/substitution-paths.tex) | `--schemes` |
 | [When do separate type checks compose?](output/pdf/substitution-networks.pdf) | [Source](paper/substitution-networks.tex) | `--offsets` |
 | [When do substitutions on both sides preserve sharing?](output/pdf/two-sided-substitutions.pdf) | [Source](paper/two-sided-substitutions.tex) | `--offsets` |
+| [When does a single type comparison preserve the order hierarchy?](output/pdf/one-slot.pdf) | [Source](paper/one-slot.tex) | `--offsets` |
 | [Finite copies and closed walks in polymorphic type assignment](output/pdf/finite-copies.pdf) | [Source](paper/finite-copies.tex) | `--offsets` |
 | [Two traversals suffice for repeatable feedback in polymorphic typing](output/pdf/repeatable-circuits.pdf) | [Source](paper/repeatable-circuits.tex) | `--offsets` |
 | [Which type names can stay fixed?](output/pdf/keeping-type-names.pdf) | [Source](paper/keeping-type-names.tex) | `--colors`, `--atomic` |

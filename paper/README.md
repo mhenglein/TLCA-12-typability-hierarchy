@@ -14,6 +14,7 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
 | Short normal witnesses for the endomorphism hierarchy | [Source](small-endomorphisms.tex) | [PDF](../output/pdf/small-endomorphisms.pdf) | `--small` |
 | When do substitutions on both sides preserve sharing? | [Source](two-sided-substitutions.tex) | [PDF](../output/pdf/two-sided-substitutions.pdf) | `--offsets` |
+| When does a single type comparison preserve the order hierarchy? | [Source](one-slot.tex) | [PDF](../output/pdf/one-slot.pdf) | `--offsets` |
 | Finite copies and closed walks in polymorphic type assignment | [Source](finite-copies.tex) | [PDF](../output/pdf/finite-copies.pdf) | `--offsets` |
 | Two traversals suffice for repeatable feedback in polymorphic typing | [Source](repeatable-circuits.tex) | [PDF](../output/pdf/repeatable-circuits.pdf) | `--offsets` |
 
