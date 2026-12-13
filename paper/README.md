@@ -14,9 +14,11 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
 | Short normal witnesses for the endomorphism hierarchy | [Source](small-endomorphisms.tex) | [PDF](../output/pdf/small-endomorphisms.pdf) | `--small` |
 | When do substitutions on both sides preserve sharing? | [Source](two-sided-substitutions.tex) | [PDF](../output/pdf/two-sided-substitutions.pdf) | `--offsets` |
-| When does a single type comparison preserve the order hierarchy? | [Source](one-slot.tex) | [PDF](../output/pdf/one-slot.pdf) | `--offsets` |
+| When does a shared type comparison preserve the order hierarchy? | [Source](one-slot.tex) | [PDF](../output/pdf/one-slot.pdf) | `--offsets` |
 | Finite copies and closed walks in polymorphic type assignment | [Source](finite-copies.tex) | [PDF](../output/pdf/finite-copies.pdf) | `--offsets` |
 | Two traversals suffice for repeatable feedback in polymorphic typing | [Source](repeatable-circuits.tex) | [PDF](../output/pdf/repeatable-circuits.pdf) | `--offsets` |
+
+The [shared comparison paper](one-slot.tex) covers one slot and finite networks with a common giving word and a common taking word. Sections 7–9 separate order descent with variable tests retained from recovery of ordinary sharing.
 
 Section 6 of [Finite copies and closed walks](finite-copies.tex) gives normal programs for all successful walks. The general translation in Section 3 uses bindings and need not preserve normality.
 
