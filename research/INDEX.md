@@ -1092,6 +1092,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Find upper bounds for minimum target tables.
 
+- [C268: A prefix test for lowering shared substitution paths](../research/claims/C268.md) (established)
+  - Owner: unassigned
+  - Next: Classify several simultaneous judgments sharing the same actions.
+
+- [C269: Finite interpolation of closed types at prescribed words](../research/claims/C269.md) (established)
+  - Owner: unassigned
+  - Next: Allow open targets with a distinguished set of rigid constructor variables.
+
+- [C270: Compiling instance demands to one endomorphism](../research/claims/C270.md) (established)
+  - Owner: unassigned
+  - Next: Exploit the compiler to shorten witnesses and prove lower bounds.
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

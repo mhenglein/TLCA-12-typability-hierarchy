@@ -10728,6 +10728,70 @@
       "reviews": [
         "reviews/2026-12-13-names-and-sharing.md"
       ]
+    },
+    {
+      "id": "C268",
+      "title": "A prefix test for lowering shared substitution paths",
+      "status": "established",
+      "path": "research/claims/C268.md",
+      "owner": "",
+      "next_step": "Classify several simultaneous judgments sharing the same actions.",
+      "depends_on": [
+        "C264"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SchemeCriterion.lean",
+        "bridge/TLCA12/SchemeWords.lean",
+        "bridge/TLCA12/SchemeRun.lean",
+        "bridge/TLCA12/SchemeTests.lean",
+        "paper/substitution-paths.tex",
+        "output/pdf/substitution-paths.pdf",
+        "bridge/TLCA12/SchemeExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-paths.md"
+      ]
+    },
+    {
+      "id": "C269",
+      "title": "Finite interpolation of closed types at prescribed words",
+      "status": "established",
+      "path": "research/claims/C269.md",
+      "owner": "",
+      "next_step": "Allow open targets with a distinguished set of rigid constructor variables.",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/SchemeLabels.lean",
+        "bridge/TLCA12/SchemeDetector.lean",
+        "bridge/TLCA12/SchemeStates.lean",
+        "bridge/TLCA12/SchemeTrace.lean",
+        "bridge/TLCA12/SchemeTests.lean",
+        "paper/substitution-paths.tex",
+        "output/pdf/substitution-paths.pdf",
+        "bridge/TLCA12/SchemeExamples.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-paths.md"
+      ]
+    },
+    {
+      "id": "C270",
+      "title": "Compiling instance demands to one endomorphism",
+      "status": "established",
+      "path": "research/claims/C270.md",
+      "owner": "",
+      "next_step": "Exploit the compiler to shorten witnesses and prove lower bounds.",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/Scheme.lean",
+        "bridge/TLCA12/SchemePrefix.lean",
+        "bridge/TLCA12/SchemeTests.lean",
+        "paper/substitution-paths.tex",
+        "output/pdf/substitution-paths.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-paths.md"
+      ]
     }
   ]
 }

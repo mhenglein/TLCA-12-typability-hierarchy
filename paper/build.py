@@ -18,6 +18,7 @@ OUTPUT = ROOT / "output/pdf"
 LOCAL = "https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/"
 PENG = "https://github.com/Galuisss/fomega-typability-lean/blob/2225cccf2680b0c17fd527a4fefc0938a7318b00/"
 PAPER = "https://hexagonmath.org/pdf/2612.01358v1"
+MESSNER = "https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui/Ulmer_Informatik_Berichte/1997/UIB_1997-01.pdf"
 TLCA = "https://tlca.di.unito.it/opltlca/opltlcasu19.html"
 FONT_URL = "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip"
 FONT_HASH = "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
@@ -40,7 +41,7 @@ def fonts(archive, dest):
 
 def check_link(url):
     if not url.startswith(LOCAL):
-        if not url.startswith((PENG, PAPER, TLCA)):
+        if not url.startswith((PENG, PAPER, TLCA, MESSNER)):
             raise ValueError(f"Unexpected reference {url}")
         return
     rev, _, suffix = url.removeprefix(LOCAL).partition("/")
