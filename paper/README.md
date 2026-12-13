@@ -2,7 +2,11 @@
 
 [Read the four-page PDF](../output/pdf/why-higher-order-types-can-disappear.pdf). It is an explanatory companion to [Xuyang Peng’s paper](https://hexagonmath.org/pdf/2612.01358v1). Peng proved both central results. The authors of the local comparison use his [pinned development](../bridge/lake-manifest.json) through Lake.
 
-## Follow the argument
+## When types feed back
+
+[The network paper](../output/pdf/when-types-feed-back.pdf) proves the classification of least orders for simultaneous judgments. [Build source](networks.py) · [Network proof](../bridge/TLCA12/NetworkSpectrum.lean). Use the same dependencies as below, substituting `paper/networks.py` for `paper/build.py`. The PDF links to the checked proof revision. The network replay runs with `python3 bridge/check.py --networks`.
+
+## Follow the companion argument
 
 | Page | Mathematical question | What to inspect |
 | --- | --- | --- |
