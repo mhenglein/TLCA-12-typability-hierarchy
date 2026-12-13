@@ -40,6 +40,7 @@ jobs:
           python3 paper/interfaces.py --check
           python3 paper/cost.py --check
           python3 paper/colors.py --check
+          python3 paper/shared.py --check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tlca12-companion
@@ -49,5 +50,6 @@ jobs:
             output/pdf/arrow-shapes.pdf
             output/pdf/the-cost-of-lowering-order.pdf
             output/pdf/keeping-type-names.pdf
+            output/pdf/sharing-proofs.pdf
           if-no-files-found: error
           retention-days: 30
