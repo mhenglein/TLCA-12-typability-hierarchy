@@ -17,6 +17,8 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | Finite copies and closed walks in polymorphic type assignment | [Source](finite-copies.tex) | [PDF](../output/pdf/finite-copies.pdf) | `--offsets` |
 | Two traversals suffice for repeatable feedback in polymorphic typing | [Source](repeatable-circuits.tex) | [PDF](../output/pdf/repeatable-circuits.pdf) | `--offsets` |
 
+Section 6 of [Finite copies and closed walks](finite-copies.tex) gives normal programs for all successful walks. The general translation in Section 3 uses bindings and need not preserve normality.
+
 ## Build from source
 
 [Download all sources as a ZIP](../output/latex/tlca12-sources.zip). Unpack the archive and run `tectonic why-higher-order-types-can-disappear.tex` to build the companion. Each article is self-contained with [the shared style](tlca12.sty) and [BibTeX entries](references.bib). [BUILD.txt](BUILD.txt) gives the command for all articles. No separate font archive, figures or repository checkout is needed for the TeX build.

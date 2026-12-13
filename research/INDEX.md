@@ -1154,7 +1154,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C283: A repeatable circuit forces all positive orders with the tests retained](../research/claims/C283.md) (established)
   - Owner: unassigned
-  - Next: C285 handles repeated visits with general programs. Can normal definitions also suffice?
+  - Next: C286 covers normal witnesses on repeated visits. Is a repeatable walk necessary for failure of variable-test descent?
 
 - [C284: Finitely many copies per vertex preserve ordinary typing and reflect variable tests](../research/claims/C284.md) (established)
   - Owner: unassigned
@@ -1163,6 +1163,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C285: Closed walks characterize repeatable circuits after finite copying and force every positive order](../research/claims/C285.md) (established)
   - Owner: unassigned
   - Next: Classify descent with the tests retained when there is no repeatable closed walk, starting with one mismatched loop.
+
+- [C286: Repeatable closed walks force all positive least orders using normal terms](../research/claims/C286.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether every order obstruction for the retained variable tests has a repeatable walk.
 
 ## Experiments
 

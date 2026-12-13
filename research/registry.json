@@ -11100,7 +11100,7 @@
       "status": "established",
       "path": "research/claims/C283.md",
       "owner": "",
-      "next_step": "C285 handles repeated visits with general programs. Can normal definitions also suffice?",
+      "next_step": "C286 covers normal witnesses on repeated visits. Is a repeatable walk necessary for failure of variable-test descent?",
       "depends_on": [
         "C268",
         "C273",
@@ -11171,6 +11171,38 @@
       ],
       "reviews": [
         "reviews/2026-12-13-fold.md"
+      ]
+    },
+    {
+      "id": "C286",
+      "title": "Repeatable closed walks force all positive least orders using normal terms",
+      "status": "established",
+      "path": "research/claims/C286.md",
+      "owner": "",
+      "next_step": "Determine whether every order obstruction for the retained variable tests has a repeatable walk.",
+      "depends_on": [
+        "C268",
+        "C283",
+        "C284",
+        "C285"
+      ],
+      "evidence": [
+        "bridge/TLCA12/WalkNormalSub.lean",
+        "bridge/TLCA12/WalkNormalField.lean",
+        "bridge/TLCA12/WalkNormalSyntax.lean",
+        "bridge/TLCA12/WalkNormalApply.lean",
+        "bridge/TLCA12/WalkNormalPair.lean",
+        "bridge/TLCA12/WalkNormalTuple.lean",
+        "bridge/TLCA12/WalkNormalRoute.lean",
+        "bridge/TLCA12/WalkNormalCell.lean",
+        "bridge/TLCA12/WalkNormalRecover.lean",
+        "bridge/TLCA12/WalkNormalProgram.lean",
+        "bridge/TLCA12/WalkNormalHierarchy.lean",
+        "paper/finite-copies.tex",
+        "output/pdf/finite-copies.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-normal-walk.md"
       ]
     }
   ]
