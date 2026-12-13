@@ -1,0 +1,462 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{When do substitutions on both sides preserve sharing?}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A producer and a client may agree on a type only after each has
+applied a sequence of substitutions. We characterize the finite
+networks for which such local checks always suffice to assign one
+ordinary declaration per producer at a fixed positive order.
+The graph must be acyclic and a prefix test must succeed on every
+dependent pair of substitution letters. On an acyclic graph the test
+either preserves each constructor order exactly or admits a single
+normal labelling that passes all local equations in System F but
+has no ordinary solution in \(F_\omega\). Even a chain can fail.
+The proof synchronizes the separately computed words and constructs
+typed counterexamples for both ways the test can fail.
+\end{abstract}
+
+\section{A conflict on a chain}
+
+Consider three program definitions in succession. The first returns
+\(\Delta=\lambda x.x\,x\), the second relays its input, and the third
+applies its input to a fresh copy of \(\Delta\).
+In an ordinary typing with one declaration per definition, substitution
+would give a typing of \(\Delta\,\Delta\), which is impossible.
+
+Now put \(I=\forall X.X\to X\) and \(H=I\to I\).
+In System F we have \(\Delta:H\), by instantiating the operator
+\(x:I\) at \(I\). Assign the relay a type variable \(P\).
+Let the first comparison act on the receiving type by \(a\), and the
+second on the producing type by \(b\). For distinct dependent letters
+\(a,b\) set
+\[
+              P\cdot a=H,\qquad P\cdot b=H\to I .
+\]
+The last client can assume \(H\to I\) and return \(I\).
+Both local comparisons are literal equalities. There is no branch
+in this graph. The obstruction is a disagreement between the two
+uses of the relay's declaration.
+
+How general is this phenomenon? Peng's solution of Urzyczyn's
+problem~\cite{tlca,peng} permits an arbitrary new typing of the
+same raw term at order one. Requiring one type on both sides of an
+arrow instead detects every positive order~\cite{peng,lean}.
+We ask about a finite family of judgments with a shared action of
+substitutions. The earlier paper
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe73a1170088c4b8afd87e0d69e7eb3a0c2cccb1/output/pdf/substitution-networks.pdf}{\emph{When do separate type checks compose?}}
+characterized ordinary sharing when the substitutions act only at the
+receiving end. We allow arbitrary words at both ends.
+The new operation is to remove the part of a supplier's requirement
+already met by the producing word. The remaining suffix passes on to
+the client. This explains both the chain above and the success of
+the test when the letters \(a,b\) must commute.
+
+\section{Judgments and the criterion}
+
+Use Curry assignment to pure \(\lambda\)-terms with constructor
+\(\beta\)-conversion. A proper type has kind \(*\), of order zero.
+The order of \(i\to j\) is
+\(\max\{1+\operatorname{ord}(i),\operatorname{ord}(j)\}\).
+The fragment \(F_i\) bounds the orders of constructors used,
+quantified kinds and instantiating constructors by \(i\).
+Thus \(F_0\) is System F. We allow free type parameters.
+
+An alphabet has decidable equality and a reflexive symmetric
+dependence relation. Letters unrelated by dependence are independent.
+A single action on a finite kind context assigns each letter a
+kind-preserving simultaneous substitution of the context into itself.
+Read \(A\cdot ab=(A\cdot a)\cdot b\). Independent letters must commute
+up to constructor conversion on every proper type. At order \(i\)
+every image of a parameter of order at most \(i\) must fit that bound.
+
+\begin{definition}\label{def:network}
+Fix finite vertex and port sets. A vertex has an ordered list of
+ports. Each port \(e\) specifies its supplier \(u\), a giving word
+\(a_e\) and a taking word \(b_e\). Each occurrence at \(v\) gives an
+edge \(e:u\to v\). Repetitions are allowed. A labelling \(p\) gives
+each vertex a raw term or leaves it external. A term using a variable
+outside the list cannot pass the typing checks.
+A total normal labelling gives every vertex a \(\beta\)-normal term.
+
+Choose a proper type \(A_v\) at every vertex and \(B_e\) at every
+port. Type each given term at \(A_v\) under the listed \(B_e\)'s.
+Write \(L_i(p)\) or \(V_i(p)\) for existence of such data and one
+action at order \(i\) satisfying, respectively,
+\begin{align}
+    A_u\cdot a_e &= B_e\cdot b_e , \label{eq:literal}\\
+    x:A_u\cdot a_e &\ \vdash_i x:B_e\cdot b_e . \label{eq:variable}
+\end{align}
+The first equality is literal. The second test permits all the
+polymorphic variable rules. Both apply to every port, even one
+absent from all lists. The types and derivations must fit \(i\).
+Ordinary sharing \(O_i(p)\) uses \(B_e=A_u\) and identity actions.
+Write \(O_\omega(p)\) for the ordinary unbounded version.
+Cycles express simultaneous typing constraints.
+\end{definition}
+
+\begin{definition}[Projected test]\label{def:test}
+On an acyclic graph fix a dependent pair of letters, allowing equal
+letters. Project words by deleting all other letters. Write
+\(\alpha_e,\beta_e\) for the projections of \(a_e,b_e\).
+Visit suppliers before clients, assigning a word \(s_v\) at each
+vertex. The empty word is \(\epsilon\).
+\begin{enumerate}
+\item For each incoming \(e:u\to v\), require \(\alpha_e\) and
+\(s_u\) to be comparable by prefix. Form the block
+\begin{equation}\label{eq:block}
+       d_e=\beta_e\,\operatorname{drop}_{|\alpha_e|}(s_u),
+\end{equation}
+where dropping at least the word length leaves \(\epsilon\).
+\item Require the blocks at \(v\) to be pairwise comparable by
+prefix. Take \(s_v\) to be a longest one, or \(\epsilon\) if there
+are none.
+\end{enumerate}
+Write \(\mathcal P\) for success on every dependent pair.
+For an implementation it suffices to inspect pairs from the letters
+occurring on the edges, including their diagonal pairs. A projection
+with only one occurring letter is already a diagonal projection.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Fix \(r\ge1\). Let \(R_i(p)\) be any property satisfying
+\(L_i(p)\Rightarrow R_i(p)\Rightarrow V_i(p)\) for every \(i,p\).
+Then
+\[
+ \bigl[\forall p\ ((\exists i\ R_i(p))\Rightarrow O_r(p))\bigr]
+ \quad\Longleftrightarrow\quad
+ \text{the graph is acyclic and satisfies }\mathcal P .
+\]
+For necessity it suffices to test total normal labellings passing
+the literal equations at some order.
+
+On an acyclic graph there is a dichotomy.
+\begin{enumerate}
+\item If \(\mathcal P\) holds, then \(R_i(p)\iff O_i(p)\) for all
+\(p\) and all \(i\ge0\).
+\item Otherwise there is one total normal labelling \(p\) such that
+\(L_i(p)\) holds for every \(i\ge0\) and \(O_\omega(p)\) fails.
+\end{enumerate}
+\end{theorem}
+
+\section{Synchronizing the projections}
+
+Write \(p\sim q\) if adjacent independent letters can be swapped
+to pass from \(p\) to \(q\). A trace is an equivalence class under
+\(\sim\). A trace prefix of \(q\) is a word \(p\) with
+\(q\sim pt\) for some \(t\). Projection onto a dependent pair
+respects \(\sim\). Call words compatible if their projections on
+every such pair are comparable by prefix.
+
+\begin{lemma}\label{lem:join}
+A finite pairwise compatible family has a common trace extension
+\(z\). On each dependent pair the projection of \(z\) is a longest
+projection among the inputs. For an empty family take \(\epsilon\).
+\end{lemma}
+\begin{proof}
+For two words, trace factorization~\cite[Lemma~3.1]{messner} gives
+representatives \(px,py\) with every letter of \(x\) independent of
+every letter of \(y\). To see this, consider the first letter of the
+first word. If present in the second word, its first occurrence can
+be moved to the front, since an intervening dependent letter would
+violate comparability. Cancel this letter and induct. If absent,
+it is independent of the entire second word by the same test.
+Induct without it and put it at the start of the first residual suffix.
+Now \(pxy\sim pyx\) is an extension and its projection is one of the
+two given projections. Thus it stays compatible with each remaining
+word. Iterate.
+\end{proof}
+
+\begin{definition}\label{def:schedule}
+A schedule assigns one word \(t_v\) to each vertex. For every incident
+port \(e:u\to v\) there must exist words \(w,z\) with
+\begin{equation}\label{eq:schedule}
+             t_v\sim b_e w,\qquad a_e w\sim t_u z .
+\end{equation}
+\end{definition}
+
+\begin{proposition}\label{prop:sync}
+On an acyclic graph the projected test succeeds if and only if
+there exists a schedule.
+\end{proposition}
+\begin{proof}
+Assume success. Process vertices in topological order. Our induction
+invariant is that on every dependent pair, each processed \(t_u\)
+projects to the selected word \(s_u\) for that pair. At sources take
+\(t_u=\epsilon\).
+For \(e:u\to v\), the giving word \(a_e\) and \(t_u\) are compatible.
+Choose their extension \(a_e w_e\sim t_u z_e\) by \cref{lem:join}.
+On a fixed pair, this extension projects to the longer of
+\(\alpha_e,s_u\). Cancelling \(\alpha_e\) leaves precisely
+\(\operatorname{drop}_{|\alpha_e|}(s_u)\).
+Consequently each \(b_e w_e\) projects to \(d_e\) in
+\cref{eq:block}. These words are pairwise compatible. Applying
+\cref{lem:join} again gives a word \(t_v\) projecting to each
+selected longest block. If \(t_v\sim b_e w_e q_e\), use
+\(w=w_e q_e,\ z=z_e q_e\) in \cref{eq:schedule}.
+
+Conversely fix a schedule and one projection, denoted by a bar.
+At every vertex the greedy word \(s_v\) is a prefix of
+\(\bar t_v\). Indeed, assuming this at a supplier, both \(s_u\)
+and \(\alpha_e\) are prefixes of \(\alpha_e\bar w\).
+The residual of \(s_u\) after dropping \(|\alpha_e|\) letters
+is a prefix of \(\bar w\). Hence every block at the client is a
+prefix of \(\bar t_v\), which proves the claim by induction.
+\end{proof}
+
+\begin{lemma}\label{lem:close}
+A schedule implies \(V_i(p)\Rightarrow O_i(p)\) at every order,
+even in the presence of cycles.
+\end{lemma}
+\begin{proof}
+Act by \(t_v\) on the whole judgment at \(v\).
+Applying \(w\) to \cref{eq:variable} and using \cref{eq:schedule}
+gives
+\[
+       x:(A_u\cdot t_u)\cdot z\ \vdash_i x:B_e\cdot t_v .
+\]
+Declare \(u\) at the universal closure of \(A_u\cdot t_u\).
+This allows the instance \(z\) at the indicated occurrence.
+Any unused ambient parameters above the bound can be removed first.
+Indeed fitting types contain none, and projecting substitution images
+onto the remaining parameters preserves the displayed judgments.
+Substitute the variable derivations at all slots.
+The new input declarations are closed, so we may generalize the
+result over the same parameters. This produces the chosen declaration
+of \(v\) at the original order. All term syntax is unchanged.
+\end{proof}
+
+\begin{example}\label{ex:chain}
+For a chain with edge pairs \((x,u),(y,w)\), the only comparison
+that can fail is between \(u\) and \(y\). The outer words \(x,w\)
+are arbitrary. In a single layer where every supplier has no
+inputs, the only tests are pairwise compatibility of the taking
+words at each client. Such a layer may have shared suppliers.
+
+For example, let one supplier feed two slots with taking words
+\(a\) and \(ab\). For arbitrary giving words choose \(t_u=\epsilon\)
+and \(t_v=ab\). The two residual words at the slots are \(b\) and
+\(\epsilon\). If the first giving word is \(a\), and \(a,b\) are
+distinct and dependent, it does not commute with the second taking
+word \(ab\). The schedule still works. Thus commutation of every
+giving word with every taking word would be too strong a requirement.
+\end{example}
+
+\section{From failure to a normal program}
+
+Fix a failing pair. Only the two watched letters will act
+nontrivially. They are dependent, so every required commutation
+holds. Compute \(s_v\) at every vertex even after a failure.
+Ignore ports whose giving comparison fails when selecting a longest
+block, taking \(\epsilon\) if no candidate remains. Thus a nonempty
+\(s_v\) always comes from a matched port. At some vertex \(v\) either
+a giving comparison fails or two matched blocks are incomparable.
+This convention includes every possible tie choice.
+
+Put \(F(T)=T\to I\), let \(g_0=\Delta\), and set
+\(g_{j+1}=\lambda x.x\,g_j\). Each \(g_j\) is closed and normal
+and has type \(F^{2j+1}(I)\) in System F. For the induction step,
+take \(x:F^{2j+2}(I)\). But \(g_{j+1}\,g_{j+1}\) reduces in two steps
+to \(g_j\,g_j\). Subject reduction and the impossibility of typing
+\(\Delta\,\Delta\) exclude every \(g_j\,g_j\). The latter impossibility
+also follows from Peng's collapse and head normalization at order
+one~\cite{peng,lean}.
+
+\subsection{What a table of types must do}
+
+Write \(K(s)\) for a type indexed by a projected word, with
+\(K(\epsilon)=F^{2n+1}(I)\) for a fixed \(n\).
+We only need the finitely many supplier words and port blocks,
+together with their suffixes. For a watched letter \(c\) require
+\begin{equation}\label{eq:strip}
+                      K(cq)\cdot c=K(q).
+\end{equation}
+Set \(A_u=K(s_u)\). At each matched port use \(B_e=K(d_e)\).
+Equation~\eqref{eq:strip} gives
+\[
+         K(d_e)\cdot b_e
+         =K(\operatorname{drop}_{|\alpha_e|}(s_u))
+         =K(s_u)\cdot a_e .
+\]
+When the giving word is longer, its remaining letters act on the
+closed type \(K(\epsilon)\). This is why an empty residual suffices.
+
+\begin{lemma}\label{lem:delay}
+For the two-letter action above, consider any finite list of remaining
+ports whose receiving types are free to choose. One can extend the
+context and action to satisfy these equations while preserving the
+earlier equalities under the common renaming.
+\end{lemma}
+\begin{proof}
+For any old proper type \(T\) and any taking word \(b\) we need
+a preimage \(B\) with \(B\cdot b=T\). Ignore unwatched letters.
+For the empty word take \(T\). For \(cq\), first obtain a preimage
+\(U\) under \(q\). Add a fresh ground variable, mapped to \(U\)
+by either watched letter. Extend the old images by weakening and
+let every unwatched letter act identically. Old equations persist
+under this renaming. The new variable is the required preimage.
+Apply this construction in turn with \(T=A_u\cdot a_e\) at each
+remaining port. Repeated occurrences use the same preimage.
+\end{proof}
+
+\subsection{A wrong giving letter}
+
+Take \(n=0\). For each nonempty listed suffix use a distinct
+ground type variable as \(K(s)\). Define its image under the
+matching first letter by \cref{eq:strip}. A wrong watched letter
+sends it to \(H\to I\). Once the mismatch is reached, the result
+is closed. Thus at any unmatched port we may use \(B_e=H\to I\).
+In particular at the failing client we can apply the chosen port
+to \(g_0:H\), obtaining \(I\).
+
+\subsection{Incomparable blocks from matched ports}
+
+Here we recall the construction for rejoining paths from
+\emph{When do separate type checks compose?} We need it even
+if both inputs came from one supplier. Remove a longest common
+prefix \(p\) from the two blocks. Orient the remainders \(L,R\)
+so that \(|L|\le |R|\). They start with different letters.
+We require
+\begin{equation}\label{eq:force}
+                          K(pL)=F(K(pR)).
+\end{equation}
+
+Identify \(tL\) and \(tR\) for every word \(t\), taking equivalence
+closure, and denote classes by brackets. With \(d=|R|-|L|\) define
+\[
+ h(q)=
+ \begin{cases}
+   \lfloor |q|/d\rfloor & d>0,\\
+   2|q|+\mathbf 1_{\{R\text{ is a suffix of }q\}} & d=0 .
+ \end{cases}
+\]
+Then \(h(tR)=h(tL)+1\), and prepending a letter never decreases
+the level. For \(cq\) consider the triple
+\((c,[q],h(cq)-h(q))\).
+A generating pair with \(t\ne\epsilon\) has equal triples, because
+the same unit change occurs at both the word and the tail.
+Only \(L,R\) themselves can contribute unequal triples.
+Identify their two triples temporarily. Along an equivalence chain
+this merged value is constant. When the endpoints start with the
+same letter their original triples must agree, since the two
+exceptional triples have distinct first components.
+
+Choose an odd \(N=2n+1\) at least as large as the levels of all
+listed words and suffixes. Assign a ground parameter \(X_{[q]}\)
+to each represented nonempty class. The empty word has a singleton
+class, for which take \(X_{[\epsilon]}=I\). Put
+\[
+ K(q)=F^{N-h(q)}(X_{[q]}),\qquad
+ X_{[cq]}\cdot c=F^{h(cq)-h(q)}(X_{[q]}).
+\]
+The triples make the latter definition unambiguous on represented
+transitions. Other watched images can be chosen arbitrarily.
+Direct substitution proves \cref{eq:strip}, and the unit change
+in level proves \cref{eq:force}. Fill the unmatched ports by
+\cref{lem:delay}. The client can now apply the port with block
+\(pL\) to the port with block \(pR\), obtaining \(I\).
+
+\subsection{Assembling the labelling}
+
+Use the table declarations for all strict predecessors of \(v\)
+and all ports supplied by those predecessors, wherever they occur.
+At each predecessor return \(g_n\) if the selected word is empty.
+Otherwise relay the input that supplied the chosen block.
+This is well typed since the two declarations are literally equal.
+Use \(I\) for every remaining vertex and every port from a remaining
+supplier. At \(v\) use the application just constructed.
+Every other remaining vertex returns the identity.
+
+All the terms are normal. The equations include even unused ports,
+and all these choices work at order zero and hence at every higher
+order. In an ordinary solution substitute the predecessor definitions
+in topological order. Each becomes \(g_n\), because it was either
+that closed term or a relay. The failing vertex would therefore
+type \(g_n\,g_n\), a contradiction. This proves the negative
+alternative of \cref{thm:main}.
+
+\section{Completing the criterion}
+
+\begin{proof}[Proof of \cref{thm:main}]
+If an acyclic graph passes, \cref{prop:sync,lem:close}
+give \(V_i(p)\Rightarrow O_i(p)\). Identity substitutions give
+\(O_i(p)\Rightarrow L_i(p)\). The preceding construction proves the
+other alternative for every failed test.
+
+We recall the ordinary network argument from
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fe73a1170088c4b8afd87e0d69e7eb3a0c2cccb1/output/pdf/when-types-feed-back.pdf}{\emph{When types feed back}}.
+On an acyclic graph, encode the declarations, in topological order,
+as successive binders. A defined vertex contributes a let
+\((\lambda x.P)N\), where \(N\) uses the earlier binders in its slot
+order. An external vertex contributes just the abstraction.
+End with the identity. A solution types this single term.
+Inverting an application and then its abstraction recovers a common
+declaration for the binder and argument. Bare binders can be opened
+at closed dummy constructors. Restrict each recovered definition
+to its stated inputs. This recovers ordinary sharing from any typing
+of the compiled term at the same order. Peng's collapse applied once
+to that term gives \(O_1(p)\), hence \(O_r(p)\).
+
+If there is a directed cycle, take Peng's closed normal witness
+\(\lambda x.M\) of least endomorphism order \(r+1\).
+At one vertex on a simple cycle place \(M\) with \(x\) read from
+the preceding vertex. Relay the selected input around the rest
+of the cycle, ignoring all extra slots. Put the identity elsewhere.
+An endomorphism typing gives ordinary sharing around the cycle.
+Conversely, composing the variable derivations of the relays lets
+the output declaration of \(M\) serve as its input. Abstraction
+gives an endomorphism at the same order. This reasoning includes a
+self-loop with no relays. Thus \(O_{r+1}(p)\) holds, implying
+\(L_{r+1}(p)\), while \(O_r(p)\) fails.
+\end{proof}
+
+\section{Scope and verification}
+
+For ordinary sharing with empty giving words,
+\cref{eq:block} reduces to prefixing the full supplier word by
+\(\beta_e\). Iteration then tests exactly the compatibility of
+backwards paths. The commutation theorem in \emph{When do separate
+type checks compose?} allows the target to retain the substituted
+tests. That classification remains open for general words. Our test
+concerns all labellings of a fixed diagram. It does not decide
+typability of a given program. An implementation would need to
+decide dependence on the finitely many relevant letters.
+
+The Lean proof of the schedule converse uses the impossibility of
+an ordinary solution to the constructed counterexample. The direct
+prefix induction in \cref{prop:sync} gives an alternative paper proof.
+The Lean development formalizes the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualRoute.lean\#L13}{literal test},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualSync.lean\#L21}{projected condition},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/Dual.lean\#L37}{greedy characterization},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualSync.lean\#L72}{synchronization}
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/Dual.lean\#L31}{schedule equivalence}.
+The proofs use
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualSingle.lean\#L122}{one mismatched edge} or
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualFork.lean\#L44}{two conflicting blocks},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualDelay.lean\#L128}{simultaneous preimages}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualRoute.lean\#L103}{assembly}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/Dual.lean\#L20}{common counterexample},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/Dual.lean\#L48}{fixed-order equivalence} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/Dual.lean\#L90}{descent theorem}
+include arbitrary port lists.
+See also the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualExamples.lean\#L71}{chain},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualExamples.lean\#L94}{single layer} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/DualExamples.lean\#L130}{two-letter failure}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/OffsetClose.lean\#L67}{restriction}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bf6df4c9169ddc731eb051ad97c0790e005e30d3/bridge/TLCA12/OffsetClose.lean\#L80}{generalization}
+lemmas justify closing declarations. The proofs use classical choice.
+The finite alphabet reduction is a paper observation. We have not
+verified a running time bound or extracted a decision program.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

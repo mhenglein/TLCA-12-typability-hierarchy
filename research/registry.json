@@ -10981,6 +10981,35 @@
       "reviews": [
         "reviews/2026-12-13-short-witnesses.md"
       ]
+    },
+    {
+      "id": "C279",
+      "title": "A projected prefix test for arbitrary two-sided substitutions",
+      "status": "established",
+      "path": "research/claims/C279.md",
+      "owner": "",
+      "next_step": "Test whether schedules are necessary for universal equivalence at a fixed order on cyclic graphs.",
+      "depends_on": [
+        "C262",
+        "C273",
+        "C275"
+      ],
+      "evidence": [
+        "bridge/TLCA12/DualSync.lean",
+        "bridge/TLCA12/DualChoice.lean",
+        "bridge/TLCA12/DualDelay.lean",
+        "bridge/TLCA12/DualRoute.lean",
+        "bridge/TLCA12/DualSingle.lean",
+        "bridge/TLCA12/DualFork.lean",
+        "bridge/TLCA12/Dual.lean",
+        "bridge/TLCA12/DualExamples.lean",
+        "notes/2026-12-13-dual.md",
+        "paper/two-sided-substitutions.tex",
+        "output/pdf/two-sided-substitutions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-two-sided.md"
+      ]
     }
   ]
 }
