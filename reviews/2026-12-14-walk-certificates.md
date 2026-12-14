@@ -43,6 +43,16 @@ This is internal review. It carries no external endorsement.
   the context order alone bounds the exponential growth, with no final
   substitution, and that the double-exponential family has least order
   three. No proof blocker was found.
+* Two reviewers checked the branching extension separately. Readback
+  confirmed the trace comparison at merges, including zero lengths,
+  the maximum **through** a level, covering dead ends and empty
+  levels, and the single residual chosen at a merge. The second
+  check confirmed that each directed path from any starting vertex
+  can have its own order-zero witnesses and that the tree preserves
+  all global orders. The coding claim concerns primitive-recursive
+  syntax. The finite-fragment converse is an ordinary deduction from
+  finitary derivations. The example uses duplicate-child forks in the
+  expanded graph and unit level increments in the original network.
 
 ## Repairs and controls
 

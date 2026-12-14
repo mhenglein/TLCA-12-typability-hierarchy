@@ -14,12 +14,21 @@ double-exponential chain has least order **three**. Every finite
 fragment works in System F. Each individual variable judgement can
 use just three visible arrows.
 
+On rooted levelled networks of these comparisons, check agreement of
+path totals at merges and boundedness through each level. When these
+hold, the maximum cumulative cost through each level gives one chain
+with exactly the same admissible orders. Even on a binary branching
+tree, each path can work individually at zero while the network has no
+solution at any finite order.
+
 This is a working record. See the [review](../reviews/2026-12-14-walk-certificates.md),
 [code and commands](../experiments/walk-certificates/README.md) and
 [standalone import](../bridge/TLCA12/WalkCert.lean). The ordinary
 proofs here cover the finite producer, its cost and the argument about
-computable codes. Lean checks the verifier, the consequences of acceptance, the infinite growth and prefix criteria,
-the first- and second-order bounds, the uniform reduction and a separate
+computable codes. Lean checks the verifier, the consequences of
+acceptance, the infinite growth and prefix criteria, the first- and
+second-order bounds, the uniform reduction, the branching theorems
+and a separate
 total decision procedure combining the verifier with
 [PR #305](https://github.com/mhenglein/TLCA-12-typability-hierarchy/pull/305).
 That comparison uses the PR's pinned sources in isolation.
@@ -653,6 +662,143 @@ for every proper input. Iteration gives the exponential bound on
 $1+v_n$ globally by monotonicity, with only the finite ambient kind
 context required to have order at most two.
 
+## Branching and merging
+
+There is an exact reduction to a single ray. It applies to any set of
+vertices with a root at level zero, every vertex reachable by a finite
+directed path, and edges $x\xrightarrow{d} y$ increasing the level
+$\ell$ by one. The label $d$ is a natural number. An edge requires
+
+$$
+ X_x\sigma\equiv T^d(X_y\tau).
+$$
+
+There is no bound on branching, merging or the number of vertices per
+level. As on the ray, [expand](../bridge/TLCA12/WalkCertLayer.lean)
+each vertex to $(x,k)$, with duplicate-child forks from $k+1$ to $k$,
+and each edge to the request $(x,0)\to(y,d)$. Every solution of the
+displayed constraints extends by duplication. Conversely induction on
+$k$ reads off the displayed constraints. The small simultaneous
+judgements apply to this expanded graph.
+
+Write $H(x)$ for the sum of labels from the root to $x$, when this is
+independent of path. Equivalently $H$ is zero at the root and
+$H(y)=H(x)+d$ on every edge. The following tests are exact.
+
+| Question | Necessary and sufficient condition |
+| --- | --- |
+| Do the two walk tests pass? | $H$ exists |
+| Does every finite fragment work at zero? | $H$ exists |
+| Can the independent power grid be filled? | $H$ exists and is bounded through each level |
+| Is there a solution at zero or at one? | $H(x)\le a+b\ell(x)$ for one such $H$ and fixed $a,b$ |
+| Is there a solution at two? | $H(x)\le 2^{a+b\ell(x)}$ for one such $H$ and fixed $a,b$ |
+| Does any finite order suffice? | $H(x)\le E_q(a+b\ell(x))$ for one such $H$ and fixed $q,a,b$ |
+
+More precisely, when the grid test passes put
+
+$$
+ M(n)=\max_{\ell(x)\le n}H(x),
+ \qquad D(n)=M(n+1)-M(n).
+$$
+
+At **every** order $r$, the graph works exactly when the ray with
+increments $D$ works. In particular it has the same admissible orders
+even at the levels where the numerical growth estimate has a one-order
+gap. A maximum over an infinite level need not be computable. This is
+a mathematical equivalence.
+
+**Walk tests.** Given $H$, the position $H(x)-k$ on the expansion
+rules out all strict returns as before. For the converse it suffices
+to have Z. Every link and every strict walk has weight equal to the
+difference of endpoint levels. A root path of cost $h$ induces a walk
+to $(x,0)$ with exactly $h$ descents, by taking the request and
+descending $d$ times at each edge. Compare two such walks. When the
+starting vertices are linked and both have a descent, follow the
+links up to the first descents. Their parents are linked, so the two
+children are linked by projection, since left and right coincide.
+Repeat. If one walk stops descending first, it ends by links at the
+common endpoint. Closing the other walk by links yields a strict
+return, necessarily of weight zero. Thus the counts agree. This is
+[the trace argument](../bridge/TLCA12/WalkCertLayer.lean). It includes
+zero labels, multiple paths and parallel edges.
+
+With $H$, restricting to requests whose target has $H(y)\le b$ allows
+$X_x=T^{b-H(x)}I$ with truncated subtraction and identity actions.
+The [formal solution](../bridge/TLCA12/WalkCertSpray.lean) retains all
+forks. Any finite request set has such a bound. Conversely each
+derivation of a zero return uses only finitely many facts, so a
+solution for every finite fragment forces Z by necessity.
+
+**Grid.** Normalize the notation by writing $A_x(i)$ for the entry
+at $(x,0)$ with powers $(i,\ell(x))$. Then
+$A_x(i+1)=T^d A_y(i)$. Following a path of total $h$ gives
+
+$$
+ A_{\rm root}(\ell(x)+i)=T^h A_x(i).
+$$
+
+The value of the right-hand residual is fixed, so two paths to $x$
+have the same total. For $\ell(x)\le n$ take $i=n-\ell(x)$ to see
+$H(x)\le v(A_{\rm root}(n))$. Conversely, for any $(x,k)$ and
+powers $(i,j)$ take $T^{k+M(\ell(x)+i)-H(x)}I$. The exponent is
+nonnegative and every edge comparison holds by the equation for $H$.
+The [grid proof](../bridge/TLCA12/WalkCertEnvelope.lean) obtains the
+maximum by boundedness of a nonempty subset of the naturals. For
+strict separation take infinitely many edges from one root to distinct
+level-one vertices with lengths $1,2,\ldots$. Every finite fragment
+works and both walk tests pass, yet no grid exists.
+
+**One pair of actions.** Absorb the right action using $\ell$ as the
+grading. Then $A_x(i)=\mathrm{nf}(X'_x\sigma^i)$ satisfies the same
+table equations. In particular a solution implies a grid exists.
+For each $n$ choose a vertex realizing $M(n)$. The path equation at
+that vertex proves the ray prefix condition with the very same root
+type and action. Conversely, a ray prefix witness $(K,A,\sigma)$
+gives at each $x$ a prefix of length at least $H(x)$ in
+$\mathrm{nf}(A\sigma^{\ell(x)})$. Strip exactly $H(x)$ layers for
+the new $X_x$. On an edge the next level is $\ell(x)+1$ and the
+next prefix length is $H(x)+d$. Cancellation proves the comparison
+with right action identity, even across merges. This proves the
+[reduction and table of growth bounds](../bridge/TLCA12/WalkCertBranch.lean),
+since a nondecreasing bound at level $n$ covers $H$ iff it covers
+$M$. The theorem *judgement_iff* connects the three-arrow simultaneous
+tests on the expansion to the direct ray judgements.
+
+### Why testing each infinite path fails
+
+Fix $c\ge0$ and any $D$. Start on an infinite main path at $(0,0)$.
+From $(n,0)$ one can go to $(n+1,0)$ at cost $c$ or to $(n,1)$ at
+cost $c+\sum_{j\le n}D(j)$. From $(n,t)$ for $t>0$ one can only go
+to $(n,t+1)$ at cost $c$. Every vertex has level $n+t$. **Each
+infinite directed path**, even starting away from the root, has costs
+eventually constant at $c$. The simultaneous tests of its own ray
+therefore work at order zero. This statement permits different
+witnesses for different paths.
+
+Through level $m$ the maximum is $cm+\sum_{j<m}D(j)$, attained for
+$m>0$ at $(m-1,1)$. The [branching tree](../bridge/TLCA12/WalkCertSpurs.lean)
+has exactly the orders of the ray of costs $c+D(n)$. It always has
+a grid. Taking $c=0$ simulates **every** ray. For any sequence bounded
+below by $c$ subtract $c$ first, so strictly positive costs can be
+preserved. In particular all the large least orders persist despite
+the order-zero result on each path. Taking $c=1$ and
+$D(n)=E_n(n^2)$ gives a tree with all costs positive and failure at
+every order. The expanded graph has bounded incidence, even counting
+all its auxiliary forks. The same holds after using the local padding
+construction for the three-arrow tests.
+
+The effective lower bound persists too. With $c=1$ use the failure
+blocks from the earlier reduction for $D$. Eventual success bounds
+the cumulative cost of $1+D$ linearly. Any solution bounds the smaller
+cumulative cost of $D$ by a fixed tower and forces eventual success.
+Lean checks this equivalence in *Branches.hard*. Conversely a code
+for primitive-recursive $D$ gives a computable code for $1+D$, so
+the prefix argument gives membership. Thus even on this fixed
+branching tree shape, with an independent grid and every path
+separately solvable at zero, the global question for the indicated
+codes is $\Sigma^0_2$-complete at every fixed order and for existence
+at some finite order.
+
 ## Dependencies, limitations and next question
 
 [Xuyang Peng](https://hexagonmath.org/pdf/2612.01358v1) proved the
@@ -739,3 +885,18 @@ ray above is designed to discriminate these possibilities. A single
 root-to-root walk bound is inadequate for the finite question too, since
 a short period can require many repetitions to make a return have weight
 zero. Use shared rule derivations.
+
+### Branching extension route
+
+After the two low-order bounds, ask whether the criteria extend to all
+rooted levelled request graphs carrying duplication lengths, including
+merges. First force equal length sums at every merge. Compare arbitrary
+vertices at one common root using their depth and total length. Take the
+maximum total through depth $n$ and transfer the whole graph to its
+successive increments by cancelling common duplicate prefixes. Test the
+intermediate power-grid condition separately. For a counterexample to
+checking rays one at a time, try a binary branching spine with one
+expensive step on leaving it, followed by unit steps. Every infinite
+path should have a linear bound of its own. No single elementary bound
+should cover them all. Verify both directions and transfer to the
+bounded-size variable tests.
