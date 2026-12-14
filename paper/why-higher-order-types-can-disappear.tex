@@ -4,7 +4,7 @@
 
 \title{Why higher-order types can disappear}
 \author{TLCA 12 typability hierarchy project}
-\date{12 December 2026}
+\date{12 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -230,6 +230,26 @@ input and the output even when a lower order suffices to type the
 same unannotated term.
 \end{remark}
 
+\section{What if several declarations must agree?}
+
+A different question fixes a finite list of arrow patterns.
+Repeated names must denote the same type. One pair of commuting
+substitutions must make the two sides of each comparison agree.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/output/pdf/shared-patterns.pdf}{pattern criterion}
+gives three possibilities. System~F may suffice, order one may
+be necessary and sufficient, or no order may work. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/notes/2026-12-14-walk-certificates.md}{finite algorithm}
+produces evidence for each outcome. Its termination and running
+time are proved on paper. Lean verifies the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/WalkCertCheck.lean\#L92}{consequences of acceptance}.
+
+On infinite networks, even solvability in System~F (order zero) on
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/WalkCertSpurs.lean\#L108}{each infinite path}
+need not yield a solution of
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/WalkCertSpurs.lean\#L129}{any finite order}
+for the network. Peng's theorem allows the types of one term to
+change freely. Here we require one choice across all comparisons.
+
 \section{Formal verification and scope}
 
 For \cref{prop:last} we use the fixed-operator development below.
@@ -274,6 +294,10 @@ and
 Run \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/00bd39483dcdba6522c4307a14220b9e670f825d/bridge/check.py}{the checker} with Python 3.11 or later. For collapse
 alone the command is \texttt{python3 bridge/check.py -{}-theorem}.
 For both results and the examples use the combined check below.
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/experiments/walk-certificates/README.md}{certificate and infinite-network checks}
+have a separate replay. The following command covers the original
+collapse and separation examples.
 
 \verification{consequences}
 

@@ -3,7 +3,7 @@
 
 \title{When does a shared type comparison\\ preserve the order hierarchy?}
 \author{TLCA 12 typability hierarchy project}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -372,8 +372,9 @@ For distinct dependent letters \(a,b\), each of the slots
 Together they force every positive least order by our
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/19bd9e011b504ea68d177d91886a52b8c74dc5b1/output/pdf/finite-copies.pdf}{closed-walk theorem}.
 Checking slots separately cannot classify larger diagrams.
-For arbitrary nonuniform comparisons, necessity of such a walk
-remains open.
+With different comparisons at different ports, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/output/pdf/aperiodic.pdf}{twelve-vertex example}
+forces the full hierarchy without such a walk.
 The descent proof yields a variable judgement. Requiring literal
 equality or just conversion in its place is a separate problem.
 Ordinary typability of \(D_m\) is a mathematical criterion and
@@ -706,8 +707,10 @@ loop the tuple construction differs syntactically from \(D_m\). It permits chang
 the action and every declaration. Its proof uses the same
 specialization of all output positions, then the same
 specialization of all input positions. Different pairs on
-different ports need not admit this step. The converse for
-closed walks in that generality remains open.
+different ports need not admit this step. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/AperiodicExample.lean\#L40}{counterexample}
+has arbitrarily long feasible walks, yet no nonempty closed walk
+runs twice.
 
 \section{Formal verification}
 

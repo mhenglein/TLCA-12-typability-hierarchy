@@ -3,7 +3,7 @@
 
 \title{Long walks force high constructor order}
 \author{TLCA 12 typability hierarchy project}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -454,10 +454,13 @@ both conditions.
 
 For arbitrary pairs the hypothesis concerns a family of finite
 walks. It does not specify a single starting word for all lengths,
-an infinite run or a fixed repeating circuit. We do not infer a
-strict enlargement of the class of diagrams solely from this
-change of quantifiers. Nor does the theorem decide whether
-arbitrarily long walks exist. The converse for typing is open.
+an infinite run or a fixed repeating circuit. A later
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/AperiodicExample.lean\#L40}{example}
+on twelve vertices has arbitrarily long feasible walks and no
+nonempty closed walk that runs twice. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/output/pdf/aperiodic.pdf}{undecidability result}
+concerns existence of a repeatable closed walk. It does not
+decide the question about arbitrarily long walks. The converse for typing is open.
 If feasible walks have bounded length, must every solution of
 the variable tests descend to order one?
 
