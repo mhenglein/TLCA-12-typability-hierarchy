@@ -22,6 +22,7 @@ import TLCA12.SpectrumSharp
 import TLCA12.PairShapeExact
 import TLCA12.WalkTestLength
 import TLCA12.WalkTestBoundary
+import TLCA12.CrossTestBoundary
 import TLCA12.DualExamples
 
 /-! Simultaneous substitution paths, shared declarations and cut. -/
