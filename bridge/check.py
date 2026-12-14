@@ -362,6 +362,61 @@ OFFSETS += ["TLCA12.Offset.SpanTest." + n for n in (
     "allSame", "sameWords", "optimal", "larger", "fitHigher", "Factors.higher",
     "firstOrderActions",
 )]
+OFFSETS += ["TLCA12.Offset.Pattern." + n for n in (
+    "Shape.fold_congr", "Shape.All.fold", "Shape.through", "Expr.actCall", "Rules.single",
+    "Rules.recover", "Rules.solve", "arity.bound", "apps.ok", "lambdas.ok", "apps.sub",
+    "apps.conv", "lambdas.sub", "beta", "inst.outer", "inst.slot", "draw.ok", "draw.sub",
+    "draw.fill", "code.ok", "code.beta", "env.ok", "put.ok", "name.ok", "name.sub", "put.square",
+    "draw.depends", "code.fixed", "Rules.uses", "kindsOk", "Rules.fits", "Rules.applyHead",
+    "Rules.sameSide", "Rules.commutes", "ty.ok", "Rules.compute", "Rules.shape", "Rules.one",
+    "Turn.independent", "Turn.one", "Turn.impossible", "Turn.zero", "foldSub", "foldFits",
+    "Rules.atName", "Rules.flatSide", "Rules.zero", "pad.atIndex", "pad.ok", "clip.ok",
+    "clip.all", "Rules.fragment", "Rules.fragments", "Rules.first", "Graph.Down.times",
+    "Graph.Link.times", "Graph.Safe.sameSign", "Graph.Safe.noPeriod", "Graph.Safe.unique",
+    "Graph.Down.move", "Graph.Safe.back", "Graph.height.le", "Graph.height.lt",
+    "Graph.Token.info", "Graph.Free.inside", "Graph.Link.back", "Graph.Link.next",
+    "Graph.Link.cuts", "Graph.Link.free", "Graph.Safe.initial", "Graph.ForkAt.move",
+    "Graph.ForkAt.matching", "Graph.ForkAt.down", "Graph.Eval.move", "Graph.Eval.unique",
+    "Graph.Below.step", "Graph.mapAll", "Graph.Eval.leaves", "Graph.Bad.free", "Graph.Bad.next",
+    "Graph.Bad.Later.trans", "Graph.Bad.cheaper", "Graph.Bad.absurd", "Graph.Safe.total",
+    "Graph.Safe.table", "Graph.Table.equal", "Graph.Table.arrow", "Graph.Table.reaches",
+    "Graph.Table.levels", "Graph.Table.flat", "Graph.Cut.sameSign", "Graph.Cut.later",
+    "Graph.Cut.earlier", "Graph.ForkAt.shift", "Graph.ForkAt.raise", "Graph.Table.later",
+    "Graph.Table.earlier", "Graph.Table.boundary", "Graph.Table.compare",
+    "Graph.Table.Cross.sound", "Graph.Table.realize", "Graph.Safe.one", "Graph.Safe.zero",
+    "Form.read.ok", "Form.mem", "Form.children", "Pairs.roots", "Pairs.children", "Pairs.expand",
+    "Pairs.equivalent", "Pairs.literal", "Pairs.exposed", "Pairs.flip", "Pairs.hole",
+    "Pairs.test", "Pairs.arrow", "Pairs.all", "Pairs.collect", "Pairs.Small.swap",
+    "Pairs.Small.right", "Pairs.Small.linear", "Pairs.Small.leaves", "Pairs.Small.repeated",
+    "Pairs.Small.realize", "Pairs.Small.triple", "Pairs.Small.leaf", "Pairs.Small.two",
+    "Pairs.Small.little", "Pairs.lower", "Pairs.Unary.retains", "Pairs.Unary.comp",
+    "Pairs.Unary.tall", "Pairs.Unary.smaller", "Pairs.Unary.inject", "Pairs.Unary.comparable",
+    "Pairs.Unary.norm", "Pairs.Unary.forced", "Pairs.Unary.readPlug", "Pairs.Unary.enough",
+    "Pairs.Unary.criterion", "Pairs.Unary.oneName", "Pairs.necessary", "Pairs.turns",
+    "Pairs.minimum", "Pairs.Solvable.raise", "Graph.Below.trans", "Graph.Down.passes",
+    "Graph.Safe.uniqueBranch", "Pairs.parts_count", "Pairs.cost_eq", "Pairs.unique",
+    "Pairs.align", "Pairs.double_iff", "Pairs.twoArrows", "Graph.Model.left",
+    "Graph.Model.right", "Graph.Model.link", "Graph.Model.down", "Graph.Model.aligned",
+    "Graph.Solution.aligned", "Pairs.higher", "Pairs.zero", "Pairs.orderZeroBound",
+    "Pairs.solutionAtOne", "Graph.Observe.arr", "Graph.Observe.conv", "Graph.Observe.swap",
+    "Graph.Observe.powers", "Graph.Observe.fork", "Graph.Observe.chain", "Graph.Observe.rev",
+    "Graph.Observe.link", "Graph.Observe.down", "Graph.Solution.safe", "Graph.Solution.raise",
+    "Graph.criterion", "Pairs.criterion", "Pairs.collapse", "Pairs.strict", "Pairs.size",
+    "Pairs.variable_iff",
+)]
+PATTERN_FILES = (
+    "PatternShape", "PatternExpr", "PatternBuild", "PatternCheck", "PatternApply", "PatternBeta",
+    "PatternDraw", "PatternCode", "PatternNames", "PatternFixed", "PatternOperators",
+    "PatternCompute", "PatternLayer", "PatternTurn", "PatternFlat", "PatternClip",
+    "PatternFragment", "PatternGraph", "PatternSolution", "PatternSigns", "PatternReach",
+    "PatternToken", "PatternBound", "PatternEval", "PatternUnique", "PatternTotal",
+    "PatternTable", "PatternShift", "PatternCross", "PatternCompare", "PatternSupport",
+    "PatternSufficient", "PatternForm", "PatternPairs", "PatternTest", "PatternCollect",
+    "PatternSmall", "PatternRepeat", "PatternSize", "PatternUnary", "PatternUniform",
+    "PatternUniformIff", "PatternMinimum", "PatternMono", "PatternFew", "PatternCost",
+    "PatternAligned", "PatternAlignedZero", "PatternExistence", "PatternNecessarySafe",
+    "PatternCriterion",
+)
 SPAN_TEST_FILES = (
     "SpanTestPrefix", "SpanTestRead", "SpanTestLocal", "SpanTestFactor", "SpanTestSplit",
     "SpanTestRigid", "SpanTestExample", "SpanTestTwoBlocks", "SpanTestTree", "SpanTestAddress",
@@ -609,7 +664,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -632,7 +687,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
