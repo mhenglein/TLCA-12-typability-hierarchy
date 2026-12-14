@@ -34,7 +34,7 @@ def Near (G : Diagram V E X) (x : X) (R : V → E → Prop) (v : V) :=
   ∃ h, ∀ u, Up G R v u → ∀ e, R u e → Cost G x h u e
 
 omit [DecidableEq X] in
-private theorem least {P : Nat → Prop} (a : ∃ i, P i) :
+theorem leastNat {P : Nat → Prop} (a : ∃ i, P i) :
     ∃ i, P i ∧ ∀ j, P j → i ≤ j := by
   obtain ⟨i,h⟩ := a
   induction i using Nat.strongRecOn with
@@ -54,7 +54,7 @@ theorem solved_iff : Solved G x R ↔ ∀ v, Near G x R v := by
     have poss (v) : ∃ n, P v n := by
       obtain ⟨h,b⟩ := good v
       exact ⟨_,h,b,rfl⟩
-    obtain ⟨m,c⟩ := Classical.axiomOfChoice (fun v => least (poss v))
+    obtain ⟨m,c⟩ := Classical.axiomOfChoice (fun v => leastNat (poss v))
     refine ⟨m,?_⟩
     intro v e a
     obtain ⟨h,b,eq⟩ := (c v).1
