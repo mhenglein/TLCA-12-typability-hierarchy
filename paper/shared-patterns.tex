@@ -666,6 +666,16 @@ every infinite path separately admits order zero, while the
 admits no finite order. Different paths can use different
 declarations, which need not fit a single finite kind context.
 
+There is a positive result for rooted levelled networks of
+duplicate arrows. Each edge advances one level. Let its weight
+count the iterations of \mbox{\(A\mapsto (A\to A)\)} it requests. Suppose
+all paths from the root to a vertex have the same total weight.
+A ray is an infinite chain of such edges. If a solvable ray
+bounds these totals at every level up to one additive constant, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f74a13fc696a6dd0c12a767dcf96a399364233f/bridge/TLCA12/WalkCertBranch.lean}{network has a solution at the same order}.
+A large single step is harmless if the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f74a13fc696a6dd0c12a767dcf96a399364233f/bridge/TLCA12/WalkCertGrowth.lean}{cumulative bound} holds.
+
 \section{Formal verification}
 
 The formalization uses the two relations in
@@ -692,7 +702,7 @@ The final two results give the \href{https://github.com/mhenglein/TLCA-12-typabi
 and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCriterion.lean\#L51}{list lower bound} with
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCost.lean\#L71}{attainment by two pairs}.
 
-The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/experiments/walk-certificates/README.md}{certificate and infinite-network checks}
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f74a13fc696a6dd0c12a767dcf96a399364233f/experiments/walk-certificates/README.md}{certificate and infinite-network checks}
 have a separate replay. The following command covers the original
 pattern criterion.
 
