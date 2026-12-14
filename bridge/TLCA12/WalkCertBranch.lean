@@ -29,45 +29,29 @@ theorem witness (g : G.expand.Solution r) : Witness G r := by
   rw [iterate_sub,pile_iter,nf_pile] at z
   exact z
 
-theorem sufficient (p : Potential G H) (m : Envelope G H D) (g : Prefix D r) :
-    G.expand.Solution r := by
-  obtain ⟨K,A,s,k,f,u,t⟩ := g
-  have cut (x) : ∃ B, nf (iterate s (G.level x) A) = pile (H x) B := by
-    obtain ⟨B,e⟩ := t (G.level x)
-    obtain ⟨d,h⟩ := Nat.exists_eq_add_of_le (m.covers x)
-    rw [h,pile_add] at e
-    exact ⟨_,e⟩
-  let X := fun x => (cut x).choose
-  have e (x) : (iterate s (G.level x) A).Conv (pile (H x) (X x)) := by
-    change (iterate s (G.level x) A).Conv (pile _ (cut x).choose)
-    rw [← (cut x).choose_spec]
-    exact conv_nf _
-  have fits (x) : (X x).Fits r := by
-    have a := nf_fits (iterate_fits f u (G.level x))
-    rw [(cut x).choose_spec] at a
-    exact strip a
-  refine ⟨K,fun x => pile x.2 (X x.1),s,KSub.identity,k,fun _ => pile_fits (fits _) _,
-    u,fun ⦃_⦄ _ h => h,?_,?_,?_⟩
-  · intro a
-    rw [Con.sub_id,Con.sub_id]
-    exact .refl _
+/-- A single offset suffices. No vertex has to attain the covering ray total. -/
+theorem of_ray {c : Nat} (p : Potential G H) (cover : ∀ x, H x ≤ total D (G.level x) + c)
+    (g : WalkRay.Realizes D r) : G.expand.Solution r := by
+  obtain ⟨K,A,s,t,k,f,u,v,comm,e⟩ := g
+  let X := fun x => pile (total D (G.level x) + c - H x) (A (G.level x))
+  refine ⟨K,fun x => pile x.2 (X x.1),s,t,k,fun _ => pile_fits (pile_fits (f _) _) _,
+    u,v,comm,?_,?_⟩
   · rintro _ _ _ ⟨_,_,rfl,rfl,rfl⟩
     exact .refl _
-  · rintro ⟨x,j⟩ ⟨y,d⟩ ⟨a,b⟩
-    change j = 0 at a
-    change G.edge x d y at b
-    subst j
-    rw [Con.sub_id]
-    have z := e y
-    rw [G.next b,p.step b,pile_add] at z
-    have w := ((e x).sub s).symm.trans z
-    rw [pile_sub] at w
-    exact cancel w
+  · intro x y ask
+    have next := cover y.1
+    dsimp only [X]
+    rw [ask.1,pile_sub t]
+    rw [G.next ask.2,p.step ask.2,total,Nat.add_right_comm _ _ c] at next ⊢
+    exact carry (e _) (cover x.1) next
+
+theorem sufficient (p : Potential G H) (m : Envelope G H D) (g : Prefix D r) :
+    G.expand.Solution r :=
+  of_ray (c := 0) p m.covers (graph_iff.mp (prefix_iff.mpr g))
 
 theorem reduction (p : Potential G H) (m : Envelope G H D) :
     G.expand.Solution r ↔ (graph D).Solution r := by
-  rw [prefix_iff]
-  refine ⟨fun g => ?_,sufficient p m⟩
+  refine ⟨fun g => prefix_iff.mpr ?_,fun g => of_ray (c := 0) p m.covers (graph_iff.mp g)⟩
   obtain ⟨K,A,s,k,f,u,h⟩ := witness g
   exact ⟨K,A G.root,s,k,f _,u,h.at p m⟩
 
