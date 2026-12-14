@@ -1178,7 +1178,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C289: Unbounded feasible walks force every positive least order](../research/claims/C289.md) (established)
   - Owner: unassigned
-  - Next: C291 separates unbounded lengths from repeatability. C293 proves the converse under separation. Can one remove separation?
+  - Next: C291 separates unbounded lengths from repeatability. C295 covers scheduled overlap. Do bounded lengths always suffice?
 
 - [C290: Two traversals on two independent stacks characterize periodic configurations](../research/claims/C290.md) (established)
   - Owner: unassigned
@@ -1194,7 +1194,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C293: Bounded walks characterize descent for separated words with arbitrary sharing](../research/claims/C293.md) (established)
   - Owner: unassigned
-  - Next: Do bounded lengths suffice under overlapping words when neither separation nor uniformity holds?
+  - Next: C295 covers scheduled overlap. Is the bounded-walk converse true with no schedule?
+
+- [C294: A schedule on sites turns overlapping words into single letters](../research/claims/C294.md) (established)
+  - Owner: unassigned
+  - Next: Can we remove the intermediate order increase and preserve positive orders on cycles?
+
+- [C295: Local agreement suffices for bounded walks to characterize descent under a site schedule](../research/claims/C295.md) (established)
+  - Owner: unassigned
+  - Next: Do bounded lengths suffice even when no site schedule exists?
+
+- [C296: Terminal elimination preserves descent and defeats necessity of site schedules](../research/claims/C296.md) (established)
+  - Owner: unassigned
+  - Next: Can several inputs or nonempty words be eliminated by a related exact reduction?
 
 ## Experiments
 

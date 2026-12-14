@@ -1,0 +1,666 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{Overlapping substitution words\\
+       in polymorphic type assignment}
+\author{TLCA 12 typability hierarchy project}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A link between two programs can compare types after
+different sequences of constructor substitutions. We give
+a condition under which the lengths of feasible walks
+determine whether every solvable labelling of a finite network
+can be typed at order one. The condition allows overlapping
+words and inputs shared by many programs. It assigns words to
+pairs of vertices and colors so that every incoming comparison
+can reach its assigned word. We replace each color by a single
+letter, using one extra constructor order in the intermediate
+typing. In the acyclic case the resulting order-one templates
+work across different alphabets. We also show that adding one
+terminal consumer can destroy every such assignment without
+affecting order descent.
+\end{abstract}
+
+\section{The question}
+
+Peng's solution~\cite{peng} of Urzyczyn's TLCA Problem~12~\cite{tlca}
+shows that a pure term typable in \(F_\omega\) can always
+be typed at constructor order one. The input types and
+the result may change. Peng also shows that requiring
+a type \(A\to A\) can force any positive least order.
+Which relations between declarations retain this effect?
+
+We consider a finite network of terms with shared inputs.
+Each link compares an output with an input, after two
+words of constructor substitutions. When distinct words
+cannot be extended to agree, the earlier
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/247baa6cb71af03254dcdddfdd3a641a08670e17/output/pdf/shared-ports.pdf}{shared-input theorem}
+of this project characterizes descent by the lengths of
+walks on which all comparisons can be carried out in sequence.
+Here we allow distinct words to have common extensions.
+
+\begin{example}\label{ex:chain}
+Let one vertex use two inputs which it supplies itself.
+On three mutually dependent letters the comparisons are
+\(a\mapsto b\) and \(bb\mapsto c\).
+The arrows replace prefixes and keep the remaining suffix.
+The walk \(ab\mapsto bb\mapsto c\) has length two.
+There is no walk of length three. The ordinary graph has
+two loops, and equality of consecutive words would miss
+the middle step. Grouping \(b\) with \(bb\) gives a chain
+of three colors. We will show that every solvable labelling
+of this diagram descends to order one.
+\end{example}
+
+The essential difficulty is to keep a single declaration for an
+input while different uses require different extensions of a word.
+Our solution quantifies over a separate copy of the constructor
+parameters for each color. Each use can instantiate those copies
+independently. A projection then recovers the required comparison.
+
+\section{Networks and the main theorem}\label{sec:main}
+
+\subsection{Typing}
+
+Use the Curry system of~\cite{peng,lean} with pure terms
+built from variables, abstraction and application.
+The kinds and their orders are
+\[
+ I,J::=\star\mid I\Rightarrow J,\qquad
+ o(\star)=0,\qquad o(I\Rightarrow J)=\max(o(I)+1,o(J)).
+\]
+Constructors are variables, applications, abstractions,
+arrows and universal types. A proper type has kind \(\star\).
+A constructor fits \(i\) when all kinds used in it have
+order at most \(i\). In \(\Gamma\vdash_i m:A\) the usual
+Curry rules for variables, abstraction, application,
+generalization, instantiation and constructor
+\(\beta\)-conversion respect this bound, including the
+binders, instantiating constructors and conversion endpoints.
+There is no \(\eta\)-rule. Unused kinds in the ambient
+constructor context may be larger. Order zero is System~F.
+Write
+\[
+   A\preceq_i B\quad\Longleftrightarrow\quad x:A\vdash_i x:B.
+\]
+The full variable judgement matters. It is transitive by
+substitution of derivations, and stable under fitting
+constructor substitutions.
+
+Let \(D\) be a reflexive symmetric dependence relation on an
+alphabet with decidable equality. Letters unrelated by \(D\)
+are independent. Write \(u\sim v\) for equality up to
+adjacent independent swaps. Write \(u\sqsubseteq v\) if
+\(uw\sim v\) for some \(w\). Words \(u,v\) are compatible if
+\(ux\sim vy\) for some possibly different suffixes \(x,y\).
+Equivalently, for each dependent pair, their projections
+to that pair are comparable by the ordinary prefix
+order~\cite{messner}.
+
+A network has finite sets \(V\) of vertices and \(E\) of
+ports. Vertex \(v\) has an ordered list \(L_v\) of ports,
+allowing repetitions. Port \(e\) has a supplier \(s_e\)
+and two words \(a_e,b_e\). Each occurrence of \(e\) in
+\(L_v\) makes \(v\) a user of \(e\). A labelling assigns
+each vertex a term \(m_v\) with those slots available
+as variables, or leaves it external. A total labelling
+assigns a term to every vertex.
+
+At order \(i\) choose a finite constructor context \(K\).
+Each letter acts on \(K\) by a simultaneous substitution
+that preserves kinds. Images of variables of kind order at most \(i\)
+must fit \(i\). Independent letters must commute up to
+conversion on \emph{all} proper types over \(K\).
+Write \(A\cdot u\) for the action in word order from left
+to right. A solution chooses such an action and types
+\(A_v,B_e\) over \(K\) fitting \(i\) such that
+\begin{align}
+ (x_k:B_{L_v[k]})_k&\vdash_i m_v:A_v
+       &&\text{at each defined vertex},\label{eq:vertex}\\
+ A_{s_e}\cdot a_e&\preceq_i B_e\cdot b_e
+       &&\text{at every port}.\label{eq:test}
+\end{align}
+Unused ports still require \eqref{eq:test}. All occurrences
+of a port have the same declaration. On descent the terms
+and the network stay fixed. The types and the action may change.
+
+\subsection{Sites and schedules}
+
+A feasible walk follows occurrences from supplier to user.
+At port \(e\) replace \(a_e w\) by \(b_e w\) modulo \(\sim\).
+The suffix can vary at each step. Each walk may start with
+any word. Only lengths of feasible walks will matter.
+
+Give the sending and receiving endpoints of \(e\) colors
+\(c_e,d_e\), respectively, from a finite set \(C\) with
+decidable equality. Choose tag maps \(\tau_V,\tau_E\) on vertices and ports
+with \(\tau_E(e)=\tau_V(v)\) whenever \(e\) occurs in \(L_v\).
+Thus all users of a given port have the same tag.
+An unused port can have any tag. The sending endpoint has the tag of \(s_e\).
+The receiving endpoint has the tag of the port.
+
+\begin{definition}
+The coloring is \emph{consistent} if any two endpoints with
+the same tag and compatible words have the same color.
+The \emph{sites} are \(V\times C\). Draw the edge
+\[
+           (s_e,c_e)\longrightarrow(v,d_e)
+\]
+for each occurrence of \(e\) in \(L_v\). A \emph{schedule}
+assigns a word \(t_{v,c}\) to each site such that for
+every edge as above there exist words \(w,z\) with
+\begin{equation}\label{eq:plan}
+      t_{v,d_e}\sim b_e w,\qquad
+      a_e w\sim t_{s_e,c_e} z .
+\end{equation}
+\end{definition}
+
+Taking one tag requires agreement globally. Tags never
+identify vertices in the graph. If each color names a single
+word, assigning that word at every site of the color gives
+a schedule. If distinct words are incompatible, using the
+words as colors gives consistency as well.
+
+\begin{theorem}\label{th:main}
+Fix a consistent coloring and a schedule. For each \(r\geq1\)
+the following statements are equivalent.
+\begin{enumerate}
+\item Every labelling solvable at some finite order has a
+solution at \(r\).
+\item The same holds for total labellings by \(\beta\)-normal terms.
+\item The graph on sites is acyclic.
+\item The lengths of feasible walks are bounded.
+\end{enumerate}
+In the cyclic case, for each \(j\geq0\) there is a total
+normal labelling solvable exactly at the orders \(i>j\).
+\end{theorem}
+
+For \cref{ex:chain} use a single tag and schedule the
+three sites by \(\varepsilon,b,c\), respectively.
+On both edges \(w\) is empty. Take \(z=a\) on the
+first edge and \(z=b\) on the second. No single word at the original vertex
+can extend both \(b\) and \(c\).
+
+\begin{proof}[Walks and the cyclic case of \cref{th:main}]
+At each junction of a feasible walk the word carried
+extends the previous receiving word and the next sending
+word. Their tags agree because the next supplier uses the
+previous port. Consistency therefore joins the edges at
+one site. This argument needs agreement only at such
+junctions.
+
+Conversely, read a graph walk backwards. At the last site
+start with its scheduled word. Given \(t_{v,d_e}q\) at
+the receiving site of a step, use \eqref{eq:plan} with
+suffix \(wq\). This requires \(t_{s_e,c_e}zq\) at the
+preceding site. Thus every graph walk is feasible, using
+only the schedule. The sets of positive lengths agree,
+even if \(C\) is empty. Finiteness proves the equivalence
+of the last two conditions.
+
+A directed cycle now gives feasible walks of every length.
+Apply the project's earlier
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/247baa6cb71af03254dcdddfdd3a641a08670e17/output/pdf/long-walks.pdf}{long-walk theorem}
+to \eqref{eq:vertex} and \eqref{eq:test}. Its normal terms
+put Peng's two tests at each slot. The variable judgements
+transport those tests along each feasible walk, contradicting
+the lower-order bound on iterated type depth for long enough
+walks. Its matching upper typing uses ordinary sharing.
+This gives the threshold assertion, and \(j=r\) rules out
+statement~2 on a cycle. Statement~1 implies statement~2.
+\end{proof}
+
+\section{Replacing overlapping words by letters}\label{sec:reduction}
+
+Let \(G^\circ\) keep every slot and supplier, replacing
+\(a_e,b_e\) by the one-letter words \(c_e,d_e\) over \(C\).
+Take all pairs of letters dependent. The same term can be
+typed using declarations that represent several sites at once.
+
+\begin{theorem}\label{th:reduce}
+A schedule alone suffices to send any order-\(i\) solution
+to an order-\((i+1)\) solution of \(G^\circ\) with the same
+labelling. Cycles and inconsistent colors are allowed.
+\end{theorem}
+
+We first select a word for each input at each color. We
+then represent a family of words by one type. This will
+let us use the same input at every vertex.
+
+\subsection{One prefix for all users}
+
+Write \(t_v\) for the family \(c\mapsto t_{v,c}\).
+For a used port \(e\), put \(h=t_{s_e,c_e}\).
+By \eqref{eq:plan}, \(a_e\) and \(h\) are compatible.
+Choose a least common extension
+\[
+                 a_e x\sim h y .
+\]
+Here least means that whenever \(a_e w\sim h z\),
+one has \(w\sim xq\) and \(z\sim yq\) for a common \(q\).
+This is the trace prefix join property~\cite{messner}.
+Indeed in the partially ordered set of letter occurrences
+of any common extension, the two prefixes are downward
+closed subsets. Occurrences of each letter are totally
+ordered, so the two subsets identify the same occurrences
+in every extension. Their union has fixed order up to
+independent swaps. An occurrence exclusive to one prefix
+and one exclusive to the other must be independent, since
+otherwise downward closure would put one in both.
+Reading the union first gives the claimed factorization.
+
+Put \(T_e=B_e\), let \(f_e(d_e)=b_e x\) and take
+\(f_e(c)=\varepsilon\) at every other color. We have
+\begin{align}
+ f_e(c)&\sqsubseteq t_{v,c}
+      &&\text{for every user \(v\) and color \(c\)},\label{eq:pref}\\
+ (A_{s_e}\cdot h)\cdot y&\preceq_i T_e\cdot f_e(d_e).
+      &&\label{eq:transport}
+\end{align}
+The first assertion follows by factoring each user's \(w\)
+in \eqref{eq:plan}. The second follows by acting on
+\eqref{eq:test} by \(x\). For an unused port take
+\(T_e=A_{s_e}\), every \(f_e(c)=h\), and \(y=\varepsilon\).
+Then \eqref{eq:transport} is the identity and no user
+needs the old \(B_e\).
+
+\subsection{Quantifying the parameters}
+
+There is a small point about kinds. The equations on an
+action refer to proper types, whereas we will use the
+images of variables of arbitrary kind.
+
+\begin{lemma}\label{lem:probe}
+If substitutions on \(K\) agree up to conversion on all
+proper types, their images of each constructor variable
+are convertible at its own kind.
+\end{lemma}
+
+\begin{proof}
+For \(X:J\) test the proper type
+\(\forall F:J\Rightarrow\star.\,F X\).
+Under the binder the two applications have a common reduct
+by confluence. Their head is the bound variable \(F\).
+It cannot reduce, so the two arguments have a common reduct.
+Substituting a closed dummy constructor for \(F\) removes
+the weakening. This test may exceed order \(i\), which
+explains the quantifier in the definition of an action.
+\end{proof}
+
+We can assume every kind of \(K\) has order at most \(i\).
+To see this, retain the low variables and substitute closed
+dummy constructors for the others. Restrict each letter to
+the retained variables and apply the same substitution to
+their images. Those images already fit \(i\), so reinserting
+the retained variables recovers them unchanged. The new
+action therefore agrees with restriction on every fitting
+constructor, by induction on words. By \cref{lem:probe}
+the two orders of independent letters have convertible
+images on each retained variable. Hence they still commute
+on all proper types, including those using larger binders.
+Applying the restriction to the original derivations gives
+the required solution.
+
+Enumerate \(C=\{1,\ldots,d\}\). Form a list \(L\) of
+disjoint copies \(K_1,\ldots,K_d\) of \(K\). A superscript
+\((c)\) means renaming into copy \(K_c\). For each \(X:J\)
+of \(K\) introduce a fresh free variable \(p_X\) of kind
+\(J\Rightarrow\cdots\Rightarrow J\Rightarrow J\)
+with \(d\) arguments. Its order is at most \(i+1\).
+For a word family \(u\) define
+\begin{align}
+ \mu_u(X)&=p_X\, (X\cdot u(1))^{(1)}
+                \cdots (X\cdot u(d))^{(d)},\label{eq:mix}\\
+ [A]_u&=\forall L.\, A\mu_u .\label{eq:pack}
+\end{align}
+The notation \(\forall L\) binds the whole list in a
+fixed order. At \(d=0\) there are no ports and
+\(\mu_u(X)=p_X\). Make letter \(c\) replace every \(p_X\)
+by the closed \(c\)-th projection of its kind. This is
+one action on the free variables. Each substitution fits
+\(i+1\) and the new alphabet imposes no commutations.
+Reduction of projections at their own kinds gives
+\begin{equation}\label{eq:pick}
+ [A]_u\cdot c\equiv_\beta
+      \forall L.\,(A\cdot u(c))^{(c)} .
+\end{equation}
+
+\begin{lemma}\label{lem:factor}
+If \(u(c)\sqsubseteq v(c)\) for every color \(c\), then
+in the context of the free selectors and fresh copies \(L\),
+\[
+                       [A]_u\preceq_{i+1} A\mu_v
+\]
+for each fitting proper type \(A\) of the source.
+\end{lemma}
+
+\begin{proof}
+Write \(v(c)\sim u(c)q_c\).
+Instantiate the bound variables of block \(K_c\) by
+\(X\mapsto(X\cdot q_c)^{(c)}\) in the fresh copy.
+Disjointness of the blocks allows all these assignments at
+once. Leave the selectors free. The result agrees with
+\eqref{eq:mix} for \(v\) by \cref{lem:probe} applied to
+equivalent words. Congruence gives conversion of the
+whole type.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:reduce}]
+Choose the types \([A_v]_{t_v}\) and \([T_e]_{f_e}\).
+Apply \(\mu_{t_v}\) to the derivation at \(v\).
+Each occurrence of \(e\) now needs \(B_e\mu_{t_v}\).
+Supply it by \cref{lem:factor} and \eqref{eq:pref}, using
+\(T_e=B_e\) at a used port. Substitution of these variable
+derivations keeps the term unchanged. Generalize over
+\(L\), which occurs only bound in the supplied declarations.
+
+At a link, use \eqref{eq:pick} at the two colors. Open
+the sending block by the substitution
+\(X\mapsto(X\cdot y)^{(d_e)}\) into a fresh receiving
+block, using dummy arguments for unused binders.
+Equation~\eqref{eq:transport} in that block supplies the
+receiving type. Generalize over the fresh list \(L\).
+The sending type has no free occurrence of its variables.
+Conversion back by \eqref{eq:pick} proves the required
+variable judgement. This also covers the case \(c_e=d_e\).
+\end{proof}
+
+\section{Transfer through order-one types}
+
+\begin{definition}
+A template consists of proper types \(P_v,Q_e\) fitting
+one over a finite constructor context \(W\) and a
+substitution \(\sigma_c\) from \(W\) to the empty context
+for each color. Images of variables of order at most one
+must fit one. Require
+\begin{align*}
+ (x_k:Q_{L_v[k]})_k&\vdash_1 m_v:P_v
+          &&\text{at each defined vertex},\\
+ P_{s_e}\sigma_{c_e}&\preceq_1 Q_e\sigma_{d_e}
+          &&\text{at every port}.
+\end{align*}
+\end{definition}
+
+The same \(\sigma_c\) acts at every endpoint of color \(c\).
+We impose no other equations on these substitutions.
+
+\begin{theorem}\label{th:transfer}
+Keep the terms, vertices, slots, suppliers and endpoint
+colors fixed.
+\begin{enumerate}
+\item On an acyclic site graph, any solution at any
+finite order on a scheduled source gives a template.
+\item A template gives a solution at each positive order
+on any consistently colored target, even without a
+schedule or acyclicity.
+\end{enumerate}
+In particular, in the acyclic case with both hypotheses,
+solvability at any given positive order is equivalent to
+the existence of a template. It is also equivalent to
+solvability of \(G^\circ\) at any given positive order.
+\end{theorem}
+
+\begin{proof}
+For the first part apply \cref{th:reduce} to the source.
+Each color now has just one word. Apply the transfer
+theorem of the earlier
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/247baa6cb71af03254dcdddfdd3a641a08670e17/output/pdf/shared-ports.pdf}{shared-input paper}
+to \(G^\circ\). We recall the reason for the graph
+hypothesis in this earlier result. In Peng's
+interpretation~\cite{peng}, a positive point and a negative
+test determine an observation of a type. Propagate points
+in graph order and tests in reverse order. Join all the
+tests requested at a shared input before passing the
+result to its supplier. Acyclicity makes both operations
+finite. Gluing the resulting observations along separate
+coordinates for the colors gives one typing whose closed
+instances realize the comparisons. The hypotheses needed
+here are precisely a common word at each color, a finite
+acyclic graph on sites and the full variable judgements.
+This argument tolerates shared and unused inputs.
+
+For the second part first suppose all tags equal. Group
+all demanded words by their assigned colors. Words from
+different groups are incompatible. If \(C\) is empty
+there are no links, and the common typing and an identity
+action suffice. Otherwise construct one selector \(q\)
+of kind \(\star\Rightarrow\cdots\Rightarrow\star
+\Rightarrow\star\) with \(d\) arguments. We require
+\(q\cdot u\) to be the closed projection onto \(c\)
+at every demanded word \(u\) of color \(c\).
+
+For each pair of demands of different colors choose a
+dependent pair on which the two projected words disagree
+before either ends. Record the input projected to that
+pair, truncated at the larger of their lengths. The two
+prefix tests are disjoint, and a successful test stays
+successful under extension. Independent letters commute
+on this finite record since at most one of the two
+letters can occur in the projection. Take the product of
+the records. Label a state by \(c\) if a demand of color
+\(c\) has won all its tests against other colors. Labels
+are unique and permanent. Every demanded word leads to a
+state with its label. Give an unlabelled state a fresh
+constructor variable of the selector kind and a labelled
+state its closed projection. Each letter replaces a
+variable by the constructor at the successor state.
+Permanence and commutation on states give commutation
+on all proper types. Take \(q\) from the initial state.
+
+Substitute in the common typing. For \(X\) of order at
+most one, set
+\[
+ \tau(X)=\lambda\vec Y.\, q\big((\sigma_1 X)\vec Y\big)
+                 \cdots\big((\sigma_d X)\vec Y\big).
+\]
+The arguments \(\vec Y\) all have kind \(\star\).
+Use dummies at higher kinds. At a demand \(u\) of color
+\(c\) we have, for proper \(H\) fitting one,
+\begin{equation}\label{eq:read}
+                 (H\tau)\cdot u\equiv_\beta (H\sigma_c)\rho ,
+\end{equation}
+where \(\rho\) is the unique renaming from the empty context
+into the selector context. The projection law on a bare
+function variable would only give an \(\eta\)-expansion.
+To justify the proper-type equation, put \(A\approx_\star B\)
+if \(A\equiv_\beta B\), and put
+\[
+ A\approx_{I\Rightarrow J} B \quad\Longleftrightarrow\quad
+    (A\theta)\,Z\approx_J (B\theta)\,Z
+    \quad\text{for every \(\theta,Z\)} .
+\]
+Here \(\theta\) is any further substitution to any context
+and \(Z\) any argument of kind \(I\) there. By induction
+on kinds this relation is transitive, stable under
+substitution and contains conversion. Applying identical
+arguments until the projection reduces gives related
+images of variables.
+Induct on \(H\). Application arguments have kind
+\(\star\), so their two images are convertible. Apply
+the function test to one image and then use congruence.
+Under a binder extend both substitutions by the same
+variable, and for abstraction apply both sides to the
+test argument by \(\beta\)-reduction. Arrows and
+quantifiers use congruence. This proves \eqref{eq:read}.
+Conversion at the ends of each closed variable judgement
+now gives \eqref{eq:test} at order one.
+
+For different tags, prefix each demanded word by a fresh
+letter for its tag. Make every tag letter dependent with
+all letters. Compatible marked words have equal initial
+tags. Erasing all tag letters in a common extension proves
+compatibility of the old words. The global construction
+therefore applies. Act on each vertex type by its tag
+letter and on each port type by its port tag letter.
+This acts uniformly on each term judgement since all its
+inputs carry its tag. Restrict the action to the original
+alphabet. The link judgements are exactly those already
+proved on marked words. Monotonicity gives all higher orders.
+
+Finally \(G^\circ\) itself has a consistent coloring and
+a schedule, so the two implications give the stated
+equivalences.
+\end{proof}
+
+\begin{proof}[Completion of \cref{th:main}]
+On an acyclic site graph apply \cref{th:transfer} with
+identical source and target. This proves \(3\Rightarrow1\).
+Together with \(1\Rightarrow2\Rightarrow3\) and
+\(3\Leftrightarrow4\) from \cref{sec:main}, this proves
+all four equivalences.
+\end{proof}
+
+\section{A limit of the schedule condition}
+
+Consider two ports from \(u\) to \(v\), both sending the
+empty word and receiving distinct dependent letters \(a,b\),
+respectively. With one tag, the empty word forces all the
+colors to agree. A schedule would have to extend both
+\(a\) and \(b\) at a single site of \(v\). With separate
+tags for \(u,v\), give the two receiving endpoints
+different colors and the senders a common color. Assign
+the empty word at the supplier and \(a,b\) at the two
+receiving sites. The graph is acyclic, so descent holds.
+
+We show that even local consistency can demand too much.
+Call a vertex a terminal here if no port has it as supplier.
+
+\begin{theorem}[Terminal elimination]\label{th:terminal}
+Adjoin to any network a fresh terminal with one fresh input
+from a vertex \(u\). Both words at the new port are empty.
+Let \(n\) be the terminal term, using its input variable
+when the terminal is external. At every order \(i\geq0\)
+the enlarged labelling is solvable if and only if
+\begin{enumerate}
+\item \(n\) is ordinarily typable at \(i\) with one input, and
+\item the old network is solvable at \(i\) after replacing
+the term \(m\) at \(u\), if present, by
+\begin{equation}\label{eq:attach}
+     \mathsf{let}\ x=m\ \mathsf{in}\
+     \mathsf{let}\ y=n(x)\ \mathsf{in}\ x .
+\end{equation}
+\end{enumerate}
+Consequently adjoining the terminal preserves and reflects
+universal descent for every positive target order.
+\end{theorem}
+
+\begin{proof}
+Use \(\mathsf{let}\ x=m\ \mathsf{in}\ t=(\lambda x.t)m\).
+Shift indices beyond the one input of \(n\) past the old
+context, so out-of-scope variables stay out of scope.
+A typing of \eqref{eq:attach} at \(R\) under \(\Gamma\)
+is equivalent to the existence of \(P,Q\) with
+\begin{equation}\label{eq:inter}
+ \Gamma\vdash_i m:P,\qquad
+ x:P\vdash_i n(x):Q,\qquad P\preceq_i R .
+\end{equation}
+Indeed a let at result type \(R\) splits into a typing
+of its argument and a typing of its body under that
+declaration at the same \(R\). Induct on the derivation,
+using abstraction inversion at the application rule.
+For final generalization, generalize the intermediate
+declaration too, then reopen it in the body at the new
+parameter. Instantiation and conversion pass to the body.
+Split twice. The hidden slots can be removed from the
+typing of \(n\). Substitute its derivation for the unused
+\(y\) in the final variable judgement and remove the old
+slots. This gives \eqref{eq:inter}. Conversely build both
+lets at \(P\) and use \(P\preceq_i R\).
+
+Given an enlarged solution, use the new link to type
+\(n\) under \(A_u\), by substitution of the variable
+derivation. Thus \eqref{eq:inter} works with \(P=R=A_u\)
+whenever \(m\) is defined. Conversely, if the modified
+supplier has type \(R\), recover \(P,Q\) in
+\eqref{eq:inter}. Give \(u\) type \(P\), the new port
+type \(P\), and the terminal type \(Q\). For each old
+port supplied by \(u\), act on \(P\preceq_i R\) by the
+giving word and compose with the old comparison. This
+also works on a loop.
+
+If \(u\) is external, take \(P=\forall X:\star.\,X\).
+Close an ordinary typing of \(n\) by substituting dummy
+constructors. Its input type is an instance of \(P\).
+Instantiating \(X\) with the old output \(R\) gives
+\(P\preceq_i R\), so all old comparisons still work.
+
+For descent from the old network to the enlarged one,
+apply Peng's collapse to the ordinary one-input condition
+and old descent to the modified labelling. Conversely
+extend a given labelling by an external terminal, using
+\(A_u\) at the new port and terminal. After descent simply
+forget both. The encoding \eqref{eq:attach} need not be
+normal.
+\end{proof}
+
+\begin{corollary}\label{cor:limit}
+Universal descent can hold with all ports used and no
+schedule for any consistent coloring, even with arbitrary tags.
+\end{corollary}
+\begin{proof}
+Adjoin this terminal at \(v\) in the two-port example.
+By \cref{th:terminal} descent persists. The new empty
+sending word has the tag of \(v\), as do both earlier
+receiving words. Their colors must now coincide. No word
+can extend both \(a\) and \(b\).
+\end{proof}
+
+\section{Scope}
+
+The result extends the separated-word criterion, retaining
+the same ordered lists and arbitrary port sharing. It
+concerns existence of typings. It does not preserve a
+specified action, require equality of types at a link,
+or decide solvability of a given labelling. The extra
+order in \cref{th:reduce} pays for selection at the
+original kinds. This is an upper bound for that construction.
+The example in \cref{cor:limit} defeats necessity of the
+schedule. It leaves open the main question for unrestricted
+overlap. Do bounded feasible lengths always suffice for
+descent? A test of one prescribed closed walk cannot settle
+this problem. The earlier
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/247baa6cb71af03254dcdddfdd3a641a08670e17/output/pdf/aperiodic.pdf}{aperiodic example}
+has unbounded walks although no nonempty closed walk can
+run twice.
+
+\section{Formal verification}
+
+The formal dependencies for \cref{th:main} are the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteWalk.lean\#L39}{positive-length correspondence},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteLocal.lean\#L42}{agreement at junctions},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteGraph.lean\#L82}{walks from a cycle} and the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LongPathHierarchy.lean\#L58}{long-walk hierarchy}.
+See the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteLocal.lean\#L61}{general criterion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteLocal.lean\#L69}{normal case} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteLocal.lean\#L75}{bounded-length version}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteExample.lean\#L53}{overlapping example} includes
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteExample.lean\#L82}{failure of the original schedule},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteExample.lean\#L143}{descent}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteExample.lean\#L163}{length two} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteExample.lean\#L180}{exclusion of length three}.
+
+For \cref{th:reduce}, see the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSitePort.lean\#L14}{common prefix},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteProbe.lean\#L32}{constructor test}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteTrim.lean\#L29}{restriction of kinds},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSitePack.lean\#L38}{projection}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteFactor.lean\#L41}{factorization},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteTerm.lean\#L21}{term judgement}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteEdge.lean\#L27}{link} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteReduction.lean\#L14}{reduction}. For \cref{th:transfer}, see
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteCriterion.lean\#L15}{extraction}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteSelect.lean\#L73}{global selection},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteTagWords.lean\#L37}{compatibility of marked words},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteTag.lean\#L51}{removal of tags}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteLocal.lean\#L50}{local realization}
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteLocal.lean\#L55}{template equivalence}. The comparison
+with \(G^\circ\) follows by the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/FacesCriterion.lean\#L21}{single-word template equivalence}.
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteFork.lean\#L59}{two-port descent} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteFork.lean\#L63}{global obstruction}
+precede \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/FoldLet.lean\#L27}{let inversion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteLet.lean\#L13}{the intermediate judgement},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteUnpack.lean\#L62}{fixed-order terminal elimination},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteUnpack.lean\#L67}{invariance of descent} and the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/932816a3513e333253f6c2bc148131b157b5f818/bridge/TLCA12/LiftSiteLimit.lean\#L20}{local obstruction}.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
