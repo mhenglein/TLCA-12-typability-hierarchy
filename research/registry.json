@@ -12287,6 +12287,167 @@
       "reviews": [
         "reviews/2026-12-14-disjoint-actions.md"
       ]
+    },
+    {
+      "id": "C328",
+      "title": "Signed equations with levels need only first-order constructors",
+      "status": "established",
+      "path": "research/claims/C328.md",
+      "owner": "",
+      "next_step": "Can every levelled system be solved with a uniform bound on constructor arity?",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/PatternShape.lean",
+        "bridge/TLCA12/PatternExpr.lean",
+        "bridge/TLCA12/PatternBuild.lean",
+        "bridge/TLCA12/PatternCheck.lean",
+        "bridge/TLCA12/PatternApply.lean",
+        "bridge/TLCA12/PatternBeta.lean",
+        "bridge/TLCA12/PatternDraw.lean",
+        "bridge/TLCA12/PatternCode.lean",
+        "bridge/TLCA12/PatternNames.lean",
+        "bridge/TLCA12/PatternFixed.lean",
+        "bridge/TLCA12/PatternOperators.lean",
+        "bridge/TLCA12/PatternCompute.lean",
+        "bridge/TLCA12/PatternLayer.lean",
+        "bridge/TLCA12/PatternFlat.lean",
+        "bridge/TLCA12/PatternClip.lean",
+        "bridge/TLCA12/PatternFragment.lean",
+        "paper/shared-patterns.tex",
+        "output/pdf/shared-patterns.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-shared-patterns.md"
+      ]
+    },
+    {
+      "id": "C329",
+      "title": "Finite graphs of arrow constraints have solutions from weighted walks",
+      "status": "established",
+      "path": "research/claims/C329.md",
+      "owner": "",
+      "next_step": "How many names are needed at the stopping positions in the worst case?",
+      "depends_on": [
+        "C328"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PatternGraph.lean",
+        "bridge/TLCA12/PatternSolution.lean",
+        "bridge/TLCA12/PatternSigns.lean",
+        "bridge/TLCA12/PatternReach.lean",
+        "bridge/TLCA12/PatternToken.lean",
+        "bridge/TLCA12/PatternBound.lean",
+        "bridge/TLCA12/PatternEval.lean",
+        "bridge/TLCA12/PatternUnique.lean",
+        "bridge/TLCA12/PatternTotal.lean",
+        "bridge/TLCA12/PatternTable.lean",
+        "bridge/TLCA12/PatternShift.lean",
+        "bridge/TLCA12/PatternCross.lean",
+        "bridge/TLCA12/PatternCompare.lean",
+        "bridge/TLCA12/PatternSupport.lean",
+        "bridge/TLCA12/PatternSufficient.lean",
+        "paper/shared-patterns.tex",
+        "output/pdf/shared-patterns.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-shared-patterns.md"
+      ]
+    },
+    {
+      "id": "C330",
+      "title": "Exact constructor orders for graphs with two commuting substitutions",
+      "status": "established",
+      "path": "research/claims/C330.md",
+      "owner": "",
+      "next_step": "Can the two graph conditions be decided by a verified finite computation?",
+      "depends_on": [
+        "C324",
+        "C329"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PatternAligned.lean",
+        "bridge/TLCA12/PatternAlignedZero.lean",
+        "bridge/TLCA12/PatternNecessarySafe.lean",
+        "bridge/TLCA12/PatternCriterion.lean",
+        "paper/shared-patterns.tex",
+        "output/pdf/shared-patterns.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-shared-patterns.md"
+      ]
+    },
+    {
+      "id": "C331",
+      "title": "All finite shared arrow patterns reduce to one variable use",
+      "status": "established",
+      "path": "research/claims/C331.md",
+      "owner": "",
+      "next_step": "Which other exposed type operations preserve this exact reduction?",
+      "depends_on": [
+        "C330"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PatternForm.lean",
+        "bridge/TLCA12/PatternPairs.lean",
+        "bridge/TLCA12/PatternTest.lean",
+        "bridge/TLCA12/PatternCollect.lean",
+        "bridge/TLCA12/PatternMono.lean",
+        "bridge/TLCA12/PatternExistence.lean",
+        "bridge/TLCA12/PatternCriterion.lean",
+        "paper/shared-patterns.tex",
+        "output/pdf/shared-patterns.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-shared-patterns.md"
+      ]
+    },
+    {
+      "id": "C332",
+      "title": "A single name admits exactly the common replacement patterns",
+      "status": "established",
+      "path": "research/claims/C332.md",
+      "owner": "",
+      "next_step": "What is the corresponding factor criterion with two common names?",
+      "depends_on": [
+        "C331"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PatternUnary.lean",
+        "bridge/TLCA12/PatternUniform.lean",
+        "bridge/TLCA12/PatternUniformIff.lean",
+        "paper/shared-patterns.tex",
+        "output/pdf/shared-patterns.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-shared-patterns.md"
+      ]
+    },
+    {
+      "id": "C333",
+      "title": "Two names and four visible arrows are sharp for one variable use",
+      "status": "established",
+      "path": "research/claims/C333.md",
+      "owner": "",
+      "next_step": "Which variable patterns attain both minima up to the symmetries of the problem?",
+      "depends_on": [
+        "C331",
+        "C332"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PatternTurn.lean",
+        "bridge/TLCA12/PatternSmall.lean",
+        "bridge/TLCA12/PatternRepeat.lean",
+        "bridge/TLCA12/PatternSize.lean",
+        "bridge/TLCA12/PatternMinimum.lean",
+        "bridge/TLCA12/PatternFew.lean",
+        "bridge/TLCA12/PatternCost.lean",
+        "bridge/TLCA12/PatternCriterion.lean",
+        "paper/shared-patterns.tex",
+        "output/pdf/shared-patterns.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-shared-patterns.md"
+      ]
     }
   ]
 }

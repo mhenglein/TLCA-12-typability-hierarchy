@@ -1332,6 +1332,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: How many labellings are needed if the words can vary by port?
 
+- [C328: Signed equations with levels need only first-order constructors](../research/claims/C328.md) (established)
+  - Owner: unassigned
+  - Next: Can every levelled system be solved with a uniform bound on constructor arity?
+
+- [C329: Finite graphs of arrow constraints have solutions from weighted walks](../research/claims/C329.md) (established)
+  - Owner: unassigned
+  - Next: How many names are needed at the stopping positions in the worst case?
+
+- [C330: Exact constructor orders for graphs with two commuting substitutions](../research/claims/C330.md) (established)
+  - Owner: unassigned
+  - Next: Can the two graph conditions be decided by a verified finite computation?
+
+- [C331: All finite shared arrow patterns reduce to one variable use](../research/claims/C331.md) (established)
+  - Owner: unassigned
+  - Next: Which other exposed type operations preserve this exact reduction?
+
+- [C332: A single name admits exactly the common replacement patterns](../research/claims/C332.md) (established)
+  - Owner: unassigned
+  - Next: What is the corresponding factor criterion with two common names?
+
+- [C333: Two names and four visible arrows are sharp for one variable use](../research/claims/C333.md) (established)
+  - Owner: unassigned
+  - Next: Which variable patterns attain both minima up to the symmetries of the problem?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

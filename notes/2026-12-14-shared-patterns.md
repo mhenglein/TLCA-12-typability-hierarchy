@@ -2,7 +2,9 @@
 
 ## Current result
 
-The [exact criterion](../bridge/TLCA12/PatternCriterion.lean) has passed strict Lean on the research branch. It covers arbitrary finite graphs of the form below, finite lists of visible patterns and the equivalent variable test. No strict zero return is necessary and sufficient at every positive constructor order. At zero, all strict returns connected by a strict descent must also have the same sign. Thus there are exactly three possibilities. No order works, every order works, or precisely the positive orders work. The historical proposals below led to this proof. Only the direct construction is used.
+The [exact criterion](../bridge/TLCA12/PatternCriterion.lean) is now recorded in [C330](../research/claims/C330.md) and [C331](../research/claims/C331.md). See the [standalone paper](../output/pdf/shared-patterns.pdf), [LaTeX](../paper/shared-patterns.tex) and [review and replay record](../reviews/2026-12-14-shared-patterns.md). It covers arbitrary finite graphs of the form below, finite lists of visible patterns and the equivalent variable test. No strict zero return is necessary and sufficient at every positive constructor order. At zero, all strict returns connected by a strict descent must also have the same sign. Thus there are exactly three possibilities. No order works, every order works, or precisely the positive orders work. The historical proposals below led to this proof. Only the direct construction is used.
+
+The sections below retain the hypotheses, discarded approaches and intermediate status at each stage. For follow-up work see [#302](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/302).
 
 ## Question
 
@@ -15,7 +17,7 @@ The pattern on one variable in [#300](https://github.com/mhenglein/TLCA-12-typab
     Aσ = Bτ → Aτ
     Bτ = Bσ → Bσ.
 
-At zero it contradicts [C324](../research/claims/C324.md). At one set B = X and A = F X. Let τ duplicate X and fix F. Let σ fix X and map F to λU.(U → U) → F (U → U). These are disjoint. The two equations follow by β. The [scratch proof](../bridge/TLCA12/PatternTurn.lean) tests the judgement with both holes and both actions existential.
+At zero it contradicts [C324](../research/claims/C324.md). At one set B = X and A = F X. Let τ duplicate X and fix F. Let σ fix X and map F to λU.(U → U) → F (U → U). These are disjoint. The two equations follow by β. The [example proof](../bridge/TLCA12/PatternTurn.lean) tests the judgement with both holes and both actions existential.
 
 ## Proposed criterion
 
@@ -66,7 +68,7 @@ Set A_v to E(v,0) in the resulting assignment. No initial vertex is cut at zero.
 
 An even smaller restriction suffices. On the finite list of left sides required by the comparisons, keep only those names everywhere, including on every right side. Replace other names by the fixed closed type throughout the assignment. Every retained rule now holds for this padded assignment irrespective of the omitted rules. [Clip](../bridge/TLCA12/PatternClip.lean) and [Fragment](../bridge/TLCA12/PatternFragment.lean) use this method. It handles the empty list.
 
-The scratch proof now uses [finite arrow expressions](../bridge/TLCA12/PatternShape.lean) allowing one fixed closed type in the internal rules. [Recovery by levels](../bridge/TLCA12/PatternCheck.lean) is on applicative expressions with proper-type arguments. [Compilation](../bridge/TLCA12/PatternCompute.lean) verifies a β-conversion for the entire list of actual arguments. [Commutation](../bridge/TLCA12/PatternOperators.lean) holds on bare kinded variables, so no η law is required. [One](../bridge/TLCA12/PatternLayer.lean) and [zero](../bridge/TLCA12/PatternFlat.lean) give the two upper bounds for these rules. These are intermediate results pending full verification, review and integration.
+The scratch proof now uses [finite arrow expressions](../bridge/TLCA12/PatternShape.lean) allowing one fixed closed type in the internal rules. [Recovery by levels](../bridge/TLCA12/PatternCheck.lean) is on applicative expressions with proper-type arguments. [Compilation](../bridge/TLCA12/PatternCompute.lean) verifies a β-conversion for the entire list of actual arguments. [Commutation](../bridge/TLCA12/PatternOperators.lean) holds on bare kinded variables, so no η law is required. [One](../bridge/TLCA12/PatternLayer.lean) and [zero](../bridge/TLCA12/PatternFlat.lean) give the two upper bounds for these rules. The final argument combines these results in [C328](../research/claims/C328.md).
 
 ## Sufficiency in Lean
 
@@ -74,7 +76,7 @@ The [graph formulation](../bridge/TLCA12/PatternGraph.lean) permits any relation
 
 The [direct proof](../bridge/TLCA12/PatternSufficient.lean) passes strict Lean. Absence of a zero strict return suffices at order one. With agreement of signs on all strict returns connected by a strict descent it also suffices at zero. In particular we do not need to produce a quotient graph or retime the equations. [Evaluation](../bridge/TLCA12/PatternEval.lean) uses a threshold only to keep time zero uncut at each original vertex. It may already stop at time one. [Comparison](../bridge/TLCA12/PatternCompare.lean) includes this case. Repeated names in [the support list](../bridge/TLCA12/PatternSupport.lean) are harmless. [The height](../bridge/TLCA12/PatternReach.lean) counts the reachable vertices with repetitions according to the supplied enumeration. This count decreases on every change of sign.
 
-These results need independent review and full replay. The converse implications, surface patterns, one-variable judgement and limits of the criterion must be checked separately.
+The remaining obligations at this stage were the converse implications, surface patterns, one-variable judgement and limits of the criterion.
 
 ## Visible patterns and sharp bounds
 
@@ -84,7 +86,7 @@ The [surface problem](../bridge/TLCA12/PatternForm.lean) has a finite list of pa
 
 For a single variable use with fewer than four visible arrows in total, [order zero suffices whenever any order works](../bridge/TLCA12/PatternSize.lean). With two leaves on one side, distinct names allow independent instantiations. For a repeated name and three leaves on the other side, the repeated image has to match an arrow and a leaf. That leaf cannot be either child of the arrow by normal-form height. Otherwise a direct proper-type assignment works. [The example](../bridge/TLCA12/PatternMinimum.lean) attains four arrows and two names simultaneously. This cost counts the visible pattern syntax, leaving the fillings and actions unrestricted. The terms have one variable node. These bounds do not measure the smallest closed term in Peng's endomorphism hierarchy.
 
-The branch proofs pass strict Lean. Full review and both audits are pending.
+See [C332](../research/claims/C332.md) and [C333](../research/claims/C333.md) for the final statements.
 
 ## Necessity and the sharp list cost
 
