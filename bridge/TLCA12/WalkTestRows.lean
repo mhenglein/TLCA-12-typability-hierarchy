@@ -93,7 +93,7 @@ theorem readRow (look : ps[i]? = some a) (f : α → Tm) (σ : Nat → Tm) :
     | succ i =>
       exact (getSteps i (Cyclic.rightSteps ..)).trans (ih (by simpa using look))
 
-theorem position [DecidableEq α] (h : a ∈ ps) : ps[ps.idxOf a]? = some a := by
+theorem position [BEq α] [LawfulBEq α] (h : a ∈ ps) : ps[ps.idxOf a]? = some a := by
   rw [List.getElem?_eq_getElem (List.idxOf_lt_length_iff.mpr h),List.getElem_idxOf]
 
 end TLCA12.Offset.WalkTest
