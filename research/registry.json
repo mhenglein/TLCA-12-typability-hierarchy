@@ -12010,6 +12010,123 @@
       "reviews": [
         "reviews/2026-12-14-iterated-types.md"
       ]
+    },
+    {
+      "id": "C317",
+      "title": "Scheduling from pairwise agreement and signed heights",
+      "status": "established",
+      "path": "research/claims/C317.md",
+      "owner": "",
+      "next_step": "When can the finite receiving range assumption be relaxed?",
+      "depends_on": [
+        "C310"
+      ],
+      "evidence": [
+        "bridge/TLCA12/RayTestCount.lean",
+        "bridge/TLCA12/RayTestHeight.lean",
+        "bridge/TLCA12/RayTestSchedule.lean",
+        "paper/backward-walks.tex",
+        "output/pdf/backward-walks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-backward-walks.md"
+      ]
+    },
+    {
+      "id": "C318",
+      "title": "A normal typing test for unbounded gains on a consistent backward walk",
+      "status": "established",
+      "path": "research/claims/C318.md",
+      "owner": "",
+      "next_step": "Can a finite collection of tests detect growth distributed among different choices?",
+      "depends_on": [
+        "C317"
+      ],
+      "evidence": [
+        "bridge/TLCA12/RayTestLocal.lean",
+        "bridge/TLCA12/RayTestCore.lean",
+        "bridge/TLCA12/RayTestTerm.lean",
+        "bridge/TLCA12/RayTestAction.lean",
+        "bridge/TLCA12/RayTestSelect.lean",
+        "bridge/TLCA12/RayTestOrdinary.lean",
+        "bridge/TLCA12/RayTestGain.lean",
+        "bridge/TLCA12/RayTestRay.lean",
+        "paper/backward-walks.tex",
+        "output/pdf/backward-walks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-backward-walks.md"
+      ]
+    },
+    {
+      "id": "C319",
+      "title": "The sharing criterion with finitely many branching ancestors per target",
+      "status": "established",
+      "path": "research/claims/C319.md",
+      "owner": "",
+      "next_step": "Can a schedule be necessary for ordinary sharing without the condition on branching ancestors?",
+      "depends_on": [
+        "C309",
+        "C317",
+        "C318"
+      ],
+      "evidence": [
+        "bridge/TLCA12/RayTestMerge.lean",
+        "bridge/TLCA12/RayTestMax.lean",
+        "bridge/TLCA12/RayTestFork.lean",
+        "bridge/TLCA12/RayTestCriterion.lean",
+        "paper/backward-walks.tex",
+        "output/pdf/backward-walks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-backward-walks.md"
+      ]
+    },
+    {
+      "id": "C320",
+      "title": "An exact criterion for ordinary sharing on the graph of free uses",
+      "status": "established",
+      "path": "research/claims/C320.md",
+      "owner": "",
+      "next_step": "Can the condition be extended to term families with infinitely many branching ancestors?",
+      "depends_on": [
+        "C318",
+        "C319"
+      ],
+      "evidence": [
+        "bridge/TLCA12/RayTestMention.lean",
+        "bridge/TLCA12/RayTestTrim.lean",
+        "bridge/TLCA12/RayTestReindex.lean",
+        "bridge/TLCA12/RayTestReduce.lean",
+        "bridge/TLCA12/RayTestSparse.lean",
+        "paper/backward-walks.tex",
+        "output/pdf/backward-walks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-backward-walks.md"
+      ]
+    },
+    {
+      "id": "C321",
+      "title": "Infinite combs separate transfer on free uses from scheduling",
+      "status": "established",
+      "path": "research/claims/C321.md",
+      "owner": "",
+      "next_step": "For f(n) = n, can any labelling deny ordinary sharing while satisfying the comparisons?",
+      "depends_on": [
+        "C317",
+        "C320"
+      ],
+      "evidence": [
+        "bridge/TLCA12/RayTestComb.lean",
+        "bridge/TLCA12/RayTestTurn.lean",
+        "bridge/TLCA12/RayTestSparse.lean",
+        "paper/backward-walks.tex",
+        "output/pdf/backward-walks.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-backward-walks.md"
+      ]
     }
   ]
 }
