@@ -228,6 +228,32 @@ OFFSETS += ["TLCA12.Offset.Faces." + n for n in (
     "normalCriterion", "bounded_iff", "Fork.cyclic", "Fork.grouping", "Fork.acyclic",
     "Fork.separated", "Fork.long", "Fork.exactCriterion",
 )]
+OFFSETS += ["TLCA12.Offset.LiftSite." + n for n in (
+    "Mark.graph", "Mark.separate", "Mark.atPort", "Mark.path", "Mark.unbounded",
+    "Mark.junctions", "Mark.project", "Mark.positive_iff", "Mark.long_iff", "Mark.input",
+    "probe", "images", "bound", "trim", "appendFits", "appendLeft", "appendRight", "copies",
+    "introBind", "elimBind", "Choice.low", "Choice.feedSub", "Choice.feedFits",
+    "Choice.chooseFits", "Choice.chooseSub", "Choice.select", "readRow", "rowFits",
+    "Copies.fitMix", "Copies.bigger", "Copies.fitPack", "Copies.pick", "Copies.factor",
+    "Copies.supply", "Copies.term", "Copies.closed", "Copies.edge", "Mark.reduce",
+    "Mark.realize", "Mark.extract", "Mark.templates_iff", "Mark.simple_iff", "Mark.lower",
+    "Mark.necessary", "Mark.criterion", "Mark.normalCriterion", "Mark.bounded_iff", "Tags.strip",
+    "Tags.unmark", "Tags.markedMatches", "Tags.junctions", "Tags.realize", "Tags.templates_iff",
+    "Tags.criterion", "Tags.normalCriterion", "Tags.bounded_iff", "Fork.localColors",
+    "Fork.schedule", "Fork.acyclic", "Fork.descent", "Fork.noGlobal", "Sink.attach_iff",
+    "Sink.forget", "Sink.external", "Sink.pack", "Sink.unpack", "Sink.at_iff", "Sink.criterion",
+    "Limit.used", "Limit.descent", "Limit.noLocal", "Example.middle_compatible",
+    "Example.mark_matches", "Example.not_schedulable", "Example.schedulable",
+    "Example.sites_acyclic", "Example.universal_descent", "Example.feasible_two",
+    "Example.no_feasible_three",
+)]
+LIFT_SITE_FILES = (
+    "LiftSiteGraph", "LiftSiteWalk", "LiftSitePort", "LiftSiteProbe", "LiftSiteTrim",
+    "LiftSiteCopies", "LiftSiteBind", "LiftSiteChoice", "LiftSiteAction", "LiftSitePack",
+    "LiftSiteFactor", "LiftSiteTerm", "LiftSiteEdge", "LiftSiteReduction", "LiftSiteSelect",
+    "LiftSiteCriterion", "LiftSiteTag", "LiftSiteTagWords", "LiftSiteLocal", "LiftSiteFork",
+    "LiftSiteLet", "LiftSiteSink", "LiftSiteUnpack", "LiftSiteLimit", "LiftSiteExample",
+)
 FACES_FILES = (
     "FacesFixed", "FacesJoin", "FacesNode", "FacesView", "FacesLink", "FacesForward",
     "FacesBackward", "FacesGlue", "FacesCoordinates", "FacesRead", "FacesRealize",
@@ -412,7 +438,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -435,7 +461,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
