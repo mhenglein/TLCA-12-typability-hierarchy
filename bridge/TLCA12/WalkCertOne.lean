@@ -1,3 +1,4 @@
+import TLCA12.WalkCertShared
 import TLCA12.WalkCertResponse
 import TLCA12.WalkCertLevels
 
@@ -24,11 +25,7 @@ theorem observe (s : KSub K K) (n : Nat) (A : Con K k) :
 
 theorem compose (s : KSub K K) (n m : Nat) (A : Con K k) :
     eval (iterate s (n+m) A) (zeros K) = eval (iterate s n A) (env s m) := by
-  have eq (j) : iterate s (n+j) A = iterate s j (iterate s n A) := by
-    induction j with
-    | zero => rfl
-    | succ j ih => exact congrArg (Con.sub s) ih
-  rw [eq,observe]
+  rw [Nat.add_comm,← iterate_add,observe]
 
 def Ready (s : KSub K K) (x : KVar K k) (i : Nat) :=
   ∃ d, ∀ q ≥ d, (close q).lift k (env s (i+1) x) (env s i x) (env s i x)
@@ -77,19 +74,14 @@ theorem increment (k : Bounded 1 K) (s : KSub K K) :
 theorem bound (k : Bounded 1 K) (s : KSub K K) (A : Ty K) :
     ∃ i a b : Nat, ∀ n, value (iterate s (i+n) A) ≤ a+b*n := by
   obtain ⟨i,d,g⟩ := increment k s
-  refine ⟨i,value (iterate s i A),d,?_⟩
-  have eq (j n) : iterate s j (iterate s n A) = iterate s (n+j) A := by
-    induction j with
-    | zero => rfl
-    | succ j ih => exact congrArg (Con.sub s) ih
-  intro n
+  refine ⟨i,value (iterate s i A),d,fun n => ?_⟩
   induction n with
   | zero => simp
   | succ n ih =>
     have t := g (iterate s n A)
-    rw [eq,eq,show n+(i+1) = i+(n+1) by omega,Nat.add_comm n i] at t
-    rw [Nat.mul_succ]
-    omega
+    rw [iterate_add,iterate_add,Nat.succ_add] at t
+    rw [Nat.mul_succ,← Nat.add_assoc _ (d*n)]
+    exact Nat.le_trans t (Nat.add_le_add_right ih _)
 
 end Response
 variable {D : Nat → Nat}
@@ -99,13 +91,8 @@ theorem one_iff : (graph D).Solution 1 ↔ Growth D 0 := by
   intro h
   obtain ⟨K,A,s,t,k,_,_,_,c,e⟩ := graph_iff.mp h
   obtain ⟨i,a,b,p⟩ := Response.bound k s (A 0)
-  refine ⟨a,b,fun n => ?_⟩
-  have u := count c e (i+n) 0
-  rw [Nat.zero_add] at u
-  have := total_mono (D := D) (Nat.le_add_left n i)
-  have := p n
-  rw [tower_zero]
-  omega
+  exact ⟨a,b,fun n => Nat.le_trans (total_mono (Nat.le_add_left n i))
+    (Nat.le_trans (total_le_value c e (i+n)) (p n))⟩
 
 theorem least_two : Judgements (level 0) 2 ∧ ¬ Judgements (level 0) 1 := by
   refine ⟨(gap 0).1,fun h => floor 0 (zero_iff.mpr ?_)⟩

@@ -96,15 +96,11 @@ theorem scale (e : Bounded 2 K) (A : Ty K) :
     ∃ i a b, ∀ n, value (iterate s (i+n) A) + 1 ≤ 2^(a+b*n) := by
   obtain ⟨i,C,u⟩ := jump s e
   refine ⟨i,value (iterate s i A),C,fun n => ?_⟩
-  have eq (j n) : iterate s j (iterate s n A) = iterate s (n+j) A := by
-    induction j with
-    | zero => rfl
-    | succ _ ih => exact congrArg (Con.sub s) ih
   induction n with
   | zero => rw [Nat.mul_zero,Nat.add_zero,Nat.add_zero]; exact Nat.lt_two_pow_self
   | succ n ih =>
     have t := u (iterate s n A)
-    rw [eq,eq,show n+(i+1) = i+(n+1) by omega,Nat.add_comm n i] at t
+    rw [iterate_add,iterate_add,Nat.succ_add] at t
     rw [Nat.mul_succ C n,← Nat.add_assoc (value (iterate s i A)) (C*n) C,Nat.pow_add,Nat.mul_comm]
     exact Nat.le_trans t (Nat.mul_le_mul (Nat.lt_two_pow_self (n := C)) ih)
 
@@ -129,12 +125,7 @@ theorem two_iff : (graph D).Solution 2 ↔ Growth D 1 := by
   intro h
   obtain ⟨K,A,s,t,k,_,_,_,c,e⟩ := graph_iff.mp h
   obtain ⟨a,b,p⟩ := Response.Scale.exponential s k (A 0)
-  refine ⟨a,b,fun n => ?_⟩
-  have u := count c e n 0
-  rw [Nat.zero_add] at u
-  have := p n
-  rw [tower_succ,tower_zero]
-  omega
+  exact ⟨a,b,fun n => Nat.le_trans (total_le_value c e n) (Nat.le_of_lt (p n))⟩
 
 theorem least_three : Judgements (level 1) 3 ∧ ¬ Judgements (level 1) 2 := by
   refine ⟨(gap 1).1,fun h => ?_⟩
