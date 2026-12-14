@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{When can a polymorphic typing\\dispense with substitution?}
+\author{TLCA 12 typability hierarchy project}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A link between two terms may permit a pair of commuting
+substitutions, one on the declared output and one on the
+required input. We ask when the terms can share ordinary
+declarations at the same constructor order. Iterating the
+receiving substitution and closing the parameters gives
+a chain of type schemes at each vertex. On a finite graph,
+requiring stabilization at designated vertices guarantees
+ordinary sharing for all labellings exactly when these
+vertices meet every cycle. We prove the corresponding
+criterion on infinite graphs. If ordinary sharing fails,
+every solution loses some use of a closed scheme at every
+step. On finite vertex sets this gives a linear lower bound
+on the number of distinct schemes counted by vertex. To eliminate just the supplier
+substitution we give a second criterion using open types
+between the two ends of each link.
+\end{abstract}
+
+\section{What a solution can tell us}
+
+Peng proved that every pure term typable in \(F_\omega\)
+is typable at order one, settling Urzyczyn's TLCA
+Problem~12~\cite{peng,tlca}. Peng also showed that requiring
+a type of the form \(A\to A\) restores a strict hierarchy.
+The second result raises a question about sharing. What if
+the output type must serve as an input, but the two uses
+may specialize the type differently?
+
+Fix a constructor order \(i\ge0\). Write \(P\preceq Q\)
+when \(z:P\vdash_i z:Q\). A link from a supplier \(u\)
+to a client compares the output \(A_u\) with the input
+\(B_e\) at a port \(e\). The comparison is
+\[
+                       A_u\sigma\preceq B_e\tau .
+\]
+The same two constructor substitutions act at every port.
+Assume they commute up to conversion. We ask whether we can
+choose types again so that each client takes the very type
+its supplier declares.
+
+Consider a single term on a loop. Let the input have
+type \(X\), the output \(X\to X\), let \(\sigma\) be the
+identity, and put \(X\tau=X\to X\). The term \(\lambda y.z\)
+returns its input \(z\). Its output and specialized input
+agree. But any ordinary typing would have to provide its
+own input under one more abstraction. This is impossible.
+Changing the term to \(\lambda y.y\) leaves the displayed
+data valid and permits ordinary sharing. We prove both
+claims below. Even full knowledge of the types and the
+action can leave the answer for a particular term undetermined.
+
+What does this information guarantee \emph{uniformly}?
+Let \(K\) be the finite list of kinded parameters in the
+solution. At each vertex form the closed schemes
+\begin{equation}\label{eq:scheme}
+            D_v(n)=\forall K.\,(A_v\tau^n),\qquad n\ge0 .
+\end{equation}
+Earlier schemes supply later ones. We say the chain
+stabilizes if all schemes from some point on supply one
+another. Choose a set \(S\) of vertices at which to require
+stabilization.
+
+\begin{theorem}\label{th:boundary}
+Fix a wiring, a set \(S\) and an order \(i\ge0\). The
+following conditions are equivalent.
+\begin{enumerate}
+\item For every labelling, having some commuting solution
+with stabilization at \(S\) is equivalent to ordinary
+sharing at order \(i\).
+\item After removing edges whose supplier belongs to \(S\),
+the lengths of incoming walks at each vertex are bounded
+by a number depending on that vertex.
+\end{enumerate}
+On finite vertex sets the second condition says exactly
+that \(S\) meets every directed cycle. When it fails, one
+total normal labelling with two syntax nodes per term
+admits such solutions at all orders and has no ordinary
+solution even in \(F_\omega\). Two is optimal.
+\end{theorem}
+
+The key is that a client can wait for stabilization at a
+supplier without constraining the time chosen by that
+supplier. We also find the least times for a fixed family
+of comparisons (\cref{th:times}) and count the strict
+changes forced by failure of ordinary sharing
+(\cref{th:count}). To eliminate just \(\sigma\), we use
+an open type at each port that can be used at some later
+iterate of itself (\cref{th:one}).
+
+\section{Typing and sharing}\label{sec:typing}
+
+We use Curry-style typing as in~\cite{peng,lean}. Terms have
+variables, application and abstraction. Type constructors
+have variables, application, abstraction, arrows and
+universal quantification. Kinds have orders
+\[
+ J::=\star\mid J\Rightarrow J,\qquad
+ o(\star)=0,\qquad o(J\Rightarrow L)=\max(1+o(J),o(L)).
+\]
+A proper type has kind \(\star\). A constructor fits \(i\)
+if all the kinds it uses have order at most \(i\).
+The judgement \(\Gamma\vdash_i m:P\) uses the variable,
+arrow, generalization, instantiation and constructor
+\(\beta\)-conversion rules. Require fitting types,
+abstraction domains, binder kinds, instances and conversion
+endpoints. Generalization requires freshness for the term
+context. Thus order zero is System~F. We use typed term
+substitution and simultaneous constructor substitution
+at order \(i\). We compare closed schemes in the empty
+parameter context and open types over their common \(K\).
+Closed judgements may be weakened to \(K\). In particular \(\preceq\) is reflexive
+on fitting types and transitive by substitution for \(z\).
+
+A wiring has sets \(V,E\) of vertices and ports, a supplier
+\(s(e)\in V\) for every port, and a finite list \(L_v\)
+of input ports at each vertex. Write \(u\to v\) when
+\(u=s(e)\) for some \(e\) in \(L_v\). A port may occur
+several times, at several vertices, or nowhere. A labelling
+assigns an optional raw term \(m_v\) to each vertex, with
+one available variable per input position. A missing term
+leaves an external declaration. A total normal labelling
+assigns a \(\beta\)-normal term to every vertex.
+
+Choose a common finite context \(K\) of parameters of
+kind orders at most \(i\), fitting proper types \(A_v,B_e\)
+over \(K\), and two kind-preserving simultaneous substitutions
+\(\sigma,\tau:K\to K\) with fitting images. Substitutions
+act from left to right. Commutation requires
+\(P\sigma\tau\equiv_\beta P\tau\sigma\) for every proper
+type over \(K\), even above the order bound. A commuting
+solution satisfies
+\begin{align}
+ z_1:B_{e_1},\ldots,z_k:B_{e_k}&\vdash_i m_v:A_v
+          &&(L_v=(e_1,\ldots,e_k)),\label{eq:term}\\
+ A_{s(e)}\sigma&\preceq B_e\tau
+          &&(e\in E).\label{eq:link}
+\end{align}
+Require \eqref{eq:term} at defined vertices and
+\eqref{eq:link} even at unused ports. All choices are
+existential and common to the whole wiring.
+
+At order \(i\), write \(\mathsf C_i\) for the resulting class of labellings,
+\(\mathsf R_i\) for the restriction \(\sigma=1\), and
+\(\mathsf O_i\) for ordinary sharing. The last requires just
+\eqref{eq:term} with \(B_e=A_{s(e)}\). Unrestricted
+ordinary sharing keeps the common finite context and
+declarations but permits different finite orders for the
+local derivations. For fixed-order ordinary sharing, any
+unused parameters of kind order above \(i\) can be removed
+by substitution. A fitting type cannot contain them.
+In particular a solution in \(\mathsf O_i\) gives one in
+\(\mathsf C_i\) with both actions the identity and every
+chain constant.
+
+\section{Closing the outputs}
+
+\subsection{Choosing a time at each vertex}
+
+For any proper \(P\) over \(K\), write \(\forall K.P\)
+for universal closure, binding every parameter, including
+unused ones. It fits \(i\) because \(K\) is bounded.
+For \(a\le b\) we have
+\begin{equation}\label{eq:chain}
+                          D_v(a)\preceq D_v(b).
+\end{equation}
+Indeed, instantiate the parameters by their images under
+\(\tau^{b-a}\), then generalize again. The assumption
+\(z:D_v(a)\) is closed. Stabilization therefore means
+that for some \(b_v\), every \(D_v(j)\) with \(j\ge b_v\)
+supplies \(D_v(b_v)\). In that case
+\begin{equation}\label{eq:steady}
+         D_v(a)\preceq D_v(b)
+               \qquad\text{for every \(a\) and \(b\ge b_v\)}.
+\end{equation}
+For \(a\le b_v\) use \eqref{eq:chain}. Otherwise return
+to \(b_v\) before proceeding to \(b\).
+
+\begin{lemma}\label{lem:time}
+For a given commuting solution, suppose there are natural
+numbers \(k_v\) satisfying
+\begin{equation}\label{eq:times}
+           D_u(k_u+1)\preceq D_u(k_v)
+                   \qquad(u\to v).
+\end{equation}
+Then \(D_v(k_v+1)\) are closed ordinary declarations
+at the original order.
+\end{lemma}
+\begin{proof}
+Fix \(v\) and put \(n=k_v\). Act by \(\tau^{n+1}\)
+on \eqref{eq:term}. At each occurrence of port \(e\)
+with \(u=s(e)\), use the following sequence in the context
+of parameters \(K\).
+\begin{align*}
+   D_u(k_u+1)&\preceq D_u(n)\\
+             &\preceq (A_u\tau^n)\sigma\\
+             &\equiv_\beta (A_u\sigma)\tau^n\\
+             &\preceq B_e\tau^{n+1}.
+\end{align*}
+The first step is \eqref{eq:times}. The second instantiates
+the whole closure using the images under \(\sigma\).
+Commutation gives the conversion. The last step is
+\eqref{eq:link} acted on by \(\tau^n\). Substitute these
+variable derivations at all input positions. The result
+type is \(A_v\tau^{n+1}\). All new term assumptions are
+closed, so generalize over \(K\). The same declarations
+also serve at vertices without a term.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in \cref{th:boundary}]
+Take a solution with stabilization at \(S\).
+Let \(h_v\) be the maximum length of a walk ending at
+\(v\) after the indicated deletions. This exists by the
+bound and the empty walk. For \(u\to v\) with \(u\notin S\)
+we have \(h_u<h_v\). In order of increasing height choose
+\(k_v\) large enough that
+\[
+ k_v\ge b_u\quad(u\to v,\ u\in S),\qquad
+ k_v\ge k_u+1\quad(u\to v,\ u\notin S).
+\]
+Only finitely many bounds occur at \(v\). In the first case
+\eqref{eq:steady} works for any \(k_u\), even one still
+to be chosen. In the second case use \eqref{eq:chain}.
+Apply \cref{lem:time}. The converse for a given labelling
+uses the two identity substitutions as in \cref{sec:typing}.
+\end{proof}
+
+\begin{example}
+On a cycle take just one marked vertex \(u\), with
+stabilization index \(b\). Its successor may choose time
+\(b\), the next vertex time \(b+1\), and so on, finally
+choosing a time for \(u\) itself. The first inequality
+at the successor still holds. This works even on a loop.
+\end{example}
+
+\subsection{Why the condition is necessary}
+
+We recall the numerical argument used in the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bb76cbb60f1d84ac4ec328d91e1dc3e85daf954c/output/pdf/word-pairs.pdf}{uniform word theorem}.
+Use Peng's right-spine interpretation~\cite{lean}.
+Interpret the base kind by the natural numbers and function
+kinds by function spaces. Interpret parameters by zero,
+using constant zero at function kinds. An arrow has value
+one plus the value of its codomain. A universal quantifier
+evaluates its body with the parameter set to zero.
+Write \(s_0(P)\) for the resulting value of a proper type.
+
+\begin{lemma}\label{lem:spine}
+Suppose \(z\) is declared at \(P\). In any typing of
+\(\lambda y.z\) at \(Q\), with \(y\ne z\),
+\(s_0(P)+1\le s_0(Q)\).
+\end{lemma}
+\begin{proof}
+Conversion preserves the interpretation. Constructor
+substitution cannot decrease the value. For the latter
+fact relate numbers by \(\le\), and functions when they
+map related arguments to related results. Zero relates
+to every value at its kind. Induction on constructors
+shows that evaluation respects related assignments.
+Compare the zero assignment with the assignment evaluating
+all substituted constructors at zero.
+
+Thus at a use of \(z\), generalization leaves the value
+unchanged and instantiation cannot decrease it. The
+variable rule starts at \(s_0(P)\). Abstraction adds one,
+and further conversion and quantifier rules cannot undo
+the increase.
+\end{proof}
+
+\begin{proof}[Proof of necessity and sharpness in \cref{th:boundary}]
+In the remaining graph take the vertices with unbounded
+incoming lengths. Each has a predecessor with the same
+property, since its input list is finite. Such a predecessor
+lies outside \(S\). Hence the subset \(U\) of these vertices
+outside \(S\) is nonempty and every \(v\in U\) has an input
+supplied by some \(u\in U\). Select one such position for
+each \(v\in U\).
+
+At \(v\in U\) return its selected variable \(z\) under one
+abstraction \(\lambda y.z\). Elsewhere use the identity.
+In an ordinary solution choose a vertex of \(U\) with
+least declaration value. Such a vertex exists by
+well-ordering of the natural numbers. By \cref{lem:spine} its chosen
+predecessor has smaller value. This is impossible, regardless
+of the local orders.
+
+For the commuting solution take \(K=(X:\star)\),
+\(\sigma=1\), \(X\tau=X\to X\) and the closed type
+\(I=\forall Y:\star.\,Y\to Y\). Use
+\[
+ A_v=\begin{cases} X\to X&v\in U,\\ I&v\notin U,\end{cases}
+ \qquad
+ B_e=\begin{cases}X&s(e)\in U,\\ I&s(e)\notin U.\end{cases}
+\]
+The terms type as stated and the two sides of every
+comparison coincide. Outputs at \(S\) are closed, hence
+their chains are constant. This construction works already
+at order zero and at every higher order.
+
+Count each variable, application and abstraction as one
+node. With fewer than two per defined term there are only
+variables. A solution ensures that each such variable
+occupies a position in the input list. Assigning
+\(\forall X:\star.\,X\) everywhere gives an ordinary
+solution at order zero. Finally, in a finite graph,
+unbounded incoming walk lengths somewhere are equivalent
+to a cycle. A cycle survives the deletions
+exactly when it avoids \(S\).
+\end{proof}
+
+In particular, if a labelling in \(\mathsf C_i\) lies outside
+\(\mathsf O_i\), then in \emph{every} commuting solution there
+is a nonempty set of vertices with nonstabilizing chains
+such that each has a predecessor in that set. Take \(S\)
+to be all the stabilizing vertices of that solution.
+
+\section{Least times and the number of schemes}
+
+\begin{definition}
+A \emph{drop} at \(u\) at step \(n\) means
+\(D_u(n+1)\not\preceq D_u(n)\). The later scheme can no
+longer supply one of the earlier uses, namely \(D_u(n)\)
+itself.
+\end{definition}
+
+For all \(a,b\) the chain gives the exact rule
+\begin{equation}\label{eq:interval}
+ D_u(a)\preceq D_u(b)
+ \quad\Longleftrightarrow\quad
+ \text{every drop at \(u\) before \(a\) is before \(b\)} .
+\end{equation}
+Indeed, a drop at \(b\le j<a\) would be contradicted by
+\[
+ D_u(j+1)\preceq D_u(a)\preceq D_u(b)\preceq D_u(j).
+\]
+In the absence of such a drop, step back from \(a\) to
+\(b\) if \(a>b\). Otherwise apply \eqref{eq:chain}.
+Stabilization is therefore equivalent to bounded drop
+indices.
+
+Start with level zero at every vertex. Close under
+the rule
+\[
+ \frac{\text{level \(a\) reached at \(u\)}\quad
+       j\le a\quad \text{drop at \(u\) at \(j\)}\quad u\to v}
+      {\text{level \(j+1\) reached at \(v\)}} .
+\]
+Use only finite applications of this rule.
+
+\begin{theorem}\label{th:times}
+For a specified commuting solution, times satisfying
+\eqref{eq:times} exist exactly when the levels reached at
+each vertex are bounded there. In that case their maxima
+are the pointwise least such times.
+\end{theorem}
+\begin{proof}
+Every family of times bounds the levels. Induct on a
+derivation of reachability. At the step, \(j\le a\le k_u\)
+implies \(j<k_v\) by \eqref{eq:times} and
+\eqref{eq:interval}. Conversely, let \(k_v\) be the
+greatest reached level at \(v\). If \(u\to v\), each drop
+\(j\le k_u\) sends \(j+1\) to \(v\), so \(j<k_v\).
+Use \eqref{eq:interval} again.
+\end{proof}
+
+These times are least for \eqref{eq:times}. They need
+not exist for a particular solution of an ordinarily
+typable labelling. Return to the two loop terms in the
+introduction. The delay fails ordinary sharing by
+\cref{lem:spine}. If any step lacked a drop, that step as
+the time would satisfy \eqref{eq:times}, contradicting
+\cref{lem:time}. The identity has the very same chain,
+so it also admits no such time. Yet the ordinary
+declaration \(I\) works for the identity.
+
+\begin{theorem}\label{th:count}
+Fix a labelling in \(\mathsf C_i\) outside \(\mathsf O_i\)
+and any commuting solution for it. At every step \(n\)
+some vertex supplying an input has a drop. If \(V\) is
+finite with \(d\) vertices, fix \(N\ge0\). Let \(c_v\) count the distinct
+schemes at \(v\) from stage \(0\) through stage \(N\),
+up to mutual use under \(\preceq\). Then
+\[
+                         \sum_v c_v\ \ge\ d+N .
+\]
+\end{theorem}
+\begin{proof}
+If no supplier had a drop at \(n\), the constant time
+\(n\) would work in \eqref{eq:times}. For each \(n<N\),
+choose a dropping supplier \(u\) and count the entry
+\((u,[D_u(n)])\). By \eqref{eq:interval} this class
+cannot occur later at \(u\). Hence the \(N\) entries are
+distinct and all \(d\) final entries remain to be counted.
+\end{proof}
+
+The loop attains \(N+1\). More generally the proof allows
+any finite list covering the codes used at each vertex,
+provided equality
+of two codes implies that the later scheme supplies the
+earlier one. Entries are counted separately across vertices.
+The estimate concerns explicit lists of iterates. It gives
+no lower bound on derivation size or on a symbolic
+description of the original action.
+
+\section{Eliminating the supplier substitution}
+
+We now aim at \(\mathsf R_i\), retaining one receiving
+substitution. The useful comparison is between \emph{open}
+types. A parameter in \(K\) is fixed when we check
+\(\preceq\). We cannot simply instantiate it as we did
+with \eqref{eq:scheme}.
+
+\begin{definition}
+An open type \(T\) \emph{advances} under \(\sigma\)
+if for some \(n\ge0\) and \(d>0\),
+\begin{equation}\label{eq:advance}
+                  T\sigma^n\preceq T\sigma^{n+d}.
+\end{equation}
+An intermediate type at \(e\) satisfies
+\[
+                  A_{s(e)}\sigma\preceq T\preceq B_e\tau .
+\]
+Both endpoints are allowed.
+\end{definition}
+
+\begin{theorem}\label{th:one}
+Suppose the vertex set or the port set is finite.
+At any fixed order, a labelling belongs to \(\mathsf R_i\)
+if and only if it has a commuting solution in which each
+port has some advancing intermediate type. The type,
+starting time and positive advance may vary by port.
+\end{theorem}
+
+For example, in a solution where \(\sigma\) merely permutes
+the parameters, take a common positive power giving the
+identity. Every input and output then advances. The
+theorem needs only one intermediate type per port, and
+just one direction of the variable judgement.
+
+\begin{lemma}\label{lem:skip}
+On any wiring, suppose a commuting solution has common
+\(n\ge0,d>0\) such that
+\begin{equation}\label{eq:skip}
+       A_{s(e)}\sigma^{n+1}
+             \preceq (B_e\tau)\sigma^{n+d}\qquad(e\in E).
+\end{equation}
+Then the labelling belongs to \(\mathsf R_i\).
+\end{lemma}
+\begin{proof}
+Act on every local term judgement by \(\sigma^{n+1}\).
+Take the new supplier substitution to be the identity and
+the new receiving substitution to be \(\sigma^{d-1}\tau\).
+The required link holds by \eqref{eq:skip} and
+\[
+      (B_e\tau)\sigma^{n+d}
+       \equiv_\beta B_e\sigma^{n+d}\tau
+       =(B_e\sigma^{n+1})\sigma^{d-1}\tau .
+\]
+The same finite parameter context works throughout.
+\end{proof}
+
+\begin{lemma}\label{lem:common}
+On any wiring, suppose all ports of a commuting solution
+can choose intermediates from a common finite list of
+advancing types. Then \eqref{eq:skip} holds for some
+common \(n,d\).
+\end{lemma}
+\begin{proof}
+Given \eqref{eq:advance}, apply \(\sigma^k\) to shift
+\(n\) to \(n+k\) for any \(k\ge0\). By transitivity
+and repeated shifts by \(d\), every positive multiple of
+\(d\) works as well. Take the maximum of the starting
+times and the product of the advances over the list,
+using zero and one for the empty list. For any chosen
+intermediate \(T\), compose
+\[
+ (A_{s(e)}\sigma)\sigma^n\preceq T\sigma^n
+       \preceq T\sigma^{n+d}\preceq (B_e\tau)\sigma^{n+d}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:one}]
+For a receiving-only solution take the right endpoint at
+each port. It advances because \(\sigma=1\).
+Conversely, if there are finitely many ports, choose one
+intermediate per port and apply \cref{lem:common,lem:skip}.
+
+For finitely many vertices there are finitely many used
+ports. Keep each one. For every vertex supplying any port,
+also select one port it supplies. Let \(f(e)=e\) on used
+ports and let \(f(e)\) be the selected port of \(s(e)\)
+otherwise. Replace \(B_e\) by \(B_{f(e)}\). This preserves
+every local term judgement and supplies a valid comparison
+at every port, since \(s(f(e))=s(e)\). Choose intermediates
+for the finite image of \(f\) and reuse them at all ports.
+Again apply \cref{lem:common,lem:skip}.
+\end{proof}
+
+\begin{corollary}\label{cor:block}
+Under the same finiteness hypothesis, if a labelling in
+\(\mathsf C_i\) lies outside \(\mathsf R_i\), every commuting
+solution has a port \(e\) at which no intermediate advances.
+Neither \(A_{s(e)}\) nor \(B_e\) advances under \(\sigma\)
+at that port. Moreover, for each \(d>0\) some port fails
+\eqref{eq:skip} for every \(n\). This port may depend on \(d\).
+\end{corollary}
+\begin{proof}
+The first assertion follows from \cref{th:one}. An advance
+of \(A_{s(e)}\) gives one of \(A_{s(e)}\sigma\) by
+substitution. An advance of \(B_e\) gives one of \(B_e\tau\)
+by applying \(\tau\) and commuting it past the two powers
+of \(\sigma\). Either contradicts the assertion about
+intermediates. Finally, for fixed \(d\), any valid comparison
+in \eqref{eq:skip} remains valid at later starting times
+by substitution. If each port succeeded somewhere, take
+the maximum starting time over a finite list of ports,
+using the same representative construction when needed.
+Apply \cref{lem:skip} to the resulting solution.
+\end{proof}
+
+\section{Comparison and remaining questions}
+
+The project's
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bb76cbb60f1d84ac4ec328d91e1dc3e85daf954c/output/pdf/word-pairs.pdf}{classification of uniform words}
+reduced the constraints at a fixed order to at most four
+classes, \(\mathsf O_i\subseteq\mathsf R_i\subseteq\mathsf C_i\)
+and a fourth permitting arbitrary pairs. It proved that
+\(\mathsf O_i=\mathsf C_i\) exactly for wirings with locally
+bounded incoming lengths. This is the case \(S=\varnothing\)
+of \cref{th:boundary}. Requiring stabilization on selected
+outputs changes the boundary even on finite cycles. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/bb76cbb60f1d84ac4ec328d91e1dc3e85daf954c/output/pdf/walk-pairs.pdf}{criterion using pairs of walks}
+concerns the words assigned to the links. Here we use the
+behaviour of types in solutions.
+
+We do not know whether \(\mathsf R_i\) and \(\mathsf C_i\)
+differ. On finite networks \cref{th:one} reduces equality
+to finding a commuting solution with advancing intermediates
+whenever any commuting solution exists. Failure for one
+chosen solution would leave this question open. Nor does
+the test of reachability in \cref{th:times} decide the
+variable judgements on which it depends. All retypings
+above preserve the given order. Lowering the order
+while retaining the comparisons is a separate problem.
+
+\section{Formal verification}
+
+The Lean proofs use classical choice. The three conditions
+are \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/NetworkLet.lean\#L24}{ordinary sharing},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairShapeRealize.lean\#L21}{a commuting pair} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairShapeRealize.lean\#L24}{one receiving action}.
+For \cref{th:boundary,lem:time}, see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitOrbit.lean\#L13}{schemes}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitOrbit.lean\#L46}{chain},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitOrbit.lean\#L18}{stabilization},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitRead.lean\#L13}{reading of a slot},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitRead.lean\#L31}{closed declarations},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitClock.lean\#L50}{choice of times},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitStable.lean\#L13}{marked solutions},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitStable.lean\#L17}{retyping},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitPath.lean\#L16}{unbounded lengths},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitPath.lean\#L40}{nonstabilizing predecessors},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitDelay.lean\#L27}{typing of the example},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/MinBound.lean\#L106}{balance inequality},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitBoundary.lean\#L13}{obstruction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitMinimum.lean\#L12}{lower bound},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitBoundary.lean\#L49}{equivalence} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitFinite.lean\#L33}{finite case}.
+Lean uses a height function in place of the equivalent
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairShapeHeight.lean\#L28}{bounds on incoming lengths}.
+
+For \cref{th:times,th:count}, see
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitChange.lean\#L22}{intervals},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitChange.lean\#L38}{bounded drops},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitLevels.lean\#L19}{reachable levels},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitLevels.lean\#L40}{least times},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitLevels.lean\#L54}{existence},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitLevels.lean\#L59}{unboundedness},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitCount.lean\#L13}{one drop per step},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitCount.lean\#L30}{counting codes} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitLimit.lean\#L20}{the two loop terms}.
+For \cref{th:one,cor:block}, see
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitSkip.lean\#L29}{the common advance},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitPorts.lean\#L36}{representative ports},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitSynchronize.lean\#L30}{synchronization},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitSynchronize.lean\#L59}{missing advances},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitBetween.lean\#L22}{a finite list of types},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitEnds.lean\#L23}{the obstruction at one port} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/34ddf4629b187d3ab7966ecaecb323ab7978fddf/bridge/TLCA12/PairSplitEnds.lean\#L37}{the equivalence}.
+The finite-list theorem in Lean concludes receiving-only
+solvability directly. Its proof constructs the common
+comparison in \cref{lem:common}.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
