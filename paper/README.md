@@ -14,11 +14,15 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
 | Short normal witnesses for the endomorphism hierarchy | [Source](small-endomorphisms.tex) | [PDF](../output/pdf/small-endomorphisms.pdf) | `--small` |
 | When do substitutions on both sides preserve sharing? | [Source](two-sided-substitutions.tex) | [PDF](../output/pdf/two-sided-substitutions.pdf) | `--offsets` |
+| Bounded walks and shared inputs in polymorphic type assignment | [Source](shared-ports.tex) | [PDF](../output/pdf/shared-ports.pdf) | `--offsets` |
+| Bounded walks and polymorphic type assignment with separated substitution words | [Source](separated-words.tex) | [PDF](../output/pdf/separated-words.pdf) | `--offsets` |
 | High constructor order without a repeatable circuit | [Source](aperiodic.tex) | [PDF](../output/pdf/aperiodic.pdf) | `--offsets` |
 | Long walks force high constructor order | [Source](long-walks.tex) | [PDF](../output/pdf/long-walks.pdf) | `--offsets` |
 | When does a shared type comparison preserve the order hierarchy? | [Source](one-slot.tex) | [PDF](../output/pdf/one-slot.pdf) | `--offsets` |
 | Finite copies and closed walks in polymorphic type assignment | [Source](finite-copies.tex) | [PDF](../output/pdf/finite-copies.pdf) | `--offsets` |
 | Two traversals suffice for repeatable feedback in polymorphic typing | [Source](repeatable-circuits.tex) | [PDF](../output/pdf/repeatable-circuits.pdf) | `--offsets` |
+
+[Shared inputs](shared-ports.tex) gives the descent theorem for any number of users of a port. [Separated words](separated-words.tex) also gives a reduction to one ordinary term when all users can be grouped without creating a cycle.
 
 The [aperiodic example](aperiodic.tex) uses the [long-walk theorem](long-walks.tex). Lean checks both the specific example and the general controller reduction. The undecidability corollary also uses an external theorem on moving-tape machines.
 

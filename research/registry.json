@@ -11244,7 +11244,7 @@
       "status": "established",
       "path": "research/claims/C288.md",
       "owner": "",
-      "next_step": "C291 refutes necessity for nonuniform networks. Study bounded lengths with distinct incompatible words.",
+      "next_step": "C293 handles incompatible words without uniformity. How far do the two criteria extend to overlapping words?",
       "depends_on": [
         "C262",
         "C268",
@@ -11279,7 +11279,7 @@
       "status": "established",
       "path": "research/claims/C289.md",
       "owner": "",
-      "next_step": "C291 separates unbounded lengths from repeatability. Do bounded feasible lengths suffice for descent?",
+      "next_step": "C291 separates unbounded lengths from repeatability. C293 proves the converse under separation. Can one remove separation?",
       "depends_on": [
         "C262",
         "C264",
@@ -11341,7 +11341,7 @@
       "status": "established",
       "path": "research/claims/C291.md",
       "owner": "",
-      "next_step": "If feasible walks have bounded lengths, do all variable-test solutions descend to order one?",
+      "next_step": "C293 handles separated words. Do bounded lengths still suffice with distinct overlapping words?",
       "depends_on": [
         "C285",
         "C288",
@@ -11360,6 +11360,77 @@
       ],
       "reviews": [
         "reviews/2026-12-13-aperiodic.md"
+      ]
+    },
+    {
+      "id": "C292",
+      "title": "Exact descent for separated words with local ports",
+      "status": "established",
+      "path": "research/claims/C292.md",
+      "owner": "",
+      "next_step": "C293 proves descent for arbitrary sharing. Can one ordinary term always replace its templates?",
+      "depends_on": [
+        "C287",
+        "C288",
+        "C289"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PaletteGraph.lean",
+        "bridge/TLCA12/PaletteAmbient.lean",
+        "bridge/TLCA12/PaletteClose.lean",
+        "bridge/TLCA12/PaletteChoice.lean",
+        "bridge/TLCA12/PaletteFamily.lean",
+        "bridge/TLCA12/PaletteSelect.lean",
+        "bridge/TLCA12/PaletteProgram.lean",
+        "bridge/TLCA12/PaletteForward.lean",
+        "bridge/TLCA12/PaletteJoint.lean",
+        "bridge/TLCA12/PaletteInvert.lean",
+        "bridge/TLCA12/PaletteExecute.lean",
+        "bridge/TLCA12/PaletteDecode.lean",
+        "bridge/TLCA12/PaletteCompiler.lean",
+        "bridge/TLCA12/PaletteGroups.lean",
+        "bridge/TLCA12/PaletteCriterion.lean",
+        "bridge/TLCA12/PaletteReduction.lean",
+        "bridge/TLCA12/PaletteChain.lean",
+        "bridge/TLCA12/PaletteShared.lean",
+        "paper/separated-words.tex",
+        "output/pdf/separated-words.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-separated-words.md"
+      ]
+    },
+    {
+      "id": "C293",
+      "title": "Bounded walks characterize descent for separated words with arbitrary sharing",
+      "status": "established",
+      "path": "research/claims/C293.md",
+      "owner": "",
+      "next_step": "Do bounded lengths suffice under overlapping words when neither separation nor uniformity holds?",
+      "depends_on": [
+        "C289",
+        "C292"
+      ],
+      "evidence": [
+        "bridge/TLCA12/FacesFixed.lean",
+        "bridge/TLCA12/FacesJoin.lean",
+        "bridge/TLCA12/FacesNode.lean",
+        "bridge/TLCA12/FacesView.lean",
+        "bridge/TLCA12/FacesLink.lean",
+        "bridge/TLCA12/FacesForward.lean",
+        "bridge/TLCA12/FacesBackward.lean",
+        "bridge/TLCA12/FacesGlue.lean",
+        "bridge/TLCA12/FacesCoordinates.lean",
+        "bridge/TLCA12/FacesRead.lean",
+        "bridge/TLCA12/FacesRealize.lean",
+        "bridge/TLCA12/FacesSemantic.lean",
+        "bridge/TLCA12/FacesCriterion.lean",
+        "bridge/TLCA12/FacesFork.lean",
+        "paper/shared-ports.tex",
+        "output/pdf/shared-ports.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-shared-ports.md"
       ]
     }
   ]

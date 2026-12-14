@@ -1174,11 +1174,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C288: Uniform substitution networks and retained variable tests](../research/claims/C288.md) (established)
   - Owner: unassigned
-  - Next: C291 refutes necessity for nonuniform networks. Study bounded lengths with distinct incompatible words.
+  - Next: C293 handles incompatible words without uniformity. How far do the two criteria extend to overlapping words?
 
 - [C289: Unbounded feasible walks force every positive least order](../research/claims/C289.md) (established)
   - Owner: unassigned
-  - Next: C291 separates unbounded lengths from repeatability. Do bounded feasible lengths suffice for descent?
+  - Next: C291 separates unbounded lengths from repeatability. C293 proves the converse under separation. Can one remove separation?
 
 - [C290: Two traversals on two independent stacks characterize periodic configurations](../research/claims/C290.md) (established)
   - Owner: unassigned
@@ -1186,7 +1186,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C291: The full hierarchy without a repeatable closed walk](../research/claims/C291.md) (established)
   - Owner: unassigned
-  - Next: If feasible walks have bounded lengths, do all variable-test solutions descend to order one?
+  - Next: C293 handles separated words. Do bounded lengths still suffice with distinct overlapping words?
+
+- [C292: Exact descent for separated words with local ports](../research/claims/C292.md) (established)
+  - Owner: unassigned
+  - Next: C293 proves descent for arbitrary sharing. Can one ordinary term always replace its templates?
+
+- [C293: Bounded walks characterize descent for separated words with arbitrary sharing](../research/claims/C293.md) (established)
+  - Owner: unassigned
+  - Next: Do bounded lengths suffice under overlapping words when neither separation nor uniformity holds?
 
 ## Experiments
 
