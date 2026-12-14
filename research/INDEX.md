@@ -1272,6 +1272,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does agreement for pairs characterize any transfers between nonordinary assignments?
 
+- [C313: Which outputs must stabilize to guarantee ordinary sharing](../research/claims/C313.md) (established)
+  - Owner: unassigned
+  - Next: What is the corresponding boundary when the substitution words vary by port?
+
+- [C314: The least times for retyping from a fixed chain of schemes](../research/claims/C314.md) (established)
+  - Owner: unassigned
+  - Next: Which additional uses can improve on the least times of this construction?
+
+- [C315: Strict loss at every step and a lower bound for explicit lists](../research/claims/C315.md) (established)
+  - Owner: unassigned
+  - Next: Is the bound attained on a single cycle of each finite length?
+
+- [C316: Reduction to a receiving substitution through advancing open types](../research/claims/C316.md) (established)
+  - Owner: unassigned
+  - Next: Does every labelling in C admit a witness with advancing types at all ports when the wiring is finite?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

@@ -11919,6 +11919,97 @@
       "reviews": [
         "reviews/2026-12-14-walk-pairs.md"
       ]
+    },
+    {
+      "id": "C313",
+      "title": "Which outputs must stabilize to guarantee ordinary sharing",
+      "status": "established",
+      "path": "research/claims/C313.md",
+      "owner": "",
+      "next_step": "What is the corresponding boundary when the substitution words vary by port?",
+      "depends_on": [
+        "C300",
+        "C303"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairSplitOrbit.lean",
+        "bridge/TLCA12/PairSplitRead.lean",
+        "bridge/TLCA12/PairSplitClock.lean",
+        "bridge/TLCA12/PairSplitStable.lean",
+        "bridge/TLCA12/PairSplitPath.lean",
+        "bridge/TLCA12/PairSplitDelay.lean",
+        "bridge/TLCA12/PairSplitBoundary.lean",
+        "bridge/TLCA12/PairSplitFinite.lean",
+        "bridge/TLCA12/PairSplitMinimum.lean",
+        "paper/iterated-types.tex",
+        "output/pdf/iterated-types.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-iterated-types.md"
+      ]
+    },
+    {
+      "id": "C314",
+      "title": "The least times for retyping from a fixed chain of schemes",
+      "status": "established",
+      "path": "research/claims/C314.md",
+      "owner": "",
+      "next_step": "Which additional uses can improve on the least times of this construction?",
+      "depends_on": [
+        "C313"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairSplitChange.lean",
+        "bridge/TLCA12/PairSplitLevels.lean",
+        "paper/iterated-types.tex",
+        "output/pdf/iterated-types.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-iterated-types.md"
+      ]
+    },
+    {
+      "id": "C315",
+      "title": "Strict loss at every step and a lower bound for explicit lists",
+      "status": "established",
+      "path": "research/claims/C315.md",
+      "owner": "",
+      "next_step": "Is the bound attained on a single cycle of each finite length?",
+      "depends_on": [
+        "C314"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairSplitCount.lean",
+        "bridge/TLCA12/PairSplitLimit.lean",
+        "paper/iterated-types.tex",
+        "output/pdf/iterated-types.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-iterated-types.md"
+      ]
+    },
+    {
+      "id": "C316",
+      "title": "Reduction to a receiving substitution through advancing open types",
+      "status": "established",
+      "path": "research/claims/C316.md",
+      "owner": "",
+      "next_step": "Does every labelling in C admit a witness with advancing types at all ports when the wiring is finite?",
+      "depends_on": [
+        "C300"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairSplitSkip.lean",
+        "bridge/TLCA12/PairSplitPorts.lean",
+        "bridge/TLCA12/PairSplitSynchronize.lean",
+        "bridge/TLCA12/PairSplitBetween.lean",
+        "bridge/TLCA12/PairSplitEnds.lean",
+        "paper/iterated-types.tex",
+        "output/pdf/iterated-types.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-iterated-types.md"
+      ]
     }
   ]
 }
