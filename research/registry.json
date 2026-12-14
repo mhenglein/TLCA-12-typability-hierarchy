@@ -11100,7 +11100,7 @@
       "status": "established",
       "path": "research/claims/C283.md",
       "owner": "",
-      "next_step": "C286 covers normal witnesses on repeated visits. Is a repeatable walk necessary for failure of variable-test descent?",
+      "next_step": "C286 handles repeated visits. C291 refutes necessity even for normal programs. What if feasible lengths are bounded?",
       "depends_on": [
         "C268",
         "C273",
@@ -11153,7 +11153,7 @@
       "status": "established",
       "path": "research/claims/C285.md",
       "owner": "",
-      "next_step": "Classify descent with the tests retained when there is no repeatable closed walk, starting with one mismatched loop.",
+      "next_step": "C290 reduces periodic-orbit existence to circuit existence. C291 refutes necessity. Study decidable subcases.",
       "depends_on": [
         "C268",
         "C282",
@@ -11179,7 +11179,7 @@
       "status": "established",
       "path": "research/claims/C286.md",
       "owner": "",
-      "next_step": "Determine whether every order obstruction for the retained variable tests has a repeatable walk.",
+      "next_step": "C291 refutes necessity. Can normal programs reflect arbitrary comparisons as in C284?",
       "depends_on": [
         "C268",
         "C283",
@@ -11244,7 +11244,7 @@
       "status": "established",
       "path": "research/claims/C288.md",
       "owner": "",
-      "next_step": "When different ports have different word pairs, is a closed walk passing twice necessary for failure of descent?",
+      "next_step": "C291 refutes necessity for nonuniform networks. Study bounded lengths with distinct incompatible words.",
       "depends_on": [
         "C262",
         "C268",
@@ -11279,7 +11279,7 @@
       "status": "established",
       "path": "research/claims/C289.md",
       "owner": "",
-      "next_step": "Do bounded feasible lengths suffice for descent with variable tests retained? Can all repeatable circuits fail even with unbounded lengths?",
+      "next_step": "C291 separates unbounded lengths from repeatability. Do bounded feasible lengths suffice for descent?",
       "depends_on": [
         "C262",
         "C264",
@@ -11307,6 +11307,59 @@
       ],
       "reviews": [
         "reviews/2026-12-13-longpaths.md"
+      ]
+    },
+    {
+      "id": "C290",
+      "title": "Two traversals on two independent stacks characterize periodic configurations",
+      "status": "established",
+      "path": "research/claims/C290.md",
+      "owner": "",
+      "next_step": "Which restrictions on the alphabet or controller make existence of a repeatable closed walk decidable?",
+      "depends_on": [
+        "C282",
+        "C285",
+        "C289"
+      ],
+      "evidence": [
+        "bridge/TLCA12/AperiodicWord.lean",
+        "bridge/TLCA12/AperiodicMachine.lean",
+        "bridge/TLCA12/AperiodicWindow.lean",
+        "bridge/TLCA12/AperiodicPeriod.lean",
+        "bridge/TLCA12/AperiodicStay.lean",
+        "bridge/TLCA12/AperiodicFinite.lean",
+        "paper/aperiodic.tex",
+        "output/pdf/aperiodic.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-aperiodic.md"
+      ]
+    },
+    {
+      "id": "C291",
+      "title": "The full hierarchy without a repeatable closed walk",
+      "status": "established",
+      "path": "research/claims/C291.md",
+      "owner": "",
+      "next_step": "If feasible walks have bounded lengths, do all variable-test solutions descend to order one?",
+      "depends_on": [
+        "C285",
+        "C288",
+        "C289",
+        "C290"
+      ],
+      "evidence": [
+        "bridge/TLCA12/AperiodicMotion.lean",
+        "bridge/TLCA12/AperiodicSearch.lean",
+        "bridge/TLCA12/AperiodicZeros.lean",
+        "bridge/TLCA12/AperiodicEscape.lean",
+        "bridge/TLCA12/AperiodicSmart.lean",
+        "bridge/TLCA12/AperiodicExample.lean",
+        "paper/aperiodic.tex",
+        "output/pdf/aperiodic.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-aperiodic.md"
       ]
     }
   ]

@@ -1154,7 +1154,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C283: A repeatable circuit forces all positive orders with the tests retained](../research/claims/C283.md) (established)
   - Owner: unassigned
-  - Next: C286 covers normal witnesses on repeated visits. Is a repeatable walk necessary for failure of variable-test descent?
+  - Next: C286 handles repeated visits. C291 refutes necessity even for normal programs. What if feasible lengths are bounded?
 
 - [C284: Finitely many copies per vertex preserve ordinary typing and reflect variable tests](../research/claims/C284.md) (established)
   - Owner: unassigned
@@ -1162,11 +1162,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C285: Closed walks characterize repeatable circuits after finite copying and force every positive order](../research/claims/C285.md) (established)
   - Owner: unassigned
-  - Next: Classify descent with the tests retained when there is no repeatable closed walk, starting with one mismatched loop.
+  - Next: C290 reduces periodic-orbit existence to circuit existence. C291 refutes necessity. Study decidable subcases.
 
 - [C286: Repeatable closed walks force all positive least orders using normal terms](../research/claims/C286.md) (established)
   - Owner: unassigned
-  - Next: Determine whether every order obstruction for the retained variable tests has a repeatable walk.
+  - Next: C291 refutes necessity. Can normal programs reflect arbitrary comparisons as in C284?
 
 - [C287: Exact descent for the retained variable test on a one-slot loop](../research/claims/C287.md) (established)
   - Owner: unassigned
@@ -1174,11 +1174,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C288: Uniform substitution networks and retained variable tests](../research/claims/C288.md) (established)
   - Owner: unassigned
-  - Next: When different ports have different word pairs, is a closed walk passing twice necessary for failure of descent?
+  - Next: C291 refutes necessity for nonuniform networks. Study bounded lengths with distinct incompatible words.
 
 - [C289: Unbounded feasible walks force every positive least order](../research/claims/C289.md) (established)
   - Owner: unassigned
-  - Next: Do bounded feasible lengths suffice for descent with variable tests retained? Can all repeatable circuits fail even with unbounded lengths?
+  - Next: C291 separates unbounded lengths from repeatability. Do bounded feasible lengths suffice for descent?
+
+- [C290: Two traversals on two independent stacks characterize periodic configurations](../research/claims/C290.md) (established)
+  - Owner: unassigned
+  - Next: Which restrictions on the alphabet or controller make existence of a repeatable closed walk decidable?
+
+- [C291: The full hierarchy without a repeatable closed walk](../research/claims/C291.md) (established)
+  - Owner: unassigned
+  - Next: If feasible walks have bounded lengths, do all variable-test solutions descend to order one?
 
 ## Experiments
 
