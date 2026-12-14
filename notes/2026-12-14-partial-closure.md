@@ -113,3 +113,11 @@ Addresses are explicit in [Loc](../bridge/TLCA12/SpanTestWindow.lean). They supp
 [Totality](../bridge/TLCA12/SpanTestTotal.lean), [agreement](../bridge/TLCA12/SpanTestAgree.lean) and preservation of scope now pass strict Lean. Failure would imply an infinite sequence of failing variables related by proper delayed occurrences. On every return to a variable, its [distance to the cutoff](../bridge/TLCA12/SpanTestDescent.lean) strictly decreases. The same finite-colour argument as in the repeated-address theorem rules this out. No effective test for the limits or the boundaries is asserted. The choice of a boundary name depends only on the set of admissible variable and time pairs. Hence a change of spelling and the matching shift leave the answer unchanged.
 
 Time shifts must still be realized by actions on the two blocks, the infinitely many possible names restricted to finite support, and the result connected to System F. These are branch results awaiting audit and review.
+
+### Tree factorization
+
+[Tree.factor](../bridge/TLCA12/SpanTestTreeFactor.lean) now passes strict Lean on the branch. It takes a commuting pair of endomorphisms on finite trees with a finite source alphabet and no escaping indices in either list of images. It produces f, h and actions on **disjoint** blocks satisfying the two equations, with all images well scoped. The possible names in each block are still indexed by a variable and an integer.
+
+[Purity](../bridge/TLCA12/SpanTestPure.lean) makes the opposite time irrelevant under either bias. The two [boundary actions](../bridge/TLCA12/SpanTestActions.lean) raise the free coordinate by one and lower the bound coordinate by one [respectively](../bridge/TLCA12/SpanTestShift.lean). For a common [large threshold](../bridge/TLCA12/SpanTestLimit.lean) the evaluation at (0,1) distributes over all the original images. Setting h(x) equal to the evaluation of x at (0,1) and f(x) to that of σ(x) at (0,2) gives the equations. The argument is classical and makes no efficiency claim.
+
+Remaining steps are a finite representation of the names and identification of the original types and conversions at order zero. No general conclusion for typed labellings is recorded here yet.
