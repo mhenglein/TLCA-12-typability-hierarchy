@@ -18,10 +18,7 @@ def Q (D : Alphabet X) (G : Diagram V E X) (ps : List (List E)) :=
 
 variable {ps : List (List E)}
 
-def start (D : Alphabet X) (G : Diagram V E X) (h : p ∈ ps) : Q D G ps :=
-  ⟨ends D G p,p,h,[],rfl⟩
-
-private theorem listOne [DecidableEq X] (D : Alphabet X) (G : Diagram V E X) (p : List E) :
+theorem listOne [DecidableEq X] (D : Alphabet X) (G : Diagram V E X) (p : List E) :
     ∃ ls : List (List X → Prop), ∀ u, reach D G p u ∈ ls := by
   by_cases h : ∃ t, ends D G p t
   · obtain ⟨w,e⟩ := principal h

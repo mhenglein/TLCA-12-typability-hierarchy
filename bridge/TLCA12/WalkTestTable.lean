@@ -1,4 +1,5 @@
 import TLCA12.WalkTestAction
+import TLCA12.WalkTestRange
 
 /-! Literal equality at each port for every requested history,
 including histories at ports that never occur in any slot. -/
@@ -18,27 +19,32 @@ structure Table (G : Diagram V E X) (ps : List (List E))
   link : ∀ p ∈ ps, ∀ e, S.run (G.take e) (P (e :: p)) = S.run (G.give e) (P p)
 
 theorem table [DecidableEq X] (D : Alphabet X) (G : Diagram V E X) (ps : List (List E))
-    (ports : Network.FiniteGraph E) :
+    (fin : FiniteInputs G) :
     ∃ (K : List Kind) (S : Action D 0 K) (P : List E → Con K .star), Table G ps S P := by
   classical
-  obtain ⟨es,_,all⟩ := ports
-  let xs := [] :: ps ++ ps.flatMap (fun p => es.map (fun e => e :: p))
-  have sub {p} (h : p ∈ ps) : p ∈ xs :=
-    List.mem_append_left _ (List.mem_cons_of_mem _ h)
-  have extra {p} (h : p ∈ ps) (e : E) : e :: p ∈ xs :=
-    List.mem_append_right _ (List.mem_flatMap.mpr
-      ⟨p,h,List.mem_map.mpr ⟨e,all e,rfl⟩⟩)
+  obtain ⟨ys,all⟩ := representatives D G ps fin
+  let xs := [] :: ps ++ ys
+  let ok (p : List E) := ∃ q ∈ xs, ends D G p = ends D G q
+  have sub {p} (h : p ∈ ps) : ok p :=
+    ⟨_,List.mem_append_left _ (List.mem_cons_of_mem _ h),rfl⟩
+  have extra {p} (h : p ∈ ps) (e : E) : ok (e :: p) := by
+    obtain ⟨q,hq,eq⟩ := all p h e
+    exact ⟨q,List.mem_append_right _ hq,eq⟩
+  let initial (p : List E) (h : ok p) : Q D G xs :=
+    ⟨ends D G p,by
+      obtain ⟨q,hq,eq⟩ := h
+      exact ⟨q,hq,[],eq⟩⟩
   obtain ⟨K,S,F,fit,full,empty,run⟩ := action D G xs
   let P (p : List E) : Con K .star :=
-    if h : p ∈ xs then F (start D G h) else Fan.name K
-  have lookup (p) (h : p ∈ xs) : P p = F (start D G h) := dite_eq_left h
+    if h : ok p then F (initial p h) else Fan.name K
+  have lookup (p) (h : ok p) : P p = F (initial p h) := dite_eq_left h
   refine ⟨K,S,P,?_,?_,?_,?_⟩
   · intro p
     unfold P
     split
     · exact fit _
     · exact Fan.good _ _
-  · rw [lookup [] (by simp [xs])]
+  · rw [lookup [] ⟨[],by simp [xs],rfl⟩]
     exact full _ (fun t => ⟨t,Same.refl _⟩)
   · intro p hp dead
     rw [lookup _ (sub hp)]
