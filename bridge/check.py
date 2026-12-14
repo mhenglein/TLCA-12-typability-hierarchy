@@ -198,6 +198,29 @@ OFFSETS += ["TLCA12.Offset.Aperiodic." + n for n in (
     "Smart.escape", "Smart.unframe", "Smart.no_period", "Smart.all", "Smart.counts",
     "Smart.arity", "Smart.long", "Smart.hierarchy", "Smart.no_tour", "Smart.separation",
 )]
+OFFSETS += ["TLCA12.Offset.Palette." + n for n in (
+    "Codes.step", "Codes.path", "Codes.long_of_cycle", "Codes.read", "Codes.positive_iff",
+    "Codes.cutoff", "Codes.long_iff", "Padding.common", "Padding.restore", "Instance.fit",
+    "Instance.fitsExtend", "Instance.both", "localFixed", "localSub", "outerSub", "bindFits",
+    "generalizeOne", "bindTyping", "specialize", "low", "feedSub", "feedFits", "chooseFits",
+    "chooseSub", "projectionSub", "projectionRen", "mixFits", "mixSub", "chooseTest", "mergeFits",
+    "atChoice", "family", "pickedAt", "skippedAt", "labelMachineAt", "interpolateAt", "dependency",
+    "atFn", "atSpare", "atPast", "source_iff", "encode", "JointRange.conv", "JointRange.sub",
+    "JointRange.ren", "JointRange.inst", "joint_var", "JointRange.templates", "Prefix.fit",
+    "Prefix.finish", "openCall", "recoverCall", "decodeCalls", "selectGroup", "projectGroups",
+    "decode", "finiteProd", "finiteSite", "compiler", "transport", "Groups.feeds",
+    "Groups.forward", "Groups.backward", "Groups.make", "Groups.acyclic", "Groups.lower",
+    "necessary", "lower", "criterion", "normalCriterion", "bounded_iff", "Groups.relabel_iff",
+    "Groups.universal", "relabel", "reduction", "Chain.separated", "Chain.length", "Chain.acyclic",
+    "Chain.reach", "Chain.exactLength", "Chain.descends", "Chain.nonuniform", "Shared.separated",
+    "Shared.acyclic", "Shared.down", "Shared.original", "Shared.artificial",
+)]
+PALETTE_FILES = (
+    "PaletteGraph", "PaletteAmbient", "PaletteClose", "PaletteChoice", "PaletteFamily",
+    "PaletteSelect", "PaletteProgram", "PaletteForward", "PaletteJoint", "PaletteInvert",
+    "PaletteExecute", "PaletteDecode", "PaletteCompiler", "PaletteGroups", "PaletteCriterion",
+    "PaletteReduction", "PaletteChain", "PaletteShared",
+)
 APERIODIC_FILES = (
     "AperiodicWord", "AperiodicMachine", "AperiodicWindow", "AperiodicPeriod", "AperiodicStay",
     "AperiodicFinite", "AperiodicMotion", "AperiodicSearch", "AperiodicZeros",
@@ -371,7 +394,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -394,7 +417,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
