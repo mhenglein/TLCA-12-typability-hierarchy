@@ -49,6 +49,8 @@ def check_link(url):
         "https://arxiv.org/abs/2502.11630",
         "https://doi.org/10.46298/fi.16091",
         "https://doi.org/10.1109/LICS52264.2021.9470520",
+        "https://doi.org/10.1016/j.jsc.2003.03.002",
+        "https://doi.org/10.4230/LIPIcs.RTA.2013.271",
     }:
         return
     if not url.startswith(LOCAL):
