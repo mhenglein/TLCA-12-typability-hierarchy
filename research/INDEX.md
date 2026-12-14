@@ -1288,6 +1288,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does every labelling in C admit a witness with advancing types at all ports when the wiring is finite?
 
+- [C317: Scheduling from pairwise agreement and signed heights](../research/claims/C317.md) (established)
+  - Owner: unassigned
+  - Next: When can the finite receiving range assumption be relaxed?
+
+- [C318: A normal typing test for unbounded gains on a consistent backward walk](../research/claims/C318.md) (established)
+  - Owner: unassigned
+  - Next: Can a finite collection of tests detect growth distributed among different choices?
+
+- [C319: The sharing criterion with finitely many branching ancestors per target](../research/claims/C319.md) (established)
+  - Owner: unassigned
+  - Next: Can a schedule be necessary for ordinary sharing without the condition on branching ancestors?
+
+- [C320: An exact criterion for ordinary sharing on the graph of free uses](../research/claims/C320.md) (established)
+  - Owner: unassigned
+  - Next: Can the condition be extended to term families with infinitely many branching ancestors?
+
+- [C321: Infinite combs separate transfer on free uses from scheduling](../research/claims/C321.md) (established)
+  - Owner: unassigned
+  - Next: For f(n) = n, can any labelling deny ordinary sharing while satisfying the comparisons?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

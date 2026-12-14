@@ -1,0 +1,676 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{Ordinary sharing on infinite networks\\of polymorphic terms}
+\author{TLCA 12 typability hierarchy project}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can one give each term a single type for all its clients
+when a typing originally compares types after substitution?
+A finite obstruction comes from two incoming walks that
+cannot end at the same word of substitutions. On an infinite
+network a second obstruction is possible. A backward walk
+can accumulate arbitrarily large excesses of a letter on
+the receiving side. We prove that these two tests are complete
+when each target has finitely many branching ancestors in
+the graph of free uses. A branch uses inputs from at least
+two distinct suppliers. The ambient wiring is arbitrary, and the
+receiving words have finite range. Failure of either test has a total
+normal witness typable with literal comparisons in System~F
+but without ordinary sharing even in \(F_\omega\). An infinite
+comb separates this criterion from the existence of a common
+schedule of substitutions.
+\end{abstract}
+
+\section{The question}
+
+Peng solved Urzyczyn's TLCA Problem~12~\cite{tlca,peng}.
+A pure term typable in \(F_\omega\) already has a typing
+of constructor order at most one. Peng also proved a strict
+hierarchy when the input and output must have the same type.
+Here we study a different requirement at a \emph{fixed} order.
+One term supplies a variable to another. Can every client
+read the same declaration, if the original typing allowed
+the supplier and client to specialize their types first?
+
+For example, along an infinite chain let the term at vertex \(n\) take a variable
+\(z\) from vertex \(n+1\) and return \(\lambda y.z\).
+Use the empty sending word and the receiving word \(x\)
+on the unique input at each vertex. Give every output type
+\(I\to X\) and every input type \(X\), where
+\(I=\forall Y.\,Y\to Y\). Let the letter \(x\) substitute
+\(I\to X\) for \(X\). The types agree literally. Ordinary
+sharing would force the number of arrows along the right
+of each output type to exceed that of the next output.
+This is impossible, although each finite part is harmless.
+
+We show how to recognize such obstructions even when a
+step can remove as well as add arrows. The crucial point is
+to follow only one input at each vertex. If this loses
+information at a branch, two height assignments can be
+shifted to agree there and combined by taking their minimum.
+For each target this operation needs to be performed only
+at the branches among its actual dependencies.
+
+\section{Statement of the results}\label{sec:statement}
+
+\subsection{Terms and comparisons}
+
+We use the Curry calculus in~\cite{peng}. Terms are variables,
+applications and abstractions. Type constructors are variables,
+applications, abstractions, arrows and universal types.
+Kinds and their orders are
+\[
+ K::=\star\mid K\Rightarrow K,\qquad
+ o(\star)=0,\qquad
+ o(J\Rightarrow K)=\max(1+o(J),o(K)).
+\]
+Types have kind \(\star\). In \(\Gamma\vdash_i m:A\)
+all declarations, types, instances, binder kinds and
+conversion endpoints fit order \(i\), meaning that all
+their kinds have order at most \(i\). We use the usual
+variable, arrow, generalization, instantiation and constructor
+\(\beta\)-conversion rules. Generalization requires freshness
+for the term context. System~F has order zero. An
+\(F_\omega\) solution need have no uniform order bound
+on the set of term derivations.
+
+A wiring has sets \(V\) of vertices and \(E\) of ports,
+a supplier \(s(e)\in V\) for each port, and a finite ordered
+list \(S_v\) of input ports at each vertex. A port may be
+repeated, shared by clients, or unused. Each occurrence
+of \(e\) in \(S_v\) gives an edge \(s(e)\to v\). A labelling
+assigns a term \(m_v\) to some or all vertices, with one
+available variable for each position in \(S_v\). A missing
+term leaves its output unconstrained by a local judgement.
+A total normal labelling gives every vertex a
+\(\beta\)-normal term.
+
+Fix an alphabet with a reflexive symmetric dependence
+relation. Traces are words up to swaps of adjacent independent
+letters. Fix a sending word \(a_e\) and a receiving word
+\(b_e\) for each port. We assume throughout that the set of
+receiving words is finite. The alphabet and the set of
+sending words may both be infinite.
+
+A solution at order \(i\) chooses one finite context of
+constructor variables, a simultaneous kind-preserving
+substitution in that context for each letter, and fitting
+types \(A_v,B_e\). The images of variables of kinds of
+order at most \(i\) must fit \(i\). The actions of independent
+letters must commute up to conversion on every proper type.
+Write \(A\cdot w\) for left-to-right action. Require
+\begin{align}
+ z_1:B_{e_1},\ldots,z_k:B_{e_k}&\vdash_i m_v:A_v
+   &&(S_v=(e_1,\ldots,e_k)),\label{eq:term}\\
+ z:A_{s(e)}\cdot a_e &\vdash_i z:B_e\cdot b_e
+   &&(e\in E).\label{eq:port}
+\end{align}
+Impose \eqref{eq:term} wherever there is a term, and
+\eqref{eq:port} even at unused ports. Call this
+\emph{variable comparison}. A \emph{literal} solution
+requires syntactically equal types in \eqref{eq:port}.
+An \emph{ordinary} solution uses \eqref{eq:term} with
+\(B_e=A_{s(e)}\). It yields a literal solution by the
+identity action.
+
+\subsection{Walks and free variables}
+
+A walk into \(v\) is a finite list of ports on successive
+edges in the direction of supply, ending at \(v\). Starting
+with any trace, each step replaces \(a_e t\) by \(b_e t\).
+Let \(L(p)\) be the set of possible final traces of walk
+\(p\). The empty walk at each vertex can end anywhere.
+
+A backward walk starts at some \(v_0\) and chooses
+\(e_j\in S_{v_j}\), moving to \(v_{j+1}=s(e_j)\).
+Call its choices \emph{consistent} if \(v_j=v_k\) implies
+\(e_j=e_k\). For a letter \(x\), write
+\[
+ a_x(e)=|a_e|_x,\qquad b_x(e)=|b_e|_x,\qquad
+ w_x(e)=b_x(e)-a_x(e),
+\]
+where subscripts count occurrences. Consider two conditions
+on the \emph{whole} wiring and word assignment.
+\begin{enumerate}
+\item[\(\mathrm P\)] Any two walks \(p,q\) into a common
+vertex satisfy \(L(p)\cap L(q)\ne\varnothing\).
+Allow \(p=q\).
+\item[\(\mathrm R\)] For every letter \(x\) and every
+consistent infinite backward walk, the partial sums
+\(\sum_{j<n} w_x(e_j)\) are bounded above. The bound
+may depend on the walk and the letter.
+\end{enumerate}
+
+In the graph of \emph{free uses}, retain a port at \(v\)
+when \(m_v\) has a free occurrence of a variable for that
+port. A missing term uses none. A branch is a vertex with
+at least two distinct suppliers. An ancestor of a vertex
+can reach it by a finite walk, possibly empty.
+
+\begin{theorem}\label{th:uses}
+Fix \(i\ge0\) and any predicate on labellings implied by
+literal solvability at order \(i\) and implying variable
+solvability at the same order. The following are equivalent.
+\begin{enumerate}
+\item Both \(\mathrm P\) and \(\mathrm R\) hold.
+\item For every labelling in whose graph of free uses
+each vertex has only finitely many branching ancestors,
+the predicate is equivalent to ordinary solvability at
+order \(i\).
+\item Every total normal labelling of either of the
+following forms that has a literal solution at order \(i\)
+has an ordinary \(F_\omega\) solution.
+\begin{itemize}
+\item Only finitely many vertices use any free input.
+\item Each vertex uses at most one distinct port.
+\end{itemize}
+\end{enumerate}
+If the first condition fails, one total normal labelling
+from the third assertion witnesses failure at every order simultaneously.
+\end{theorem}
+
+Thus an arbitrary term may duplicate or apply its inputs.
+The restriction in the second condition counts distinct
+suppliers at branching vertices, even when several ports
+have a common supplier. In the third condition the second
+test counts ports.
+
+\begin{definition}
+A \emph{schedule} assigns a trace \(d_v\) to each vertex
+so that for every \(e\in S_v\) there are traces \(t,u\)
+depending on this incidence with
+\begin{equation}\label{eq:schedule}
+ d_v=b_e t,\qquad a_e t=d_{s(e)}u .
+\end{equation}
+\end{definition}
+
+\begin{theorem}\label{th:full}
+If each vertex in the whole wiring has only finitely many
+branching ancestors, a schedule exists if and only if
+ordinary solvability agrees with the predicate of
+\cref{th:uses} for all labellings. Existence of a schedule is also equivalent
+to \(\mathrm P\) and \(\mathrm R\) together.
+\end{theorem}
+
+On a general wiring, both tests in \cref{th:uses}
+can pass without a schedule. We give an example in \cref{sec:comb}.
+
+\section{Schedules and signed heights}
+
+We use two earlier results from this project's
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/91c9918875ae579776f9d917a2c9a8fec5a24a39/output/pdf/walk-pairs.pdf}{paper on pairs of walks}. We recall their
+scope and the ideas of the proofs.
+
+\begin{lemma}\label{lem:prior}
+A schedule turns every variable solution into an ordinary
+one at the same order. If \(\mathrm P\) fails, a single
+total normal labelling admits literal solutions at all
+orders and no ordinary \(F_\omega\) solution.
+\end{lemma}
+
+For the first assertion specialize each local judgement
+by \(d_v\). Close the type \(A_v\cdot d_v\) universally
+over its parameters, first restricting the kind context
+to parameters of admissible order. At a client, instantiate
+the supplier's closure by \(u\) from \eqref{eq:schedule}.
+Equation~\eqref{eq:port} acted on by \(t\) then supplies
+the required input. Substitution of these variable
+derivations and generalization give the result.
+
+For the second assertion the earlier construction stores
+two finite rows of terms at each vertex, one for each
+walk. The empty entries are \(\Delta=\lambda z.z\,z\).
+Each active longer entry projects the preceding one from
+the supplier, and a third field applies one final entry
+to the other at a common target. Take the nonempty walk
+first to keep this application normal. An ordinary typing
+permits finite simultaneous unfolding of the two rows.
+Projection would then expose a typing of \(\Delta\Delta\).
+For disjoint endings represent the required languages by
+types \(T(Q)\), using fresh parameters acted on by left
+quotients. The empty and universal languages receive the
+closed types \(I\) and \(I\to I\), respectively. The
+right row tracks endings of prefixes of the second walk
+\(q\). The left row tracks, in its function domains, the
+traces from which the remaining suffix of the first walk
+can reach \(L(q)\). This last language starts empty by
+disjointness. At the test the two final entries have
+types \(T(L(q))\to I\) and \(T(L(q))\). Finiteness of the receiving range permits one
+finite set of parameters for the whole wiring, including
+ports absent from both walks. In \cref{th:uses} we invoke this result
+after restricting the set of clients.
+
+\begin{theorem}\label{th:height}
+A schedule exists exactly when \(\mathrm P\) holds and
+for each letter \(x\) there is a function
+\(h_x:V\to\mathbb N\) satisfying
+\begin{equation}\label{eq:height}
+ h_x(s(e))+b_x(e)\le h_x(v)+a_x(e)
+ \qquad(e\in S_v).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For necessity use \(h_x(v)=|d_v|_x\) and count letters
+in \eqref{eq:schedule}. By induction on walks, \(d_v\)
+is attainable by every walk into \(v\). Indeed the set of
+endings is closed under appending a common suffix, so at
+the last step we can reach \(d_{s(e)}u\).
+
+For sufficiency recall the prefix calculus for traces
+as used in the paper on pairs. Write \(\uparrow c\) for
+the set of extensions of \(c\). Two prefixes \(a,c\) of
+a common trace have the form \(a=d r,\ c=d y\) with
+all letters of \(r\) independent of those of \(y\).
+In a common extension, view the occurrences as ordered
+by the transitive closure of dependence in word order.
+Intersect the two downward closed sets of prefix occurrences
+to obtain \(d\). Their differences are incomparable across
+the two sides. Their union is the least common extension
+\(d r y\). In particular, \(a t\) extends \(c\) precisely
+when \(t\) extends \(y\).
+
+Starting at \(L(\varepsilon)=\uparrow\varepsilon\), it
+follows that every nonempty \(L(p)\) is of the form
+\(\uparrow c\). If appending \(e\) is feasible, take
+\(a=a_e\) above. The new generator is \(b_e y\).
+Since a letter cannot be independent of itself,
+\begin{equation}\label{eq:update}
+ |b_e y|_x=b_x(e)+\max(0,|c|_x-a_x(e)).
+\end{equation}
+In particular the generator uses only letters from
+receiving words. Fix a common bound \(N\) on their
+lengths. If the old generator has at most
+\(h_x(s(e))+N\) copies of \(x\), the new one has at
+most \(h_x(v)+N\), by \eqref{eq:height} when the
+difference is positive and by \(b_x(e)\le N\) otherwise.
+Induction gives this bound at every target.
+
+Only finitely many letters can occur, so each vertex
+has just finitely many possible generators. Condition
+\(\mathrm P\) includes self-pairs and thus ensures
+feasibility. Pairwise compatible trace prefixes in a
+finite family have a least common extension. One way to
+see this is to project onto each dependent pair of letters,
+including equal letters. On each projection a compatible
+pair is ordered by prefix, and the join projects to the
+longer word. Compatibility is characterized by this
+comparability on all projections, so joins can be taken
+successively. This is the finite intersection lemma of
+the paper on pairs.
+
+Use the least common extension at \(v\) for \(d_v\).
+The one-edge walk gives \(d_v=b_e t\). For every walk
+\(p\) into \(s(e)\), membership in \(L(pe)\) gives
+\(a_e t\in L(p)\) by cancellation. Thus \(a_e t\)
+extends \(d_{s(e)}\), proving \eqref{eq:schedule}.
+\end{proof}
+
+\section{What one choice can detect}\label{sec:one}
+
+Fix a letter \(x\). A selection \(Q\) retains at most one
+port \(e\in S_v\) at each \(v\). Write \(Q(v,e)\)
+for retention. We also consider arbitrary subsets of
+incidences, without the one-port restriction. A height
+on a subset satisfies \eqref{eq:height} there.
+
+\begin{lemma}\label{lem:gain}
+Heights exist on a subset if and only if for each vertex
+the gains of finite backward walks starting there are
+bounded above. The gain is the sum of \(w_x\) on the walk.
+For a selection, failure is equivalent to the existence
+of an infinite walk in it with unbounded partial sums.
+\end{lemma}
+\begin{proof}
+Sum the inequalities along a walk. Its gain is at most
+the starting height, since the final height is nonnegative.
+Conversely, take the maximum gain at each vertex. It is
+a natural number because gains are integers and the empty
+walk has gain zero. Prepending one step proves the
+inequality for that step.
+
+If gains at \(v\) in a selection are unbounded, there
+must be a selected port there. Gains at its supplier are
+also unbounded, since every nonempty walk starts with
+that port and adds its fixed weight. Continue indefinitely.
+Every finite walk from \(v\) is a prefix of this one.
+The converse follows from the finite bounds.
+\end{proof}
+
+In particular \(\mathrm R\) says precisely that for
+every letter each selection has a height. A consistent
+walk defines a selection on the vertices it visits.
+Unbounded partial sums need not tend to infinity.
+
+\subsection{A program testing a selection}
+
+Choose \(N\) with \(b_x(e)\le N\) for all ports.
+Let \(U\subseteq V\) be any set in which every vertex
+has a selected port with supplier in \(U\).
+Use \(\iota=\lambda z.z\) outside \(U\). Inside \(U\),
+choose one occurrence \(z\) of the selected port \(e\)
+and use
+\begin{equation}\label{eq:termtest}
+ \lambda y_1\ldots y_{b_x(e)}.\,
+ z\,\underbrace{\iota\cdots\iota}_{a_x(e)}
+\end{equation}
+with fresh binders. These terms are normal, including
+the cases of zero binders or zero arguments.
+
+\begin{proposition}\label{prop:test}
+This labelling admits a literal solution at every order.
+It has an ordinary \(F_\omega\) solution exactly when the
+selected inequalities inside \(U\) have a height. In this
+case it has an ordinary System~F solution.
+\end{proposition}
+\begin{proof}
+Put \(P_0(X)=X\) and \(P_{j+1}(X)=I\to P_j(X)\).
+Use one parameter \(X:\star\). Let \(x\) send \(X\)
+to \(I\to X\) and all other letters act identically.
+These substitutions commute. Declare the output at
+\(v\in U\) and input at \(e\) with \(s(e)\in U\) by
+\[
+ A_v=P_N(X),\qquad B_e=P_{N-b_x(e)+a_x(e)}(X).
+\]
+For other outputs and inputs use \(I\). Both specialized
+types on a port from \(U\) are \(P_{N+a_x(e)}(X)\).
+All port equations hold, even for unused inputs.
+Each identity argument consumes an arrow and each
+abstraction restores one, giving \(P_N(X)\) in
+\eqref{eq:termtest}.
+
+For necessity use Peng's right-spine interpretation
+\cite{lean}. Interpret \(\star\) by \(\mathbb N\) and
+function kinds by function spaces. Evaluate parameters
+at zero, using constant zero at function kinds. Arrows
+add one to the value of the codomain, and universals
+evaluate their body with the bound variable set to zero.
+Write \(s_0(A)\) for the result. Constructor conversion
+preserves it, and constructor substitution cannot decrease
+it. For the latter claim relate numbers by \(\le\) and
+functions if they send related arguments to related
+results. Zero relates to every element at its kind.
+Structural induction shows that evaluation preserves the
+relation on assignments. Compare zero with the assignment
+evaluating the substituted constructors at zero.
+
+Following the operator of each application in
+\eqref{eq:termtest}, start at the declared type of \(z\).
+Generalization leaves its value unchanged, instantiation
+cannot decrease it, application removes one and abstraction
+adds one. Hence any ordinary declarations \(T_v\) satisfy
+\[
+ s_0(T_{s(e)})+b_x(e)\le s_0(T_v)+a_x(e).
+\]
+Each derivation needs only its own finite bound on order.
+
+Conversely, given heights \(h\), declare \(I\) outside
+\(U\) and \(\forall X.\,P_{N+h(v)}(X)\) inside. The
+client at \(v\) needs \(N+h(v)-b_x(e)+a_x(e)\) arrows
+at \(z\), at least \(N+h(s(e))\) by \eqref{eq:height}.
+Instantiate the supplier's tail with \(P_j(X)\) for
+the difference \(j\). The term has the required open
+output type. Generalize \(X\), since all declarations
+are closed.
+\end{proof}
+
+If a selection has no height, take for \(U\) the vertices
+with unbounded gains in that selection. The proof of
+\cref{lem:gain} keeps each chosen predecessor in \(U\),
+and all gains from any such vertex are still available
+within \(U\). Thus \cref{prop:test} yields the desired
+counterexample. Only the bound on \(b_x\) for this one
+letter is needed for the test.
+
+\section{Combining the choices}
+
+\begin{lemma}\label{lem:combine}
+Suppose each vertex has only finitely many branching
+ancestors. If all selections have heights for \(x\),
+then the full system \eqref{eq:height} has a height for
+\(x\).
+\end{lemma}
+\begin{proof}
+Fix a target. Restrict the inequalities to clients among
+its ancestors. Every supplier in a retained inequality is
+again an ancestor. We show existence of a height by
+induction on the number of remaining branches, allowing
+arbitrary further deletions of incidences.
+
+If there are no branches, at each client with an input
+choose a port maximizing \(w_x\). This is possible because
+the list is finite. All ports there have the same supplier.
+A height for this selection satisfies the other inequalities
+as well.
+
+At a branch \(u\), retain just one of its ports at a
+time and solve each resulting system by induction.
+To combine two solutions \(h,k\) satisfying the same
+constraints off \(u\), put
+\[
+ H(v)=\min\{h(v)+k(u),\,k(v)+h(u)\}.
+\]
+The two shifted assignments agree at \(u\). Thus at \(u\)
+every inequality from either system holds for \(H\).
+Its right side is unchanged from the relevant shift and
+its left side can only decrease. At any other client take
+the shifted assignment giving the minimum there and use
+its inequality. This argument also covers loops. Repeat
+over the finite list at \(u\).
+
+We now have a solution on the ancestors of each target.
+For each \(v\) take the least possible value at \(v\)
+among such solutions for target \(v\). A solution attaining
+it restricts to a solution on the ancestors of \(s(e)\)
+for every \(e\in S_v\). Replacing its value at \(s(e)\)
+by that supplier's minimum preserves the inequality.
+The separate minima therefore give a single height.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:full}]
+With this branching assumption, \cref{lem:gain,lem:combine}
+turn \(\mathrm R\) into existence of heights for all letters.
+Conversely, heights bound the partial sums along every walk.
+Apply \cref{th:height}. A schedule suffices for ordinary
+sharing by \cref{lem:prior}, and ordinary sharing always
+implies literal solvability. Failure of \(\mathrm P\) or
+\(\mathrm R\) yields a counterexample by \cref{lem:prior}
+or \cref{prop:test}, respectively.
+\end{proof}
+
+\section{Restriction to actual uses}\label{sec:uses}
+
+A restriction deletes ports from individual input lists.
+Whenever a port is retained at a client, keep all its
+positions there. All vertices, suppliers, words and port
+equations remain in force.
+
+\begin{lemma}\label{lem:trim}
+If a variable solution is given, one may restrict to the
+ports used at each client and compress the free positions
+of its term. An ordinary solution after compression gives
+one for the original labelling at the same order.
+Conversely, a total normal counterexample on a restriction
+lifts to one on the whole wiring, still using only the
+retained ports.
+\end{lemma}
+\begin{proof}
+Map each position of the shorter list back to its original
+position. Under an abstraction fix the new bound variable
+and shift this map past it. Lookup at a mapped index gives
+exactly the port at its shorter index. For indices past
+the shorter list use an index past the longer one, so
+lookup also agrees on failure. The same equalities hold
+after replacing each port by its input type or by its
+supplier's declaration.
+
+A term using only retained positions is the renaming of a
+term on the shorter list. Prove this by induction on the
+term, choosing the original occurrence's preimage in the
+variable case. Every free occurrence in a typing is in
+scope. Typing commutes with this renaming in both directions
+by induction on derivations, using exact lookup at variables.
+This proves the first two assertions since port equations
+are unchanged. For the last, rename the normal terms in
+the larger lists. Renaming preserves normality and literal
+solutions. An ordinary \(F_\omega\) solution would restrict
+back, using a finite order for each local judgement.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:uses}]
+Assume \(\mathrm P,\mathrm R\) and take a labelling as
+in the second assertion. Restrict to its free uses.
+Both conditions pass to this wiring, since it has only
+lost walks and the words are unchanged. Its branching
+hypothesis now allows \cref{th:full}. Apply
+\cref{lem:trim} to obtain ordinary sharing at the original
+order. The reverse implication follows from the identity
+action. The second assertion implies the third because
+both test families have finitely many branching ancestors at
+every target.
+
+If \(\mathrm R\) fails, the selection defined by its
+witnessing walk gives the one-port test of \cref{prop:test}.
+If \(\mathrm P\) fails, choose two witnessing routes and
+keep the input lists only at clients along those two finite
+routes. Both walks remain, and their sets of endings do
+not change. Apply \cref{lem:prior} to this restriction
+and lift the counterexample by \cref{lem:trim}. Only the
+finitely many retained clients can use free inputs.
+Both constructions work at all orders with a single
+labelling, proving the final assertion as well.
+\end{proof}
+
+\section{The infinite comb}\label{sec:comb}
+
+Let \(f:\mathbb N\to\mathbb N\). Use one letter \(x\)
+and vertices \((n,m)\) with \(n,m\ge0\).
+The main chain runs from \((n+1,0)\) to \((n,0)\)
+by a port with both words empty. The row port \(e_{n,m}\)
+has supplier \((n,m+1)\) and client \((n,m+2)\).
+Give \(e_{n,f(n)}\) a second client \((n,0)\), whose
+first input is the chain port. All row ports act by
+\(t\mapsto xt\). The path from \((n,1)\) into
+\((n,0)\) thus has \(f(n)+1\) unit steps. The continuation
+of each row beyond its attachment never leads back to
+the chain.
+
+\begin{proposition}\label{prop:comb}
+For every \(f\) the comb satisfies \(\mathrm P\) and
+\(\mathrm R\). It admits a schedule if and only if \(f\)
+is bounded.
+\end{proposition}
+\begin{proof}
+Every walk of length \(l\) can end at any \(x^k\) with
+\(k\ge l\), giving \(\mathrm P\). To see \(\mathrm R\)
+directly, an infinite backward walk can never leave the
+chain. Entering a row would allow only finitely many
+further steps.
+
+More explicitly, for any selection give \((n,m+1)\)
+height \(m\). At \((n,0)\) use \(f(k)+1\) for the
+least \(k\ge n\) where the selection takes the row port
+at \((k,0)\),
+or zero if no such \(k\) exists. A selected chain step
+leaves this value unchanged. A selected row port into
+the chain has exactly the required height increase.
+
+In the full system a height must satisfy
+\[
+ h(0,0)\ge h(n,0)\ge f(n)+1
+\]
+for every \(n\), by the chain and the row respectively.
+Conversely, if \(f\le M\), use \(M+1\) everywhere on
+the chain and the row heights above. Apply \cref{th:height}.
+\end{proof}
+
+In particular take \(f(n)=n\). By \cref{th:uses} every
+labelling in the stated class admits ordinary sharing
+at its original order whenever it admits variable comparison.
+No single schedule can justify this for the whole wiring.
+If a labelling admits variable comparison at order \(i\)
+but no ordinary solution at that order, some target must
+have infinitely many branching ancestors in the graph
+of free uses. We do not know whether such a labelling exists.
+
+\section{Scope and prior results}
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/91c9918875ae579776f9d917a2c9a8fec5a24a39/output/pdf/walk-pairs.pdf}{earlier pair criterion} assumed
+a bound, separately at each vertex, on the shortest
+attainable endings of feasible walks. It allowed arbitrary
+branching. The present result replaces that bound by
+a test on infinite walks when branching among the actual
+dependencies is restricted. It also explains why these
+walks cannot in general decide the existence of a schedule.
+For infinite wirings these are mathematical equivalences,
+with no claim of an effective procedure.
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/91c9918875ae579776f9d917a2c9a8fec5a24a39/output/pdf/word-pairs.pdf}{uniform word result} covers graphs
+of arbitrary size when every port has the same two words.
+Here the signed gains may vary from port to port.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/91c9918875ae579776f9d917a2c9a8fec5a24a39/output/pdf/iterated-types.pdf}{criterion using iterates}
+instead places a condition on the type schemes in a
+particular kind of solution. All these questions concern
+the removal of comparisons. Lowering the constructor order
+while keeping comparisons is a separate question. Neither
+the heights nor the lengths of walks measure constructor
+order.
+
+\section{Formal verification}
+
+We use classical choice. The formal statements distinguish
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/Offset.lean\#L33}{variable},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/DualRoute.lean\#L13}{literal} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/NetworkLet.lean\#L24}{ordinary}
+solvability. The previous results used in \cref{lem:prior}
+are \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/OffsetLower.lean\#L71}{elimination by a schedule}
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/CrossTestSharing.lean\#L16}{two-walk obstruction}.
+For \cref{th:height} see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestCount.lean\#L27}{residual count},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestHeight.lean\#L53}{bound on endings} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestSchedule.lean\#L35}{equivalence}. Lean obtains the
+schedule by applying the earlier
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/CrossTestHelly.lean\#L69}{bounded ending theorem}.
+
+For \cref{lem:gain,prop:test} see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestGain.lean\#L24}{finite gains},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestRay.lean\#L73}{infinite walks},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestCore.lean\#L56}{set of failing vertices},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestTerm.lean\#L24}{terms},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestAction.lean\#L40}{action},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestSelect.lean\#L33}{literal construction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/MinBound.lean\#L106}{spine inequality} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestOrdinary.lean\#L69}{ordinary criterion}.
+The formal construction of the failing set uses absence of
+a local solution on all selected ancestors. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestLocal.lean\#L47}{local minimum argument} and finite
+gain bound justify the two descriptions.
+For \cref{lem:combine,th:full} see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestMax.lean\#L35}{single supplier case},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestMerge.lean\#L13}{minimum of two shifts},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestFork.lean\#L34}{combination of choices} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestCriterion.lean\#L34}{full equivalence}.
+
+For \cref{lem:trim,th:uses} see
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestMention.lean\#L12}{occurrences},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestTrim.lean\#L13}{free uses},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestTrim.lean\#L24}{branching condition},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestReindex.lean\#L47}{compression and lifting},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestReduce.lean\#L63}{restricted schedules},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestSparse.lean\#L29}{uniform obstruction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestSparse.lean\#L40}{main equivalence} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestSparse.lean\#L53}{normal tests}.
+For \cref{prop:comb} see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestComb.lean\#L18}{wiring},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestComb.lean\#L95}{schedule criterion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestTurn.lean\#L40}{selections},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestTurn.lean\#L66}{unbounded example} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4686af3d9c6193d30a85f37f7eeef7f94b657525/bridge/TLCA12/RayTestSparse.lean\#L67}{ordinary retyping}.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
