@@ -97,8 +97,9 @@ conditions coincide.
 For the first separation a single choice of two-node terms
 works at all orders. For the second we give a test that also
 works when different ports have different words
-(\cref{th:probe}). We leave open whether \(\mathsf R\) and
-\(\mathsf C\) ever differ.
+(\cref{th:probe}). At order zero \(\mathsf R=\mathsf C\) by the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/SpanTestZero.lean\#L44}{subsequent factorization theorem}.
+The question remains open at positive orders.
 
 \section{What a solution assigns}\label{sec:typing}
 
@@ -730,8 +731,10 @@ counts. The two-node bound concerns only the first inclusion.
 We do not minimize the terms in \cref{th:probe} or prescribe
 the context, action or types.
 
-Can \(\mathsf C\) strictly contain \(\mathsf R\)?
-This requires a wiring without heights. On finite networks
+At order zero the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/output/pdf/disjoint-actions.pdf}{factorization of
+commuting substitutions} removes the supplier substitution even
+on infinite networks. At positive orders, can \(\mathsf C\) strictly
+contain \(\mathsf R\)? This requires a wiring without heights. On finite networks
 with varying words, does bounded feasible walk length imply
 universal descent to order one? The
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/40eb4da8fa02b0a5baa2c5498db9058ef6e9e7bd/output/pdf/long-walks.pdf}{long-walk theorem}

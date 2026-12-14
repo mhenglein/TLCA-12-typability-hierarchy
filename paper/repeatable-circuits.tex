@@ -3,7 +3,7 @@
 
 \title{Two traversals suffice for repeatable feedback\\ in polymorphic typing}
 \author{TLCA 12 typability hierarchy project}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -338,8 +338,12 @@ Yet the endpoints \(x,xy\) are compatible. Thus the hierarchy
 test applies strictly beyond the union of the two conditions.
 For one loop, compatibility of the two words is exactly the
 two-traversal condition. With \(x,y\) distinct and dependent the
-loop \(xw\mapsto yw\) fails it. Whether an unrelated typing argument
-can still force a hierarchy there remains open.
+loop \(xw\mapsto yw\) fails it. For the variable test \(V_i\) on this single loop, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/MismatchCriterion.lean\#L47}{later one-slot criterion}
+gives descent to order one, since the two words are incompatible.
+For nonuniform networks, however, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/AperiodicExample.lean\#L40}{twelve-vertex example}
+forces every positive least order without a repeatable closed walk.
 
 The algebra of \cref{lem:compress} is classical.
 Fountain and Kambites~\cite{fk} study principal ideals and inverse
@@ -385,6 +389,7 @@ The existence proof uses classical choice.
 
 \verification{offsets}
 
+\raggedright
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

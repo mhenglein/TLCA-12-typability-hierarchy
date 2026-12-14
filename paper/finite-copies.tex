@@ -3,7 +3,7 @@
 
 \title{Finite copies and closed walks\\ in polymorphic type assignment}
 \author{TLCA 12 typability hierarchy project}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -557,9 +557,11 @@ to recover a family of declarations at a fixed action. Our earlier
 selected circuit result already gave normal programs for simple
 circuits. \Cref{thm:normal} allows different slots on repeated visits.
 
-\Cref{thm:walk} characterizes the certificate. Whether every failure
-of order descent admits one is open. We give no search bound on
-walk length. With distinct dependent \(x,y\), the single slot
+\Cref{thm:walk} characterizes the certificate. A later
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/bridge/TLCA12/AperiodicExample.lean\#L40}{twelve-vertex example}
+forces all positive least orders without any such certificate.
+See \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/79152bde27e3ae8f4e363586af8d6f35a5426af4/output/pdf/aperiodic.pdf}{the construction and the
+undecidability result} for the search over all closed walks. With distinct dependent \(x,y\), the single slot
 \(x\mapsto y\) cannot run twice. A
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/fb424e3a36090ea3ea471ed7d9e15a4eee82cf70/bridge/TLCA12/MismatchCriterion.lean\#L47}{subsequent result} gives descent
 for its variable test. A further question is whether both parts of
