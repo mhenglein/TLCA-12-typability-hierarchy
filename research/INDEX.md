@@ -1242,7 +1242,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C305: A single normal labelling tests any finite family of nonempty walks](../research/claims/C305.md) (established)
   - Owner: unassigned
-  - Next: Can a single normal labelling test two paths for a common final word?
+  - Next: C309 handles pairs. Does bounded multiplicity of each letter in receiving words suffice on infinite alphabets?
 
 - [C306: The walk tests characterize reverse inclusion of feasible port lists](../research/claims/C306.md) (established)
   - Owner: unassigned
@@ -1255,6 +1255,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C308: Exactly when individual walk feasibility decides universal ordinary sharing](../research/claims/C308.md) (established)
   - Owner: unassigned
   - Next: Does bounded feasible length suffice for lowering the order while keeping every variable judgement?
+
+- [C309: One normal program detects disjoint endings of two walks](../research/claims/C309.md) (established)
+  - Owner: unassigned
+  - Next: What weaker range hypotheses suffice for the positive test?
+
+- [C310: Finite families reduce to pairs and bounded shortest endings give schedules](../research/claims/C310.md) (established)
+  - Owner: unassigned
+  - Next: Can a boundedness criterion for shortest endings be decided effectively on more classes of networks?
+
+- [C311: Pairwise agreement characterizes ordinary sharing under local bounds](../research/claims/C311.md) (established)
+  - Owner: unassigned
+  - Next: Is a schedule necessary for universal sharing on infinite networks with unbounded shortest endings?
+
+- [C312: Exactly when pairs always decide ordinary sharing](../research/claims/C312.md) (established)
+  - Owner: unassigned
+  - Next: Does agreement for pairs characterize any transfers between nonordinary assignments?
 
 ## Experiments
 
