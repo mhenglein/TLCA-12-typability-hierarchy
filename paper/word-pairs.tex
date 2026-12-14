@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{Which substitution words matter\\
+       in polymorphic type assignment?}
+\author{TLCA 12 typability hierarchy project}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform pair of substitution words on a network,
+solvability at each constructor order reduces to at most
+four conditions. When a receiving substitution permits more
+labellings than ordinary sharing, one normal labelling with
+two nodes per term separates them at every order. This bound
+is sharp. For varying words, one normal labelling fails at
+all orders if any two steps compose. Otherwise it admits
+literal equality in System~F provided the receiving words
+have finite range.
+\end{abstract}
+
+\section{The question}
+
+How much does the order of type operators matter if a result
+must be usable again? Peng~\cite{peng} settled Urzyczyn's TLCA
+Problem~12~\cite{tlca}. Every pure term typable in \(F_\omega\)
+is typable at order one. Peng also proved a strict hierarchy
+when the assigned type must have the form \(A\to A\).
+An input and an output that must agree can therefore impose
+an arbitrarily high least order.
+
+Consider a more flexible relation. A supplier has type \(A\),
+a client expects \(B\), and the two ends of the link permit
+sequences \(a,b\) of simultaneous constructor substitutions.
+We ask for a derivation
+\[
+             z:A\cdot a\ \vdash_i\ z:B\cdot b .
+\]
+The same letter denotes the same substitution everywhere.
+Certain letters must commute. We may choose the substitutions
+and types, but must retain the terms, connections and order \(i\).
+What can the words themselves impose?
+
+Write \(b\preceq a\) if \(b\) is a prefix of \(a\) after
+allowing adjacent independent letters to change places.
+Words are \emph{compatible} if they have a common right
+extension in this sense.
+
+\begin{theorem}[Uniform words]\label{th:four}
+Fix a wiring and a labelling as in \cref{sec:typing}.
+Use the same sending and receiving words \(a,b\) on every
+link. At each order \(i\geq0\), solvability is equivalent
+to the condition in the corresponding row.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Relation between the words & Condition at order \(i\)\\
+\midrule
+\(b\preceq a\) & \(\mathsf O\), ordinary sharing\\
+\(a\preceq b,\ b\npreceq a\) & \(\mathsf R\), receiving substitution only\\
+Compatible, neither a prefix & \(\mathsf C\), a commuting pair\\
+Incompatible & \(\mathsf U\), an arbitrary pair\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four conditions depend only on the wiring, labelling
+and order. As classes of labellings they satisfy
+\(\mathsf O\subseteq\mathsf R\subseteq\mathsf C\subseteq\mathsf U\).
+\end{theorem}
+
+For example, let \(x,y\) be independent. Sending at \(x^5y\)
+and receiving at \(x^2y^4\) has precisely the effect of one
+commuting pair. Sending at \(x^5y\) and receiving at \(x^2y\)
+has the effect of ordinary sharing. The difficulty in the
+first example is to realize arbitrary substitutions after
+three excess occurrences of each letter, even though both
+letters already act in the common prefix.
+
+Two further results determine when inclusions are strict.
+Every vertex has a finite list of inputs. Draw an edge from
+the supplier of each input to its user.
+\begin{theorem}[Sharing]\label{th:sharing}
+Fix a wiring and an order \(i\geq0\). Compare the classes
+of labellings admitting some solution in each case.
+\begin{enumerate}
+\item \(\mathsf O=\mathsf R\) if and only if, for every
+vertex \(v\), the lengths of all directed walks ending at
+\(v\) have a finite bound depending on \(v\).
+This is also equivalent to \(\mathsf O=\mathsf C\).
+\item \(\mathsf C=\mathsf U\) if and only if the wiring
+has no directed walk of length two. In that case all four
+conditions coincide.
+\end{enumerate}
+\end{theorem}
+
+For the first separation a single choice of two-node terms
+works at all orders. For the second we give a test that also
+works when different ports have different words
+(\cref{th:probe}). We leave open whether \(\mathsf R\) and
+\(\mathsf C\) ever differ.
+
+\section{What a solution assigns}\label{sec:typing}
+
+\subsection{Terms and substitutions}
+
+We use the Curry rules of~\cite{peng,lean}. Terms have
+variables, abstraction and application. Constructors have
+variables, abstraction, application, arrows and universal
+quantification. The kinds and orders are
+\[
+  J ::= \star \mid J\Rightarrow J,\qquad
+  o(\star)=0,\qquad
+  o(I\Rightarrow J)=\max(o(I)+1,o(J)).
+\]
+A proper type has kind \(\star\). A constructor fits \(i\) if
+every kind in it has order at most \(i\). In
+\(\Gamma\vdash_i m:A\) we use the ordinary variable, arrow
+and universal rules and constructor \(\beta\)-conversion.
+The bound applies to all types used, abstraction domains,
+quantified kinds, instantiating constructors and conversion
+endpoints. Generalization requires freshness for the term
+context. There is no constructor \(\eta\)-rule.
+Write
+\[
+      A\leadsto_i B \quad\text{if}\quad z:A\vdash_i z:B.
+\]
+In particular, a polymorphic variable may be instantiated.
+Derivations admit weakening, substitution of fitting
+constructors, substitution of typed terms and subject
+reduction. We use these properties at the same order.
+
+An alphabet has decidable equality and a reflexive symmetric
+dependence relation. Independence is its complement. Write
+\(u\sim v\) for equality modulo adjacent independent swaps.
+Act on a finite constructor context \(K\) by assigning each
+letter a kind-preserving simultaneous substitution from \(K\)
+to \(K\). Images of variables of kind order at most \(i\) must
+fit \(i\). Write \(A\sigma\) for substitution and \(A\cdot u\)
+for action from left to right. Independent letters must commute
+up to constructor conversion on \emph{all} proper types,
+including types above the bound.
+
+Two standard precautions will matter in the proofs.
+First, commutation on all proper types implies conversion of
+the two composite images of a variable \(X:J\), even at
+function kind. Test the composites on the proper type
+\(\forall F:J\Rightarrow\star.\,F X\). By confluence,
+conversion beneath the quantifier at the neutral head \(F\)
+forces conversion of the arguments. Remove the fresh binder
+by substitution. Second, we may discard parameters of kind
+order greater than \(i\). All retained images already fit,
+so they use only retained parameters. Project discarded
+parameters to closed dummy constructors. This transports
+all derivations, and the first observation gives commutation
+on the reduced context. We can thus assume \(K\) bounded
+by \(i\).
+
+\subsection{Ports and labellings}
+
+A wiring consists of sets \(V,E\), a supplier \(s(e)\in V\)
+for each port \(e\in E\), and a finite ordered list \(L_v\)
+of ports for each vertex \(v\). A port may be repeated, shared
+or unused. The induced list \(d(v)\) replaces each entry \(e\)
+in \(L_v\) by \(s(e)\). Sets may be infinite or empty.
+A labelling assigns an optional term \(m_v\) to each vertex,
+with one free variable available per position of \(L_v\).
+A missing term gives an external declaration.
+
+Choose output types \(A_v\) and input types \(B_e\) fitting
+\(i\) in one common context. For \(L_v=(e_1,\ldots,e_k)\)
+and a defined term require
+\begin{equation}\label{eq:local}
+    z_1:B_{e_1},\ldots,z_k:B_{e_k}\vdash_i m_v:A_v .
+\end{equation}
+Given words \(a_e,b_e\), choose one action and require
+\begin{equation}\label{eq:port}
+        A_{s(e)}\cdot a_e \leadsto_i B_e\cdot b_e
+        \qquad(e\in E).
+\end{equation}
+Even unused ports must pass. A \emph{literal} solution uses
+syntactic equality in \eqref{eq:port}. Unless specified, the
+full variable judgement is allowed.
+
+Ordinary sharing \(\mathsf O\) asks only for \eqref{eq:local}
+with \(B_e=A_{s(e)}\). For the three other conditions keep
+\eqref{eq:local} and replace \eqref{eq:port} by
+\[
+              A_{s(e)}\sigma\leadsto_i B_e\tau
+              \qquad(e\in E)
+\]
+for one common pair of fitting substitutions on a bounded
+context. In \(\mathsf R\), \(\sigma\) is the identity.
+In \(\mathsf C\), \(\sigma,\tau\) commute on all proper types
+up to conversion. In \(\mathsf U\) they are unrestricted
+apart from kinds and the order bound. Identity choices and
+forgetting conditions give the stated inclusions.
+
+\section{Removing words without raising the order}
+
+\subsection{Prefixes and schedules}
+
+If \(a,b\) have a common extension, there are words \(p,x,y\)
+with \(a\sim px\), \(b\sim py\), and every letter in \(x\)
+independent of every letter in \(y\). Their least common
+extension is \(pxy\), in the sense that every common extension
+has it as a prefix. This is the prefix lattice property of
+traces~\cite[Lemma 3.1]{messner}. Each comparison uses only
+finitely many letters. Equivalently, compatibility means that
+on every dependent pair of letters, including equal letters,
+the two projected words are comparable by the ordinary prefix
+order. To see why the projection test suffices, remove common
+initial letters as long as possible, allowing independent
+swaps. If a common letter remains, take the first one on the left.
+Any earlier dependent letter on either side must precede
+its first occurrence on both sides, by the projection onto
+that pair. This contradicts the choice on the left. The
+chosen letter can therefore move to the front on both
+sides, contradicting termination. With disjoint alphabets, a dependence
+across the sides would contradict comparability directly.
+
+We recall a useful sufficient condition for ordinary sharing
+from the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/40eb4da8fa02b0a5baa2c5498db9058ef6e9e7bd/output/pdf/two-sided-substitutions.pdf}{two-sided sharing theorem}.
+Choose a word \(q_v\) per vertex. For every \(e\) in \(L_v\)
+require some \(u,t\) with
+\begin{equation}\label{eq:plan}
+     q_v\sim b_e u,\qquad a_e u\sim q_{s(e)}t .
+\end{equation}
+Act on the derivation at \(v\) by \(q_v\). Its slot can be
+supplied from \(A_{s(e)}\cdot q_{s(e)}t\) by acting on the
+port derivation by \(u\) and converting. Give vertex \(w\)
+the universal closure of \(A_w\cdot q_w\) over the bounded
+constructor context. Each use instantiates this closure by
+the images of the parameters under its own \(t\). Cut these
+uses into the local derivation, then generalize its result.
+Generalization is allowed because the new assumptions are
+closed. This proves ordinary sharing. Conversely, ordinary
+sharing always gives a solution by using the identity action.
+
+In the first row of \cref{th:four} take \(q_v=b\) for all
+vertices, \(u\) empty and \(a\sim bt\). In the next two
+rows use the factorization \(px,py\). Act on every local
+derivation and declaration by \(p\). The port tests become
+those of the pair induced by \(x,y\), up to conversion.
+In the second row take \(p=a\) and \(x\) empty. In the
+third row both residuals are nonempty, and they commute
+because their letters are independent across the two sides.
+In the last row simply take the two substitutions induced
+by \(a,b\). This proves all forward implications.
+
+\subsection{Realizing commuting substitutions}
+
+To reverse the middle implications we need a pair of
+commuting roots. We may enlarge the parameter context
+without changing any kind.
+
+\begin{lemma}\label{lem:grid}
+Let \(\sigma,\tau\) be fitting commuting substitutions on
+a bounded context \(K\), and let \(m,n>0\). There are a
+bounded context \(L\), a renaming \(\rho:K\to L\), and
+fitting commuting substitutions \(S,T\) on \(L\) such that
+for every proper type \(A\)
+\[
+        (A\rho)S^m=(A\sigma)\rho,\qquad
+        (A\rho)T^n=(A\tau)\rho .
+\]
+These equalities are literal.
+\end{lemma}
+
+\begin{proof}
+Make a rectangular array of \(m n\) disjoint copies of
+\(K\), numbered from zero. Let \(\rho\) select the origin.
+The substitution \(S\) moves each variable one place along
+the first coordinate. At the last position replace it by
+its \(\sigma\)-image renamed into position zero of that row.
+Define \(T\) along the other coordinate using \(\tau\).
+All unused parameters, if any, are fixed.
+
+Each composite moves to the same destination. If both
+coordinates wrap, the images agree up to conversion by
+commutation of \(\sigma,\tau\) on the original variable,
+using the test at function kinds from \cref{sec:typing}.
+With at most one wrap they agree literally. Substitution
+congruence now gives commutation on every proper type.
+Going once around a coordinate from the origin applies its
+substitution exactly once and returns to the original copy.
+\end{proof}
+
+\begin{proposition}[Counts]\label{prop:counts}
+Suppose \eqref{eq:local} and the tests of \(\mathsf C\)
+hold for \(\sigma,\tau\). Mark two disjoint sets of letters,
+and let \(c_1,c_2\) count the occurrences of the respective
+sets. The words may vary by port. Suppose fixed \(m,n\geq0\)
+satisfy
+\[
+ c_1(a_e)=m+c_1(b_e),\qquad
+ c_2(b_e)=n+c_2(a_e)\qquad(e\in E).
+\]
+If \(m=0\) require \(\sigma\) to be the identity, and if
+\(n=0\) require \(\tau\) to be the identity. Then the
+original word problem has a solution at the same order.
+\end{proposition}
+
+\begin{proof}
+Use \cref{lem:grid} with periods \(\max(1,m),\max(1,n)\).
+For a zero count the required equation with exponent zero
+holds by the identity hypothesis. Assign \(S\) to the first
+set, \(T\) to the second, and identity elsewhere. This
+respects any stipulated independence. Rename the local
+derivations by \(\rho\). At each port put \(k=c_1(b_e)\)
+and \(l=c_2(a_e)\). Up to conversion the new test reads
+\[
+     ((A_{s(e)}\sigma)\rho) S^k T^l
+         \leadsto_i ((B_e\tau)\rho) S^k T^l .
+\]
+It follows by renaming and acting on the original variable
+derivation. Commutation is used to put the powers in
+this order.
+\end{proof}
+
+If \(a\preceq b\) strictly, mark just one letter from
+the receiving suffix for the second count. If neither
+word divides the other but they are compatible, mark one
+letter from each residual. Each is absent from the other
+residual by reflexivity of dependence. Occurrences in the
+common prefix contribute equally. This proves both reverse
+implications without a restriction on the length of the
+prefix or on repetitions.
+
+\subsection{Incompatible words}
+
+Here it suffices to realize two possibly unrelated closed
+substitutions. We give the argument using the stronger
+one-word test proved below. This also explains why the
+number of ports plays no role.
+
+\begin{lemma}\label{lem:paint}
+Fix a word \(w\) and two closed constructors \(H,J\) of
+the same kind fitting \(i\). There are a finite context,
+an action at \(i\) and a fitting constructor \(P\) such that
+\[
+  P\cdot u =
+  \begin{cases}
+    H & w\preceq u,\\
+    J & u,w\text{ incompatible}.
+  \end{cases}
+\]
+The equations are literal, viewing closed constructors in
+the new context. No output is prescribed in the remaining
+case.
+\end{lemma}
+
+\begin{proof}
+After reading \(u\) use as state the language
+\[
+                  L_u=\{t:w\preceq ut\}.
+\]
+A letter takes a left quotient, so independent transitions
+commute exactly. When \(u,w\) are incompatible \(L_u\) is
+empty. Otherwise write \(u\sim px,\ w\sim py\) as above.
+Their least common extension is \(uy\) modulo swaps.
+Cancellation gives \(L_u=\{t:y\preceq t\}\).
+The residual \(y\) uses only letters of \(w\), and its
+length is at most \(|w|\). Hence only finitely many distinct
+states occur, even on an infinite alphabet.
+
+A state containing the empty word accepts all continuations.
+Give it label \(H\), and give the empty state label \(J\).
+These labels persist. Allocate a variable of the common kind
+per state. Represent a labelled state by its closed label and
+an unlabelled state by its variable. Send each variable under
+a letter to the representation of its successor. Action on a
+representation now gives the next representation, since
+closed labels persist. Thus the substitutions commute on
+independent letters even on variables allocated to labelled
+states. Take \(P\) to represent the initial state.
+\end{proof}
+
+To finish \cref{th:four}, start from \(\mathsf U\).
+Choose a closing substitution \(\delta\) on \(K\) using one
+closed dummy of each required kind. At \(\star\) use
+\(\forall X.X\), and at function kinds use constant
+abstractions. For each parameter \(X\) use \cref{lem:paint}
+at \(w=a\) with labels \((X\sigma)\delta,(X\tau)\delta\).
+Put the finitely many machines in disjoint contexts with
+each letter acting componentwise. Their initial constructors
+define a simultaneous substitution \(\gamma\) from \(K\).
+For every proper type \(A\), suppressing weakening of closed
+types,
+\[
+       (A\gamma)\cdot a=(A\sigma)\delta,\qquad
+       (A\gamma)\cdot b=(A\tau)\delta .
+\]
+Substitute \(\gamma\) in the local derivations and
+\(\delta\) in the given port derivations. This yields exactly
+the required solution. The formal proof uses the earlier
+finite interpolation theorem for these two requests.
+
+\section{How little is needed to defeat sharing?}\label{sec:height}
+
+The condition in \cref{th:sharing}(1) is equivalent to
+the existence of a height \(h:V\to\mathbb N\) with
+\(h(u)<h(v)\) for \(u\) in \(d(v)\). Such a height bounds
+all walk lengths into \(v\). Conversely, take the least
+bound at each vertex and extend walks by one edge.
+For finite graphs the condition is acyclicity. On the
+natural numbers the edges \(n+1\to n\) give an acyclic
+counterexample to this equivalence.
+
+\begin{proof}[Proof of \cref{th:sharing}(1)]
+Represent \(\mathsf C\) by \(a=x,b=y\) for distinct
+independent letters, using \cref{th:four}. Given heights,
+set \(q_v=y^{h(v)}\) in \eqref{eq:plan}. For a slot at
+\(v\) supplied by \(u\), take the continuation
+\(y^{h(v)-1}\). Then
+\[
+    x y^{h(v)-1}\sim y^{h(u)}x y^{h(v)-1-h(u)}.
+\]
+Thus \(\mathsf C\) implies \(\mathsf O\).
+
+If heights do not exist, let \(R\) be the nonempty set of
+vertices with unbounded incoming walk lengths. Each has
+a predecessor in \(R\). Otherwise its finitely many
+predecessors have a common bound, which increases by at most
+one on extending a walk. At each \(v\in R\) choose one such
+predecessor \(u\) and a slot \(z\) for it. Label \(v\)
+by \(\lambda y.z\). Elsewhere use \(\lambda y.y\).
+Set every input type to \(X\) and every result type to
+\(X\to X\), for one parameter \(X:\star\). The receiving
+substitution \(X\mapsto X\to X\) gives \(\mathsf R\) at
+every order.
+
+To exclude ordinary sharing, recall the right-spine value
+\(\nu\) of a proper type~\cite{lean}. Interpret \(\star\)
+by natural numbers and function kinds by functions.
+Use zero at the base kind and constant zero recursively at
+higher kinds as the initial assignment. Interpret constructor
+abstraction and application as usual, arrows by one plus
+the value of the codomain, and quantification by assigning
+zero to the bound variable. Conversion preserves the value.
+Substitution can only increase it. Indeed, relate natural
+numbers by \(\leq\) and functions by taking related inputs
+to related outputs. Zero is related to every value, and
+constructor evaluation preserves the relation by induction.
+Compare the zero assignment with the assignment obtained
+by evaluating the substituends at zero.
+
+Thus a variable declared at \(A\) can only have a result
+type of value at least \(\nu(A)\). Generalization
+preserves value, instantiation cannot lower it, and the same
+argument applies to these rules above arrow introduction.
+Consequently \(\lambda y.z\) with \(z:A\) can only have
+type \(B\) with \(\nu(B)\geq\nu(A)+1\). An ordinary
+assignment would make the vertex of least value in \(R\)
+have a predecessor in \(R\) of still smaller value. This
+argument allows even a different finite derivation order at
+each vertex.
+\end{proof}
+
+\begin{corollary}[Sharp size]\label{cor:small}
+Count each variable, application and abstraction once.
+On each wiring without heights there is one total normal
+labelling with two nodes at each vertex. At every order it
+is solvable under a uniform pair \(a,b\) exactly when
+\(b\npreceq a\).
+This bound on the maximum number of nodes per term is best
+possible.
+\end{corollary}
+\begin{proof}
+Use the preceding labelling and the inclusions of
+\cref{th:four}. Conversely, even for nonuniform words, if
+every defined term has fewer than two nodes then any
+solution ensures each term is a variable in range.
+Assign \(\forall X.X\) to every vertex to get ordinary
+sharing at order zero.
+\end{proof}
+
+In particular one loop already suffices. With input \(z\)
+the term \(\lambda y.z\) tests failure of the prefix
+condition regardless of the alphabet. The size counts
+the open term at the vertex. Its closing abstraction has
+one more node.
+
+\section{One labelling for all two-step walks}\label{sec:probe}
+
+We now allow arbitrary sending and receiving words at the
+ports. Along an occurrence of \(e\), a feasible step
+replaces \(a_e t\) at its supplier by \(b_e t\) at its
+user, modulo swaps. A walk is feasible if the steps can
+be composed starting at some word. In particular \(e,f\)
+give a feasible two-step walk ending at \(v\) exactly when
+\begin{equation}\label{eq:two}
+     f\in L_v,\qquad e\in L_{s(f)},\qquad
+     b_e\text{ and }a_f\text{ are compatible}.
+\end{equation}
+Indeed the intermediate word must have both prefixes, and
+any common extension supplies both continuations. We allow
+\(e=f\), loops and coincident vertices.
+
+\begin{theorem}\label{th:probe}
+Given the function \(d\) listing the predecessors of each vertex,
+there is a total \(\beta\)-normal labelling \(M_d\)
+depending only on \(d\). For every dependence alphabet,
+every wiring inducing \(d\) and all endpoint assignments
+with finitely many distinct receiving words, and every
+order \(i\geq0\), the following are equivalent.
+\begin{enumerate}
+\item There is no feasible walk of length two.
+\item \(M_d\) has a literal solution at order \(i\).
+\item \(M_d\) has a solution at order \(i\) with the full
+variable judgement.
+\end{enumerate}
+The implication from (3) to (1) requires no finiteness
+assumption on the words.
+\end{theorem}
+
+\subsection{The terms}
+
+Use Church tuples. A triple \(\langle l,m,n\rangle\)
+means \(\lambda k.k\,l\,m\,n\), with \(k\) fresh, and
+a pair is defined similarly. Projections apply a tuple
+to the appropriate selector. Write \(l(t),r(t)\) for
+the first and second projections of a triple. A list
+tuple \([t_1,\ldots,t_k]\) nests pairs to the right,
+ending with \(\iota=\lambda x.x\). Write \(\pi_j\) for
+the projection to its \(j\)-th entry.
+
+Put \(\Delta=\lambda x.x\,x\). For each \(v\) and each
+position \(i\) of \(d(v)\) with input variable \(z_i\),
+list the following expressions in lexicographic order of
+the positions.
+\[
+     R_{ij}=\pi_j(r(z_i)),\qquad 1\leq j\leq |d(d(v)_i)|.
+\]
+For a list of expressions set
+\[
+     C([])=\iota,\qquad C(R::S)=(R\,R)\,C(S).
+\]
+For \(k=|d(v)|\) our term at \(v\) is
+\begin{equation}\label{eq:term}
+  M_d(v)=
+  \big\langle\Delta,\ [l(z_1),\ldots,l(z_k)],\
+                      C((R_{ij})_{i,j})\big\rangle .
+\end{equation}
+Every projection in this term has a variable at the head
+of its application chain. The self-applications in \(C\)
+also have variable heads. The tuple constructors introduce
+no redex. In particular the test itself is normal.
+
+\subsection{Why a feasible pair prevents every typing}
+
+Suppose \eqref{eq:two} holds and take continuations \(p,q\)
+with \(b_e p\sim a_f q\). Choose slot \(j\) for \(e\) and slot \(i\) for \(f\).
+In the three local derivations use the actions
+\[
+\begin{array}{c@{\quad}c@{\quad}c}
+  s(e) & s(f) & v\\
+  a_e p & b_e p & b_f q .
+\end{array}
+\]
+Keep a separate copy at each occurrence, even when vertices
+coincide. The link derivation at \(e\) acted on by \(p\)
+allows the first term to replace the chosen \(j\)-th
+variable of the middle term. Its result type converts to
+the one needed at the sending end of \(f\) acted on by
+\(q\). Use that link to replace the chosen \(i\)-th
+variable of the last term. In all three copies use a
+variable declared at \(\forall X.X\) for the remaining
+slots. These substitutions are ordinary cuts, so the
+resulting term must still type.
+
+Even if the assigned types have no product shape, inversion
+at the final abstraction and applications gives a typing
+of its third field in some context. Inversion through
+\(C\) gives a typing of \(R_{ij}\,R_{ij}\) after the
+cuts. Now the second projection of the middle term yields
+its list of first projections. The \(j\)-th entry gives
+the first projection of the first term, which reduces
+to \(\Delta\). Hence subject reduction types
+\(\Delta\,\Delta\). This closed term has no head normal
+form. The formal contradiction uses Peng's collapse on
+closed terms followed by the project's order-one head
+normalization proof. This proves (3) implies (1).
+
+\subsection{Why absence of a pair gives literal equality}
+
+Let
+\[
+   I=\forall X:\star.\,X\to X,\qquad I_\Delta=I\to I .
+\]
+We have \(\iota:I\) and \(\Delta:I_\Delta\). Indeed a variable
+of type \(I\) can be instantiated at \(I\), giving \(I\to I\).
+At order zero apply \cref{lem:paint} once for each distinct
+receiving word \(w\) with labels \(I_\Delta,I\). Combine these
+finitely many actions on disjoint parameter contexts and
+write \(P_e\) for the parameter type associated with \(b_e\).
+It satisfies
+\begin{align}
+ P_e\cdot b_e &= I_\Delta, \label{eq:receive}\\
+ P_e\cdot a_f &= I
+ \quad\text{if \(f\) is used and \(e\in L_{s(f)}\)} .
+ \label{eq:send}
+\end{align}
+The second equality follows from absence of \eqref{eq:two}.
+
+Write \(T(A,B)\) for the triple type with fields \(A,B,I\),
+and \([A_1,\ldots,A_k]\) for the nested pair type ending
+in \(I\). Explicitly, with \(Y\) fresh of kind \(\star\),
+\[
+  T(A,B)=\forall Y.\,(A\to B\to I\to Y)\to Y,\qquad
+  A\times B=\forall Y.\,(A\to B\to Y)\to Y .
+\]
+Use the declarations
+\begin{align*}
+ A_v &= T\bigl(I_\Delta,[P_{e_1},\ldots,P_{e_k}]\bigr)
+                    &&(L_v=(e_1,\ldots,e_k)),\\
+ B_f &= T\bigl(P_f,[I,\ldots,I]\bigr)
+                    &&\text{with \(|L_{s(f)}|\) entries}.
+\end{align*}
+In \eqref{eq:term}, each \(l(z_j)\) now has type \(P_{e_j}\).
+Each \(R_{ij}\) has type \(I\), hence \(R_{ij}\,R_{ij}\)
+can be given type \(I\) and instantiated once more at \(I\)
+to accept the rest of the list. This proves every local
+typing, including at empty lists. The selectors use only
+instantiation at proper types. By \eqref{eq:receive} and
+\eqref{eq:send}, at every used port \(f\) the two shifted
+types are literally the same triple.
+
+For an unused port, \eqref{eq:send} need not hold.
+We cannot simply omit the port test.
+
+\begin{lemma}[Preimages]\label{lem:cover}
+Given an action at order \(i\) on \(K\) and a finite list
+of words, there is a larger action at \(i\) with a renaming
+\(\rho\) that preserves every old word action on proper
+types. For each listed word \(w\) and \emph{every} old proper
+type \(A\) fitting \(i\), there is a fitting \(B\) in the
+new context with \(B\cdot w=A\rho\).
+\end{lemma}
+\begin{proof}
+For a letter \(c\), copy the entire context. Keep all old
+actions on the original. On the copy, \(c\) sends a variable
+to its original, and each other letter acts by the copied
+substitution. For a pair of independent letters distinct
+from \(c\) this is the disjoint sum of two actions. If one
+letter is \(c\), moving first and then applying the other
+letter has exactly the same effect on a copied variable as
+applying it before moving. On original variables use the
+given commutation. The function-kind test of
+\cref{sec:typing} justifies the checks on variables.
+
+For \(cw\), first build the extension for \(w\), then
+duplicate it for \(c\). Copy a preimage under \(w\) into
+the new block. The empty word needs no change. Iterate over
+the list. Previous preimages remain valid under the successive
+renamings. The construction chooses its context and action
+before it sees \(A\).
+\end{proof}
+
+Apply \cref{lem:cover} to the receiving words. Rename all
+types, retaining the declarations at used ports. At each
+unused \(f\) take a preimage under \(b_f\) of the renamed
+old type \(A_{s(f)}\cdot a_f\). No local derivation uses
+this new declaration. This proves literal solvability at zero.
+
+To reuse a solution at a greater order, an old action
+need not satisfy the new bound on previously unused
+higher parameters. Fix all parameters above the old bound
+and keep the letter images on the others. The lower images
+refer only to lower parameters. The resulting action
+commutes on independent letters and agrees on all old
+fitting types. Thus the literal solution works at every
+order. Since literal equality implies the variable
+judgement, this completes \cref{th:probe}.
+
+\subsection{When commutation makes a difference}
+
+\begin{proof}[Proof of \cref{th:sharing}(2)]
+With no two consecutive edges, use \(q_v=b\) at every
+vertex with inputs and the empty word at every other vertex.
+Every used supplier has no inputs. Thus \eqref{eq:plan}
+holds for arbitrary uniform \(a,b\), with \(u\) empty
+and \(t=a\). In particular, representing \(\mathsf U\)
+by two distinct dependent letters gives ordinary sharing.
+
+If two consecutive edges exist, represent \(\mathsf U\)
+and \(\mathsf C\) by the same two distinct letters taken
+respectively dependent and independent. In the first case
+no two steps are feasible, while in the second every
+consecutive pair is feasible. The same labelling of
+\cref{th:probe} belongs to \(\mathsf U\) at all orders
+and to \(\mathsf C\) at none.
+\end{proof}
+
+\begin{example}
+Consider \(u\to v\to w\), with one input at \(v\) and
+one at \(w\). Only the last vertex tests a self-application
+in the third field. Its expression selects the first entry
+of the second field of its input. That entry stores the
+first field from \(u\). If the words at the two ends
+meeting at \(v\) are compatible, the two substitutions
+of terms expose \(\Delta\,\Delta\). If they are
+incompatible, the first input's parameter can become \(I_\Delta\)
+on receipt and \(I\) on the next send. The words at the
+two outer ends are irrelevant to this test.
+\end{example}
+
+Combining \cref{th:four,th:sharing} gives an exact test for
+a fixed uniform pair. Its class equals ordinary sharing
+if and only if \(b\preceq a\), or the words are compatible
+and the wiring admits heights, or there is no walk of
+length two.
+
+\section{Comparison and open questions}
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/40eb4da8fa02b0a5baa2c5498db9058ef6e9e7bd/output/pdf/one-slot.pdf}{earlier uniform-network theorem}
+already characterized ordinary sharing on finite networks,
+including at order zero. It also characterized universal
+descent to a positive order. On a finite network, if the
+pair is incompatible or the graph acyclic, every solvable
+labelling descends to order one. Otherwise each positive
+least order occurs. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/40eb4da8fa02b0a5baa2c5498db9058ef6e9e7bd/output/pdf/positive-orders.pdf}{fixed-order interpolation theorem}
+also allowed incompatible words to be replaced by two
+dependent letters under its hypotheses.
+
+The four cases classify solvability at a fixed order even on
+infinite networks. The commuting roots handle arbitrary letter
+counts. The two-node bound concerns only the first inclusion.
+We do not minimize the terms in \cref{th:probe} or prescribe
+the context, action or types.
+
+Can \(\mathsf C\) strictly contain \(\mathsf R\)?
+This requires a wiring without heights. On finite networks
+with varying words, does bounded feasible walk length imply
+universal descent to order one? The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/40eb4da8fa02b0a5baa2c5498db9058ef6e9e7bd/output/pdf/long-walks.pdf}{long-walk theorem}
+proves necessity. A bound limits the number of steps to
+unfold. It leaves the problem of assigning one declaration
+to all uses of a shared port across those unfoldings.
+\Cref{th:probe} concerns one specific labelling.
+
+\section{Formal verification}
+
+The Lean declarations use \texttt{One}, \texttt{Two}
+and \texttt{AnyPair} for \(\mathsf R,\mathsf C,\mathsf U\).
+For \cref{th:four} see \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeCriterion.lean\#L48}{classification},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeChain.lean\#L11}{inclusions}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeExtract.lean\#L14}{prefix extraction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeFree.lean\#L12}{incompatible words}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeCycle.lean\#L44}{commuting roots},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeRealize.lean\#L31}{count transfer} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeDetect.lean\#L61}{choice of letters}.
+The proofs use the earlier \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/LiftSiteProbe.lean\#L32}{test at all kinds},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/LiftSiteTrim.lean\#L29}{context restriction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/OffsetLower.lean\#L44}{schedule theorem},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/SchemeTrace.lean\#L123}{trace factorization},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/ReturnJoin.lean\#L33}{least extension} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/SpectrumExact.lean\#L14}{finite interpolation}.
+
+For \cref{th:sharing,cor:small} see \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeExact.lean\#L13}{exact sharing},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeHeight.lean\#L28}{heights}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeSmall.lean\#L42}{two-node construction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/MinBound.lean\#L106}{spine inequality}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeExact.lean\#L31}{uniform separation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeMinimum.lean\#L65}{lower bound}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeSharing.lean\#L45}{commuting boundary}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeBoundary.lean\#L51}{last inclusion}. The worked examples
+are illustrations of the general statements.
+
+For \cref{th:probe} see \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeCriterion.lean\#L19}{equivalence},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeCriterion.lean\#L15}{literal solutions}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeProgram.lean\#L59}{normality},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbePath.lean\#L17}{walk characterization}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeReject.lean\#L49}{two cuts},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeCut.lean\#L65}{inversion}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/OffsetLoop.lean\#L12}{loop exclusion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeTyping.lean\#L54}{local derivations}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeWire.lean\#L28}{port equations},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeSupply.lean\#L41}{construction} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeRaise.lean\#L61}{raising the order}.
+The auxiliary proofs include \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeResidual.lean\#L25}{residual languages},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeDetector.lean\#L64}{detection}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbePaint.lean\#L17}{two closed labels}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0c5b5c2b24730ac8983b642005749a5c5c32d8db/bridge/TLCA12/PairShapeProbeDelay.lean\#L201}{simultaneous preimages}.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
