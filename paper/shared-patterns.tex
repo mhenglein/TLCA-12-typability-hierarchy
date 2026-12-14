@@ -118,7 +118,7 @@ fork by definition. Conversely, set \(f(X)=A_X\) at each leaf
 name used in the list. For \(P=Q\to R\), the fork at \(P\)
 and induction give
 \[
-                A_P\equiv A_Q\to A_R\equiv Q(f)\to R(f)=P(f).
+                A_P\equiv (A_Q\to A_R)\equiv (Q(f)\to R(f))=P(f).
 \]
 Thus the root requests imply \eqref{eq:problem}.
 Unused names can denote the closed type
@@ -156,8 +156,9 @@ At order zero it is equivalent to \eqref{cond:z} and \eqref{cond:s}
 together.
 \end{theorem}
 
-Only sufficiency requires the graph to be finite. Necessity
-still assumes a finite kind context. A link alone between two returns also suffices
+The necessary conditions extend to arbitrary graphs with a finite
+kind context. Only sufficiency uses finiteness of the vertex set.
+A link alone between two returns also suffices
 for reachability, since one can first traverse the initial return.
 For \eqref{eq:two} the request from \(A\) to \(B\to A\) gives
 a positive return at \(A\) and a descent to \(B\). Reversing
@@ -199,7 +200,10 @@ bound indices and free parameters. Substitution replaces the free
 leaves. It preserves all existing addresses, the finite words of
 child choices. We use bound indices so that a subtree can be read
 literally under a binder. No substitution image has a dangling
-index. Commutation is literal in these trees.
+index. At order zero no constructor application is possible.
+Hence the two images of each proper parameter in \eqref{eq:comm}
+are already normal. Reading off the corresponding trees gives
+literal commutation on free leaves and thus on all trees.
 
 For each \(x\Downarrow_k y\) there is now a fixed nonempty
 address \(p\) with
@@ -656,7 +660,8 @@ The formalization uses the two relations in
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCriterion.lean\#L19}{finite graph theorem} and the
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCriterion.lean\#L36}{pattern criterion}, including the empty list.
 For necessity, see the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternNecessarySafe.lean\#L118}{normal-form argument},
-\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternAlignedZero.lean\#L12}{order-zero interpretation} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternAlignedZero.lean\#L12}{order-zero interpretation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/SpanTestSpell.lean\#L33}{tree representation}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/SpanTestPower.lean\#L30}{unequal powers} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/SpanTestPeriod.lean\#L33}{repeated-address obstruction}.
 For \cref{lem:levels}, see the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCheck.lean\#L44}{level induction},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternOperators.lean\#L50}{commutation proof} and
