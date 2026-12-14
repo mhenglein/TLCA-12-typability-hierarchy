@@ -1,0 +1,620 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{Bounded walks and shared inputs\\
+       in polymorphic type assignment}
+\author{TLCA 12 typability hierarchy project}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite network of Curry-style \(F_\omega\) judgements
+can require several programs to use one and the same
+input declaration. Each link compares two types after
+words of shared constructor substitutions. Suppose
+distinct words have no common right extension modulo
+independent swaps. We prove that every solvable labelling
+descends to order one exactly when feasible walks have
+bounded length, allowing any number of users of each
+declaration. Otherwise total normal labellings realize
+every positive least order. The main construction runs the
+positive part of Peng's interpretation in graph order and
+the negative part in reverse order. Joining the demands at
+each port before sending them back preserves a single
+declaration at all its users. The resulting types also
+work as templates for a change of alphabet.
+\end{abstract}
+
+\section{The result}
+
+In his solution to Urzyczyn's TLCA Problem~12~\cite{tlca},
+Peng~\cite{peng} proved that every \(F_\omega\)-typable
+pure term has a typing at constructor order one.
+He also proved that requiring the type \(A\to A\) can
+force any positive least order. We ask which systems of
+relations between the types of different terms allow
+order to be lowered.
+
+Suppose a program at \(s\) supplies an input \(e\)
+of a program at \(v\). The link demands that the result
+at \(s\), after substitutions specified by a word \(a\),
+can be used at the type of \(e\), after a word \(b\).
+All uses of \(e\), even in different programs, must have
+the same input declaration before substitution.
+Make one directed edge
+\[
+                        (s,a)\longrightarrow(v,b)
+\]
+for every such use. A finite family of words is
+\emph{separated} if distinct members cannot be extended
+on the right to become equal modulo independent swaps.
+
+\begin{theorem}\label{main}
+Fix a finite network over separated words as specified in
+\cref{sec:def}. For each \(r\geq1\) the following are equivalent.
+\begin{enumerate}
+\item Every labelling solvable at some finite order is
+solvable at order \(r\).
+\item The same holds for total labellings by \(\beta\)-normal terms.
+\item The directed graph on vertex and word pairs is acyclic.
+\item The lengths of feasible walks are bounded.
+\end{enumerate}
+If the graph has a cycle, then for every \(j\geq0\)
+some total normal labelling is solvable at precisely the
+orders \(i>j\).
+\end{theorem}
+
+In the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/PaletteReduction.lean\#L33}{earlier reduction}
+a function binds all the inputs of a group of vertices.
+This works when each input has at most one receiving vertex,
+and more generally when grouping all users of each input
+preserves acyclicity on group and word pairs. Grouping can
+force unrelated calls to happen at the same time.
+The next example shows why we need a different proof.
+
+\begin{example}\label{fork}
+Take vertices \(P,Q\) and ports \(e,f\). Vertex \(P\)
+reads \(e\) and supplies \(f\). Vertex \(Q\) reads
+\(e,f\) and supplies \(e\). At \(e\) compare \(u\) with
+\(v\), and at \(f\) compare \(v\) with \(v\).
+For incompatible \(u,v\) the graph has just the edges
+\[
+ (Q,u)\longrightarrow(P,v)\longrightarrow(Q,v),
+ \qquad (Q,u)\longrightarrow(Q,v).
+\]
+It is acyclic. In the ordinary graph \(Q\) feeds itself.
+In every grouping the two users of \(e\) must be together,
+so \(f\) creates a loop even with the words retained.
+
+Thus all solutions descend for incompatible \(u,v\).
+For compatible words the loop at \(Q\) works twice.
+Indeed write \(us\sim vt\). The first traversal replaces
+\(ut\) by \(vt\), and the second replaces \(us\) by \(vs\).
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/314622d663725aea20ae35dc89c8cc483580fd12/output/pdf/repeatable-circuits.pdf}{two-traversal theorem}
+then gives feasible walks of all lengths. Hence for this
+example incompatibility is also necessary for descent,
+even when the two words are allowed to overlap.
+\end{example}
+
+\section{Judgements and paths}\label{sec:def}
+
+Use Peng's intrinsic Curry rules~\cite{peng,lean}.
+Terms are unannotated variables, applications and abstractions.
+Constructors have kinds built from \(\star\) and
+\(\Rightarrow\). Constructors include arrows, universal
+quantifiers, constructor variables, abstraction and
+application. Equality is constructor \(\beta\)-conversion.
+A \emph{proper type}, or type, has kind \(\star\). Use
+\[
+ o(\star)=0,\qquad o(I\Rightarrow J)=\max(o(I)+1,o(J)).
+\]
+A constructor \emph{fits} \(i\) if all kinds occurring in
+it have order at most \(i\). Write \(\Gamma\vdash_i m:A\)
+for an order-bounded derivation, including the bound on
+binders, instantiations and conversion endpoints.
+Unused higher kinds in the ambient context are harmless.
+Order zero is System~F. Write
+\[
+       P\preceq_i Q \quad\Longleftrightarrow\quad x:P\vdash_i x:Q .
+\]
+This permits generalization, instantiation and conversion.
+
+An alphabet has decidable equality and a reflexive symmetric
+dependence relation \(D\). Two letters are independent if
+they are unrelated by \(D\). Write \(u\sim v\) for equality
+modulo adjacent independent swaps. Words are \emph{compatible}
+if \(us\sim vt\) for some \(s,t\). Equivalently the projections
+of \(u,v\) onto each dependent pair are prefix-comparable
+by the trace prefix criterion~\cite{messner}.
+
+Let \(V,E,C\) be finite sets of vertices, ports and colors,
+with decidable equality on the colors. A code assigns a
+word \(w_c\) to each color. Separation means that
+compatibility of \(w_c,w_d\) implies \(c=d\). Each vertex
+\(v\) has a list \(L_v\) of ports, with repetitions
+allowed. Each \(e\) has a supplier \(s_e\), sending color
+\(a_e\) and receiving color \(b_e\). Its users are all
+occurrences in all lists. A labelling assigns a term
+\(m_v\) with the slots of \(L_v\) available as variables,
+or leaves \(v\) external. It is total if every vertex has a term.
+
+An order-\(i\) solution chooses a finite constructor context,
+fitting types \(A_v,B_e\) and a single action on that context.
+Each letter acts by a simultaneous kind-preserving substitution
+whose images of variables of order at most \(i\) fit \(i\).
+Independent letters commute up to conversion on types.
+Write \(A\cdot w\) for substitution in word order from
+left to right. We require
+\begin{align}
+  (x_k:B_{L_v[k]})_k &\vdash_i m_v:A_v
+          &&\text{at each defined vertex},\label{node}\\
+  A_{s_e}\cdot w_{a_e}&\preceq_i B_e\cdot w_{b_e}
+          &&\text{at every port}.\label{port}
+\end{align}
+An unused port still has to pass \eqref{port}.
+All these choices may change on descent.
+
+A feasible walk follows actual slots from supplier to user,
+carrying a word. At \(e\) it replaces \(w_{a_e}z\) by
+\(w_{b_e}z\) modulo \(\sim\), for some suffix \(z\) at that
+step. The initial word is existential for each walk.
+
+\begin{proof}[Graph and obstruction in \cref{main}]
+For each occurrence of \(e\) at \(v\) draw
+\((s_e,a_e)\to(v,b_e)\) on \(V\times C\).
+Each graph walk is feasible with empty suffix at every step.
+Conversely, at every junction of a feasible walk the carried
+word extends both the preceding receiving word and the next
+sending word. Separation identifies the two colors there.
+Thus the occurrence edges concatenate in \(V\times C\).
+The positive lengths agree in both directions.
+In an acyclic graph each is less than \(|V|\,|C|\).
+The qualification on positivity allows \(C\) to be empty.
+
+A cycle in \(V\times C\) gives walks of every length, even
+without separation. A cycle on vertices alone need not do so.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/314622d663725aea20ae35dc89c8cc483580fd12/output/pdf/long-walks.pdf}{long-walk theorem}
+of this project (Theorem~1.1) applies to \eqref{node}
+and \eqref{port}. Its normal terms use Peng's two tests,
+a squaring step and a seed, at every slot with a common
+function parameter. Inverting the typings along a walk
+lets the two tests propagate through the variable
+judgements. Unbounded length contradicts the lower-order
+bound on the depth of iterates. The upper typing uses
+ordinary sharing at \(j+1\). This gives the threshold
+assertion. Take \(j=r\) to rule out statement~2 in the
+cyclic case. Statement~1 implies statement~2.
+\end{proof}
+
+\section{Replacing the words by type templates}
+
+Each color will select an instance of the same typing of
+all the terms. The following formulation makes the scope
+of the result independent of the choice of alphabet.
+
+\begin{definition}\label{def:templates}
+A \emph{template solution} consists of a finite constructor
+context \(W\), types \(P_v,Q_e\) over \(W\) fitting order
+one and a simultaneous substitution \(\sigma_c\) from
+\(W\) into the empty context for each \(c\). The images
+of variables of order at most one must fit one. We require
+\begin{align}
+ (x_k:Q_{L_v[k]})_k &\vdash_1 m_v:P_v
+                &&\text{at each defined vertex},\label{gen}\\
+ P_{s_e}\sigma_{a_e}&\preceq_1 Q_e\sigma_{b_e}
+                &&\text{at every port}.\label{ins}
+\end{align}
+The substitutions need satisfy no equations among themselves.
+\end{definition}
+
+\begin{theorem}[Transfer]\label{transfer}
+Suppose the graph on \(V\times C\) is acyclic.
+\begin{enumerate}
+\item Any solution at any finite order supplies a template
+solution, with no separation condition on the source.
+\item For every separated target code with the same sending
+and receiving colors at each port,
+a solution at any fixed positive order exists exactly when
+a template solution exists.
+\end{enumerate}
+The alphabet and dependence relation may change. The
+vertices, ports, slot lists, color assignments and terms
+stay fixed.
+\end{theorem}
+
+The hard direction is the first. Imagine all the calls
+made at a particular color. We can interpret an input once
+and use it at every occurrence. But the users can require
+different things of it. Before sending a request back
+to the supplier, we must combine \emph{all} those demands.
+If we separately collapse the typing at each vertex,
+we have no guarantee of a common declaration.
+
+\section{Facts from Peng's interpretation}\label{sec:peng}
+
+We record the part of Peng's proof that we use. These
+facts are the interpretation and operations on tests
+in Sections~3--7 of~\cite{peng}, in particular Lemmas~5.1,
+5.2 and~7.1. We use the countable coordinate presentation
+of~\cite{lean}. This section describes the interface
+independently of its implementation.
+
+A coordinate represents a choice between two projections.
+A dimension map \(d\) sends each coordinate to \(0\), to
+\(1\), or to another coordinate. The coordinates left as
+coordinates must be mapped injectively. Maps compose by
+performing the substitutions in order. The face maps
+\(d_0,d_1\) set the first coordinate and shift the
+remaining ones down by one.
+
+A valuation \(\rho\) assigns semantic values of the right
+kinds to constructor variables. A type at a valuation
+denotes a formula \(H\). It has positive points \(x\),
+negative points or \emph{tests} \(t\), and a finite
+observation tree \([H;x,t]\). Each sort of point has a
+default. In all statements below the points and valuations
+are admissible in Peng's model. They restrict along
+dimension maps. We write this restriction as \(R[d]\).
+Interpretation commutes with substitution of constructors
+and with restriction. In particular
+\[
+ [H;x,t][d]=[H[d];x[d],t[d]].
+\]
+
+A tree is formed from a ground atom, arrows, binary choices
+and blocks of private coordinates. Write
+\(\Delta\Vdash m:T\) if, for all sufficiently large
+truncation depths \(k\) and every assignment of the free
+coordinates, the resulting types give a binary-fragment
+derivation of \(m\). Each block binds its first \(k\)
+private binary coordinates and sets the rest to the left
+projection. The same \(k\) is used throughout a judgement.
+The fragment embeds in order one. Variable use and change
+of assumptions by variable derivations are valid for
+\(\Vdash\), by taking a common bound for finitely many
+derivations.
+
+\begin{proposition}[Peng's interpretation]\label{prop:peng}
+At any valuation, a derivation of \(m\) with input formulas
+\(H_i\) and output formula \(J\) supplies two operations.
+The first produces \(y=F(x)\) from a list of positive
+inputs \(x=(x_i)_i\). For a test \(t\) of \(J\), the
+second produces tests \(n=R(x,t)\) of the inputs. Then
+\[
+              ([H_i;x_i,n_i])_i\Vdash m:[J;y,t].
+\]
+Both operations commute with dimension maps, including
+the corresponding change of valuation.
+\end{proposition}
+
+Two operations on the model have different roles here.
+
+\begin{enumerate}
+\item \emph{Joining tests.} Tests \(t_1,t_2\) of the same
+formula have a joint test \(t_1\sqcup t_2\), natural
+under restriction. A variable of tree
+\([H;x,t_1\sqcup t_2]\) can be used at either
+\([H;x,t_i]\). In Peng's construction the choice between
+the tests is private to the observation block. Opening
+the block with the appropriate projection retrieves one
+side. Iterate this operation along a finite list, starting
+with the default test for the empty list. Every listed
+test can be retrieved. No associativity or commutativity
+of the join is needed.
+\item \emph{Gluing points.} Constructor values at opposite
+faces can be glued into a single value restricting to both.
+Likewise, given a formula \(H\) and positive points at
+\(H[d_0]\) and \(H[d_1]\), a positive point of \(H\)
+restricts to those points. The same holds for tests.
+Here the choice is a free coordinate shared by all the
+data being glued.
+\end{enumerate}
+
+\section{Solving the finite equations}
+
+Fix a source solution. At a base valuation \(\rho_0\)
+of its constructor context take default values. Let
+\(\rho_c\) interpret the substitution for \(w_c\) at
+\(\rho_0\). Write \(H_{v,c}\) and \(J_{e,c}\) for the
+interpretations of \(A_v\) and \(B_e\) at \(\rho_c\).
+The interpretation of the variable derivation \eqref{port}
+at \(\rho_0\) therefore goes from \(H_{s_e,a_e}\) to
+\(J_{e,b_e}\). Denote its forward and backward operations
+by \(f_e\) and \(g_e\), writing a single component in
+place of a singleton list. Write \(F_{v,c},R_{v,c}\)
+for the operations at vertex \(v\) and valuation
+\(\rho_c\). At an external vertex take default results
+and default tests. These choices commute with restriction.
+
+\subsection{Positive points in graph order}
+
+We want positive points \(x_{e,c}\) of \(J_{e,c}\) and
+\(y_{v,c}\) of \(H_{v,c}\) satisfying
+\begin{align}
+ x_{e,c}&=
+ \begin{cases}
+ f_e(y_{s_e,a_e})& c=b_e,\\
+ \text{default}& c\ne b_e,
+ \end{cases}\label{positive}\\
+ y_{v,c}&=F_{v,c}\bigl((x_{e,c})_{e\in L_v}\bigr).
+ \label{value}
+\end{align}
+Here the notation for a list uses every position, including
+repeated ones. Substituting \eqref{positive} into
+\eqref{value} gives an equation at each site \((v,c)\)
+whose right side uses only earlier sites. Evaluate in
+topological order and then use \eqref{positive} for
+every port, including any without users.
+The result has one \(x_{e,c}\) for all uses of \(e\).
+
+\subsection{Tests in reverse graph order}
+
+Let \(t_{v,c}\) denote the output test at \((v,c)\).
+For each vertex put
+\[
+ n_{v,c}=R_{v,c}\bigl((x_{e,c})_{e\in L_v},t_{v,c}\bigr).
+\]
+Fix enumerations and use the same order of joins throughout.
+An empty join is the default test. Each occurrence, even a
+repeat at the same vertex, contributes to the port test
+\begin{equation}\label{need}
+       h_{e,c}=\bigsqcup_{v,k\,:\,L_v[k]=e} n_{v,c}[k].
+\end{equation}
+The output tests must satisfy
+\begin{equation}\label{negative}
+  t_{v,c}=\bigsqcup_{e\,:\,(s_e,a_e)=(v,c)}
+                 g_e(y_{v,c},h_{e,b_e}).
+\end{equation}
+Expanding \eqref{need} in \eqref{negative}, every
+\(t_{w,d}\) used on the right comes from an occurrence of
+\(e\) at \(w\) with \(d=b_e\). Thus \((w,d)\) is a
+successor of \((v,c)\). An unused port contributes its
+reply to the default test and induces no dependency.
+Reverse topological order solves the equations.
+All operations send admissible inputs to admissible outputs.
+
+\begin{lemma}\label{edgeobs}
+For every port we have the tree judgement
+\[
+ [H_{s_e,a_e};y_{s_e,a_e},t_{s_e,a_e}]
+       \Vdash x:[J_{e,b_e};x_{e,b_e},h_{e,b_e}]
+\]
+with \(x\) the variable of the single assumption.
+\end{lemma}
+\begin{proof}
+The variable strategy in \cref{prop:peng} gives this
+judgement with input test \(g_e(y_{s_e,a_e},h_{e,b_e})\),
+by \eqref{positive}. The joined test
+\(t_{s_e,a_e}\) supplies that input by \eqref{negative}.
+Change the assumption by that variable use.
+\end{proof}
+
+\section{One common typing}
+
+So far we have different interpretations at different
+colors. We need one typing before substitution. The fact
+that the operations in \cref{prop:peng} are natural lets
+us reconstruct it.
+
+\begin{lemma}[Simultaneous gluing]\label{glue}
+There are a valuation \(\rho\), a positive point \(x_e\)
+for each input at that valuation, a test \(t_v\) for each
+output, and dimension maps \(\delta_c\) such that
+\[
+ \rho[\delta_c]=\rho_c,\qquad
+ x_e[\delta_c]=x_{e,c},\qquad t_v[\delta_c]=t_{v,c}.
+\]
+\end{lemma}
+\begin{proof}
+Induct on a list of colors. For the empty list take
+defaults. For a new first color join its valuation and the
+valuation for the tail by gluing each constructor value
+at a fresh first coordinate. Interpretation of \(B_e\)
+at that valuation restricts to the original formulas on
+the two faces, so the given positive points at those
+formulas glue. Do the same for the tests of the \(A_v\).
+Use \(d_0\) for the first color. For each remaining color
+use \(d_1\) followed by its old map. The face identities
+and composition give all three equalities at once.
+\end{proof}
+
+At \(\rho\), use the vertex operations on the glued
+inputs and tests. Define \(y_v,n_v,h_e\) by
+\eqref{value} and \eqref{need} with that valuation.
+Writing \(H_v,J_e\) for the resulting formulas, let
+\[
+             T_v=[H_v;y_v,t_v],\qquad U_e=[J_e;x_e,h_e].
+\]
+At a defined vertex \cref{prop:peng} types the term under
+the separate requests. The input \(U_e\) supplies each
+request at an occurrence of \(e\), by the join property.
+We therefore have
+\begin{equation}\label{global}
+      (U_{L_v[k]})_k\Vdash m_v:T_v .
+\end{equation}
+Restriction commutes with both vertex operations and with
+the fixed order of joins. Thus \(y_v[\delta_c]=y_{v,c}\)
+and \(h_e[\delta_c]=h_{e,c}\). By \cref{edgeobs},
+\begin{equation}\label{globaledge}
+               T_{s_e}[\delta_{a_e}]
+               \Vdash x:U_e[\delta_{b_e}].
+\end{equation}
+The variable strategy was needed only at the base
+valuation. The two sides of \eqref{globaledge} can be
+restrictions along completely different maps.
+
+\begin{lemma}[Finite reading]\label{read}
+Equations \eqref{global} and \eqref{globaledge} give a
+template solution.
+\end{lemma}
+\begin{proof}
+Choose a common depth \(k\) large enough for all the
+finitely many judgements. Separately choose \(n\) above
+every free coordinate index used by the trees \(T_v,U_e\).
+For example, bound all choice indices in their syntax,
+including those inside blocks. Evaluate the trees at depth
+\(k\) with one free ground atom \(\alpha\) and a fresh
+binary variable \(Z_i\) at each coordinate \(i<n\).
+Put the left projection elsewhere. Reading a binary
+application as a saturated constructor application gives
+types \(P_v,Q_e\) fitting one in this finite context.
+Equation~\eqref{global} gives \eqref{gen}.
+
+For color \(c\) replace \(Z_i\) by the right projection
+if \(\delta_c(i)\) is the endpoint \(1\), and by the
+left projection otherwise. In particular, if \(\delta_c(i)\)
+is a coordinate, the common all-left assignment reads it
+at the left projection. At the ground
+atom first use the same \(\alpha\) on both sides.
+After this substitution each type is convertible to the
+reading of its restricted tree with every remaining free
+coordinate set to the left projection. Indeed tree
+evaluation commutes with restriction and substitution.
+For a choice this is the projection beta rule. For a block,
+lift the substitution through its \(k\) bound variables.
+They are distinct from the free coordinates. The cutoff
+\(n\) suffices by induction on the trees.
+
+Apply \eqref{globaledge} at this common all-left assignment
+and convert the two endpoints using their respective
+maps \(\delta_{a_e},\delta_{b_e}\). Finally substitute
+\(\forall X.X\) for \(\alpha\) in these variable judgements
+and in the images of the substitutions. This makes the
+substitutions closed and proves \eqref{ins}, leaving the
+generic derivations \eqref{gen} intact.
+\end{proof}
+
+\section{From templates to a new alphabet}
+
+\begin{lemma}\label{realize}
+For any separated code and every \(r\geq1\), a template
+solution yields an order-\(r\) solution. This implication
+does not use acyclicity.
+\end{lemma}
+\begin{proof}
+Enumerate the colors \(1,\ldots,d\). If \(d=0\) there are
+no ports. Keep the generic types, take
+the identity action and weaken the order bound. Henceforth
+suppose \(d>0\).
+We use an order-one constructor \(q\) with \(d\) curried
+arguments of kind \(\star\), and a single action with
+\(q\cdot w_c\) the \(c\)-th projection. Here is the finite
+selector construction from the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/PaletteSelect.lean\#L97}{local-port argument}.
+For each pair of distinct colors, the trace prefix criterion
+gives a dependent pair of letters for which neither projected
+word is a prefix of the other. Record the projected input
+up to the larger length. The two prescribed prefixes are
+disjoint tests. Appending a suffix cannot undo a match.
+Independent letters commute
+on this record because at most one belongs to the pair.
+Take the product of all the records. Label a state by
+\(c\) when its comparisons against every other color
+have selected \(c\). Such a label is unique and permanent.
+Give each unlabelled state a fresh constructor variable,
+and each labelled state its closed projection. A letter
+sends a variable to the constructor of its successor.
+This gives the required commuting action with \(q\) the
+initial constructor. A sole color wins vacuously.
+
+Every kind of order at most one takes a list of ground
+arguments and returns a ground result. For each variable
+\(X\) of such kind in \(W\), set
+\begin{equation}\label{mix}
+ \tau(X)=\lambda\vec Y.\,
+       q\big((\sigma_1 X)\vec Y\big)\cdots
+        \big((\sigma_d X)\vec Y\big).
+\end{equation}
+Unused higher kinds get dummy images. For a proper type
+\(H\) fitting one,
+\begin{equation}\label{beta}
+            (H\tau)\cdot w_c\equiv_\beta H\sigma_c ,
+\end{equation}
+where the closed type on the right is read in the new
+context.
+
+We give the reason for restricting this equation to
+proper types. At \(\star\) relate constructors by
+conversion. At function kind require related results on
+identical arguments after arbitrary further substitutions.
+This relation contains conversion, is transitive and
+is stable under substitution, by induction on kinds.
+After acting by \(w_c\), the image in \eqref{mix} is
+related to \(\sigma_c X\) by applying the same arguments
+until the projection reduces. For the induction on
+constructors, each application argument has kind
+\(\star\), hence its two images are convertible.
+Apply the function relation to one image, then use
+congruence. Under an abstraction lift by the same bound
+variable, and use substitution stability and beta
+reduction. Arrows and universal types use congruence.
+This proves \eqref{beta} by beta conversion and congruence
+alone. No eta rule at function kind is used.
+
+Substitute \(\tau\) into \eqref{gen} and weaken the
+order bound to \(r\). Use \(P_v\tau,Q_e\tau\) for
+the new declarations. By \eqref{beta} both ends of
+each variable judgement \eqref{ins} are convertible
+to those required by \eqref{port}. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{transfer} and completion of \cref{main}]
+The two passes through the graph followed by
+\cref{glue,read} give the first assertion of
+\cref{transfer}. Apply it to the target itself for
+necessity in the second assertion, and use \cref{realize}
+for sufficiency. Taking the target code to be the source
+code proves that acyclicity implies universal descent in
+\cref{main}.
+\end{proof}
+
+\section{Comparison and limits}
+
+Peng supplied the interpretation, test joins and gluing
+in his work on collapse and separation. Here we use them
+to solve simultaneous constraints. One input point and one joint
+test per port suffice even when one user supplies another.
+
+The earlier reduction gives one ordinary term under a
+grouping hypothesis. Whether one term can replace our
+templates for arbitrary sharing remains open. Our theorem
+neither decides individual labellings nor preserves a
+prescribed action or literal type equality.
+
+Unbounded feasible lengths still force the hierarchy. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/314622d663725aea20ae35dc89c8cc483580fd12/output/pdf/aperiodic.pdf}{two-stack example}
+rules out a converse based on repeatable circuits. Distinct
+compatible words may meet at a junction. The selector in
+\cref{realize} cannot give different closed projections
+on their common extension. Do bounded feasible lengths
+still suffice for descent?
+
+\section{Formal verification}
+
+The proof uses Peng's interpreted derivations and the
+project's \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/PaletteGraph.lean\#L135}{graph equivalence}.
+The obstruction combines
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/PaletteGraph.lean\#L49}{walks from a cycle}
+with the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/LongPathHierarchy.lean\#L58}{long-walk hierarchy}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesLink.lean\#L49}{interpretation of links},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesForward.lean\#L48}{positive pass},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesBackward.lean\#L63}{reverse pass} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesView.lean\#L48}{common input typing} retain the original
+slot lists. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesGlue.lean\#L231}{gluing lemma},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesSemantic.lean\#L13}{simultaneous observations},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesCoordinates.lean\#L98}{reading of a face} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesRead.lean\#L53}{finite templates} prove necessity.
+See also \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesRealize.lean\#L11}{realization},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesCriterion.lean\#L12}{transfer},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesCriterion.lean\#L21}{the template equivalence},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesCriterion.lean\#L32}{the criterion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesCriterion.lean\#L38}{the normal variant},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesCriterion.lean\#L44}{the bounded-walk formulation} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/335a0a33f10696098322315c43e59bc1107a6264/bridge/TLCA12/FacesFork.lean\#L76}{the two-vertex example}.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
