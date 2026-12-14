@@ -62,17 +62,22 @@ private theorem used {V : List Kind} {Γ : OCtx V} {T : Con V .star} {i : Nat}
   | gen _ _ ih => simpa [OCtx.wk] using ih eq
   | inst _ _ _ ih | conv _ _ _ ih => exact ih eq
 
-theorem smaller {m : Tm} (small : m.nodes < 2) (sol : Sol D r a b m) :
-    AtOrder 0 (loop a b).d (fun _ => some m) := by
-  have pos := MinBoundCut.nodes_pos m
-  obtain ⟨i,rfl⟩ := MinBoundCut.nodes_one (show m.nodes = 1 by omega)
-  obtain ⟨W,S,A,B,_,body,_⟩ := sol_iff.mp sol
-  have lt : i < 1 := used body
-  have eq : i = 0 := by omega
-  subst i
-  refine ⟨[],fun _ => MinBound.bottom [],fun _ => ⟨MinBound.bottom_fits _,?_⟩⟩
+theorem smaller_network {V E : Type} {G : Diagram V E X} {p : V → Option Tm}
+    (tiny : ∀ v t, p v = some t → t.nodes < 2) (sol : At D r G p) :
+    AtOrder 0 G.d p := by
+  obtain ⟨W,S,A,B,g⟩ := sol
+  refine ⟨[],fun _ => MinBound.bottom [],fun v => ⟨MinBound.bottom_fits _,?_⟩⟩
   intro t e
-  cases e
-  exact .var rfl (MinBound.bottom_fits _)
+  have pos := MinBoundCut.nodes_pos t
+  have lt := tiny v t e
+  obtain ⟨i,rfl⟩ := MinBoundCut.nodes_one (show t.nodes = 1 by omega)
+  have h := used (g.term v _ e)
+  rw [List.length_map] at h
+  exact .var (by simp [Diagram.d,h]) (MinBound.bottom_fits _)
+
+theorem smaller {m : Tm} (small : m.nodes < 2) (sol : Sol D r a b m) :
+    AtOrder 0 (loop a b).d (fun _ => some m) :=
+  smaller_network (G := loop a b) (p := fun _ => some m)
+    (fun _ _ h => by cases h; exact small) sol
 
 end TLCA12.Offset.PairShape
