@@ -28,3 +28,20 @@ The [relative prefix](../bridge/TLCA12/SpanTestPrefix.lean) binds exactly Q, and
 In particular the [equations above](../bridge/TLCA12/SpanTestFactor.lean) suffice. The pointwise equations on type variables imply equations on every constructor by congruence. The comparison can also be carried out separately for each port, using conversion only on the actual two endpoint types. All of this allows arbitrary vertex and port sets and all finite constructor orders. In the [split case](../bridge/TLCA12/SpanTestSplit.lean) set f = h = id when σ fixes P and τ is lifted from P. This covers independent blocks as well as an action on Q mentioning variables in P.
 
 The theorem covers arbitrary given solutions satisfying the stated conditions. It does not yet prove existence of the data for arbitrary commuting substitutions.
+
+## A witness requiring both blocks
+
+Let σ send X to X → X and fix Y. Let τ fix X and send Y to Y → Y. These actions commute. On a single self-loop use
+
+    z : (X → X) → Y ⊢ λx. λy. z (λw. x) : X → Y → Y.
+
+Both specialized endpoints are (X → X) → Y → Y. The program has no ordinary solution since the path to z crosses two abstractions and one application. Binding X and keeping Y free fits the split theorem. Test two stronger statements for these **given types**.
+
+1. No open intermediate at this port advances as in [C316](../research/claims/C316.md). Such an advance would induce one on the common specialized endpoint. By Peng's variable inversion for arrow declarations its domains would be convertible, but their spine lengths strictly increase.
+2. No reinterpretation from the open instance criterion can dispense with either the bound block or the free block. If Q is empty, comparing domains would give U ≡ (Uρ → Uρ) where U is the reinterpreted X. If P is empty, comparing codomains would give T ≡ (Tθ → Tθ) for the reinterpreted Y. Repeated substitution in either equality gives a strictly descending chain of natural spine values.
+
+This would distinguish two ways of eliminating a substitution from the same witness. It would leave open whether some other witness always gives a receiving-only solution. The example itself has a receiving-only solution.
+
+[One self-loop](../bridge/TLCA12/SpanTestExample.lean) realizes the proposed declarations at every order. The words on the wiring in this file are immaterial. The comparisons in Common use σ and τ directly. The [two lower bounds](../bridge/TLCA12/SpanTestTwoBlocks.lean) hold even for the local instance test with an arbitrary fitting reinterpretation f. The proof of [arrow rigidity](../bridge/TLCA12/SpanTestRigid.lean) uses Peng's Ranked.var_core on the normal form of the source arrow. A use at an arrow type has no added quantifiers at the root, hence the domains and codomains agree up to conversion.
+
+This gives a strict limitation of open advancement as a test **on a specified witness**, and also of allowing only one block for that test of instances. It does not contradict the characterization by the existence of a suitable witness in C316.
