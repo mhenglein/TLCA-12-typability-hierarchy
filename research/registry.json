@@ -11727,7 +11727,7 @@
       "status": "established",
       "path": "research/claims/C305.md",
       "owner": "",
-      "next_step": "Can a single normal labelling test two paths for a common final word?",
+      "next_step": "C309 handles pairs. Does bounded multiplicity of each letter in receiving words suffice on infinite alphabets?",
       "depends_on": [
         "C282",
         "C302",
@@ -11822,6 +11822,102 @@
       ],
       "reviews": [
         "reviews/2026-12-14-walk-tests.md"
+      ]
+    },
+    {
+      "id": "C309",
+      "title": "One normal program detects disjoint endings of two walks",
+      "status": "established",
+      "path": "research/claims/C309.md",
+      "owner": "",
+      "next_step": "What weaker range hypotheses suffice for the positive test?",
+      "depends_on": [
+        "C305"
+      ],
+      "evidence": [
+        "bridge/TLCA12/CrossTestMix.lean",
+        "bridge/TLCA12/CrossTestIndex.lean",
+        "bridge/TLCA12/CrossTestTable.lean",
+        "bridge/TLCA12/CrossTestProgram.lean",
+        "bridge/TLCA12/CrossTestTypes.lean",
+        "bridge/TLCA12/CrossTestAccept.lean",
+        "bridge/TLCA12/CrossTestObserve.lean",
+        "bridge/TLCA12/CrossTestCut.lean",
+        "bridge/TLCA12/CrossTestReject.lean",
+        "bridge/TLCA12/CrossTestCriterion.lean",
+        "paper/walk-pairs.tex",
+        "output/pdf/walk-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-walk-pairs.md"
+      ]
+    },
+    {
+      "id": "C310",
+      "title": "Finite families reduce to pairs and bounded shortest endings give schedules",
+      "status": "established",
+      "path": "research/claims/C310.md",
+      "owner": "",
+      "next_step": "Can a boundedness criterion for shortest endings be decided effectively on more classes of networks?",
+      "depends_on": [
+        "C307",
+        "C309"
+      ],
+      "evidence": [
+        "bridge/TLCA12/CrossTestSupport.lean",
+        "bridge/TLCA12/CrossTestBounds.lean",
+        "bridge/TLCA12/CrossTestHelly.lean",
+        "bridge/TLCA12/CrossTestMany.lean",
+        "paper/walk-pairs.tex",
+        "output/pdf/walk-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-walk-pairs.md"
+      ]
+    },
+    {
+      "id": "C311",
+      "title": "Pairwise agreement characterizes ordinary sharing under local bounds",
+      "status": "established",
+      "path": "research/claims/C311.md",
+      "owner": "",
+      "next_step": "Is a schedule necessary for universal sharing on infinite networks with unbounded shortest endings?",
+      "depends_on": [
+        "C280",
+        "C309",
+        "C310"
+      ],
+      "evidence": [
+        "bridge/TLCA12/CrossTestPlain.lean",
+        "bridge/TLCA12/CrossTestRefute.lean",
+        "bridge/TLCA12/CrossTestSharing.lean",
+        "paper/walk-pairs.tex",
+        "output/pdf/walk-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-walk-pairs.md"
+      ]
+    },
+    {
+      "id": "C312",
+      "title": "Exactly when pairs always decide ordinary sharing",
+      "status": "established",
+      "path": "research/claims/C312.md",
+      "owner": "",
+      "next_step": "Does agreement for pairs characterize any transfers between nonordinary assignments?",
+      "depends_on": [
+        "C303",
+        "C308",
+        "C311"
+      ],
+      "evidence": [
+        "bridge/TLCA12/CrossTestHeight.lean",
+        "bridge/TLCA12/CrossTestBoundary.lean",
+        "paper/walk-pairs.tex",
+        "output/pdf/walk-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-walk-pairs.md"
       ]
     }
   ]
