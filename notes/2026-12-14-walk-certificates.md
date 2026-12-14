@@ -806,7 +806,10 @@ unrestricted collapse and endomorphism separation. These extensions
 use his intrinsic rules, spine interpretation, tower estimates and
 squaring construction, via the pinned [bridge](../bridge/README.md).
 The finite equivalence is the existing C330–331. The independent
-elimination procedure in #305 predates this comparison. The emphasis
+elimination procedure in #305 predates this comparison. The parallel
+[parameter work at 6441f53](https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6441f53297056756d4783f7af34c7c3b9997516b/notes/2026-12-14-parameters.md)
+also studies persistence of first-order responses via a logical relation,
+there for parameter counts under two commuting actions. The emphasis
 here is on producing and replaying local certificates and on what
 survives without finiteness.
 

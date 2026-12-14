@@ -1,0 +1,55 @@
+{
+  "axioms_by_theorem": {
+    "TLCA12.Offset.Pattern.Decision.Input.correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Decision.Input.magnitude": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Decision.Input.thresholds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Pairs.check_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Pairs.judgement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.agrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.decideAt_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.onPatterns_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.onSingle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "clean": true,
+  "declarations": 3951,
+  "export_sha256": "d06742d0052d8c5a6a896abe88e619db3c13ab494b1750b40f1d0dc85d364338",
+  "head": "19d90e7d307d8733268b1d7e06bb9aad5ddb689f",
+  "leanchecker": "PASS",
+  "nanoda": "PASS",
+  "reference": "5c08f56125558d4cff5a9e28a8d253d1cbfe1822"
+}
