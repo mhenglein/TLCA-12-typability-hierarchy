@@ -42,6 +42,8 @@ def package(sources):
 
 def check_link(url):
     if url.startswith(EXTERNAL) or url in {
+        "https://doi.org/10.1016/j.jcss.2016.10.004",
+        "https://www.ci2ma.udec.cl/pdf/pre-publicaciones2/2014/pp14-10.pdf",
         "https://doi.org/10.4230/LIPIcs.ICALP.2016.127",
         "https://doi.org/10.1017/S144678870900010X",
         "https://arxiv.org/abs/2502.11630",

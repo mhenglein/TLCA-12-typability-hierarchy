@@ -1,0 +1,528 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+
+\title{High constructor order without a repeatable circuit}
+\author{TLCA 12 typability hierarchy project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A polymorphic typing network may constrain its outputs and
+inputs by separate words of substitutions. A closed walk
+whose prefix replacements can run twice forces the full
+constructor-order hierarchy. Is this condition necessary?
+We give a negative answer with twelve vertices and three
+inputs apiece. Each port compares two single letters.
+For every positive order one normal term, repeated at all
+vertices, forces that least order. Yet no nonempty closed
+walk can run twice. The construction uses the aperiodic
+moving-tape machine SMART of Cassaigne, Ollinger and
+Torres-Avilés. More generally, we reduce existence of a
+periodic configuration to existence of such a walk. Their
+undecidability theorem then rules out an algorithm for
+the latter problem, even among networks already known
+to exhibit the hierarchy.
+\end{abstract}
+
+\section{A distinction between two forms of feedback}
+
+Xuyang Peng solved Urzyczyn's TLCA Problem~12~\cite{tlca,peng}.
+Higher constructor orders leave the class of typable pure
+terms unchanged above \(F_1\), while a requirement of the form
+\(A\to A\) can force any positive order. We ask when a
+network of relations between types can force the same
+hierarchy. The following result rules out a proposed
+criterion based on repeating a circuit.
+
+\begin{theorem}\label{thm:main}
+There is a finite network with twelve vertices, thirty-six
+ports and six substitution letters such that
+\begin{enumerate}
+\item every vertex has three input slots, and each port gives
+and takes one letter, the two letters being independent,
+\item feasible walks exist at every length, yet no nonempty
+closed walk is feasible twice consecutively,
+\item for every \(j\geq0\) there is a single \(\beta\)-normal
+term \(N_{j,3}\) such that labelling all vertices with it
+satisfies the variable tests at order \(r\) exactly when
+\(r>j\). The same equivalence holds for every requirement
+between ordinary sharing and the variable tests.
+\end{enumerate}
+\end{theorem}
+
+The idea is to read each side of a moving tape as a stack.
+The stacks use disjoint alphabets, and letters in different
+stacks commute. Store the current symbol at the vertex.
+A move then replaces a prefix of length one by another
+prefix of length one. Two traversals of a closed walk force a
+periodic configuration on infinite stacks. By contrast, a
+finite piece of tape suffices to follow any finite computation.
+This distinction lets us use the aperiodicity of SMART~\cite{smart}.
+
+\section{Networks and the long-walk theorem}\label{sec:model}
+
+Use Curry-style \(F_\omega\) with the ordinary rules of
+variable, application, abstraction, constructor generalization
+and instantiation, and constructor \(\beta\)-conversion. Kind
+order is zero at \(\star\) and
+\(\max(\operatorname{ord}(I)+1,\operatorname{ord}(J))\)
+at \(I\Rightarrow J\). At order \(r\) all kinds used in a
+derivation, including binder kinds, instantiations and
+conversion endpoints, must have order at most \(r\). A type
+has kind \(\star\). Order zero is System~F.
+
+A network has finite vertex and port sets. Vertex \(w\)
+has a list of input ports \(e_1,\ldots,e_{d(w)}\). A port
+\(e\) has a supplier \(b(e)\), a giving word \(u_e\) and a
+taking word \(v_e\). A slot occupied by \(e\) at \(w\) gives
+an edge from \(b(e)\) to \(w\). Repeated occurrences are
+allowed. Words have letters from an alphabet with decidable
+equality and reflexive symmetric dependence. Write \(s\sim t\)
+if \(s,t\) agree up to adjacent swaps of independent letters.
+
+An action assigns to each letter a simultaneous kind-preserving
+substitution on one finite kind context. Images of variables of
+order at most \(r\) must fit the same bound. Independent
+substitutions commute on all proper types up to conversion.
+Write \(A\cdot u\) for their action from left to right.
+For a term labelling \(p\), the variable tests require one
+action and types \(A_w,B_e\) within the order bound with
+\[
+  (z_i:B_{e_i})_i\vdash_r p_w:A_w
+  \quad\text{at every definition},\qquad
+  z:A_{b(e)}\cdot u_e\vdash_r z:B_e\cdot v_e
+  \quad\text{at every port}.
+\]
+Undefined vertices are external inputs. Ordinary sharing
+uses \(A_{b(e_i)}\) at each slot and dispenses with the port
+judgements. An intermediate requirement follows from ordinary
+sharing and implies the variable tests for all labellings and
+orders. Literal equality of the compared types is one example.
+
+\begin{definition}
+A \emph{feasible} walk follows actual slots and carries a word
+at each visit. A step along port \(e\) takes \(s\) to \(t\)
+if there exists a word \(a\) with
+\[
+                  s\sim u_e a,\qquad t\sim v_e a.
+\]
+A \emph{repeatable circuit} is a nonempty closed walk whose
+concatenation with itself is feasible. The word after one lap
+is the initial word for the next lap. It may differ from the
+initial word of the first lap.
+\end{definition}
+
+Our \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/89a7a80d5afe2b0b84c9f2cc668ed8d6fe7e282f/output/pdf/repeatable-circuits.pdf}{two-traversal theorem}
+gives a finite test for a given closed walk when dependence
+is decidable. Repeatability is
+equivalent to feasibility of every finite number of laps, with
+the initial word allowed to vary. For one common port pair
+the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/89a7a80d5afe2b0b84c9f2cc668ed8d6fe7e282f/output/pdf/one-slot.pdf}{uniform-network theorem}
+also characterizes failure of universal descent by existence
+of such a circuit. Here universal descent means that every
+labelling solvable at any finite order has a solution at a
+fixed positive target order. The action and types can change.
+Allowing different pairs changes the conclusion.
+
+We use the following earlier result from this project.
+\begin{theorem}[\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6041dc683d6bc21e45a14bd9c291c86d9e241b94/output/pdf/long-walks.pdf}{Long walks, Theorem 1.1}]\label{thm:long}
+If a finite network has a feasible walk of each length, then
+at every \(j\geq0\) the labelling \(w\mapsto N_{j,d(w)}\)
+is normal and satisfies each intermediate requirement at
+order \(r\) exactly when \(r>j\), including both endpoints.
+\end{theorem}
+
+For clarity, put \(a_0=\lambda x\,y.x\),
+\(a_{i+1}=\lambda f\,x.f(fx)\), \(S(f)=\lambda x.f(fx)\)
+with \(x\) fresh, \(t_0(f)=f\), and
+\(t_{i+1}(f)=t_i(f\,a_i)\). The terms are
+\[
+\begin{aligned}
+ C_0&=k,& C_{i+1}&=k\,(z_{i+1}\,a_j)\,(z_{i+1}\,S(f))\,C_i,\\
+ N_{j,d}&=\lambda f\,k.k\,C_d\,k\,\bigl(t_j(f)\bigr).
+\end{aligned}
+\]
+Here \(j\) fixes the seed \(a_j\), and \(i\) counts slots
+already included in \(C_i\). Every input gets both calls
+of Peng's witness with one shared
+\(f\). His upper typing works at every vertex. For the lower
+bound the variable tests carry the domain of \(f\) along
+any chosen walk. Taking the squaring calls along the walk
+and the seed at its last edge gives an iteration whose
+normal form has too many leading abstractions for a fixed
+lower-order solution. The cited theorem proves the depth
+estimate uniformly over the walks. Here we need only produce
+the walks.
+
+\section{Two stacks and the periodic orbit problem}
+
+Let \(\Sigma\) and \(V\) be finite nonempty sets. A controller
+at \(v\in V\) selects a direction \(d(v)\in\{L,R\}\), a
+symbol \(b_v\in\Sigma\) to write, and a successor \(q(v,a)\)
+for each \(a\in\Sigma\). A configuration consists of \(v\)
+and two infinite streams of symbols, nearest first.
+Read and pop \(a\) from side \(d(v)\), push \(b_v\) on the
+opposite side \(\overline{d(v)}\), and go to \(q(v,a)\).
+A periodic configuration returns to itself after a positive
+number of steps. Stacks describe positions relative to the
+head. There is no absolute head position to restore and no
+restriction on initial configurations.
+
+Use letters \(L_a,R_a\) for \(a\in\Sigma\), dependent exactly
+when their sides agree. Projecting a word to either side
+deletes the other side and removes the tags. These two
+projections determine the word up to swaps, since one can
+move all left letters to the front. In this construction the edges
+are precisely the ports \((v,a)\), each listed once at its destination,
+with
+\begin{equation}\label{eq:rule}
+        v \longrightarrow q(v,a),\qquad
+        d(v)_a\longmapsto \overline{d(v)}_{b_v}.
+\end{equation}
+Thus an edge guesses the symbol to pop, and its giving
+letter checks that guess.
+
+\begin{lemma}\label{lem:finite}
+For any initial configuration and \(n\geq0\), the first \(n\)
+steps give a feasible walk using the actual ports of those steps.
+\end{lemma}
+\begin{proof}
+Start with the first \(n\) symbols from each side. With
+\(k>0\) steps left the finite stacks agree with both infinite
+stacks on at least their first \(k\) symbols. The next symbol
+to pop is present. Commute it past letters of the other
+side to the front and apply \cref{eq:rule}. A pop loses at
+most one position of agreement and a push preserves at least
+that much agreement. Induction gives the stated run.
+\end{proof}
+
+\begin{theorem}\label{thm:red}
+The network in \cref{eq:rule} has a repeatable circuit if and
+only if the controller has a periodic configuration.
+\end{theorem}
+\begin{proof}
+For a periodic configuration of period \(k>0\), use
+\cref{lem:finite} with \(2k\). The control and both streams
+repeat after \(k\) moves, so the same ordered list of ports
+is used twice. It is closed already after \(k\) moves.
+
+Conversely, fix a nonempty closed walk that runs twice. On
+either stack separately, a feasible sequence of prefix
+replacements acts as one replacement \(U\mapsto W\).
+Indeed compose \(u\mapsto v\) with \(p\mapsto q\). Feasibility
+makes \(v,p\) prefix-comparable. If \(p=vh\), the composite
+is \(uh\mapsto q\). If \(v=ph\), it is \(u\mapsto qh\).
+In both cases the remaining suffix is arbitrary. Start with
+the empty replacement and induct. This computation also
+describes the effect on infinite stacks starting with \(U\).
+
+At the junction of the two laps the finite stack starts
+with both \(U\) and \(W\). If they are equal, take any infinite
+suffix \(\xi\). Otherwise one extends the other by some
+nonempty \(h\), and we take \(\xi=hhh\cdots\). Either way,
+\[
+                              U\xi=W\xi.
+\]
+Do this independently for both sides. The two infinite stacks
+now force all the prescribed pops in order. Their symbols
+determine the guessed successors in \cref{eq:rule}. After
+the walk the stacks and the vertex return to their starting
+values, giving a positive period.
+\end{proof}
+
+\subsection{Stationary steps and undecidability}
+
+For a complete deterministic moving-tape Turing machine, take
+the ordinary state \(v=(p,s)\), where \(p\) is the control
+state and \(s\) the symbol under the head. The two streams
+exclude \(s\). If the instruction at \((p,s)\) enters state
+\(p'\), writes \(b\) and moves in direction \(d\), set
+\[
+             b_v=b,\qquad d(v)=d,\qquad q(v,a)=(p',a).
+\]
+This identifies the ordinary configurations with controller
+configurations. For \(d=L,R\) it gives exactly \cref{eq:rule}.
+A stationary instruction instead leaves the streams intact
+and goes to \(q(v,b_v)\).
+
+Eliminate each stationary instruction by writing \(b_v\) and
+moving right to a temporary state \([v,a]\), where \(a\) is the
+right neighbour. For every such state, including any unreachable
+ones, write \(a\), move left, and go to \(q(v,c)\) on reading
+\(c\). From an ordinary start this second step reads \(c=b_v\)
+and restores both streams. A period starting in a temporary
+state rotates in one step to a period starting in an ordinary
+state. Between ordinary states each nonempty segment therefore
+contracts to one or more original instructions. Expansion and
+contraction preserve existence of a positive period.
+
+\begin{corollary}\label{cor:undec}
+It is undecidable whether a finite network has a repeatable
+circuit. This holds already for networks of the form
+\cref{eq:rule}, promised to have feasible walks of every
+length and the full hierarchy in \cref{thm:long}.
+\end{corollary}
+\begin{proof}
+Cassaigne, Ollinger and Torres-Avilés~\cite{smart} prove
+undecidability of periodic-orbit existence for complete
+reversible Turing machines in the moving-tape model
+(Theorem~4 of the preprint). The construction above is an
+effective transformation of finite tables. Reversibility
+of the transformed controller is unnecessary. Apply
+\cref{thm:red,lem:finite,thm:long}.
+\end{proof}
+
+This corollary uses an external undecidability theorem. The
+formal proof checks the reduction, including stationary
+instructions. Both answers to the circuit question occur
+among networks with unbounded walks. This reduction cannot
+establish undecidability of unbounded walks or of order
+descent.
+
+\section{A concrete counterexample}\label{sec:smart}
+
+We give a self-contained proof of the property of SMART
+needed here. The machine, the bounded searches and the
+aperiodicity result are due to Cassaigne, Ollinger and
+Torres-Avilés~\cite{smart}. The following argument folds
+the two orientations together and uses closure of a finite
+orbit. It includes tapes with an infinite tail of zeros.
+
+\subsection{Relative coordinates}
+
+SMART has symbols \(0,1,2\). Its four states consist of a
+mode \(\mathrm P\) or \(\mathrm D\) and an orientation.
+For right orientation the modes are respectively \(p,d\)
+in Figure~1 of the preprint, and for left orientation they
+are \(q,b\). The absolute vertex also records the scanned
+symbol. Write \(P(x,s,y)\) for a relative configuration in
+mode \(\mathrm P\), with \(x\) the stream behind the head,
+\(s\) the scanned symbol and \(y\) the stream ahead, in the
+current orientation. Use \(D\) similarly. The following
+are the complete rules, where \(a\) is arbitrary and \(s\)
+ranges over \(1,2\).
+\begin{equation}\label{eq:smart}
+\begin{aligned}
+ D(ax,0,y)&\longrightarrow D(1y,a,x),&
+ D(ax,s,y)&\longrightarrow P(sy,a,x),\\
+ P(x,0,ay)&\longrightarrow D(2x,a,y),&
+ P(x,1,ay)&\longrightarrow D(0x,a,y),\\
+ P(ax,2,y)&\longrightarrow P(0y,a,x).
+\end{aligned}
+\end{equation}
+A move into the stream behind the head reverses orientation.
+The two rules reading from the stream ahead preserve it.
+Every move follows \cref{eq:rule}. There are \(4\cdot3=12\)
+vertices and \(12\cdot3=36\) ports. Each destination has
+three inputs. Indeed, fix its orientation and new symbol.
+To arrive in mode \(\mathrm D\) the old mode and symbol are
+\(D0,P0,P1\). To arrive in mode \(\mathrm P\) they are
+\(D1,D2,P2\). In each case the old orientation is determined.
+
+Suppose there is a positive period. Collect its finitely many
+relative configurations, keeping the two streams and the
+head symbol in each. This nonempty set is closed under
+\cref{eq:smart}. We write \(P(x,s,y)\) and \(D(x,s,y)\)
+also for membership in this set. All implications below refer
+to membership.
+
+\subsection{Crossing zeros}
+
+\begin{lemma}\label{lem:search}
+For each \(n\geq0\), each \(s\neq0\), each symbol \(a\)
+and all streams \(x,y\), the following implications hold.
+\[
+\begin{aligned}
+ D(sx,0,0^n a y)&\ \Longrightarrow\ D(0^{n+1}sx,a,y),\\
+ P(x,0,0^n s y)&\ \Longrightarrow\ P(0^{n+1}x,s,y)
+                          \ \text{and}\ P(0^n x,0,s y).
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+For \(n=0\), the first implication follows by the rules for
+\(D0,Ds,P1\) in order. The second uses \(P0,Ds,P2\), with
+its last assertion already the premise.
+
+Assume both implications at \(n\). Write
+\(\Rightarrow_D,\Rightarrow_P\) for their use. To cross one
+more zero in mode \(\mathrm D\), follow
+\[
+\begin{aligned}
+ D(sx,0,0^{n+1}ay)
+ &\Rightarrow_D D(0^{n+1}sx,0,ay)\\
+ &\longrightarrow D(1ay,0,0^n sx)\\
+ &\Rightarrow_D D(0^{n+1}1ay,s,x)\\
+ &\longrightarrow P(sx,0,0^n1ay)\\
+ &\Rightarrow_P P(0^{n+1}sx,1,ay)\\
+ &\longrightarrow D(0^{n+2}sx,a,y).
+\end{aligned}
+\]
+In mode \(\mathrm P\) use
+\[
+\begin{aligned}
+ P(x,0,0^{n+1}sy)
+ &\longrightarrow D(2x,0,0^n sy)\\
+ &\Rightarrow_D D(0^{n+1}2x,s,y)\\
+ &\longrightarrow P(sy,0,0^n2x)\\
+ &\Rightarrow_P P(0^{n+1}sy,2,x)\\
+ &\longrightarrow P(0x,0,0^n sy).
+\end{aligned}
+\]
+Both assertions of the second implication at \(n\), applied
+to this last configuration, give the desired conclusions.
+\end{proof}
+
+\subsection{Infinite tails and the finite bound}
+
+Choose \(B\) strictly greater than every finite \(n\) for which
+\(P(x,0,0^n s y)\) occurs with \(s\neq0\). Each configuration
+supplies at most one such \(n\), so this is possible even if
+some forward streams are all zero. Denote the all-zero
+stream by \(Z\).
+
+\begin{lemma}\label{lem:inf}
+Neither \(D(sx,0,Z)\) for \(s\neq0\) nor \(P(x,0,Z)\)
+can occur.
+\end{lemma}
+\begin{proof}
+The latter leads to \(D(2x,0,Z)\). From \(D(sx,0,0y)\)
+the rules give
+\[
+\begin{aligned}
+ D(1\,0y,s,x)&\longrightarrow P(sx,1,0y)
+ \longrightarrow D(0sx,0,y)\\
+ &\longrightarrow D(1y,0,sx)
+ \longrightarrow D(1sx,1,y)\\
+ &\longrightarrow P(1y,1,sx)
+ \longrightarrow D(0\,1y,s,x)
+ \longrightarrow P(sx,0,1y).
+\end{aligned}
+\]
+With \(y=Z\) this gives a marker \(1\) immediately ahead.
+Write \(Z=0Z\). The two searches of \cref{lem:search} now
+give the induction step
+\[
+\begin{aligned}
+ P(sx,0,0^n1Z)&\ \Longrightarrow\ P(0^{n+1}sx,1,Z)\\
+ &\ \longrightarrow\ D(0^{n+2}sx,0,Z)\\
+ &\ \longrightarrow\ D(1Z,0,0^{n+1}sx)\\
+ &\ \Longrightarrow\ D(0^{n+2}1Z,s,x)\\
+ &\ \longrightarrow\ P(sx,0,0^{n+1}1Z).
+\end{aligned}
+\]
+Every finite distance to the marker occurs, contradicting \(B\).
+\end{proof}
+
+It follows that if \(D(sx,0,0^n y)\) occurs with \(s\neq0\),
+some \(P(u,0,0^n v)\) occurs. Indeed the forward stream
+starts with a finite block of \(k\geq n\) zeros followed by
+a nonzero \(a\), by \cref{lem:inf}. The first search gives
+\(D(0^{k+1}sx,a,w)\) for the corresponding suffix \(w\).
+One step gives \(P(aw,0,0^k sx)\).
+
+Some \(P\) configuration reading zero must occur. The
+following cases, in order, reduce to that case or to an
+earlier row. The letters \(a,s\) are as in \cref{eq:smart}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Configuration & Consequence\\
+\midrule
+\(D(sx,0,y)\) & Apply the preceding paragraph with \(n=0\).\\
+\(D(0x,0,y)\) & Move to \(D(1y,0,x)\).\\
+\(D(0x,s,y)\) & Move to \(P(sy,0,x)\).\\
+\(P(x,1,ay)\) & Move to \(D(0x,a,y)\).\\
+\(P(ax,2,y)\) & Move to \(P(0y,a,x)\). If \(a=2\), move to \(P(0x,0,y)\).\\
+\(D(ax,s,y)\) & Move to \(P(sy,a,x)\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Growth and contradiction}
+
+Write \(R_n\) when some \(P(0^n x,0,sy)\) occurs with
+\(s\neq0\). If \(P(0^\ell x,0,0^n y)\) occurs, then
+\begin{equation}\label{eq:bound}
+                          n<B \quad\text{and}\quad R_{n+\ell}.
+\end{equation}
+Indeed the initial zero block ahead has finite length
+\(k\geq n\), by \cref{lem:inf}, and \(k<B\). Apply the
+last assertion of \cref{lem:search} to get \(R_{k+\ell}\).
+Absorb the extra \(k-n\) zeros into the stream \(x\) to
+get \(R_{n+\ell}\). In particular \(R_0\) holds.
+
+Suppose \(R_n\) holds. Starting from its witness, the
+three rules for \(P0,Ds,P2\) give \(P(0^{n+1}x,s,y)\).
+If \(s=2\), one further step gives \(P(0y,0,0^n x)\).
+Apply \cref{eq:bound} with \(\ell=1\).
+If \(s=1\), write \(y=aw\). The next state is
+\(D(0^{n+2}x,a,w)\). For \(a\neq0\) this gives
+\(P(aw,0,0^{n+1}x)\). For \(a=0\) it gives
+\(D(1w,0,0^{n+1}x)\), which again yields a \(P\)
+reading zero with at least \(n+1\) zeros ahead.
+Apply \cref{eq:bound} with \(\ell=0\). In all cases
+\[
+                           R_n\ \Longrightarrow\ n<B
+                                  \ \text{and}\ R_{n+1}.
+\]
+Induction gives \(R_B\), which implies \(B<B\). Thus SMART
+has no periodic configuration.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Use the diagram \cref{eq:rule} for SMART. The counts follow
+from \cref{eq:smart}. Completeness gives walks of every
+length by \cref{lem:finite}. A repeatable circuit would
+give a periodic configuration by \cref{thm:red}. Finally,
+\cref{thm:long} supplies exactly the asserted labelling.
+\end{proof}
+
+\section{Consequences and limits}
+
+The existence of a repeatable circuit is sufficient for every
+positive least order and is undecidable in the stated class.
+It is unnecessary even when one term fills the entire network.
+All paired letters in the example commute across the two sides.
+What matters along a walk is the changing content of both
+stacks. The question left by \cref{thm:long} is whether a
+uniform finite bound on feasible lengths implies that every
+solvable labelling descends to order one with the variable
+tests retained. We do not settle that implication, preservation
+of a specified action or the corresponding problem for
+literal equality alone.
+
+\section{Formal verification}
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicMachine.lean\#L53}{graph construction} uses explicit
+port lists. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicWord.lean\#L100}{infinite-suffix lemma} works
+through trace factorization, with at most one nonempty remainder
+on each side. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicMachine.lean\#L67}{simulation} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicWindow.lean\#L70}{finite-window argument} give
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicPeriod.lean\#L69}{the circuit equivalence}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicStay.lean\#L99}{stationary-step lemma} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicFinite.lean\#L72}{finite reduction} use a controller
+table, which may store the head symbol in the control. The
+identification of a conventional Turing table with these
+fields and the appeal to the external undecidability theorem
+in \cref{cor:undec} are mathematical arguments on paper.
+
+For the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicSmart.lean\#L30}{SMART table}, the proof checks
+the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicSearch.lean\#L35}{bounded searches}, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicZeros.lean\#L56}{finite bound}, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicEscape.lean\#L99}{growth step} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicSmart.lean\#L96}{absence of periodic configurations}.
+It constructs \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicExample.lean\#L11}{the network} and checks
+its \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicExample.lean\#L18}{counts} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicExample.lean\#L21}{arity}. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/7587d297458104aba80863146ce8010960e820b3/bridge/TLCA12/AperiodicExample.lean\#L40}{separation theorem} combines all
+lengths, the failure of every repeatable circuit and the
+uniform normal labelling at every threshold.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
