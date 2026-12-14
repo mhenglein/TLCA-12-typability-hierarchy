@@ -1,0 +1,686 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{When shared arrow patterns need higher-order polymorphism}
+\author{TLCA 12 typability hierarchy project}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose two types must agree after a substitution on each side.
+We prescribe the arrows that must remain visible and the places
+where the same unknown type must recur. One pair of commuting
+substitutions must serve a finite list of such comparisons.
+We classify solvability at every constructor order by two conditions
+on weighted walks. A return through an arrow with total weight zero
+excludes every order. In its absence, System~F suffices exactly
+when no return can reach one of the opposite sign.
+Otherwise order one is necessary and sufficient. The construction
+passes lower-level types as arguments to constructor variables and
+works through arbitrarily many changes of sign. One use of a
+variable already exhibits the difference. Four visible arrows and
+two hole names are simultaneously necessary and sufficient.
+\end{abstract}
+
+\section{The question}
+
+Peng proved that every pure term typable in \(F_\omega\) is
+typable at constructor order one. Requiring a type \(A\to A\)
+instead gives a strict hierarchy~\cite{peng,tlca}. Between these
+extremes one can ask which parts of the relationship between
+two types must survive a change of typing. Consider the judgement
+\begin{equation}\label{eq:turn}
+  z:A\sigma\to(B\sigma\to B\sigma)
+    \ \vdash\ z:(B\tau\to A\tau)\to B\tau .
+\end{equation}
+Here \(A,B\) can be any types. The same type fills every occurrence
+of a name, and the substitutions \(\sigma,\tau\) must commute.
+Why should typing a variable require higher order?
+
+Both ends expose an arrow. Such a variable use forces equality
+up to constructor conversion. Matching the children gives
+\begin{equation}\label{eq:two}
+ A\sigma\equiv B\tau\to A\tau,\qquad
+ B\tau\equiv B\sigma\to B\sigma .
+\end{equation}
+The first equation expands \(A\) on the left. Inside the result
+we encounter \(B\), which expands on the right. System~F cannot
+do this. At order one take \(B=X\), \(A=F X\), with
+\(X:\star\), \(F:\star\to\star\), and put
+\[
+\begin{aligned}
+ X\tau&=X\to X, & F\tau&=F,\\
+ X\sigma&=X, & F\sigma&=\lambda U:\star.\,(U\to U)\to F(U\to U).
+\end{aligned}
+\]
+The substitutions commute even on the bare parameters.
+A single reduction of \(F\sigma\) at \(X\) explains why the
+change of direction works. The constructor can reconstruct
+the other action on its argument.
+
+We prove that this is the only reason to require positive order
+for a finite list of shared arrow patterns. A walk in the
+patterns counts changes of substitution by an integer. A return
+must take at least one step into an arrow. Subject to the exclusion
+of zero returns, a change of sign between reachable returns is
+necessary and sufficient for separation. One level of constructor
+functions always suffices, however many changes occur.
+\Cref{sec:rules} explains how to reconstruct the other action
+without ever passing a function as an argument.
+
+\section{Patterns and their graph}\label{sec:model}
+
+We use the Curry-style calculus of Peng~\cite{peng,lean}.
+Kinds are \(\star\) and \(j\to k\), with orders \(0\) and
+\(\max(1+\operatorname{ord}(j),\operatorname{ord}(k))\).
+Constructors are formed from kinded variables, arrows, universal
+quantification, abstraction and application. A proper type has
+kind \(\star\). Equality \(\equiv\) is constructor
+\(\beta\)-conversion. Simultaneous substitutions act on the right,
+preserve kinds and avoid capture. An order bound \(r\in\mathbb N\)
+applies to all kinds in the context, constructors, substitution
+images and derivations, including instantiations. Order zero
+is System~F. Order one permits constructor functions of any
+finite arity on proper types.
+
+\begin{definition}\label{def:problem}
+A pattern is a finite binary arrow tree whose leaves are names
+from a set \(X\). A solution at order \(r\) of a finite list
+\((L_i,R_i)\) consists of a common finite kind context \(K\),
+a filling \(f\) of the names by proper types in \(K\), and two
+endomorphisms \(\sigma,\tau\) of \(K\), all within the order bound.
+We require
+\begin{align}
+ (T\sigma)\tau&\equiv(T\tau)\sigma
+      &&\text{for every proper type \(T\) in \(K\)},\label{eq:comm}\\
+ L_i(f)\sigma&\equiv R_i(f)\tau
+      &&\text{for every pair in the list}.\label{eq:problem}
+\end{align}
+Here \(L(f)\) inserts the filling at the leaves.
+\end{definition}
+
+In \eqref{eq:comm} the quantification is unrestricted in \(T\).
+No idempotence or invertibility is assumed. Changing the order may
+change the context, filling and substitutions. A name imposes
+sharing, but different names may denote the same type.
+
+More generally, take a finite set \(V\) with two arbitrary relations.
+A \emph{fork} \((x,a,b)\) requires \(A_x\equiv A_a\to A_b\).
+A \emph{request} \((x,y)\) requires \(A_x\sigma\equiv A_y\tau\).
+A solution chooses the proper types \(A_x\) and satisfies the
+same context, order and commutation requirements. A vertex may
+have several forks or none. For a pattern list use one vertex
+per distinct subexpression, its immediate arrow decompositions as
+forks, and the pairs of roots as requests. For example, both occurrences of \(B\)
+in \(B\to B\) have the same vertex. From a filling \(f\) put
+\(A_P=P(f)\) at each subexpression \(P\). This satisfies every
+fork by definition. Conversely, set \(f(X)=A_X\) at each leaf
+name used in the list. For \(P=Q\to R\), the fork at \(P\)
+and induction give
+\[
+                A_P\equiv (A_Q\to A_R)\equiv (Q(f)\to R(f))=P(f).
+\]
+Thus the root requests imply \eqref{eq:problem}.
+Unused names can denote the closed type
+\(I=\forall X:\star.\,X\), also used below. We never need a term
+of this type.
+
+\begin{definition}\label{def:walk}
+Form the least family of links \(x\sim_k y\), \(k\in\mathbb Z\),
+with the following rules.
+\begin{enumerate}
+\item \(x\sim_0 x\), and \(x\sim_1 y\) for each request \((x,y)\).
+\item Reverse a link by negating its weight. Compose links by
+adding their weights.
+\item If \(x\sim_k y\) and \((x,a,b),(y,c,d)\) are forks,
+then \(a\sim_k c\) and \(b\sim_k d\).
+\end{enumerate}
+A walk may follow links or descend from a fork to either child
+at weight zero. Write \(x\Downarrow_k y\) for a walk of total
+weight \(k\) with at least one descent. A \emph{return} is a walk
+\(x\Downarrow_k x\). In particular, a closed walk made only of
+links does not count.
+\end{definition}
+
+\begin{theorem}[Classification]\label{th:class}
+For any finite graph as above, and hence for every finite list
+of shared arrow patterns, consider the two conditions
+\begin{align}
+ &\text{there is no \(x\Downarrow_0 x\)},\tag{Z}\label{cond:z}\\
+ &x\Downarrow_i x,\quad x\Downarrow_j y,\quad y\Downarrow_k y
+   \quad\Longrightarrow\quad (i>0\ \Longleftrightarrow\ k>0).
+   \tag{S}\label{cond:s}
+\end{align}
+At every positive order solvability is equivalent to \eqref{cond:z}.
+At order zero it is equivalent to \eqref{cond:z} and \eqref{cond:s}
+together.
+\end{theorem}
+
+The necessary conditions extend to arbitrary graphs with a finite
+kind context. Only sufficiency uses finiteness of the vertex set.
+A link alone between two returns also suffices
+for reachability, since one can first traverse the initial return.
+For \eqref{eq:two} the request from \(A\) to \(B\to A\) gives
+a positive return at \(A\) and a descent to \(B\). Reversing
+the request from \(B\to B\) to \(B\) gives a negative return
+there. The solution of \eqref{eq:turn} shows that \eqref{cond:z}
+holds, while \eqref{cond:s} fails.
+
+\section{Why both obstructions are necessary}\label{sec:necessity}
+
+For any solution let
+\[
+             N_x(i,j)=\operatorname{nf}(A_x\sigma^i\tau^j)
+             \qquad(i,j\ge 0),
+\]
+using the unique constructor normal form~\cite{peng,lean}.
+A weight records the transfer of a unit from the first exponent
+to the second. For every \(x\sim_k y\),
+\begin{equation}\label{eq:powers}
+                   N_x(i,j)=N_y(i-k,j+k)
+\end{equation}
+for all sufficiently large \(i,j\), with a threshold depending
+on the link derivation. For a request, apply
+\(\sigma^{i-1}\tau^j\) to the required equality and commute
+the actions. Reversing a link or composing two links merely
+requires increasing the threshold to accommodate the intermediate
+indices. A fork remains an arrow in normal form at every pair
+of powers. Thus cancellation at linked forks preserves
+\eqref{eq:powers}.
+
+Each descent now strictly decreases the height of the observed
+normal form. A zero return would force a strict decrease back to
+the very same normal form. This proves \eqref{cond:z}, without
+any assumption that substitution preserves the height of a type.
+
+\subsection{Addresses at order zero}
+
+In System~F a type is a finite tree of arrows, universal binders,
+bound indices and free parameters. Substitution replaces the free
+leaves. It preserves all existing addresses, the finite words of
+child choices. We use bound indices so that a subtree can be read
+literally under a binder. No substitution image has a dangling
+index. At order zero no constructor application is possible.
+Hence the two images of each proper parameter in \eqref{eq:comm}
+are already normal. Reading off the corresponding trees gives
+literal commutation on free leaves and thus on all trees.
+
+For each \(x\Downarrow_k y\) there is now a fixed nonempty
+address \(p\) with
+\begin{equation}\label{eq:address}
+               N_x(i,j)|_p=N_y(i-k,j+k)
+\end{equation}
+eventually in both indices. Concatenate the child choices at the
+descents and use \eqref{eq:powers} between them. We recall the
+argument from our
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f633e3442a72e17e0cf5ac782847324da5cacc04/output/pdf/disjoint-actions.pdf}{work on disjoint actions}
+that controls opposite directions of growth.
+
+\begin{lemma}\label{lem:address}
+Let \(S,R\) be commuting tree substitutions on a finite alphabet
+of free parameters. If \((DS)|_p=DR\) for \(p\) nonempty, then
+\[
+             (DR^m)S^a=(DR^m)R^b
+             \quad\text{for some } m\ge0,\quad 0\le a<b .
+\]
+\end{lemma}
+\begin{proof}
+Put \(H_i=DR^i\). Induction using commutation gives
+\((H_i S^n)|_{p^n}=H_{i+n}\). Following \(ppp\cdots\) in
+\(H_i\) must reach a free parameter, since any other obstruction
+would persist in \(H_i S^n\) for large \(n\). Record the
+parameter and the residual prefix of \(p\) after the last
+complete copy. In other words, an address
+\(p^k r\) with \(r\) a proper prefix of \(p\) contributes
+the pair \((Z,r)\) if the leaf there is \(Z\). There are
+finitely many such pairs. One occurs infinitely often. Choose
+a visit \(i\) with the fewest complete copies and a later
+visit \(j\) with this record. For some \(u,Z,a\) with \(a\ge0\),
+\[
+                  H_i|_u=Z,\qquad H_j|_{p^a u}=Z .
+\]
+Inspect \(H_j S^a\) at \(p^a u\) in two ways. By the leaf
+at the later visit its value is \(ZS^a\). Following the first
+\(a\) copies of \(p\) instead gives \(H_{j+a}\), whose subtree
+at \(u\) is \(ZR^{j+a-i}\) by the earlier visit. This equality of powers
+persists on \(ZS^n\) by commutation. For \(n\) large enough,
+\(u\) is a prefix of \(p^n\). In \(H_i S^n\) the subtree
+at \(u\) is \(ZS^n\), and the one at \(p^n\) is \(H_{i+n}\).
+The equality of powers passes to this latter subtree. Take
+\(m=i+n\) and \(b=j+a-i\).
+\end{proof}
+
+A positive return of weight \(d\) at \(x\) gives the hypothesis
+of \cref{lem:address} with \(S=\sigma^d\), \(R=\tau^d\),
+\(D=N_x(n,n)\) for large \(n\), by \eqref{eq:address}
+at \((n+d,n)\). Hence there are \(0\le a<b\) such that
+\begin{equation}\label{eq:asym}
+               N_x(i,j)\sigma^a=N_x(i,j)\tau^b
+\end{equation}
+eventually, absorbing \(d\) into both exponents. This identity
+passes to every \(y\) below \(x\) by taking the subtree at
+the fixed address in \eqref{eq:address}. The fixed shift only
+changes the threshold.
+
+Suppose \(y\) has a negative return of weight \(-e\).
+Now \(D=N_y(n,n)\) satisfies
+\((D\tau^e)|_q=D\sigma^e\) for some nonempty \(q\).
+Taking \(n\) large, iterate \eqref{eq:asym} at \(y\) by
+commutation to get \(D\sigma^{ea}=D\tau^{eb}\). Counting
+nodes gives
+\[
+        |D\tau^{eb}|>|D\sigma^{eb}|
+             \ge |D\sigma^{ea}|=|D\tau^{eb}|.
+\]
+Indeed the subtree of \(D\tau^{eb}\) at \(q^b\) is
+\(D\sigma^{eb}\), and \(q^b\) is nonempty since \(b>0\).
+Also \(a<b\) and further tree substitution cannot decrease
+the number of nodes. Exchanging the actions treats the other direction. This
+proves \eqref{cond:s}. At positive order a constructor can
+discard an argument during reduction. A path through that
+argument need no longer survive.
+
+\section{Solving equations by levels}\label{sec:rules}
+
+We first isolate how order one handles an arbitrary sequence of
+changes of direction. Write \(s_+=\sigma\), \(s_-=\tau\),
+and let \(\bar b\) denote the sign opposite to \(b\).
+
+\begin{lemma}\label{lem:levels}
+Let \(P\) be finite. For each \(v\in P\) fix a sign \(b_v\)
+and an expression \(D_v\) made from arrows, \(I\) and names
+in \(P\). Consider the equations
+\begin{equation}\label{eq:rules}
+          A_v s_{b_v}\equiv D_v\big((A_w s_{\bar b_v})_{w\in P}\big).
+\end{equation}
+Suppose a level \(\ell_v\in\mathbb N\) satisfies
+\(\ell_w\le\ell_v\) whenever \(w\) occurs in \(D_v\), with
+strict inequality if \(b_w\ne b_v\). Then there is a solution
+at order one satisfying \eqref{eq:comm}. If every dependency
+preserves sign, order zero suffices.
+\end{lemma}
+\begin{proof}
+In the same-sign case give each \(v\) a fresh proper parameter
+\(A_v\). Let \(s_{b_v}\) map it to \(D_v((A_w)_w)\) and
+let the other substitution fix it. The other action fixes
+every name on this right side. This proves both assertions
+in this case.
+
+In general fix an ordering of \(P\). Give each \(v\) a fresh
+constructor \(F_v\) taking \(|P|\) proper arguments and returning
+a proper type. For a vector \(U\) put
+\[
+ B_v(U)_w =
+ \begin{cases}
+    U_w & \ell_w<\ell_v,\\
+    I   & \text{otherwise}.
+ \end{cases}
+ \qquad
+ A_v=F_v\big(B_v(A)\big).
+\]
+Application to a vector denotes successive applications in the chosen order. The definition
+of \(A\) is by increasing level.
+
+When applying \(s_b\), we receive the lower values after
+\(s_b\) and need them after \(s_{\bar b}\). Define the following
+expressions in formal arguments \(U\), recursively in the level
+of \(w\).
+\begin{equation}\label{eq:read}
+ T^b_w(U)=
+ \begin{cases}
+    D_w(U) & b_w=\bar b,\\
+    F_w\big(B_w(T^b(U))\big) & b_w=b .
+ \end{cases}
+\end{equation}
+Only the strictly lower entries of \(T^b(U)\) are read in the
+second line. If \(b_v=b\), set
+\[
+        F_v s_b=\lambda U.\,D_v\big(T^b(U)\big),
+        \qquad F_v s_{\bar b}=F_v .
+\]
+The abstraction binds the individual proper arguments. Its body
+has free heads only of sign \(b\), so the two actions commute
+literally on bare constructor variables. This proves
+\eqref{eq:comm} with no use of constructor \(\eta\).
+
+To verify \eqref{eq:rules} at a vertex \(v\) of level \(n\)
+and sign \(b\), assume the equations below \(n\). After applying
+\(s_b\) to \(A_v\), the abstracted arguments receive
+\(U=B_v((A_w s_b)_w)\). For each \(w\) of level below \(n\),
+or of level \(n\) and sign \(b\), we claim
+\[
+                       T^b_w(U)\equiv A_w s_{\bar b}.
+\]
+Induct on \(\ell_w\). An opposite-sign \(w\) has level below
+\(n\). Its equation is already available and all its arguments
+in \(D_w\) are below \(n\). For a same-sign \(w\), the action
+\(s_{\bar b}\) fixes \(F_w\) and the induction supplies every
+lower argument. This proves the claim, including for same-level
+dependencies of \(v\). Reducing the application at \(F_v\) now
+gives exactly \eqref{eq:rules}.
+\end{proof}
+
+\begin{example}\label{ex:levels}
+Use the two equations in \eqref{eq:two} with signs \(+,-\)
+and levels \(1,0\) for \(A,B\), respectively. The construction
+gives \(B=F_B(I,I)\), \(A=F_A(I,B)\). In the positive rule
+we receive \(U_B=B\sigma\). The lower equation reconstructs
+\(B\tau\) as \(D=U_B\to U_B\). Hence
+\[
+ \begin{aligned}
+ F_A\sigma&=\lambda U_A\,U_B.\, D\to F_A(I,D),\\
+ F_B\tau&=\lambda U_A\,U_B.\, F_B(I,I)\to F_B(I,I).
+ \end{aligned}
+\]
+Write \(D\) here as an abbreviation inside the abstraction.
+The other two images are unchanged. The opening example omits
+unused arguments and uses a proper parameter for the lower value.
+\end{example}
+
+\section{Building a solution from the graph}\label{sec:build}
+
+Assume \eqref{cond:z}. We turn the graph into equations of
+the form \eqref{eq:rules}. The main point is to stop expanding
+an arrow at the right time, while still exposing every fork
+at the initial time.
+
+\subsection{Positions and stopping}
+
+Two returns based at the same vertex must have the same sign.
+Otherwise positive multiples of their weights would sum to zero.
+A vertex with a return cannot have a link to itself of nonzero
+weight. Repeating the return and using the link in either direction
+would again give a zero return. A return can be transported across
+a link by traversing the link and its reverse around it. Thus if
+\(y\) has a return, there is at most one \(k\) with \(x\sim_k y\)
+for each \(x\). Choose \(M\ge0\) bounding the absolute values
+of these weights, using finiteness of \(V\). No bound on other
+links is needed.
+
+Identify positions \((x,t)\in V\times\mathbb Z\) and \((y,u)\)
+when \(x\sim_{u-t}y\). A position \((v,t)\) is a \emph{stopping
+name} if \(v\) has a positive return and \(t>M\), or if \(v\)
+has a negative return and \(t<-M\). Give it the sign of the
+return. No \((x,0)\) is identified with a stopping name.
+All stopping names in a class have the same sign. Choose one
+for each class that contains any.
+
+Define a finite expression \(E(x,t)\) by the following rules.
+\begin{enumerate}
+\item If the class has a chosen name, return that name.
+\item Otherwise, if some \((y,u)\) in the class has a fork
+\((y,a,b)\), form \(E(a,u)\to E(b,u)\).
+\item If neither rule applies, use \(I\).
+\end{enumerate}
+
+\begin{lemma}\label{lem:total}
+Every position admits such a finite evaluation. It is unique
+and is constant on each class.
+\end{lemma}
+\begin{proof}
+If any position failed, it would be unstopped and would have
+a fork with a failing child. Repeating gives an infinite sequence
+of failing positions joined by strict descents of weight equal
+to the change in time. Some vertex recurs infinitely often.
+Between visits, the time differences are weights of returns
+there, all nonzero and of one sign. Its integer times must
+eventually cross the threshold in that direction, a contradiction.
+
+The rules allow a finite evaluation to be used at any equivalent
+position. For uniqueness induct on one such evaluation. Stopping
+and the absence of forks depend only on the class. For two
+different fork choices their parents are linked by the difference
+of their times. Cancellation identifies corresponding child
+positions, so the induction applies to both children.
+\end{proof}
+
+\subsection{From adjacent times to finitely many equations}
+
+At a positive stopping name \(p=(v,u)\) put \(D_p=E(v,u-1)\).
+At a negative one put \(D_p=E(v,u+1)\).
+The intended rule for \(p\) is \eqref{eq:rules} with this right
+side. Let brackets denote interpretation of expressions by the
+assigned types of the names. We need the comparison
+\begin{equation}\label{eq:adjacent}
+               [E(x,t+1)]\sigma\equiv [E(x,t)]\tau .
+\end{equation}
+
+\begin{lemma}\label{lem:adjacent}
+For a fixed \(x,t\), it suffices that the rules hold for the
+names in the two expressions of \eqref{eq:adjacent}.
+\end{lemma}
+\begin{proof}
+If the later position uses a positive name \((v,u)\), the
+earlier position belongs to the class of \((v,u-1)\). Thus
+the comparison is precisely the positive rule. Dually a negative
+name at the earlier position suffices. A positive stop at the
+earlier time forces a positive stop at the later time by shifting
+its witness forward one unit. A negative stop at the later time
+similarly forces one at the earlier time.
+
+In the remaining case both positions are unstopped. Induct on
+the later evaluation. Availability of a linked fork is invariant
+under translating both times together. Either both expressions
+are \(I\), or we can use the same fork one unit apart and apply
+the induction to the two children. Uniqueness in
+\cref{lem:total} justifies these choices.
+\end{proof}
+
+Keep just the names occurring in \(E(x,0)\) and \(E(x,1)\) for
+\(x\in V\). There are finitely many, even if the full family of
+names is infinite. Replace all other names by \(I\) in the
+retained right sides. Extending any solution by assigning \(I\)
+to omitted names then satisfies the original retained equations,
+since both actions fix \(I\). In particular, an omitted name on a
+right side need not itself satisfy a rule. The invariant is that
+every rule used to justify the comparisons at time zero is still
+satisfied after this restriction.
+
+\begin{example}
+Take just the fork \((v,a,a)\) and the request \((a,v)\).
+The link \(a\sim_1 v\) gives positive returns at both vertices.
+Take \(M=1\). At \((a,1)\) the class already contains the stopping
+name \(p=(v,2)\). At \((a,0)\) it contains \((v,1)\) and no
+stopping name. Thus
+\[
+          E(a,1)=p,\qquad E(a,0)=E(v,1)=p\to p .
+\]
+The rule \(A_p\sigma\equiv A_p\tau\to A_p\tau\) supplies
+exactly the comparison at \(a\). The bound protects the initial
+fork at time zero even though time one can already stop.
+\end{example}
+
+\subsection{Levels and conclusion}
+
+For a stopping name at \(v\), take as its level the number of
+vertices reachable by strict descents from \(v\), ignoring
+weights. If a name at \(w\) occurs on its right side, there is
+a walk from \(v\) to \(w\). We may prepend a return at \(v\),
+so the walk can be taken strict. Thus the reachable set at \(w\)
+is contained in that at \(v\). If \(w\) can also reach \(v\)
+strictly, the two walks composed in either order give returns of
+the same weight at both vertices. Their signs must agree.
+Otherwise \(v\) itself is lost from the reachable set at \(w\).
+This proves the level condition of \cref{lem:levels}.
+Under \eqref{cond:s} all dependencies already preserve sign.
+
+Apply \cref{lem:levels} to the retained rules, at order one in
+general and at zero under \eqref{cond:s}. Set \(A_x=[E(x,0)]\).
+There is no stop at time zero, so every fork holds by unfolding.
+A request \((x,y)\) gives \(E(x,0)=E(y,1)\), and hence
+\[
+             A_x\sigma=[E(y,1)]\sigma
+                     \equiv [E(y,0)]\tau=A_y\tau
+\]
+by \cref{lem:adjacent}. An order bound can always be raised.
+Together with \cref{sec:necessity} this proves \cref{th:class}.
+
+\section{One use of a variable}\label{sec:variable}
+
+For one pair \(L,R\), keep the existential data of
+\cref{def:problem} but require the full variable judgement
+\begin{equation}\label{eq:judgement}
+             z:L(f)\sigma\ \vdash_r\ z:R(f)\tau .
+\end{equation}
+Here \(\vdash_r\) allows universal introduction and elimination
+and constructor conversion at order \(r\).
+
+\begin{proposition}\label{prop:variable}
+Existence in \eqref{eq:judgement} is equivalent to solvability
+of the single pair. Every nonempty finite list is equivalent to
+one such judgement without adding a hole name.
+\end{proposition}
+\begin{proof}
+Conversion suffices by the variable rule. If both roots are
+arrows, inversion for a variable at arrow types~\cite{peng,lean}
+forces conversion at each child. To see the rigidity, start
+from the declared arrow. Above the variable rule, any universal
+introduction abstracts a parameter absent from the declaration.
+Modulo conversion only vacuous leading binders can thus be
+introduced. Instantiation removes such a binder without altering
+the arrow. The normal form at an arrow conclusion is the declared
+one.
+
+If one pattern is a bare name, a solution for this single pair
+exists even at zero.
+Fill every name by one fresh parameter \(X\). On the bare side
+map \(X\) to the other filled pattern, using the identity on
+the other side. This proves only an equivalence of existence.
+For example \(z:I\vdash_0 z:I\to I\) by instantiation even
+though \(I\not\equiv I\to I\). Thus separate bare judgements
+in a list cannot simply be inverted for the given filling.
+
+For a nonempty list, make two right-associated arrow chains
+with the listed patterns as domains in order. For the final
+codomains repeat the two sides of any one listed pair.
+Cancellation of the matching arrows gives exactly the original
+comparisons, with that pair repeated.
+\end{proof}
+
+\subsection{A single common name}
+
+Write \(L[Q]\) for replacing every leaf of a one-name pattern
+\(L\) by \(Q\).
+
+\begin{theorem}\label{th:factor}
+If all leaves in a list use the same name, the list has a
+solution at any given order exactly when some one-name pattern
+\(Q\) satisfies
+\[
+   (\forall i,\ L_i[Q]=R_i)\qquad\text{or}\qquad
+   (\forall i,\ R_i[Q]=L_i).
+\]
+These equalities are literal. One substitution may be the identity.
+\end{theorem}
+\begin{proof}
+Let \(U,W\) be the normal forms of the two images of the common
+filling. In a nonempty list read the equality \(L_i(U)=R_i(W)\)
+for one pair, descending through matching arrows until a leaf of
+a pattern is reached. Then \(U=Q(W)\) or \(W=Q(U)\) for a
+one-name subtree \(Q\). Plugging any fixed finite type into
+one-name patterns is injective. Indeed a leaf cannot match a
+proper arrow tree over that type by height, and matching arrows
+cancel. In the first case cancel \(W\) after inserting \(Q\)
+on the left of every pair. The second case is symmetric.
+For the empty list use the one-leaf pattern. Conversely use a
+fresh parameter as filling and expand it by \(Q\) on the indicated
+side only.
+\end{proof}
+
+\subsection{The smallest patterns}
+
+\begin{theorem}\label{th:min}
+Count arrow occurrences in the given patterns before filling them.
+The minimum cost for a list solvable at positive order but not at
+zero is two. For a single judgement \eqref{eq:judgement} it is
+four. In both cases the minimum number of distinct names is two,
+attained at the same time.
+\end{theorem}
+\begin{proof}
+With fewer than two arrows all returns must pass through a common
+fork vertex, if there are any returns. Thus one can go in both
+directions between their bases. Under \eqref{cond:z} they have the
+same sign, as in the level argument. The two comparisons in
+\eqref{eq:two} attain the bound.
+
+For a single pair with fewer than four arrows we may discard
+the bare case by \cref{prop:variable}. If both sides have one
+arrow, give every name the same parameter. Otherwise swap sides if
+necessary. Exchanging the two outer children on both sides merely
+interchanges the two equations. Thus the remaining comparison is
+\[
+              (w\to x)\to y \qquad\text{against}\qquad u\to v .
+\]
+If \(u\ne v\), fill distinct names with distinct proper parameters
+and map the parameters for \(u,v\) to the corresponding filled
+left children on the right only. If \(u=v\), cancellation forces
+the left image of \(y\) to equal the arrow of the left images
+of \(w,x\). By normal-form height \(y\) differs from both.
+Conversely fill \(y\) by \(X\to X\) and all other names by
+\(X\). To obtain \(X\to X\) at \(u\) on the right, use the
+identity if \(u=y\) and otherwise map \(X\) to \(X\to X\).
+The left substitution is the identity throughout. This gives
+order zero. Finally \eqref{eq:turn} attains four arrows with two
+names, and \cref{th:factor} excludes a single name at any cost.
+\end{proof}
+
+\section{Related work and limits}
+
+Oliart and Snyder~\cite{oliart} study uniform semi-unification,
+which in the one-pair case asks for \(s\alpha\beta=t\alpha\).
+Their weighted links, cycle checks and treatment of nonzero
+link periods are close precedents for the graph argument here.
+Smolka and Tebbi~\cite{smolka} allow explicit substitution
+variables under an anchoring condition. Here both substitutions
+are unknown and must commute. Both signs can occur, and a
+one-way path between opposite signs has different consequences
+at orders zero and one. We make no priority claim for weighted
+graphs or for cancellation. The result specifies exactly when
+the two commuting actions can be realized within an order bound.
+
+The test concerns fixed visible arrows and repeated names.
+In our result on disjoint actions, one may change the local
+declarations of arbitrary programs and quantify some of their
+parameters. That freedom can destroy a prescribed pattern.
+Whether a single receiving substitution suffices for that more
+general retyping problem at positive orders remains open.
+The minima here concern visible syntax. They say nothing about
+the smallest closed terms separating adjacent endomorphism orders.
+
+The graph has finitely many vertices, but the weights in
+\cref{def:walk} range over all integers. The proof uses classical
+choice for the evaluation and supplies no bound on the cost of a
+search through walks. A verified finite test for the two graph
+conditions is a further question.
+
+\section{Formal verification}
+
+The formalization uses the two relations in
+\cref{def:walk} directly. It checks both the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCriterion.lean\#L19}{finite graph theorem} and the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCriterion.lean\#L36}{pattern criterion}, including the empty list.
+For necessity, see the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternNecessarySafe.lean\#L118}{normal-form argument},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternAlignedZero.lean\#L12}{order-zero interpretation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/SpanTestSpell.lean\#L33}{tree representation}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/SpanTestPower.lean\#L30}{unequal powers} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/SpanTestPeriod.lean\#L33}{repeated-address obstruction}.
+For \cref{lem:levels}, see the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCheck.lean\#L44}{level induction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternOperators.lean\#L50}{commutation proof} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternFlat.lean\#L46}{order-zero} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternLayer.lean\#L29}{order-one} solutions.
+The construction checks \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternTotal.lean\#L80}{total evaluation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternTable.lean\#L40}{levels}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCompare.lean\#L14}{adjacent times},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternFragment.lean\#L22}{finite restriction} and the two
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternSufficient.lean\#L31}{graph} \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternSufficient.lean\#L36}{bounds}.
+
+For \cref{prop:variable} the proof uses Peng's variable
+inversion via \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/SpanTestRigid.lean\#L17}{arrow rigidity} and checks
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCriterion.lean\#L54}{one use} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCollect.lean\#L50}{collection}.
+The final two results give the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternUniformIff.lean\#L57}{common factor},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternMinimum.lean\#L14}{single-pair lower bounds}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternMinimum.lean\#L35}{attainment}
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCriterion.lean\#L51}{list lower bound} with
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/d01e1b4d04b8e20fb67dfa4e7bb39757686c9d95/bridge/TLCA12/PatternCost.lean\#L71}{attainment by two pairs}.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
