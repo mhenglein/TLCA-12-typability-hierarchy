@@ -129,3 +129,14 @@ The [typed theorem](../bridge/TLCA12/SpanTestZero.lean) now passes strict Lean, 
 The [source representation](../bridge/TLCA12/SpanTestSource.lean) of a fitting type uses no applications or type-level functions. [Faithfulness](../bridge/TLCA12/SpanTestFaithful.lean) distinguishes free names and local indices. [Commutation](../bridge/TLCA12/SpanTestSpell.lean) uses Peng's normal-form uniqueness on the composite images of the variables. For the target, take one finite list of the names occurring in all f(x). Allocate two copies of the list. Interpret every unlisted name as the closed type ∀X.X in h and the action images. Neither action needs to respect an unlisted leaf as an input because both are applied just to f(x). [The finite equations](../bridge/TLCA12/SpanTestImplement.lean) use the same interpretation on each side and pass unchanged under the binders.
 
 Next combine this with the uniform word classification and the existing two tests. In particular this result would leave only three possible conditions per wiring at order zero. Positive orders remain open.
+
+### Comparing entire classes
+
+At order zero [three](../bridge/TLCA12/SpanTestClasses.lean) reduces uniform words to O, R and U. [Implication](../bridge/TLCA12/SpanTestImplication.lean) compares two uniform tests even over different alphabets. Write H for bounded incoming lengths at each vertex, S for no two consecutive edges, P for receiving word a prefix of sending word and Cmp for compatibility. For a transfer from a source test to a target test the exact conditions are
+
+- in the absence of H, P at the target implies P at the source,
+- in the absence of S, Cmp at the target implies Cmp at the source.
+
+[Two total normal labellings](../bridge/TLCA12/SpanTestTests.lean) witness every failed implication on a given wiring. These are the earlier two-node family (or identity if H holds) and the earlier two-step test. The [minimum number](../bridge/TLCA12/SpanTestMinimum.lean) of individual yes-or-no labelling tests needed to detect every failed implication is zero if S, one if H but not S, and two otherwise. The lower bound allows arbitrary partial tests. These assertions do not give a decision procedure for typing individual programs.
+
+[Positive local orders](../bridge/TLCA12/SpanTestLocalOrder.lean) are allowed if the parameter context and the two actions fit order zero. A higher-order action on a higher-kinded parameter is outside the argument. All 48 modules passed strict serial Lean at this stage. Final audits, independent review and integration pending.
