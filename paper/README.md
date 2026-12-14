@@ -14,6 +14,7 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
 | Short normal witnesses for the endomorphism hierarchy | [Source](small-endomorphisms.tex) | [PDF](../output/pdf/small-endomorphisms.pdf) | `--small` |
 | When do substitutions on both sides preserve sharing? | [Source](two-sided-substitutions.tex) | [PDF](../output/pdf/two-sided-substitutions.pdf) | `--offsets` |
+| Ordinary sharing on infinite networks of polymorphic terms | [Source](backward-walks.tex) | [PDF](../output/pdf/backward-walks.pdf) | `--offsets` |
 | When can a polymorphic typing dispense with substitution? | [Source](iterated-types.tex) | [PDF](../output/pdf/iterated-types.pdf) | `--offsets` |
 | Pairs of walks and ordinary sharing in polymorphic type assignment | [Source](walk-pairs.tex) | [PDF](../output/pdf/walk-pairs.pdf) | `--offsets` |
 | When do individual walks suffice for polymorphic type sharing? | [Source](walk-tests.tex) | [PDF](../output/pdf/walk-tests.pdf) | `--offsets` |
@@ -27,6 +28,8 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | When does a shared type comparison preserve the order hierarchy? | [Source](one-slot.tex) | [PDF](../output/pdf/one-slot.pdf) | `--offsets` |
 | Finite copies and closed walks in polymorphic type assignment | [Source](finite-copies.tex) | [PDF](../output/pdf/finite-copies.pdf) | `--offsets` |
 | Two traversals suffice for repeatable feedback in polymorphic typing | [Source](repeatable-circuits.tex) | [PDF](../output/pdf/repeatable-circuits.pdf) | `--offsets` |
+
+[Infinite networks](backward-walks.tex) tests ordinary sharing by pairs of finite walks and the partial sums on consistent infinite backward walks. The branching hypothesis is on the free variables of the terms. A comb shows why the tests can pass without a schedule.
 
 [Iterated types](iterated-types.tex) characterizes which vertices must stabilize to guarantee ordinary sharing. It finds least times for one construction, counts strict changes, and uses open intermediate types to remove a supplier substitution.
 
