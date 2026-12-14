@@ -15,6 +15,7 @@ import TLCA12.AperiodicExample
 import TLCA12.PaletteReduction
 import TLCA12.PaletteChain
 import TLCA12.PaletteShared
+import TLCA12.FacesFork
 import TLCA12.DualExamples
 
 /-! Simultaneous substitution paths, shared declarations and cut. -/

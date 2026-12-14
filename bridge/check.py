@@ -215,6 +215,24 @@ OFFSETS += ["TLCA12.Offset.Palette." + n for n in (
     "Chain.reach", "Chain.exactLength", "Chain.descends", "Chain.nonuniform", "Shared.separated",
     "Shared.acyclic", "Shared.down", "Shared.original", "Shared.artificial",
 )]
+OFFSETS += ["TLCA12.Offset.Faces." + n for n in (
+    "forward", "backward", "join_ok", "read_join", "join_act", "requests_missing", "requests_ok",
+    "requests_act", "lookup", "node", "context", "inputs", "inputs_act", "Nodes.value_ok",
+    "Nodes.query_ok", "Nodes.batch_ok", "Nodes.need_ok", "Nodes.need_dep", "Nodes.good",
+    "Nodes.output_act", "Nodes.need_act", "Nodes.input_act", "link", "interpret",
+    "Links.feed_ok", "Links.emit_dep", "Links.positive", "Links.outgoing_iff",
+    "Links.answers_ok", "Links.challenge_dep", "Links.negative", "glue", "Coordinates.natural",
+    "Coordinates.specializes", "Coordinates.ground_image", "Coordinates.choice_image",
+    "Coordinates.images_fit", "Coordinates.fits", "Coordinates.face", "read", "realize",
+    "template_change", "observe", "extract", "transfer", "templates_iff", "lower", "criterion",
+    "normalCriterion", "bounded_iff", "Fork.cyclic", "Fork.grouping", "Fork.acyclic",
+    "Fork.separated", "Fork.long", "Fork.exactCriterion",
+)]
+FACES_FILES = (
+    "FacesFixed", "FacesJoin", "FacesNode", "FacesView", "FacesLink", "FacesForward",
+    "FacesBackward", "FacesGlue", "FacesCoordinates", "FacesRead", "FacesRealize",
+    "FacesSemantic", "FacesCriterion", "FacesFork",
+)
 PALETTE_FILES = (
     "PaletteGraph", "PaletteAmbient", "PaletteClose", "PaletteChoice", "PaletteFamily",
     "PaletteSelect", "PaletteProgram", "PaletteForward", "PaletteJoint", "PaletteInvert",
@@ -394,7 +412,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -417,7 +435,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
