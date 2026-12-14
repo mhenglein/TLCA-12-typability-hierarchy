@@ -27,7 +27,7 @@ def code : Codes m.simple C :=
 /-- Every pair of consecutive occurrences must meet at one color.
 The stronger hypothesis on all endpoints is used for interpolation. -/
 def Junctions [DecidableEq X] (D : Alphabet X) :=
-  ∀ e f, Compatible D (G.take e) (G.give f) → m.recv e = m.send f
+  ∀ e f, e ∈ G.slots (G.src f) → Compatible D (G.take e) (G.give f) → m.recv e = m.send f
 
 def demands (es : List E) : List (List X × C) :=
   es.flatMap fun e => [(G.give e,m.send e),(G.take e,m.recv e)]

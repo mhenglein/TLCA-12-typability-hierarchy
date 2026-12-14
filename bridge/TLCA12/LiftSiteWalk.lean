@@ -10,7 +10,7 @@ variable {V E X C : Type} {D : Alphabet X} {G : Diagram V E X}
 
 omit [DecidableEq C] in
 theorem junctions (ok : m.Matches D) : m.Junctions D := by
-  intro e f h
+  intro e f _ h
   apply ok [e,f] _ _ _ _ _ _ h
   · exact List.mem_flatMap.mpr ⟨e,by simp,by simp⟩
   · exact List.mem_flatMap.mpr ⟨f,by simp,by simp⟩
@@ -29,7 +29,8 @@ theorem project (ok : m.Junctions D) {a b : V} {e : E} {es : List E} {s t : List
     | @cons u _ _ _ used rest =>
       obtain ⟨y,⟨w,_,take⟩,tail⟩ := run
       obtain ⟨_,⟨z,give,_⟩,_⟩ := id tail
-      have eq := ok e f (overlap (take.symm.trans give))
+      have j : u = G.src f := by cases rest; rfl
+      have eq := ok e f (j ▸ used) (overlap (take.symm.trans give))
       have edge : Walk m.sites.d (G.src e,m.send e) (u,m.send f) 1 :=
         .snoc .nil ((m.code.step).mpr ⟨e,used,eq,rfl⟩)
       obtain ⟨d,h⟩ := ih rest tail

@@ -39,6 +39,12 @@ theorem markedMatches [DecidableEq J] (ok : t.Agrees m D) :
   obtain ⟨rfl,compat⟩ := unmark h
   exact ok hf hg compat
 
+theorem junctions (ok : t.Agrees m D) : m.Junctions D := by
+  intro e f mem h
+  have a : t.Demand m (t.vertex (G.src f)) (G.take e) (m.recv e) :=
+    t.shared _ e mem ▸ Demand.take e
+  exact ok a (.give f) h
+
 variable [DecidableEq C]
 
 theorem realize (ports : FiniteGraph E) (colors : FiniteGraph C) (ok : t.Agrees m D)
@@ -69,9 +75,7 @@ theorem normalCriterion (fin : FiniteGraph V) (ports : FiniteGraph E) (colors : 
 theorem bounded_iff (fin : FiniteGraph V) (ports : FiniteGraph E) (colors : FiniteGraph C)
     (ok : t.Agrees m D) (plan : Schedulable D m.sites) (hr : 1 ≤ r) :
     Lowers (fun i => At D i G) r ↔ ¬ LongPath.Long D G := by
-  refine ⟨fun down long => LongPath.obstruct fin ports long (maximal D G) r
-    (fun u _ => down (fun v => some (u v))),fun short => ?_⟩
-  exact (criterion fin ports colors ok plan hr).mpr
-    (Classical.byContradiction (fun cyc => short (Mark.unbounded plan cyc)))
+  rw [criterion fin ports colors ok plan hr,Mark.long_iff fin colors (junctions ok) plan,
+    Classical.not_not]
 
 end TLCA12.Offset.LiftSite.Tags
