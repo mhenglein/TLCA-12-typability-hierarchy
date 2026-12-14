@@ -11279,7 +11279,7 @@
       "status": "established",
       "path": "research/claims/C289.md",
       "owner": "",
-      "next_step": "C291 separates unbounded lengths from repeatability. C293 proves the converse under separation. Can one remove separation?",
+      "next_step": "C291 separates unbounded lengths from repeatability. C295 covers scheduled overlap. Do bounded lengths always suffice?",
       "depends_on": [
         "C262",
         "C264",
@@ -11406,7 +11406,7 @@
       "status": "established",
       "path": "research/claims/C293.md",
       "owner": "",
-      "next_step": "Do bounded lengths suffice under overlapping words when neither separation nor uniformity holds?",
+      "next_step": "C295 covers scheduled overlap. Is the bounded-walk converse true with no schedule?",
       "depends_on": [
         "C289",
         "C292"
@@ -11431,6 +11431,89 @@
       ],
       "reviews": [
         "reviews/2026-12-14-shared-ports.md"
+      ]
+    },
+    {
+      "id": "C294",
+      "title": "A schedule on sites turns overlapping words into single letters",
+      "status": "established",
+      "path": "research/claims/C294.md",
+      "owner": "",
+      "next_step": "Can we remove the intermediate order increase and preserve positive orders on cycles?",
+      "depends_on": [
+        "C280",
+        "C293"
+      ],
+      "evidence": [
+        "bridge/TLCA12/LiftSiteGraph.lean",
+        "bridge/TLCA12/LiftSitePort.lean",
+        "bridge/TLCA12/LiftSiteProbe.lean",
+        "bridge/TLCA12/LiftSiteTrim.lean",
+        "bridge/TLCA12/LiftSiteCopies.lean",
+        "bridge/TLCA12/LiftSiteBind.lean",
+        "bridge/TLCA12/LiftSiteChoice.lean",
+        "bridge/TLCA12/LiftSiteAction.lean",
+        "bridge/TLCA12/LiftSitePack.lean",
+        "bridge/TLCA12/LiftSiteFactor.lean",
+        "bridge/TLCA12/LiftSiteTerm.lean",
+        "bridge/TLCA12/LiftSiteEdge.lean",
+        "bridge/TLCA12/LiftSiteReduction.lean",
+        "paper/overlapping-words.tex",
+        "output/pdf/overlapping-words.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-overlap.md"
+      ]
+    },
+    {
+      "id": "C295",
+      "title": "Local agreement suffices for bounded walks to characterize descent under a site schedule",
+      "status": "established",
+      "path": "research/claims/C295.md",
+      "owner": "",
+      "next_step": "Do bounded lengths suffice even when no site schedule exists?",
+      "depends_on": [
+        "C287",
+        "C289",
+        "C293",
+        "C294"
+      ],
+      "evidence": [
+        "bridge/TLCA12/LiftSiteWalk.lean",
+        "bridge/TLCA12/LiftSiteSelect.lean",
+        "bridge/TLCA12/LiftSiteCriterion.lean",
+        "bridge/TLCA12/LiftSiteTag.lean",
+        "bridge/TLCA12/LiftSiteTagWords.lean",
+        "bridge/TLCA12/LiftSiteLocal.lean",
+        "bridge/TLCA12/LiftSiteFork.lean",
+        "bridge/TLCA12/LiftSiteExample.lean",
+        "paper/overlapping-words.tex",
+        "output/pdf/overlapping-words.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-overlap.md"
+      ]
+    },
+    {
+      "id": "C296",
+      "title": "Terminal elimination preserves descent and defeats necessity of site schedules",
+      "status": "established",
+      "path": "research/claims/C296.md",
+      "owner": "",
+      "next_step": "Can several inputs or nonempty words be eliminated by a related exact reduction?",
+      "depends_on": [
+        "C295"
+      ],
+      "evidence": [
+        "bridge/TLCA12/LiftSiteLet.lean",
+        "bridge/TLCA12/LiftSiteSink.lean",
+        "bridge/TLCA12/LiftSiteUnpack.lean",
+        "bridge/TLCA12/LiftSiteLimit.lean",
+        "paper/overlapping-words.tex",
+        "output/pdf/overlapping-words.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-overlap.md"
       ]
     }
   ]
