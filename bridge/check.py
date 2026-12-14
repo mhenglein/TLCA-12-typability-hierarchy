@@ -259,6 +259,32 @@ OFFSETS += ["TLCA12.Offset.Spectrum." + n for n in (
     "templates_iff", "spectrum", "consistent", "sched", "append_iff", "separated", "noSchedule",
     "receive",
 )]
+OFFSETS += ["TLCA12.Offset.PairShape." + n for n in (
+    "liftMove", "Move.step", "Move.square", "cycle", "fitsLast", "roots", "pickComm",
+    "steps_add", "steps_conv", "step_comm", "steps_comm", "run", "actSteps", "steps_fit",
+    "compare", "balance", "fromCounts", "two", "one", "count_append", "count_same", "count_zero",
+    "difference", "single", "both", "extract", "forget", "ordered", "compatible", "unrestricted",
+    "ordinary_iff", "one_iff", "two_iff", "any_iff", "criterion", "One.two", "Two.any",
+    "ordinary", "fromOne", "size", "delay_one", "no_delay", "delay_iff", "smaller_network",
+    "smaller", "Probe.positions", "Probe.normal", "Probe.reveal", "Probe.first", "Probe.clash",
+    "Probe.reject", "Probe.blocked_iff", "Probe.absent", "Probe.inputFit", "Probe.typing",
+    "Probe.raise", "Probe.larger", "Probe.residual", "Probe.finite", "Probe.detector",
+    "Probe.paint", "Probe.signals", "Probe.wire", "Probe.listed", "Probe.cover", "Probe.supply",
+    "Probe.accept", "Probe.literal_iff", "Probe.criterion", "Probe.uniform", "heights_iff",
+    "endless", "small", "free_test", "commuting_test", "probe_any", "probe_two", "any_ordinary",
+    "boundary", "two_ordinary", "one_ordinary", "one_boundary", "two_boundary", "free_boundary",
+    "sharing", "universal_small",
+)]
+PAIR_SHAPE_FILES = (
+    "PairShapeLift", "PairShapeCycle", "PairShapeCount", "PairShapeBalance", "PairShapeRealize",
+    "PairShapeDetect", "PairShapeExtract", "PairShapeFree", "PairShapeCriterion",
+    "PairShapeChain", "PairShapeMinimum", "PairShapeProbeProgram", "PairShapeProbeCut",
+    "PairShapeProbeReject", "PairShapeProbePath", "PairShapeProbeTyping", "PairShapeProbeRaise",
+    "PairShapeProbeResidual", "PairShapeProbeDetector", "PairShapeProbePaint",
+    "PairShapeProbeWire", "PairShapeProbeDelay", "PairShapeProbeSupply",
+    "PairShapeProbeCriterion", "PairShapeHeight", "PairShapeSmall", "PairShapeBoundary",
+    "PairShapeSharing", "PairShapeExact",
+)
 SPECTRUM_FILES = (
     "SpectrumTest", "SpectrumStop", "SpectrumRow", "SpectrumPack", "SpectrumCongr",
     "SpectrumFactor", "SpectrumTerm", "SpectrumEdge", "SpectrumReduce", "SpectrumTemplate",
@@ -456,7 +482,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -479,7 +505,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))

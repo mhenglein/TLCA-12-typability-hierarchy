@@ -11578,7 +11578,7 @@
       "status": "established",
       "path": "research/claims/C299.md",
       "owner": "",
-      "next_step": "How many distinct fixed-order typing conditions can a single pair express?",
+      "next_step": "C300 gives at most four conditions. Can a commuting pair and a receiving substitution be distinguished?",
       "depends_on": [
         "C280",
         "C297"
@@ -11591,6 +11591,134 @@
       ],
       "reviews": [
         "reviews/2026-12-14-spectrum.md"
+      ]
+    },
+    {
+      "id": "C300",
+      "title": "Uniform substitution words give at most four fixed-order conditions on arbitrary networks",
+      "status": "established",
+      "path": "research/claims/C300.md",
+      "owner": "",
+      "next_step": "Do commuting substitutions permit more than one receiving substitution?",
+      "depends_on": [
+        "C288",
+        "C298",
+        "C301"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairShapeExtract.lean",
+        "bridge/TLCA12/PairShapeFree.lean",
+        "bridge/TLCA12/PairShapeCriterion.lean",
+        "bridge/TLCA12/PairShapeChain.lean",
+        "paper/word-pairs.tex",
+        "output/pdf/word-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-word-pairs.md"
+      ]
+    },
+    {
+      "id": "C301",
+      "title": "Commuting powers transfer typings by fixed differences in letter counts",
+      "status": "established",
+      "path": "research/claims/C301.md",
+      "owner": "",
+      "next_step": "Can count transfer be characterized for more generators?",
+      "depends_on": [
+        "C294"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairShapeLift.lean",
+        "bridge/TLCA12/PairShapeCycle.lean",
+        "bridge/TLCA12/PairShapeCount.lean",
+        "bridge/TLCA12/PairShapeBalance.lean",
+        "bridge/TLCA12/PairShapeRealize.lean",
+        "bridge/TLCA12/PairShapeDetect.lean",
+        "paper/word-pairs.tex",
+        "output/pdf/word-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-word-pairs.md"
+      ]
+    },
+    {
+      "id": "C302",
+      "title": "One total normal labelling detects every feasible two-step walk",
+      "status": "established",
+      "path": "research/claims/C302.md",
+      "owner": "",
+      "next_step": "Does an analogous labelling detect walks of length three?",
+      "depends_on": [
+        "C289",
+        "C304"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairShapeProbeProgram.lean",
+        "bridge/TLCA12/PairShapeProbeCut.lean",
+        "bridge/TLCA12/PairShapeProbeReject.lean",
+        "bridge/TLCA12/PairShapeProbeTyping.lean",
+        "bridge/TLCA12/PairShapeProbeWire.lean",
+        "bridge/TLCA12/PairShapeProbePath.lean",
+        "bridge/TLCA12/PairShapeProbeSupply.lean",
+        "bridge/TLCA12/PairShapeProbeCriterion.lean",
+        "paper/word-pairs.tex",
+        "output/pdf/word-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-word-pairs.md"
+      ]
+    },
+    {
+      "id": "C303",
+      "title": "An exact sharing criterion on arbitrary uniform networks with a sharp two-node bound",
+      "status": "established",
+      "path": "research/claims/C303.md",
+      "owner": "",
+      "next_step": "What is the smallest separation of commuting and arbitrary pairs?",
+      "depends_on": [
+        "C278",
+        "C288",
+        "C300",
+        "C302"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairShapeMinimum.lean",
+        "bridge/TLCA12/PairShapeSmall.lean",
+        "bridge/TLCA12/PairShapeHeight.lean",
+        "bridge/TLCA12/PairShapeBoundary.lean",
+        "bridge/TLCA12/PairShapeSharing.lean",
+        "bridge/TLCA12/PairShapeExact.lean",
+        "paper/word-pairs.tex",
+        "output/pdf/word-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-word-pairs.md"
+      ]
+    },
+    {
+      "id": "C304",
+      "title": "One action separates a word from all incompatible words and finite preimages preserve old types",
+      "status": "established",
+      "path": "research/claims/C304.md",
+      "owner": "",
+      "next_step": "Which infinite families of closed requests can one action realize?",
+      "depends_on": [
+        "C269",
+        "C280",
+        "C294",
+        "C298"
+      ],
+      "evidence": [
+        "bridge/TLCA12/PairShapeProbeResidual.lean",
+        "bridge/TLCA12/PairShapeProbeDetector.lean",
+        "bridge/TLCA12/PairShapeProbePaint.lean",
+        "bridge/TLCA12/PairShapeProbeRaise.lean",
+        "bridge/TLCA12/PairShapeProbeDelay.lean",
+        "paper/word-pairs.tex",
+        "output/pdf/word-pairs.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-word-pairs.md"
       ]
     }
   ]

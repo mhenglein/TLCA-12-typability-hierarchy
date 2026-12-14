@@ -1218,7 +1218,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C299: Arbitrary sending suffixes preserve positive orders for separated codes while a receiving suffix can change every order](../research/claims/C299.md) (established)
   - Owner: unassigned
-  - Next: How many distinct fixed-order typing conditions can a single pair express?
+  - Next: C300 gives at most four conditions. Can a commuting pair and a receiving substitution be distinguished?
+
+- [C300: Uniform substitution words give at most four fixed-order conditions on arbitrary networks](../research/claims/C300.md) (established)
+  - Owner: unassigned
+  - Next: Do commuting substitutions permit more than one receiving substitution?
+
+- [C301: Commuting powers transfer typings by fixed differences in letter counts](../research/claims/C301.md) (established)
+  - Owner: unassigned
+  - Next: Can count transfer be characterized for more generators?
+
+- [C302: One total normal labelling detects every feasible two-step walk](../research/claims/C302.md) (established)
+  - Owner: unassigned
+  - Next: Does an analogous labelling detect walks of length three?
+
+- [C303: An exact sharing criterion on arbitrary uniform networks with a sharp two-node bound](../research/claims/C303.md) (established)
+  - Owner: unassigned
+  - Next: What is the smallest separation of commuting and arbitrary pairs?
+
+- [C304: One action separates a word from all incompatible words and finite preimages preserve old types](../research/claims/C304.md) (established)
+  - Owner: unassigned
+  - Next: Which infinite families of closed requests can one action realize?
 
 ## Experiments
 
