@@ -17,7 +17,7 @@ uses walks of unbounded length and integer weight. Two distinct
 weights on a reversible path imply unboundedness in both directions.
 For directed paths we retain only two extrema. These suffice even
 to detect an exact zero on a return. We prove correctness and
-a quadratic bit bound in Lean, and give a polynomial time analysis
+a quadratic bit-length bound in Lean, and give a polynomial time analysis
 for explicitly presented inputs.
 \end{abstract}
 
@@ -103,8 +103,8 @@ decision takes polynomial time.
 All type data are existential. In the judgement, the bound also
 applies to every kind in the derivation. For two visible root
 arrows, variable inversion forces equality up to conversion.
-If one side is a single name, the existential equation is always
-solvable. Fill all names with the same proper variable, map that
+For a single pair with a bare name on either side, the existential
+equation is always solvable. Fill all names with the same proper variable, map that
 variable on the bare side to the other filled tree, and use the
 identity on the other side. Thus the judgement equivalence need
 not hold for \emph{fixed} choices of the data.
@@ -292,7 +292,7 @@ edges of \(a\to u\to x\to v\to w\to b\), all vertices distinct.
 Here the arrows in the chain indicate requests. The one-step
 weights at \(x,x\) are \(2\) and \(-3\). There is no zero
 one-step return. Three uses of the first and two of the second
-give zero. In contrast, without a fork even a request from \(x\)
+give zero. Without a fork even a request from \(x\)
 to itself gives no strict return.
 \end{example}
 
@@ -327,8 +327,8 @@ two previous finite values. There are \(n\) updates.
 
 \begin{proof}[Proof of \cref{th:main}, complexity]
 Let \(f\) and \(a\) count listed forks and requests, including
-duplicates, and put \(N=n+1\). Use a materialized table of at
-most \(n^2\) entries for each stage. Even with linear lookup,
+duplicates, and put \(N=n+1\). As in the executable test,
+we materialize a table of at most \(n^2\) entries at each stage. Even with linear lookup,
 each access takes \(O(N^2)\) comparisons. Per entry and round
 we inspect at most \(n\) intermediates, \(f^2\) ordered fork
 pairs and \(a\) requests. Thus \(O(N^6(N+f^2+a))\) elementary
