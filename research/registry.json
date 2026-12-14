@@ -11647,7 +11647,7 @@
       "status": "established",
       "path": "research/claims/C302.md",
       "owner": "",
-      "next_step": "Does an analogous labelling detect walks of length three?",
+      "next_step": "C305 handles finite families. Can one fixed test detect all walks of a given length on infinite port sets?",
       "depends_on": [
         "C289",
         "C304"
@@ -11719,6 +11719,109 @@
       ],
       "reviews": [
         "reviews/2026-12-14-word-pairs.md"
+      ]
+    },
+    {
+      "id": "C305",
+      "title": "A single normal labelling tests any finite family of nonempty walks",
+      "status": "established",
+      "path": "research/claims/C305.md",
+      "owner": "",
+      "next_step": "Can a single normal labelling test two paths for a common final word?",
+      "depends_on": [
+        "C282",
+        "C302",
+        "C304"
+      ],
+      "evidence": [
+        "bridge/TLCA12/WalkTestLast.lean",
+        "bridge/TLCA12/WalkTestStates.lean",
+        "bridge/TLCA12/WalkTestRange.lean",
+        "bridge/TLCA12/WalkTestAction.lean",
+        "bridge/TLCA12/WalkTestTable.lean",
+        "bridge/TLCA12/WalkTestLive.lean",
+        "bridge/TLCA12/WalkTestRows.lean",
+        "bridge/TLCA12/WalkTestProgram.lean",
+        "bridge/TLCA12/WalkTestShape.lean",
+        "bridge/TLCA12/WalkTestTyping.lean",
+        "bridge/TLCA12/WalkTestAccept.lean",
+        "bridge/TLCA12/WalkTestCut.lean",
+        "bridge/TLCA12/WalkTestReject.lean",
+        "bridge/TLCA12/WalkTestCriterion.lean",
+        "paper/walk-tests.tex",
+        "output/pdf/walk-tests.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-walk-tests.md"
+      ]
+    },
+    {
+      "id": "C306",
+      "title": "The walk tests characterize reverse inclusion of feasible port lists",
+      "status": "established",
+      "path": "research/claims/C306.md",
+      "owner": "",
+      "next_step": "When does inclusion of feasible lists suffice for transfer between arbitrary assignments?",
+      "depends_on": [
+        "C289",
+        "C303",
+        "C305"
+      ],
+      "evidence": [
+        "bridge/TLCA12/WalkTestLength.lean",
+        "bridge/TLCA12/WalkTestTransfer.lean",
+        "bridge/TLCA12/WalkTestLimit.lean",
+        "paper/walk-tests.tex",
+        "output/pdf/walk-tests.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-walk-tests.md"
+      ]
+    },
+    {
+      "id": "C307",
+      "title": "Common final words characterize schedules on arbitrary networks",
+      "status": "established",
+      "path": "research/claims/C307.md",
+      "owner": "",
+      "next_step": "Can common final words characterize universal sharing on all infinite networks?",
+      "depends_on": [
+        "C280",
+        "C305"
+      ],
+      "evidence": [
+        "bridge/TLCA12/WalkTestMeet.lean",
+        "bridge/TLCA12/WalkTestSchedule.lean",
+        "paper/walk-tests.tex",
+        "output/pdf/walk-tests.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-walk-tests.md"
+      ]
+    },
+    {
+      "id": "C308",
+      "title": "Exactly when individual walk feasibility decides universal ordinary sharing",
+      "status": "established",
+      "path": "research/claims/C308.md",
+      "owner": "",
+      "next_step": "Does bounded feasible length suffice for lowering the order while keeping every variable judgement?",
+      "depends_on": [
+        "C303",
+        "C305",
+        "C307"
+      ],
+      "evidence": [
+        "bridge/TLCA12/WalkTestUnbranched.lean",
+        "bridge/TLCA12/WalkTestFork.lean",
+        "bridge/TLCA12/WalkTestForkTyping.lean",
+        "bridge/TLCA12/WalkTestBinary.lean",
+        "bridge/TLCA12/WalkTestBoundary.lean",
+        "paper/walk-tests.tex",
+        "output/pdf/walk-tests.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-walk-tests.md"
       ]
     }
   ]

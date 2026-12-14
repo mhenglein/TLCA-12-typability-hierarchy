@@ -1230,7 +1230,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C302: One total normal labelling detects every feasible two-step walk](../research/claims/C302.md) (established)
   - Owner: unassigned
-  - Next: Does an analogous labelling detect walks of length three?
+  - Next: C305 handles finite families. Can one fixed test detect all walks of a given length on infinite port sets?
 
 - [C303: An exact sharing criterion on arbitrary uniform networks with a sharp two-node bound](../research/claims/C303.md) (established)
   - Owner: unassigned
@@ -1239,6 +1239,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C304: One action separates a word from all incompatible words and finite preimages preserve old types](../research/claims/C304.md) (established)
   - Owner: unassigned
   - Next: Which infinite families of closed requests can one action realize?
+
+- [C305: A single normal labelling tests any finite family of nonempty walks](../research/claims/C305.md) (established)
+  - Owner: unassigned
+  - Next: Can a single normal labelling test two paths for a common final word?
+
+- [C306: The walk tests characterize reverse inclusion of feasible port lists](../research/claims/C306.md) (established)
+  - Owner: unassigned
+  - Next: When does inclusion of feasible lists suffice for transfer between arbitrary assignments?
+
+- [C307: Common final words characterize schedules on arbitrary networks](../research/claims/C307.md) (established)
+  - Owner: unassigned
+  - Next: Can common final words characterize universal sharing on all infinite networks?
+
+- [C308: Exactly when individual walk feasibility decides universal ordinary sharing](../research/claims/C308.md) (established)
+  - Owner: unassigned
+  - Next: Does bounded feasible length suffice for lowering the order while keeping every variable judgement?
 
 ## Experiments
 
