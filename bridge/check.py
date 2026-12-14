@@ -306,6 +306,26 @@ OFFSETS += ["TLCA12.Offset.PairSplit." + n for n in (
     "Jump.multiple", "common", "missing", "Between.jump", "finiteTypes", "badPort",
     "Advances.sub", "obstructionOne", "one_iff",
 )]
+OFFSETS += ["TLCA12.Offset.RayTest." + n for n in (
+    "counts", "leCount", "residual", "needed", "letters_le", "short", "bounded", "schedule_iff",
+    "Up.trans", "leastNat", "solved_iff", "core", "fits", "normal", "head", "ident", "typed",
+    "add", "fixed", "program", "Acts.literal", "Acts.reject", "counter", "read", "Acts.ordinary",
+    "Acts.iff", "merge", "combine", "noFork", "finiteForks", "policies_iff", "policies",
+    "separation", "criterion", "normalTest", "Comb.finite", "Comb.pairs", "Comb.heights",
+    "Comb.schedule", "Comb.policies", "Comb.everySelection", "Comb.gap", "gains_iff", "high_iff",
+    "High.predecessor", "prefixGain", "gainPrefix", "ray_iff", "ray_test", "inScope", "range",
+    "compress", "renNormal", "slot", "sparse", "pick", "Pick.lookup", "Pick.recover",
+    "Pick.inflateOrder", "byUse", "Pick.inflateLiteral", "Pick.reflect", "Pick.support", "down",
+    "finiteRoute", "finitePairs", "Small.few", "Small.mono", "reduced", "agreement_iff",
+    "sparseOrder", "smallCounter", "sparseCriterion", "smallTest", "Comb.ordinary",
+)]
+RAY_TEST_FILES = (
+    "RayTestCount", "RayTestHeight", "RayTestSchedule", "RayTestLocal", "RayTestCore",
+    "RayTestTerm", "RayTestAction", "RayTestSelect", "RayTestOrdinary", "RayTestMerge",
+    "RayTestMax", "RayTestFork", "RayTestCriterion", "RayTestComb", "RayTestTurn", "RayTestGain",
+    "RayTestRay", "RayTestMention", "RayTestTrim", "RayTestReindex", "RayTestReduce",
+    "RayTestSparse",
+)
 PAIR_SPLIT_FILES = (
     "PairSplitOrbit", "PairSplitRead", "PairSplitClock", "PairSplitStable", "PairSplitPath",
     "PairSplitDelay", "PairSplitBoundary", "PairSplitChange", "PairSplitLevels",
@@ -534,7 +554,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -557,7 +577,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
