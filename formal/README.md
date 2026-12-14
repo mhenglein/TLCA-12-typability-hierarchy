@@ -96,13 +96,20 @@ The theorem `FrontierResearch.Problem5.F1.Q010.numeralPairKTyping` takes two nat
 
 ## Check it
 
-Use an installation of Lean and Lake with the pinned [toolchain](lean-toolchain). From the repository root, run:
+Run from the repository root with Lean and Lake from the pinned [toolchain](lean-toolchain).
 
-```sh
-python3 scripts/check_formal.py
-```
+| Command | What it checks |
+| --- | --- |
+| `python3 scripts/check_formal.py --edit` | Rebuild changed dependencies with Lake and check every listed axiom set. Skips kernel replay. |
+| `python3 scripts/check_formal.py --verify` | Reuse the local Lake cache, audit axioms and replay the audit and its imports in a fresh kernel. This is the default. |
+| `python3 scripts/check_formal.py --release` | Run full verification in a temporary copy of the current formal sources without the local Lake cache. |
 
-This builds the modules, checks the exact axiom list for every [audited declaration](audit.json), and compiles [the audit](AxiomAudit.lean). One `leanchecker --fresh AxiomAudit` pass replays those declarations and all their imports in a fresh kernel. Adding a theorem to the audit requires an entry in both files. [Fresh-clone instructions](../docs/reproduction.md)
+Use edit mode for feedback in a trusted checkout. Before reporting a proof as
+checked, run full verification. It checks that every listed module is included
+in the replay. Release mode includes uncommitted source changes.
+Use a clean commit for a reproducible release.
+
+The default command builds the modules, checks the exact axiom list for every [audited declaration](audit.json), and compiles [the audit](AxiomAudit.lean). One `leanchecker --fresh AxiomAudit` pass replays those declarations and all their imports in a fresh kernel. Adding a theorem to the audit requires an entry in both files. [Fresh-clone instructions](../docs/reproduction.md)
 
 ## Lowering one higher-order constructor
 
