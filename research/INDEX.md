@@ -1198,7 +1198,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C294: A schedule on sites turns overlapping words into single letters](../research/claims/C294.md) (established)
   - Owner: unassigned
-  - Next: Can we remove the intermediate order increase and preserve positive orders on cycles?
+  - Next: C297 saves one order for positive bounds. What happens at zero for general overlaps?
 
 - [C295: Local agreement suffices for bounded walks to characterize descent under a site schedule](../research/claims/C295.md) (established)
   - Owner: unassigned
@@ -1207,6 +1207,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C296: Terminal elimination preserves descent and defeats necessity of site schedules](../research/claims/C296.md) (established)
   - Owner: unassigned
   - Next: Can several inputs or nonempty words be eliminated by a related exact reduction?
+
+- [C297: Single letters preserve each positive order on scheduled sites with local color agreement](../research/claims/C297.md) (established)
+  - Owner: unassigned
+  - Next: Does the forward direction always hold at zero with several words per color?
+
+- [C298: Exact finite interpolation of simultaneous closed substitutions at mixed kinds](../research/claims/C298.md) (established)
+  - Owner: unassigned
+  - Next: Which prescribed open images can be realized by one action?
+
+- [C299: Arbitrary sending suffixes preserve positive orders for separated codes while a receiving suffix can change every order](../research/claims/C299.md) (established)
+  - Owner: unassigned
+  - Next: How many distinct fixed-order typing conditions can a single pair express?
 
 ## Experiments
 

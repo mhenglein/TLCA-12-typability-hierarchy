@@ -11439,7 +11439,7 @@
       "status": "established",
       "path": "research/claims/C294.md",
       "owner": "",
-      "next_step": "Can we remove the intermediate order increase and preserve positive orders on cycles?",
+      "next_step": "C297 saves one order for positive bounds. What happens at zero for general overlaps?",
       "depends_on": [
         "C280",
         "C293"
@@ -11514,6 +11514,83 @@
       ],
       "reviews": [
         "reviews/2026-12-14-overlap.md"
+      ]
+    },
+    {
+      "id": "C297",
+      "title": "Single letters preserve each positive order on scheduled sites with local color agreement",
+      "status": "established",
+      "path": "research/claims/C297.md",
+      "owner": "",
+      "next_step": "Does the forward direction always hold at zero with several words per color?",
+      "depends_on": [
+        "C294",
+        "C295",
+        "C298"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SpectrumTest.lean",
+        "bridge/TLCA12/SpectrumStop.lean",
+        "bridge/TLCA12/SpectrumRow.lean",
+        "bridge/TLCA12/SpectrumPack.lean",
+        "bridge/TLCA12/SpectrumCongr.lean",
+        "bridge/TLCA12/SpectrumFactor.lean",
+        "bridge/TLCA12/SpectrumTerm.lean",
+        "bridge/TLCA12/SpectrumEdge.lean",
+        "bridge/TLCA12/SpectrumReduce.lean",
+        "bridge/TLCA12/SpectrumTemplate.lean",
+        "bridge/TLCA12/SpectrumRestore.lean",
+        "bridge/TLCA12/SpectrumCriterion.lean",
+        "paper/positive-orders.tex",
+        "output/pdf/positive-orders.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-spectrum.md"
+      ]
+    },
+    {
+      "id": "C298",
+      "title": "Exact finite interpolation of simultaneous closed substitutions at mixed kinds",
+      "status": "established",
+      "path": "research/claims/C298.md",
+      "owner": "",
+      "next_step": "Which prescribed open images can be realized by one action?",
+      "depends_on": [
+        "C269",
+        "C287",
+        "C294"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SpectrumLabels.lean",
+        "bridge/TLCA12/SpectrumConsistent.lean",
+        "bridge/TLCA12/SpectrumCombine.lean",
+        "bridge/TLCA12/SpectrumExact.lean",
+        "paper/positive-orders.tex",
+        "output/pdf/positive-orders.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-spectrum.md"
+      ]
+    },
+    {
+      "id": "C299",
+      "title": "Arbitrary sending suffixes preserve positive orders for separated codes while a receiving suffix can change every order",
+      "status": "established",
+      "path": "research/claims/C299.md",
+      "owner": "",
+      "next_step": "How many distinct fixed-order typing conditions can a single pair express?",
+      "depends_on": [
+        "C280",
+        "C297"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SpectrumAppend.lean",
+        "bridge/TLCA12/SpectrumSharp.lean",
+        "paper/positive-orders.tex",
+        "output/pdf/positive-orders.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-spectrum.md"
       ]
     }
   ]
