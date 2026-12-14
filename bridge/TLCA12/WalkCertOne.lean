@@ -47,7 +47,7 @@ theorem later (s : KSub K K) (x : KVar K k) (l : k.order ≤ 1) :
   rw [fixed (i+1) (by omega),fixed i e]
   exact (close q).eval (iterate s N (.var x)) (fun ⦃j⦄ _ => (close q).zeros j)
 
-private theorem uniform (V : List Kind) (P : ∀ ⦃k⦄, KVar V k → Nat → Prop)
+theorem uniform (V : List Kind) (P : ∀ ⦃k⦄, KVar V k → Nat → Prop)
     (h : ∀ ⦃k⦄ (x : KVar V k), ∃ d, ∀ i ≥ d, P x i) :
     ∃ N, ∀ ⦃k⦄ (x : KVar V k), P x N := by
   suffices ∃ N, ∀ i ≥ N, ∀ ⦃k⦄ (x : KVar V k), P x i by

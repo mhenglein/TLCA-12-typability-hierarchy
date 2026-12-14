@@ -37,9 +37,12 @@ This is internal review. It carries no external endorsement.
   reductions, the growth obstruction and construction, the ternary
   probe, the all-orders reduction and prefix cancellation. The
   second-order four-place relation and effective coding argument also
-  received independent review as ordinary proofs. The opening summary
-  now distinguishes them from the Lean results. No proof blocker was
-  found.
+  received independent review as ordinary proofs. A further readback
+  covered the subsequent Lean proof of the second-order estimate in
+  WalkCertFamily, Quad, Profiles, Cost and Two. It confirmed that
+  the context order alone bounds the exponential growth, with no final
+  substitution, and that the double-exponential family has least order
+  three. No proof blocker was found.
 
 ## Repairs and controls
 

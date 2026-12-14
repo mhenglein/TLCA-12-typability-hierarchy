@@ -9,17 +9,17 @@ and shared walk derivations. On infinite graphs the walk conditions can
 hold vacuously while the least order is arbitrarily large or no order
 works. For the chains below the exact obstruction to existence at *some*
 finite order is growth beyond every fixed-height exponential tower of a
-linear function. The exponential chain has least order **two**. Every
-finite fragment works in System F. Each individual variable judgement
-can use just three visible arrows.
+linear function. The exponential chain has least order **two** and the
+double-exponential chain has least order **three**. Every finite
+fragment works in System F. Each individual variable judgement can
+use just three visible arrows.
 
 This is a working record. See the [review](../reviews/2026-12-14-walk-certificates.md),
 [code and commands](../experiments/walk-certificates/README.md) and
-[standalone import](../bridge/TLCA12/WalkCert.lean). The finite producer
-and its cost analysis, the sharper second-order bound and the argument
-about computable codes have ordinary proofs here. Lean checks the verifier,
-the consequences of acceptance, the infinite growth and prefix criteria,
-the first-order bound, the uniform reduction and a separate
+[standalone import](../bridge/TLCA12/WalkCert.lean). The ordinary
+proofs here cover the finite producer, its cost and the argument about
+computable codes. Lean checks the verifier, the consequences of acceptance, the infinite growth and prefix criteria,
+the first- and second-order bounds, the uniform reduction and a separate
 total decision procedure combining the verifier with
 [PR #305](https://github.com/mhenglein/TLCA-12-typability-hierarchy/pull/305).
 That comparison uses the PR's pinned sources in isolation.
@@ -515,8 +515,9 @@ of grades, since the first coordinate would decrease forever.
 
 ## A sharper second-order estimate
 
-The following is an **ordinary proof** about the spine interpretation.
-It refines the Lean bounds by one level at order two. For a fixed proper
+The following proof refines the general growth bound by one level at
+order two. Lean verifies [the estimate and its consequences](../bridge/TLCA12/WalkCertTwo.lean).
+For a fixed proper
 $A$ and endosubstitution $\sigma$ in a finite context of order at most
 two, set $v_n=v(A\sigma^n)$, with no final substitution. Then
 $v_n\le 2^{a+bn}$ for some natural $a,b$. In particular $B_1$ is
@@ -614,6 +615,43 @@ induction now gives $1+v_k\le 2^{a+bk}$, since $i<j$. Apply this
 at $A=X_0$ and use the spine identity. Sufficiency is the already
 verified $q=1$ construction. The lower bound for the double exponential
 uses the same tower separation with $q=1$.
+
+### How the checked argument avoids erasure
+
+Lean proves the same bound directly in Peng's semantics. A
+[family of evaluations](../bridge/TLCA12/WalkCertFamily.lean) is related
+at ground kind by any predicate on vectors closed under the zero vector
+and adding one. The usual preservation lemma for these predicates
+replaces normalization of the erased language. Require arguments of the
+[four-place relation](../bridge/TLCA12/WalkCertQuad.lean) to be
+self-related for every family test. Every closed evaluation at zero
+has this property. At order one take the index set of all input tuples
+and the predicate “constant or a column plus a fixed natural”. This
+gives the required selectors directly.
+
+The [finite profiles](../bridge/TLCA12/WalkCertProfiles.lean) use
+arbitrary vectors $p,z$ for offsets and constants. For one response
+$f(p,z)$ say it uses position $j$ if $p_j\le f(p,z)$ for **all** inputs.
+The [cost predicate](../bridge/TLCA12/WalkCertCost.lean) says that
+either at every input changing $z$ alone can change the result, or the
+result is independent of $z$ and bounded, after adding one, by a fixed
+multiple of $1+g(p,z)$ for any $g$ using at least the same positions.
+The multiplier may depend on $f,g$. This predicate contains all
+constant-argument columns $z_j$ and zero, and is closed under successor
+and under adding a projection offset. In the last case a comparison
+function $g$ must also dominate that offset, so increasing the factor
+by one suffices.
+
+The first case freezes by the ternary probe. The responses are
+pointwise nondecreasing in time by lifting $\le$ from zero. Hence every
+ever-used position remains used, and finitely many positions per
+profile give a common time $i$ for comparing $i+1$ with $i$. The
+formal four-place bound uses $u+1\le(C+1)(v+1)$ and likewise for the
+primed pair. Frozen responses are self-related. The result is a
+[uniform multiplicative step](../bridge/TLCA12/WalkCertTwo.lean)
+for every proper input. Iteration gives the exponential bound on
+$1+v_n$ globally by monotonicity, with only the finite ambient kind
+context required to have order at most two.
 
 ## Dependencies, limitations and next question
 
