@@ -247,6 +247,24 @@ OFFSETS += ["TLCA12.Offset.LiftSite." + n for n in (
     "Example.sites_acyclic", "Example.universal_descent", "Example.feasible_two",
     "Example.no_feasible_three",
 )]
+OFFSETS += ["TLCA12.Offset.Spectrum." + n for n in (
+    "low", "high", "fromConv", "chain", "move", "abstractTest", "appTest", "properSub",
+    "Stop.bound", "Stop.fit", "Stop.sub", "Stop.dummySub", "Stop.projSub", "Stop.select",
+    "small", "read", "fits", "fitMix", "fitPack", "pick", "Stop.congr", "factor", "supply",
+    "term", "edge", "reduce", "uniform", "closeLetters", "letters_iff", "extract", "machine",
+    "single", "necessary", "representatives", "sumSub_left", "sumSub_right", "splitVar",
+    "sumSub_fits", "sumSub_left_sub", "sumSub_right_sub", "sumSub_commute", "closedLocal",
+    "closedOuter", "sumAction_seq_left", "sumAction_seq_right", "combine", "literal",
+    "interpolation", "restore", "tagged", "realizeAll", "realize", "back", "uniform_iff",
+    "templates_iff", "spectrum", "consistent", "sched", "append_iff", "separated", "noSchedule",
+    "receive",
+)]
+SPECTRUM_FILES = (
+    "SpectrumTest", "SpectrumStop", "SpectrumRow", "SpectrumPack", "SpectrumCongr",
+    "SpectrumFactor", "SpectrumTerm", "SpectrumEdge", "SpectrumReduce", "SpectrumTemplate",
+    "SpectrumLabels", "SpectrumConsistent", "SpectrumCombine", "SpectrumExact",
+    "SpectrumRestore", "SpectrumCriterion", "SpectrumAppend", "SpectrumSharp",
+)
 LIFT_SITE_FILES = (
     "LiftSiteGraph", "LiftSiteWalk", "LiftSitePort", "LiftSiteProbe", "LiftSiteTrim",
     "LiftSiteCopies", "LiftSiteBind", "LiftSiteChoice", "LiftSiteAction", "LiftSitePack",
@@ -438,7 +456,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -461,7 +479,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
