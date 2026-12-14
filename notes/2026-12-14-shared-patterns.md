@@ -1,5 +1,9 @@
 # Shared arrow patterns at the two ends of a substitution test
 
+## Current result
+
+The [exact criterion](../bridge/TLCA12/PatternCriterion.lean) has passed strict Lean on the research branch. It covers arbitrary finite graphs of the form below, finite lists of visible patterns and the equivalent variable test. No strict zero return is necessary and sufficient at every positive constructor order. At zero, all strict returns connected by a strict descent must also have the same sign. Thus there are exactly three possibilities. No order works, every order works, or precisely the positive orders work. The historical proposals below led to this proof. Only the direct construction is used.
+
 ## Question
 
 Fix a finite list of pairs of binary arrow trees over proper-type holes. Fill every occurrence of a hole with the same type in a common finite context. Allow one substitution σ on the left and one substitution τ on the right. They must commute up to constructor β at every proper type. At which constructor orders can all pairs agree? One exposed arrow judgement on a variable can enforce these equations, by pairing the two lists under arrows. No local term choice can erase a hole. This strengthens #298 by specifying the permitted form of a new declaration. Failure here need not persist for unrestricted declarations.
@@ -81,3 +85,13 @@ The [surface problem](../bridge/TLCA12/PatternForm.lean) has a finite list of pa
 For a single variable use with fewer than four visible arrows in total, [order zero suffices whenever any order works](../bridge/TLCA12/PatternSize.lean). With two leaves on one side, distinct names allow independent instantiations. For a repeated name and three leaves on the other side, the repeated image has to match an arrow and a leaf. That leaf cannot be either child of the arrow by normal-form height. Otherwise a direct proper-type assignment works. [The example](../bridge/TLCA12/PatternMinimum.lean) attains four arrows and two names simultaneously. This cost counts the visible pattern syntax, leaving the fillings and actions unrestricted. The terms have one variable node. These bounds do not measure the smallest closed term in Peng's endomorphism hierarchy.
 
 The branch proofs pass strict Lean. Full review and both audits are pending.
+
+## Necessity and the sharp list cost
+
+For the [all-order obstruction](../bridge/TLCA12/PatternNecessarySafe.lean), observe the β-normal form of the assigned type after i applications of σ followed by j of τ. A link of weight k takes this observation to the same normal form at i−k, j+k, once i and j are sufficiently large. Each composition increases the threshold by a finite amount. Arrow cancellation preserves this property. A descent strictly decreases height, so returning at weight zero is impossible. The first attempt to express this with an auxiliary subterm relation and a nonnegative threshold was left incomplete. The proof uses an integer threshold, one composition rule for binary relations and the height inequality directly.
+
+[At zero](../bridge/TLCA12/PatternAlignedZero.lean) ordinary tree addresses persist. Every strict descent has one nonempty address that works at all sufficiently large powers. The two powers can be shifted in opposite directions only if the resulting repeated-address conditions are consistent. [C324](../research/claims/C324.md) rules out a descent between opposite signs. Normalization higher up need not preserve a repeated address. The example uses precisely this extra freedom.
+
+For [a list](../bridge/TLCA12/PatternCost.lean) with fewer than two arrows total, all strict returns pass through a common arrow vertex if any exist. This gives a way back between any two returns. Opposite signs are then impossible without a zero return. The two pairs of the first check attain the lower bound.
+
+A necessary caution in [#298](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/298) is that a new labelling can abandon every visible arrow here. The present criterion constrains the syntax that must be retained and does not settle the unrestricted commuting versus receiving question. The inductive graph relations range over all integer shifts. A separately verified executable test remains useful.
