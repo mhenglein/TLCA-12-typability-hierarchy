@@ -12127,6 +12127,166 @@
       "reviews": [
         "reviews/2026-12-14-backward-walks.md"
       ]
+    },
+    {
+      "id": "C322",
+      "title": "Partial universal closure removes the supplier action at any fixed order",
+      "status": "established",
+      "path": "research/claims/C322.md",
+      "owner": "",
+      "next_step": "For which higher-order substitutions does this factorization exist?",
+      "depends_on": [
+        "C300"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SpanTestPrefix.lean",
+        "bridge/TLCA12/SpanTestRead.lean",
+        "bridge/TLCA12/SpanTestLocal.lean",
+        "bridge/TLCA12/SpanTestFactor.lean",
+        "bridge/TLCA12/SpanTestSplit.lean",
+        "paper/disjoint-actions.tex",
+        "output/pdf/disjoint-actions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-disjoint-actions.md"
+      ]
+    },
+    {
+      "id": "C323",
+      "title": "A commuting solution with no advancing intermediate and both blocks essential",
+      "status": "established",
+      "path": "research/claims/C323.md",
+      "owner": "",
+      "next_step": "Can larger examples force several distinct quantified parameters in any local reinterpretation?",
+      "depends_on": [
+        "C322",
+        "C316"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SpanTestRigid.lean",
+        "bridge/TLCA12/SpanTestExample.lean",
+        "bridge/TLCA12/SpanTestTwoBlocks.lean",
+        "paper/disjoint-actions.tex",
+        "output/pdf/disjoint-actions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-disjoint-actions.md"
+      ]
+    },
+    {
+      "id": "C324",
+      "title": "A repeated tree address forces unequal powers and excludes opposite cycles",
+      "status": "established",
+      "path": "research/claims/C324.md",
+      "owner": "",
+      "next_step": "Which other substitution algebras admit this repeated-address argument?",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/SpanTestTree.lean",
+        "bridge/TLCA12/SpanTestAddress.lean",
+        "bridge/TLCA12/SpanTestIter.lean",
+        "bridge/TLCA12/SpanTestReach.lean",
+        "bridge/TLCA12/SpanTestVisit.lean",
+        "bridge/TLCA12/SpanTestRecur.lean",
+        "bridge/TLCA12/SpanTestPower.lean",
+        "bridge/TLCA12/SpanTestWindow.lean",
+        "bridge/TLCA12/SpanTestLocation.lean",
+        "bridge/TLCA12/SpanTestBalance.lean",
+        "bridge/TLCA12/SpanTestDirection.lean",
+        "bridge/TLCA12/SpanTestPeriod.lean",
+        "paper/disjoint-actions.tex",
+        "output/pdf/disjoint-actions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-disjoint-actions.md"
+      ]
+    },
+    {
+      "id": "C325",
+      "title": "Commuting first-order substitutions factor through disjoint actions",
+      "status": "established",
+      "path": "research/claims/C325.md",
+      "owner": "",
+      "next_step": "Can the finite construction be obtained directly with an effective bound on its size?",
+      "depends_on": [
+        "C324"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SpanTestCut.lean",
+        "bridge/TLCA12/SpanTestEvaluate.lean",
+        "bridge/TLCA12/SpanTestHeads.lean",
+        "bridge/TLCA12/SpanTestAgree.lean",
+        "bridge/TLCA12/SpanTestFailure.lean",
+        "bridge/TLCA12/SpanTestDescent.lean",
+        "bridge/TLCA12/SpanTestTotal.lean",
+        "bridge/TLCA12/SpanTestPure.lean",
+        "bridge/TLCA12/SpanTestActions.lean",
+        "bridge/TLCA12/SpanTestShift.lean",
+        "bridge/TLCA12/SpanTestLimit.lean",
+        "bridge/TLCA12/SpanTestTreeFactor.lean",
+        "bridge/TLCA12/SpanTestImplement.lean",
+        "paper/disjoint-actions.tex",
+        "output/pdf/disjoint-actions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-disjoint-actions.md"
+      ]
+    },
+    {
+      "id": "C326",
+      "title": "Commuting pairs and receiving-only retyping coincide in System F",
+      "status": "established",
+      "path": "research/claims/C326.md",
+      "owner": "",
+      "next_step": "Can an action using constructor functions separate C from R at a positive order?",
+      "depends_on": [
+        "C322",
+        "C325"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SpanTestRender.lean",
+        "bridge/TLCA12/SpanTestNatural.lean",
+        "bridge/TLCA12/SpanTestSource.lean",
+        "bridge/TLCA12/SpanTestFaithful.lean",
+        "bridge/TLCA12/SpanTestAlphabet.lean",
+        "bridge/TLCA12/SpanTestSpell.lean",
+        "bridge/TLCA12/SpanTestSlots.lean",
+        "bridge/TLCA12/SpanTestSupport.lean",
+        "bridge/TLCA12/SpanTestBlocks.lean",
+        "bridge/TLCA12/SpanTestImplement.lean",
+        "bridge/TLCA12/SpanTestZero.lean",
+        "bridge/TLCA12/SpanTestLocalOrder.lean",
+        "paper/disjoint-actions.tex",
+        "output/pdf/disjoint-actions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-disjoint-actions.md"
+      ]
+    },
+    {
+      "id": "C327",
+      "title": "Exact implication and optimal tests for uniform substitution words in System F",
+      "status": "established",
+      "path": "research/claims/C327.md",
+      "owner": "",
+      "next_step": "How many labellings are needed if the words can vary by port?",
+      "depends_on": [
+        "C300",
+        "C302",
+        "C303",
+        "C326"
+      ],
+      "evidence": [
+        "bridge/TLCA12/SpanTestClasses.lean",
+        "bridge/TLCA12/SpanTestImplication.lean",
+        "bridge/TLCA12/SpanTestTests.lean",
+        "bridge/TLCA12/SpanTestMinimum.lean",
+        "paper/disjoint-actions.tex",
+        "output/pdf/disjoint-actions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-disjoint-actions.md"
+      ]
     }
   ]
 }

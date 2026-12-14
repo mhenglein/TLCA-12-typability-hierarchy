@@ -1,0 +1,812 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{Separating commuting substitutions in System~F}
+\author{TLCA 12 typability hierarchy project}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose the output of one term must serve as the input of
+another after applying two commuting substitutions, one at
+each end. In Curry-style System~F the supplier substitution
+can always be removed. We retain every term and every use,
+even in an infinite network. The key is a factorization of
+commuting substitutions on finite trees. If one image contains the other at a fixed proper
+address, two unequal powers agree after a delay. This prevents two
+opposite directions of growth along a single branch. We can
+then represent the substitutions by actions on disjoint sets
+of fresh parameters and quantify just one set. As an application
+we characterize implication between uniform pairs of substitution
+words. For each wiring, at most two fixed normal labellings detect
+every failed implication. We determine the minimum number.
+\end{abstract}
+
+\section{The question}
+
+Peng proved that a pure term typable in \(F_\omega\) already has
+a typing at constructor order one. He also proved that asking
+for a type \(A\to A\) restores a strict hierarchy
+\cite{peng,tlca}. Thus even a single equality between the
+input and output can matter. We study a relaxation in which
+each end may specialize its type.
+
+Write \(A\preceq B\) if \(z:A\vdash z:B\). Suppose that
+at every link in a network the declared output \(A\) and the
+required input \(B\) must satisfy
+\begin{equation}\label{eq:link}
+                   A\sigma\preceq B\tau .
+\end{equation}
+The same commuting substitutions \(\sigma,\tau\) act at
+all the links. May we require \(\sigma\) to be the identity?
+\emph{Yes, in System~F.} We can change the local types and
+the receiving substitution while keeping all the programs.
+
+For a first example, let \(\sigma\) replace \(X\) by
+\(X\to X\), and let \(\tau\) replace \(Y\) by \(Y\to Y\).
+They fix each other's variables. A supplier can offer
+\(\forall X.A\) and let the client recover the effect of
+\(\sigma\) by instantiation. The variable \(Y\) stays free
+for \(\tau\) to act on. Binding both variables would lose
+this freedom.
+
+In general there need be no such partition of the given
+parameters. We construct one after changing parameters
+twice. The change \(f\) applies to the local derivations,
+and \(h\) applies to the link derivations. In order of
+application the equations are
+\begin{equation}\label{eq:square}
+                   \sigma h=f\theta,\qquad
+                   \tau h=f\rho .
+\end{equation}
+The two new actions \(\rho,\theta\) operate on disjoint
+blocks. Quantifying the block of \(\theta\) will give the
+result. The main difficulty is to obtain \emph{finite}
+solutions of \eqref{eq:square}. One cannot simply run a
+substitution backwards.
+
+\section{Types, links and partial closure}\label{sec:types}
+
+We use Curry-style type assignment. Terms have variables,
+application and abstraction. At order zero the types are
+\[
+        A,B ::= X \mid A\to B \mid \forall X.A .
+\]
+Type abstraction and instantiation have no term syntax.
+Generalization requires the parameter to be absent from the
+free parameters of the term context. Instantiation may use
+any type, including a universal type. All substitutions are
+simultaneous and avoid capture.
+
+For the statements at order \(r\), we use Peng's
+calculus~\cite{peng,lean}. Kinds are \(\star\) and \(j\to k\),
+with orders \(0\) and \(\max(1+\operatorname{ord}(j),
+\operatorname{ord}(k))\). Constructors additionally admit
+kinded abstraction and application. Universal quantifiers
+may bind a parameter of any allowed kind. Types are
+constructors of kind \(\star\). Conversion is constructor
+\(\beta\)-conversion. Bound every kind used in a derivation
+by \(r\), including those in instantiations. We write
+\(A\preceq_r B\) for the full variable judgement at this
+order. It is transitive by substitution of derivations,
+and is preserved by fitting constructor substitutions.
+
+\begin{definition}\label{def:wire}
+A wiring consists of sets of vertices \(V\) and ports \(E\),
+a supplier \(s(e)\in V\) for each port, and a finite ordered
+list \(L_v\) of ports at each vertex. A labelling assigns a
+pure term to some or all vertices, using the slot positions
+as its free variables. A solution chooses a common finite
+kind context \(K\), output types \(A_v\) and input types
+\(B_e\). At every labelled vertex we require
+\[
+                (B_e)_{e\in L_v}\vdash_r m_v:A_v .
+\]
+We also require \(A_{s(e)}\sigma\preceq_r B_e\tau\)
+at \emph{every} port. Lists may repeat ports. A port may
+serve many vertices or none. The sets may be empty or
+infinite. Context, types and both endosubstitutions must
+fit the order bound.
+\end{definition}
+
+Write \(\mathcal U\) for solvability with arbitrary
+\(\sigma,\tau\), \(\mathcal C\) when they must commute on
+all proper types up to conversion, and \(\mathcal R\) when
+\(\sigma\) is the identity. Ordinary sharing \(\mathcal O\)
+uses \(A_{s(e)}\) itself at each slot, with no separate
+\(B_e\). These are classes of labellings on a given wiring
+at a given order. All the choices in a solution are
+existential. Immediately
+\[
+   \mathcal O\subseteq\mathcal R\subseteq\mathcal C
+                         \subseteq\mathcal U .
+\]
+
+\begin{theorem}\label{th:main}
+For every wiring, \(\mathcal C=\mathcal R\) at order zero.
+More generally, at any order \(r\), a commuting solution
+yields a receiving-only solution at order \(r\) if every
+parameter in \(K\) has kind \(\star\) and both substitutions
+fit order zero.
+The local types and derivations in this last assertion may
+use the full order \(r\).
+\end{theorem}
+
+\begin{lemma}[Partial closure]\label{lem:close}
+At any fixed order take a solution of \eqref{eq:link}.
+Let \(P,Q\) be disjoint finite lists of new parameters
+and \(f,h\) substitutions from \(K\) into that context.
+Let \(\rho\) act on \(P\), lifted to fix \(Q\), and let
+\(\theta\) fix \(P\). If \eqref{eq:square} holds up to
+conversion on each variable of \(K\) and all data fit
+the bound, the labelling belongs to \(\mathcal R\).
+\end{lemma}
+
+\begin{proof}
+Offer \(\forall Q.A_v f\) at \(v\) and use
+\(\forall Q.B_e f\) at port \(e\). Here \(\forall Q\)
+binds the whole list in context order. Act on each local
+derivation by \(f\). From a newly quantified input,
+instantiate at the fresh parameters \(Q\) to recover
+\(B_e f\). Substitute these variable derivations into the
+local proof and generalize the output over \(Q\).
+No new input has a free parameter from \(Q\).
+
+For a link write \(A=A_{s(e)}\), \(B=B_e\). Act by \(h\)
+on its original derivation. By congruence we obtain
+\[
+                 (Af)\theta \preceq_r (Bf)\rho .
+\]
+Instantiate the prefix of \(\forall Q.Af\) according to
+\(\theta\), which fixes \(P\). Generalize over \(Q\)
+on the right. Since the images of \(\rho\) use only \(P\),
+the result is \((\forall Q.Bf)\rho\), as required.
+\end{proof}
+
+The argument even permits different \(h\) and \(\theta\)
+at each port if the two equalities hold there on the
+respective endpoint types. Only the displayed variable
+use after instantiation is essential. This lemma makes
+no commutation assumption.
+
+\section{Delayed occurrences in finite trees}\label{sec:trees}
+
+We now prove the algebraic result behind \cref{th:main}.
+A tree has free leaves in a finite set \(K\), binary arrows,
+unary universal nodes and rigid index leaves. An index \(n\)
+refers to the binder \(n+1\) levels out among the enclosing
+universal nodes. A tree is scoped at depth \(l\) if each
+index is in range with \(l\) ambient binders. A substitution
+maps each free name to a tree scoped at depth zero.
+It preserves and reflects scope at each depth, since it
+changes only free leaves. Intermediate subtrees need not
+be scoped at depth zero.
+
+\begin{theorem}[Disjoint actions]\label{th:factor}
+Let \(\sigma,\tau\) be commuting substitutions on these
+trees. There are finite disjoint alphabets \(P,Q\), maps
+\(f,h\) from \(K\) to trees over \(P\cup Q\), and
+substitutions \(\rho\) on \(P\) and \(\theta\) on \(Q\)
+such that \eqref{eq:square} holds literally, extending
+each action by the identity on the other alphabet.
+All images are scoped at depth zero.
+\end{theorem}
+
+The proof occupies this section and the next. We first
+isolate the reason that a single branch cannot force both
+directions of growth.
+
+\subsection{The repeated address}
+
+An address is a finite word of child choices. Write \(T|_p\)
+for the subtree there and \(p^n\) for repeated concatenation.
+Any existing address survives substitution, with its subtree
+acted on by that substitution.
+
+\begin{lemma}\label{lem:power}
+Let \(S,R\) commute. If
+\((DS)|_p=DR\) at a nonempty address \(p\), then there
+exist integers \(0\le a<b\) and \(m\ge0\) such that
+\[
+                     (DR^m)S^a=(DR^m)R^b .
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(H_i=DR^i\). Commuting the actions and following
+one more copy of \(p\) gives by induction
+\begin{equation}\label{eq:down}
+                   (H_i S^n)|_{p^n}=H_{i+n}.
+\end{equation}
+In the finite tree \(H_i\), follow \(ppp\cdots\).
+One must encounter a free variable. Otherwise the path
+would be blocked at a rigid leaf or a missing child,
+contradicting \eqref{eq:down} for large \(n\).
+
+Record that variable and the residual prefix of \(p\)
+at which it occurs. Only finitely many such records exist.
+Take one occurring infinitely often. Choose a visit \(i\)
+with the fewest complete copies of \(p\) before the leaf,
+and then another visit \(j>i\). Let \(u\) be the address
+at visit \(i\). For the recorded variable \(Z\) and some
+\(a\ge0\),
+\[
+                 H_i|_u=Z,\qquad H_j|_{p^a u}=Z .
+\]
+Inspect \(H_j S^a\) at \(p^a u\). The second occurrence gives
+\(ZS^a\). By \eqref{eq:down} the same subtree is
+\(H_{j+a}|_u\). Since \(H_{j+a}=H_iR^{j+a-i}\),
+the subtree at \(u\) is \(ZR^{j+a-i}\). Put \(b=j+a-i>a\).
+
+Apply \(S^n\) to this equality, commuting it past \(R^b\).
+Thus \(ZS^n\) satisfies the same power identity. Choose \(n\)
+large enough that \(u\) is a prefix of \(p^n\). In \(H_i S^n\)
+the subtree at \(u\) is \(ZS^n\), and that at \(p^n\) is
+\(H_{i+n}\). The identity passes to this latter subtree at
+its fixed address. Take \(m=i+n\).
+\end{proof}
+
+\subsection{Relative time}
+
+For \(i,j\ge0\) put \(T[i,j]=T\sigma^i\tau^j\). Write
+\(T\succeq^p_k U\), for \(k\in\mathbb Z\), if
+\begin{equation}\label{eq:time}
+              T[i,j]|_p=U[i-k,j+k]
+              \quad\text{for all sufficiently large }i,j .
+\end{equation}
+The two indices grow independently. We evaluate only at
+nonnegative powers. One instance with all four indices
+nonnegative suffices, since postcomposition increases
+either index on both sides. For the empty address write
+\(T\sim_k U\). The shift reverses sign on reversing
+an equality. In particular
+\begin{equation}\label{eq:swap}
+                        X\sigma\sim_{-1}X\tau .
+\end{equation}
+
+Containments compose by concatenating addresses and adding
+shifts. They also cancel along a fixed prefix. If
+\(T\succeq^p_k U\) and \(T\succeq^{pq}_l W\), then
+\(U\succeq^q_{l-k}W\). Both statements follow from
+\eqref{eq:time} by increasing the two lower bounds as needed.
+In particular, two composite trees equal at a shift have the
+same root symbol and corresponding children equal at that
+shift. Shifted equality preserves scope at every depth.
+
+Call \(T\succeq^p_k T\) with \(p\ne\epsilon\) a
+\emph{cycle}. Its shift cannot be zero, since a finite tree
+cannot be its own proper subtree. For an empty address a
+nonzero shift is called a \emph{period}.
+
+\begin{definition}\label{def:sign}
+Give a tree \(T\) the sign \(+\) if some \(0\le a\le b\),
+\(b>0\), satisfy
+\[
+                 T[i,j]\sigma^a=T[i,j]\tau^b
+                 \quad\text{for all sufficiently large }i,j .
+\]
+Give it the sign \(-\) by the same rule with the two
+substitutions exchanged. A tree can have both signs or
+neither.
+\end{definition}
+
+\begin{lemma}\label{lem:sign}
+Each sign passes to all delayed subtrees in
+\eqref{eq:time}. A positive cycle forces just \(+\) at its
+root, and a negative cycle just \(-\). A period forces both.
+\end{lemma}
+
+\begin{proof}
+Equality of the two powers passes to the corresponding
+subtree at \(p\). The fixed shift of the lower bounds has
+no effect on eventual equality.
+
+Suppose the cycle shift is \(d>0\). Set
+\(S=\sigma^d,\ R=\tau^d\), and \(D=T[n,n]\) for any
+sufficiently large \(n\). Applying \eqref{eq:time} at
+\((n+d,n)\) gives \((DS)|_p=DR\).
+By \cref{lem:power}, some delayed \(D\) satisfies an
+equality of powers with exponents \(da<db\).
+This gives \(+\), since the identity persists under both
+actions. If \(-\) also held, choose \(n\) large enough
+that \(D\tau^a=D\sigma^b\) for \(a\le b,\ b>0\)
+with the exponents of that sign. Iterating the equality
+\(d\) times by commutation gives \(DR^a=DS^b\).
+By \eqref{eq:down}, \(DS^b\) properly contains \(DR^b\).
+Counting nodes gives the contradiction
+\[
+                    |DS^b|>|DR^b|\ge |DR^a|=|DS^b|.
+\]
+The middle inequality holds because substituting for a leaf
+cannot decrease the number of nodes. Interchange the two
+actions for negative shifts. At an empty address the same
+calculation with a positive period \(d\) gives
+\(D\sigma^d=D\tau^d\), hence both signs.
+\end{proof}
+
+In particular no cycle can reach one of the opposite
+direction. Moreover, if \(T\) has exactly one sign, for
+each fixed \(U\) there is at most one \(k\) with
+\(T\sim_k U\). Two different shifts would give a period.
+
+\section{Two independent times}\label{sec:eval}
+
+A positive cycle forces an increase of time on descent.
+A negative one forces a decrease. We therefore use a
+separate coordinate for each. We first allow names
+\((X,l)\in K\times\mathbb Z\) in each of two disjoint
+blocks \(P,Q\). We will need only finitely many of them.
+
+\subsection{Evaluation}
+
+Fix a large integer \(M\). We define \(E(T,i,j)\) for
+arbitrary integer times \(i,j\). The first time governs
+\(P\), the second \(Q\). The rules below describe finite
+evaluations, with existence still to be proved.
+\begin{enumerate}
+\item If \(T\) has just the sign \(-\), consider all
+  \((X,-i-k)\) with \(T\sim_k X\) and \(-i-k>M\).
+  If this set is nonempty, stop with a leaf of \(P\)
+  chosen from it.
+\item If \(T\) has just \(+\), use the same rule for \(Q\)
+  with pairs \((X,j+k)\) satisfying \(T\sim_k X\)
+  and \(j+k>M\).
+\item Otherwise, including when the relevant set is empty,
+  choose any nonvariable tree \(U\) with \(T\sim_k U\)
+  for some \(k\). Retain its root symbol and evaluate
+  its children at \((i+k,j+k)\). A rigid index has no
+  children. If no such tree exists, return the fixed
+  closed type \(I=\forall X.X\).
+\end{enumerate}
+Use a fixed choice function on nonempty sets of eligible
+names in the first two rules. We refer to these stops as
+cuts. Negating the first time in the \(P\)-rule lets both
+rules use the same upper threshold. The times here are
+two copies of the relative position along the sequence
+of shifts. A shift \(k\) adds \(k\) to both copies. In
+\eqref{eq:time} the coordinates instead count powers
+of the two actions, so one decreases as the other increases.
+
+\begin{lemma}\label{lem:unique}
+Any successful evaluation is unique. If \(T\sim_k U\),
+then the possible results at \((T,i,j)\) and
+\((U,i+k,j+k)\) coincide. An evaluation of a tree scoped
+at depth \(l\) is scoped at that depth.
+\end{lemma}
+
+\begin{proof}
+The two configurations have identical sets of eligible
+names by addition of shifts. In the absence of a cut they
+allow the same composite choices with adjusted shifts,
+giving identical times on corresponding children.
+Thus we can transport any evaluation between them.
+Compare two evaluations by induction on the first.
+At a cut the fixed choice forces the answer. Otherwise
+the default case is common to both, or the two chosen
+trees have the same root and their children agree up to
+the difference of the shifts. Transport the evaluations
+of those children and apply induction. Scope follows
+by the same induction, increasing the depth by one under
+a universal node.
+\end{proof}
+
+\begin{lemma}\label{lem:total}
+Every configuration admits a finite evaluation.
+\end{lemma}
+
+\begin{proof}
+Call a configuration bad if it has no finite evaluation.
+A bad configuration cannot cut. If its tree is composite,
+choose the tree itself at shift zero. Some child must be
+bad. Descending in this finite tree leads to a bad free
+variable, since an index can be evaluated.
+
+At any bad variable, a composite choice must exist, or
+the default would apply. In the chosen tree, descend as
+above to a bad variable. We have obtained a nonempty
+address with some shift \(k\), and both times increase by
+\(k\). Continuing would give an infinite sequence of bad
+variables. Since \(K\) is finite one variable \(X\) occurs
+infinitely often.
+
+Any two visits to \(X\) in order give a cycle by composition.
+All these shifts must have the same strict sign by
+\cref{lem:sign}. If positive, the second times at the visits
+strictly increase and eventually exceed \(M\). The choice
+\(X\sim_0 X\) then forces a \(Q\)-cut. If negative, the
+first times strictly decrease and their negatives force
+a \(P\)-cut. Both contradict badness.
+\end{proof}
+
+\subsection{Action of a unit change}
+
+If a tree has sign \(-\), this sign persists below it.
+There can be no \(Q\)-cut there, and evaluation is
+independent of \(j\). Similarly, sign \(+\) removes
+dependence on \(i\) and excludes all \(P\)-leaves.
+These assertions include the case of both signs and
+follow by induction on an evaluation.
+
+Define \(\rho\) on \(P\) and \(\theta\) on \(Q\) by
+\[
+\begin{aligned}
+  (X,l)_P\rho   &= E(X,-l+1,0)\big|_P,\\
+  (X,l)_Q\theta &= E(X,0,l-1)\big|_Q .
+\end{aligned}
+\]
+Here the restriction replaces leaves of the other block
+by \(I\). It makes the definitions total even on names
+that cannot arise as cuts.
+
+\begin{lemma}\label{lem:shift}
+Extending the actions by identity on the other block gives
+\[
+       E(T,i,j)\rho=E(T,i+1,j),\qquad
+       E(T,i,j)\theta=E(T,i,j-1).
+\]
+\end{lemma}
+
+\begin{proof}
+Increasing \(i\) cannot create a \(P\)-cut and leaves
+\(Q\)-cuts unchanged. At a \(P\)-cut with chosen pair
+\((X,l)\), we have \(T\sim_k X\) and \(l=-i-k\).
+The new value is therefore
+\[
+         E(X,i+1+k,j+k)=E(X,-l+1,0).
+\]
+The unused time drops out because \(X\) has sign \(-\).
+There are no \(Q\)-leaves to replace. At an uncut node
+use the same composite choice and apply induction to
+the children, or retain the default. This proves the
+first equation. Decreasing \(j\) cannot create a
+\(Q\)-cut. At an existing one, \(l=j+k\) and the new
+value is \(E(X,0,l-1)\). The same induction proves
+the second equation.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:factor}]
+Choose \(M\) so large that no cut applies at times
+\((0,1)\) at any subterm of any \(X\sigma\) or \(X\tau\).
+There are finitely many such subterms and variables.
+Only a subterm with exactly one sign can cut, and for
+each variable it has at most one shift to that variable.
+Take \(M\) to be the maximum of \(0\) and all the
+values \(-k,1+k\) for those finitely many shifts \(k\).
+
+Put
+\[
+                h(X)=E(X,0,1),\qquad
+                f(X)=E(X\sigma,0,2).
+\]
+At \((0,1)\) evaluation distributes over the original
+images by following their syntax down to the free leaves.
+By \cref{lem:unique,lem:shift} and \eqref{eq:swap},
+\[
+\begin{aligned}
+       f(X)\theta &= E(X\sigma,0,1)=(X\sigma)h,\\
+       f(X)\rho   &= E(X\tau,-1,1)\rho
+                    = E(X\tau,0,1)=(X\tau)h .
+\end{aligned}
+\]
+
+Finally retain the finitely many names occurring in all
+the \(f(X)\). Replace all other names by \(I\) in the
+\(h(X)\) and in the images of the retained names.
+This applies the same replacement to both sides of
+each equation. In particular, neither action is ever
+applied to a discarded leaf of \(f(X)\). The equations
+survive, scope is preserved, and each action still uses
+only its own block.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main}]
+A constructor fitting order zero has no application,
+since the function would have positive kind order.
+It has no constructor abstraction for the same reason,
+and all universal binders have kind \(\star\). Its syntax
+therefore gives exactly a scoped tree. Substitution on
+these trees agrees with constructor substitution, since
+images have no escaping local indices. In particular
+the two composites on each variable are normal.
+Commutation up to conversion gives literal equality
+by uniqueness of constructor normal forms~\cite{lean}.
+The actions then commute on all trees, even those with
+external indices, by induction.
+
+Read the finite alphabets of \cref{th:factor} as lists
+of fresh type parameters. The two equations on trees
+give \eqref{eq:square} on each variable of the original
+context. All new data fit order zero. They also fit any
+higher local bound \(r\). Now apply \cref{lem:close}.
+The converse inclusion at order zero takes the supplier
+action to be the identity.
+\end{proof}
+
+\section{Why the two blocks matter}\label{sec:example}
+
+Consider one vertex with a single input from itself.
+Use the independent duplications of \(X\) and \(Y\)
+from the introduction. Put
+\[
+ \begin{aligned}
+     A&=X\to Y\to Y, & B&=(X\to X)\to Y,\\
+     L&=(X\to X)\to Y\to Y, & m&=\lambda x.\lambda y.z(\lambda w.x).
+ \end{aligned}
+\]
+Then \(z:B\vdash m:A\) and \(A\sigma=L=B\tau\).
+Here \(\lambda w.x\) has type \(X\to X\).
+We may take \(f=h=\mathrm{id}\), bind \(X\), and let
+the receiving substitution duplicate \(Y\). Thus the
+same normal term has a receiving-only solution.
+
+We recall two facts about the calculus. First, a variable
+judgement between exposed arrow types forces their domains
+to agree up to conversion, and likewise their codomains.
+In Peng's variable inversion~\cite{lean}, a normal source
+arrow has no initial quantifier to instantiate. Any remaining
+quantified prefix is vacuous and must be empty at an exposed
+target arrow. Normal-form equality gives the two claims.
+
+Second, the right-spine value \(\nu\) counts arrows on
+the right, ignoring universal binders and interpreting
+type variables at zero. At higher kinds interpret
+abstraction and application by functions and evaluation,
+and use constant zero recursively. This is Peng's
+conversion-invariant value. Substitution cannot lower it.
+One proves this by lifting the order on natural numbers to
+functions taking related arguments to related results and
+inducting on constructors. Thus generalization preserves
+the value and instantiation cannot lower it.
+Following the head variable through an application loses
+at most one unit and each enclosing abstraction adds at
+least one. In the example any result has value at least
+\(\nu(B)+2-1\) when the input has type \(B\), whatever
+that input type. Hence ordinary sharing fails even in
+\(F_\omega\).
+
+\begin{proposition}\label{prop:both}
+For these particular declarations \(A,B\), suppose
+\((Af)\theta\preceq_r(Bf)\rho\) with kind-preserving
+substitutions. Here \(f\) maps into \(P,Q\), \(\rho\) acts
+on \(P\) and fixes \(Q\), and \(\theta\) fits \(r\) and
+fixes \(P\). Both blocks must be nonempty. The lower bound
+requires no separate order assumption on \(f,\rho\).
+Moreover, no
+intermediate \(L\preceq_r T\preceq_r L\) admits
+\(T\sigma^n\preceq_r T\sigma^{n+d}\) with \(n\ge0,d>0\).
+\end{proposition}
+
+\begin{proof}
+If \(Q\) is empty, \(\theta\) is the identity. Comparing
+domains gives \(U\equiv U\rho\to U\rho\) for \(U=Xf\).
+If \(P\) is empty, comparing codomains gives
+\(U\equiv U\theta\to U\theta\) for \(U=Yf\).
+Both contradict the spine value. For the intermediate,
+apply \(\sigma^n\) to its first comparison and
+\(\sigma^{n+d}\) to its second. Transitivity through the
+assumed advance yields
+\(L\sigma^n\preceq_r L\sigma^{n+d}\). The domains have
+values \(n+1\) and \(n+d+1\), contradicting arrow inversion.
+\end{proof}
+
+Our earlier \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44d860a3c81eb4c858ecee5214a7cdd0d3b501c2/output/pdf/iterated-types.pdf}{criterion by advancing intermediates}
+requires the existence of a suitable witness when there
+are finitely many vertices or finitely many ports. This
+example shows why failure for the supplied witness does
+not decide that existence question.
+
+\section{What uniform comparisons express}\label{sec:classes}
+
+Fix a wiring and vary a single pair of words \(a,b\) used
+at every port. Each letter denotes an endosubstitution on
+the common parameter context. A reflexive symmetric
+dependence relation specifies which pairs of letters may
+fail to commute. Independent letters must commute on all
+proper types up to conversion. Words act from left to right,
+with the empty word acting as identity. We compare
+\(A_{s(e)}a\preceq_0 B_e b\) at every port.
+
+A test \(D\) specifies an alphabet with decidable equality,
+its dependence relation and the two words. Let \(P_D\)
+mean that \(b\) is a prefix of \(a\), and \(J_D\) that
+\(a,b\) admit a common right extension. Both conditions
+allow swaps of adjacent independent letters. Equivalently
+for \(J_D\), the two projections to each dependent pair
+of letters must be comparable by prefix
+\cite{messner}. We write \(D(p)\) for existence of a
+solution on labelling \(p\). Types and letter actions
+may be chosen anew for each test.
+
+\subsection{Three classes}
+
+In the incidence graph draw an edge from \(s(e)\)
+to \(v\) for every \(e\in L_v\). Write \(H\) if lengths
+of directed walks ending at each vertex are bounded
+by a number depending on that vertex. Write \(S\) if
+there is no walk of length two. Thus \(S\) implies \(H\).
+For finite graphs \(H\) is acyclicity.
+
+\begin{lemma}[Earlier uniform results]\label{lem:old}
+The following results are from the project's
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/44d860a3c81eb4c858ecee5214a7cdd0d3b501c2/output/pdf/word-pairs.pdf}{paper on word pairs}.
+\begin{enumerate}
+\item If \(P_D\) holds, the class is \(\mathcal O\).
+  If \(a\) is a strict prefix of \(b\), it is \(\mathcal R\).
+  For \(J_D\) with incomparable prefixes it is \(\mathcal C\).
+  For incompatible words it is \(\mathcal U\).
+\item When \(H\) holds, \(\mathcal C=\mathcal O\).
+  Otherwise a fixed total normal labelling with two nodes
+  in every term passes exactly the tests with \(\neg P_D\).
+\item When \(S\) holds, \(\mathcal U=\mathcal O\).
+  There is a fixed total normal labelling which passes
+  exactly the tests with \(S\lor\neg J_D\).
+\end{enumerate}
+\end{lemma}
+
+We recall how the witnesses work. If \(H\) fails,
+each vertex with unbounded incoming walks has a predecessor
+with the same property, by finite arity. Return that input
+under one abstraction and use identity elsewhere. The
+receiving action \(X\mapsto X\to X\) works. Ordinary types
+would strictly decrease in spine value along the chosen
+predecessors. The second witness places
+\(\Delta=\lambda x.xx\) in the first field of a Church
+triple, collects first projections of the inputs in its
+second field, and tests the entries of the inputs' second
+fields by self-application in the third. Along two
+composable edges, a common extension allows substitution
+and cutting to expose \(\Delta\Delta\). Incompatible
+words permit separate choices for those fields. The
+cited paper gives the constructions and the reductions
+from words, including unused ports.
+
+\begin{corollary}\label{cor:three}
+In System~F the class of \(D\) is
+\[
+ \begin{cases}
+      \mathcal O & P_D,\\
+      \mathcal R & \neg P_D \text{ and } J_D,\\
+      \mathcal U & \neg J_D .
+ \end{cases}
+\]
+The first two classes coincide exactly under \(H\), the
+last two exactly under \(S\).
+\end{corollary}
+\begin{proof}
+Apply \cref{th:main} to the two compatible cases of
+\cref{lem:old} outside \(P_D\). The two normal witnesses
+give strictness when the stated conditions fail. All
+three classes are realized by word tests on any wiring.
+Use two empty words for \(\mathcal O\), two distinct
+independent singleton letters for \(\mathcal C=\mathcal R\),
+and two distinct dependent singleton letters for
+\(\mathcal U\).
+\end{proof}
+
+\subsection{Implication and the optimal number of witnesses}
+
+\begin{theorem}\label{th:implies}
+For two tests \(D,F\), even over different alphabets,
+\(D(p)\) implies \(F(p)\) on every partial labelling
+if and only if both conditions below hold.
+\begin{align*}
+     \neg H &\ \Longrightarrow\ (P_F\Longrightarrow P_D),\\
+     \neg S &\ \Longrightarrow\ (J_F\Longrightarrow J_D).
+\end{align*}
+There is a fixed set of total normal labellings detecting
+every failed implication. Its minimum size, even allowing
+arbitrary partial labellings as witnesses, is
+\[
+  \begin{cases}
+    0 & S,\\
+    1 & H\text{ and }\neg S,\\
+    2 & \neg H .
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{cor:three}, an implication fails precisely when
+the source class is strictly larger than the target.
+Moving from a larger class to a smaller one crosses at
+least one of the strict inclusions
+\(\mathcal O\subseteq\mathcal R\subseteq\mathcal U\).
+The first condition forbids crossing the first strict
+inclusion, the second forbids crossing the second.
+The corresponding witnesses of \cref{lem:old} detect
+each crossing. When both inclusions are strict, no
+one labelling can detect both reverse implications.
+It would have to belong to \(\mathcal R\) to separate it
+from \(\mathcal O\), and lie outside \(\mathcal R\)
+to separate \(\mathcal U\) from it. The other two cases
+follow immediately.
+\end{proof}
+
+For example, a single loop needs two witnesses. A
+two-edge chain needs one, and a single edge between
+two distinct vertices needs none. The count concerns
+membership observations on fixed labellings. It does
+not supply a decision procedure for typing an arbitrary
+labelling.
+
+\section{Related work and limits}
+
+Uniform semi-unification asks, for given terms \(s,t\),
+whether \(s\alpha\beta=t\alpha\) for some substitutions
+\(\alpha,\beta\). Oliart and Snyder~\cite{oliart} use
+weighted links and cycles to handle powers of the matching
+substitution. Smolka and Tebbi~\cite{smolka} treat equations
+with explicit substitution variables under an anchoring
+condition. Our input to \cref{th:factor} is a pair of
+commuting substitutions already given on a finite alphabet.
+We obtain simultaneous equations for \emph{all} variables
+and separate the two residual actions. Our argument uses
+two independent delays and a repeated-address identity.
+It gives neither a principal solution nor a complexity
+bound for semi-unification.
+
+The proof uses classical choice. In particular we have
+given no algorithm for deciding the eventual equalities.
+At positive order a constructor application may reduce
+after substitution. An address can disappear, and the
+size argument in \cref{lem:sign} need no longer apply
+to normal forms. Whether \(\mathcal R=\mathcal C\)
+with unrestricted positive-order actions remains open.
+The fixed-order question is separate from Peng's
+typability collapse and endomorphism hierarchy.
+
+\section{Formal verification}
+
+For \cref{lem:close} see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestLocal.lean\#L12}{term rule},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestLocal.lean\#L21}{link rule},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestFactor.lean\#L32}{portwise version} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestFactor.lean\#L45}{factorization criterion}.
+The example includes the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestExample.lean\#L61}{typing},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestExample.lean\#L83}{ordinary obstruction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestTwoBlocks.lean\#L28}{free} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestTwoBlocks.lean\#L15}{bound} requirements,
+and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestTwoBlocks.lean\#L57}{failure of advancement}.
+
+The tree argument through the two actions uses only Lean's
+initial library. The main steps are
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestPower.lean\#L30}{unequal powers},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestWindow.lean\#L23}{delayed occurrence},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestBalance.lean\#L25}{inheritance of a sign},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestDirection.lean\#L29}{existence} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestDirection.lean\#L39}{exclusion} of signs,
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestPeriod.lean\#L33}{opposite cycles},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestCut.lean\#L13}{boundary names},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestAgree.lean\#L20}{uniqueness},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestTotal.lean\#L27}{totality},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestTotal.lean\#L48}{scope},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestShift.lean\#L20}{raising},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestShift.lean\#L34}{lowering} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestTreeFactor.lean\#L20}{the two equations}.
+This last result still allows an infinite set of possible names.
+
+For the finite part of \cref{th:factor} the proof goes
+directly to kinded syntax. It checks the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestSource.lean\#L53}{source representation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestFaithful.lean\#L54}{readback},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestSpell.lean\#L23}{commutation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestSupport.lean\#L40}{support restriction} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestImplement.lean\#L47}{supplier} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestImplement.lean\#L40}{receiver} equations.
+The resulting \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestZero.lean\#L20}{finite factors}
+give \cref{th:main} at
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestZero.lean\#L44}{order zero} and at
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestLocalOrder.lean\#L29}{higher local orders}.
+For \cref{cor:three,th:implies} see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestClasses.lean\#L27}{three conditions},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestImplication.lean\#L48}{implication criterion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestTests.lean\#L16}{two tests} and exact criteria for
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestMinimum.lean\#L10}{zero} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/ca13904b7e65ae67dfc015195743a58d0b5dabe0/bridge/TLCA12/SpanTestMinimum.lean\#L27}{at most one} test.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

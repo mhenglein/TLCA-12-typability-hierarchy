@@ -1308,6 +1308,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: For f(n) = n, can any labelling deny ordinary sharing while satisfying the comparisons?
 
+- [C322: Partial universal closure removes the supplier action at any fixed order](../research/claims/C322.md) (established)
+  - Owner: unassigned
+  - Next: For which higher-order substitutions does this factorization exist?
+
+- [C323: A commuting solution with no advancing intermediate and both blocks essential](../research/claims/C323.md) (established)
+  - Owner: unassigned
+  - Next: Can larger examples force several distinct quantified parameters in any local reinterpretation?
+
+- [C324: A repeated tree address forces unequal powers and excludes opposite cycles](../research/claims/C324.md) (established)
+  - Owner: unassigned
+  - Next: Which other substitution algebras admit this repeated-address argument?
+
+- [C325: Commuting first-order substitutions factor through disjoint actions](../research/claims/C325.md) (established)
+  - Owner: unassigned
+  - Next: Can the finite construction be obtained directly with an effective bound on its size?
+
+- [C326: Commuting pairs and receiving-only retyping coincide in System F](../research/claims/C326.md) (established)
+  - Owner: unassigned
+  - Next: Can an action using constructor functions separate C from R at a positive order?
+
+- [C327: Exact implication and optimal tests for uniform substitution words in System F](../research/claims/C327.md) (established)
+  - Owner: unassigned
+  - Next: How many labellings are needed if the words can vary by port?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

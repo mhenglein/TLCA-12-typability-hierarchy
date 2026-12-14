@@ -2,6 +2,12 @@
 
 [#298](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/298) follows [C316](../research/claims/C316.md) and [#288](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/288). The target is R, one receiving substitution at the original order, for the same labelling. This is distinct from ordinary sharing and from lowering the constructor order.
 
+## Result and corrections
+
+The [paper](../paper/disjoint-actions.tex) and [C322](../research/claims/C322.md) through [C327](../research/claims/C327.md) give the final argument and its scope. At order zero every commuting pair can be replaced by a receiving substitution alone, on arbitrary wiring. At positive orders we prove sufficient conditions. See the [review](../reviews/2026-12-14-disjoint-actions.md) for verification. The entries below record successive stages. Their provisional status statements refer to those stages.
+
+**The proposed quotient graph argument is unproved and wholly superseded.** Finitely many original subterms need not give finitely many time classes. The sketch did not justify all representative choices, recursion through mixed parts or the passage of powers to shifted descendants. The proof uses fixed addresses after two independent delays, then a single relation of finite evaluations. A return to a failing variable strictly reduces a natural distance to a cutoff, so there can be no infinite sequence of failures on a finite alphabet. There is no graph construction to justify. Only names in f need be retained, since names outside f are never arguments to the boundary actions in either equation.
+
 ## Proposed construction
 
 Write K for the source kind context. Actions apply in written order. Start with σ, τ on K and local types A(v), B(e) satisfying the common conditions of [C300](../research/claims/C300.md), in particular
@@ -139,4 +145,13 @@ At order zero [three](../bridge/TLCA12/SpanTestClasses.lean) reduces uniform wor
 
 [Two total normal labellings](../bridge/TLCA12/SpanTestTests.lean) witness every failed implication on a given wiring. These are the earlier two-node family (or identity if H holds) and the earlier two-step test. The [minimum number](../bridge/TLCA12/SpanTestMinimum.lean) of individual yes-or-no labelling tests needed to detect every failed implication is zero if S, one if H but not S, and two otherwise. The lower bound allows arbitrary partial tests. These assertions do not give a decision procedure for typing individual programs.
 
-[Positive local orders](../bridge/TLCA12/SpanTestLocalOrder.lean) are allowed if the parameter context and the two actions fit order zero. A higher-order action on a higher-kinded parameter is outside the argument. All 48 modules passed strict serial Lean at this stage. Final audits, independent review and integration pending.
+[Positive local orders](../bridge/TLCA12/SpanTestLocalOrder.lean) are allowed if every parameter in the common context has kind ★ and both actions fit order zero. A higher-order action on a higher-kinded parameter is outside the argument. All 48 modules passed strict serial Lean at this stage. Final audits, independent review and integration pending.
+
+## Two exploratory tests at positive order
+
+These calculations are on paper only. Neither separates the typing classes.
+
+1. At the unary kind, the identity and the substitution sending F to λX.F X commute. They coincide after application at a proper type. Bare F and λX.F X have distinct β-normal forms. Equality at all fully applied observations cannot in general be substituted for conversion at a functional kind. This pair itself factors with only free parameters, f and h the identity, and ρ the second action.
+2. Let H and F be unary. Write a ⋆ b for λX.a (b X). Fix H and send F to H ⋆ F under σ and to F ⋆ H under τ. Associativity up to β gives commutation. Use free unary parameters U,V and a unary parameter W to be bound. Take f = h with H sent to U and F sent to W ⋆ V. Let ρ fix U and send V to V ⋆ U. Let θ fix U,V and send W to U ⋆ W. Then σ h = f θ and τ h = f ρ up to β. This works even though both actions change F. Here θ mentions a free parameter, as permitted by the partial closure theorem.
+
+The next question is whether arbitrary higher-kinded actions always allow partial closure. Failure of a specific factorization would still leave open retyping with new declarations.
