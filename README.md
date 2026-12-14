@@ -4,6 +4,8 @@
 
 **[Read the main PDF](output/pdf/why-higher-order-types-can-disappear.pdf)** · [Editable LaTeX](paper/why-higher-order-types-can-disappear.tex) · [All LaTeX sources (ZIP)](output/latex/tlca12-sources.zip) · [Lean proof](bridge/TLCA12.lean) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Independent review](reviews/2026-12-12-companion.md)
 
+**Interim results · 14 December 2026.** [Finite walk certificates](notes/2026-12-14-walk-certificates.md) distinguish order zero, order one and impossibility for the shared arrow patterns. [Lean checks the certificates](bridge/TLCA12/WalkCert.lean). The algorithm and its running time have a separate [review](reviews/2026-12-14-walk-certificates.md).
+
 ## What does higher order add?
 
 It can preserve relationships between types and shorten proofs. The following results build on [Peng’s Lean development](https://github.com/Galuisss/fomega-typability-lean/tree/2225cccf2680b0c17fd527a4fefc0938a7318b00).
