@@ -27,3 +27,21 @@ Call n a drop at v when D(v,n+1) cannot supply D(v,n) at the given order. [The i
 If there is no ordinary solution, at every step n some supplier must have a drop. Otherwise the constant time n works. Over the first N+1 stages, allow any codes for schemes at a vertex that identify two only if the later supplies the earlier. [The sum of the sizes](../bridge/TLCA12/PairSplitCount.lean) of these lists of codes on d vertices must be at least d+N. Charge step n<N to the code at some dropping supplier at n. That code cannot recur there later. The d final codes are still available. This counts entries separately at each site. It gives no lower bound on the size of an arbitrary proof or an algorithm with symbolic sharing.
 
 [One self-loop](../bridge/TLCA12/PairSplitLimit.lean) attains N+1 entries. Choose output X → X, input X and receiving substitution X ↦ X → X. The delay returning its input under one binder cannot be typed ordinarily. With the same declarations and action the identity can, even though the same construction fails at every choice of times. Thus the types and substitutions alone cannot decide ordinary retypability of an individual term. Next test the analogous losses on the supplier side against reduction from C to R.
+
+## Matching a common step on the supplier side
+
+Use open types here, with the original kind parameters fixed. Write x:P ⊢ x:Q for the full variable judgement at the given order. For an integer d>0, ask at a port whether, at some time n,
+
+    x : A(src e) σ^(n+1) ⊢ x : B(e) τ σ^(n+d).
+
+The same d must work for all ports. Each success continues at all later n by substitution. With finitely many ports take a common n. Act on every local judgement by σ^(n+1) and retain only the receiving substitution σ^(d−1) followed by τ. This should give R by commutation. Without R, each positive d should therefore have a port failing at every n.
+
+Try a stronger consequence. A type T between A(src e)σ and B(e)τ in the variable judgement can advance by d whenever an earlier open iterate under σ supplies a later one d steps away. Shift this comparison forward and iterate it. Any positive multiple works. With finitely many ports take the product of the local positive advances. Thus failure of R should require a port where *every* intermediate type has no forward comparison at *any* distance, including both endpoints. Check the case of finite vertex set and infinite ports using the output types alone. Do not assume the reverse direction of a comparison fails or that these conditions suffice to distinguish C from R.
+
+## Checked on the research branch
+
+[One positive advance shared by all links](../bridge/TLCA12/PairSplitSkip.lean) suffices at every order. If the vertices or the ports are finite, failure of R requires a port failing at every time for each proposed advance. The port may depend on the advance. The [finite reduction](../bridge/TLCA12/PairSplitPorts.lean) keeps every used port and one representative per supplier when needed, so unused ports still have assignments.
+
+[Finite lists of intermediate types](../bridge/TLCA12/PairSplitBetween.lean) suffice on arbitrary networks if each admits a forward step. With finite vertices or finite ports, [R is exactly C with a witness](../bridge/TLCA12/PairSplitEnds.lean) where each link has some intermediate type with a forward step. The reverse construction has content for a given C witness. The easy direction uses the identity supplier action. If R fails, every C witness has a single port with no such intermediate. Neither original endpoint can have a forward step under σ there. This is a necessary condition for separation. Existence of a witness with no advancing intermediate does not rule out another witness.
+
+[The two-node lower bound](../bridge/TLCA12/PairSplitMinimum.lean) also holds in the marked setting. The next question is whether one can always obtain a witness with advancing intermediates, perhaps by closing only some parameters. The open and closed comparisons are very different. For an open type X under X ↦ X → X there is no automatic instantiation of its free parameter.
