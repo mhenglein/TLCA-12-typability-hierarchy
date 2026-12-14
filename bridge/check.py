@@ -298,6 +298,20 @@ OFFSETS += ["TLCA12.Offset.CrossTest." + n for n in (
     "sharing", "testNormal", "shortLocal", "shortHeights", "families_iff", "uniformPairs",
     "obstruction", "boundary",
 )]
+OFFSETS += ["TLCA12.Offset.PairSplit." + n for n in (
+    "Supplies.trans", "powerFit", "powerEq", "fits", "chain", "settle", "useAt", "ordinary",
+    "times", "lower", "ordinary_iff", "endless_iff", "obstruction", "solution", "small",
+    "boundary", "gap", "interval", "stable_iff", "le_time", "least", "timed_iff", "unbounded",
+    "every", "count", "finite_iff", "sameTypes", "minimum", "Jump.shift", "one", "restrictPorts",
+    "Jump.multiple", "common", "missing", "Between.jump", "finiteTypes", "badPort",
+    "Advances.sub", "obstructionOne", "one_iff",
+)]
+PAIR_SPLIT_FILES = (
+    "PairSplitOrbit", "PairSplitRead", "PairSplitClock", "PairSplitStable", "PairSplitPath",
+    "PairSplitDelay", "PairSplitBoundary", "PairSplitChange", "PairSplitLevels",
+    "PairSplitCount", "PairSplitFinite", "PairSplitLimit", "PairSplitMinimum", "PairSplitSkip",
+    "PairSplitPorts", "PairSplitSynchronize", "PairSplitBetween", "PairSplitEnds",
+)
 CROSS_TEST_FILES = (
     "CrossTestMix", "CrossTestIndex", "CrossTestTable", "CrossTestProgram", "CrossTestTypes",
     "CrossTestAccept", "CrossTestObserve", "CrossTestCut", "CrossTestReject",
@@ -520,7 +534,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -543,7 +557,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
