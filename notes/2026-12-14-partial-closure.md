@@ -101,3 +101,9 @@ The strict opposite-cycle obstruction and this cut construction are separate obl
     D T^m S^a = D T^m T^b.
 
 The proof does not need a comparison of depths for every consecutive pair of visits. Among the recurring marks (variable and residual prefix), use a visit with the least number of complete address copies, then any later visit with the same mark. The proof uses only Init. This is the strict-cycle ingredient. It does not yet give a factorization.
+
+### Comparing directions by power identities
+
+[Loc.noOpposite](../bridge/TLCA12/SpanTestPeriod.lean) now passes strict Lean. We use a simpler test in place of the two future predicates. Write Bias(σ,τ,T) if for some 0 ≤ a ≤ b with b positive, every sufficiently delayed image D of T has D σ^a = D τ^b. Here the two delays σ^i τ^j may vary independently above a common threshold. One equality for a particular delay suffices, by commutation. The test passes to all descendants, even when time shifts occur. A positive strict cycle implies Bias by the unequal-powers lemma. It excludes the reverse Bias by the size inequality. A nonzero period implies both tests. Thus exactly one true test suffices to allow cutting in its direction, with unique offsets and no risk of needing an opposite cut below it.
+
+Addresses are explicit in [Loc](../bridge/TLCA12/SpanTestWindow.lean). They support [composition and cancellation](../bridge/TLCA12/SpanTestLocation.lean). [Bias](../bridge/TLCA12/SpanTestBalance.lean) passes to every descendant, and [the obstruction](../bridge/TLCA12/SpanTestDirection.lean) applies to any proper self-occurrence. This also covers the degenerate stationary case, in which a renaming period may be present but gives no strict cycle. Pending review and audit. The evaluation, representation in finite contexts and connection with System F remain to be proved.
