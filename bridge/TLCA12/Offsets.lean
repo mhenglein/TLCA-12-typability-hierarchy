@@ -26,6 +26,9 @@ import TLCA12.CrossTestBoundary
 import TLCA12.PairSplitLimit
 import TLCA12.PairSplitEnds
 import TLCA12.RayTestSparse
+import TLCA12.SpanTestMinimum
+import TLCA12.SpanTestLocalOrder
+import TLCA12.SpanTestTwoBlocks
 import TLCA12.DualExamples
 
 /-! Simultaneous substitution paths, shared declarations and cut. -/

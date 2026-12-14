@@ -319,6 +319,61 @@ OFFSETS += ["TLCA12.Offset.RayTest." + n for n in (
     "finiteRoute", "finitePairs", "Small.few", "Small.mono", "reduced", "agreement_iff",
     "sparseOrder", "smallCounter", "sparseCriterion", "smallTest", "Comb.ordinary",
 )]
+OFFSETS += ["TLCA12.Offset.SpanTest." + n for n in (
+    "fit", "extendFits", "subst", "introAll", "read", "atPosition", "atSelf", "term", "link",
+    "one", "Through.apply", "perPort", "eliminateSupplier", "separate", "liftId", "allBound",
+    "allFree", "arrows", "noDescent", "Example.fs", "Example.fr", "Example.commute",
+    "Example.matchTypes", "Example.typing", "Example.split", "Example.noOrdinary",
+    "Example.normal", "Example.one", "Example.needsBound", "Example.needsFree",
+    "Example.blocked", "Tree.act_id", "Tree.act_act", "Tree.Closed.weaken", "Tree.closed_act",
+    "Tree.positive", "Tree.monotone", "Tree.At.sub", "Tree.At.boundNodes", "Tree.At.strict",
+    "Tree.At.join", "Tree.At.drop", "Tree.At.unique", "Tree.At.split", "Tree.run.add",
+    "Tree.run.eq_act", "Tree.run.mul", "Tree.run.mono", "Tree.At.runBoth", "Tree.Comm.symm",
+    "Tree.Comm.step", "Tree.Comm.run", "Tree.Comm.pow", "Tree.copies.add", "Tree.copies.long",
+    "Tree.copies.decompose", "Tree.through", "Tree.recurring", "Tree.leastCost", "Tree.revisit",
+    "Tree.marked", "Tree.descend", "Tree.meets", "Tree.aligned", "Tree.inheritEq",
+    "Tree.afterLeft", "Tree.delay", "Tree.unequal", "Tree.view.grow", "Tree.view.rev",
+    "Tree.Loc.make", "Tree.Loc.flip", "Tree.At.loc", "Tree.Loc.add", "Tree.Loc.drop",
+    "Tree.Loc.trans", "Tree.Loc.refl", "Tree.Loc.symm", "Tree.Loc.neZero", "Tree.Loc.swap",
+    "Tree.Bias.make", "Tree.Bias.pass", "Tree.view.left", "Tree.view.right", "Tree.Loc.turn",
+    "Tree.times", "Tree.strictGrowth", "Tree.Loc.forward", "Tree.Loc.noReverse",
+    "Tree.Loc.periodic", "Tree.Directed.pass", "Tree.Directed.unique", "Tree.Loc.oriented",
+    "Tree.Loc.noOpposite", "Tree.Boundary.pass", "Tree.Loc.boundaries", "Tree.Loc.cuts",
+    "Tree.Opened.pass", "Tree.Cut.bias", "Tree.Cut.excludes", "Tree.Cut.earlier",
+    "Tree.Opened.inward", "Tree.Blank.pass", "Tree.chooseEq", "Tree.Eval.pass", "Tree.view.act",
+    "Tree.scope", "Tree.Loc.scopeEq", "Tree.top.view", "Tree.Loc.topEq", "Tree.Blank.no",
+    "Tree.Eval.matchChild", "Tree.Eval.agree", "Tree.Bad.opened", "Tree.Bad.pass",
+    "Tree.Bad.leafBelow", "Tree.Bad.further", "Tree.Cut.self", "Tree.Lost.next",
+    "Tree.Lost.Desc.trans", "Tree.Lost.Desc.cheaper", "Tree.Lost.impossible", "Tree.total",
+    "Tree.evaluates", "Tree.Eval.eq", "Tree.Loc.values", "Tree.Eval.closed", "Tree.Bias.down",
+    "Tree.Eval.onlyFree", "Tree.Eval.onlyBound", "Tree.advance.ok", "Tree.retreat.ok",
+    "Tree.Cut.advanceAt", "Tree.Cut.retreatAt", "Tree.Eval.raise", "Tree.Eval.lower",
+    "Tree.Eventually.map", "Tree.Eventually.both", "Tree.Eventually.each", "Tree.noCut",
+    "Tree.noCuts", "Tree.distribute", "Tree.factor", "render.fits", "write.fits", "render.agree",
+    "render.closed", "render.sub", "write.sub", "write.ren", "render.actTree", "write.actTree",
+    "Covers.step", "atStar", "represents", "onto", "Reads.step", "Reads.back", "faithful",
+    "varStar", "enumerate", "assign.star", "assign.ok", "spell", "Spells.apply", "commuteTrees",
+    "asTrees", "kinds.bound", "slot.ok", "slot.keep", "fill.fits", "fill.outerVar",
+    "fill.atSlot", "render.leavesEq", "support.mem", "implements", "extend.outerVar",
+    "extend.weaken", "older.ok", "names.ok", "onOlder.ok", "onNewer.ok", "onNewer.fixes",
+    "Fixes.weaken", "freeClosed", "boundClosed", "olderEffect", "newerEffect", "freeEq",
+    "boundEq", "substitute", "zeroFactors", "zero", "constantWords", "again", "back", "three",
+    "prefixCompatible", "transfer", "shortProbe", "fromProbe", "implication", "twoTests",
+    "allSame", "sameWords", "optimal", "larger", "fitHigher", "Factors.higher",
+    "firstOrderActions",
+)]
+SPAN_TEST_FILES = (
+    "SpanTestPrefix", "SpanTestRead", "SpanTestLocal", "SpanTestFactor", "SpanTestSplit",
+    "SpanTestRigid", "SpanTestExample", "SpanTestTwoBlocks", "SpanTestTree", "SpanTestAddress",
+    "SpanTestIter", "SpanTestReach", "SpanTestVisit", "SpanTestRecur", "SpanTestPower",
+    "SpanTestWindow", "SpanTestLocation", "SpanTestBalance", "SpanTestDirection",
+    "SpanTestPeriod", "SpanTestCut", "SpanTestEvaluate", "SpanTestHeads", "SpanTestAgree",
+    "SpanTestFailure", "SpanTestDescent", "SpanTestTotal", "SpanTestPure", "SpanTestActions",
+    "SpanTestShift", "SpanTestLimit", "SpanTestTreeFactor", "SpanTestRender", "SpanTestNatural",
+    "SpanTestSource", "SpanTestFaithful", "SpanTestAlphabet", "SpanTestSpell", "SpanTestSlots",
+    "SpanTestSupport", "SpanTestBlocks", "SpanTestImplement", "SpanTestZero", "SpanTestClasses",
+    "SpanTestImplication", "SpanTestTests", "SpanTestMinimum", "SpanTestLocalOrder",
+)
 RAY_TEST_FILES = (
     "RayTestCount", "RayTestHeight", "RayTestSchedule", "RayTestLocal", "RayTestCore",
     "RayTestTerm", "RayTestAction", "RayTestSelect", "RayTestOrdinary", "RayTestMerge",
@@ -554,7 +609,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -577,7 +632,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
