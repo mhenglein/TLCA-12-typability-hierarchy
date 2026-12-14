@@ -275,6 +275,27 @@ OFFSETS += ["TLCA12.Offset.PairShape." + n for n in (
     "boundary", "two_ordinary", "one_ordinary", "one_boundary", "two_boundary", "free_boundary",
     "sharing", "universal_small",
 )]
+OFFSETS += ["TLCA12.Offset.WalkTest." + n for n in (
+    "last", "extend", "changeEnd", "derivative", "principal", "listOne", "enumerate", "swap",
+    "along", "after_eq", "representatives", "action", "table", "active", "feasible_iff",
+    "rowFits", "rowSub", "rowType", "rowNormal", "getType", "getSub", "getNeutral", "getSteps",
+    "readRow", "position", "marked", "sameProgram", "neutral", "normal", "covers", "clear_iff",
+    "inpFit", "inputFit", "typing", "localType", "agree", "wire", "accept", "reveal", "expose",
+    "reject", "fixed", "total", "avoid", "build", "criterion", "literal", "length_iff",
+    "truncate", "short_iff", "length_test", "long_iff", "necessary", "transfer", "invariant",
+    "sameWalks", "limit", "extendDivides", "size", "greatest", "extendEnd", "arrives_iff",
+    "least", "reached", "leastSchedule", "schedule_iff", "full_iff", "longest", "common_iff",
+    "colorFull", "forkNormal", "forkReject", "forkLiteral", "forkCounter", "obstruction",
+    "colorFinite", "ordinary_full", "binary", "common_sharing", "allNecessary", "boundary",
+)]
+WALK_TEST_FILES = (
+    "WalkTestLast", "WalkTestStates", "WalkTestRange", "WalkTestAction", "WalkTestTable",
+    "WalkTestLive", "WalkTestRows", "WalkTestProgram", "WalkTestShape", "WalkTestTyping",
+    "WalkTestAccept", "WalkTestCut", "WalkTestReject", "WalkTestCriterion", "WalkTestLength",
+    "WalkTestTransfer", "WalkTestLimit", "WalkTestMeet", "WalkTestSchedule",
+    "WalkTestUnbranched", "WalkTestFork", "WalkTestForkTyping", "WalkTestBinary",
+    "WalkTestBoundary",
+)
 PAIR_SHAPE_FILES = (
     "PairShapeLift", "PairShapeCycle", "PairShapeCount", "PairShapeBalance", "PairShapeRealize",
     "PairShapeDetect", "PairShapeExtract", "PairShapeFree", "PairShapeCriterion",
@@ -482,7 +503,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -505,7 +526,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
