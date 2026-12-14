@@ -404,6 +404,45 @@ OFFSETS += ["TLCA12.Offset.Pattern." + n for n in (
     "Graph.criterion", "Pairs.criterion", "Pairs.collapse", "Pairs.strict", "Pairs.size",
     "Pairs.variable_iff",
 )]
+OFFSETS += ["TLCA12.Offset.Pattern." + n for n in (
+    "Decision.Star.join", "Decision.Pivot.incoming", "Decision.Pivot.outgoing",
+    "Decision.pivot_closed", "Decision.Closed.keep", "Decision.Elim.closed",
+    "Decision.Elim.base", "Decision.Elim.le", "Decision.Step.down", "Decision.Step.before",
+    "Decision.Step.after", "Decision.child", "Decision.descent", "Decision.elim_iff",
+    "Decision.Price.either_iff", "Decision.Price.plus_iff", "Decision.Price.loop_iff",
+    "Decision.weight.add", "Decision.weight.zero", "Decision.Best.congr", "Decision.Best.either",
+    "Decision.Best.plus", "Decision.repeatTo", "Decision.Star.nonneg", "Decision.Best.loop",
+    "Decision.Exact.update", "Decision.Exact.compute", "Decision.Tag.rank.le",
+    "Decision.Tag.rank.merge", "Decision.Tag.rank.equal", "Decision.Tag.left",
+    "Decision.Tag.right", "Decision.Tag.rev", "Decision.Tag.add", "Decision.Tag.found",
+    "Decision.Tag.Sound.le", "Decision.Tag.Sound.merge", "Decision.Tag.Sound.neg",
+    "Decision.Tag.Sound.plus", "Decision.Tag.Sound.collect", "Decision.grid.mem",
+    "Decision.size.bound", "Decision.size.gain", "Decision.unstable", "Decision.stable",
+    "Decision.store.eq", "Decision.Input.closed", "Decision.Input.rounds_eq",
+    "Decision.Input.saved_eq", "Decision.Input.base_sound", "Decision.Input.Sound.descend",
+    "Decision.Input.Sound.more", "Decision.Input.link_sound", "Decision.Input.covers",
+    "Decision.Period.can_repeat", "Decision.Period.unlimited", "Decision.Input.link_best",
+    "Decision.Best.collect", "Decision.Input.first", "Decision.Input.stages_eq",
+    "Decision.Input.allWalks", "Decision.Best.present", "Decision.Best.low", "Decision.safe_iff",
+    "Decision.aligned_iff", "Decision.Input.minus", "Decision.Input.plus", "Decision.Input.both",
+    "Decision.Input.flip_iff", "Decision.Input.all_iff", "Decision.Input.zeroFree",
+    "Decision.Input.signs", "Decision.Input.correct", "Pairs.inParts", "Pairs.full",
+    "Pairs.input_graph", "Pairs.check_iff", "Pairs.judgement", "Decision.Tag.Bounded.up",
+    "Decision.Tag.Bounded.merge", "Decision.Tag.Bounded.neg", "Decision.Tag.Bounded.plus",
+    "Decision.Tag.Bounded.collect", "Decision.Input.baseBound", "Decision.Input.descendBound",
+    "Decision.Input.nextBound", "Decision.Input.roundBound", "Decision.Input.linkBound",
+    "Decision.Price.Bounded.up", "Decision.Price.Bounded.either", "Decision.Price.Bounded.plus",
+    "Decision.Price.Bounded.loop", "Decision.Price.Bounded.collect",
+    "Decision.Tag.Bounded.price", "Decision.costUpdate", "Decision.costCompute",
+    "Decision.Input.firstBound", "Decision.Input.limitBound", "Decision.Input.side_eq",
+    "Decision.Input.thresholds", "Decision.Input.magnitude", "Decision.Input.minimum",
+)]
+DECISION_FILES = (
+    "DecisionPivot", "DecisionDescent", "DecisionPrice", "DecisionLoop", "DecisionTag",
+    "DecisionWitness", "DecisionStop", "DecisionSeed", "DecisionCache", "DecisionAllLinks",
+    "DecisionLinkPrice", "DecisionOneStep", "DecisionObserve", "DecisionTest", "DecisionForms",
+    "DecisionTagBound", "DecisionPriceBound", "DecisionBounds",
+)
 PATTERN_FILES = (
     "PatternShape", "PatternExpr", "PatternBuild", "PatternCheck", "PatternApply", "PatternBeta",
     "PatternDraw", "PatternCode", "PatternNames", "PatternFixed", "PatternOperators",
@@ -664,7 +703,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, *DECISION_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -687,7 +726,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, *DECISION_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
