@@ -142,8 +142,9 @@ case of the width theorem. We include the argument to make the
 starting point of the hierarchy explicit.
 
 \begin{lemma}\label{lem:first}
-If \(K=[I]\) with \(\operatorname{ord}I\le 1\), then
-\eqref{eq:return} implies \(d=1\).
+Let \(s,t\) commute over \(K=[I]\) with
+\(\operatorname{ord}I\le 1\). Then \eqref{eq:return} implies
+\(d=1\), without restrictions on internal kinds in \(A,s,t\).
 \end{lemma}
 \begin{proof}
 Use the natural number observation \(w\) defined below. For a proper
@@ -596,7 +597,7 @@ The following links pin the Lean sources at \texttt{4353a62}.
 The two problems have separate definitions and proofs.
 \begin{itemize}
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterHierarchy.lean\#L14}{first-order obstruction}
-uses the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterFamily.lean\#L30}{width lower bound}.
+uses the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterCount.lean\#L58}{unit gain bound}.
 The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterParity.lean\#L80}{parity observation},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterStates.lean\#L67}{finite assignment count},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterPeriod.lean\#L30}{common period} and
