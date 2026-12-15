@@ -106,6 +106,14 @@ We use unique normal forms \(\operatorname{nf}\) and capture-avoiding
 substitution. We require \(Ast\equiv Ats\) for every proper \(A\)
 over \(K\), without any bound on this test.
 
+An expression has \emph{internal order at most \(r\)} when every
+kind occurring in it has order at most \(r\). Check each variable's
+kind, both parts of an application or arrow, the full function kind
+and body of an abstraction, and every universal binder kind and
+body, even for an unused binder. This test ignores unused context
+entries. For a full certificate the context and both substitution
+lists have their own order requirements.
+
 The typing rules are variable, application, abstraction, universal
 introduction with a fresh variable, universal elimination by a
 constructor and conversion. An order bound applies throughout the
@@ -376,9 +384,12 @@ as an argument. Readiness of that argument no longer gives the
 link to a fixed zero used above.
 
 \begin{corollary}\label{cor:price}
-For any solution of \eqref{eq:equation}, if a proper expression
-\(C\) of internal order at most two satisfies \(C\equiv L_n t^d\),
-then \(\ell(C)\ge d\).
+Fix \(K,f,s,t\) satisfying \eqref{eq:equation} and commutation.
+For any proper \(C\) over \(K\) of internal order at most two,
+\[
+ C\equiv (L_n[f])t^{\,2^n}\quad\Longrightarrow\quad \ell(C)\ge2^n .
+\]
+The exponent denotes repeated substitution on the filled reading.
 \end{corollary}
 \begin{proof}
 By \cref{lem:appear,th:dict}, a dictionary for \(C\) must cover
@@ -652,8 +663,12 @@ with \(i\le n\). The data include \(n+1\) fillings. The last line
 contains \(n+1\) occurrences of transformed fillings in \(U\) and
 \(n+2\) in \(V\), plus \(2n+1\) arrows, one variable and a rule tag.
 This gives the claimed lower bound. Set \(k=n\) for \(K=[J_n]\)
-and use the fixed construction of \cref{th:main}, which also
-qualifies in the two-action problem.
+and take the fixed construction of \cref{th:main}. Its identity
+right action commutes on every proper type and is already charged.
+It therefore qualifies in the two-action problem with exactly the
+same cost. Every bound \(r\ge3\) admits the identical data and
+proof lines, since increasing the bound preserves every kind
+inequality without changing a single expression.
 \end{proof}
 
 \section{Comparison and limits}
@@ -686,7 +701,10 @@ leaves open what happens with explicit sharing of subexpressions.
 
 \section{Formal verification}
 
-The following links fix the Lean source revision \texttt{92c552f}.
+The links fix the Lean source revision \texttt{92c552f}.
+Internal order is the recursive predicate \texttt{Con.Fits}.
+Certificates additionally require \texttt{Bounded} for the context
+and \texttt{KSub.Fits} for substitution images.
 \begin{itemize}
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/PatternTest.lean\#L12}{typing request},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/CostWritten.lean\#L20}{symbol count},
@@ -722,7 +740,11 @@ are reused. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterArityCost.lean\#L44}{arity estimate} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterWide.lean\#L44}{two-action cost bound} yield the
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterWide.lean\#L78}{matching rate} for the binary kind.
-The asymptotic notation summarizes the explicit inequalities.
+Lean gives the general two-action lower inequality and packages
+the fixed upper witness at order three. The preceding inclusion
+and monotonicity argument on paper extends the upper witness to
+both policies at every higher bound. The asymptotic notation
+summarizes these inequalities.
 \end{itemize}
 \verification{offsets}
 
