@@ -1382,7 +1382,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C340: A cubic written solution can force exponentially many distinct normal subtrees](../research/claims/C340.md) (established)
   - Owner: unassigned
-  - Next: For two moving actions can order two achieve polynomial written size before the extra right steps?
+  - Next: C352 gives polynomial cost before the extra steps. How soon are exponentially many distinct subtrees forced along the right action?
 
 - [C341: A finite interpretation bounds the delay of every fixed kind context](../research/claims/C341.md) (established)
   - Owner: unassigned
@@ -1427,6 +1427,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C351: One vector for all downward-closed rules and the rate for a common pool](../research/claims/C351.md) (established)
   - Owner: unassigned
   - Next: Does an allocation minimizing the test width have a constant-factor refinement for actual symbol costs?
+
+- [C352: Allowing both substitutions to move lowers the polynomial threshold to order two](../research/claims/C352.md) (established)
+  - Owner: unassigned
+  - Next: What is the best polynomial degree for the order-two two-action cost?
 
 ## Experiments
 

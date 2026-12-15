@@ -2,7 +2,7 @@
 
 15 December 2026 · [issue](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304) · [working record](../notes/2026-12-14-parameters.md) · base [6c6be16](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/6c6be160f5bba9e4928bae7c390a47a7c82f6348).
 
-This review covers C338–C351. The target is one variable with shared type patterns or a list of equations with common commuting actions. Xuyang Peng proved the original collapse and endomorphism separation. The comparison with his quantitative height separation, uniform semi-unification and grammar compression is in the papers. No priority claim for an existing doubling construction or an unrestricted retyping result is intended.
+This review covers C338–C352. The target is one variable with shared type patterns or a list of equations with common commuting actions. Xuyang Peng proved the original collapse and endomorphism separation. The comparison with his quantitative height separation, uniform semi-unification and grammar compression is in the papers. No priority claim for an existing doubling construction or an unrestricted retyping result is intended.
 
 ## Manuscript-first readings
 
@@ -50,6 +50,12 @@ A fifth independent AI reader first inspected the source at [468df74](https://gi
 
 The reader checked the revised proof against the declarations on cancellation, references, coverage and distinctness. The [final revision](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/20368d77a2ed350ea895002e81641e2075c163a9) includes their remaining clarification on the identity specialization. No change to the formal claims. This was an AI review, with no independent human referee.
 
+### Two actions · C352
+
+A separate AI reader first checked the ordinary argument before reading Lean. The first pass asked for explicit quantifiers over open arguments, the carry at wraparound, the square on unused components, the depth-one charge and the two small depths with no earlier times. The revised argument supplies the comparison under arbitrary further substitutions, the wrap equation, the backward step for every component and the literal ground instance of cost 24.
+
+The reader then compared the revision (SHA-256 `40e0650c12e4cb325013ccc5c57449cd949d5b1f1be096b213aba47c3f623dcc`) to [f80931b](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/f80931bafaaf32ac35652ad22ee48dbb8bd12e7e). The order quantifiers, open arguments, arithmetic bounds, path and edge equations agree. The reader found no mathematical counterexample. Two useful equivalences were previously implicit in the available declarations. [The added lemmas](../bridge/TLCA12/ParameterExpanded.lean) state the two-context expansion equivalence and the inversion for a written derivation at some cost. The manuscript identifies where weakening is suppressed and labels the arithmetic-carry failure as a finite Python check. The same reader checked the revised proof and appendix (`b87946723b8e5f713b228efe18a48f15a9dcb565fed6acc21031ff996441a53d`, before updating the PDF link) against [dda9354](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/dda93546d1987d158ef155cc9b25cca859ab2648). All four queries were resolved. The reader also checked the single paragraph in the size paper that updates the open problem. The theorem numbers and mathematical argument there are unchanged.
+
 ## Formal checks
 
 Lean 4.36.0, [Peng revision 2225ccc](https://github.com/Galuisss/fomega-typability-lean/commit/2225cccf2680b0c17fd527a4fefc0938a7318b00). PASS locally with `LEAN_NUM_THREADS=1` and `lean -j1 -DwarningAsError=true` on the new modules. The scoped runs reused built dependencies and made fresh exports on clean commits. Each used the project checker's package verification, declaration audit, Lean kernel replay and Nanoda. All passed. The only assumptions reported across the new roots were `propext`, `Classical.choice` and `Quot.sound`.
@@ -71,6 +77,8 @@ Lean 4.36.0, [Peng revision 2225ccc](https://github.com/Galuisss/fomega-typabili
 
 Each row selects only the roots added in that batch. Dependencies overlap, so the last column of counts must not be added. At [95ef08d](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/95ef08d891724dd49c661ea8bfe855be158bc2d1) the union of the receipts matched all 424 parameter roots in [the checker](../bridge/check.py), without duplicates. The source hashes matched all 72 modules, and both aggregate imports compiled strictly. At [3a80ba8](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/3a80ba8fd7c7a8eaeb1ddc138ab3bfde04c5eeab) [hosted checks](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7734516057) passed on the same tree for those first 424 roots. The [hosted checks on ef0ea44](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7735567999) passed for the first 501 roots. The [hosted checks on 13d8792](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7737243189) passed for the first 556 roots. The twelve scoped receipts cover 620 roots in 117 modules with matching source hashes. Both aggregate imports passed locally. The official commands below export a larger set of dependencies, so the hashes for those exports can differ.
 
+The [next hosted replay](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7739951899) covered the same 620 roots. At [866db31](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7741660803) the full hosted export covered 2,617 roots, including 783 under the parameter namespace. The 163 additional roots in 39 modules introduce the two-action construction. Lean and Nanoda replayed 18,078 declarations, export SHA-256 `8c654ae9bf6989d16512b84cff939510019217c33c130198375b57acd1fa47e8`. The local replay log for that group reached the checker verdicts, but the memory guard interrupted preparation of its receipt. We therefore use the full hosted receipt for those roots. The [hosted replay at 58e3ed1](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7745917570) covers 834 parameter roots. There were 51 further roots in twelve modules, including both supplementary equivalences. All previous dependency lists were unchanged. Lean and Nanoda replayed 18,196 declarations in all. Export SHA-256 `73518786121fe629819878aee1c3453bfd52127fb6c1778981e86d4e40031229`. I checked the [next clean export](https://github.com/mhenglein/TLCA-12-typability-hierarchy/actions/runs/49625576392) at [f6ee997](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/f6ee997725f2b7e08affb4dafd7a2e922316a030) as well. Its merged tree was identical to the branch, all 2,668 root dependency sets agreed and the export digest was unchanged. [Reproduction](https://github.com/mhenglein/TLCA-12-typability-hierarchy/actions/runs/49625575807) and the [previous collection of articles](https://github.com/mhenglein/TLCA-12-typability-hierarchy/actions/runs/49625576011) passed. All 69 downloaded files matched that revision. This evidence covers the formal basis of C352, before the new article.
+
 ## Direct checks
 
 - PASS for [11 Lean evaluations](../experiments/parameters/Boundaries.lean) including an empty list, bare names, a self equation, impossible pairs, the first two positive depths and the double example.
@@ -85,7 +93,9 @@ Each row selects only the roots added in that batch. Dependencies overlap, so th
 
 - PASS for [blocked fillings](../experiments/parameters/blocks.py). A separate interpreter evaluates named closures at 150 choices of depth, cap and width through depth nine. It tests each raw charge, the two readings and the use bound. The moved price substitutes the **upper bound** for the size of the shift, so the total estimate is conservative.
 - On all 296,674 allocation vectors with 0 ≤ uᵢ ≤ n for n = 1–5 and widths 1 through n+1, the coordinate and sum minima under the integer power constraints agreed with the predicted vector. The affine maximum also matched the direct sum at 4,225 pairs with 0 ≤ n ≤ 64 and 1 ≤ b ≤ 65. These checks enumerate integer vectors, not all type expressions.
-- Separate provisional [two-action check](../experiments/parameters/moving.py). For two carry implementations, 1,982 open squares per version and 10 pattern pairs per version passed. Another 1,403 squares and 8 pairs passed with the first bit already exposed. Removing the expansion from the arithmetic carry variant failed at an open two-argument symbol. This concerns a distinct question with t allowed to move.
+- PASS for the independent [two-action check](../experiments/parameters/moving.py). For two carry implementations, 1,982 open squares per version and 10 pattern pairs per version passed. Another 1,403 squares and 8 pairs passed with the first bit already exposed. Removing the expansion from the arithmetic carry variant failed at an open two-argument symbol. This concerns a distinct question with t allowed to move.
+
+- PASS for the [panel and prefix checks](../experiments/parameters/packed.py). The script uses sorted dyadic intervals and evaluates open expressions under lexical closures. All 20,592 arity and target cases, the empty-word and unrestricted-source counterexamples, and 245 decoded word comparisons at seven depths passed. The earlier failed decoding attempt is recorded in the [working note](../notes/2026-12-14-parameters.md).
 
 The bounded checks exercise the formulas and examples. They cannot prove minimality or termination on general input.
 
@@ -98,6 +108,7 @@ python3 scripts/reproduce.py --output "$(mktemp -d)/checks"
 python3 experiments/parameters/check.py
 python3 -B experiments/parameters/blocks.py
 python3 -B experiments/parameters/moving.py
+python3 -B experiments/parameters/packed.py
 LEAN_NUM_THREADS=1 python3 bridge/check.py --consequences
 (cd bridge && LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true ../experiments/parameters/Boundaries.lean)
 python3 paper/build.py --check
@@ -107,11 +118,12 @@ For just this area use `python3 bridge/check.py --offsets` in place of the full 
 
 ## Publication checks
 
-Each new editable article was built from an extracted clean source package with Tectonic 0.17.0 in deterministic mode. All 45 pages were rendered and visually checked, including changes after review. All 154 pinned local links were checked against their Git objects. The 113 distinct commit/file pairs still have the same bytes. Existing papers retain their original paths. The [standalone ZIP](../output/latex/tlca12-sources.zip) includes the bibliography, local style and [build instructions](../paper/BUILD.txt). Its 34 entries match all 31 editable articles and their three support files.
+Each new editable article was built from an extracted clean source package with Tectonic 0.17.0 in deterministic mode. All 55 pages were rendered and visually checked, including changes after review. All 185 pinned local links were checked against their Git objects. The 138 distinct commit/file pairs still have the same bytes. Existing papers retain their original paths. The [standalone ZIP](../output/latex/tlca12-sources.zip) includes the bibliography, local style and [build instructions](../paper/BUILD.txt). Its 35 entries match all 32 editable articles and their three support files.
 
 | PDF | Pages | URL annotations | SHA-256 |
 | --- | ---: | ---: | --- |
 | [Width](../output/pdf/parameter-width.pdf) | 9 | 37 | `602f8f05e4ba25c1b1a6911e239221948913d33c7daeb433aa2ddde299705204` |
 | [Arity](../output/pdf/parameter-arity.pdf) | 9 | 32 | `7da10a09a07c5ac5f5f93752b458f5273a9e78177225ac50f81f37af4e77a2f1` |
-| [Size](../output/pdf/parameter-size.pdf) | 16 | 68 | `553c1c202e539a12c3dc9a2c686de012c05592fc44de9543e68a6b0f7ecc8a47` |
-| [Use counts](../output/pdf/parameter-reuse.pdf) | 11 | 35 | `24deaef5d1e3ff82ba05af50309ace4c90af223ae5f134d13e8a70c40f21fe16` |
+| [Size](../output/pdf/parameter-size.pdf) | 16 | 68 | `b3437b95798f6c78c97be60fde42cdeb87f42c9e36f3c9e218ec316dc529a556` |
+| [Use counts](../output/pdf/parameter-reuse.pdf) | 11 | 35 | `c5f34693cf1705a5f50d67b2da298d9850e5631d8098ad5220cdd35d9a7e9c63` |
+| [Two actions](../output/pdf/parameter-actions.pdf) | 10 | 34 | `948ae6e78b684caa89967ae7c3cd55a29ce404b5787eb2c51a1729635ce75113` |
