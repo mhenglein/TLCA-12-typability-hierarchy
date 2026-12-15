@@ -1,0 +1,11 @@
+{
+  "graphs": {
+    "never/zero_return": 4068,
+    "zero/UNKNOWN": 28
+  },
+  "patterns": {
+    "never/zero_return": 312,
+    "one/opposite": 16,
+    "zero/UNKNOWN": 2360
+  }
+}

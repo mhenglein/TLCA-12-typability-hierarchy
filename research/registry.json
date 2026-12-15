@@ -12359,7 +12359,7 @@
       "status": "established",
       "path": "research/claims/C330.md",
       "owner": "",
-      "next_step": "Can the two graph conditions be decided by a verified finite computation?",
+      "next_step": "C337 decides both graph conditions. What size context must a solution use?",
       "depends_on": [
         "C324",
         "C329"
@@ -12447,6 +12447,120 @@
       ],
       "reviews": [
         "reviews/2026-12-14-shared-patterns.md"
+      ]
+    },
+    {
+      "id": "C334",
+      "title": "Three cases decide every signed threshold for reversible links",
+      "status": "established",
+      "path": "research/claims/C334.md",
+      "owner": "",
+      "next_step": "Can the bit bound on link weights be reduced to linear?",
+      "depends_on": [
+        "C330"
+      ],
+      "evidence": [
+        "bridge/TLCA12/DecisionTag.lean",
+        "bridge/TLCA12/DecisionWitness.lean",
+        "bridge/TLCA12/DecisionStop.lean",
+        "bridge/TLCA12/DecisionSeed.lean",
+        "bridge/TLCA12/DecisionCache.lean",
+        "bridge/TLCA12/DecisionAllLinks.lean",
+        "bridge/TLCA12/DecisionLinkPrice.lean",
+        "paper/finite-shifts.tex",
+        "output/pdf/finite-shifts.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-finite-shifts.md"
+      ]
+    },
+    {
+      "id": "C335",
+      "title": "Elimination computes exact signed extrema of all strict walks",
+      "status": "established",
+      "path": "research/claims/C335.md",
+      "owner": "",
+      "next_step": "How hard is exact weight membership for a non-return?",
+      "depends_on": [
+        "C334"
+      ],
+      "evidence": [
+        "bridge/TLCA12/DecisionPivot.lean",
+        "bridge/TLCA12/DecisionDescent.lean",
+        "bridge/TLCA12/DecisionPrice.lean",
+        "bridge/TLCA12/DecisionLoop.lean",
+        "bridge/TLCA12/DecisionOneStep.lean",
+        "bridge/TLCA12/DecisionBounds.lean",
+        "paper/finite-shifts.tex",
+        "output/pdf/finite-shifts.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-finite-shifts.md"
+      ]
+    },
+    {
+      "id": "C336",
+      "title": "Quadratic bit length suffices for the weight tables",
+      "status": "established",
+      "path": "research/claims/C336.md",
+      "owner": "",
+      "next_step": "How large must the kind context be in an actual solution?",
+      "depends_on": [
+        "C334",
+        "C335"
+      ],
+      "evidence": [
+        "bridge/TLCA12/DecisionTagBound.lean",
+        "bridge/TLCA12/DecisionPriceBound.lean",
+        "bridge/TLCA12/DecisionBounds.lean",
+        "paper/finite-shifts.tex",
+        "output/pdf/finite-shifts.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-finite-shifts.md"
+      ]
+    },
+    {
+      "id": "C337",
+      "title": "The least constructor order of shared arrow patterns is decidable",
+      "status": "established",
+      "path": "research/claims/C337.md",
+      "owner": "",
+      "next_step": "Can the test produce a compact solution as well as decide existence?",
+      "depends_on": [
+        "C330",
+        "C331",
+        "C335",
+        "C336"
+      ],
+      "evidence": [
+        "bridge/TLCA12/DecisionObserve.lean",
+        "bridge/TLCA12/DecisionTest.lean",
+        "bridge/TLCA12/DecisionForms.lean",
+        "paper/finite-shifts.tex",
+        "output/pdf/finite-shifts.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-finite-shifts.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Compare finite tests with bounded direct derivations",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "",
+      "next_step": "Separate the short-walk conjecture from the proved elimination algorithm.",
+      "depends_on": [
+        "C337"
+      ],
+      "evidence": [
+        "experiments/finite-shifts/compare.py",
+        "experiments/finite-shifts/Examples.lean",
+        "results/finite-shifts/counts.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-14-finite-shifts.md"
       ]
     }
   ]

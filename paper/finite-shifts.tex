@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{Deciding the least constructor order\\for shared arrow patterns}
+\author{TLCA 12 typability hierarchy project}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite system of arrow patterns specifies which parts of two
+types are visible and where a common type must recur. Each comparison
+applies one substitution on the left and another on the right.
+We decide whether two commuting substitutions and a common filling
+exist, and find the least constructor order. The structural criterion
+uses walks of unbounded length and integer weight. Two distinct
+weights on a reversible path imply unboundedness in both directions.
+For directed paths we retain only two extrema. These suffice even
+to detect an exact zero on a return. We prove correctness and
+a quadratic bit-length bound in Lean, and give a polynomial time analysis
+for explicitly presented inputs.
+\end{abstract}
+
+\section{The decision problem}
+
+Peng's solution of TLCA Problem~12~\cite{tlca,peng} separates the
+question whether a term has \emph{some} type from the question
+whether it has a type \(A\to A\). Order one suffices in the first
+case. The second admits a strict hierarchy. Here we study an
+intermediate constraint on the input and output types of a single
+variable use. For example, can we solve
+\begin{equation}\label{eq:example}
+       A\sigma\equiv B\tau\to A\tau,\qquad
+       B\sigma\to B\sigma\equiv B\tau
+\end{equation}
+with \(\sigma\) and \(\tau\) commuting? Both unknowns recur.
+Expanding \(A\) on the left exposes \(B\), which expands on the right.
+
+The companion article
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6517d59a41fcc56c4935db0b30eda6e0943d6ad2/output/pdf/shared-patterns.pdf}{\emph{When shared arrow patterns need higher-order polymorphism}}
+characterizes solvability by two conditions on integer-weighted
+walks. It leaves open how to decide them. A bound on the length
+of simple paths alone would miss the effect of repetition.
+Our algorithm computes the exact lower and upper thresholds
+for all ordered pairs. Its key observation is that testing for
+an exact weight of zero on a return needs no information about
+congruence classes. Oppositely signed returns at the same vertex
+can be repeated until their weights cancel.
+
+\subsection{Types and finite data}
+
+We use the Curry-style system of Peng~\cite{peng,lean}. The kind
+\(\star\) has order zero, and the order of \(j\to k\) is
+\(\max(1+\operatorname{ord}(j),\operatorname{ord}(k))\).
+Types of kind \(\star\) are called proper. Constructors admit
+variables, arrows, universal quantification, abstraction and
+application. Equality \(\equiv\) is constructor \(\beta\)-conversion.
+Substitutions act on the right, simultaneously and without capture.
+
+An input graph has a finite vertex set \(V\), a list of forks
+\((x,a,b)\) and a list of requests \((x,y)\). A solution at
+order \(r\in\mathbb N\) chooses a finite kind context \(K\),
+proper types \(A_x\) for all vertices and two kind-preserving
+substitutions \(\sigma,\tau\) from \(K\) to itself. All kinds
+in this data, including the substitution images, have order at
+most \(r\). We require
+\begin{align*}
+  A_x&\equiv A_a\to A_b &&\text{for each fork }(x,a,b),\\
+  A_x\sigma&\equiv A_y\tau &&\text{for each request }(x,y),\\
+  (T\sigma)\tau&\equiv(T\tau)\sigma
+      &&\text{for every proper type \(T\) in \(K\)}.
+\end{align*}
+The last quantifier places no order restriction on \(T\) itself.
+Order zero is System~F. At order one the context may also contain
+constructor functions on proper types of arbitrary finite arity.
+
+A pattern is a binary arrow tree with names at the leaves. A
+finite list of pairs \((L_i,R_i)\) asks for a single filling \(f\)
+of the names by proper types and a single pair of substitutions
+as above such that \(L_i(f)\sigma\equiv R_i(f)\tau\) throughout.
+Use one vertex for each distinct subexpression, one fork for each
+arrow with its two children, and a request for each pair of roots.
+A filling assigns a type to every subexpression by evaluation.
+Conversely, take the types of the leaf vertices. Induction using
+the forks recovers all root types up to conversion. An unused name
+can be filled by \(\forall X:\star.\,X\).
+
+\begin{theorem}\label{th:main}
+Given explicit finite lists as above and a complete enumeration
+of \(V\), one can decide whether a solution exists at order \(r\).
+The same holds for any finite list of pattern pairs. For a single
+pair this also decides existence, with the same bounds and
+commutation requirement, of a derivation
+\[
+        z:L(f)\sigma\ \vdash\ z:R(f)\tau .
+\]
+The possible answers for the least order are zero, one and
+nonexistence. Decidable equality on vertices or names suffices.
+For ordinary explicit encodings with polynomial time equality the
+decision takes polynomial time.
+\end{theorem}
+
+All type data are existential. In the judgement, the bound also
+applies to every kind in the derivation. For two visible root
+arrows, variable inversion forces equality up to conversion.
+For a single pair with a bare name on either side, the existential
+equation is always solvable. Fill all names with the same proper variable, map that
+variable on the bare side to the other filled tree, and use the
+identity on the other side. Thus the judgement equivalence need
+not hold for \emph{fixed} choices of the data.
+
+\subsection{The structural input to the algorithm}\label{sec:graph}
+
+Define links \(x\sim_i y\) by the following least closure, with
+\(i\in\mathbb Z\). Each vertex links to itself at zero. Each
+request gives a link of weight one in the indicated direction.
+Reversal negates the weight and composition adds weights.
+For forks \((x,a,b),(y,c,d)\), a link \(x\sim_i y\) implies
+\(a\sim_i c\) and \(b\sim_i d\).
+
+A strict walk \(x\Downarrow_i y\) follows links and steps from
+a fork to either child, with total weight \(i\). Child steps
+contribute zero and at least one must occur. A return is a strict
+walk back to its starting vertex. We use the classification theorem
+of the companion article, whose hypotheses are exactly the finite
+graph and type conditions above. Write
+\begin{align}
+ &\text{no vertex has a return of weight zero},\tag{Z}\label{eq:z}\\
+ &x\Downarrow_i x,\ x\Downarrow_j y,\ y\Downarrow_k y
+   \quad\Longrightarrow\quad (i>0\ \Longleftrightarrow\ k>0).
+   \tag{S}\label{eq:s}
+\end{align}
+At positive order the criterion is \eqref{eq:z}. At zero it is
+\eqref{eq:z} together with \eqref{eq:s}. We take this structural
+result as given. The algorithm below uses no search over types.
+
+\section{Reversible links}\label{sec:links}
+
+Write \(L_{xy}=\{i:x\sim_i y\}\). There is no need to list
+the elements or compute the greatest common divisor of their
+differences.
+
+\begin{lemma}\label{lem:links}
+Each \(L_{xy}\) is empty, is a singleton, or is unbounded above
+and below. Given an enumeration of length \(n\) containing every
+vertex, these cases and all singleton values can be computed
+in at most \(2n^2\) simultaneous rounds.
+\end{lemma}
+
+\begin{proof}
+If \(i\ne j\) occur then reversal and composition give a link at
+\(x\) of weight \(i-j\). Hence \(i+m(i-j)\) occurs for every
+\(m\in\mathbb Z\). Other integers may be absent.
+
+Store the three cases as \(\varnothing,[i],*\), where \(*\)
+means that at least two weights occur. Merge entries as for union,
+replacing distinct singletons by \(*\). Reversal negates a
+singleton. For composition an empty factor gives the empty entry,
+two singletons add, and all remaining cases give \(*\).
+Start with empty entries. In each round merge into each entry
+the reflexive and request contributions, all reversals, all
+compositions via one intermediate vertex and all projections
+to corresponding children. Read every premise from the preceding
+table.
+
+Give the three forms ranks \(0,1,2\), respectively. A change
+strictly increases rank since the old entry participates in the
+merge. Sum over the square of the enumeration, counting repetitions.
+Any change increases the sum, which is at most \(2n^2\).
+Once a round makes no change, all later rounds agree.
+
+At every round, each singleton has a witness and every \(*\)
+has two distinct witnesses. Indeed, adding any one weight from
+a nonempty factor preserves a difference in the other factor.
+Projection and reversal also preserve distinctness. Conversely,
+at stability induction on link derivations shows that every
+derived weight is covered by its entry, where \(*\) covers all
+integers for this inclusion. This proves the classification,
+without asserting that every covered weight occurs.
+\end{proof}
+
+\section{Directed walks}
+
+For sets of weights use union for alternatives and write \(PQ\)
+for \(\{i+j:i\in P,\ j\in Q\}\). Write \(P^*\) for sums of
+finitely many elements of \(P\), including the empty sum. One
+child step, allowing arbitrary links on both sides, gives the table
+\begin{equation}\label{eq:base}
+ B_{xy}=\bigcup_{(v,a,b)\ \mathrm{fork}}
+            L_{xv}\bigl(L_{ay}\cup L_{by}\bigr).
+\end{equation}
+Every strict walk is a nonempty concatenation of these steps.
+Indeed, cut at successive child steps and combine adjacent links,
+using reflexive links wherever necessary.
+
+\begin{lemma}\label{lem:pivot}
+Start with \(P=B\). For each vertex \(v\) of the enumeration,
+make the simultaneous update
+\begin{equation}\label{eq:pivot}
+      P'_{xy}=P_{xy}\cup P_{xv}(P_{vv})^*P_{vy}.
+\end{equation}
+The resulting entry at \(x,y\) is exactly
+\(\{k:x\Downarrow_k y\}\).
+\end{lemma}
+
+\begin{proof}
+The update only concatenates strict walks. Even when the star
+uses no loop, both outside factors are strict. Conversely, say a
+table is closed at \(u\) if \(P_{xu}P_{uy}\subseteq P_{xy}\)
+for all \(x,y\). The new table is closed at \(v\). Joining two
+walks through \(v\) simply combines the loops at \(v\), including
+any old \(v\)-to-\(v\) end segments.
+
+Suppose the old table was closed at \(u\). Join two new walks at
+\(u\). If neither uses the added alternative, old closure suffices.
+If just one uses it, combine the two old factors touching \(u\)
+into a single old factor. If both use it, the middle product
+\(P_{vu}P_{uv}\) is contained in \(P_{vv}\), so it fits between
+the two stars as one more loop. Thus earlier closure is preserved.
+The final table contains \(B\) and is closed at every vertex.
+\end{proof}
+
+\subsection{What to store}
+
+For each sign \(\epsilon\in\{1,-1\}\) summarize a weight set \(P\)
+by its minimum signed cost
+\[
+     c_\epsilon(P)=\inf\{\epsilon i:i\in P\}
+          \in\mathbb Z\cup\{-\infty,+\infty\}.
+\]
+Here \(+\infty\) means empty and \(-\infty\) means unbounded
+below in the chosen direction. In particular the second table
+stores the negative of the supremum. \Cref{lem:links} initializes
+both tables exactly.
+
+\begin{lemma}\label{lem:price}
+Write \(c=c_\epsilon\). Union takes the smaller cost and
+concatenation adds costs, with \(+\infty\) absorbing even in
+the presence of \(-\infty\). Moreover
+\[
+    c(P^*)=
+    \begin{cases}
+        -\infty & \text{if }c(P)<0,\\
+        0 & \text{otherwise}.
+    \end{cases}
+\]
+For every integer \(a\), the computed entry \(c\) at \(x,y\)
+after \eqref{eq:pivot} has been applied throughout satisfies
+\begin{equation}\label{eq:budget}
+  c\le a \quad\Longleftrightarrow\quad
+       \exists k\ (x\Downarrow_k y\ \land\ \epsilon k\le a).
+\end{equation}
+Every finite entry is attained.
+\end{lemma}
+
+\begin{proof}
+A nonempty integer set bounded below has a least member. For
+two finite minima we may therefore add witnesses. If one factor
+is unbounded below and the other is nonempty, fix a witness in
+the latter and choose the former as small as needed. An empty
+factor forbids the product. Union is immediate. A negative cost
+supplies an actual negative summand, whose repetitions have no
+lower bound. Otherwise the empty sum attains zero and no sum
+is negative. Induction over \eqref{eq:base} and \eqref{eq:pivot}
+now gives the assertion by \cref{lem:pivot}.
+\end{proof}
+
+\subsection{Reading the answer}
+
+\begin{proof}[Proof of \cref{th:main}, decision and correctness]
+At each vertex compare both diagonal costs with zero.
+If both are at most zero, there are nonpositive and nonnegative
+returns. If neither has weight zero, write their weights as
+\(-p,q\) with \(p,q>0\). Taking \(q\) copies of the first
+and \(p\) of the second gives a zero return. Conversely a zero
+return passes both comparisons. Thus we can decide \eqref{eq:z}.
+
+If \eqref{eq:z} fails, no order suffices. Otherwise at a vertex
+with a return, exactly one comparison holds and determines its
+sign. Check all ordered pairs of vertices with opposite signs.
+A path from the first to the second exists precisely when the
+first cost table has entry less than \(+\infty\) there. A single
+such pair violates \eqref{eq:s} and gives least order one.
+If there is none the least order is zero. This includes the empty
+graph. The claims for patterns and the judgement follow by the
+reductions in \cref{sec:graph} and the preceding discussion.
+\end{proof}
+
+\begin{example}\label{ex:walk}
+Let the only fork be \((x,a,b)\) and the requests be the successive
+edges of \(a\to u\to x\to v\to w\to b\), all vertices distinct.
+Here the arrows in the chain indicate requests. The one-step
+weights at \(x,x\) are \(2\) and \(-3\). There is no zero
+one-step return. Three uses of the first and two of the second
+give zero. Without a fork even a request from \(x\)
+to itself gives no strict return.
+\end{example}
+
+For \eqref{eq:example}, the request from \(A\) to \(B\to A\)
+gives a positive return at \(A\) and a strict walk to \(B\).
+The reversed second request gives a negative return at \(B\).
+The two link components each consist of a leaf and its associated
+arrow. Every strict step staying in the first component descends
+to \(A\), and every such step in the second descends to \(B\).
+No step leads back from the second to the first. Thus all returns
+within the first component have positive weight, and all within
+the second have negative weight. This is precisely the one-way
+obstruction at order zero.
+
+\section{Cost and scope}
+
+\begin{proposition}\label{prop:bits}
+For enumeration length \(n\), each singleton in the final link
+table has magnitude at most \(2^{2n^2}\). Every finite signed
+cost in the final walk tables has magnitude at most
+\(2^{2n^2+n+1}\).
+\end{proposition}
+
+\begin{proof}
+Start with bound one. A link round can at most double the bound
+by adding two previous weights. The other rules preserve it.
+Use \cref{lem:links} and double once more for \eqref{eq:base}.
+A finite star contributes zero. In \eqref{eq:pivot} a finite
+value retained from the new alternative therefore adds only
+two previous finite values. There are \(n\) updates.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main}, complexity]
+Let \(f\) and \(a\) count listed forks and requests, including
+duplicates, and put \(N=n+1\). As in the executable test,
+we materialize a table of at most \(n^2\) entries at each stage. Even with linear lookup,
+each access takes \(O(N^2)\) comparisons. Per entry and round
+we inspect at most \(n\) intermediates, \(f^2\) ordered fork
+pairs and \(a\) requests. Thus \(O(N^6(N+f^2+a))\) elementary
+operations suffice for saturation, including storage, table
+comparison and copying. The two initial walk tables cost
+\(O(N^4(f+1))\), the two elimination passes \(O(N^5)\), and
+the final scan \(O(N^4)\). These estimates count label tests
+and integer operations individually.
+
+By the proof of \cref{prop:bits}, intermediate finite weights
+also use \(O(N^2)\) bits. Only comparisons, negations and
+additions are needed on weights. The order query only tests
+whether \(r=0\). Ordinary finite encodings therefore give
+polynomial bit cost when label equality has polynomial cost.
+For explicit pattern trees the list of subexpression occurrences
+has linear length in the input. Even comparing whole subtrees
+and removing duplicates by repeated scans takes polynomial time.
+\end{proof}
+
+Oliart and Snyder~\cite{oliart} already use weighted links and
+cycle analysis in polynomial algorithms for uniform
+semi-unification, where one compares \(s\alpha\beta=t\alpha\).
+Smolka and Tebbi~\cite{smolka} treat explicit substitution
+variables subject to anchoring. The elimination in
+\eqref{eq:pivot} is the standard algebraic path method
+\cite{rote}. Our result combines the distinction between
+reversible and directed paths with the two signs required for
+the commuting substitutions. The thresholds suffice for the
+order classification even though they lose information about
+individual attainable weights between distinct vertices.
+
+The decision supplies neither a filling nor a size bound on one.
+The number of free parameters needed by a solution is a separate
+question. Allowing a program to change its declarations and
+visible patterns also changes the problem. The test does not
+decide unrestricted retyping.
+
+\section{Formal verification}
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6517d59a41fcc56c4935db0b30eda6e0943d6ad2/bridge/TLCA12/PatternCriterion.lean\#L19}{graph criterion}
+is the structural dependency. The executable algorithm uses
+a complete vertex list, with repetitions allowed. Its
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionStop.lean\#L69}{round bound}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionAllLinks.lean\#L53}{witness invariant},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionAllLinks.lean\#L62}{coverage} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionLinkPrice.lean\#L37}{link costs} give
+\cref{lem:links}. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionDescent.lean\#L41}{strict walk identity},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionOneStep.lean\#L58}{elimination} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionBounds.lean\#L17}{threshold theorem}
+give \cref{lem:pivot,lem:price}. Lean proves
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionBounds.lean\#L29}{attainment} and both \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionTagBound.lean\#L74}{link}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionBounds.lean\#L23}{walk} bounds of \cref{prop:bits}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionTest.lean\#L64}{graph test}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionForms.lean\#L57}{pattern test} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionForms.lean\#L61}{single judgement} prove the decision equivalences
+in \cref{th:main}. The operation count and bit-cost analysis
+are mathematical arguments outside Lean.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

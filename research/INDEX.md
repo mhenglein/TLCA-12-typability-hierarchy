@@ -1342,7 +1342,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C330: Exact constructor orders for graphs with two commuting substitutions](../research/claims/C330.md) (established)
   - Owner: unassigned
-  - Next: Can the two graph conditions be decided by a verified finite computation?
+  - Next: C337 decides both graph conditions. What size context must a solution use?
 
 - [C331: All finite shared arrow patterns reduce to one variable use](../research/claims/C331.md) (established)
   - Owner: unassigned
@@ -1356,11 +1356,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Which variable patterns attain both minima up to the symmetries of the problem?
 
+- [C334: Three cases decide every signed threshold for reversible links](../research/claims/C334.md) (established)
+  - Owner: unassigned
+  - Next: Can the bit bound on link weights be reduced to linear?
+
+- [C335: Elimination computes exact signed extrema of all strict walks](../research/claims/C335.md) (established)
+  - Owner: unassigned
+  - Next: How hard is exact weight membership for a non-return?
+
+- [C336: Quadratic bit length suffices for the weight tables](../research/claims/C336.md) (established)
+  - Owner: unassigned
+  - Next: How large must the kind context be in an actual solution?
+
+- [C337: The least constructor order of shared arrow patterns is decidable](../research/claims/C337.md) (established)
+  - Owner: unassigned
+  - Next: Can the test produce a compact solution as well as decide existence?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
   - Owner: unassigned
   - Next: Keep this implementation as an independent comparison with C120.
+
+- [E002: Compare finite tests with bounded direct derivations](../experiments/records/E002.md) (completed)
+  - Owner: unassigned
+  - Next: Separate the short-walk conjecture from the proved elimination algorithm.
 
 ## Questions
 
