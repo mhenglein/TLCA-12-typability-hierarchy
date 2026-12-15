@@ -1,0 +1,597 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{Exponential compression of shared type constraints}
+\author{TLCA 12 typability hierarchy project}
+\date{15 December 2026}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\mathrm{id}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many free type parameters are needed to relate the assumption
+and conclusion of a judgement about one variable? We give a pair
+of patterns with \(2n+1\) arrows for which the minimum falls from
+\(2^n\) to one at constructor order two. With the substitution on
+the right fixed to the identity, the shortest written certificate
+still costs \(10\cdot2^n+5-n\) through order two. At order three
+the minimum is quadratic. Allow both substitutions to move, subject
+to commutation, and a single parameter already gives polynomial
+written cost at order two. The distinction is between naming a
+position, describing all its uses and deciding when a substitution
+must expose them.
+\end{abstract}
+
+\section{One variable, two measurements}
+
+Xuyang Peng resolved Urzyczyn's TLCA Problem~12~\cite{tlca,peng}.
+Every pure term typable in \(F_\omega\) is typable at order one.
+Peng also proved a strict hierarchy for endomorphism types and a
+doubly exponential separation in the height of normal judgement
+types. Here we fix the term to be a variable \(z\). We prescribe
+how its two types depend on common unknowns and measure the
+resources needed to meet that prescription.
+
+Consider these two arrow patterns.
+\begin{equation}\label{eq:pair}
+\begin{aligned}
+ L_0&=X_0, & R_0&=X_0\to X_0,\\
+ L_{i+1}&=L_i\to X_{i+1}, & R_{i+1}&=X_{i+1}\to R_i .
+\end{aligned}
+\end{equation}
+Over one finite kind context \(K\), choose a proper type \(f_i\)
+for each \(X_i\), common to all its occurrences. Choose two
+simultaneous kind-preserving substitutions \(s,t\) from \(K\)
+to itself. Write them on the right in application order.
+They must commute up to constructor \(\beta\)-conversion
+\(\equiv\) on \emph{every} proper type over \(K\).
+Our problem is to derive
+\begin{equation}\label{eq:request}
+ z:U\vdash z:V,\qquad U=L_n[f]s,\quad V=R_n[f]t .
+\end{equation}
+
+Width counts entries of \(K\). Written cost counts all data
+and the entire typing proof, with syntax written out as trees.
+Let \(I_r(n)\) be the least cost with \(t=\id\), and \(M_r(n)\)
+the least cost with both actions available. Both use order
+\emph{at most} \(r\). We spell out the conventions below.
+
+\begin{theorem}\label{th:main}
+Let \(n\ge1\), \(d=2^n\) and \(N=n+1\).
+The minimum width is the same for the two choices of policy.
+The following bounds hold with arbitrary finite contexts within
+the order bound.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Order & Least width & \(I_r(n)\) & \(M_r(n)\)\\
+\midrule
+\(0,1\)& \(d\) & \(10d+5-n\) & \(\ge 2d\)\\
+\(2\)& \(1\) & \(10d+5-n\) & \(\le 8192N^5\)\\
+\(3\)& \(1\) & \(\Theta(n^2)\) & \(O(n^2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Width one continues to suffice at every higher order.
+At order two, with both actions available, a \emph{single}
+free parameter of arity \(n+2\) gives cost at most
+\(2^{23}N^{10}\). With identity on the right, every optimum
+through order two uses all \(d\) ground parameters. With \(t=\id\), \(r\le2\)
+and \(k=|K|<d\), every certificate costs at least
+\[
+ 10d+5-n+2(d-k)+4 .
+\]
+\end{theorem}
+
+It follows from the numerical bounds that the first order
+admitting polynomial written cost is
+three with a fixed right side and two with both actions
+available. These are growth rates in the depth of the
+patterns. The two polynomial upper bounds at order two
+come from different certificates. Neither exponent is
+asserted to be optimal.
+
+This article brings together the proofs in six companion
+papers. We give the displacement argument and the deductions
+from the main technical lemmas. Links at their use lead to the
+full proofs. The witnesses use no sharing in the cost model.
+
+\subsection{Conventions}
+
+Use the Curry-style system of~\cite{peng,lean}.
+A proper type has kind \(\star\), of order zero.
+The order of \(i\Rightarrow j\) is
+\(\max(1+\ord(i),\ord(j))\). Constructors are variables,
+kinded abstractions, applications, arrows of proper types
+and universal types binding a variable of any kind in a
+proper body. The order bound covers \(K\), fillings, images
+and the full derivation, including binder kinds, intermediate
+constructors and instantiation arguments. Order zero is
+System~F. The test for commutation has no such bound.
+There is no \(\eta\)-conversion.
+
+Each variable occurrence, constructor node and kind node costs
+one symbol, counting a variable just once regardless of its
+index. Write binder annotations in full. The data cost is the
+sum for \(K\), every image of both actions, including identity
+images, and \(f_0,\ldots,f_n\) once each. The patterns are given.
+Charge each proof line for its entire kind context and term
+context, subject, result and one rule tag. Instantiation also
+pays for its argument. Sum over the proof tree. The readings in
+\eqref{eq:request} use literal substitution before reduction.
+Conversion costs a proof line but no reduction trace.
+We may omit it if the endpoints are literally the same.
+
+Since \(n>0\), both readings have visible arrow roots.
+Consequently \eqref{eq:request} is equivalent, for these data,
+to \(U\equiv V\). Indeed, above the variable rule only
+generalization, instantiation and conversion preserve the
+subject. The normal form keeps the original arrow core under
+a prefix of vacuous quantifiers, since generalization introduces
+a fresh variable. The final arrow forces an empty prefix.
+The converse uses the variable rule and conversion.
+At \(n=0\), choosing the closed \(f_0=\forall X:\star.\,X\)
+permits instantiation at \(f_0\to f_0\) with no free parameters.
+This judgement would not imply the equation.
+
+
+\section{A delay of exponential length}
+
+Write \(C\sim_e D\) if \(Cs^e\equiv Dt^e\), omitting the
+filling. Commutation gives
+\[
+ C\sim_e D,\quad D\sim_b E\quad\Longrightarrow\quad
+ C\sim_{e+b}E .
+\]
+Indeed \(Cs^{e+b}\equiv Dt^e s^b\equiv Ds^b t^e
+\equiv Et^{e+b}\). Cancelling the arrows of
+\(L_{i+1}\sim_e R_{i+1}\) gives
+\(L_i\sim_e f_{i+1}\sim_e R_i\), hence \(L_i\sim_{2e}R_i\).
+From one step at depth \(n\) we obtain
+\begin{equation}\label{eq:gain}
+ A s^d\equiv(A\to A)t^d,\qquad A=f_0 .
+\end{equation}
+
+\subsection{A displacement that cannot repeat}
+
+Use Peng's right-spine interpretation~\cite{peng}. Interpret
+\(\star\) by the natural numbers and function kinds by full
+function spaces. Zero at a function kind returns zero on every
+argument. Give every free and universally bound variable its
+zero value. Interpret application and abstraction as usual,
+and an arrow by one plus the value of its right child. This
+evaluation \(v\) respects conversion. Define
+\(F_C(p,q)=v(Cs^pt^q)\). By \eqref{eq:gain},
+\[
+ F_A(p+d,q)=F_A(p,q+d)+1 .
+\]
+Call two functions equivalent if they differ by a constant integer
+throughout some quadrant \(p,q\ge b\).
+
+\begin{lemma}\label{lem:positions}
+The \(d\) functions \(F_{As^it^{d-i}}\), for \(0\le i<d\),
+are nonconstant on every late quadrant and pairwise inequivalent.
+\end{lemma}
+\begin{proof}
+They are translates of \(F_A\) by commutation, so the unit
+gain rules out eventual constancy. If two agree up to a
+constant, remove the common shifts. For their index difference
+\(0<h<d\) and some \(a\in\mathbb Z\) we get, eventually,
+\[
+ F_A(p+h,q)=F_A(p,q+h)+a .
+\]
+Moving \(dh\) steps from the first coordinate to the second
+now gives \(da=h\), by comparing \(d\) uses of this identity
+with \(h\) uses of the unit gain. This is impossible.
+\end{proof}
+
+Why can a free variable with many arguments account for only
+one position at order one? Assume every free kind has order
+at most one. For each free \(H\), take the sample
+\(H\,\bot\cdots\bot\), fully applied to the closed proper
+type \(\bot=\forall X:\star.\,X\).
+Every \(F_C\) is eventually constant or equivalent to the trace
+of such a sample. Here is the argument from the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2f5774f9cc3e60e4bdf5bba5806d6a07ec721df4/output/pdf/parameter-width.pdf}{width paper}.
+
+Normalize \(C\), follow arrows to the right and enter universal
+binders. Bound heads give zero. For a free head
+\(H\,C_1\cdots C_j\) all arguments are proper. If replacing the
+arguments by \(\bot\) never changes the observation, use the
+sample. Otherwise fix a stage \((p_0,q_0)\) where it changes.
+Apply \(Hs^{p_0}t^{q_0}\) to fresh proper variables and normalize.
+The right path must end at one of these fresh variables.
+Any other head would receive zero in both evaluations.
+Because this variable is proper, it has no arguments. Under
+every later assignment the value is therefore that of the
+corresponding argument plus a fixed number of arrows.
+Commutation lets us apply the remaining steps in either order.
+Extra bound variables can first be replaced by closed constants
+returning \(\bot\). Induct on the original argument subterms.
+By \cref{lem:positions}, at least \(d\) samples are needed.
+This also rules out the empty context at every order.
+
+\subsection{Two ways to name a position}
+
+Take \(t=\id\) and \(d\) proper variables
+\(Y_0,\ldots,Y_{d-1}\). Send each to its successor by \(s\)
+and the last to \(Y_0\to Y_0\). Put
+\begin{equation}\label{eq:wheel}
+ f_0=Y_0,\qquad f_{i+1}=L_i s^{2^{n-i-1}}\quad(0\le i<n).
+\end{equation}
+If \(L_i s^{2e}=R_i\), choosing \(f_{i+1}=L_i s^e\)
+gives \(L_{i+1}s^e=R_{i+1}\) literally. This proves attainment.
+
+Now let \(B=\star\Rightarrow\star\Rightarrow\star\) with
+the two projections as bits, and \(J_a=B^a\Rightarrow\star\)
+with \(a\) curried arguments and no further inputs.
+The bit kind \(B\) has order one. The kind \(J_0=\star\)
+has order zero, and \(J_a\) has order two for \(a>0\).
+One \(P:J_n\) suffices with \(t=\id\).
+Replace \(Y_i\) by \(P\) applied to the \(n\) bits of \(i\).
+The new image of \(P\) abstracts the bits and uses a binary
+decision tree. At leaf \(i\) put the replacement for \(Y_i s\).
+At each fork apply the corresponding bit to the two proper
+branches. On each tuple of projections the new action therefore
+simulates the old one by \(\beta\)-reduction. The identity still
+commutes. This gives width one, even though the table has
+\(d\) leaves.
+
+\begin{example}\label{ex:four}
+For \(n=2\) the ground fillings are \(Y_0,Y_2,Y_1\to Y_3\).
+Both endpoints are
+\[
+ (Y_1\to Y_3)\to(Y_2\to(Y_0\to Y_0)).
+\]
+The data cost \(4+6+4+5=19\). The sole proof line costs
+\(4+9+9+2=24\), for a total of \(43\).
+The one-parameter table has four leaves, in order
+\(P\,0\,1,\ P\,1\,0,\ P\,1\,1,\ (P\,0\,0\to P\,0\,0)\)
+when addressing most significant bit first. Bind the two bits
+once and apply the corresponding bit at each fork.
+Here the kind costs \(13\), the moving image \(87\), the
+identity image one and the fillings together \(53\).
+The written endpoints have sizes \(399\) and \(69\). The
+variable rule followed by conversion gives total cost
+\[
+ (13+87+1+53)+(2\cdot13+3\cdot399+69+4)=1450.
+\]
+This is one explicit price. The next section shows that every
+one-parameter solution at order two with \(t=\id\) costs at
+least \(53\) in total.
+\end{example}
+
+
+\section{What the written expression must pay for}
+
+Cancellation does more than give \eqref{eq:gain}.
+The normal form of \(L_n t^d\) contains \emph{all} the
+positions of \cref{lem:positions} at arrow depth \(n\).
+Indeed at level \(j\) with \(L_j\sim_e R_j\) the children
+of \(L_j s^p t^q\) are, up to conversion, \(L_{j-1}\)
+at indices \((p,q)\) and \((p+e,q-e)\). This uses
+\(f_jt^e\equiv L_{j-1}s^e\).
+Start with \(p=0,q=d,e=1\) and double \(e\) after each
+descent. The total possible subtraction is \(d-1\).
+Each path chooses a subset of
+\(\{2^i:0\le i<n\}\), giving all shifts from zero to \(d-1\).
+
+A large normal form alone proves little about the size of a
+term before reduction. Here we use the following results of
+the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4dc6f1833f137113ce41430739c5b37df46c585b/output/pdf/parameter-size.pdf}{written size paper}. Count leaves
+\(\ell(C)\) by counting variables, adding at applications
+and arrows, entering abstractions and treating each universal
+as a single leaf. Then \(2\ell(C)\le |C|+1\).
+Consider the traces of all normal subtrees reached by following
+only arrows from the root, counting equivalent traces once.
+
+\begin{lemma}[Dictionary bounds]\label{lem:bill}
+For a proper expression \(C\) over \(k\) free entries with
+commuting actions, let \(b\) be this number of classes.
+\begin{enumerate}
+\item At internal order at most two, \(b\le\ell(C)\) and
+\(4b\le |C|+1+2k\).
+\item At internal order at most three, \(b\le 2^{\ell(C)-1}\).
+\end{enumerate}
+\end{lemma}
+
+The proof in the companion assigns lists of representative traces
+before substituting an argument for a bound variable. Through
+order two, every such argument takes only proper inputs, if any.
+One list covers all uses. In the weighted proof the list has
+\(a\) entries sampled from free variables and \(c\) further
+entries, with \(2a+4c\le|C|+1\). Thus \(b\le a+c\) and
+\(b\le k+c\), giving the second inequality in part~1.
+At order three, an argument can itself receive a function.
+The bound now multiplies at applications taking order-two
+arguments and adds at other binary nodes. The resulting weight
+is at most \(2^{\ell(C)-1}\).
+
+\subsection{Identity on the right}
+
+For the remainder of this section put \(t=\id\).
+Write \(H\) for the cost of \(K\) and \(m\) for the total.
+The unshifted \(L_n\) has at least \(d\) classes since
+\(t=\id\). The shifted fillings \(f_i s\) also solve the
+equation, by applying \(s\) to both sides. Their left reading
+before substitution is precisely \(U\), so it too has at
+least \(d\) classes. The original right reading \(V=R_n[f]\)
+has the same normal form as \(U\). Thus through order two,
+\[
+ |L_n|\ge2d-1,\qquad |U|,|V|\ge2d+1 .
+\]
+For the last two inequalities, any representative with size
+at most \(2d\) and at least \(d\) leaves would contain no
+binder, since a binder adds at least two symbols to
+\(2\ell-1\). It would be normal and equal to the right
+pattern on normalized fillings. Those same fillings give a
+left pattern of order at most two with at least \(d\) leaves.
+The right one has an extra copy of \(f_0\) in normal form,
+a contradiction.
+
+One image of \(s\) must have size at least three.
+Otherwise \(s\) maps variables to variables, preserving the
+zero assignment in contradiction to \eqref{eq:gain}.
+Charge \(H\) in the data and the last line, at least \(2k+2\)
+for the images, and \(|L_n|-n\) for the fillings. This gives
+\begin{equation}\label{eq:total}
+ m+n\ge 2H+2k+4+|L_n|+|U|+|V| .
+\end{equation}
+If \(k\ge d\), use \(H\ge k\) to obtain \(m+n\ge10d+5\).
+If \(k<d\), some free kind has order at least two by the
+sample argument. Such a kind costs at least five, so \(H\ge k+4\).
+Use \(4d-1-2k\) for \emph{each} reading size in \eqref{eq:total}
+by \cref{lem:bill}. This gives \(m+n\ge12d+9-2k\).
+
+The cycle \eqref{eq:wheel} attains equality in the first case.
+Its left tree has \(d\) variable leaves. The common endpoint
+has \(d+1\). The data cost \(5d+1-n\) and the line costs
+\(5d+4\). Moreover equality requires \(k=H=d\) and a
+single variable rule. Literal cancellation forces
+\eqref{eq:wheel} with \(f_0\) in place of \(Y_0\).
+The \(d\) positions in the left tree must then all have
+size one and be distinct by \cref{lem:positions}. This
+recovers the cycle up to renaming on the holes in use.
+
+\subsection{Why order three gives a square}
+
+For \(0\le i<n\) put \(u=s^{2^{n-i-1}}\). Cancellation
+gives \(f_{i+1}\equiv L_i u\) and \(L_i u^2\equiv R_i\).
+The shifted fillings \(f_j u\) solve the depth-\(i\)
+equation with action \(u^2\). Therefore \(f_{i+1}\) must
+represent \(2^i\) classes for that action. By
+\cref{lem:bill}, \(|f_{i+1}|\ge2i+1\).
+These charges sum to \(n^2\) even before paying for \(f_0\)
+or the proof.
+
+For the upper bound use \(P:J_n\) and compute a binary
+increment in the image of \(P\), duplicating the cell on
+overflow. Bind each successive carry once. A tree over \(i\)
+bits can be written using
+\[
+ G_0(F)=F,\qquad
+ G_{i+1}(F)=
+ (\lambda h:J_1.\,h\,0\to h\,1)
+ (\lambda b:B.\,G_i(F\,b)).
+\]
+Its normal form branches twice at each step. The written
+recursion has one recursive occurrence. The abstraction
+binding \(h\) has order three. The construction in the
+size paper takes the first \(i+1\) fillings for \(F\,0\)
+and the new one \(G_i(F\,1)\), starting with \(f_0=F\)
+at depth zero. Arguments are now least significant bit first.
+Each filling has linear size and contains \(P\) just once.
+Substituting the linear increment therefore keeps the total
+quadratic. The precise bounds are
+\[
+ 3n^2+2n+9+4\min(d,3)\ \le I_3(n)
+ \ \le 400n^2+605n+104 .
+\]
+Since choosing both actions includes choosing \(t=\id\),
+this also proves the upper bound at order three for \(M_3\).
+
+
+\section{Where the second substitution saves an order}
+
+The previous lower bound counts the positions in \(L_n t^d\).
+When \(t\) moves, these \(d\) extra steps may reveal structure
+that was small at the time of writing. Through order one the
+width lower bound still charges at least \(2d\) symbols,
+since the kind context occurs in the data and the conclusion.
+At order two the situation changes.
+
+\subsection{A short path}
+
+At depth \(q\) suppose we have \(D+1\) proper types with
+\[
+ A_0=L_q,\qquad A_D=R_q,\qquad
+ A_p s\equiv A_{p+1}t\quad(0\le p<D).
+\]
+If \(D=2b\), put \(f_{q+1}=A_b\) and form the shorter path
+\(A'_p=A_p\to A_{p+b}\) for \(0\le p\le b\).
+Its endpoints are exactly \(L_{q+1},R_{q+1}\) and its edge
+equations hold componentwise. Each step at most doubles the
+maximum size plus one.
+
+For \(n\ge2\) put \(m=\lceil\log_2 n\rceil\),
+\(q=n-m=h+1\) and \(D=2^m\). Then \(1\le q<D\le2n\).
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/cff5905e873160837326429b6ffacab60fa1bbc2/output/pdf/parameter-actions.pdf}{two-action construction} supplies a
+path of length \(D\) at depth \(q\). Its parameters are
+registers of kinds \(J_a\) with \(a\le q\). The final stage has
+one \(q\)-bit register per phase \(0\le p<D\). One action
+advances the phase, applying a carry at wraparound. The other
+fixes these final registers. At earlier stages both actions
+move to the next stage, with only the first advancing the
+address. Each stage keeps the two sides of the next arrow
+separate. Their images must agree also for free selector inputs.
+Checking only the two closed projections would leave a gap.
+
+After \(m\) halvings we have one edge at depth \(n\), just
+\(U\equiv V\). The construction uses at most \(6N^3\) registers.
+Each image costs at most \(20N^2\), and the size of each
+filling plus one is at most \(56N^2\). The full count in
+the companion, including a variable line and conversion,
+gives \(8192N^5\) as an upper bound. At \(n=1\) the
+ground cycle already meets this bound.
+
+\subsection{One parameter for the very same path}
+
+A register with \(a\) inputs needs weight \(2^a\).
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/70074dca900cd3f0ce6d4943a25f34369efde2c8/output/pdf/parameter-packing.pdf}{packing theorem} encodes registers
+of arities \(a_i\) into one \(Z:J_R\) whenever
+\[
+ \sum_i 2^{a_i}\le 2^R .
+\]
+By Kraft's inequality~\cite{kraft}, choose prefix-free
+addresses of lengths \(R-a_i\). Replace each register by
+\(Z\) applied to its address, leaving \(a_i\) inputs free.
+The image of \(Z\) selects the translated image of the
+addressed register and passes it the remaining arguments.
+Unused branches return a closed proper type.
+The written tree needs only paths to occupied prefixes.
+
+A partial selection may return a functional expansion that
+is not convertible to the original function. The exact test
+from the packing paper explains why this suffices. To compare
+two substitutions on all proper source expressions fitting
+order \(r\), take each source variable of order at most \(r\).
+Apply both images to identical fresh arguments until the result
+has kind \(\star\) or order strictly below \(r\). Compare by
+\(\beta\)-conversion there. A proper expression can pass a
+result of lower order to a fresh bound consumer, so testing
+only complete applications can miss a difference. For \(J_a\)
+at bound two all functional suffixes have order two. Thus
+here complete application to fresh inputs suffices.
+
+More precisely, take a source context consisting of registers
+\(J_{a_i}\) and any two finite action words \(u,v\).
+Every letter of both words must fit order two. For proper
+source expressions \(A,C\) fitting two, \(Au\equiv Cv\)
+holds exactly when the corresponding translated results
+are convertible. Either word may be empty here.
+
+For \(u,v\) \emph{both nonempty}, the translated words
+agree on every proper type over \([Z:J_R]\), without an
+order bound, if and only if \(u,v\) agree on every proper
+source type fitting two. The first action writes an
+explicitly abstracted register. Agreement on
+fresh inputs therefore gives conversion of these two register
+images by congruence under the common abstractions. Apply
+this to \(st\) and \(ts\). The original commutation assumption
+implies the required unrestricted target commutation.
+The encoded identity can differ from the actual identity,
+so this construction does not give a short fixed-right proof.
+
+At each phase the terminal register contributes \(2^{h+1}\).
+The earlier stage \(a<h\) contributes \(4\cdot2^a+h-a\)
+from the array and its two additional rows. Hence the total
+weight is
+\[
+ D\left(6\cdot 2^h-4+\frac{h(h+1)}2\right)
+ \le D\cdot8\cdot 2^h=2^{n+2}.
+\]
+For instance \(n=4\) gives four registers with two inputs
+and twenty ground entries. Their weight is \(36\). Four
+prefixes of length four and twenty of length six fit in a
+single six-input register. The explicit examples cost
+\(2135\) symbols before packing and \(94\,180\) after it.
+These counts describe the two witnesses. Their cost need not
+be minimal.
+
+Take \(R=n+2\). At \(n=1\) start instead from the two-cell
+table for \(Y_0,Y_1\) encoded by \(P:J_1\).
+For every \(n\ge1\) the packing estimates give kind size
+at most \(13N\), image size at most \(c=2200N^6\) and
+filling size plus one at most \(b=728N^3\).
+Thus \(|U|\le Nbc+n\) and \(|V|\le(N+1)bc+N\).
+Two proof lines write \(U\) three times and \(V\) once.
+The total cost is at most
+\[
+ 39N+2c+Nb+3(Nbc+n)+(N+1)bc+N+4
+ \ \le\ 2^{23}N^{10}.
+\]
+This completes the deductions in \cref{th:main}.
+
+\section{Scope and further distinctions}
+
+The fixed equation is related to uniform semi-unification
+\cite{oliart,smolka}. Here we allow higher-order syntax and
+conversion and ask for minima over the entire class of
+solutions. Duplicating one subtree can inflate a tree without
+forcing new parameters. The obstruction here is the inequivalence
+of the \(d\) traces even after adding constants.
+
+Two refinements help locate the source of the savings.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4dc6f1833f137113ce41430739c5b37df46c585b/output/pdf/parameter-arity.pdf}{arity paper} allows a single free kind
+with at most three children at each node of its curried
+argument tree and at most two at nodes of order one.
+With this same restriction at all orders, every increase
+\(r\to r+1\) for \(r\ge1\) strictly increases the greatest
+solvable depth under either policy.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/cff5905e873160837326429b6ffacab60fa1bbc2/output/pdf/parameter-reuse.pdf}{use-count paper} fixes \(t=\id\) and
+order three. Count only applications taking an order-two
+argument in the written fillings. For a fixed integer \(j\ge0\),
+the base-two logarithm of minimum cost divided by \(n\) tends
+to \(1/(j+1)\) with at most \(j\) uses per filling, and to
+\(1/(2j+1)\) with a total allowance of \(jn\) uses.
+
+The optimal growth at order two with both substitutions
+available is open.
+So is the sufficiency of \(J_n\) alone for polynomial cost at
+order two. The results do not bound arbitrary retypings of the
+same term, costs with explicit sharing, or the time to reduce
+the written witnesses. Peng's unrestricted collapse and
+endomorphism separation concern different questions.
+
+
+\section{Formal scope and reproduction}
+
+Lean uses \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/MismatchFlag.lean\#L7}{\texttt{Flag}} for \(B\) and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterCarry.lean\#L10}{\texttt{Reg}} for \(J_a\), defined by
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterBank.lean\#L10}{\texttt{bank}} with ground result.
+The context \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterCode.lean\#L54}{\texttt{ctx}} of index \(a\)
+has exactly that one entry. The fixed-right witness at
+order three uses \(a=n\). The packed witness with both
+actions available at order two uses \(a=n+2\).
+
+The numerical conclusions use the following Lean statements.
+\begin{itemize}
+\item \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterSharp.lean\#L85}{Width with two actions} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterFixed.lean\#L78}{width with identity on the right} give the exact
+minima for the variable judgement.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterBill.lean\#L14}{two-action budget} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterUnshared.lean\#L12}{fixed budget} include the derivation.
+See the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterGrowth.lean\#L31}{fixed cost bounds},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterTally.lean\#L33}{width penalty},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterCanon.lean\#L32}{equality case} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterQuadratic.lean\#L63}{one-parameter quadratic witness}.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterFreedom.lean\#L42}{two-action threshold} allows
+a varying context. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterTogether.lean\#L39}{one-parameter construction} uses
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterChargeBoth.lean\#L24}{a specified context}. See also
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterCharacterize.lean\#L24}{the observation criterion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterWords.lean\#L47}{word comparison} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterPositive.lean\#L43}{commutation after encoding}.
+\item The two strict arity results hold with
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterHierarchy.lean\#L57}{both actions} and with
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterSolo.lean\#L90}{the right action fixed}. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterPolicy.lean\#L54}{allocation criterion} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/e80128d189af943c05a07ce444dd4eec70da4711/bridge/TLCA12/ParameterPooling.lean\#L44}{pooled estimates} are integer statements.
+The real limits, asymptotic notation and identification of
+the first polynomial orders follow on paper from the integer
+bounds.
+\end{itemize}
+To check the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/f6ead7a0af1972f55a8716797e91f14544704614/experiments/parameters/examples.py}{two worked examples} and the separate
+tests of open substitutions and costs at depths one through
+seven, run the following commands from the repository root.
+\begin{verbatim}
+python3 -B experiments/parameters/examples.py
+python3 -B experiments/parameters/packed.py
+\end{verbatim}
+These tests are finite. The general bounds use the proofs above.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
