@@ -32,7 +32,7 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | Finite copies and closed walks in polymorphic type assignment | [Source](finite-copies.tex) | [PDF](../output/pdf/finite-copies.pdf) | `--offsets` |
 | Two traversals suffice for repeatable feedback in polymorphic typing | [Source](repeatable-circuits.tex) | [PDF](../output/pdf/repeatable-circuits.pdf) | `--offsets` |
 
-[Deciding the least constructor order](finite-shifts.tex) answers the algorithmic question left by the structural criterion. The program computes both signed extrema of every strict walk relation, including the empty and unbounded cases. Lean proves correctness and a magnitude bound. The paper gives the operation count.
+[Deciding the least constructor order](finite-shifts.tex) computes the answer directly from the structural criterion. The [certificate method](../notes/2026-12-14-walk-certificates.md) provides an independent route to the same classification. The program computes both signed extrema of every strict walk relation, including the empty and unbounded cases. Lean proves correctness and a magnitude bound. The paper gives the operation count.
 
 [Shared arrow patterns](shared-patterns.tex) gives an exact test for a finite list of prescribed arrow trees with shared proper-type holes. If the list has any solution with two commuting substitutions, order one suffices. Opposite signs on two reachable returns are exactly what can prevent order zero. A single variable use detects the difference.
 

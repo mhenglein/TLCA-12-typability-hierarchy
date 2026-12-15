@@ -42,6 +42,7 @@ The [report](TLCA12/DecisionTest.lean#L24) stores the minimum and the minimum of
 cd bridge
 LEAN_NUM_THREADS=1 lake build TLCA12.DecisionForms
 lake env lean -j1 -DwarningAsError=true ../experiments/finite-shifts/Examples.lean
+lake env lean -j1 -DwarningAsError=true ../experiments/finite-shifts/Boundaries.lean
 ```
 
 ## Test a finite substitution network

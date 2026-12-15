@@ -32,3 +32,38 @@ All six pages were rendered and visually inspected. We changed the link for Rote
 | [Source](../paper/finite-shifts.tex) | `58f3f38cbbaeb3df5a34c402a14cca319f31826ee21a7f836e50564cef66c45b` |
 | [PDF](../output/pdf/finite-shifts.pdf) | `07c0db6bb1d62705a62f22a35d25ff765a0cf417e5f13814fa83014253203b3f` |
 | [All sources](../output/latex/tlca12-sources.zip) | `c47c63ab66316dc13858ee272938cae8c62c60ade5a032269a17979babe6c8f2` |
+
+## Recovery review on 15 December
+
+This update covers [#305](https://github.com/mhenglein/TLCA-12-typability-hierarchy/pull/305) after [the certificate work](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/306) and [the growth extension](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/308). The proof and original examples are unchanged from [5c08f56](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/5c08f56125558d4cff5a9e28a8d253d1cbfe1822). The merge at [2f9d812](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/2f9d812f43accbbe9bf92b8db704ca8f33e222b6) keeps the 29 certificate modules, formal tooling, and all 26 earlier papers from [1d9518f](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/1d9518f5b54f72ab4ab937c65877db90f9ffd4b2). The only Git conflict concerned the combined ZIP. The manuscript now cites the companion's certificate method and the [agreement theorem](../experiments/walk-certificates/Compare.lean#L34). The earlier independent readings above cover the mathematics. This follow-up inspection was by the integrator.
+
+### Cost audit on paper
+
+The conclusion is polynomial time **for explicit lists and trees with polynomial-time equality**, under the stated policy of computing each stage once. The order query needs only a test against zero. Repeating it at zero and one gives the least-order classification. Decidable equality alone suffices for the decision equivalences.
+
+* Let N = n + 1, with n entries in the vertex enumeration, f listed forks and a requests, counting repetitions. [One link round](../bridge/TLCA12/DecisionSeed.lean#L49) considers a constant amount of fixed work per cell, n intermediates, f² fork pairs and a requests. Each candidate needs at most a constant number of scans of at most n² entries. Multiply by n² cells and at most 2n² rounds. This gives O(N⁶(N + f² + a)) operations. [Retabulating](../bridge/TLCA12/DecisionCache.lean#L16) the stored result costs at most O(N⁴) per round, including the equality check.
+* [Initialization](../bridge/TLCA12/DecisionOneStep.lean#L25) uses at most three lookups per fork, cell and sign. Each [pivot](../bridge/TLCA12/DecisionLoop.lean#L40) reads four old entries per cell and sign. The [last scan](../bridge/TLCA12/DecisionTest.lean#L13) makes a constant number of lookups per ordered pair. Together these cost O(N⁴(f + 1) + N⁵).
+* Merging alternatives selects a bound. A finite star contributes zero. Even discarded finite candidates add at most two previous weights. Thus O(N²) bits suffice for signed intermediate weights by the same doubling argument as [C336](../research/claims/C336.md). The number of subexpression occurrences is linear in explicit tree size. Even copying and comparing whole subtrees and deduplicating by scans take polynomial time.
+* This analysis counts operations on materialized tables. It does not bound reduction of uncached functions, Lean kernel evaluation, generation of certificates or the size of a solution. The formal results concern stabilization, thresholds, attainment, magnitude and the decision equivalences. They assume full enumeration for graphs. [The pattern compiler](../bridge/TLCA12/DecisionForms.lean#L32) supplies that proof internally.
+
+### Recovery checks
+
+The following are fresh exports at the clean merge with Lean 4.36.0 and one thread. We reused compiled dependencies and called the [repository replay routine](../bridge/check.py#L625) with the registered roots. Lean and Nanoda checked each export. Only the three standard axioms listed above occur. The strict full-source pass belongs to the hosted `--consequences` check, reported separately on [#305](https://github.com/mhenglein/TLCA-12-typability-hierarchy/pull/305).
+
+| Export | Roots | Declarations | SHA-256 |
+|---|---:|---:|---|
+| Offsets | 1,583 | 10,756 | `e47d71313c5f067e70a015d1975dee3c1addc9eb5d237ddae36cb288b65b5951` |
+| WalkCert | 222 | 3,946 | `e848145250ba73ecea303812d2d8a725ed778ddee50544771086940e0a1625e8` |
+| Compare | 9 | 3,951 | `d06742d0052d8c5a6a896abe88e619db3c13ab494b1750b40f1d0dc85d364338` |
+
+The 102 public theorem names in the 18 decision modules are exactly the additions to the 1,481 offsets roots on main. All per-theorem axiom sets match the earlier offsets receipt. The 29 certificate modules passed strict serial compilation. The previous 217 axiom sets are unchanged. We compiled the comparison directly against the merged decision sources, byte-identical to the pinned ones. Its export matches the [reference receipt](../results/walk-certificates/comparison.json). See the [independent reproduction commands](../experiments/walk-certificates/README.md).
+
+All 18 original and nine new [Lean checks](../experiments/finite-shifts/Boundaries.lean) passed. The [E002 counts](../experiments/records/E002.md) matched. The separate Python certificate test agreed on these 6,784 inputs and 3,000 seeded graphs, rejected 171 corruptions and produced 18 fixtures, all checked by Lean. These results do not prove that the Python generator always succeeds.
+
+The revised paper built with Tectonic 0.17.0. We inspected all six pages, checked the 22 URLs against their 18 public resources and compared all 30 ZIP entries with the editable files. The earlier publication hashes above refer to the 14 December edition. The full clean build, repository tests and revision-specific receipts are tracked on [#305](https://github.com/mhenglein/TLCA-12-typability-hierarchy/pull/305).
+
+| Revised artifact | SHA-256 |
+|---|---|
+| [Source](../paper/finite-shifts.tex) | `51841dbb9dee1811c6e3894940dda73faba1286d19bf550eacb87a56e75bdf68` |
+| [PDF](../output/pdf/finite-shifts.pdf) | `f87af224d682e865d2009cd134214a313e1f8d877a16ca3d10cad1eeb8224e25` |
+| [All sources](../output/latex/tlca12-sources.zip) | `b91aab4b491df5454de75f76c3c4884649c8fd9466a8605e8f412084e0511e4e` |

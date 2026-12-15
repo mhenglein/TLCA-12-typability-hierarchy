@@ -2,7 +2,7 @@
 \usepackage{tlca12}
 \title{Deciding the least constructor order\\for shared arrow patterns}
 \author{TLCA 12 typability hierarchy project}
-\date{14 December 2026}
+\date{15 December 2026}
 
 \begin{document}
 \maketitle
@@ -16,9 +16,10 @@ exist, and find the least constructor order. The structural criterion
 uses walks of unbounded length and integer weight. Two distinct
 weights on a reversible path imply unboundedness in both directions.
 For directed paths we retain only two extrema. These suffice even
-to detect an exact zero on a return. We prove correctness and
-a quadratic bit-length bound in Lean, and give a polynomial time analysis
-for explicitly presented inputs.
+to detect an exact zero on a return. Lean proves correctness and
+a magnitude bound implying quadratic bit length. We give a
+polynomial time analysis for explicit inputs with polynomial time
+equality on names.
 \end{abstract}
 
 \section{The decision problem}
@@ -37,14 +38,13 @@ with \(\sigma\) and \(\tau\) commuting? Both unknowns recur.
 Expanding \(A\) on the left exposes \(B\), which expands on the right.
 
 The companion article
-\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6517d59a41fcc56c4935db0b30eda6e0943d6ad2/output/pdf/shared-patterns.pdf}{\emph{When shared arrow patterns need higher-order polymorphism}}
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/1d9518f5b54f72ab4ab937c65877db90f9ffd4b2/output/pdf/shared-patterns.pdf}{\emph{When shared arrow patterns need higher-order polymorphism}}
 characterizes solvability by two conditions on integer-weighted
-walks. It leaves open how to decide them. A bound on the length
-of simple paths alone would miss the effect of repetition.
-Our algorithm computes the exact lower and upper thresholds
-for all ordered pairs. Its key observation is that testing for
-an exact weight of zero on a return needs no information about
-congruence classes. Oppositely signed returns at the same vertex
+walks. Its certificate algorithm checks local inequalities and
+walk derivations. Here we compute the exact lower and upper
+thresholds for all ordered pairs directly. Simple paths alone
+would miss the effect of repetition. To detect a zero return
+we need no information about congruence classes. Oppositely signed returns at the same vertex
 can be repeated until their weights cancel.
 
 \subsection{Types and finite data}
@@ -327,16 +327,18 @@ two previous finite values. There are \(n\) updates.
 
 \begin{proof}[Proof of \cref{th:main}, complexity]
 Let \(f\) and \(a\) count listed forks and requests, including
-duplicates, and put \(N=n+1\). As in the executable test,
-we materialize a table of at most \(n^2\) entries at each stage. Even with linear lookup,
-each access takes \(O(N^2)\) comparisons. Per entry and round
-we inspect at most \(n\) intermediates, \(f^2\) ordered fork
-pairs and \(a\) requests. Thus \(O(N^6(N+f^2+a))\) elementary
-operations suffice for saturation, including storage, table
-comparison and copying. The two initial walk tables cost
-\(O(N^4(f+1))\), the two elimination passes \(O(N^5)\), and
-the final scan \(O(N^4)\). These estimates count label tests
-and integer operations individually.
+duplicates, and put \(N=n+1\). Materialize each stage once
+and share it across all lookups. Count label tests and integer
+operations individually. A linear scan of \(n^2\) entries costs
+\(O(N^2)\) comparisons. For each entry we inspect \(n\)
+intermediates, \(f^2\) ordered fork pairs and \(a\) requests,
+with at most a constant number of lookups per candidate.
+Hence \(2n^2\) rounds on \(n^2\) entries cost
+\(O(N^6(N+f^2+a))\), including copying and comparing tables.
+For the two initial walk tables we scan the forks per entry.
+Each of the \(n\) pivots then uses four lookups per entry
+and sign. Initialization, elimination and the final scan cost
+\(O(N^4(f+1))\), \(O(N^5)\) and \(O(N^4)\), respectively.
 
 By the proof of \cref{prop:bits}, intermediate finite weights
 also use \(O(N^2)\) bits. Only comparisons, negations and
@@ -380,8 +382,12 @@ give \cref{lem:pivot,lem:price}. Lean proves
 and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionBounds.lean\#L23}{walk} bounds of \cref{prop:bits}.
 The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionTest.lean\#L64}{graph test}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionForms.lean\#L57}{pattern test} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3968e2b2b76496ce8f4f7e03fb6b14e61fc7c1be/bridge/TLCA12/DecisionForms.lean\#L61}{single judgement} prove the decision equivalences
-in \cref{th:main}. The operation count and bit-cost analysis
-are mathematical arguments outside Lean.
+in \cref{th:main}. A separate
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/1d9518f5b54f72ab4ab937c65877db90f9ffd4b2/experiments/walk-certificates/Compare.lean\#L34}{agreement theorem}
+allows an accepted certificate to replace the direct test,
+falling back to it when evidence is absent or rejected.
+The cost analysis concerns materialized tables. It is a paper
+argument and gives no bound on Lean normalization time.
 
 \verification{offsets}
 
