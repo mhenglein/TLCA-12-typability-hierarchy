@@ -14,10 +14,11 @@ order two. We fix one substitution to the identity and minimize over
 all kind contexts, fillings, other substitutions and derivations.
 For depth \(n>0\), each endpoint needs \(2^{n+1}+1\) symbols,
 even allowing conversion. The least total cost is \(10\cdot2^n+5-n\).
-Every optimum uses the same cycle up to renaming. At order three a single
-parameter taking \(n\) binary selectors gives a quadratic certificate,
-including both the data and the derivation. This growth rate is optimal
-for that kind at every higher order, even with two moving substitutions.
+Every optimum uses the same cycle up to renaming. At order three
+the least total cost is quadratic, even with free choice of the
+kind context. A single parameter taking \(n\) binary selectors
+attains this rate. For that kind the rate remains optimal at
+all higher orders, even with two moving substitutions.
 The proof bounds how many distinct responses to further substitutions
 can occur below arrows in the normal form of a short expression.
 \end{abstract}
@@ -68,8 +69,12 @@ simultaneous minima at each order bound \(r=0,1,2\).
 \]
 The minimum total cost is \(10d+5-n\). Every optimum uses
 \(d\) ground variables and the variable rule alone.
-At order three there exists a certificate of cost at most
-\(400n^2+605n+104\), using one free parameter.
+At order three the minimum total cost \(m_3(n)\) satisfies
+\[
+ 3n^2+2n+9+4\min(d,3)\ \le\ m_3(n)\ \le\ 400n^2+605n+104 .
+\]
+The upper bound uses one free parameter. The lower bound
+allows arbitrary finite kind contexts within the order bound.
 \end{theorem}
 
 The obstacle to a short solution is subtler than growth under
@@ -78,6 +83,9 @@ We count subtrees whose behaviour under substitution stays different
 up to every additive constant. An order-two expression must pay one
 written leaf per such behaviour. An order-three abstraction can reuse
 a function that generates different behaviours at different inputs.
+We bound this reuse by a product of the costs of its parts. Each
+successive hole must describe a smaller instance. The linear lower
+bounds on their individual sizes add up to a square.
 
 Write \(B=\star\Rightarrow\star\Rightarrow\star\) and
 \(J_n=B^n\Rightarrow\star\), with \(n\) curried arguments.
@@ -562,8 +570,9 @@ use the shifted filling \(f_i s\) as in \cref{prop:rep}.
 
 \begin{theorem}\label{th:opt}
 For \(n>0\), the least fixed certificate cost at every order bound
-through two is \(10d+5-n\). With \(k<d\) free entries any such
-certificate costs at least \(2(d-k)+4\) more.
+through two is \(10d+5-n\). Write \(k=|K|\) for the number of
+free entries. If \(k<d\), the cost exceeds this minimum by at least
+\(2(d-k)+4\).
 \end{theorem}
 \begin{proof}
 Write \(h\) for the symbol cost of the kind list and \(m\) for
@@ -580,9 +589,9 @@ Since the fillings cost \(|L_n|-n\), we obtain
 By \cref{prop:rep} this is at least \(6d+5+2h+2k\).
 For \(k\ge d\), use \(h\ge k\).
 
-If \(k<d\), some free kind must have order at least two, by the
-width theorem. In brief, when every free kind has order at most
-one, each nonconstant eventual trace follows one of the \(k\)
+If \(k<d\), the width theorem in the companion paper on free
+parameters forces some free kind to have order at least two.
+We recall the argument. When every free kind has order at most one, each nonconstant eventual trace follows one of the \(k\)
 samples up to an additive constant. To see this, normalize a
 proper expression, follow right children and enter universals
 assigning their bound variables zero. For a free head, all arguments
@@ -615,8 +624,8 @@ the list of all those variables.
 \item \(As^d=A\to A\).
 \item For \(0\le i<n\),
 \(f_{i+1}=L_i s^{\,2^{n-i-1}}\).
-\item The derivation costs just the variable line for
-\(z:V\vdash z:V\).
+\item The derivation consists of the variable rule alone, with
+conclusion \(z:V\vdash z:V\).
 \end{enumerate}
 In particular every optimum uses the ground cycle up to a
 permutation of the free names, on the holes that occur.
@@ -767,6 +776,162 @@ The two proof lines cost \(2(6n+1)+3|U|+|V|+4\) in all.
 Adding these bounds gives the polynomial in \cref{th:main},
 completing its proof.
 
+\section{Why order three still costs a square}\label{sec:square}
+
+Higher-order reuse can multiply the number of observations. At
+order three there is a limit on this multiplication. It applies
+before fixing the number, kinds or arities of the free parameters.
+
+\subsection{An arithmetic bound on observations}
+
+Define \(w\) by the clauses for \(\ell\) in \cref{sec:dictionary},
+with one change. At an application \(g\,b\), put
+\[
+ w(g\,b)=
+ \begin{cases}
+ w(g)+w(b)&\text{if the kind of \(b\) has order at most one},\\
+ w(g)w(b)&\text{otherwise}.
+ \end{cases}
+\]
+In particular a universal has weight one and an abstraction keeps
+the weight of its body.
+
+\begin{theorem}\label{th:third}
+Let \(K\) be arbitrary and let \(s,t\) commute on all proper types.
+For every proper \(C\) of internal order at most three there is a
+dictionary making \(C\) ready, of length at most
+\[
+ w(C)\ \le\ 2^{\ell(C)-1}.
+\]
+\end{theorem}
+
+The difficulty is a bound variable of order two. Its uses may pass
+different functions. We allow a new list of references for each
+fixed list of reference arguments, keeping the length bound uniform.
+This is enough since an order-two value can receive arguments of
+order at most one.
+
+\begin{proof}
+Fix an integer \(M\ge1\). A family consists of a reference \(b\)
+and, for each dictionary \(D\), a set \(P_D\) of actual constructors
+of the same kind. We require \(a\mathrel{\triangleleft_D}b\)
+for every \(a\in P_D\) and one of the following two properties.
+\begin{enumerate}
+\item For every \(D\) and \(a\in P_D\), \(v(a)\) is zero at its kind.
+\item The kind has order at most two. For each fixed list \(Q\) of
+arguments to \(b\) ending at a kind of order at most one, there is a
+list \(E_Q\) of at most \(M\) entries such that for every
+\(D\supseteq E_Q\) and every \(a\in P_D\), the application \(aP\)
+is ready whenever the arguments in \(P\) are ready and linked to
+their partners in \(Q\) for \(D\).
+\end{enumerate}
+We use inclusion of entries, ignoring multiplicity for inclusion
+but counting it in lengths. We impose no monotonicity on \(P_D\).
+For a reference of order at most two, the family of all linked
+ready constructors satisfies the second clause with empty lists.
+
+For a raw expression \(a\) of internal order at most three, take
+one such family per free variable, giving a reference substitution
+\(\tau\). Take also a list of pending families ending at a kind of
+order at most one. For pending families of order at most one
+require every actual member to be ready for its dictionary.
+We claim there is a list \(E\) of length at most \(M w(a)\) such
+that for every \(D\supseteq E\), every substitution \(\sigma\)
+from the variable families at \(D\) and every argument list \(P\)
+from the pending families at \(D\), the result \((a\sigma)P\)
+is ready for \(D\). The choices are independent.
+
+We prove this by induction on \(a\), allowing all \(M\) and families.
+\begin{itemize}
+\item At a variable in the first case use one entry, the reference
+applied to all pending references and completed with zeros.
+The actual result stays zero at the zero assignment and is linked
+to this reference before completion. Apply \cref{lem:zero}.
+In the second case all pending arguments are of order at most one
+and hence ready. Use the list supplied for the pending references.
+\item For a universal take its reference instance. For arrows
+concatenate the lists as in \cref{th:dict}. At an abstraction
+transfer the first pending family to the variable families.
+With no pending argument the domain is proper. Use the family
+of all linked ready arguments for a closed zero. It includes
+every ready argument by \cref{lem:links}. Conversion justifies
+the body calculation in either case.
+\item For \(g\,b\) with \(b\) of order at most one, obtain a list
+for \(b\) with no pending arguments. Prepend the family of all
+linked ready arguments for \(b\tau\) to the pending families of
+\(g\). Concatenate the two lists. The actual \(b\sigma\) belongs
+to the new family by induction and \cref{lem:links}. This costs
+at most \(M(w(g)+w(b))\).
+\item Otherwise \(b\) has order exactly two. Use the reference
+\(b\tau\) with actual members \emph{all} instances \(b\sigma\)
+of the variable families at \(D\). They are linked by
+\cref{lem:links}. To prove the second family property at bound
+\(M'=M w(b)\), fix any \(Q\) as in that property. Its arguments
+have order at most one. For each argument take the family of
+all ready constructors linked to it. Apply the induction hypothesis
+for \(b\) with these pending families at bound \(M\).
+Its list is the required \(E_Q\), chosen before \(D\), \(\sigma\)
+or any actual arguments. Now increase the bound on all old
+families to \(M'\), which is allowed since weights are positive.
+Prepend the new family and apply the hypothesis for \(g\).
+The instance \(b\sigma\) is available by definition. The cost
+is at most \(M'w(g)=M w(g)w(b)\).
+\end{itemize}
+Take \(M=1\), no pending arguments, and each free variable as
+both its reference and its only actual value, for every dictionary.
+The first family property holds. Taking \(D=E\) proves the
+dictionary claim. Finally \(2w(a)\le2^{\ell(a)}\) by induction.
+At a binary node use \(x+y\le2xy\) for positive integer weights
+\(x,y\), or use the product directly.
+\end{proof}
+
+\subsection{Separate charges for the holes}
+
+\begin{lemma}\label{lem:middle}
+Suppose \(L_n s\equiv R_n\). For \(0\le i<n\) with
+\(f_{i+1}\) of internal order at most three,
+\(\ell(f_{i+1})\ge i+1\) and \(|f_{i+1}|\ge2i+1\).
+\end{lemma}
+\begin{proof}
+First, for any commuting solution of \eqref{eq:equation} and any
+order-three representative \(C\equiv L_n t^{2^n}\), the \(2^n\)
+observations in \cref{lem:appear} need distinct dictionary entries.
+By \cref{th:third}, \(\ell(C)\ge n+1\), hence \(|C|\ge2n+1\)
+by the binary tree count \(2\ell(C)\le |C|+1\).
+
+With \(t=\mathrm{id}\), descend by cancellation to depth \(i+1\).
+Put \(u=s^{2^{n-i-1}}\). We have
+\[
+ L_{i+1}u\equiv R_{i+1},\qquad
+ f_{i+1}\equiv L_i u,\qquad L_i u^2\equiv R_i .
+\]
+Apply \(u\) to the last equation. Thus the filling \(f_j u\)
+solves the depth \(i\) equation with left action \(u^2\) and right
+action identity. Its left reading before substitution is represented
+by \(f_{i+1}\). The first paragraph applies with \(n=i\), even at
+\(i=0\) since we have the equation directly.
+\end{proof}
+
+\begin{theorem}\label{th:square}
+For \(n>0\), every fixed certificate of order at most three costs
+at least \(3n^2+2n+9+4\min(2^n,3)\). In particular the minimum
+at order three is \(\Theta(n^2)\).
+\end{theorem}
+\begin{proof}
+The first filling costs at least one. The remaining ones cost at
+least \(\sum_{i=0}^{n-1}(2i+1)=n^2\) by \cref{lem:middle}.
+So \(|L_n|\ge n^2+n+1\) and \(|V|=|L_n|+|f_0|+1\ge n^2+n+3\).
+The filling \(f_j s\) is also a solution within the bound. Its
+left reading is \(U\), so \(|U|\ge n^2+n+1\). Substitution
+here means the raw simultaneous substitution, without reduction.
+
+The accounting in \eqref{eq:sum} holds at every order. It gives
+\(3n^2+2n+9+2h+2k\) as a lower bound. If \(k\ge d\) then
+\(h\ge k\). Otherwise \(h\ge k+4\) by the width argument, and
+\(k\ge1\) since some image is active. This gives the stated bound.
+The preceding quadratic construction gives the other direction.
+\end{proof}
+
 \section{A lower bound from the arity of every parameter}
 
 We now allow both actions to move. Every hole is essential in a
@@ -875,19 +1040,23 @@ duplicate its operand. Terui~\cite{terui} studies the complexity of
 evaluating simply typed terms at bounded order. The question here
 is how short a witness can be, with no charge for evaluating it.
 
-Two distinctions matter. First, \cref{cor:price} for two moving
-actions bounds the description after \(d\) extra right steps.
-Those steps can expose structure. We have proved no exponential
-bound here for the unshifted data in that general problem.
-Second, \cref{th:wide} gives no quadratic lower bound uniform over
-all choices of the free kinds at order three. The cost model also
-leaves open what happens with explicit sharing of subexpressions.
+The fixed problem permits free choice of the kind context in
+\cref{th:main}. With two moving actions, the dictionary bounds
+in \cref{th:dict,th:third} apply to the reading after \(d\)
+extra right steps. Those steps can expose structure. An exponential
+bound for unshifted certificates through order two and a quadratic
+bound at order three remain open here when both actions and all
+free kinds are variable. At order four an operand may itself take
+an order-two argument, so the proof of \cref{th:third} no longer
+supplies the required pending families. The cost model also leaves
+open the effect of explicit sharing of subexpressions.
 
 \section{Formal verification}
 
 The links fix the initial Lean sources at \texttt{92c552f}
 and the weighted, equality and two-policy results at
-\texttt{9aee2b2}.
+\texttt{9aee2b2}. The order-three lower bounds use
+\texttt{0a121f7}.
 Internal order is the recursive predicate \texttt{Con.Fits}.
 Certificates additionally require \texttt{Bounded} for the context
 and \texttt{KSub.Fits} for substitution images.
@@ -919,11 +1088,15 @@ The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552f
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterRates.lean\#L38}{high head case}, the
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterPriceTree.lean\#L69}{weighted dictionary} and its
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterTariff.lean\#L47}{numerical consequence}. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterHeader.lean\#L34}{width charge},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterHeader.lean\#L59}{active image}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterTally.lean\#L33}{penalty}
 and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterWheel.lean\#L72}{minimum} settle total cost. The
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterEquality.lean\#L34}{equality analysis}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterFlat.lean\#L12}{interval lemma}
 and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterOrbit.lean\#L35}{orbit cost} yield the
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterCanon.lean\#L32}{full characterization}.
+Lean records the last condition by the cost of the single line.
+Once the endpoints agree literally, this is equivalent to using
+the variable rule alone by \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterEquality.lean\#L15}{positivity and rule inversion}.
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterTree.lean\#L15}{tree} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterCode.lean\#L9}{fillings}
 are reused. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterIncrement.lean\#L12}{increment},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterIncrement.lean\#L65}{one-bit reduction},
@@ -931,6 +1104,13 @@ are reused. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterLength.lean\#L22}{length bound} give the
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterQuadratic.lean\#L63}{binary certificate} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterQuadratic.lean\#L72}{separation}.
+\item At order three see the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterFamilyCost.lean\#L17}{family condition},
+the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterFunds.lean\#L12}{order of quantifiers}, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterArithmetic.lean\#L12}{weight} and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterProduct.lean\#L14}{application argument}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterProduct.lean\#L63}{dictionary bound} gives the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterPerHole.lean\#L19}{shifted estimate}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterPerHole.lean\#L73}{individual hole bounds}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterSquares.lean\#L12}{sum} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterSquares.lean\#L29}{endpoint counts}
+yield the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterGrowth.lean\#L31}{general cost comparison}.
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterSensitive.lean\#L19}{self-delay obstruction},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterArityCost.lean\#L44}{arity estimate} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterWide.lean\#L44}{two-action cost bound} yield the
