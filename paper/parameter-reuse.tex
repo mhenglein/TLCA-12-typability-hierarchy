@@ -1,0 +1,697 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{How often must order three be used?\\A size hierarchy for one type judgement}
+\author{TLCA 12 typability hierarchy project}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a judgement about one variable. Its two types come from
+shared arrow patterns of depth \(n\), with a common substitution
+on the assumption side. Through constructor order two the least
+written cost is exponential. At order three it is quadratic.
+We keep the order at three and allow at most \(h\) applications
+taking an order-two argument in each pattern filling. The least
+cost is \(2^{n/(h+1)}\) up to polynomial factors, uniformly in
+\(h\). Every increase in a fixed cap saves more than any polynomial
+factor. A varying cap permits polynomial size exactly when
+\((h+1)\log(n+1)=\Omega(n)\). Even if applications may be
+distributed freely among the fillings, quadratic size requires
+quadratically many such applications. We give one vector of
+required counts that describes the cost up to a polynomial
+factor for every downward-closed constraint. With a total
+allowance \(hn\), the exponential rate becomes \(1/(2h+1)\)
+for integer \(h\).
+\end{abstract}
+
+\section{The question}
+
+Peng proved that System~F and \(F_\omega\) type the same unannotated
+terms, resolving Urzyczyn's question~\cite{tlca,peng}. A constraint on
+a term's type can still separate orders, as Peng showed for
+endomorphisms. Here the term is just a variable. We require its
+assumption and conclusion to be related in a particular way.
+The parameter we vary is how often the written data exploit the
+highest available order.
+
+Use the following patterns, containing \(2n+1\) arrows in all.
+\begin{align*}
+ L_0 &= X_0, & R_0 &= X_0\to X_0,\\
+ L_{i+1} &= L_i\to X_{i+1}, & R_{i+1} &= X_{i+1}\to R_i .
+\end{align*}
+Choose a common finite kind context \(K\), proper types \(f_i\)
+over \(K\) filling \(X_i\), and a simultaneous kind-preserving
+substitution \(s\) from \(K\) to itself. Write substitution on
+the right. The request is
+\begin{equation}\label{eq:request}
+ z:U\vdash z:V,\qquad U=L_n[f]s,\qquad V=R_n[f].
+\end{equation}
+The right substitution is the identity. There is no external
+restriction on the number or arities of the free parameters.
+
+A \emph{use} is a written application \(g\,a\) whose argument
+\(a\) has kind of order two. Count occurrences, whether or not
+the function is an abstraction. Include occurrences in the
+bodies of all binders. Let \(u(a)\) count uses in \(a\).
+All constructors in a certificate have internal order at most
+three. Impose \(u(f_i)\le h\) for each \(0\le i\le n\).
+The substitution images and derivation have no such cap.
+Every symbol in them still counts towards the total cost.
+Write \(M_h(n)\) for the minimum cost, defined precisely in
+\cref{sec:measure}.
+
+\begin{theorem}\label{th:bounds}
+For integers \(n\ge1\) and \(h\ge0\),
+\[
+ 2^{(n-1)/(h+1)}
+ \ \le\ M_h(n)\ \le\
+ 512(n+1)^2\,2^{\lceil n/(h+1)\rceil}.
+\]
+For each fixed \(h\),
+\[
+ \lim_{n\to\infty}\frac{\log_2 M_h(n)}{n}=\frac{1}{h+1}.
+\]
+In particular for every \(p\in\mathbb N\), eventually
+\(M_h(n)>(n+1)^pM_{h+1}(n)\).
+\end{theorem}
+
+\begin{theorem}\label{th:poly}
+For any \(h:\mathbb N\to\mathbb N\), the costs \(M_{h(n)}(n)\)
+are polynomially bounded if and only if some \(q\in\mathbb N\)
+satisfies
+\[
+ n\le (h(n)+1)q\lfloor\log_2(n+1)\rfloor\qquad(n\ge1).
+\]
+\end{theorem}
+
+What if we can move the allowance between fillings?
+Write \(N_G(n)\) for the minimum cost with at most \(G\) uses
+in the entire filling list, with no separate cap on each entry.
+\begin{theorem}\label{th:pooled}
+For each fixed integer \(h\ge0\),
+\[
+ \lim_{n\to\infty}\frac{\log_2 N_{hn}(n)}{n}=\frac1{2h+1}.
+\]
+For arbitrary \(G:\mathbb N\to\mathbb N\), a polynomial bound on
+\(N_{G(n)}(n)\) exists exactly when
+\(G(n)=\Omega(n^2/\log(n+1))\).
+\end{theorem}
+With one use per filling the rate is \(1/2\). With a common
+pool of \(n\) uses it falls to \(1/3\), even though there are
+\(n+1\) fillings. The later entries have larger trees and benefit
+more from the uses. In \cref{sec:policies} we give the full
+rate for every real multiple of \(n\).
+
+The main construction explains these rates. With one use a
+filling can describe two blocks of choices. The argument describes how to generate the
+second block for a given prefix. The function invokes it once
+per possible prefix. The cost is roughly the sum of the two
+block sizes. The number of distinct responses is their product.
+
+This also explains why a small number of exceptional fillings
+cannot account for all the savings at quadratic size.
+\begin{theorem}\label{th:density}
+Allow any number of uses in each filling. Let \(k\ge0\) be an
+integer, \(n\ge8(k+1)+6\) and \(\sum_{i=0}^n|f_i|\le2^k n^2\).
+Then
+\[
+ \sum_{i=0}^n u(f_i)\ \ge\ \frac{n^2}{8(k+1)}.
+\]
+\end{theorem}
+In particular every sequence of quadratic certificates needs
+\(\Theta(n^2)\) uses in the filling lists alone. Every use costs
+at least one symbol, and a quadratic upper bound is known.
+
+\section{Syntax and measurement}\label{sec:measure}
+
+We use Curry-style \(F_\omega\) as in~\cite{peng,lean}. The order
+of \(\star\) is zero. The order of \(I\Rightarrow J\) is the
+maximum of \(1+\operatorname{ord}(I)\) and
+\(\operatorname{ord}(J)\). Constructors are variables,
+kind-annotated abstractions, applications, arrows between proper
+types and universal quantification over constructors in a proper
+type. A proper type has kind \(\star\). Use constructor
+\(\beta\)-conversion \(\equiv\). The bound on order applies
+throughout the context, fillings, substitution images and typing
+derivation, including binder annotations, subexpressions,
+instantiations and intermediate types.
+
+Count one symbol per variable occurrence, application, arrow,
+abstraction, universal and kind node. Include the whole kind at
+each binder. A variable index costs one. Count raw written trees
+before reduction, without sharing. Charge the data for the kind
+list, both lists of substitution images including the identity,
+and the \(n+1\) fillings. Charge each line of the derivation for
+the kind context, assumptions, term, result and one rule tag.
+An instantiation adds its argument. Sum over the derivation tree.
+Conversion is a rule with no charge for a reduction sequence.
+The given patterns are free.
+
+Use the variable, abstraction, application, universal introduction,
+universal elimination and conversion rules. For \(n>0\), both
+endpoints in \eqref{eq:request} start with arrows. Variable
+inversion~\cite{peng} makes the request equivalent to
+\begin{equation}\label{eq:solve}
+ L_n s\equiv R_n ,
+\end{equation}
+where we now omit \(f\). Indeed, universal introduction from an
+arrow assumption can only introduce vacuous binders in normal
+form. Elimination removes them, and none can remain at an arrow
+conclusion. Conversely use a variable line and conversion.
+At depth zero the assumption is a bare filling and the forward
+implication need not hold.
+
+In the companion paper on
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/63b5142815ede134ab0b2627a52248afa6f83d18/output/pdf/parameter-size.pdf}{written cost}
+the fixed problem has minimum \(10\cdot2^n+5-n\) at each bound
+through order two. At order three the minimum with no cap is
+\(\Theta(n^2)\). In the present problem even \(h=0\) permits
+order-three variables and substitutions. We therefore need a
+lower bound on the filling itself, independent of the other data.
+
+\section{How a use contributes to size}
+
+\subsection{The required observations}
+
+We recall the arithmetic estimate from the companion paper.
+Write \(\ell(a)\) for the number of leaves in the raw expression,
+stopping at universal binders. A variable or universal counts as
+one, an abstraction keeps the count of its body, and an arrow or
+application adds the counts of its children. Define \(w(a)\)
+by the same recursion except that a use multiplies the two weights.
+In particular \(\ell(a),w(a)\ge1\) and
+\(2\ell(a)\le |a|+1\) by a binary tree count.
+
+\begin{lemma}[Individual fillings]\label{lem:holes}
+If \eqref{eq:solve} holds and \(0\le i<n\), then
+\[
+ 2^i\le w(f_{i+1})
+\]
+provided \(f_{i+1}\) has internal order at most three.
+\end{lemma}
+
+\begin{proof}
+We state the dictionary result we use. For a substitution \(v\)
+observe a proper type \(C\) by the sequence of right-spine values
+of \(Cv^j\), starting with \(j=0\). In Peng's semantics a proper
+type denotes a natural number. An arrow adds one to the value
+of its right child. Functions use full function spaces. Interpret
+free and universally bound variables by zero, with zero at a
+function kind the constant zero of the target kind. The
+dictionary theorem at order three in the companion paper,
+specialized to identity on the right, says that in the normal
+form of \(C\) the subtrees reached by following arrows have at
+most \(w(C)\) different sequences up to eventual addition of a
+constant. This bound concerns the internal order of \(C\) alone.
+A reference may cover many copies of a ready argument. An argument
+of order two instead gives a uniform bound on the number of
+references for each fixed list of subsequent arguments. This is
+where multiplication enters \(w\).
+
+To see the demand on this dictionary, consider any depth \(i\)
+solution \(L_i v\equiv R_i\) with first filling \(A\).
+Arrow cancellation gives the previous equation with \(v^2\),
+and the last filling equals \(L_{i-1}v\) up to conversion for
+\(i>0\). Induction therefore puts the normal forms of
+\(A,Av,\ldots,Av^{2^i-1}\) below arrows of the normal left
+reading, in the even and odd subtrees, and gives
+\(Av^{2^i}\equiv A\to A\). The sequence \(F\) for \(A\)
+satisfies \(F(j+2^i)=F(j)+1\). If two translates differing by
+\(0<e<2^i\) eventually differed by a constant \(c\), traversing
+\(e2^i\) steps in two ways would give \(2^i c=e\).
+Thus every representative \(C\equiv L_i\) of internal order at
+most three has \(w(C)\ge2^i\).
+
+Finally descend \eqref{eq:solve} to depth \(i+1\).
+Put \(t=s^{2^{n-i-1}}\). Then \(f_{i+1}\equiv L_i t\)
+and \(L_i t^2\equiv R_i\). The fillings \(f_jt\) solve the
+depth \(i\) equation with action \(v=t^2\), so their left
+reading has \(f_{i+1}\) as a representative. The preceding
+argument applies directly to this equation, also for \(i=0\).
+\end{proof}
+
+\subsection{A product with few factors}
+
+\begin{lemma}\label{lem:factor}
+For each expression \(a\) of internal order at most three there
+are positive integers \(x_1,\ldots,x_j\) such that
+\[
+ j\le u(a)+1,\qquad
+ \sum_{\nu=1}^j x_\nu=\ell(a),\qquad
+ w(a)\le\prod_{\nu=1}^j x_\nu .
+\]
+\end{lemma}
+\begin{proof}
+Take \((1)\) at a variable or universal. Keep the list at an
+abstraction. For a use concatenate the lists. For any other
+binary node combine the first factor of each list into their
+sum and retain all remaining factors. If the old products are
+\(xP\) and \(yQ\), the new product \((x+y)PQ\) dominates
+\(xP+yQ\) since \(P,Q\ge1\). This operation saves one factor,
+as required.
+\end{proof}
+
+The lemma gives \(w(a)\le\ell(a)^{u(a)+1}\).
+Use \cref{lem:holes} on the last filling. Its size is at most
+the entire certificate cost \(m\), so \(2^{n-1}\le m^{h+1}\).
+This proves the first inequality in \cref{th:bounds}.
+
+For a bound that permits an uneven allocation of uses, let
+\(B\) be any positive integer. For \(x\ge1\) write
+\(r=\lfloor x/B\rfloor\). Since \(x<B(r+1)\le B2^r\),
+we get \(x^B\le B^B2^x\). The product in \cref{lem:factor}
+then gives
+\begin{equation}\label{eq:tax}
+ w(a)^B\le (B^B)^{u(a)+1}2^{\ell(a)} .
+\end{equation}
+
+\begin{proof}[Proof of \cref{th:density}]
+Take \(B=2^j\) in \eqref{eq:tax}. Then
+\[
+ Bi\le\ell(f_{i+1})+jB(u(f_{i+1})+1).
+\]
+Double and sum for \(0\le i<n\). Write \(S\) and \(H\)
+for the size and use count of the entire filling list. Using
+\(2\ell(a)\le|a|+1\) gives
+\[
+ Bn^2\le S+n+Bn+2jB(H+n).
+\]
+Put \(j=k+1\), so \(S\le Bn^2/2\). Dividing by \(B/2\)
+and using \(B\ge2\) gives
+\(n^2\le(4j+3)n+4jH\).
+For \(n\ge8j+6\) the first term is at most half the left side.
+\end{proof}
+
+\section{Writing the tree in blocks}\label{sec:blocks}
+
+\subsection{Addresses and the successor}
+
+Write \(B=\star\Rightarrow\star\Rightarrow\star\) and
+\(J_n=B^n\Rightarrow\star\) for a curried kind with \(n\)
+arguments. Use the single parameter \(P:J_n\). Write
+\(\mathbf{0}=\lambda x\,y.\,x\) and
+\(\mathbf{1}=\lambda x\,y.\,y\) for the closed selectors
+of kind \(B\), with proper arguments. Give the first bit the
+least significant position.
+
+For \(F:J_r\) let \(E_r(F)\) be the literal arrow tree
+\[
+ E_0(F)=F,\qquad
+ E_{r+1}(F)=E_r(F\mathbf{0})\to E_r(F\mathbf{1}).
+\]
+The uncompressed fillings are \(P\mathbf{0}^n\) at zero and
+\[
+ E_{i-1}(P\mathbf{0}^{n-i}\mathbf{1})\qquad (1\le i\le n).
+\]
+Here powers of a selector denote successive arguments.
+The left reading is \(E_n(P)\). Its leaves in address order
+are the cells \(P\) on the \(2^n\) words.
+
+We recall the linear substitution from the companion paper.
+It sends \(P\) to a function which advances the address by one,
+replacing the last cell by two copies of the first under an
+arrow. For \(c,b:B\) form
+\[
+ S(c,b)=\lambda x\,y.\,c\,(b\,x\,y)\,(b\,y\,x),\qquad
+ D(c,b)=\lambda x\,y.\,c\,x\,(b\,x\,y).
+\]
+These compute exclusive or and conjunction on the two selectors.
+For \(F:J_r\) let
+\begin{align*}
+ I_0(F,c)&=c\,F\,(F\to F),\\
+ I_{r+1}(F,c)&=\lambda b:B.\,
+  (\lambda e:B.\, I_r(F\,S(c,b),e))\,D(c,b).
+\end{align*}
+All binders are fresh. Put \(Ps=I_n(P,\mathbf{1})\).
+The carry advances from the low bit, and at overflow it creates
+the arrow in the first equation. The new image has internal
+order at most two. Its size is at most \(80n+23\).
+Indeed \(|I_r(F,c)|\le3|F|+4|c|+80r\). The base size is
+\(3|F|+|c|+3\). In a recursive step the new \(F\) costs
+\(|F|+|c|+17\), the new carry costs one, and the surrounding
+syntax costs \(|c|+25\).
+
+The substitution solves \eqref{eq:solve}. With initial carry
+one, the zero branch becomes the old one branch. The one branch
+becomes the old zero branch with carry one. This gives exactly
+the top middle filling and the right reading for the previous
+level by induction. With carry zero every complete word is
+unchanged. This reasoning only uses the two selectors on the
+enumerated words. It makes no claim about equality of functions
+on arbitrary open arguments.
+
+\subsection{One application for a group of bits}
+
+\begin{lemma}\label{lem:build}
+Suppose \(r\le(h+1)b\). For \(F:J_r\) of internal order at most
+three with no uses there is an expression \(T\equiv E_r(F)\)
+of internal order at most three with \(u(T)\le h\). For every
+substitution \(\sigma\) on the free context, including a change
+of context,
+\[
+ |T\sigma|\le (|F\sigma|+20r+4h+1)\,2^b .
+\]
+The use bound is on \(T\) before applying \(\sigma\).
+\end{lemma}
+\begin{proof}
+When \(h=0\) take \(E_r(F)\). Its size plus one is
+\((|F|+6r+1)2^r\), since writing each selector and its application
+costs six. Its formation adds no uses. This calculation also holds
+after substituting in \(F\).
+
+For the step from \(h\) to \(h+1\), take \(p=\min(b,r)\)
+and \(q=r-p\). Then \(q\le(h+1)b\). In a context extended by
+\(p\) fresh variables \(x_1,\ldots,x_p:B\), apply the induction
+hypothesis to \(F x_1\cdots x_p\) at depth \(q\), obtaining \(T'\).
+Put
+\[
+ X=\lambda x_1:B.\cdots\lambda x_p:B.\,T',\qquad
+ T=(\lambda g:J_p.\,E_p(g))\,X .
+\]
+The only possible additional use is the displayed application,
+and there is none when \(p=0\). Its function kind has order at
+most three. Reduction gives \(E_p(X)\). On each prefix of length
+\(p\), opening the binders in \(X\) gives the corresponding
+remaining explicit tree up to conversion. This follows from the
+induction hypothesis by stability under substitution, since
+the explicit tree commutes with substitution. Hence \(T\equiv E_r(F)\).
+
+The \(p\) variable arguments add \(2p\) symbols to \(F\sigma\)
+and their binders add \(6p\) to \(T'\sigma\), with \(\sigma\)
+lifted under the binders. Therefore
+\begin{align*}
+ |X\sigma| &\le (|F\sigma|+2p+20q+4h+1)2^b+6p,\\
+ |T\sigma| &= |X\sigma|+(6p+2)2^p+6p+2.
+\end{align*}
+Using \(p\le b\) gives the asserted estimate.
+The construction also works with a sequence of empty blocks.
+\end{proof}
+
+\subsection{Charging the certificate}
+
+Take \(b\ge1\). For \(0\le i\le n\) choose any \(h_i\le n\)
+with \(i-1\le(h_i+1)b\). For \(i>0\) apply \cref{lem:build}
+to just the \(i-1\) variable bits, with \(h_i\) uses available.
+Keep the literal filling for \(i=0\). All these choices use the
+same \(P\) and \(s\). Prepending a fixed bit costs six, within
+the allowance of twenty per level. Conversion preserves the
+equation after substitution. For every filling we have
+\[
+ |f_i|\le X=(24n+2)2^b,\qquad |f_i s|\le Y=(104n+24)2^b.
+\]
+The kind list costs \(6n+1\). Both image lists together cost
+at most \(80n+24\). The readings have sizes
+\(|U|\le(n+1)Y+n\) and \(|V|\le(n+2)X+n+1\).
+For the variable line followed by conversion pay
+\(2(6n+1)+3|U|+|V|+4\).
+Adding the data gives at most
+\[
+ (2n+3)X+3(n+1)Y+102n+32
+ \ \le\ (360n^2+562n+110)2^b
+ \ \le\ 512(n+1)^2 2^b .
+\]
+Take \(b=\lceil n/(h+1)\rceil\) and \(h_i=\min(h,n)\) to
+obtain the upper inequality of \cref{th:bounds}. The same
+cost estimate holds with smaller feasible \(h_i\).
+
+\section{Thresholds and strictness}
+
+\begin{proof}[Completion of the proof of \cref{th:bounds}]
+Taking base-two logarithms in the two inequalities gives
+\[
+ \frac{n-1}{h+1}\ \le\ \log_2 M_h(n)\
+ \le\ \frac{n}{h+1}+10+2\log_2(n+1).
+\]
+Divide by \(n\) to get the limit for fixed \(h\). The difference
+between successive rates is \(1/((h+1)(h+2))>0\). Subtracting
+\(p\log_2(n+1)\) from the difference of the two log costs thus
+leaves a quantity tending to infinity.
+\end{proof}
+
+For clarity, strictness also admits a finite integer witness.
+Set \(c=(h+2)((h+1)(p+12)+2)\). For \(n\ge2^{2c+4}\) put
+\(d=\lfloor\log_2(n+1)\rfloor\). Then \(d\ge2c+4\), so
+\[
+ c(d+1)\le d^2-1\le2^d-1\le n .
+\]
+The middle inequality follows by induction for \(d\ge4\).
+With \(b=\lfloor n/(h+2)\rfloor+1\), the construction at cap
+\(h+1\) costs at most \(m=512(n+1)^2 2^b\).
+A solution of cost at most \((n+1)^pm\) at cap \(h\) would require
+\[
+ n\le (h+1)((d+1)(p+11)+b)+1,
+\]
+since \(512\le(n+1)^9\). Yet \(n\ge c(d+1)\) gives
+\(b-1\ge (h+1)((d+1)(p+11)+1)+2\).
+This contradicts the displayed inequality by
+\(n\ge(h+2)(b-1)\).
+
+\begin{proof}[Proof of \cref{th:poly}]
+For \(n\ge1\) put \(d=\lfloor\log_2(n+1)\rfloor\).
+Any polynomial bound can be increased to \((n+1)^p\) for
+some integer \(p\). By the lower bound,
+\[
+ n\le (h(n)+1)(d+1)p+1
+   \le (h(n)+1)(2p+1)d,
+\]
+since \(d\ge1\). Conversely take \(b=qd\) in the construction.
+Then \(2^b\le(n+1)^q\), giving cost at most \((n+1)^{11+q}\).
+\end{proof}
+
+\section{One test for all allocations}\label{sec:policies}
+
+A rule \(\mathcal P\) on \(n+1\) natural numbers is
+\emph{downward closed} if lowering any entries of an allowed
+vector leaves it allowed. Examples include individual caps, a
+total allowance, a weighted sum with nonnegative weights or an
+allowance on each of several overlapping subsets of the indices.
+Write \(M_{\mathcal P}(n)\) for the minimum when the vector
+\((u(f_0),\ldots,u(f_n))\) must satisfy \(\mathcal P\), with
+value \(+\infty\) if no certificate qualifies.
+
+For \(b\ge1\) define a vector \(a_b\) by
+\begin{equation}\label{eq:need}
+ a_b(i)=\left\lfloor\frac{\max(i-2,0)}{b}\right\rfloor
+ \qquad(0\le i\le n).
+\end{equation}
+It records the fewest cuts that divide \(i-1\) bits into
+blocks of length at most \(b\), with no cuts at \(i=0\).
+
+\begin{theorem}\label{th:vector}
+For every \(n,b\ge1\) and every downward-closed rule,
+\[
+ M_{\mathcal P}(n)\le 2^b
+ \quad\Longrightarrow\quad \mathcal P(a_b)
+ \quad\Longrightarrow\quad
+ M_{\mathcal P}(n)\le 512(n+1)^2\,2^b .
+\]
+\end{theorem}
+\begin{proof}
+If the entire certificate fits in \(2^b\) symbols, each positive
+index \(i\) satisfies
+\[
+ 2^{i-1}\le w(f_i)\le |f_i|^{u(f_i)+1}
+                \le 2^{b(u(f_i)+1)} .
+\]
+Consequently \(u(f_i)\ge a_b(i)\), which also holds at zero.
+This proves the first implication. For the second choose
+\(h_i=a_b(i)\) in \cref{sec:blocks}. These numbers are at
+most \(n\), and \(i-1\le(h_i+1)b\) at every positive index.
+The resulting vector is bounded by \(a_b\), so is allowed.
+\end{proof}
+
+If the rule allows any vector, it allows zero and hence \(a_n\).
+Let \(b_*\) be the first positive \(b\) with \(\mathcal P(a_b)\).
+The least cost exceeds \(2^{b_*-1}\), using the cost of the
+data alone when \(b_*=1\). Thus testing a single vector at a
+time determines the logarithm of the optimum within
+\(10+2\log_2(n+1)\) bits. No effective presentation of the
+rule is required for the theorem. Computing \(b_*\) requires
+a means of testing the rule.
+
+\subsection{A total allowance}
+
+Set \(S(n,b)=\sum_{i=0}^n a_b(i)\). For a pool of \(G\)
+uses, the test is simply \(S(n,b)\le G\). It has a useful
+second form.
+\begin{proposition}\label{prop:affine}
+For \(n,b\ge1\),
+\[
+ 2S(n,b)=
+ \max_{0\le k\le n}\{2k(n-1)-k(k+1)b\}.
+\]
+Every integer \(k\ge0\), even \(k>n\), gives a lower bound.
+\end{proposition}
+\begin{proof}
+When \(n\le b\) the sum is zero and \(k=0\) attains the
+maximum. Otherwise write \(n=r+b\) with \(r\ge1\).
+In the summands with indices \(b+2,\ldots,b+r\), subtracting
+\(b\) from the index decreases the summand by exactly one.
+The earlier summands vanish, so
+\(S(r+b,b)=S(r,b)+r-1\).
+At depth \(r+b\) the expression at index \(k+1\) is the
+expression at depth \(r\) and index \(k\), plus \(2(r-1)\).
+Induction now gives the bound for every index and attains it
+at an index at most \(r+1\le n\).
+\end{proof}
+
+\begin{corollary}\label{cor:inverse}
+For the common pool, the first passing width is
+\[
+ b_*=\max\left\{1,\ \max_{1\le k\le n}\left\lceil
+   \frac{2k(n-1)-2G}{k(k+1)}
+  \right\rceil\right\}.
+\]
+If \(G=\lfloor\alpha n\rfloor\) for a fixed real \(\alpha\ge0\)
+and \(j=\lfloor 2\alpha\rfloor+1\), then
+\[
+ \lim_{n\to\infty}\frac{\log_2 N_{\lfloor\alpha n\rfloor}(n)}{n}
+ =\frac{2(j-\alpha)}{j(j+1)} .
+\]
+\end{corollary}
+\begin{proof}
+Solve each affine inequality for the positive integer \(b\).
+After division by \(n\) each term of the inner maximum differs
+from \(r_k=2(k-\alpha)/(k(k+1))\) by at most \(2/n\),
+uniformly in \(k\). The difference \(r_{k+1}-r_k\) has the
+sign of \(2\alpha-k\), so \(j\) attains the positive maximum
+over all \(k\ge1\). Eventually \(n\ge j\). Apply
+\cref{th:vector} and use \(\log(n+1)/n\to0\).
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:pooled}]
+Taking \(\alpha=h\) gives the first assertion. For its finite
+version, a passing width at \(G=hn\) implies
+\(n\le(2h+1)b+2\) by using \(k=2h+1\) in
+\cref{prop:affine}. Conversely \(n\le(2h+1)b\) suffices.
+For \(k\le h\) the inequality is immediate. For \(k>h\)
+use \(2(k-h)(2h+1)\le k(k+1)\), equivalent to
+\((k-2h)(k-2h-1)\ge0\) for integral \(k\).
+
+For the polynomial criterion put \(d=\lfloor\log_2(n+1)\rfloor\)
+at each \(n\ge1\). Summing the defining inequalities for \(a_b\)
+gives
+\[
+ n^2\le n+2(S(n,b)+n)b,\qquad S(n,b)b\le n^2 .
+\]
+If cost is at most \((n+1)^p\), take \(b=(d+1)p+1\).
+Then \(S(n,b)\le G(n)\) and \(b\le(2p+1)d\), so
+\[
+ n^2\le (4p+3)(G(n)+n)d .
+\]
+Conversely suppose \(n^2\le q(G(n)+n)d\) at all positive
+depths for some fixed integer \(q\ge0\). Put \(b=2qd+1\).
+When \(G(n)\ge n\), we have \(S(n,b)b\le n^2\le G(n)b\).
+When \(G(n)<n\), we have \(n\le b\), so \(S(n,b)=0\).
+In both cases \cref{th:vector} gives a cost at most
+\((n+1)^{12+2q}\). Since \(nd=o(n^2)\), the condition with
+some \(q\) is equivalent to the stated asymptotic one. Finitely
+many small depths can be covered by increasing \(q\).
+\end{proof}
+
+\begin{example}
+For \(n=9\), the direct interpreter of \cref{sec:verification}
+gives the following sizes. The cap is per filling, the count and
+cost are for the full list. The construction here uses the full
+cap at each positive index and retains empty blocks.
+\[
+\begin{array}{rrrr}
+ \text{Cap}&\text{Block width}&\text{Uses}&\text{Filling symbols}\\
+ \midrule
+ 0&9&0&28\,662\\
+ 1&5&8&5\,950\\
+ 2&3&13&2\,572\\
+ 4&2&20&1\,902\\
+ 8&1&36&1\,630
+\end{array}
+\]
+A block of width zero inside the recursion still emits an
+application with a proper argument. It adds symbols and no uses.
+At width three the counts in \cref{eq:need} instead give
+\(0,0,0,0,0,1,1,1,2,2\). Using these seven applications costs
+\(3\,080\) filling symbols. Minimizing the necessary allowance
+at a prescribed scale can therefore increase the written size.
+\end{example}
+
+\section{Comparison and limits}
+
+Uniform semi-unification~\cite{oliart,smolka} asks for a common
+substitution and a further substitution on one side. Here we
+price higher-order constructors that realize one such pattern,
+allowing conversion. The earlier width result counts the free
+parameters of \(K\). Our cap can vary while the upper construction
+keeps exactly the same free parameter and moving substitution.
+
+Lohrey, Maneth and Schmidt-Schau{\ss}~\cite{lohrey} study the
+number of parameters per nonterminal for grammar-compressed
+trees. A use here can duplicate its argument without any
+linearity condition. Terui~\cite{terui} studies evaluation of
+simply typed terms at bounded order. Our cost counts written
+symbols without charging for reduction. Peng's quantitative
+separation~\cite{peng} concerns the height of normal judgement
+types for a family of terms. Here we fix the term, the order
+bound and the relation between types, varying the number of
+applications in the data.
+
+The polynomial factors in \cref{th:bounds} need not be sharp.
+The threshold does not specify the best constant for quadratic
+cost. A second moving action changes the individual filling
+argument, since a representative can then require further
+substitution before the distinct responses appear. The results
+do not give a bound for that case or for arbitrary retypings.
+
+\section{Formal verification}\label{sec:verification}
+
+Lean proves the two integer inequalities, the polynomial criterion,
+the superpolynomial separation of fixed caps and the allocation
+inequality. It also proves the policy test, the pooled integer
+criterion and the affine bounds. The real limits, inversion by
+ceilings and asymptotic reformulation are paper consequences.
+The finite examples use an independent interpreter.
+\begin{itemize}
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterFactor.lean\#L10}{occurrence count} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterResponse.lean\#L15}{capped certificate} fix the scope. See
+the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterProduct.lean\#L63}{dictionary theorem},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterPerHole.lean\#L38}{individual weight bound},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterFactor.lean\#L51}{factorization} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterResponse.lean\#L23}{cost lower bound}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterScale.lean\#L43}{scaled estimate} gives the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterDistribution.lean\#L24}{allocation inequality} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterDensity.lean\#L25}{density theorem}.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterUnroll.lean\#L10}{explicit tree},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterAbbreviate.lean\#L43}{prefix abstraction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterChunk.lean\#L43}{block step} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterChunk.lean\#L58}{induction} produce the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterFiller.lean\#L62}{fillings}. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterBlockCost.lean\#L67}{upper bound} holds for all integers
+\(n,h,b\ge0\) satisfying \(n\le(h+1)b\).
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterThreshold.lean\#L60}{polynomial criterion} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterRate.lean\#L63}{strict hierarchy} use natural-number
+powers and integer logarithms. The latter proves a threshold for
+each pair \(h,p\) and compares actual budgets, without introducing
+a minimum operator.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterPolicy.lean\#L12}{downward-closure hypothesis}
+compares functions only on indices zero through \(n\).
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterPolicy.lean\#L54}{vector test} uses
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterFiller.lean\#L49}{the same vector} in both directions.
+See the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterStep.lean\#L62}{finite pool test},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterStep.lean\#L48}{attainment},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterPooling.lean\#L44}{integer slope estimates} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterPooledCost.lean\#L73}{polynomial criterion}.
+\end{itemize}
+The script
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/experiments/parameters/blocks.py}{\texttt{experiments/parameters/blocks.py}}
+runs with Python~3 from the repository root. It evaluates named
+closures on the ground cycle and its successor table, compares
+both readings and counts the raw symbols. Its proof cost estimate
+uses the upper bound for the moving image. It also checks the
+vector against all allocations in small finite boxes and tests
+the affine formula separately.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
