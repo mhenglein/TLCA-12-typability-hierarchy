@@ -1,0 +1,733 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{What can a proper type observe?\\Packing commuting substitutions into one parameter}
+\author{TLCA 12 typability hierarchy project}
+\date{15 December 2026}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\obs}[1]{\mathrel{\sim_{#1}}}
+\newcommand{\ag}[1]{\mathrel{\approx_{#1}}}
+\newcommand{\pt}{\mathrel{\simeq}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rd}{\operatorname{read}}
+\newcommand{\writereg}{\operatorname{write}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two substitutions, equality up to beta-conversion on all
+proper types of order at most \(r\) has a finite test. Apply
+each pair of corresponding images to fresh variables until
+the result is proper or has order strictly below \(r\).
+Compare at that point. Testing only complete applications
+suffices uniformly precisely when each non-ground free kind
+ends in an argument of order \(r-1\), assuming all free kinds
+fit the bound. At order two we use this criterion to encode
+a family of binary registers in one free parameter. The
+encoding preserves and reflects equations between results of
+finite words of actions of order at most two. For nonempty
+words it also converts
+equality on source observations of order two into equality on
+all proper target types. A family of arrow patterns of linear size
+requiring \(2^n\) free parameters through order one admits a
+polynomial-size certificate with one order-two parameter of
+arity \(n+2\).
+\end{abstract}
+
+\section{The question}
+
+Peng's solution to TLCA Problem~12~\cite{tlca,peng} identifies
+the unannotated terms typable in System~F and \(F_\omega\).
+Peng also showed that requiring an endomorphism type gives
+a strict hierarchy. A different refinement asks for several
+types to use the same free parameters and substitutions.
+We ask how to compress those parameters while preserving the
+results of \emph{all} the comparisons in such a description.
+
+Two familiar tests for equality of functions are to compare
+their written normal forms and to apply them to arguments
+before comparing. These tests differ for beta-conversion. A
+parameter \(F\) need not convert to \(\lambda x.F\,x\).
+Whether an observer can exploit this difference depends on
+the order available to it. Here an observation is the result
+of substituting into a proper type and comparing by ordinary
+constructor beta-conversion. It can have free variables.
+It is not an evaluation of a closed program to a bit.
+
+We first give an exact test at every finite order.
+Then we apply it to order-two parameters taking binary choices
+as inputs. Given a context of such parameters of arities
+\(a_1,\ldots,a_k\), suppose
+\begin{equation}\label{eq:capacity}
+  \sum_{i=1}^k 2^{a_i}\le 2^R .
+\end{equation}
+We construct one encoding using a single parameter of arity
+\(R\). The same translation works for every proper expression
+fitting two and every finite word of actions fitting two.
+The written encoding has size polynomial in the explicit
+sizes of the context, actions and target kind. We do not
+expand \(2^R\) cells.
+The numerical condition for our binary prefix tree is Kraft's
+inequality~\cite{kraft}. The issue here is to make that tree
+operate on open syntax and preserve composition without
+assuming eta-conversion.
+
+\section{The exact stopping point}
+
+\subsection{Kinds and observations}
+
+A kind is \(\star\), of order zero, or \(i\Rightarrow j\),
+of order \(\max(\ord(i)+1,\ord(j))\). Constructors are
+variables, kinded abstractions, applications, arrows of
+proper types and universal types with a kinded binder.
+A proper type has kind \(\star\). A constructor \emph{fits}
+\(r\) when every kind occurring in it has order at most
+\(r\), including the kinds of subexpressions, binder
+annotations and bodies. Unused entries of its context
+do not contribute to this test. A substitution fits \(r\)
+when the image of every source variable of kind of order at
+most \(r\) fits \(r\).
+
+Let \(s,t\) be kind-preserving simultaneous substitutions
+from a finite context \(K\) to a common context \(V\).
+Write \(As\) for capture-avoiding substitution, with
+composition in application order. We write \(\equiv\)
+for beta-conversion, including congruence under all binders.
+It does not include eta. Use the following observation relation.
+\[
+ s\obs r t
+ \quad\Longleftrightarrow\quad
+ As\equiv At\ \text{ for every proper \(A\) over \(K\) fitting \(r\)}.
+\]
+There is no bound on the internal orders in \(s,t\) here.
+
+\begin{definition}\label{def:probe}
+For two expressions \(F,G\) of the same kind \(k\), use
+the following finite test at bound \(r\).
+If \(k=\star\) or \(\ord(k)<r\), check \(F\equiv G\).
+Otherwise write \(k=i\Rightarrow j\), choose one fresh
+variable \(x:i\), and continue at \(j\) with \(F\,x,G\,x\).
+\end{definition}
+
+\begin{theorem}\label{th:observe}
+We have \(s\obs r t\) if and only if the test of
+\cref{def:probe} succeeds on \(xs,xt\) for every position
+\(x\) of \(K\) with kind of order at most \(r\).
+\end{theorem}
+The test makes a single conversion comparison per eligible
+position. It gives no bound on the cost of those comparisons.
+
+\begin{example}\label{ex:early}
+Let \(r=2\) and \(B=\star\Rightarrow\star\Rightarrow\star\).
+For a parameter of kind \(B\Rightarrow\star\Rightarrow\star\),
+apply the images to one fresh \(b:B\). Compare the resulting
+functions of kind \(\star\Rightarrow\star\) immediately.
+Indeed a proper type can bind
+\(H:(\star\Rightarrow\star)\Rightarrow\star\) and
+use \(H\,(F\,b)\). Replacing \(F\) by its full outer
+expansion changes the normal form of this proper type,
+although both functions agree after a second argument.
+For a parameter of kind \(B\Rightarrow B\Rightarrow\star\)
+one must apply both arguments before comparing.
+\end{example}
+
+\subsection{Proof of the test}
+
+For a common kind \(k\), define \(F\ag r G\) recursively.
+At \(\star\) require conversion. At \(i\Rightarrow j\)
+require both of the following.
+\begin{enumerate}
+\item If \(\ord(i\Rightarrow j)<r\), then \(F\equiv G\).
+\item For every further substitution \(v\) into an arbitrary
+context and every argument \(x:i\) there,
+\((Fv)\,x\ag r (Gv)\,x\) at \(j\).
+\end{enumerate}
+Quantifying over further substitutions accounts for fresh
+variables under binders. The relation is an equivalence,
+contains conversion and is stable under substitution.
+For the last assertion compose the further substitutions.
+Each assertion follows by induction on kind.
+
+\begin{lemma}\label{lem:fresh}
+The finite test on \(F,G\) is equivalent to \(F\ag r G\).
+\end{lemma}
+\begin{proof}
+The assertion is immediate at the stopping kinds since
+conversion implies the relation. At any other kind we may
+weaken to add a fresh variable and use it as argument.
+Conversely the induction hypothesis gives the relation on
+the fresh applications. Substitute \(v\) for the old context
+and the arbitrary argument \(x\) for the fresh variable.
+Stability supplies the second clause. The first is vacuous.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:observe}]
+Assume the tests succeed. By \cref{lem:fresh}, each eligible
+pair of images satisfies \(\ag r\). We show
+\(As\ag r At\) for every constructor \(A\) fitting \(r\).
+Proceed by structural induction. At an application the
+argument has order strictly below \(r\). Thus its two images
+are convertible. Apply the two function images to the same
+first argument image, then change the argument by conversion.
+At an abstraction, the lifted substitutions still agree since
+the new variable is fixed and old entries are weakened.
+The bodies agree by induction. Applying the abstractions to
+the same further argument gives agreement by beta-reduction
+and substitution. If the abstraction itself has order less
+than \(r\), so does its body. Body conversion then implies
+abstraction conversion. Arrows and universal types use
+congruence at proper kind, with the same lifting argument
+under the binder. This proves sufficiency.
+
+For necessity suppose \(s\obs r t\). This property persists
+when we extend both contexts with a common fresh parameter
+of order at most \(r\), keeping it fixed. A test in the
+larger source can be universally quantified over that parameter,
+and conversion of the resulting universal types implies
+conversion of the bodies by confluence.
+
+For every \(A:k\) fitting \(r\) with \(\ord(k)<r\), use the
+proper observation
+\[
+ \forall H^{k\Rightarrow\star}.\ H\,A .
+\]
+This is legal since \(\ord(k)+1\le r\). Strip the universal
+and invert application with the same neutral head \(H\).
+In detail, every reduct of \(H\,U\) is \(H\,U'\) where
+\(U'\) is a reduct of \(U\). A common reduct therefore gives
+conversion of the weakened arguments. In symbols, writing
+\(\iota\) for weakening the target by \(H\), we have
+\[
+ H\,((As)\iota)\equiv H\,((At)\iota)
+ \quad\Longrightarrow\quad
+ (As)\iota\equiv (At)\iota .
+\]
+Only \emph{after} removing the neutral head do we substitute
+\(\lambda x^k.\forall X^\star.X\) for the now unused variable
+\(H\). This substitution fixes every old variable and cancels
+\(\iota\), giving \(As\equiv At\). No inverse to \(H\) is
+needed.
+
+Starting with a variable, each fresh application in the
+finite test is legal by the extension argument. At the first
+proper result use the original observation property in the
+extended context. At a lower functional kind use the neutral
+observer just constructed. This proves necessity.
+\end{proof}
+
+\subsection{When do complete applications suffice?}
+
+Write \(F\pt G\) for the full pointwise test. At ground kind
+it is conversion. At function kind it uses only the second
+clause of \(\ag r\), recursively with \(\pt\).
+Thus one tests every complete application with the same
+arguments on both sides, allowing fresh variables and further
+substitution at any step. Equivalently one may use a full
+list of fresh arguments by \cref{lem:fresh} at \(r=0\).
+
+In short, \(\obs r\) compares substitutions on proper
+observations, \(\ag r\) tests individual constructors up to
+the first observable suffix, and \(\pt\) always continues
+to ground kind.
+
+Call a suffix of a kind any result obtained by removing zero
+or more initial arguments. A suffix is \emph{functional}
+when it still takes at least one argument, so \(\star\)
+is excluded.
+\begin{theorem}\label{th:high}
+For a fixed \(K,r\) the following are equivalent.
+\begin{enumerate}
+\item For every pair of substitutions into a common context,
+if \(xs\pt xt\) for all \(x\) in \(K\), then \(s\obs r t\).
+\item The same implication holds for substitutions fitting \(r\).
+\item For each kind of order at most \(r\) in \(K\), every
+functional suffix has order at least \(r\).
+\end{enumerate}
+For \(r\ge1\), the last condition says that each eligible
+non-ground kind ends with an argument of order \(r-1\).
+For \(r=0\) only ground variables are eligible.
+\end{theorem}
+\begin{proof}
+The third condition makes the full test coincide with the
+stopping test on the eligible variables. Apply
+\cref{th:observe}. The first condition implies the second.
+
+For the converse take the identity and the substitution
+expanding each variable \(F\) on its curried result spine,
+\[
+ \cl(F)=\lambda x_1\ldots x_a.\,F\,x_1\cdots x_a .
+\]
+At arity zero leave \(F\) alone. The expansion fits the
+original order bound on every eligible variable and satisfies
+\(\cl(F)\pt F\) by beta-reduction. If some eligible kind
+has a functional suffix of lower order, the stopping test
+reaches a first such suffix. One side is a neutral expression
+headed by \(F\), the other reduces to a lambda. Parallel beta
+reduction preserves each of these two head forms. Confluence
+excludes conversion, contradicting the second condition.
+Finally, the orders along the result spine can only decrease,
+so it suffices to inspect the last functional suffix.
+\end{proof}
+
+\section{Packing order-two parameters}
+
+Set \(J_0=\star\), \(J_{a+1}=B\Rightarrow J_a\) for \(B\)
+as in \cref{ex:early}. A register of arity \(a\) has kind
+\(J_a\). A register context has one such kind per position,
+including arity zero and allowing repetitions. Every functional
+suffix has order two, so \cref{th:high} applies with \(r=2\).
+
+\subsection{The exact capacity of prefix trees}
+
+Use \(0=\lambda x^\star y^\star.x\) and
+\(1=\lambda x^\star y^\star.y\) as the two bits of kind \(B\). A prefix tree for \(K\) starts at arity \(R\).
+At arity \(a+1\) it can branch into two trees of arity \(a\).
+At any arity it may instead be vacant or store a single
+parameter of precisely the current arity. Require each
+parameter position to occur exactly once.
+
+\begin{proposition}[Binary prefix lengths]\label{prop:prefix}
+A prefix tree exists if and only if \eqref{eq:capacity}
+holds. When it exists there is one with at most \(Rk\)
+internal nodes.
+\end{proposition}
+\begin{proof}
+A parameter of arity \(a_i\) receives a code of length
+\(R-a_i\). This gives Kraft's inequality~\cite{kraft}
+after division by \(2^R\). For completeness we give the
+direct construction. The capacity bound follows by summing
+the two child capacities, or looking at a single leaf.
+
+Conversely return a vacant tree on the empty list. An item
+of weight \(2^R\) must be alone. Otherwise \(R\ge1\)
+and each item has weight at most \(2^{R-1}\). Partition
+them between two bins of that capacity. To see this is
+possible, remove an item of minimum weight \(w\) and use
+induction on the list length. All remaining weights and both
+capacities are powers of two at least \(w\), hence multiples
+of \(w\). So are the two loads. Their sum is strictly below
+the total capacity, leaving at least \(w\) spare in one bin. Recurse on \(R\) in the two bins. Each internal
+node has an occupied descendant, and the sum of the depths
+of all occupied leaves is at most \(Rk\).
+\end{proof}
+This is an exact statement about the indicated representation.
+It gives no necessity result for arbitrary encodings of a kind
+context.
+
+\subsection{Reading, writing and the two substitutions}
+
+Fix such a tree. Use a new context containing \(Z:J_R\)
+alone. The substitution \(e\) sends \(x_i\) to \(\rd_i(Z)\),
+the partial application of \(Z\) to its address bits.
+The operation \(\rd_i\) works on any register of arity \(R\).
+For a family \(g_i:J_{a_i}\) in a common context let
+\(\writereg(g):J_R\) be the tree with those entries.
+At a vacant node with \(a\) inputs left use the closed dummy
+\(\lambda x_1^B\ldots x_a^B.\,\forall X^\star.\,X\).
+At a fork combine its two children \(P,Q:J_a\) by
+\[
+ \lambda b^B x_1^B\ldots x_a^B.\
+      b\,(P\,x_1\cdots x_a)\,(Q\,x_1\cdots x_a).
+\]
+Operations on families of registers are defined on syntax.
+There is no binder taking a register of order two as an
+argument. All newly introduced binders have order at most
+one in their domains, and all constructed expressions fit
+two when their leaves do.
+
+\begin{lemma}\label{lem:projection}
+Reading and writing commute with substitution, and
+\[
+ \rd_i(\writereg(g))\pt g_i,\qquad
+ (\forall i,\ g_i\pt h_i)\ \Longrightarrow\
+ \writereg(g)\pt\writereg(h).
+\]
+\end{lemma}
+\begin{proof}
+For projection, follow the address to the leaf. At each
+branch the appropriate bit reduces to the chosen child applied
+to all remaining arguments. The fixed initial bits of its
+address are legal arguments. For the second assertion compare
+the two children under fresh variables for all remaining
+arguments. The pairs are convertible at proper kind. Hence
+the applications of the same fresh \(b\) are convertible,
+even though \(b\) can be an arbitrary selector. Abstracting
+the variables gives conversion of the entire branch. At
+a single leaf the hypothesis gives the required test.
+All address bits and dummy entries are closed, which gives
+the substitution identities by induction.
+\end{proof}
+
+Decode \(Z\) by the substitution \(d\) sending it to
+\(\writereg((x_i)_i)\). Translate a substitution \(s:K\to K\)
+by specifying its single image
+\begin{equation}\label{eq:encode}
+  Z\widehat s=\cl\bigl(\writereg(((x_i s)e)_i)\bigr).
+\end{equation}
+The outer expansion on \(R\) arguments upgrades agreement on
+all complete applications to literal beta-conversion of the
+two expanded images. This is needed even when the root of
+the tree is a leaf.
+
+\begin{lemma}\label{lem:simulate}
+If \(A\) fits two then \((Ae)\widehat s\pt(As)e\).
+For proper \(A\) fitting two, \((Ae)d\equiv A\).
+Consequently for proper \(A,B'\) fitting two,
+\[
+ Ae\equiv B'e \quad\Longleftrightarrow\quad A\equiv B' .
+\]
+\end{lemma}
+\begin{proof}
+\Cref{lem:projection} gives both statements on variables.
+For simulation also use \(\cl(F)\pt F\). The proof of
+\cref{th:observe,th:high} gives \(\ag 2\) on every source
+expression fitting two, hence the full pointwise test there
+and conversion on proper expressions. For reflection apply
+\(d\) to both encoded types. Preservation is substitution
+congruence.
+\end{proof}
+
+\section{What the translation preserves and reflects}
+
+Fix a register context \(K\) and a prefix tree satisfying
+\eqref{eq:capacity}. An action is a kind-preserving
+endosubstitution of \(K\). Let \(u,v\) be finite words,
+possibly empty. Every letter of either word must fit order
+two, including every kind in each image. Apply letters
+from left to right. Place a hat over a word to translate each
+letter by \eqref{eq:encode}. The empty word on either side is
+the corresponding identity action.
+
+\begin{theorem}\label{th:word}
+For any proper \(A,B'\) over \(K\) fitting two,
+\[
+ (Ae)\widehat u\equiv(B'e)\widehat v
+ \quad\Longleftrightarrow\quad
+ Au\equiv B'v .
+\]
+If \(u,v\) are both nonempty, then
+\begin{equation}\label{eq:positive}
+ \left(\forall P:\star\text{ over }[Z:J_R],\
+     P\widehat u\equiv P\widehat v\right)
+ \quad\Longleftrightarrow\quad u\obs 2 v .
+\end{equation}
+There is no order restriction on \(P\).
+\end{theorem}
+\begin{proof}
+Induction on a word gives
+\[
+ (Ae)\widehat u\pt (Au)e
+\]
+even at a functional result kind. Remove the first letter,
+apply \cref{lem:simulate} and substitute the whole translated
+tail in the comparison. Apply induction to the source expression
+after the first action. This expression still fits two.
+At proper kind both comparisons are conversions. Now use the
+reflection part of \cref{lem:simulate} to get the first assertion.
+Taking \(P=Ae\) also proves the forward direction of
+\eqref{eq:positive}.
+
+For the reverse direction write \(u=su'\) and \(v=tv'\).
+By \cref{th:observe} and \cref{lem:fresh}, \(u\obs 2 v\)
+implies \(x_i u\pt x_i v\) for every variable. Consider the
+image \(Z\widehat u\). Its first letter writes an expanded
+tree, and the remaining substitution passes through expansion
+and writing. The content at leaf \(i\) is
+\[
+   ((x_i s)e)\widehat{u'}\pt (x_i u)e
+    \pt (x_i v)e \pt ((x_i t)e)\widehat{v'} .
+\]
+The outside comparisons use the word simulation, the central
+one substitution stability. By \cref{lem:projection} the two
+whole trees agree pointwise. Testing on fresh inputs and
+abstracting shows that their outer expansions are convertible.
+This proves \(Z\widehat u\equiv Z\widehat v\), hence the
+desired conversion on every proper target expression.
+\end{proof}
+
+\begin{corollary}\label{cor:semigroup}
+Translation induces an injective homomorphism of semigroups
+from order-two actions modulo \(\obs 2\) to actions on the
+one-register context modulo agreement on all proper types.
+Its image has local identity \(\widehat{\mathrm{id}}\).
+Furthermore \(\widehat s,\widehat t\) commute on all proper
+types exactly when \(st\obs 2 ts\).
+\end{corollary}
+\begin{proof}
+Both source and target comparisons are congruences for
+composition. Substitution preserves conversion, and an
+order-two substitution preserves the source order bound.
+Compare singleton words in \eqref{eq:positive} to obtain a
+well-defined injection. Compare the two-letter word \(st\)
+with the singleton containing the composite substitution
+to obtain multiplicativity. Apply this to the source identity
+on either side. Finally take the words \(st,ts\).
+\end{proof}
+
+\begin{example}[Two limits on the converse]\label{ex:limits}
+If \(R>0\), every nonempty translated word maps \(Z\) to
+a lambda, whereas the empty word leaves \(Z\) neutral.
+A proper target type with a fresh bound consumer of \(Z\)
+distinguishes them. Thus the empty word cannot in general
+replace a nonempty word in \eqref{eq:positive}, even when
+the first source action is the identity.
+
+Also, take \(F,G:J_1\). Let \(s\) send both to \(G\), and
+let \(t\) send \(F\) to \(\lambda b^B.F\,b\) and fix \(G\).
+They fit two and \(t\obs 2\mathrm{id}\) by \cref{th:high}.
+Thus their translations commute, for instance with \(R=2\).
+But \(Fst=G\) and \(Fts=\lambda b^B.G\,b\) are not
+convertible. The observer \(\forall H^{J_1\Rightarrow\star}.
+H\,F\) distinguishes the composites at order three. This
+explains why the right side of \eqref{eq:positive} uses
+exactly the stated observation bound.
+\end{example}
+
+\section{Size of the encoding}
+
+Measure raw, unshared syntax. A constructor variable, including
+its index, has size one. An application or arrow costs one plus
+both children. An abstraction or universal costs one plus its
+body and domain kind, counting every kind symbol.
+Thus \(|J_R|=6R+1\), supplying a projection costs six symbols,
+and an outer expansion at \(J_R\) adds \(8R\) symbols.
+
+\begin{lemma}\label{lem:price}
+Take the tree of \cref{prop:prefix} with \(k\) occupied
+leaves. If every image of \(s\) has size at most \(c\), then
+\[
+ |Ae|\le(6R+1)|A|,\qquad
+ |Z\widehat s|\le
+ k c(6R+1)+Rk(16R+12)+14R+3 .
+\]
+\end{lemma}
+\begin{proof}
+Each reading consumes at most \(R\) fixed projections. The
+first inequality follows by induction on \(A\). Lifting a
+substitution under a binder adds a variable of cost one and
+weakens the other images without changing their sizes.
+
+For a tree with \(l\) occupied leaves and \(b\) internal
+vertices at arity \(R\), suppose each leaf expression costs
+at most \(C\). We claim the written tree costs at most
+\[
+ lC+b(16R+12)+6R+3 .
+\]
+At a vacant root the closed dummy costs \(6R+3\) symbols,
+and a single leaf costs at most \(C\). A branch joining two
+children of arity \(a=R-1\) adds \(10a+9\) symbols to
+their total. Of the two terminal allowances \(6a+3\),
+one is covered by \(6R+3\), and the other plus \(10a+9\)
+is covered by the new internal vertex. This proves the claim.
+Use \(l=k\), \(b\le Rk\) and \(C=c(6R+1)\), then add \(8R\)
+for the final expansion.
+\end{proof}
+
+\section{A polynomial certificate with one parameter}
+
+Consider once more the family
+\begin{align*}
+ L_0 &= X_0, & P_0 &= X_0\to X_0,\\
+ L_{i+1} &= L_i\to X_{i+1}, & P_{i+1} &= X_{i+1}\to P_i .
+\end{align*}
+We write \(P_i\) for the right pattern to keep \(R\)
+for the register arity. A certificate chooses a finite kind
+context \(K\), common proper fillings \(f_0,\ldots,f_n\)
+and two endosubstitutions \(s,t\) of \(K\) commuting on
+every proper type. The readings \(U,V\) are obtained by
+filling the holes and applying the indicated action. Require
+a Curry-style derivation~\cite{peng} of
+\[
+ z:U\vdash z:V,\qquad U=L_n[f]s,\qquad V=P_n[f]t .
+\]
+The order bound covers the context, fillings, images and
+whole derivation. The cost is the size of the free kind list,
+every action image in both columns, each filling once, and
+the entire unshared derivation. Every line writes both
+contexts, the subject, the result and a rule tag of cost one.
+A variable subject costs one. Instantiation also writes its
+argument. A conversion trace has no separate charge.
+For \(U\equiv V\) the variable rule gives \(z:U\vdash z:U\)
+and the conversion rule gives the required judgement.
+
+\begin{theorem}\label{th:one}
+For every \(n>0\) this request admits an order-two solution
+over \([Z:J_{n+2}]\) of total cost at most
+\(2^{23}(n+1)^{10}\).
+\end{theorem}
+By our companion result on
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2f5774f9cc3e60e4bdf5bba5806d6a07ec721df4/output/pdf/parameter-width.pdf}{free parameters}, through order one the same
+request needs at least \(2^n\) free positions. Thus the two
+advantages occur in the same order-two witness. If the right
+substitution must be the identity, one parameter still
+suffices at order two, but even the optimum over all contexts
+then costs \(10\cdot2^n+5-n\) by the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4dc6f1833f137113ce41430739c5b37df46c585b/output/pdf/parameter-size.pdf}{written size theorem}.
+
+\begin{proof}
+Write \(N=n+1\). We recall the precise data needed from the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/cff5905e873160837326429b6ffacab60fa1bbc2/output/pdf/parameter-actions.pdf}{two-action construction}.
+Specifically use the construction in the proof of Theorem~1.1
+of that paper, including its size estimates before the last
+sum. For \(n\ge2\) it takes \(m=\lceil\log_2 n\rceil\),
+\(q=h+1=n-m\), \(L=2^m\). Its context has at most \(6N^3\)
+registers. Each image costs at most \(20N^2\) and the size
+of each filling plus one is at most \(56N^2\). The two
+actions commute on all proper types and the two readings
+are convertible.
+
+We need a further count, since padding every register to
+the maximum arity would waste space. In each of the \(L\)
+phases, there is one terminal register of arity \(h+1\).
+For each \(0\le a<h\) set \(j=h-a\). At that time and phase
+the array has registers of arities \(a,\ldots,0\) followed
+by \(j+1\) proper entries. Each of the two extra rows has
+arities \(a-1,\ldots,0\) and one proper entry. The sum
+of the weights \(2^{a_i}\) at that time is therefore
+\[
+ (2^{a+1}-1)+(j+1)+2\cdot2^a=4\cdot2^a+j .
+\]
+The total, including the terminal registers, is
+\[
+ L\left(6\cdot2^h-4+\frac{h(h+1)}2\right)
+ \le L\cdot 8\cdot 2^h=2^{n+2}.
+\]
+For the inequality sum \(i+1\le2^i\) for \(0\le i<h\).
+For \(n=1\) use \(F:J_1\), \(f_0=F\,0\), \(f_1=F\,1\)
+and \(t=\mathrm{id}\). Set
+\(Fs=\lambda b^B.\, b\,(F\,1)\,(F\,0\to F\,0)\).
+These data meet the same upper bounds, with one register
+of weight two and a moving image of size \(31\). The
+choice of projections gives
+\[
+  (F\,0\to F\,1)s
+  \equiv F\,1\to(F\,0\to F\,0)
+  =(F\,1\to(F\,0\to F\,0))t .
+\]
+
+Take \(R=n+2\). By \cref{prop:prefix}, the translation
+exists. Use \(f_i e\) for all fillings, and
+\(\widehat s,\widehat t\) for the actions.
+\Cref{th:word,cor:semigroup} give the required conversion
+and commutation. Use one variable line and one conversion.
+
+Here \(6R+1\le13N\) and \(R\le2N\). By \cref{lem:price}
+each new image costs at most
+\[
+ 1560N^6+528N^5+31N\le2200N^6 .
+\]
+Each new filling has size plus one at most
+\(56N^2\cdot13N=728N^3\). Write \(c=2200N^6\) and
+\(f=728N^3\). The two endpoint sizes are at most
+\(Nfc+n\) and \((N+1)fc+N\). The two proof lines charge
+the kind context twice, the assumption type three times,
+the result type once and four more symbols. Adding the
+data gives the following upper bound.
+\begin{align*}
+ &3(13N)+2c+Nf+3(Nfc+n)+(N+1)fc+N+4\\
+ &\quad=6406400N^{10}+1601600N^9+4400N^6+728N^4+43N+1\\
+ &\quad\le2^{23}N^{10}.
+\end{align*}
+\end{proof}
+
+\section{Related results and limitations}
+
+The order and comparison in this article concern the type
+constructors of a polymorphic system. The statement of
+\cref{th:observe} uses equality of open proper types under
+substitution. Classical work on retracts, such as
+Stirling's~\cite{stirling-retracts}, treats retractions
+between simple types under beta-eta equality. Statman's
+hierarchy as presented in~\cite{westerbaan} concerns definable
+injections on closed terms. Our map is a change of free
+context. It comes with simultaneous action images,
+and the stopping rule accounts for the absence of eta in
+the observation language. The previous one-parameter
+construction in the width paper passes through a first-order
+solution. It provides neither reflection for the given
+register actions nor a polynomial bound for that table on
+this family.
+
+The mass criterion is exact for prefix selection.
+We do not know whether one parameter \(J_n\) already
+admits polynomial cost in \cref{th:one}. Neither the degree
+ten nor the two extra inputs are claimed to be optimal.
+Also, the encoded identity need not be the literal identity,
+so the packing theorem does not preserve a requirement that
+a designated substitution be fixed to the identity.
+
+
+\section{Verification and examples}
+
+The finite substitution tests, the prefix capacity criterion,
+word comparisons, commutation results and price bounds are
+proved in Lean. The semigroup language in
+\cref{cor:semigroup} is an ordinary reformulation of the
+source and target equivalences and composition law.
+The bounds concern the size of the witnesses. The formal
+selection of a path uses classical choice. We give no
+running-time bound for finding the encoding.
+\begin{itemize}
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterInstances.lean\#L13}{observation relation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterExamine.lean\#L21}{stopping test} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterCharacterize.lean\#L24}{equivalence}
+use arbitrary finite contexts. See the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterProbe.lean\#L37}{neutral observation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterSuffix.lean\#L28}{bounded rule} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterSuffix.lean\#L37}{unbounded rule}.
+The proof of necessity uses the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterRigid.lean\#L59}{separation from a lambda}.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterBins.lean\#L13}{two-bin partition},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterPrefix.lean\#L46}{tree construction} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterPrefixMap.lean\#L52}{capacity test}
+include multiplicities. See the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterSimulate.lean\#L31}{encoding},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterSimulate.lean\#L37}{action image} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterSimulate.lean\#L54}{decoding argument}.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterWords.lean\#L47}{word theorem},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterPositive.lean\#L32}{nonempty comparison} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterPositive.lean\#L43}{commutation criterion}
+explain the quantifiers. See also
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterLocalUnit.lean\#L33}{faithfulness},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterLocalUnit.lean\#L38}{composition},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterLocalUnit.lean\#L45}{local identity},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterLocalUnit.lean\#L56}{the empty-word boundary} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterStrictTest.lean\#L73}{the two-action counterexample}.
+\item Combine the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterTreeBill.lean\#L51}{image cost},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterRecode.lean\#L41}{packed witness} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterSingleCosts.lean\#L27}{total cost bound}
+to obtain the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterTogether.lean\#L39}{one-parameter theorem}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterChargeBoth.lean\#L24}{cost predicate}
+fixes the context.
+\item The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterAcross.lean\#L42}{input to packing}
+includes the mass bound. See the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterQuintic.lean\#L12}{register count},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterQuintic.lean\#L21}{image bound} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterQuintic.lean\#L30}{filling bound} in the proof of
+\cref{th:one}. For \(n\ge2\) see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterFreedom.lean\#L10}{choice of parameters}.
+For \(n=1\) see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/bridge/TLCA12/ParameterTogether.lean\#L11}{one-bit construction}.
+Lean proves the required mass inequality by induction.
+It does not need the exact finite sum above.
+\end{itemize}
+
+Run \texttt{python3 -B experiments/parameters/packed.py}.
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/69e692d43113297cb217eabd44e893b2052b90e0/experiments/parameters/packed.py}{checker}
+uses consecutive dyadic intervals in decreasing size order
+and evaluates open syntax with closures. It checks all
+\(20\,592\) multisets of up to seven arities in \(0,\ldots,6\)
+paired with target arity \(0,\ldots,5\), including the empty
+multiset. For the pattern family it checks depths one through
+seven, including \(245\) comparisons of decoded fillings
+after action words of length at most two. The checks include
+both cases of \cref{ex:limits}. They are finite and independent
+of the formal proof. Small instances can grow under packing.
+At depth seven the example uses \(2\,440\,875\) symbols
+after packing, compared with \(13\,676\) before packing.
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
