@@ -179,12 +179,17 @@ is used only on proper types of \(K\). The induction hypothesis now
 applies, with a possibly larger threshold.
 \end{proof}
 
-The formal proof works on raw syntax. At the ground kind its
-comparison at a fixed stage says that either the zero observations
-agree, or the first value follows one classified argument plus a
-constant under every future assignment. It extends the comparison
-to functions by testing related arguments. This is the same
-persistence step as in the proof above.
+The formal proof uses two relations on raw constructors. The first
+classifies a proper type by the eventual formula of the lemma.
+The second compares two observations at a fixed stage. Either their
+values at zero agree or the first follows a classified type, with a
+fixed additive offset under every further assignment. Both relations
+extend to functions by testing related arguments. At a universal
+binder, substitute the closed zero in both bodies. At a function
+binder, substitute any related pair. The comparison applies to the
+transformed head paired with itself, then to each classified argument
+paired with the closed zero. A discrepancy transfers the first
+classification to the whole application by the reordering above.
 
 \begin{lemma}[Unit gain]\label{lem:gain}
 Under the hypotheses of \cref{lem:cap}, if \(d>0\) and eventually
@@ -325,9 +330,13 @@ apply \eqref{eq:simulate} at proper kind to the two readings.
 \end{proof}
 
 Apply \cref{th:pack} to the proper cycle with \(a=0,\ k=n\).
-For this use one may take the right action to be identity directly,
-using \eqref{eq:simulate} on the left alone. Together with
-\cref{lem:variable} this proves \cref{th:sharp}. Applying the
+The general construction replaces both actions. In particular
+\(\widehat{\mathrm{id}}\) may differ from the identity on arbitrary
+uses of \(P\). For an equation \(As\equiv C\) with no action on the
+right, use \eqref{eq:simulate} on the left alone. Then
+\((AE)\widehat{s}\equiv (As)E\equiv CE\), so the right action can
+remain literally the identity. Together with \cref{lem:variable}
+this proves \cref{th:sharp}. Applying the
 shared-pattern criterion first proves that \emph{every} finite
 list solvable at any order has a one-parameter solution at order
 at most two. The table may have exponentially many entries.
@@ -398,8 +407,7 @@ For \(U,V:J_i\), write
 where \(\vec x\) has \(i\) arguments of kind \(B\). Define
 \begin{equation}\label{eq:code}
 \begin{aligned}
- I_0(F)&= F\to F, &
- G_0(F)&= F,\\
+ I_0(F)&= F\to F,\qquad G_0(F)= F,\\
  I_{i+1}(F)&=\lambda b.\operatorname{sel}_i(b,F_1,I_i(F_0)),\\
  G_{i+1}(F)&=(\lambda h.\,h\,\mathbf 0\to h\,\mathbf 1)
                (\lambda b.\,G_i(F\,b)).
@@ -468,7 +476,7 @@ denote written size. A selector has size five and applying it
 as an argument adds six. Induction in \eqref{eq:code} gives
 \[
  \begin{aligned}
- |J_n|&=6n+1, & |G_n(F)|&=|F|+32n,\\
+ |J_n|&=6n+1,\qquad |G_n(F)|=|F|+32n,\\
  |I_n(F)|&=(n+2)|F|+8n^2+19n+1 .
  \end{aligned}
 \]
@@ -555,16 +563,17 @@ parameter even under arbitrary first-order arities, two commuting
 actions and conversion. We claim no priority for the doubling
 device or for projection encodings.
 
-Two questions remain. Can the cubic bound be matched or improved
-with only order-two internal kinds? How much free kind structure
-is necessary if the number of entries is fixed? The packing
-construction uses a growing list of selector arguments. A bound
-on entries alone says nothing about their number.
+Can the cubic bound be matched or improved with only order-two
+internal kinds? The packing construction also uses a growing list
+of selector arguments. The companion article \emph{A strict order
+hierarchy for one free type parameter} studies the effect of limiting
+these arities throughout the kind of the free parameter.
 
 \section{Formal verification}
 
-The links below identify the Lean results. The capacity proof uses
-a logical relation in place of initial normalization.
+The links pin the verified Lean sources at revisions
+\texttt{3f43842} and \texttt{4353a62}. The second adds direct
+statements for the fixed right side and for distinct subtrees.
 \begin{itemize}
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterFamily.lean\#L21}{equations},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/PatternTest.lean\#L12}{variable request} and
@@ -581,6 +590,8 @@ of \cref{th:sharp}.
 See the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterSharp.lean\#L45}{one-parameter result},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterSharp.lean\#L76}{equation minimum} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterSharp.lean\#L85}{judgement minimum}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterFixed.lean\#L49}{one-action construction} gives the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterFixed.lean\#L78}{same minimum with the right side fixed}.
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterEmpty.lean\#L68}{empty-context test},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterDecision.lean\#L46}{list minimum} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterDetermine.lean\#L33}{variable minimum} use the earlier
@@ -594,6 +605,8 @@ The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f43842
 The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterDistinct.lean\#L59}{general input bound} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/3f4384232aafa65ce7ea9d35bb918aa370790b0f/bridge/TLCA12/ParameterDistinct.lean\#L69}{identity case} quantify over every list
 covering the indicated subtrees in \cref{th:distinct}.
+There is also an \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterWitness.lean\#L11}{explicit injection}
+for the unshifted assumption when the right side is fixed.
 \end{itemize}
 
 \verification{offsets}
