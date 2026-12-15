@@ -1416,6 +1416,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Does order four permit a subquadratic certificate over another free kind?
 
+- [C349: A product bound and the density of order-three applications](../research/claims/C349.md) (established)
+  - Owner: unassigned
+  - Next: Can the lower bound on the fraction of high applications be improved for a given size constant?
+
+- [C350: Strict cost hierarchy and polynomial threshold within order three](../research/claims/C350.md) (established)
+  - Owner: unassigned
+  - Next: What are the matching polynomial factors at each fixed cap?
+
+- [C351: One vector for all downward-closed rules and the rate for a common pool](../research/claims/C351.md) (established)
+  - Owner: unassigned
+  - Next: Does an allocation minimizing the test width have a constant-factor refinement for actual symbol costs?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

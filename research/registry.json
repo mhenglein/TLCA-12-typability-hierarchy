@@ -12837,6 +12837,83 @@
       ]
     },
     {
+      "id": "C349",
+      "title": "A product bound and the density of order-three applications",
+      "status": "established",
+      "path": "research/claims/C349.md",
+      "owner": "",
+      "next_step": "Can the lower bound on the fraction of high applications be improved for a given size constant?",
+      "depends_on": [
+        "C348"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterFactor.lean",
+        "bridge/TLCA12/ParameterScale.lean",
+        "bridge/TLCA12/ParameterResponse.lean",
+        "bridge/TLCA12/ParameterDistribution.lean",
+        "bridge/TLCA12/ParameterDensity.lean",
+        "experiments/parameters/blocks.py",
+        "paper/parameter-reuse.tex",
+        "output/pdf/parameter-reuse.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C350",
+      "title": "Strict cost hierarchy and polynomial threshold within order three",
+      "status": "established",
+      "path": "research/claims/C350.md",
+      "owner": "",
+      "next_step": "What are the matching polynomial factors at each fixed cap?",
+      "depends_on": [
+        "C346",
+        "C348",
+        "C349"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterUnroll.lean",
+        "bridge/TLCA12/ParameterAbbreviate.lean",
+        "bridge/TLCA12/ParameterChunk.lean",
+        "bridge/TLCA12/ParameterFiller.lean",
+        "bridge/TLCA12/ParameterBlockCost.lean",
+        "bridge/TLCA12/ParameterThreshold.lean",
+        "bridge/TLCA12/ParameterRate.lean",
+        "experiments/parameters/blocks.py",
+        "paper/parameter-reuse.tex",
+        "output/pdf/parameter-reuse.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C351",
+      "title": "One vector for all downward-closed rules and the rate for a common pool",
+      "status": "established",
+      "path": "research/claims/C351.md",
+      "owner": "",
+      "next_step": "Does an allocation minimizing the test width have a constant-factor refinement for actual symbol costs?",
+      "depends_on": [
+        "C349",
+        "C350"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterPolicy.lean",
+        "bridge/TLCA12/ParameterPool.lean",
+        "bridge/TLCA12/ParameterPooledCost.lean",
+        "bridge/TLCA12/ParameterStep.lean",
+        "bridge/TLCA12/ParameterPooling.lean",
+        "experiments/parameters/blocks.py",
+        "paper/parameter-reuse.tex",
+        "output/pdf/parameter-reuse.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
       "id": "E002",
       "title": "Compare finite tests with bounded direct derivations",
       "status": "completed",

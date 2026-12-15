@@ -2,11 +2,11 @@
 
 15 December 2026 · [issue](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304) · [working record](../notes/2026-12-14-parameters.md) · base [6c6be16](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/6c6be160f5bba9e4928bae7c390a47a7c82f6348).
 
-This review covers C338–C348. The target is one variable with shared type patterns or a list of equations with common commuting actions. Xuyang Peng proved the original collapse and endomorphism separation. The comparison with his quantitative height separation, uniform semi-unification and grammar compression is in the papers. No priority claim for an existing doubling construction or an unrestricted retyping result is intended.
+This review covers C338–C351. The target is one variable with shared type patterns or a list of equations with common commuting actions. Xuyang Peng proved the original collapse and endomorphism separation. The comparison with his quantitative height separation, uniform semi-unification and grammar compression is in the papers. No priority claim for an existing doubling construction or an unrestricted retyping result is intended.
 
 ## Manuscript-first readings
 
-Four independent AI readers worked separately. Each was asked to read the assigned manuscript before the formal sources and challenge it on its own terms. The readers had read-only scopes. Their reports are independent of the computational checks. These were internal reviews, without external peer review.
+Five independent AI readers worked separately. Each was asked to read the assigned manuscript before the formal sources and challenge it on its own terms. The readers had read-only scopes. Their reports are independent of the computational checks. These were internal reviews, without external peer review.
 
 ### Free parameters · C338–C340
 
@@ -38,7 +38,17 @@ The three changes are in [66b6169](https://github.com/mhenglein/TLCA-12-typabili
 
 A fourth reader started with [66b6169](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/66b61691ef826f1165a00932bb17401aedbe0530), looking for a reversal of quantifiers in the variable families or an unjustified descent to a shifted solution. The comparison with [0a121f7](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/0a121f7bb72d96f710474ddebe33d6decc01aa0b) found no discrepancy. [The family](../bridge/TLCA12/ParameterFamilyCost.lean#L17) chooses a dictionary for each reference list before choosing the ambient dictionary of instances. The reader followed this scope through [environments](../bridge/TLCA12/ParameterEnvironments.lean#L49), [binding](../bridge/TLCA12/ParameterBind.lean#L43) and [products](../bridge/TLCA12/ParameterProduct.lean#L14). An order-two argument need not be ready for every input at once. The [descent](../bridge/TLCA12/ParameterPerHole.lean#L38) includes depth zero. The [combined bound](../bridge/TLCA12/ParameterGrowth.lean#L31) gives lower bounds 22 at depth one and 37 at depth two. The reader requested clearer notation for the actual argument list, substitution on whole fillings and the identity assumption.
 
-The scoped replay below also includes five further modules on use counts. Their separate ordinary argument, analysis of the upper bound and review are pending.
+[The revised text](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/63b5142815ede134ab0b2627a52248afa6f83d18) explicitly defines the list of actual arguments, uses the entire shifted filling and keeps the identity on the right in the main statement.
+
+### Occurrence counts, individual caps and a common pool · C349–C351
+
+A fifth independent AI reader first inspected the source at [468df74](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/468df7423e389830f87e69607fea14180d2c6b47) and recorded the mathematical argument before looking at Lean. The reader checked the constants, cap and pool bounds, edge cases, transition at half-integers and the numerical example. The review identified three omissions in exposition.
+
+- State the ambient hypotheses in the density result itself and specify the domain of a policy.
+- Say exactly which normalized subtrees a dictionary covers and when references are shared. Spell out the specialization to the trace at right exponent zero with the identity as right action.
+- Distinguish the first entry of a shifted list from the representative under examination. Applying the same substitution to both sides of the shorter equation gives the displayed equation for the shifted list. Powers of one action commute.
+
+The reader checked the revised proof against the declarations on cancellation, references, coverage and distinctness. The [final revision](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/20368d77a2ed350ea895002e81641e2075c163a9) includes their remaining clarification on the identity specialization. No change to the formal claims. This was an AI review, with no independent human referee.
 
 ## Formal checks
 
@@ -56,8 +66,10 @@ Lean 4.36.0, [Peng revision 2225ccc](https://github.com/Galuisss/fomega-typabili
 | [9aee2b2](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c) | 8 | 34 | 4,308 | `81a8eacd3eed201a2ac34a71f0d3d17392604253728899fe20e0cdf0bc2d25e2` |
 | [0a121f7](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/0a121f7bb72d96f710474ddebe33d6decc01aa0b) | 10 | 40 | 4,242 | `e6a4d5df79b99de6cf11ba0d48b8d2c1f0e76e5e5ba462f2949bc8fb9d0446e6` |
 | [6c131a9](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/6c131a97bb3f1ecec710021de4c6ba60f866e5b1) | 5 | 15 | 3,919 | `47f0df5b783e540aca064cbf10b591428bcbaff663fadd6a659d99ef03a08047` |
+| [d91785b](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/d91785b6b2ce8a1eefe6a5fe575a59e21f118af7) | 7 | 41 | 4,593 | `0e697a80d24229eae0dad33fd8548d71574d23e7ad1bbcff66662bb36c031f6a` |
+| [2a7ea63](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/2a7ea6388999142191a3585daf184e0263346c59) | 5 | 23 | 4,700 | `ae86f549c125c73df63c57e7408545ccdd5eb4888bdbc0e48f27332655d252ce` |
 
-Each row selects only the roots added in that batch. Dependencies overlap, so the last column of counts must not be added. At [95ef08d](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/95ef08d891724dd49c661ea8bfe855be158bc2d1) the union of the receipts matched all 424 parameter roots in [the checker](../bridge/check.py), without duplicates. The source hashes matched all 72 modules, and both aggregate imports compiled strictly. At [3a80ba8](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/3a80ba8fd7c7a8eaeb1ddc138ab3bfde04c5eeab) [hosted checks](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7734516057) passed on the same tree for those first 424 roots. The [hosted checks on ef0ea44](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7735567999) passed for the first 501 roots. The ten scoped receipts cover 556 roots in 105 modules with matching source hashes. The official commands below export a larger set of dependencies, so the hashes for those exports can differ.
+Each row selects only the roots added in that batch. Dependencies overlap, so the last column of counts must not be added. At [95ef08d](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/95ef08d891724dd49c661ea8bfe855be158bc2d1) the union of the receipts matched all 424 parameter roots in [the checker](../bridge/check.py), without duplicates. The source hashes matched all 72 modules, and both aggregate imports compiled strictly. At [3a80ba8](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/3a80ba8fd7c7a8eaeb1ddc138ab3bfde04c5eeab) [hosted checks](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7734516057) passed on the same tree for those first 424 roots. The [hosted checks on ef0ea44](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7735567999) passed for the first 501 roots. The [hosted checks on 13d8792](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7737243189) passed for the first 556 roots. The twelve scoped receipts cover 620 roots in 117 modules with matching source hashes. Both aggregate imports passed locally. The official commands below export a larger set of dependencies, so the hashes for those exports can differ.
 
 ## Direct checks
 
@@ -71,6 +83,10 @@ Each row selects only the roots added in that batch. Dependencies overlap, so th
 | 2 | 256 | 82 | 1, 2 |
 | 3 | 46,656 | 2,262 | 1, 2, 3 |
 
+- PASS for [blocked fillings](../experiments/parameters/blocks.py). A separate interpreter evaluates named closures at 150 choices of depth, cap and width through depth nine. It tests each raw charge, the two readings and the use bound. The moved price substitutes the **upper bound** for the size of the shift, so the total estimate is conservative.
+- On all 296,674 allocation vectors with 0 ≤ uᵢ ≤ n for n = 1–5 and widths 1 through n+1, the coordinate and sum minima under the integer power constraints agreed with the predicted vector. The affine maximum also matched the direct sum at 4,225 pairs with 0 ≤ n ≤ 64 and 1 ≤ b ≤ 65. These checks enumerate integer vectors, not all type expressions.
+- Separate provisional [two-action check](../experiments/parameters/moving.py). For two carry implementations, 1,982 open squares per version and 10 pattern pairs per version passed. Another 1,403 squares and 8 pairs passed with the first bit already exposed. Removing the expansion from the arithmetic carry variant failed at an open two-argument symbol. This concerns a distinct question with t allowed to move.
+
 The bounded checks exercise the formulas and examples. They cannot prove minimality or termination on general input.
 
 ## Reproduction
@@ -80,6 +96,8 @@ Use Python 3.12, the pinned Lean toolchain and the [LaTeX dependencies](../paper
 ```sh
 python3 scripts/reproduce.py --output "$(mktemp -d)/checks"
 python3 experiments/parameters/check.py
+python3 -B experiments/parameters/blocks.py
+python3 -B experiments/parameters/moving.py
 LEAN_NUM_THREADS=1 python3 bridge/check.py --consequences
 (cd bridge && LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true ../experiments/parameters/Boundaries.lean)
 python3 paper/build.py --check
@@ -89,10 +107,11 @@ For just this area use `python3 bridge/check.py --offsets` in place of the full 
 
 ## Publication checks
 
-Each new editable article was built from an extracted clean source package with Tectonic 0.17.0 in deterministic mode. All 34 pages were rendered and visually checked, including changes after review. All 124 pinned local links were checked against their Git objects. The 89 distinct commit/file pairs still have the same bytes. Existing papers retain their original paths. The [standalone ZIP](../output/latex/tlca12-sources.zip) includes the bibliography, local style and [build instructions](../paper/BUILD.txt). Its 33 entries match all 30 editable articles and their three support files.
+Each new editable article was built from an extracted clean source package with Tectonic 0.17.0 in deterministic mode. All 45 pages were rendered and visually checked, including changes after review. All 154 pinned local links were checked against their Git objects. The 113 distinct commit/file pairs still have the same bytes. Existing papers retain their original paths. The [standalone ZIP](../output/latex/tlca12-sources.zip) includes the bibliography, local style and [build instructions](../paper/BUILD.txt). Its 34 entries match all 31 editable articles and their three support files.
 
 | PDF | Pages | URL annotations | SHA-256 |
 | --- | ---: | ---: | --- |
 | [Width](../output/pdf/parameter-width.pdf) | 9 | 37 | `602f8f05e4ba25c1b1a6911e239221948913d33c7daeb433aa2ddde299705204` |
 | [Arity](../output/pdf/parameter-arity.pdf) | 9 | 32 | `7da10a09a07c5ac5f5f93752b458f5273a9e78177225ac50f81f37af4e77a2f1` |
-| [Size](../output/pdf/parameter-size.pdf) | 16 | 68 | `1dcc35325d87ca644082e299ce7a40e34b9fe6bdd76468ae28b69937bb0ec010` |
+| [Size](../output/pdf/parameter-size.pdf) | 16 | 68 | `553c1c202e539a12c3dc9a2c686de012c05592fc44de9543e68a6b0f7ecc8a47` |
+| [Use counts](../output/pdf/parameter-reuse.pdf) | 11 | 35 | `24deaef5d1e3ff82ba05af50309ace4c90af223ae5f134d13e8a70c40f21fe16` |

@@ -6,7 +6,7 @@
 
 **What higher order buys · 15 December 2026.** For one variable with 2n+1 prescribed arrows (n > 0), the [least number of free parameters](output/pdf/parameter-width.pdf) drops from 2^n to one at order two. Restricting the argument lists of that one parameter gives a [strict hierarchy](output/pdf/parameter-arity.pdf) from order one onward.
 
-With the right substitution fixed to identity, the [least total cost](output/pdf/parameter-size.pdf) through order two is 10·2^n+5−n. Every optimum uses the same cycle up to renaming. Order three reduces the minimum to Θ(n²). The rate for two moving actions and arbitrary free kinds remains open. [Proofs, checks and limits](reviews/2026-12-15-parameters.md)
+With the right substitution fixed to identity, the [least total cost](output/pdf/parameter-size.pdf) through order two is 10·2^n+5−n. Every optimum uses the same cycle up to renaming. Order three reduces the minimum to Θ(n²). With at most h applications taking an order-two argument per filling, the [cost at order three](output/pdf/parameter-reuse.pdf) is 2^(n/(h+1)) up to polynomial factors. A common pool of hn uses gives the rate 1/(2h+1) for fixed integer h. The general two-action case is under investigation. [Proofs, checks and limits](reviews/2026-12-15-parameters.md)
 
 **Interim results · 14 December 2026.** [Finite walk certificates](notes/2026-12-14-walk-certificates.md) distinguish order zero, order one and impossibility for the shared arrow patterns. [Lean checks the certificates](bridge/TLCA12/WalkCert.lean). The algorithm and its running time have a separate [review](reviews/2026-12-14-walk-certificates.md).
 
@@ -49,6 +49,7 @@ It can preserve relationships between types and shorten proofs. The following re
 | [How many free type parameters does a shared judgement need?](output/pdf/parameter-width.pdf) | [Source](paper/parameter-width.tex) | `--offsets` |
 | [A strict order hierarchy for one free type parameter](output/pdf/parameter-arity.pdf) | [Source](paper/parameter-arity.tex) | `--offsets` |
 | [The written cost of a shared type judgement at orders two and three](output/pdf/parameter-size.pdf) | [Source](paper/parameter-size.tex) | `--offsets` |
+| [How often must order three be used?](output/pdf/parameter-reuse.pdf) | [Source](paper/parameter-reuse.tex) | `--offsets` |
 | [Deciding the least constructor order for shared arrow patterns](output/pdf/finite-shifts.pdf) | [Source](paper/finite-shifts.tex) | `--offsets` |
 | [When shared arrow patterns need higher-order polymorphism](output/pdf/shared-patterns.pdf) | [Source](paper/shared-patterns.tex) | `--offsets` |
 | [Separating commuting substitutions in System F](output/pdf/disjoint-actions.pdf) | [Source](paper/disjoint-actions.tex) | `--offsets` |

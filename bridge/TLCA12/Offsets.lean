@@ -33,6 +33,7 @@ import TLCA12.PatternCriterion
 import TLCA12.DecisionBounds
 import TLCA12.DecisionForms
 import TLCA12.ParameterDensity
+import TLCA12.ParameterPooling
 import TLCA12.DualExamples
 
 /-! Simultaneous substitution paths, shared declarations and cut. -/
