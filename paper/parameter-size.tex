@@ -74,7 +74,8 @@ At order three the minimum total cost \(m_3(n)\) satisfies
  3n^2+2n+9+4\min(d,3)\ \le\ m_3(n)\ \le\ 400n^2+605n+104 .
 \]
 The upper bound uses one free parameter. The lower bound
-allows arbitrary finite kind contexts within the order bound.
+allows arbitrary finite kind contexts within the order bound,
+always keeping \(t=\mathrm{id}\).
 \end{theorem}
 
 The obstacle to a short solution is subtler than growth under
@@ -822,8 +823,9 @@ for every \(a\in P_D\) and one of the following two properties.
 arguments to \(b\) ending at a kind of order at most one, there is a
 list \(E_Q\) of at most \(M\) entries such that for every
 \(D\supseteq E_Q\) and every \(a\in P_D\), the application \(aP\)
-is ready whenever the arguments in \(P\) are ready and linked to
-their partners in \(Q\) for \(D\).
+is ready for every actual argument list \(P\) of the same kinds
+as \(Q\) whose entries are ready and linked to their partners
+in \(Q\) for \(D\).
 \end{enumerate}
 We use inclusion of entries, ignoring multiplicity for inclusion
 but counting it in lengths. We impose no monotonicity on \(P_D\).
@@ -905,10 +907,10 @@ Put \(u=s^{2^{n-i-1}}\). We have
  L_{i+1}u\equiv R_{i+1},\qquad
  f_{i+1}\equiv L_i u,\qquad L_i u^2\equiv R_i .
 \]
-Apply \(u\) to the last equation. Thus the filling \(f_j u\)
-solves the depth \(i\) equation with left action \(u^2\) and right
-action identity. Its left reading before substitution is represented
-by \(f_{i+1}\). The first paragraph applies with \(n=i\), even at
+Apply \(u\) to the last equation. Thus the shifted filling
+\(g_j=f_j u\) for all \(j\) solves the depth \(i\) equation with
+left action \(u^2\) and right action identity. Its left reading
+\(L_i[g]\) before substitution is represented by \(f_{i+1}\). The first paragraph applies with \(n=i\), even at
 \(i=0\) since we have the equation directly.
 \end{proof}
 
@@ -921,7 +923,7 @@ at order three is \(\Theta(n^2)\).
 The first filling costs at least one. The remaining ones cost at
 least \(\sum_{i=0}^{n-1}(2i+1)=n^2\) by \cref{lem:middle}.
 So \(|L_n|\ge n^2+n+1\) and \(|V|=|L_n|+|f_0|+1\ge n^2+n+3\).
-The filling \(f_j s\) is also a solution within the bound. Its
+The filling \(g_j=f_j s\) for all \(j\) is also a solution within the bound. Its
 left reading is \(U\), so \(|U|\ge n^2+n+1\). Substitution
 here means the raw simultaneous substitution, without reduction.
 
