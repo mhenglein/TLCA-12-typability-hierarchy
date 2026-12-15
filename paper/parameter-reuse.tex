@@ -113,8 +113,9 @@ block sizes. The number of distinct responses is their product.
 This also explains why a small number of exceptional fillings
 cannot account for all the savings at quadratic size.
 \begin{theorem}\label{th:density}
-Allow any number of uses in each filling. Let \(k\ge0\) be an
-integer, \(n\ge8(k+1)+6\) and \(\sum_{i=0}^n|f_i|\le2^k n^2\).
+Suppose \(L_n[f]s\equiv R_n[f]\) and every \(f_i\) has
+internal order at most three. Allow any number of uses in each
+filling. Let \(k\ge0\) be an integer, \(n\ge8(k+1)+6\) and \(\sum_{i=0}^n|f_i|\le2^k n^2\).
 Then
 \[
  \sum_{i=0}^n u(f_i)\ \ge\ \frac{n^2}{8(k+1)}.
@@ -184,6 +185,45 @@ by the same recursion except that a use multiplies the two weights.
 In particular \(\ell(a),w(a)\ge1\) and
 \(2\ell(a)\le |a|+1\) by a binary tree count.
 
+For a kind-preserving substitution \(v\) and proper type \(B\), set
+\[
+ F_B(r)=[\![ Bv^r]\!]_0\qquad (r\ge0).
+\]
+Use Peng's right-spine interpretation~\cite{peng}. Proper types
+denote natural numbers. An arrow adds one to the value of its
+right child. Interpret a universal by the value of its body with
+its bound variable set to zero. Use full function spaces,
+ordinary application and abstraction, and assign zero to free
+variables. At a function kind zero is the constant function
+returning zero at the result kind. Conversion preserves values.
+
+We use the following special case of the dictionary theorem
+in the companion paper on written cost (Theorem~8.1), with
+the second substitution fixed to the identity. In the two-action
+notation, \(F_B(r)=\operatorname{trace}(v,\mathrm{id},B,r,0)\).
+The generic filling equation specializes because every \(v\)
+commutes with the identity. We state the entire estimate needed here.
+
+\begin{lemma}[Dictionary bound]\label{lem:dict}
+Let \(C\) be a proper type of internal order at most three.
+For each \(v\) there is a list \(D\) of at most \(w(C)\) proper
+types, called references, with the following property. Start at
+the root of the normal form of \(C\) and take zero or more steps
+to either child of an arrow. For each subtree \(B\) reached in
+this way, there are \(E\in D\) and \(c,N\in\mathbb N\) such that
+\[
+ F_B(r)=F_E(r)+c\qquad(r\ge N).
+\]
+\end{lemma}
+
+The list is chosen before the subtree. Two subtrees using the
+same reference have sequences that differ by a fixed integer
+from some point on. The companion proof bounds the number of
+references by structural induction. At an application taking
+an order-two argument, a separate list may be needed for each
+list of subsequent inputs. The bound on its length is uniform.
+That step accounts for the product in \(w\).
+
 \begin{lemma}[Individual fillings]\label{lem:holes}
 If \eqref{eq:solve} holds and \(0\le i<n\), then
 \[
@@ -193,43 +233,50 @@ provided \(f_{i+1}\) has internal order at most three.
 \end{lemma}
 
 \begin{proof}
-We state the dictionary result we use. For a substitution \(v\)
-observe a proper type \(C\) by the sequence of right-spine values
-of \(Cv^j\), starting with \(j=0\). In Peng's semantics a proper
-type denotes a natural number. An arrow adds one to the value
-of its right child. Functions use full function spaces. Interpret
-free and universally bound variables by zero, with zero at a
-function kind the constant zero of the target kind. The
-dictionary theorem at order three in the companion paper,
-specialized to identity on the right, says that in the normal
-form of \(C\) the subtrees reached by following arrows have at
-most \(w(C)\) different sequences up to eventual addition of a
-constant. This bound concerns the internal order of \(C\) alone.
-A reference may cover many copies of a ready argument. An argument
-of order two instead gives a uniform bound on the number of
-references for each fixed list of subsequent arguments. This is
-where multiplication enters \(w\).
+First consider an arbitrary list \(g\) solving
+\(L_i[g]v\equiv R_i[g]\). Write \(A=g_0\).
+We claim that \(Av^{2^i}\equiv A\to A\) and that the normal
+forms of
+\[
+ A,\ Av,\ \ldots,\ Av^{2^i-1}
+\]
+all occur at arrow depth \(i\) in the normal form of \(L_i[g]\).
+For \(i=0\) these are the given equation and its left root.
+For \(i>0\), cancelling the two children gives
+\[
+ L_{i-1}[g]v\equiv g_i,\qquad g_i v\equiv R_{i-1}[g].
+\]
+Thus the shorter list solves the equation with \(v^2\).
+Induction gives the claimed return and the even powers in the
+left child. Applying \(v\) to that child gives the right child
+up to conversion, with the odd powers in the same positions.
+Substitution preserves the enclosing arrows.
 
-To see the demand on this dictionary, consider any depth \(i\)
-solution \(L_i v\equiv R_i\) with first filling \(A\).
-Arrow cancellation gives the previous equation with \(v^2\),
-and the last filling equals \(L_{i-1}v\) up to conversion for
-\(i>0\). Induction therefore puts the normal forms of
-\(A,Av,\ldots,Av^{2^i-1}\) below arrows of the normal left
-reading, in the even and odd subtrees, and gives
-\(Av^{2^i}\equiv A\to A\). The sequence \(F\) for \(A\)
-satisfies \(F(j+2^i)=F(j)+1\). If two translates differing by
-\(0<e<2^i\) eventually differed by a constant \(c\), traversing
-\(e2^i\) steps in two ways would give \(2^i c=e\).
-Thus every representative \(C\equiv L_i\) of internal order at
-most three has \(w(C)\ge2^i\).
+Put \(D_0=2^i\) and \(F=F_A\). The return implies
+\(F(r+D_0)=F(r)+1\). If two of the displayed translates had
+the same reference, then for some \(0<e<D_0\) and integer
+\(c\) we would have \(F(r+e)=F(r)+c\) for all sufficiently
+large \(r\). Computing \(F(r+eD_0)\) in two ways gives
+\(D_0c=e\), a contradiction. By \cref{lem:dict}, every
+order-three representative \(C\equiv L_i[g]\) needs
+\(w(C)\ge 2^i\). Here and below an order bound is inclusive.
 
-Finally descend \eqref{eq:solve} to depth \(i+1\).
-Put \(t=s^{2^{n-i-1}}\). Then \(f_{i+1}\equiv L_i t\)
-and \(L_i t^2\equiv R_i\). The fillings \(f_jt\) solve the
-depth \(i\) equation with action \(v=t^2\), so their left
-reading has \(f_{i+1}\) as a representative. The preceding
-argument applies directly to this equation, also for \(i=0\).
+Now return to the original fillings \(f\). Repeated cancellation
+in \eqref{eq:solve} gives the depth \(i+1\) equation with
+\(u=s^{2^{n-i-1}}\). One more cancellation gives
+\[
+ f_{i+1}\equiv L_i[f]u,\qquad L_i[f]u^2\equiv R_i[f].
+\]
+Set \(g_j=f_j u\) for \(0\le j\le i\) and \(v=u^2\).
+Apply \(u\) to both sides of the second equality. Since
+substitution distributes over every arrow of the patterns,
+\[
+ L_i[g]v=(L_i[f]u)u^2=(L_i[f]u^2)u
+ \equiv R_i[f]u=R_i[g].
+\]
+The representative \(C=f_{i+1}\) satisfies \(C\equiv L_i[g]\)
+by the first equality. The argument above applies with first
+entry \(A=g_0\), including when \(i=0\).
 \end{proof}
 
 \subsection{A product with few factors}
@@ -462,9 +509,11 @@ Then \(2^b\le(n+1)^q\), giving cost at most \((n+1)^{11+q}\).
 
 \section{One test for all allocations}\label{sec:policies}
 
-A rule \(\mathcal P\) on \(n+1\) natural numbers is
+A rule \(\mathcal P\) is a predicate on vectors
+\((u_0,\ldots,u_n)\in\mathbb N^{n+1}\). It is
 \emph{downward closed} if lowering any entries of an allowed
-vector leaves it allowed. Examples include individual caps, a
+vector leaves it allowed. In a representation by functions on
+\(\mathbb N\), entries beyond \(n\) have no effect. Examples include individual caps, a
 total allowance, a weighted sum with nonnegative weights or an
 allowance on each of several overlapping subsets of the indices.
 Write \(M_{\mathcal P}(n)\) for the minimum when the vector
@@ -651,15 +700,19 @@ criterion and the affine bounds. The real limits, inversion by
 ceilings and asymptotic reformulation are paper consequences.
 The finite examples use an independent interpreter.
 \begin{itemize}
-\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterFactor.lean\#L10}{occurrence count} and
-\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterResponse.lean\#L15}{capped certificate} fix the scope. See
-the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterProduct.lean\#L63}{dictionary theorem},
-\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/0a121f7bb72d96f710474ddebe33d6decc01aa0b/bridge/TLCA12/ParameterPerHole.lean\#L38}{individual weight bound},
-\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterFactor.lean\#L51}{factorization} and
-\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterResponse.lean\#L23}{cost lower bound}.
-The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterScale.lean\#L43}{scaled estimate} gives the
-\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterDistribution.lean\#L24}{allocation inequality} and
-\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c131a97bb3f1ecec710021de4c6ba60f866e5b1/bridge/TLCA12/ParameterDensity.lean\#L25}{density theorem}.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterFactor.lean\#L10}{occurrence count} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterResponse.lean\#L15}{capped certificate} fix the scope. See
+the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterProduct.lean\#L63}{dictionary theorem},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterPerHole.lean\#L38}{individual weight bound},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterFactor.lean\#L51}{factorization} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterResponse.lean\#L23}{cost lower bound}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterSubtrees.lean\#L28}{subtree lemma},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterReference.lean\#L11}{eventual equality} up to a constant and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterForest.lean\#L11}{dictionary coverage} give the count of
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterTariff.lean\#L11}{distinct references}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterScale.lean\#L43}{scaled estimate} gives the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterDistribution.lean\#L24}{allocation inequality} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterDensity.lean\#L25}{density theorem}.
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterUnroll.lean\#L10}{explicit tree},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterAbbreviate.lean\#L43}{prefix abstraction},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/2a7ea6388999142191a3585daf184e0263346c59/bridge/TLCA12/ParameterChunk.lean\#L43}{block step} and
