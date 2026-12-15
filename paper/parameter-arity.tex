@@ -1,0 +1,601 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{A strict order hierarchy for one free type parameter}
+\author{TLCA 12 typability hierarchy project}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Prescribe the input and output types of a single variable by two
+arrow patterns with shared holes. Allow one free type parameter
+and at most three arguments at each node of its kind, with at most
+two at first order. The attainable pattern depths form a finite
+initial segment at each constructor order. Its endpoint increases
+strictly at every step from order one. This holds both for two
+commuting substitutions and for a single substitution on the input.
+A finite interpretation bounds the period of a type observation.
+For the converse we put four copies of a parameter into one of the
+next order and give each substitution a two-step implementation.
+The construction yields ordinary \(\beta\)-conversion throughout.
+\end{abstract}
+
+\section{A separation on the same term}
+
+Peng~\cite{peng,lean} solved Urzyczyn's typability
+problem~\cite{tlca} and proved a strict hierarchy for endomorphism
+types. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/62852f0975c1745b152bb6d0469d399c890d2143/output/pdf/parameter-width.pdf}{companion article on width}
+shows how restrictive a different condition can be. If an input
+and an output must share specified parts, exponentially many free
+type variables may be necessary in System~F. At order two, one
+free parameter suffices for every solvable list of the shared
+equations considered there. It can take a long list of arguments.
+What happens when the length of such lists is bounded throughout
+its kind?
+
+Fix the term \(z\). For each depth \(n\) prescribe the two patterns
+\begin{equation}\label{eq:pairs}
+\begin{aligned}
+ L_0 &= X_0, & R_0 &= X_0\to X_0,\\
+ L_{i+1} &= L_i\to X_{i+1}, &
+ R_{i+1} &= X_{i+1}\to R_i .
+\end{aligned}
+\end{equation}
+A single filling \(f\) assigns a proper type to each \(X_i\).
+The same substitution acts on every occurrence on a given side.
+Writing substitution on the right, ask for a derivation of
+\begin{equation}\label{eq:request}
+ z:L_n[f]s\ \vdash\ z:R_n[f]t
+\end{equation}
+with commuting \(s,t\). We also ask the question with \(t\) fixed
+to the identity. All choices within the stated bounds are existential.
+
+\begin{theorem}\label{th:main}
+Use exactly one free parameter. At every node of its kind allow at
+most three arguments, and at most two where the order is one.
+For each constructor order bound \(r\) the attainable depths
+in \eqref{eq:request} are exactly \(0,\ldots,N_r\) for a finite
+\(N_r\). With \(t\) fixed to the identity they are
+\(0,\ldots,M_r\). We have
+\[
+ N_0=N_1=M_0=M_1=0,\qquad M_r\le N_r ,
+\]
+and for every \(r\ge1\),
+\[
+ N_{r+1}>N_r,\qquad M_{r+1}>M_r .
+\]
+\end{theorem}
+
+The arity restriction is identical at every level. It applies
+only to the free parameter. The order bound applies also inside the
+solution. The proof produces a separating depth as the successor of
+a maximum. It gives bounds on these maxima without evaluating them
+in general.
+
+The two parts of the proof use the same doubling effect. Each new
+pair of arrows doubles the number of substitution steps required
+to gain one arrow. A fixed parameter can sustain only a finite
+delay, as one sees by counting states over two points. Raising the
+order allows a simulation that takes twice as many steps. A key
+issue is to obtain this simulation for \emph{every} old solution,
+including one attaining the unknown maximum.
+
+\subsection{Kinds and actions}
+
+We use Peng's constructors and Curry-style judgements~\cite{peng,lean}.
+The kind \(\star\) of proper types has order zero, and \(I\Rightarrow J\)
+has order \(\max(1+\operatorname{ord}I,\operatorname{ord}J)\).
+View a kind \(I_1\Rightarrow\cdots\Rightarrow I_k\Rightarrow\star\)
+as a node with \(k\) ordered children \(I_1,\ldots,I_k\).
+Apply the arity restriction recursively to these children. Call
+such a kind admissible.
+
+Constructors are variables, application, abstraction, arrows between
+proper types and universal quantification over a variable of any
+kind in a proper type. Write \(\equiv\) for constructor
+\(\beta\)-conversion. We use the usual variable, application,
+abstraction, universal introduction and elimination, and conversion
+rules, including freshness for generalization.
+Bound every kind in the context, fillings, substitution images and
+derivation by order \(r\), including binder kinds, intermediate kinds
+and instantiations. Bound variables do not count as free entries.
+
+An action on a finite kind context \(K\) replaces each entry by a
+constructor of the same kind over \(K\), avoiding capture. Require
+\(Ast\equiv Ats\) for every proper type \(A\) over \(K\), even
+when \(A\) uses larger kinds internally. Equivalently the two
+composites agree by conversion at every variable \(x:I\). For the
+forward implication test the proper type
+\(\forall Z:I\Rightarrow\star.\,Z\,x\), compare its two normal
+forms and remove the fresh binder. The reverse follows by congruence.
+The one-action problem needs no commutation test.
+
+\subsection{Equations and delays}
+
+Work first with \(L_n[f]s\equiv R_n[f]t\). It gives
+\eqref{eq:request} by the variable and conversion rules. At positive
+depth the converse holds with the very same data. By Peng's variable
+inversion, starting with an arrow assumption, one can add a prefix
+of vacuous universal binders and remove such binders. A result
+headed by an arrow has no prefix, so the two types are convertible.
+At zero, existence in both problems follows from one \(x:\star\),
+\(X_0=x\), \(xs=x\to x\), and \(t\) the identity. We need no converse
+for individual fillings at zero.
+
+Suppress \(f\) in the notation. Write \(A\sim_d C\) if
+\(As^d\equiv Ct^d\). From \(A\sim_d H\) and \(H\sim_e C\)
+we get \(A\sim_{d+e}C\) by commutation on \(H\). Thus
+\(L_{i+1}\sim_d R_{i+1}\) gives \(L_i\sim_{2d}R_i\)
+by injectivity of arrows under conversion. In particular the
+solvable depths are downward closed, since one can square both
+actions, preserving commutation and order. At the bottom we obtain
+\begin{equation}\label{eq:return}
+ A s^d\equiv (A\to A)t^d,\qquad A=f(X_0),\quad d=2^n .
+\end{equation}
+
+The companion width theorem requires \(2^n\) entries at orders
+zero and one, giving the stated initial values. Its argument counts
+eventual responses along the right spine. For a first-order context
+the response of any proper type under \(s^p t^q\) is eventually
+constant or the response of a single free head applied to semantic
+zeros plus a fixed integer. A head that depends on an argument
+eventually follows that argument with a fixed offset. The \(d\)
+translates \(As^j t^{d-j}\), \(0\le j<d\), must use different heads.
+Otherwise two indices at a distance \(h\) with \(0<h<d\) would
+give a shift by \(h\) with an integral gain \(a\). Repeating it \(d\)
+times and comparing with \(h\) repetitions of \eqref{eq:return}
+gives \(da=h\).
+
+\section{A period bound for any fixed context}
+
+For a kind \(I\) let \(c(I)\) count its values in the full
+function model over two elements. For a context \(K\) let \(C(K)\)
+count assignments. Explicitly,
+\[
+ c(\star)=2,\qquad c(I\Rightarrow J)=c(J)^{c(I)},\qquad
+ C(K)=\prod_{x:I\in K}c(I).
+\]
+
+\begin{theorem}[Finite delay]\label{th:cap}
+Suppose \eqref{eq:return} holds for commuting \(s,t\) over \(K\).
+Then \(2^{n+1}\le C(K)\). There is no order bound on the internal
+syntax in this assertion.
+\end{theorem}
+\begin{proof}
+In Peng's right-spine interpretation~\cite{peng,lean}, proper types
+take natural number values. Arrow adds one to the value on the
+right. Universal quantification assigns zero to the bound variable.
+Function kinds use full function spaces, with zero the function
+constantly returning zero of the result kind. Use ordinary function
+application and abstraction. Write \(w(A)\) for the value at the
+zero assignment. This semantics respects substitution and conversion.
+
+Make a second interpretation in which proper values are residues
+modulo two. This suffices to compute \(w(A)\bmod 2\). Indeed, relate
+a natural number to its residue and relate functions taking related
+arguments to related results. The zeros are related by induction on
+kinds. Induction on constructors preserves the relation under related
+assignments, using the zero pair in the universal case.
+
+In the second interpretation an action induces a map of the finite
+assignment set by evaluation of its images. Among the first
+\(C(K)+1\) iterates of the zero assignment under \(s\) two coincide.
+Their distance \(u\) satisfies \(0<u\le C(K)\). The equality persists
+under iteration. By substitution, every proper type observed
+modulo two after sufficiently many \(s\) steps therefore has period
+\(u\), with a common starting time. Obtain a period \(v\) in the same way
+for \(t\).
+
+Put \(F(p,q)=w(A s^p t^q)\). On a sufficiently late quadrant,
+\(F\bmod 2\) has horizontal period \(u\) and vertical period \(v\).
+For the horizontal statement commute \(s^p\) past \(t^q\)
+on \(A\), then use the common starting time on \(A t^q\).
+We do not require the two assignment maps to commute on arbitrary
+semantic inputs. By \eqref{eq:return},
+\begin{equation}\label{eq:gain}
+ F(p+d,q)=F(p,q+d)+1 .
+\end{equation}
+
+We claim that \(2d\) divides \(u\) or \(v\). Otherwise, stripping
+powers of two from \(u,v\) gives odd integers \(a,b\) such that
+\(u\mid da\) and \(v\mid db\), since \(d=2^n\).
+On the late quadrant, shifting either coordinate by \(dab\)
+preserves parity. Iterating \eqref{eq:gain} \(ab\) times gives
+\(F(p+dab,q)=F(p,q+dab)+ab\), a contradiction.
+Thus \(2d\le C(K)\).
+\end{proof}
+
+\section{Using pointwise identities in a beta-only system}
+
+We shall encode one free parameter by another. Decoding a function
+naturally gives its expansion under fresh arguments. We cannot use
+\(\eta\)-conversion of a bare function variable in the original
+system. Instead we change the constructors of the solution itself.
+
+For \(u:I\) define its expansion \(E_I(u)\) recursively by
+\[
+ E_\star(u)=u,\qquad
+ E_{I\Rightarrow J}(u)=\lambda x:I.\,E_J(u\,E_I(x))
+\]
+with \(x\) fresh. Let \(D(a)\) replace each variable occurrence in
+\(a\), including bound occurrences, by its expansion, extending
+homomorphically through all constructors. Write \(a\simeq b\) if
+\(D(a)\equiv D(b)\). For substitutions use \(D\) on the images.
+
+\begin{lemma}\label{lem:long}
+Expansion preserves the order bound. The relation \(\simeq\) is
+a congruence containing \(\equiv\), is stable under substitution,
+and admits the rule
+\[
+ \frac{f\,x\simeq g\,x\quad x\text{ fresh}}{f\simeq g}.
+\]
+Moreover \(D(a)D(s)\equiv D(as)\), where \(D(s)\) acts by substitution.
+\end{lemma}
+\begin{proof}
+Only subkinds of the expanded kind are introduced. Expansion \(E\)
+commutes with substitution and respects conversion by induction on
+kinds. At a function kind,
+\[
+ E_{I\Rightarrow J}(f)\,a\equiv E_J(f\,E_I(a)).
+\]
+Hence \(E_I(E_I(a))\equiv E_I(a)\) by induction on \(I\).
+
+A structural induction shows \(D(a)s\equiv D(a)t\) whenever
+\(E(xs)\equiv E(xt)\) for all variables \(x\). In going under
+a binder the new variable has identical images. Now
+\(E(D(a))\equiv D(a)\) by structural induction. For a variable
+use idempotence. For application use the displayed identity and
+the induction hypotheses for function and argument. For abstraction
+expand once and reduce the application of the abstraction. The body
+has received \(E(x)\) in place of its bound variable \(x\).
+The preceding substitution observation and idempotence remove that
+change, and the induction hypothesis removes the remaining expansion.
+Arrows and universal types are proper.
+
+By induction on \(a\), \(D(a)t\equiv D(as)\) whenever
+\(E(xt)\equiv D(xs)\) at each variable. The variable case is the
+hypothesis. Under a binder the new variable satisfies it by definition
+of \(D\). Taking \(t=D(s)\) proves the substitution formula. It
+also proves preservation of a \(\beta\)-step by applying it to
+the body with its bound variable replaced by the argument and all
+other variables fixed. For unchanged variables use
+\(E(x)=D(x)\) directly. Congruence and stability follow.
+Finally abstract the expanded premise over \(x\) after applying
+\(E_J\) to both sides. This gives \(E(D(f))\equiv E(D(g))\);
+remove the two outer expansions.
+\end{proof}
+
+\begin{corollary}\label{cor:strict}
+It suffices to construct filled equations and commutation on the
+images of variables up to \(\simeq\). With the right side fixed,
+it suffices to construct the equations up to \(\simeq\) alone.
+\end{corollary}
+\begin{proof}
+Apply \(D\) to the fillings and to each moving action.
+Pattern formation uses only arrows, so it commutes with \(D\).
+The substitution formula gives the desired equations and, for two
+actions, conversion of their composites on each variable. Congruence
+gives commutation on every proper type. In the single-action case
+expand the right reading alone, leaving it free of any action.
+\end{proof}
+
+\section{A universal parameter at each order}
+
+Write \(B=\star\Rightarrow\star\Rightarrow\star\) and
+\(T(I)=I\Rightarrow I\Rightarrow I\Rightarrow\star\).
+Define
+\[
+ U_0=\star,\qquad U_1=B,\qquad U_{r+1}=T(U_r)\quad(r\ge1).
+\]
+Then \(U_r\) is admissible of order \(r\). For example, \(U_2\)
+takes three binary selectors.
+
+An operation below is a uniform expression with a hole. We insert
+its argument by capture-avoiding replacement. This requires no
+abstraction over the kind of the hole. Operations commute with
+substitution and respect \(\simeq\) by congruence. A retraction
+of \(I\) into \(J\) consists of operations \(e:I\to J\) and
+\(p:J\to I\) with \(p(e(a))\simeq a\) for every constructor \(a:I\)
+in every context. Arrows between operations here describe their
+inputs and outputs. The order of the expressions produced must
+stay within the stated bound.
+
+\begin{lemma}\label{lem:universal}
+Every admissible \(I\) of order at most \(r\) retracts into \(U_r\)
+within order \(r\).
+\end{lemma}
+\begin{proof}
+A dummy leading argument can be added by constant abstraction
+and removed by application to a closed constant. Use
+\(\bot=\forall X:\star.\,X\) at proper kind and constant
+functions returning \(\bot\) elsewhere. Retractions compose.
+Given retractions of \(I,J\) into \(I',J'\), one gets a retraction
+of \(I\Rightarrow J\) into \(I'\Rightarrow J'\) by the operations
+\[
+ f\longmapsto \lambda x:I'.\, e_J(f(p_I(x))),\qquad
+ g\longmapsto \lambda y:I.\, p_J(g(e_I(y))).
+\]
+The law follows pointwise by the two retraction laws and
+\cref{lem:long}. The displayed abstractions use only the source
+and target function kinds.
+
+At order zero there is only \(\star\). At order one all arguments
+are proper and there are at most two, so padding suffices. At the
+next order use the induction hypothesis on each of at most three
+argument kinds, then pad to three. All the intermediate function
+kinds meet the same order bound.
+\end{proof}
+
+\begin{proposition}\label{prop:transport}
+For any finite list of shared arrow equations with one admissible
+parameter at order at most \(r\), the parameter can be required
+to have kind \(U_r\). This is true also with one moving action.
+\end{proposition}
+\begin{proof}
+Take the retraction above. Let \(x:I\) be the old parameter and
+\(y:U_r\) the new one. Write \(R\) for the substitution
+\(x\mapsto p(y)\). Replace every filling by its image under \(R\).
+For each moving action \(s\) define \(y\widehat s=e((xs)R)\).
+Then
+\begin{equation}\label{eq:transport}
+ (aR)\widehat s\simeq (as)R
+\end{equation}
+for every constructor \(a\), by the retraction law on \(x\) and
+substitution congruence. For two actions,
+\[
+ y\widehat s\widehat t\simeq e((xst)R)
+ \simeq e((xts)R)\simeq y\widehat t\widehat s .
+\]
+Transport the equations by \eqref{eq:transport} and apply
+\cref{cor:strict}. If the right action is fixed, simply transport
+its reading by \(R\). The reverse implication uses admissibility
+of \(U_r\).
+\end{proof}
+
+In particular every attainable depth satisfies
+\begin{equation}\label{eq:maximum}
+ 2^{n+1}\le c(U_r)
+\end{equation}
+by \cref{th:cap}. For example, \(c(B)=16\), so
+\(c(U_2)=2^{16^3}\) and this bound gives \(n\le4095\) at order
+two. The bound counts all set-theoretic functions. Only the
+existence of a finite bound will matter.
+
+\section{Four copies at the next order}
+
+The first ingredient is a way to store a value together with a bit.
+Write \(\mathbf 0=\lambda u\,v.u\), \(\mathbf 1=\lambda u\,v.v\)
+of kind \(B\). For each \(k\ge1\) we seek operations
+\[
+ [x,b]:U_{k+1}\quad(x:U_k,\ b\in\{0,1\}),\qquad
+ P:U_{k+1}\to U_k,\qquad Q:U_{k+1}\to B
+\]
+such that
+\begin{equation}\label{eq:tag}
+ P([x,b])\simeq x,\qquad Q([x,b])\simeq\mathbf b .
+\end{equation}
+Here \(\mathbf b\) denotes the indicated selector. These operations
+are used at many kinds, with the kind determined by the argument.
+
+\begin{lemma}\label{lem:tag}
+The operations in \eqref{eq:tag} exist within order \(k+1\).
+\end{lemma}
+\begin{proof}
+For \(k=1\), take \(e,p\) for the retraction of \(\star\) into
+\(B\). For \(x:B\), put
+\[
+ [x,b]=\lambda a\,c\,z:B.\,
+ z\,(x\,(p(a))\,(p(c)))\,(\mathbf b\,(p(a))\,(p(c))).
+\]
+For a stored \(Y\), form the two functions
+\(\lambda u\,v:\star.\,Y\,(e(u))\,(e(v))\,\mathbf i\)
+with \(i=0,1\). The first gives \(P(Y)\), the second \(Q(Y)\).
+The third argument selects the requested result. The other two
+supply its proper inputs. The retraction law gives \eqref{eq:tag}
+pointwise.
+
+Now suppose we can store a bit with an \(I\)-value in \(J\),
+where \(I=U_k\), \(J=U_{k+1}\). Take \(e,p\) for the retraction
+of \(\star\) into \(I\). For \(x:T(I)\), its new encoding \(Y:T(J)\)
+is the abstraction in \(a,c,z:J\) with body
+\[
+ Q(z)\,
+ \bigl(x\,P(a)\,P(c)\,P(z)\bigr)\,
+ \bigl(\mathbf b\,p(P(a))\,p(P(c))\bigr).
+\]
+Here \(P,Q\) are the old operations. To read the value, apply
+\(Y\) to \([u,0],[v,0],[w,0]\) and abstract over \(u,v,w:I\).
+To read the bit, apply \(Y\) to
+\([e(u),0],[e(v),0],[h,1]\) and abstract over \(u,v:\star\),
+using any closed constant \(h:I\). The old laws reduce these
+two queries to \(x\,u\,v\,w\) and \(\mathbf b\,u\,v\), respectively.
+This proves the new laws by \cref{lem:long}. The largest new
+abstraction has kind \(T(J)\).
+\end{proof}
+
+\begin{lemma}\label{lem:table}
+For each \(r\ge2\), four \(U_r\)-values \(a_{ij}\), \(i,j\in\{0,1\}\),
+can be written into one \(U_{r+1}\)-value \(W(a)\) with projections
+\(P_{ij}\) satisfying \(P_{ij}(W(a))\simeq a_{ij}\).
+Writing commutes with substitution, and pointwise \(\simeq\)
+of the four entries implies \(\simeq\) of the entire expressions
+\(W(a)\).
+\end{lemma}
+\begin{proof}
+Put \(I=U_{r-1}\) and \(J=U_r\). Each entry has kind \(T(I)\).
+Use the operations of \cref{lem:tag} from \(I\) to \(J\).
+For arguments \(u,v,w:J\), let
+\(d_{ij}=a_{ij}\,P(u)\,P(v)\,P(w)\).
+Define \(W(a)\) by abstracting over \(u,v,w\) in
+\[
+ Q(u)\,\bigl(Q(v)\,d_{00}\,d_{01}\bigr)\,
+       \bigl(Q(v)\,d_{10}\,d_{11}\bigr).
+\]
+To get \(P_{ij}(Y)\), abstract over \(u,v,w:I\) in
+\(Y\,[u,i]\,[v,j]\,[w,0]\). The first two bits select the
+entry, and all three values remain available as its arguments.
+This proves the projection laws pointwise. The writing formula
+uses just fixed expressions and the four entries. Hence substitution
+acts on the entries and congruence proves the last assertion even
+on inputs outside the image of the encoding.
+\end{proof}
+
+\section{Extending an arbitrary solution}
+
+Fix \(r\ge2\) and a solution over \(x:U_r\). For the new free
+variable \(y:U_{r+1}\), let \(E_{ij}\) denote the substitution
+\(x\mapsto P_{ij}(y)\). Write \(s^0=t^0=\mathrm{id}\),
+\(s^1=s,\ t^1=t\), and \(\bar\imath=1-i\).
+Define two new actions \(S,T'\) by specifying the entries written
+by \(W\) in their respective images of \(y\).
+\begin{equation}\label{eq:phase}
+ (yS)_{ij}=(xs^i)E_{\bar\imath j},\qquad
+ (yT')_{ij}=(xt^j)E_{i\bar\jmath}.
+\end{equation}
+Each action changes its own bit. It uses the old action only when
+that bit changes from one to zero. Here subscripts describe the
+actual expressions supplied to \(W\).
+
+\begin{lemma}\label{lem:phase}
+For every constructor \(a\) over \(x\),
+\[
+ (aE_{ij})S\simeq (as^i)E_{\bar\imath j},\qquad
+ (aE_{ij})T'\simeq (at^j)E_{i\bar\jmath}.
+\]
+Moreover \(yST'\simeq yT'S\).
+\end{lemma}
+\begin{proof}
+The first two assertions follow from the projection laws on
+\(x\) and congruence. Substituting \(T'\) into \(yS\) acts on
+each entry. By the second formula, its \(ij\)-entry is equivalent
+to \((xs^i t^j)E_{\bar\imath\bar\jmath}\). In the opposite order
+one obtains \((xt^j s^i)E_{\bar\imath\bar\jmath}\).
+The entries agree since the old actions commute, including at the
+variable \(x\). The last assertion of \cref{lem:table} gives the
+result for the whole image of \(y\). Agreement only after projection
+would not suffice for this step.
+\end{proof}
+
+\begin{proposition}\label{prop:step}
+For either problem, a solution at order at most \(r\ge1\) and
+depth \(n\) gives a solution at order at most \(r+1\) and depth
+\(n+1\).
+\end{proposition}
+\begin{proof}
+For \(r=1\) we have \(n=0\). At depth one take \(x:B\Rightarrow\star\),
+\(X_0=x\,\mathbf 0,\ X_1=x\,\mathbf 1\) and
+\[
+ xs=\lambda b:B.\,b\,(x\,\mathbf 1)\,
+           (x\,\mathbf 0\to x\,\mathbf 0).
+\]
+The right side stays fixed. This admissible parameter has order two.
+
+For \(r\ge2\) move the solution to \(U_r\) by
+\cref{prop:transport}. Write \(L,R\) for its filled readings, so
+\(Ls\equiv Rt\). In the two-action case replace each old filling
+\(a\) by \((at)E_{00}\). Set the new hole to \(H=LE_{11}\).
+By \cref{lem:phase},
+\[
+\begin{aligned}
+ ((Lt)E_{00})S &\simeq (Lt)E_{10}\simeq H T',\\
+ HS &\simeq (Ls)E_{01}\simeq (Rt)E_{01}
+                              \simeq ((Rt)E_{00})T'.
+\end{aligned}
+\]
+These are precisely the two children of the new arrow equation.
+The initial application of \(t\) to all old fillings is what makes
+the first equality work without an inverse.
+
+For the single-action case \(Ls\equiv R\), replace every filling
+\(a\) by \(aE_{00}\). Use only \(S\) and choose
+\(H=(LE_{00})S\). The first child holds by definition. For the second,
+\[
+ HS\simeq (LE_{10})S\simeq (Ls)E_{00}\simeq RE_{00}.
+\]
+In either construction the new operations and all intermediate kinds
+stay within order \(r+1\). Apply \cref{cor:strict} to finish.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main}]
+Each set of depths contains zero, is downward closed and has the
+finite bound \eqref{eq:maximum}. A one-action solution is a
+two-action solution with \(t=\mathrm{id}\), so \(M_r\le N_r\).
+Apply \cref{prop:step} to a solution at each maximum. This proves
+both strict inequalities. Raising the permitted order retains any
+old solution. Hence depth \(N_r+1\) separates order \(r+1\) from
+every order at most \(r\) in the two-action problem, and \(M_r+1\)
+does the same in the single-action problem.
+\end{proof}
+
+\section{Comparison and limits}
+
+The term has one occurrence, and all depths use the same term.
+Our restriction concerns how its two types are obtained. Peng's
+endomorphism hierarchy~\cite{peng} varies the term and requires
+a type of the form \(A\to A\). Neither the general collapse of
+typability nor our width result with arbitrary arity provides
+a bound on the argument lists inside one parameter.
+
+Retractions of simple types under \(\beta\eta\)-equality are
+well studied. Stirling~\cite{stirling-retracts} gives a proof
+system and decision procedure for them. The hierarchy of Statman,
+as treated by Westerbaan et al.~\cite{westerbaan}, concerns
+definable injections between sets of closed terms. Here the maps
+are expressions on open constructors, with a fixed order budget.
+They must simulate substitutions and preserve a commutation law on
+arbitrary uses of the new variable. We need only specific retractions,
+and the final witnesses use \(\beta\)-conversion alone.
+
+The restriction on first-order arity leaves a third argument
+available for the choice of query in the base case of
+\cref{lem:tag}. The proof gives no conclusion about strictness
+at every step with a uniform ternary bound including order one.
+Even with our restriction the two sequences of maxima may differ.
+At order two the three-selector construction of the width article
+gives \(3\le M_2\le N_2\le4095\). Closing this gap would require
+better information on the behavior of definable actions or more
+efficient encodings. No running-time or written-size bound on
+the retraction construction is asserted.
+
+\section{Formal verification}
+
+The following links pin the Lean sources at \texttt{4353a62}.
+The two problems have separate definitions and proofs.
+\begin{itemize}
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterParity.lean\#L80}{parity observation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterStates.lean\#L67}{finite assignment count},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterPeriod.lean\#L30}{common period} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterLimit.lean\#L28}{divisibility argument} give the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterLimit.lean\#L63}{context bound} of \cref{th:cap}.
+\item See \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterLong.lean\#L26}{absorption},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterLong.lean\#L63}{substitution},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterExt.lean\#L34}{fresh-variable testing} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterStrict.lean\#L31}{return to ordinary conversion} for
+\cref{lem:long,cor:strict}. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterStrict.lean\#L57}{probe} extracts commutation at a variable.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterUniversal.lean\#L22}{canonical kind},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterUniversal.lean\#L67}{retraction} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterEmbed.lean\#L55}{transport} yield the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterDepth.lean\#L22}{canonical equation test}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterTable.lean\#L10}{tag operation} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterCells.lean\#L53}{four projections} implement
+\cref{lem:tag,lem:table}.
+\item For two actions see the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterPhase.lean\#L82}{commutation proof},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterDouble.lean\#L48}{extension},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterHierarchy.lean\#L37}{threshold} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterHierarchy.lean\#L57}{strict separation}.
+For one action see the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterHalf.lean\#L60}{single-action extension},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterSolo.lean\#L70}{threshold} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterSolo.lean\#L90}{strict separation}.
+There are also \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterWitness.lean\#L52}{explicit examples} of
+positive depth \(n\) at order \(n+1\). The numerical illustration
+at order two is a paper calculation from the general bounds.
+\end{itemize}
+
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
