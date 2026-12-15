@@ -1,0 +1,35 @@
+{
+  "base": "6517d59a41fcc56c4935db0b30eda6e0943d6ad2",
+  "counts_sha256": "3fff06107354c071590feffd0be2ff03701d78aa045ad3427a3944271afaf966",
+  "example": "PASS one",
+  "experiment_sha256": {
+    "experiments/walk-certificates/Compare.lean": "8985dff36b6d0aa754100783f3f71e97321fbf672f49c798e5fda996a4915eba",
+    "experiments/walk-certificates/README.md": "6b80e91c3786690e071d20febf3033d0574f4264c8d7c2d1600d826f5fe71d1c",
+    "experiments/walk-certificates/audit.py": "79428cf7a9010815aed99e9970e28b6a8d972fb52e4bf7c74a4430c4eed6cb30",
+    "experiments/walk-certificates/check.py": "1eee29b2c34b2593fc16cdbf14f8d979886871a59fe638b54db8657986067cbd",
+    "experiments/walk-certificates/graph.py": "eea3fa77cda53a0489e96e9b4cbecdbdf3ecfdda117292e29314fb6118e2f719",
+    "experiments/walk-certificates/reference.py": "d15671e7ba0df10f461a497e7c1766eab59d12ae1e31a0e1d73ef313c57051ce",
+    "experiments/walk-certificates/solve.py": "6ae2bc75f4b4ed3c71834aa4e3c1bbffb7bdcb2dba561a43383b423156c6f1bf",
+    "experiments/walk-certificates/test.py": "490a9154e81974a27241ea859c7666162ac64548d51e3d10a38bc9ae3cadd014",
+    "experiments/walk-certificates/to_lean.py": "4ccb611005cf73389a0f9f392a277dec81072b65406b4ecc044c481db4d12bc3"
+  },
+  "finite_comparison": "PASS",
+  "fixture_readback": "PASS",
+  "generated_lean_sha256_in_filename_order": "19d0d44888412ca6294c5b7c986e79b7d16db127e247785fe2c8521ce4b97fe7",
+  "kernel_fixtures": 18,
+  "python": "3.12.4",
+  "reproduction": {
+    "files_sha256_matched": 1939,
+    "full_formal": "NOT_RUN",
+    "infrastructure": "PASS",
+    "registered": {
+      "E001": "PASS"
+    },
+    "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
+    "status": "PASS",
+    "tooling_tests": 39
+  },
+  "seed": 1214,
+  "source_commit": "19d90e7d307d8733268b1d7e06bb9aad5ddb689f",
+  "strict_lean_fixtures": "PASS"
+}

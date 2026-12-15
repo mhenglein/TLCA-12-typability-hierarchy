@@ -1,0 +1,839 @@
+{
+  "axioms_by_theorem": {
+    "TLCA12.Offset.Pattern.Graded.Branch.move": [],
+    "TLCA12.Offset.Pattern.Graded.Read.ok": [],
+    "TLCA12.Offset.Pattern.Graded.criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Graded.necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Graded.sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Graded.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Graded.unique": [],
+    "TLCA12.Offset.Pattern.Layered.Bound.localBound": [],
+    "TLCA12.Offset.Pattern.Layered.Branches.amounts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.dominates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.hard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.maximum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.paths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.potential": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.powers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.simulate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Branches.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Envelope.covers": [],
+    "TLCA12.Offset.Pattern.Layered.Table.at": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Table.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Table.path": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.Trace.down": [],
+    "TLCA12.Offset.Pattern.Layered.Trace.join": [],
+    "TLCA12.Offset.Pattern.Layered.Trace.pre": [],
+    "TLCA12.Offset.Pattern.Layered.Trace.short": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.along": [],
+    "TLCA12.Offset.Pattern.Layered.bound_iff": [],
+    "TLCA12.Offset.Pattern.Layered.descend": [],
+    "TLCA12.Offset.Pattern.Layered.down_weight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.fan_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.fan_potential": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.finite": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.finite_tiny": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.first_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.fork": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.grid_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.judgement_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.length_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.linear_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.link": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.passes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.reduce_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.root_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.safe_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.second_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.strict": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.tests_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.trace": [],
+    "TLCA12.Offset.Pattern.Layered.unique": [
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.weight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.Layered.witness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.Good.get": [
+      "propext"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.Valid.aligned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.Valid.safe": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.checked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.collected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.compiled": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.join": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.links": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.local_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.patterns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.post": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.pre": [
+      "propext"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.project": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.replay_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.step_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkCert.walks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Growth.eventually": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Realizes.growth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.Family.apply": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.Family.bind": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.Family.eval": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.Family.intro": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.Family.nil": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.add_cost": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.add_eq": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.choose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.columns": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.crossing": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.eventual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.exponential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.flat": [
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.four_self": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.four_succ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.frozen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.fundamental": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.good_env": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.good_eval": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.good_zero": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.grows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.increase": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.inputs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.introQuad": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.jump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.later_plan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.le_self": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.le_shift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.mono_zero": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.num": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.plan_input": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.q_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.quad_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.read_constant": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.read_curry": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.ready": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.sample_slot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.self": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.shape": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.squares": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.tail_flat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.test": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.three_zero": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.together": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.under": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.upper": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Scale.weaken": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Test.eval": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Test.under": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.Test.zeros": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.at_zero": [],
+    "TLCA12.Offset.Pattern.WalkRay.Response.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.compose": [
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.ext": [
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.flat_close": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.ground": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.inspect": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.later": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.observe": [
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.stable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.Response.uniform": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.act_fits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.advances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.balance_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.boost_add": [],
+    "TLCA12.Offset.Pattern.WalkRay.boost_fits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.boost_sub": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.cancel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.criterion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.cumulative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.depth_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.eventually_linear": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.feed_conv": [],
+    "TLCA12.Offset.Pattern.WalkRay.feed_fits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.feed_sub": [],
+    "TLCA12.Offset.Pattern.WalkRay.finds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.finite_judgements": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.finite_requests": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.floor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.gap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.generates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.graph_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.grid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.judgement": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.judgement_criterion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.judgement_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.large": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.least_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.least_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.linear": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.nf_pile": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.no_diagonal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.no_judgements": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.nonlinear": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.op_order": [
+      "propext"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.passes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.pile_add": [],
+    "TLCA12.Offset.Pattern.WalkRay.pile_conv": [],
+    "TLCA12.Offset.Pattern.WalkRay.pile_fits": [],
+    "TLCA12.Offset.Pattern.WalkRay.pile_iter": [],
+    "TLCA12.Offset.Pattern.WalkRay.pile_sub": [],
+    "TLCA12.Offset.Pattern.WalkRay.pile_value": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.prefix_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.read_pattern": [],
+    "TLCA12.Offset.Pattern.WalkRay.reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.reduction_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.remove": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.reserve": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.seed_fits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.seed_sub": [],
+    "TLCA12.Offset.Pattern.WalkRay.size": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.stable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.steps": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.strip": [],
+    "TLCA12.Offset.Pattern.WalkRay.tiny_criterion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.tiny_finite": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.tiny_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.tiny_least_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.tiny_none": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.tiny_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.tiny_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.total_mono": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.two_exposed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.two_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.unfold_call": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.zero_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TLCA12.Offset.Pattern.WalkRay.zero_judgements": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "clean": true,
+  "commit": "19d90e7d307d8733268b1d7e06bb9aad5ddb689f",
+  "declarations": 3945,
+  "export_sha256": "244faaaf75d04c1ecbaa78b7313ef748b8165e37b7c0d647bf0fb52ddfac09ac",
+  "leanchecker": "PASS",
+  "module": "TLCA12.WalkCert",
+  "nanoda": "PASS",
+  "revision": "2225cccf2680b0c17fd527a4fefc0938a7318b00",
+  "roots": 217,
+  "source_sha256": {
+    "bridge/TLCA12/WalkCert.lean": "e5ea56fb7b618ad9d5aba38e85f73d774dbb44f6e12887e4e96f89e32debd449",
+    "bridge/TLCA12/WalkCertBranch.lean": "19ab9e87e2284ace60ca0751289cf162af4f6b96be40e1531f9d96a46bb18fb2",
+    "bridge/TLCA12/WalkCertCheck.lean": "a831fd5ff944422ea57ec01007928cf609c3ac54aa20dcb53f655767e5383a26",
+    "bridge/TLCA12/WalkCertCost.lean": "eaa337d2e01bd4148cc06bbc0af297e7fbeb7bc7572fa5f4fa4c564273c1dbdb",
+    "bridge/TLCA12/WalkCertEncode.lean": "b6eab7d0607c9e53b95a2eb55bf040d75c5a8489ba95e08cb41e9f9a4fb33628",
+    "bridge/TLCA12/WalkCertEnvelope.lean": "35685f4eb665d21d522bbb9ba8085a3c6d17ba28cf8b5d335887e0e601739b7c",
+    "bridge/TLCA12/WalkCertFamily.lean": "2ee860c2f7b1c58fbbc9567fc59baaab6ad4e19373950e42d7921df74f3c305e",
+    "bridge/TLCA12/WalkCertForms.lean": "7fae7d7fe07c7f67392a9a0396481a0278b518371f59b5f247724df360041bcf",
+    "bridge/TLCA12/WalkCertGrade.lean": "7e1fe3ef7e2cb88c89372471fb1e160bed4674d8335a44bb05ab5722e3fdae89",
+    "bridge/TLCA12/WalkCertGrowth.lean": "ba462b3b3506df35f41a74bc9eaf88c748dfd5dd7ba3dd3943e9c9c9ac9fb4ce",
+    "bridge/TLCA12/WalkCertLayer.lean": "b3ab4531ebf861157b8e7bb76373c6f7fee9404b26d19f7fa7a809a70a0f4971",
+    "bridge/TLCA12/WalkCertLevels.lean": "b8ed81d40783d451097bd86a87cb9b9631517012d38feb8baf3db2156f8538b6",
+    "bridge/TLCA12/WalkCertLocal.lean": "2ff2a88ec9002702e3f70e38b3ea6db2ee35cf8fd5eb60cf6dea640dabdc2aeb",
+    "bridge/TLCA12/WalkCertOne.lean": "9b654182287cf204f943d650e99a4539089d545ab4b024be37a4c36fd1d5dd64",
+    "bridge/TLCA12/WalkCertPrefix.lean": "95d0d91f882575ebd99db3f7e38bf039a12c23dbd1465d55c89e07811d7bca8f",
+    "bridge/TLCA12/WalkCertProfiles.lean": "027ea54ab5d7adbecc64652048ef0abb92478efdf2ce796d55e838fbb0bdf024",
+    "bridge/TLCA12/WalkCertQuad.lean": "3d83b203c39a42492e8dcce64ba9c2ab5e0bec362d8f66751c5438a5f8ada12f",
+    "bridge/TLCA12/WalkCertRay.lean": "1cbc217a5ceaf12896ce1f0e816afd30829dc14c441df906d79f10e9bd6281ed",
+    "bridge/TLCA12/WalkCertReduction.lean": "6251d9cc738ac949f931f22a5349e7019e2c2cb6a7cb924b5f767af253a38f9e",
+    "bridge/TLCA12/WalkCertReplay.lean": "d87b00a612bfeb7700d22e2833c0438c3cb1d8832700d47f3c2f8a13530f83b4",
+    "bridge/TLCA12/WalkCertReserve.lean": "a5891a1d7fa9187d8ab451c85867099dafd22dd1116e4a7d1f947f51e9e3f9c6",
+    "bridge/TLCA12/WalkCertResponse.lean": "edf45c9a193f29c4c5e1d0f691a17460f031cf443b19e1abad4ba9bb9330154b",
+    "bridge/TLCA12/WalkCertSpray.lean": "5e62834a78ff1f2e54ebdfb2774d67748d55b5b3df88f15f8cfe4b043232e961",
+    "bridge/TLCA12/WalkCertSpurs.lean": "1f493342601c81130b3a579d1a9dd9d21590df66aba270a2cdccdad2129c9573",
+    "bridge/TLCA12/WalkCertSquare.lean": "6007a0bf11d26308decfc78aeedea2dfac01a6939a8ebe61641b3240dbe7fdf6",
+    "bridge/TLCA12/WalkCertTower.lean": "44625be4146da9af5cd6a6652e702d01fc21e58c02e661894f506d78deb701c7",
+    "bridge/TLCA12/WalkCertTwo.lean": "4d42929b537a1622e0e417507616b077742f3a7c37c7192bac858bee11953af9",
+    "bridge/TLCA12/WalkCertWindow.lean": "d67da87f3802bcf71233e25b6ad35766ccbfc0fc5b9391af61e80a2b9e0dc139"
+  },
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+}

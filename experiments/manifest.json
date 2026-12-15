@@ -9,6 +9,15 @@
       ],
       "timeout_seconds": 30,
       "mode": "diagnostic"
+    },
+    {
+      "id": "E002",
+      "command": [
+        "{python}",
+        "experiments/finite-shifts/compare.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "diagnostic"
     }
   ]
 }
