@@ -12,8 +12,9 @@ A variable with a linearly specified relation between its assumption
 and conclusion requires exponentially many symbols through constructor
 order two. We fix one substitution to the identity and minimize over
 all kind contexts, fillings, other substitutions and derivations.
-For depth \(n>0\), the least size of each endpoint is
-\(2^{n+1}+1\), even allowing conversion. At order three a single
+For depth \(n>0\), each endpoint needs \(2^{n+1}+1\) symbols,
+even allowing conversion. The least total cost is \(10\cdot2^n+5-n\).
+Every optimum uses the same cycle up to renaming. At order three a single
 parameter taking \(n\) binary selectors gives a quadratic certificate,
 including both the data and the derivation. This growth rate is optimal
 for that kind at every higher order, even with two moving substitutions.
@@ -65,7 +66,8 @@ simultaneous minima at each order bound \(r=0,1,2\).
  2d-1-n & 2d-1 & 2d+1 & 2d+1
 \end{array}
 \]
-Every such certificate has cost at least \(6d+3-n\).
+The minimum total cost is \(10d+5-n\). Every optimum uses
+\(d\) ground variables and the variable rule alone.
 At order three there exists a certificate of cost at most
 \(400n^2+605n+104\), using one free parameter.
 \end{theorem}
@@ -469,6 +471,188 @@ and \(f_2=Y_1\to Y_3\). Substitution in
 The four sizes are \(5,7,9,9\).
 \end{example}
 
+\section{The minimum total cost and all minimizers}\label{sec:optimal}
+
+Why should using many free parameters minimize the full bill?
+The four symbol minima alone leave open the possibility of saving
+space in the kind context. The key is that an entry in the proof
+of \cref{th:dict} can have one of two prices.
+
+\begin{theorem}[Weighted dictionary]\label{th:weighted}
+Let \(k\) be the length of \(K\). For \(C\) as in
+\cref{th:dict}, there exist two lists \(H,E\) of proper types
+over \(K\) such that
+\[
+ 2\,\# H+4\,\# E\le |C|+1 .
+\]
+All members of \(H\) are drawn from the \(k\) samples
+\(\widehat x\) of free variables. Every dictionary containing both
+lists makes \(C\) ready. The lengths count repetitions.
+\end{theorem}
+
+\begin{proof}
+Repeat the induction with a reference substitution and pending
+arguments. Use the same links and readiness requirements for the
+pending arguments. Strengthen the condition on the two images
+\(x\sigma,x\tau\) of each variable of kind \(i\).
+They must be linked, and one of the following must hold.
+\begin{enumerate}
+\item \(v(x\sigma)\) is zero at kind \(i\).
+If \(i\) has order at most one, \(\widehat{x\tau}\) belongs to
+the list of free samples.
+\item The kind \(i\) has order at most one and \(x\sigma\) is ready.
+\end{enumerate}
+Identity images satisfy the first condition. Every extension at an
+abstraction satisfies the second condition for the new variable,
+since a domain in an expression of order at most two has order at
+most one. The link for a common expression still follows from
+\cref{lem:links}.
+
+For a raw expression \(a\) the budget is \(|a|+1\), with two
+temporary additional units only when \(a\) itself is a variable of
+order above one. We prove that lists of total weight within this
+budget suffice uniformly over all larger dictionaries as before.
+
+For a variable of order at most one, put \(\widehat{x\tau}\) in
+\(H\) if it is a free sample. Under the first condition
+\cref{lem:zero} now gives readiness \emph{before} the pending
+arguments are supplied. Under the second condition we already
+have that readiness. If the sample is absent, only the second
+condition is possible. This costs at most two.
+
+For a variable of order above one the first condition is compulsory.
+Its zero value persists through every pending application. Pay
+four units for the sample of the fully processed reference, as
+in \cref{th:dict}, using the temporary allowance.
+
+At an application \(x\,b\) with this last kind of head, put just
+the sample of the reference result after all pending applications
+in \(E\). The actual result still evaluates to zero. Its link
+follows from the links of the inputs, even without readiness of
+\(b\sigma\). Use \cref{lem:zero} at the residual kind.
+The single entry costs four, paid by the variable, the application,
+at least one symbol of \(b\), and the unit in the budget. There
+is no need to include any entries for \(b\).
+
+In every other application the two ordinary budgets add exactly
+to that of the whole. The argument cannot be a variable of order
+above one. The same addition works for arrows. An abstraction
+contributes at least two symbols, which pays for any temporary
+allowance used in its body. A universal costs at least three
+symbols, enough for one entry in \(E\). These cases use the
+constructions of \cref{th:dict}. At proper kind there is no
+temporary allowance, proving the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:trade}
+Under the assumptions of \cref{cor:price},
+\[
+ 4d\le |C|+1+2k .
+\]
+For \(t=\mathrm{id}\) the same bound applies to any representative
+of internal order at most two of \(L_n\), \(U\) or \(V\).
+\end{corollary}
+\begin{proof}
+Use first the concatenation of the two lists, then the list of all
+free samples followed by \(E\). Each must cover \(d\) incompatible
+observations. Thus \(d\le\#H+\#E\) and \(d\le k+\#E\).
+Add and multiply by two. For the endpoints with fixed right side
+use the shifted filling \(f_i s\) as in \cref{prop:rep}.
+\end{proof}
+
+\begin{theorem}\label{th:opt}
+For \(n>0\), the least fixed certificate cost at every order bound
+through two is \(10d+5-n\). With \(k<d\) free entries any such
+certificate costs at least \(2(d-k)+4\) more.
+\end{theorem}
+\begin{proof}
+Write \(h\) for the symbol cost of the kind list and \(m\) for
+the entire cost. The two lists of images cost at least \(2k+2\).
+Indeed any expression of size below three is a variable. If all
+moving images were variables, \(s\) would preserve the zero
+assignment. This contradicts the gain in \eqref{eq:gain} with
+\(t=\mathrm{id}\). One moving image thus costs at least three.
+Count the header twice, once in the data and again in the last line.
+Since the fillings cost \(|L_n|-n\), we obtain
+\begin{equation}\label{eq:sum}
+ m+n\ \ge\ 2h+2k+4+|L_n|+|U|+|V| .
+\end{equation}
+By \cref{prop:rep} this is at least \(6d+5+2h+2k\).
+For \(k\ge d\), use \(h\ge k\).
+
+If \(k<d\), some free kind must have order at least two, by the
+width theorem. In brief, when every free kind has order at most
+one, each nonconstant eventual trace follows one of the \(k\)
+samples up to an additive constant. To see this, normalize a
+proper expression, follow right children and enter universals
+assigning their bound variables zero. For a free head, all arguments
+are proper. Compare with the same head on closed zeros. If a
+difference ever occurs, applying the transformed head to fresh
+proper variables must end its right path at one of them. Otherwise
+the head at the end would give the same value at zero in both
+cases. The chosen argument then determines the value plus an offset
+under every further substitution. Induct on the original argument
+subexpressions. Bound heads contribute a constant. The \(d\)
+incompatible translates in \cref{lem:incompatible} are all
+nonconstant by \eqref{eq:gain}. This would require \(k\ge d\).
+
+A kind of order at least two has at least five symbols, so
+\(h\ge k+4\). Using \cref{cor:trade} three times in \eqref{eq:sum}
+gives \(m+n\ge12d+9-2k\), as claimed.
+
+For the ground construction of \cref{prop:attain}, the data cost
+\(d+(2d+2)+(2d-1-n)=5d+1-n\).
+The one line costs \(d+2(2d+1)+2=5d+4\).
+\end{proof}
+
+\begin{theorem}[Equality case]\label{th:rigid}
+In \cref{th:opt}, a certificate is optimal if and only if all the
+following conditions hold, with literal equality of expressions.
+\begin{enumerate}
+\item The context consists of proper variables. The list
+\(A,As,\ldots,As^{d-1}\), where \(A=f_0\), is a permutation of
+the list of all those variables.
+\item \(As^d=A\to A\).
+\item For \(0\le i<n\),
+\(f_{i+1}=L_i s^{\,2^{n-i-1}}\).
+\item The derivation costs just the variable line for
+\(z:V\vdash z:V\).
+\end{enumerate}
+In particular every optimum uses the ground cycle up to a
+permutation of the free names, on the holes that occur.
+\end{theorem}
+
+\begin{proof}
+By \cref{th:opt} and \eqref{eq:sum}, equality requires \(k=h=d\),
+all kinds proper, all three reading sizes minimal, and no proof
+cost beyond the last line. Every rule contributes positive cost,
+so only the variable rule can occur. Thus \(L_n s=R_n\) literally.
+
+An equality \(L_j s^e=R_j\) at \(j>0\) gives
+\(f_j=L_{j-1}s^e\) and \(L_{j-1}s^{2e}=R_{j-1}\).
+Descending gives the second and third conditions. To recover the
+first, write \(m_j(p)=|L_j s^p|+1\). Then
+\[
+ m_j(p)=m_{j-1}(p)+m_{j-1}(e+p),\qquad
+ m_j(p)\ge2\cdot2^j .
+\]
+The inequality follows by induction from \(m_0(p)\ge2\).
+Consequently equality at every \(0\le p<e\) is equivalent to
+equality at the preceding level throughout \(0\le p<2e\).
+Starting at \(j=n,e=1\) gives \(|As^i|=1\) for \(i<d\).
+All these expressions are variables. If positions \(i<j<d\)
+were equal, applying \(s^{d-j}\) would give an arrow at a position
+below \(d\). Thus all \(d\) names occur once.
+
+Conversely the wrap and the forced fillings reconstruct the literal
+endpoint equality by reversing the descent. The permutation gives
+\(d\) single variables. The same interval argument gives
+\(|L_n|=2d-1\), hence \(|V|=2d+1\). Reindex the image lists by
+the permutation. All moving images but the last are variables,
+and the last costs three. This recovers the two costs in the last
+paragraph of the proof of \cref{th:opt}.
+\end{proof}
+
 \section{A quadratic certificate at order three}
 
 Use one parameter \(P:J_n\), with \(B,J_n\) as in the introduction.
@@ -701,7 +885,9 @@ leaves open what happens with explicit sharing of subexpressions.
 
 \section{Formal verification}
 
-The links fix the Lean source revision \texttt{92c552f}.
+The links fix the initial Lean sources at \texttt{92c552f}
+and the weighted, equality and two-policy results at
+\texttt{9aee2b2}.
 Internal order is the recursive predicate \texttt{Con.Fits}.
 Certificates additionally require \texttt{Bounded} for the context
 and \texttt{KSub.Fits} for substitution images.
@@ -729,6 +915,15 @@ yield the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterUnshared.lean\#L23}{total lower bound}.
 The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterAttain.lean\#L67}{cycle} gives
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterExact.lean\#L32}{simultaneous attainment}.
+\item See the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterFees.lean\#L59}{two prices}, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterRates.lean\#L38}{high head case}, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterPriceTree.lean\#L69}{weighted dictionary} and its
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterTariff.lean\#L47}{numerical consequence}. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterHeader.lean\#L59}{active image}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterTally.lean\#L33}{penalty}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterWheel.lean\#L72}{minimum} settle total cost. The
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterEquality.lean\#L34}{equality analysis}, \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterFlat.lean\#L12}{interval lemma}
+and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterOrbit.lean\#L35}{orbit cost} yield the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterCanon.lean\#L32}{full characterization}.
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterTree.lean\#L15}{tree} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterCode.lean\#L9}{fillings}
 are reused. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterIncrement.lean\#L12}{increment},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterIncrement.lean\#L65}{one-bit reduction},
@@ -740,11 +935,9 @@ are reused. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterArityCost.lean\#L44}{arity estimate} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterWide.lean\#L44}{two-action cost bound} yield the
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterWide.lean\#L78}{matching rate} for the binary kind.
-Lean gives the general two-action lower inequality and packages
-the fixed upper witness at order three. The preceding inclusion
-and monotonicity argument on paper extends the upper witness to
-both policies at every higher bound. The asymptotic notation
-summarizes these inequalities.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterPolicies.lean\#L50}{two policies at higher bounds} and
+the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c/bridge/TLCA12/ParameterPolicies.lean\#L56}{exact separation} are explicit.
+The asymptotic notation summarizes these inequalities.
 \end{itemize}
 \verification{offsets}
 
