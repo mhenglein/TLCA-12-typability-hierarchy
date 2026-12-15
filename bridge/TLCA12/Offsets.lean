@@ -32,7 +32,7 @@ import TLCA12.SpanTestTwoBlocks
 import TLCA12.PatternCriterion
 import TLCA12.DecisionBounds
 import TLCA12.DecisionForms
-import TLCA12.ParameterWitness
+import TLCA12.ParameterWide
 import TLCA12.DualExamples
 
 /-! Simultaneous substitution paths, shared declarations and cut. -/
