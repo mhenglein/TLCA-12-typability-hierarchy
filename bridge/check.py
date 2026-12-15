@@ -437,6 +437,88 @@ OFFSETS += ["TLCA12.Offset.Pattern." + n for n in (
     "Decision.Input.firstBound", "Decision.Input.limitBound", "Decision.Input.side_eq",
     "Decision.Input.thresholds", "Decision.Input.magnitude", "Decision.Input.minimum",
 )]
+OFFSETS += ["TLCA12.Offset.Pattern.Parameter." + n for n in (
+    "blank_eval", "plug", "Rule.move", "Rule.zeros", "Rule.under", "Rule.fundamental",
+    "eval_iterate", "eval_walk", "iter_add", "iter_ap", "walk_ap", "commute_iter", "walk_walk",
+    "Good.const", "Good.succ", "inheritGood", "testVar", "testSelf", "capacityHead", "capacity",
+    "Jump.times", "Jump.unique", "Represent.ne_zero", "Represent.same", "slots_length",
+    "slots_all", "count_le", "represent", "unit_bound", "Delay.chain", "Delay.split",
+    "Delay.gain", "arrows_count", "unwrap", "lower", "from_use", "lower_use", "equations_iff",
+    "usage_iff", "Equations.use", "family_lower", "usage_lower", "family_nonempty",
+    "usage_nonempty", "reads", "wrap", "of_cycle", "cycle_run", "ground_cycle", "ground_family",
+    "sharp_low", "sharp_low_use", "binary_inj", "position_lt", "position_inj", "address_inj",
+    "reverseTest", "testApply", "testWeaken", "point_ok", "point_conv", "bank_low", "bit_sub",
+    "bit_ok", "get_sub", "get_ok", "get_conv", "build_ok", "build_sub", "build_conv", "get_build",
+    "maxArgs_le", "shape", "Pad.exists", "blank_sub", "blank_ok", "header_low",
+    "Layout.at_address", "Layout.read_ok", "Layout.write_ok", "Layout.read_sub",
+    "Layout.write_sub", "Layout.project", "Layout.compare", "packed_bound", "Layout.encode_ok",
+    "Layout.send_ok", "Layout.simulate", "Layout.commutes", "read_sub", "Equations.raise",
+    "Equations.pack", "room", "one_parameter", "small_header", "binary_family", "sharp_high",
+    "sharp_high_use", "minimum_use", "Compact.part_sub", "Compact.part_ok", "Compact.select_part",
+    "Compact.carry_ok", "Compact.carry_part", "Compact.tree_ok", "Compact.tree_sub",
+    "Compact.tree_open", "Compact.tree_split", "Compact.tree_test", "Compact.fill_ok",
+    "Compact.fill_sub", "Compact.sections", "Compact.read_left", "Compact.read_right",
+    "Compact.correct", "Compact.reg_ok", "Compact.tick_ok", "Compact.code_ok",
+    "Compact.header_size", "Compact.size_ren", "Compact.part_size", "Compact.tree_size",
+    "Compact.point_size", "Compact.select_size", "Compact.carry_size", "Compact.fill_size",
+    "Compact.tick_size", "Compact.context_size", "Compact.written_context",
+    "Compact.budget_lower", "Compact.sum_bound", "Compact.data_bound", "Compact.read_size",
+    "Compact.input_size", "Compact.output_size", "Compact.tick_three", "Compact.short_derivation",
+    "Compact.small", "Compact.data_poly", "Compact.total_poly", "Compact.size_gap", "skeleton_ok",
+    "read_skeleton", "vacant", "id_commutes", "Equations.echoed", "close_echo", "empty_iff",
+    "Minimum.unique", "Minimum.zero", "Minimum.one", "no_width", "width_iff", "prefix_height",
+    "smaller", "usage_empty", "bare", "no_useWidth", "transfer", "useWidth_iff",
+    "Compact.normal_tree", "Compact.normal_fill", "Compact.normal_read", "Compact.expanded",
+    "Compact.binary_counter", "Delay.take", "walk_arr", "subtrees", "reflects", "no_merge",
+    "diagonal_bound", "input_bound", "normal_input", "Fixed.forget", "Fixed.raise", "Fixed.use",
+    "FixedUse.exposed", "Fixed.pack", "fixed_cycle", "fixed_binary", "fixed_minimum",
+    "Parity.base_link", "Parity.under", "Parity.observe_link", "Parity.orbit_link",
+    "Parity.reads", "Parity.flat_size", "Parity.table_size", "Parity.table_all",
+    "Parity.finite_model", "Parity.finite_states", "Parity.collide", "Parity.period",
+    "Parity.ReturnAt.later", "Parity.ReturnAt.multiple", "Parity.ReturnAt.row",
+    "Parity.odd_multiple", "Parity.long_period", "Parity.cap", "Parity.finite_delay",
+    "Arity.eta_ok", "Arity.eta_sub", "Arity.eta_ren", "Arity.eta_conv", "Arity.eta_ap",
+    "Arity.twice", "Arity.long_ok", "Arity.long_ren", "Arity.long_congr", "Arity.long_fixed",
+    "Arity.long_sub_aux", "Arity.long_sub", "Arity.ext_conv", "Arity.Ext.refl", "Arity.Ext.symm",
+    "Arity.Ext.trans", "Arity.Ext.ap", "Arity.Ext.arr", "Arity.Ext.sub", "Arity.Ext.subst",
+    "Arity.Ext.ren", "Arity.Ext.abs", "Arity.Ext.lam", "Arity.Ext.beta", "Arity.only_ok",
+    "Arity.only_sub", "Arity.only_ext", "Arity.only_self", "Arity.expand_ok", "Arity.long_read",
+    "Arity.strict_commutes", "Arity.strict_solution", "Arity.singleton_solution",
+    "Arity.action_equal", "Arity.Op.ext", "Arity.Op.ren", "Arity.Op.call", "Arity.blank_fits",
+    "Arity.Retract.simulate", "Arity.Retract.preserve", "Arity.Retract.transport",
+    "Arity.U_order", "Arity.U_allowed", "Arity.ground", "Arity.universal_one", "Arity.universal",
+    "Arity.wk2_give", "Arity.wk3_give", "Arity.beta2", "Arity.beta3", "Arity.ext2", "Arity.ext3",
+    "Arity.app2_ext", "Arity.app3_ext", "Arity.lam2_ok", "Arity.lam3_ok", "Arity.choose_left",
+    "Arity.choose_right", "Arity.bit_fits", "Arity.bit_ren", "Arity.wk2_op", "Arity.wk3_op",
+    "Arity.Tag.initial_value", "Arity.Tag.query", "Arity.tags", "Arity.choose_ok",
+    "Arity.choose_ext", "Arity.choose_value", "Arity.Tag.store_ok", "Arity.Tag.store_sub",
+    "Arity.Tag.store_ext", "Arity.choose_sub", "Arity.Tag.test_store", "Arity.Tag.store_ren",
+    "Arity.Tag.extract", "Arity.table", "Arity.Table.read_ok", "Arity.Table.phase_ok",
+    "Arity.Table.first_ok", "Arity.Table.second_ok", "Arity.Table.advance",
+    "Arity.Table.sub_action", "Arity.Table.left_step", "Arity.Table.right_step",
+    "Arity.Table.phase_swap", "Arity.Table.commute", "Arity.Table.extend_ok", "Arity.Table.meet",
+    "Arity.Table.finish", "Arity.Table.wrapper", "Arity.Table.double", "Arity.Possible.raise",
+    "Arity.canonical", "Arity.zero_depth", "Arity.use_iff", "Arity.sq_sub", "Arity.Depth.prev",
+    "Arity.Depth.down", "Arity.Depth.cap", "Arity.Depth.base", "Arity.Depth.next",
+    "Arity.threshold", "Arity.strictly_increasing", "Arity.strict_order", "Arity.fixed_solution",
+    "Arity.Retract.fixed", "Arity.Table.half", "Arity.Table.half_wrap",
+    "Arity.Table.fixed_double", "Arity.Solo.forget", "Arity.solo_zero", "Arity.solo_iff",
+    "Arity.Solo.prev", "Arity.Solo.down", "Arity.Solo.next", "Arity.solo_threshold",
+    "Arity.solo_increasing", "Arity.solo_strict", "distinct_input", "Arity.solo_example",
+)]
+PARAMETER_FILES = (
+    "ParameterRelation", "ParameterPowers", "ParameterProfile", "ParameterCapacity",
+    "ParameterDiagonal", "ParameterCount", "ParameterDelay", "ParameterFamily", "ParameterCycle",
+    "ParameterBit", "ParameterBank", "ParameterPad", "ParameterLayout", "ParameterPack",
+    "ParameterSharp", "ParameterCarry", "ParameterTree", "ParameterCode", "ParameterSize",
+    "ParameterBill", "ParameterSmall", "ParameterEmpty", "ParameterDecision", "ParameterVariable",
+    "ParameterDetermine", "ParameterExpand", "ParameterSubtrees", "ParameterDistinct",
+    "ParameterFixed", "ParameterParity", "ParameterStates", "ParameterPeriod", "ParameterLimit",
+    "ParameterEta", "ParameterLong", "ParameterExt", "ParameterStrict", "ParameterRetract",
+    "ParameterEmbed", "ParameterUniversal", "ParameterTriple", "ParameterCalls", "ParameterTag",
+    "ParameterTagStep", "ParameterTable", "ParameterCells", "ParameterPhase", "ParameterDouble",
+    "ParameterDepth", "ParameterHierarchy", "ParameterHalf", "ParameterSolo", "ParameterWitness",
+)
 DECISION_FILES = (
     "DecisionPivot", "DecisionDescent", "DecisionPrice", "DecisionLoop", "DecisionTag",
     "DecisionWitness", "DecisionStop", "DecisionSeed", "DecisionCache", "DecisionAllLinks",
@@ -703,7 +785,7 @@ def main():
     if args.offsets or args.atomic:
         if args.offsets:
             module, roots = "TLCA12.Offsets", OFFSETS
-            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, *DECISION_FILES, "Offsets")
+            files = ("OffsetLoop", "OffsetCut", *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, *DECISION_FILES, *PARAMETER_FILES, "Offsets")
         else:
             module, roots = "TLCA12.Selected", ATOMIC
             files = ("Selected",)
@@ -726,7 +808,7 @@ def main():
         # Older imports use some names deprecated since their pinned Lean 4.33.1.
         run("lake", "build", module)
         for name in ("Consequences", "Last", "Requests", "Selected", "OffsetLoop", "OffsetCut",
-                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, *DECISION_FILES, "Offsets", "Replay"):
+                     *REJOIN_FILES, *DUAL_FILES, *CYCLIC_FILES, *RETURN_FILES, *FOLD_FILES, *NORMAL_WALK_FILES, *MISMATCH_FILES, *ADAPTER_FILES, *LONG_PATH_FILES, *APERIODIC_FILES, *PALETTE_FILES, *FACES_FILES, *LIFT_SITE_FILES, *SPECTRUM_FILES, *PAIR_SHAPE_FILES, *WALK_TEST_FILES, *CROSS_TEST_FILES, *PAIR_SPLIT_FILES, *RAY_TEST_FILES, *SPAN_TEST_FILES, *PATTERN_FILES, *DECISION_FILES, *PARAMETER_FILES, "Offsets", "Replay"):
             run("lake", "env", "lean", "-DwarningAsError=true", f"TLCA12/{name}.lean")
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         result = replay(module, roots, Path(folder))
