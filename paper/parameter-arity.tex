@@ -154,19 +154,30 @@ is proper. Eventually, meaning for all sufficiently large \(p,q\),
 \(F_B\) is constant or equal to \(F_{x\,\bot\cdots\bot}\) plus a
 constant, where \(\bot=\forall X:\star.\,X\).
 
-To see this, normalize \(B\), follow right children and enter
-universal binders, assigning their variables zero. Count one for
-each right step. A bound head gives zero. For \(x\,B_1\cdots B_k\)
-compare with all arguments replaced by \(\bot\). If these observations
-ever differ, say after \(p_0,q_0\) steps, normalize the transformed
-\(x\) applied to fresh proper variables. Its right path must end at
-one of those variables. Any other head would give zero for both
-observations. A proper variable takes no arguments, so under every
-further assignment the value follows that input plus a fixed
-constant. This persists for \(p\ge p_0,q\ge q_0\) by commutation.
-For the extra bound variables one may substitute closed functions
-returning \(\bot\) at full application. Induction on the original
-normal subterms \(B_i\) proves the assertion.
+Normalize \(B\). Induct on normal proper subexpressions, allowing
+any additional bound variables, interpreted as zero at their own
+kinds. The actions leave those variables fixed. An arrow adds one
+to the observation of its right child. A universal extends the
+zero assignment. An application headed by a bound variable,
+including an application to no arguments, returns zero even if
+the head has high order. These are all cases except a head \(x\),
+since a normal proper expression cannot be an abstraction.
+
+Consider \(x\,B_1\cdots B_k\). If replacing all arguments by
+\(\bot\) never changes the observation, the claim follows.
+Otherwise choose a stage \(p_0,q_0\) of disagreement. Normalize
+\((xs^{p_0}t^{q_0})\,z_1\cdots z_k\) with fresh proper variables
+\(z_i\). Its right path through arrows and universal binders must
+end at some \(z_i\). Indeed, any other possible head returns zero
+at the zero assignment independently of the arguments. Substituting
+proper expressions for the \(z_i\) leaves that path intact up to
+its terminal variable, as none can occur in function position.
+Thus under every further assignment the value follows that
+argument plus the number of arrows on this fixed path. Apply
+the remaining actions to both the head and arguments. Commutation
+on the full proper expression, closing local variables by constant
+zeros if needed, gives \(F_{B_i}\) plus that offset for
+\(p\ge p_0,q\ge q_0\). Apply induction to \(B_i\).
 
 Write \(F=F_A\). By \eqref{eq:return},
 \(F(p+d,q)=F(p,q+d)+1\). If \(d>1\), the functions \(F(p,q+1)\)
@@ -597,7 +608,7 @@ The following links pin the Lean sources at \texttt{4353a62}.
 The two problems have separate definitions and proofs.
 \begin{itemize}
 \item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterHierarchy.lean\#L14}{first-order obstruction}
-uses the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterCount.lean\#L58}{unit gain bound}.
+uses \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterCapacity.lean\#L64}{the classification} and the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterCount.lean\#L58}{unit gain bound}.
 The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterParity.lean\#L80}{parity observation},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterStates.lean\#L67}{finite assignment count},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterPeriod.lean\#L30}{common period} and

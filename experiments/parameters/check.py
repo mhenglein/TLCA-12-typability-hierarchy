@@ -44,12 +44,42 @@ def readings(n):
     return left, right
 
 
+def symbols(a):
+    if isinstance(a, int):
+        return 1
+    return 1 + symbols(a[0]) + symbols(a[1])
+
+
+def increment(cell, n, carry):
+    """Evaluate the two selector gates on a complete low-bit-first word."""
+    def select(bit, x, y):
+        return (x, y)[bit]
+
+    total = 0
+    for i in range(n):
+        digit = (cell >> i) & 1
+        result = select(carry, select(digit, 0, 1), select(digit, 1, 0))
+        carry = select(carry, 0, select(digit, 0, 1))
+        total += result << i
+    return select(carry, total, pair(total))
+
+
 def check_cycle(n):
     length = 2**n
     left, right = readings(n)
     assert sorted(frontier(left, n)) == list(range(length))
     step = list(range(1, length)) + [pair(0)]
     assert act(left, step) == right
+    assert [increment(j, n, 0) for j in range(length)] == list(range(length))
+    assert [increment(j, n, 1) for j in range(length)] == step
+    assert symbols(left) == 2 * length - 1
+    assert symbols(right) == 2 * length + 1
+    fillings = []
+    node = left
+    for _ in range(n):
+        node, hole = node
+        fillings.append(hole)
+    assert symbols(node) + sum(map(symbols, fillings)) == 2 * length - 1 - n
     assert len(set(frontier(right, n))) == length
     step[-1] = 0
     assert act(left, step) != right
@@ -85,6 +115,6 @@ if __name__ == "__main__":
         raise SystemExit("Run without -O so that the checks are enabled")
     for depth in range(11):
         check_cycle(depth)
-    print("PASS cycle, distinct subtrees and broken wrap at depths 0 through 10")
+    print("PASS cycle, sizes, selector carries, subtrees and broken wrap at depths 0 through 10")
     for width in range(1, 4):
         search(width)
