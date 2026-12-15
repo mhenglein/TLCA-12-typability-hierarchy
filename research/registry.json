@@ -12746,7 +12746,7 @@
       "status": "established",
       "path": "research/claims/C346.md",
       "owner": "",
-      "next_step": "Can lower arities reduce the minimum total cost below quadratic at order three?",
+      "next_step": "Can lower arities reduce the total cost below quadratic when both actions may move?",
       "depends_on": [
         "C338",
         "C340",
@@ -12799,6 +12799,36 @@
         "bridge/TLCA12/ParameterCanon.lean",
         "bridge/TLCA12/ParameterPolicies.lean",
         "experiments/parameters/check.py",
+        "paper/parameter-size.tex",
+        "output/pdf/parameter-size.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C348",
+      "title": "Uniform quadratic minimum at order three with identity on the right",
+      "status": "established",
+      "path": "research/claims/C348.md",
+      "owner": "",
+      "next_step": "Does order four permit a subquadratic certificate over another free kind?",
+      "depends_on": [
+        "C345",
+        "C346",
+        "C347"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterFamilyCost.lean",
+        "bridge/TLCA12/ParameterEnvironments.lean",
+        "bridge/TLCA12/ParameterDemand.lean",
+        "bridge/TLCA12/ParameterFunds.lean",
+        "bridge/TLCA12/ParameterBind.lean",
+        "bridge/TLCA12/ParameterArithmetic.lean",
+        "bridge/TLCA12/ParameterProduct.lean",
+        "bridge/TLCA12/ParameterPerHole.lean",
+        "bridge/TLCA12/ParameterSquares.lean",
+        "bridge/TLCA12/ParameterGrowth.lean",
         "paper/parameter-size.tex",
         "output/pdf/parameter-size.pdf"
       ],

@@ -1406,11 +1406,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C346: Quadratic certificates at order three and a matching bound for the binary parameter](../research/claims/C346.md) (established)
   - Owner: unassigned
-  - Next: Can lower arities reduce the minimum total cost below quadratic at order three?
+  - Next: Can lower arities reduce the total cost below quadratic when both actions may move?
 
 - [C347: Exact total cost and all minimizers through order two with identity on the right](../research/claims/C347.md) (established)
   - Owner: unassigned
   - Next: What is the minimum at a prescribed width below the delay?
+
+- [C348: Uniform quadratic minimum at order three with identity on the right](../research/claims/C348.md) (established)
+  - Owner: unassigned
+  - Next: Does order four permit a subquadratic certificate over another free kind?
 
 ## Experiments
 
