@@ -617,6 +617,19 @@ OFFSETS += ["TLCA12.Offset.Pattern.Parameter." + n for n in (
     "Motion.column_charge", "Motion.header_total", "Motion.Within.raise", "Motion.paid",
     "Motion.charged", "Motion.width", "Motion.costs", "Motion.fill_price", "Motion.total",
     "Motion.realize", "Motion.divide", "Motion.allow", "Motion.polynomial", "Motion.threshold",
+    "Motion.expanded_iff", "Motion.written_iff", "Sight.Agree.low", "Sight.Agree.exactness",
+    "Sight.Agree.trans", "Sight.Agree.sub", "Sight.Agree.test", "Sight.Agree.ap",
+    "Sight.Agree.lam", "Sight.Same.lift", "Sight.Same.all", "Sight.Same.observe",
+    "Sight.head_shape", "Sight.head_inj", "Sight.Observe.lift", "Sight.Observe.low",
+    "Sight.fresh_sub", "Sight.fresh_open", "Sight.Check.agree", "Sight.Agree.check",
+    "Sight.Observe.check", "Sight.characterize", "Sight.characterize_all", "Sight.outer_sub",
+    "Sight.outer_ok", "Sight.outer_ap", "Sight.outer_test", "Sight.expand_ok", "Sight.Rigid.step",
+    "Sight.Rigid.steps", "Sight.Rigid.no_lam", "Sight.High.agree", "Sight.necessary",
+    "Sight.Good.same", "Sight.expansion", "Sight.exact_rule", "Sight.exact_unbounded",
+    "Packing.weight_perm", "Packing.weight_append", "Packing.extract", "Packing.divides",
+    "Packing.multiple", "Packing.fits", "Packing.bins", "Packing.positive", "Packing.each_le",
+    "Packing.each_lt", "Packing.Prefix.capacity", "Packing.Prefix.singleton",
+    "Packing.Prefix.represent", "Packing.Prefix.exact_capacity",
 )]
 PARAMETER_FILES = (
     "ParameterRelation", "ParameterPowers", "ParameterProfile", "ParameterCapacity",
@@ -654,6 +667,9 @@ PARAMETER_FILES = (
     "ParameterDuration", "ParameterAllocate", "ParameterPace", "ParameterPlayback",
     "ParameterTrip", "ParameterClock", "ParameterComb", "ParameterHalve", "ParameterAcross",
     "ParameterActionPrice", "ParameterChargeBoth", "ParameterQuintic", "ParameterFreedom",
+    "ParameterExpanded", "ParameterSight", "ParameterInstances", "ParameterProbe",
+    "ParameterExamine", "ParameterCharacterize", "ParameterOuter", "ParameterRigid",
+    "ParameterSuffix", "ParameterPartitions", "ParameterBins", "ParameterPrefix",
 )
 DECISION_FILES = (
     "DecisionPivot", "DecisionDescent", "DecisionPrice", "DecisionLoop", "DecisionTag",
