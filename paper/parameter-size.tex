@@ -1,0 +1,731 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca12}
+\title{The written cost of a shared type judgement\\at orders two and three}
+\author{TLCA 12 typability hierarchy project}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A variable with a linearly specified relation between its assumption
+and conclusion requires exponentially many symbols through constructor
+order two. We fix one substitution to the identity and minimize over
+all kind contexts, fillings, other substitutions and derivations.
+For depth \(n>0\), the least size of each endpoint is
+\(2^{n+1}+1\), even allowing conversion. At order three a single
+parameter taking \(n\) binary selectors gives a quadratic certificate,
+including both the data and the derivation. This growth rate is optimal
+for that kind at every higher order, even with two moving substitutions.
+The proof bounds how many distinct responses to further substitutions
+can occur below arrows in the normal form of a short expression.
+\end{abstract}
+
+\section{One variable and two costs}
+
+Peng resolved the typability question of Urzyczyn~\cite{tlca,peng}.
+Every term typable in \(F_\omega\) is typable in System~F. Peng also
+showed that requiring the input and output of a function to be the
+same type can distinguish orders. We study a different requirement.
+In a judgement about a single variable, the two types must be built
+from a common list of unknowns. The term stays fixed.
+
+Use the following pair of patterns with \(2n+1\) arrows in all.
+\begin{equation}\label{eq:family}
+\begin{aligned}
+ L_0 &= X_0, & R_0 &= X_0\to X_0,\\
+ L_{i+1}&=L_i\to X_{i+1}, & R_{i+1}&=X_{i+1}\to R_i.
+\end{aligned}
+\end{equation}
+A filling \(f\) supplies a proper type \(f_i\) for every \(X_i\)
+over a common kind context \(K\). Use two commuting substitutions
+\(s,t\) on \(K\), written on the right. Our request is
+\begin{equation}\label{eq:use}
+ z:U\ \vdash\ z:V,\qquad U=L_n[f]s,\qquad V=R_n[f]t.
+\end{equation}
+In the \emph{fixed} problem we require \(t=\mathrm{id}\).
+In the \emph{two-action} problem both substitutions are choices.
+
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/62852f0975c1745b152bb6d0469d399c890d2143/output/pdf/parameter-width.pdf}{companion paper on free parameters}
+proves that at \(n>0\) the minimum number of entries of \(K\)
+drops from \(2^n\) to one at order two in both problems.
+That paper gives a cubic construction at order three.
+Here we ask whether a small context also permits a short written
+solution. Count syntax trees before normalization, including kind
+annotations. A certificate consists of the data and the typing
+derivation. We give the full accounting in \cref{sec:model}.
+
+\begin{theorem}\label{th:main}
+Let \(n>0\) and \(d=2^n\). In the fixed problem the following are
+simultaneous minima at each order bound \(r=0,1,2\).
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+ \sum_{i=0}^n |f_i| & |L_n[f]| & |U| & |V|\\
+ \midrule
+ 2d-1-n & 2d-1 & 2d+1 & 2d+1
+\end{array}
+\]
+Every such certificate has cost at least \(6d+3-n\).
+At order three there exists a certificate of cost at most
+\(400n^2+605n+104\), using one free parameter.
+\end{theorem}
+
+The obstacle to a short solution is subtler than growth under
+normalization. Even a small expression can expose a large tree.
+We count subtrees whose behaviour under substitution stays different
+up to every additive constant. An order-two expression must pay one
+written leaf per such behaviour. An order-three abstraction can reuse
+a function that generates different behaviours at different inputs.
+
+Write \(B=\star\Rightarrow\star\Rightarrow\star\) and
+\(J_n=B^n\Rightarrow\star\), with \(n\) curried arguments.
+The parameter in our construction has kind \(J_n\).
+The \emph{arity} of a kind is its number of curried arguments,
+irrespective of their kinds.
+\begin{theorem}\label{th:wide}
+For \(n>0\), if every free parameter has arity at least \(k\),
+a certificate in the two-action problem costs at least
+\[
+ (3n+4)(2k+1)+2n+3
+\]
+at any order. Hence with \(K=[J_n]\), at each order bound
+\(r\ge3\) the minimum cost is \(\Theta(n^2)\) in both problems.
+\end{theorem}
+
+\section{Conventions and costs}\label{sec:model}
+
+Use the Curry presentation of \(F_\omega\) in~\cite{peng,lean}.
+The order of \(\star\) is zero and that of \(i\Rightarrow j\)
+is \(\max(1+\operatorname{ord}(i),\operatorname{ord}(j))\).
+Over a finite list of kinds \(K\), constructors are variables,
+application, kind-annotated abstraction, arrows between proper
+types and universal quantification of a proper type over a variable
+of any kind. Proper means of kind \(\star\).
+Conversion \(\equiv\) is constructor \(\beta\)-conversion.
+We use unique normal forms \(\operatorname{nf}\) and capture-avoiding
+substitution. We require \(Ast\equiv Ats\) for every proper \(A\)
+over \(K\), without any bound on this test.
+
+The typing rules are variable, application, abstraction, universal
+introduction with a fresh variable, universal elimination by a
+constructor and conversion. An order bound applies throughout the
+context, fillings, substitution images and derivation, including
+intermediate constructors, binder annotations and instantiations.
+Order zero gives System~F. For \(n>0\), the two outer arrows in
+\eqref{eq:use} imply
+\begin{equation}\label{eq:equation}
+ L_n[f]s\equiv R_n[f]t .
+\end{equation}
+Indeed, by variable inversion~\cite{peng}, starting from a visible
+arrow one can only add vacuous universal binders to its normal form,
+remove those binders or convert. The final arrow precludes a remaining
+prefix. Conversely the variable rule and conversion suffice. At
+\(n=0\) the converse from typing to the equation can fail. For example
+a closed \(f_0=\forall X:\star.\,X\) can be instantiated at
+\(f_0\to f_0\).
+
+We use the tree measure of the project paper on
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/6c6be160f5bba9e4928bae7c390a47a7c82f6348/output/pdf/the-cost-of-lowering-order.pdf}{lowering order}.
+Each variable occurrence, application, arrow, abstraction, universal
+binder and kind node costs one. Write each binder kind in full.
+A variable index costs one symbol. The given patterns are free.
+For data, charge \(K\), both lists of images (including identity
+images) and one copy of each \(f_i\) for \(0\le i\le n\).
+Charge each derivation line for its kind context, list of assumptions,
+term, result and one rule tag. Instantiation adds the constructor
+argument. Sum over the proof tree. We charge no reduction trace
+for conversion. Thus even the last line costs at least
+\(|U|+|V|+2\).
+
+\section{A family of incompatible observations}
+
+We recall the displacement argument for the shared patterns, in a
+form that will apply to any expression for the same type.
+Omit \(f\) on filled patterns. Write \(C\sim_e D\) when
+\(Cs^e\equiv Dt^e\). Delays add under composition, by commutation.
+Arrow cancellation therefore turns \(L_{i+1}\sim_e R_{i+1}\) into
+\[
+ L_i\sim_e f_{i+1}\sim_e R_i,\qquad L_i\sim_{2e}R_i .
+\]
+Starting with \eqref{eq:equation} gives
+\(A s^d\equiv(A\to A)t^d\) for \(A=f_0\) and \(d=2^n\).
+
+Interpret \(\star\) by \(\mathbb N\), function kinds by full function
+spaces and the simply typed operations in the usual way.
+Use Peng's interpretation of the right spine~\cite{peng,lean}.
+The zero at a function kind returns the zero of its codomain
+on every argument. A universal binds its variable to zero.
+An arrow takes the value of its right child plus one. Write
+\([\![ a]\!]_\rho\) for evaluation under assignment
+\(\rho\), and \(v(a)\) for evaluation at the all-zero assignment.
+Substitution acts by the induced assignment, and conversion preserves
+evaluation. Define
+\[
+ W_{p,q}(a)=a s^p t^q,\qquad
+ F_C(p,q)=v(W_{p,q}(C))\quad(C:\star).
+\]
+Thus
+\begin{equation}\label{eq:gain}
+ F_A(p+d,q)=F_A(p,q+d)+1
+ \qquad(p,q\ge0).
+\end{equation}
+Here and below, \emph{eventually} means on a quadrant \(p,q\ge N\)
+for some \(N\).
+
+\begin{lemma}\label{lem:incompatible}
+No two functions
+\[
+ (p,q)\longmapsto F_A(p+i,q+d-i),\qquad 0\le i<d,
+\]
+are eventually equal up to an integer constant.
+\end{lemma}
+\begin{proof}
+For indices \(i<j\), shift the origin to remove the common
+\(i\) and \(d-j\) from the two coordinates. On a sufficiently
+late quadrant this gives
+\(F_A(p+h,q)=F_A(p,q+h)+a\), with \(h=j-i\) and \(a\in\mathbb Z\).
+Repeat this identity \(d\) times and \eqref{eq:gain} \(h\) times.
+Moving \(dh\) steps from one coordinate to the other gives
+\(da=h\), impossible for \(0<h<d\).
+\end{proof}
+
+By a subtree below arrows we mean the subtree at the end of a path
+following only left or right children of arrows, including the empty
+path. The path length is its arrow depth.
+\begin{lemma}\label{lem:appear}
+The normal form of \(L_n t^d\) contains at arrow depth \(n\) the
+normal forms of \(A s^i t^{d-i}\) for \(0\le i<d\).
+\end{lemma}
+\begin{proof}
+More generally, suppose \(L_j\sim_e R_j\) and \(q+e\ge e2^j\).
+At depth \(j\) in \(\operatorname{nf}(W_{p,q}(L_j))\) we find
+\[
+ \operatorname{nf}(W_{p+ei,q-ei}(A)),\qquad 0\le i<2^j .
+\]
+For \(j=0\) this is the root. For \(j>0\), the two children
+are the normal forms of \(L_{j-1}\) at \((p,q)\) and
+\((p+e,q-e)\), since \(f_j t^e\equiv L_{j-1}s^e\).
+Use the inner delay \(2e\) in both subtrees. The inequality
+on \(q\) supplies the required right steps. The children give
+the even and odd indices. Take \(j=n,e=1,p=0,q=d\).
+\end{proof}
+
+\section{A bound before normalization}\label{sec:dictionary}
+
+For a raw constructor \(a\), count leaves by
+\[
+ \ell(x)=\ell(\forall x:i.\,a)=1,\quad
+ \ell(\lambda x:i.\,a)=\ell(a),\quad
+ \ell(a\,b)=\ell(a\to b)=\ell(a)+\ell(b).
+\]
+The last two forms use their respective kinding conditions.
+Count bound occurrences too. Stop at universal binders because
+the paths of interest follow only arrows.
+
+\begin{definition}
+A dictionary \(D\) is a finite list of proper types over \(K\).
+It covers \(C\) if some \(E\in D\) and \(c\in\mathbb N\) satisfy
+\(F_C=F_E+c\) eventually. A proper type is \emph{ready} for \(D\)
+if \(D\) covers every subtree below arrows of its normal form.
+A constructor at \(i\Rightarrow j\) is ready if applying it to
+any ready argument of kind \(i\) gives a ready result of kind \(j\).
+\end{definition}
+
+\begin{theorem}[Dictionary bound]\label{th:dict}
+Fix any \(K\) and commuting \(s,t\).
+Every proper \(C\) of internal order at most two is ready for
+some dictionary of length at most \(\ell(C)\).
+The order restriction here is solely on the expression \(C\).
+\end{theorem}
+
+The essential point is uniformity under duplication. A redex can
+substitute one operand into many places. We assign references to
+that operand once, before knowing all its uses. The proof must
+also account for free heads that currently return zero but may
+react differently to distinct arguments after substitution.
+
+\subsection{Comparing an instance with a reference}
+
+Fix \(D\) and a stage \(p,q\). Define a relation on pairs of
+constructors over \(K\). At proper kind relate \(a,b\) if
+\(v(a)=v(b)\), or if there are a covered \(C\) and \(c\in\mathbb N\)
+such that
+\begin{equation}\label{eq:all}
+ [\![ a]\!]_\rho
+ =[\![ W_{p,q}(C)]\!]_\rho+c
+ \qquad\text{for every assignment }\rho .
+\end{equation}
+At function kind, require related outputs on all related arguments.
+Write \(a\mathrel{\triangleleft_D} b\) if \(W_{p,q}(a)\) and
+\(W_{p,q}(b)\) are related at every stage. Call these constructors
+\emph{linked}. This relation is directional.
+
+\begin{lemma}\label{lem:links}
+Applying pointwise linked substitutions to any common expression
+gives linked results. Every constructor is linked to itself.
+A covered proper type is linked to every proper type. If
+\(a\mathrel{\triangleleft_D} b\) and \(b\in D\), then \(D\)
+covers \(a\).
+\end{lemma}
+\begin{proof}
+At one stage, equality under every assignment permits replacement
+in the relation, by induction on kind. The relation contains pairs
+of constant zeros and is closed under simultaneous successor at
+proper kind. Thus it respects arrows by looking at their right
+children. Induct on the common syntax. Application uses the
+function clause and abstraction extends the substitution by a
+related pair, followed by \(\beta\)-conversion. For a universal,
+extend by closed constructors denoting zero, using
+\(\forall X:\star.\,X\) and constant abstractions at higher kinds.
+The resulting evaluations are exactly those of the universal.
+Apply this induction to the substituted images after \(W_{p,q}\).
+
+At any fixed stage, two expressions evaluating to zero of their kind
+at the zero assignment are related, by induction on kind.
+In particular each variable is related to itself at that stage.
+The same syntax induction with identical variables therefore relates
+each expression to itself, including each transformed expression.
+A covered proper type satisfies \eqref{eq:all} after transformation
+with itself as \(C\) and \(c=0\).
+
+Finally, if the two traces always agree, use \(b\) directly.
+Otherwise take a stage where they differ. The second clause must
+hold there for \(W_{p,q}(a)\). Put into \eqref{eq:all} the assignment
+induced by \(s^u t^w\) at zero. Commutation on proper types gives
+\(F_a(p+u,q+w)=F_C(p+u,q+w)+c\) for all \(u,w\ge0\).
+Since \(C\) is covered, so is \(a\).
+\end{proof}
+
+For a reference \(b\) let \(\widehat b\) be its application to
+enough closed zero constructors to reach proper kind.
+\begin{lemma}\label{lem:zero}
+Suppose \(a\mathrel{\triangleleft_D} b\) at a kind of order at
+most one, \(v(a)\) is zero at that kind, and \(\widehat b\in D\).
+Then \(a\) is ready.
+\end{lemma}
+\begin{proof}
+Every remaining argument has proper kind. Apply \(a\) to arbitrary
+ready arguments. Each is covered at its root and thus linked to the
+corresponding closed zero by \cref{lem:links}. The fully applied
+result is linked to \(\widehat b\), hence covered. Its value is still
+zero, so its normal form cannot start with an arrow. Only the root
+must be covered. This proves readiness at the original kind.
+\end{proof}
+
+\subsection{Paying once for each operand}
+
+\begin{proof}[Proof of \cref{th:dict}]
+Prove a stronger statement for a raw expression \(a:i\) over \(H\)
+of internal order at most two. Fix a reference substitution
+\(\tau:H\to K\) and a list \(Q\) of pending arguments over \(K\)
+such that applying \(a\tau\) to \(Q\) ends at a kind of order at
+most one. We claim that a list \(E\) of at most \(\ell(a)\)
+references suffices in the following uniform sense.
+
+For every dictionary \(D\) containing \(E\), choose any substitution
+\(\sigma:H\to K\) and arguments \(P\) of the same kinds as \(Q\),
+subject to these conditions.
+\begin{enumerate}
+\item Each \(x\sigma\) is linked to \(x\tau\) for \(D\).
+Moreover \(x\sigma\) is ready or \(v(x\sigma)\) is zero at its kind.
+\item Each member of \(P\) is ready and linked to its partner in \(Q\).
+\end{enumerate}
+Then \(a\sigma\) applied to \(P\) is ready for \(D\). In particular
+\(E\) depends only on the reference data and the expression.
+The quantifier over larger dictionaries lets us combine two lists
+without changing the hypotheses on the actual inputs.
+
+Proceed by structural induction.
+\begin{itemize}
+\item For \(x\), record \(\widehat{(x\tau)Q}\), where juxtaposition
+with a list applies its arguments in order. If \(x\sigma\) is ready,
+apply it to \(P\). Otherwise the zero value persists through those
+applications. The two results are linked by the function clause.
+Use \cref{lem:zero}.
+\item A universal admits no pending arguments. Record its reference
+instance. The actual instance is linked to it by \cref{lem:links}.
+Its normal form begins with a universal, so coverage of the root
+suffices.
+\item For an arrow, concatenate the lists for both children.
+The root follows its right child with offset one.
+\item For \(g\,b\), the kind of \(b\) has order at most one,
+since the function kind has order at most two. Take the list
+for \(b\) with no pending arguments and that for \(g\) with
+\(b\tau\) placed first in \(Q\). In their union, \(b\sigma\) is
+ready by the first induction hypothesis and linked to \(b\tau\)
+by \cref{lem:links}. Prepend \(b\sigma\) to \(P\) and use the
+second hypothesis. Multiple uses of \(b\) require no further entries.
+\item At an abstraction with a pending argument, move the first
+argument on each side into its substitution and use the body.
+Readiness respects conversion by uniqueness of normal forms at
+proper kind and induction at function kinds.
+\item At an abstraction with no pending argument, the residual kind
+has order at most one. Its domain is proper. Extend \(\tau\) by a
+closed zero and use the list for the body with no pending arguments.
+For \(\sigma\), every ready proper argument is linked to that zero.
+Thus this one list works for every argument required by readiness.
+\end{itemize}
+Take both substitutions to be identity, both lists empty and
+\(D=E\). Free variables are linked to themselves and evaluate
+to zero at the zero assignment. This gives the theorem.
+\end{proof}
+
+The final abstraction case explains why the proof stops here.
+At order three a duplicated operand may itself take a function
+as an argument. Readiness of that argument no longer gives the
+link to a fixed zero used above.
+
+\begin{corollary}\label{cor:price}
+For any solution of \eqref{eq:equation}, if a proper expression
+\(C\) of internal order at most two satisfies \(C\equiv L_n t^d\),
+then \(\ell(C)\ge d\).
+\end{corollary}
+\begin{proof}
+By \cref{lem:appear,th:dict}, a dictionary for \(C\) must cover
+the \(d\) indicated subtrees. Commutation gives precisely the
+translated traces of \cref{lem:incompatible}. Two such subtrees
+cannot use the same entry. Thus \(d\le\ell(C)\).
+\end{proof}
+
+\section{Exact symbol counts with the right side fixed}
+
+\begin{lemma}\label{lem:tight}
+For any expression \(a\), \(2\ell(a)\le |a|+1\).
+If \(|a|\le2\ell(a)\), the expression has no abstraction or
+universal and is already normal.
+\end{lemma}
+\begin{proof}
+At binary nodes the quantity \(|a|+1-2\ell(a)\) adds, and it
+vanishes at a variable. An abstraction adds at least two, counting
+its kind. A universal itself has size at least three and counts as
+one leaf. Induction gives both assertions.
+\end{proof}
+
+\begin{proposition}\label{prop:rep}
+Assume \(L_n s\equiv R_n\).
+For every \(C\) of internal order at most two,
+\[
+ C\equiv L_n\ \Longrightarrow\ |C|\ge 2d-1,\qquad
+ C\equiv R_n\ \Longrightarrow\ |C|\ge 2d+1 .
+\]
+\end{proposition}
+\begin{proof}
+For \(L_n\) combine \cref{cor:price,lem:tight} with \(t=\mathrm{id}\).
+For \(R_n\), replacing each \(f_i\) by \(f_i s\) preserves the
+equation and makes the new left reading convertible to \(R_n\).
+Hence \(\ell(C)\ge d\) here too. If \(|C|>2\ell(C)\) we are done.
+
+In the remaining case \(C\) is normal. It equals \(R_n[g]\) for
+\(g_i=\operatorname{nf}(f_i)\), since arrows preserve normal forms.
+All the \(g_i\) with \(i\le n\) occur in this expression.
+Thus \(L_n[g]\) also has internal order at most two. It is
+convertible to \(L_n\), giving \(\ell(L_n[g])\ge d\).
+But \(R_n[g]\) has the additional \(\ell(g_0)\ge1\) leaves.
+Now apply \cref{lem:tight}.
+\end{proof}
+
+This bounds both endpoints because \(U\equiv V=R_n\).
+Also \(|L_n|=\sum_{i=0}^n|f_i|+n\). Adding the lower bound
+for the fillings to that for the last proof line gives
+\(6d+3-n\).
+
+\begin{proposition}\label{prop:attain}
+One ground solution attains all four symbol bounds of
+\cref{th:main} simultaneously.
+\end{proposition}
+\begin{proof}
+Take \(d\) proper parameters \(Y_0,\ldots,Y_{d-1}\).
+Send each to its successor and the last to \(Y_0\to Y_0\).
+Start with \(f_0=Y_0\). At level \(j\) use delay \(e=d/2^j\).
+Maintain literal equality \(L_j s^e=R_j\) and
+\[
+ |L_j s^p|=2\cdot2^j-1\qquad(0\le p<e).
+\]
+At zero the first \(d\) positions are single variables. To go
+from delay \(2e\) at level \(j\) to delay \(e\) at level \(j+1\),
+set \(f_{j+1}=L_j s^e\). The new arrow compares the two halves
+of the old delay. Its children after \(p<e\) steps have the
+previous sizes at \(p\) and \(p+e\), proving the formula.
+At level \(n\) use the variable rule alone. The right reading
+contains one extra arrow and one extra \(Y_0\).
+\end{proof}
+
+\begin{example}
+At \(n=2\) the four parameters give \(f_0=Y_0\), \(f_1=Y_2\)
+and \(f_2=Y_1\to Y_3\). Substitution in
+\((Y_0\to Y_2)\to(Y_1\to Y_3)\) gives
+\((Y_1\to Y_3)\to(Y_2\to(Y_0\to Y_0))\).
+The four sizes are \(5,7,9,9\).
+\end{example}
+
+\section{A quadratic certificate at order three}
+
+Use one parameter \(P:J_n\), with \(B,J_n\) as in the introduction.
+Write \(\mathbf0=\lambda u\,v.\,u\) and \(\mathbf1=\lambda u\,v.\,v\),
+with both inputs proper. Their size is five. We reuse the tree
+from the companion paper, but compute the carry of a binary increment
+by a local binding. This saves a factor of \(n\) when writing out the
+assumption.
+
+\subsection{Expanding a tree}
+
+For \(F:J_i\) define a proper expression \(G_i(F)\) recursively,
+using fresh bound variables.
+\begin{equation}\label{eq:expand}
+\begin{aligned}
+ G_0(F)&=F,\\
+ G_{i+1}(F)&=
+  \bigl(\lambda h:J_1.\,(h\,\mathbf0\to h\,\mathbf1)\bigr)
+  \bigl(\lambda b:B.\,G_i(F\,b)\bigr).
+\end{aligned}
+\end{equation}
+The displayed abstraction over \(h\) has order three.
+The two children exposed by conversion are \(G_i(F\,\mathbf0)\)
+and \(G_i(F\,\mathbf1)\). Define a filling \(f^{i,F}\) at depth
+\(i\). At zero take \(f^{0,F}_0=F\). At depth \(i+1\) take the
+first \(i+1\) fillings from \(f^{i,F\,\mathbf0}\) and set
+\(f^{i+1,F}_{i+1}=G_i(F\,\mathbf1)\). Thus
+\begin{equation}\label{eq:read}
+ L_i[f^{i,F}]\equiv G_i(F),\qquad
+ R_{i+1}[f^{i+1,F}]=
+ G_i(F\,\mathbf1)\to R_i[f^{i,F\,\mathbf0}].
+\end{equation}
+Here the left equality follows by induction using \eqref{eq:expand}.
+The construction commutes with substitution for \(F\).
+
+\subsection{Incrementing the address}
+
+Use the following operations at kind \(B\), where \(u,v:\star\).
+\[
+ S(c,b)=\lambda u\,v.\,c\,(b\,u\,v)\,(b\,v\,u),\qquad
+ D(c,b)=\lambda u\,v.\,c\,u\,(b\,u\,v).
+\]
+On the two selectors, \(S\) is exclusive or and \(D\) is conjunction,
+as four reductions verify. Starting from the least significant bit,
+define \(I_i(F,c):J_i\) for \(F:J_i,c:B\) by
+\begin{equation}\label{eq:advance}
+\begin{aligned}
+ I_0(F,c)&=c\,F\,(F\to F),\\
+ I_{i+1}(F,c)&=\lambda b:B.\,
+  \bigl(\lambda e:B.\, I_i(F\,S(c,b),e)\bigr)\,D(c,b).
+\end{aligned}
+\end{equation}
+Here \(F\,S(c,b)\) applies \(F\) to the single selector \(S(c,b)\).
+The body refers to the next carry by the bound variable \(e\).
+The final carry duplicates a cell at wraparound. If \(F\) and
+\(c\) have internal order at most two, so does \(I_i(F,c)\).
+
+\begin{lemma}\label{lem:counter}
+For all \(F:J_i\),
+\[
+ G_i(I_i(F,\mathbf0))\equiv G_i(F),\qquad
+ G_i(I_i(F,\mathbf1))\equiv R_i[f^{i,F}].
+\]
+\end{lemma}
+\begin{proof}
+At zero reduce the selector. At the next level, applying
+\(I_{i+1}(F,c)\) to a bit \(b\) gives
+\(I_i(F\,S(c,b),D(c,b))\) by two reductions.
+If \(c=\mathbf0\), the digit remains \(b\) and the carry is zero.
+Use the first induction hypothesis on both children.
+If \(c=\mathbf1\), the zero child uses \(F\,\mathbf1\) and
+carry zero, and the one child uses \(F\,\mathbf0\) and carry one.
+The two induction hypotheses give exactly the right reading in
+\eqref{eq:read}. The proof tests only complete words of selectors.
+It assumes no extensional equality on arbitrary arguments.
+\end{proof}
+
+Set \(f=f^{n,P}\), \(Ps=I_n(P,\mathbf1)\) and \(t=\mathrm{id}\).
+The substitution law, \eqref{eq:read} and \cref{lem:counter} prove
+\eqref{eq:equation}. This gives a variable line and one conversion.
+
+\subsection{Counting every occurrence}
+
+By \eqref{eq:expand}, \(|G_i(F)|=|F|+32i\). Indeed
+\(|B|=5,\ |J_1|=7\), the duplicating abstraction costs \(23\),
+its application and the inner abstraction cost seven more, and
+\(F\,b\) adds two. Passing a bit to \(F\) adds six, so each filling
+has size at most \(|F|+32i\) in \(f^{i,F}\).
+
+The gate sizes are \(|c|+2|b|+14\) and \(|c|+|b|+11\).
+Consequently
+\begin{equation}\label{eq:image}
+ |I_i(F,c)|\le 3|F|+4|c|+80i .
+\end{equation}
+The initial expression has size \(3|F|+|c|+3\).
+In the recursive call \(F\) grows by \(|c|+17\), the new carry
+is one symbol, and the surrounding syntax costs \(|c|+25\).
+This proves \eqref{eq:image} by induction. In particular
+\(H=80n+23\) bounds the single moving image.
+
+The kind header has size \(6n+1\). Including the identity image,
+the data cost at most
+\[
+ (6n+1)+(H+1)+(n+1)(1+32n)=32n^2+119n+26 .
+\]
+Use the filling bound again, this time with \(F=Ps\), to get
+\[
+ |U|\le(n+1)(H+32n)+n,\qquad
+ |V|\le(n+2)(1+32n)+n+1 .
+\]
+The two proof lines cost \(2(6n+1)+3|U|+|V|+4\) in all.
+Adding these bounds gives the polynomial in \cref{th:main},
+completing its proof.
+
+\section{A lower bound from the arity of every parameter}
+
+We now allow both actions to move. Every hole is essential in a
+strong sense, independently of its type's internal order.
+
+\begin{lemma}\label{lem:wait}
+If \(L_n\sim_d R_n\) for some \(d>0\), then
+\(f_i\not\sim_e f_i\) for every \(0\le i\le n\) and every \(e>0\).
+\end{lemma}
+\begin{proof}
+First, a pair \(L_j,R_j\) cannot have two distinct positive delays.
+They would give gains of one for \(F_A\) at two distinct shifts,
+after multiplying each delay by \(2^j\). Repeating the first gain
+as many times as the second shift, and conversely, gives unequal
+gains at the same shift.
+
+At depth zero a self-delay at \(f_0\) could be prefixed to the
+given comparison, contradicting uniqueness. At a wrapper the inner
+comparison has delay \(2d\). If the outermost hole had a self-delay,
+insert it between the two comparisons through that hole. This
+gives the inner pair delay \(2d+e\) as well. For all other holes
+apply induction to the inner pair at delay \(2d\).
+\end{proof}
+
+It follows in particular from \eqref{eq:equation} that
+\(f_i s\not\equiv f_i t\) for \(i\le n\).
+It remains to count the cost of using a parameter of large arity.
+It could be passed to a higher-order function before it is fully
+applied, so just counting its visible arguments would be insufficient.
+
+\begin{lemma}\label{lem:charge}
+Suppose every free variable has arity at least \(k\).
+If a proper expression \(a\) changes syntactically between two
+substitutions, then \(|a|\ge 2k+1\).
+\end{lemma}
+\begin{proof}
+Write \(r(j)\) for the arity of \(j\) and put
+\[
+ p(\star)=0,\qquad p(i\Rightarrow j)=\max(2r(i),p(j)).
+\]
+Thus \(p\) bounds the doubled arity of any argument still expected.
+We have \(2r(i)+1\le|i|\) and \(p(i)\le|i|\) by induction.
+
+For a stronger assertion allow a budget \(l\ge0\). Require for
+each free variable \(x:j\) that \(r(j)\ge k\), or that
+\(x\sigma=x\tau\) and \(p(j)\le l\).
+For \(a:j\) one of the following holds.
+\begin{align}
+ a\sigma=a\tau\quad&\text{and}\quad p(j)\le l+|a|,
+ \label{eq:cheap}\\
+ 2k+1&\le |a|+\max(2r(j),l).
+ \label{eq:paid}
+\end{align}
+For a variable this is the assumption. At \(g\,b:j\) with
+\(b:i\), if \(g\) satisfies \eqref{eq:paid}, the application and
+argument pay for the decrease of two in doubled arity.
+If \(g\) satisfies \eqref{eq:cheap}, then
+\(2r(i),p(j)\le l+|g|\).
+If \(b\) satisfies \eqref{eq:paid}, use
+\(\max(2r(i),l)\le l+|g|\) to obtain \eqref{eq:paid} for the
+whole. If both satisfy \eqref{eq:cheap}, the application does too.
+An arrow inherits \eqref{eq:paid} from either child or is unchanged.
+
+Under a binder of kind \(i\), increase \(l\) by \(|i|\).
+The newly bound variable is unchanged and \(p(i)\le |i|\).
+The written annotation pays the increase in \eqref{eq:paid}.
+In the unchanged case the possible new argument in the result
+kind of an abstraction contributes \(2r(i)\le |i|\) to the maximum
+in \(p\). A universal has proper kind. This finishes the induction.
+Take \(l=0\) and \(j=\star\).
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:wide}]
+By commutation, replacing all fillings by their images under \(s\)
+preserves \eqref{eq:equation}, as does using \(t\) instead.
+Thus \cref{lem:wait,lem:charge} apply to every \(f_i,f_i s,f_i t\)
+with \(i\le n\). The data include \(n+1\) fillings. The last line
+contains \(n+1\) occurrences of transformed fillings in \(U\) and
+\(n+2\) in \(V\), plus \(2n+1\) arrows, one variable and a rule tag.
+This gives the claimed lower bound. Set \(k=n\) for \(K=[J_n]\)
+and use the fixed construction of \cref{th:main}, which also
+qualifies in the two-action problem.
+\end{proof}
+
+\section{Comparison and limits}
+
+Peng's quantitative separation~\cite{peng} concerns height in
+normal judgements for a varying family of terms. Our cost measures
+the raw syntax of a solution to a prescribed relation between two
+types. The fixed equation is related to uniform semi-unification
+\cite{oliart,smolka}. Here the lower bound survives higher-order
+abbreviations through order two and applies even to convertible
+representatives of the readings.
+
+Parameter reduction for grammar-compressed trees also depends on
+the permitted use of arguments. Lohrey, Maneth and Schmidt-Schau{\ss}
+\cite{lohrey} obtain polynomial reduction to at most one parameter
+per nonterminal for linear straight-line tree grammars and give
+exponential obstructions in other regimes. Our parameters are
+free constructors acted on by substitution. An abstraction may
+duplicate its operand. Terui~\cite{terui} studies the complexity of
+evaluating simply typed terms at bounded order. The question here
+is how short a witness can be, with no charge for evaluating it.
+
+Two distinctions matter. First, \cref{cor:price} for two moving
+actions bounds the description after \(d\) extra right steps.
+Those steps can expose structure. We have proved no exponential
+bound here for the unshifted data in that general problem.
+Second, \cref{th:wide} gives no quadratic lower bound uniform over
+all choices of the free kinds at order three. The cost model also
+leaves open what happens with explicit sharing of subexpressions.
+
+\section{Formal verification}
+
+The following links fix the Lean source revision \texttt{92c552f}.
+\begin{itemize}
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/PatternTest.lean\#L12}{typing request},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/CostWritten.lean\#L20}{symbol count},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/CostWritten.lean\#L27}{proof line cost} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterBill.lean\#L10}{data cost} specify the problem.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterDelay.lean\#L75}{variable inversion},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterDelay.lean\#L57}{delay calculation},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterDiagonal.lean\#L57}{displacement lemma} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterSubtrees.lean\#L28}{subtree calculation} supply the observations.
+\item See \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterReference.lean\#L11}{coverage},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterReference.lean\#L42}{linking}, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterDefault.lean\#L34}{substitution lemma},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterForest.lean\#L53}{readiness}, the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterQuota.lean\#L20}{uniform statement}, its
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterQuota.lean\#L55}{application} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterBound.lean\#L25}{abstraction} cases, and the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterBound.lean\#L61}{dictionary theorem}.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterPrice.lean\#L11}{shifted bound},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterSymbols.lean\#L19}{tight syntax lemma},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterSymbols.lean\#L59}{left} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterSymbols.lean\#L63}{right bounds}
+yield the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterExact.lean\#L21}{four inequalities} and the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterUnshared.lean\#L23}{total lower bound}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterAttain.lean\#L67}{cycle} gives
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterExact.lean\#L32}{simultaneous attainment}.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterTree.lean\#L15}{tree} and \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterCode.lean\#L9}{fillings}
+are reused. The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterIncrement.lean\#L12}{increment},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterIncrement.lean\#L65}{one-bit reduction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterCountUp.lean\#L20}{tree identity} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterLength.lean\#L22}{length bound} give the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterQuadratic.lean\#L63}{binary certificate} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterQuadratic.lean\#L72}{separation}.
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterSensitive.lean\#L19}{self-delay obstruction},
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterArityCost.lean\#L44}{arity estimate} and
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterWide.lean\#L44}{two-action cost bound} yield the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/92c552fe214e5e103f3e3890f924f9f24cdcf9f2/bridge/TLCA12/ParameterWide.lean\#L78}{matching rate} for the binary kind.
+The asymptotic notation summarizes the explicit inequalities.
+\end{itemize}
+\verification{offsets}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
