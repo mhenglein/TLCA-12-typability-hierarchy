@@ -34,11 +34,12 @@ The [hosted proof workflow](../.github/workflows/bridge.yml) checks the last mod
 
 ## Count free parameters and symbols
 
-Run `python3 bridge/check.py --offsets` from the root for all [parameter results](../reviews/2026-12-15-parameters.md) and their dependencies. The full `--consequences` replay includes the same 620 parameter roots.
+Run `python3 bridge/check.py --offsets` from the root for all [parameter results](../reviews/2026-12-15-parameters.md) and their dependencies. The full `--consequences` replay includes the same 783 parameter roots.
 
 - [Exact width](TLCA12/ParameterSharp.lean) counts free entries in the common kind context. [Width for lists](TLCA12/ParameterDecision.lean) and [width for a variable](TLCA12/ParameterDetermine.lean) distinguish `some 0`, `some 1` and `none` at order bounds of at least two.
 - For one free kind with bounded argument lists, [two commuting actions](TLCA12/ParameterHierarchy.lean) and [one moving action](TLCA12/ParameterSolo.lean) give separate strict hierarchies.
 - The [dictionary bound](TLCA12/ParameterBound.lean) controls the cost before normalization. [Exact sizes](TLCA12/ParameterExact.lean) and the [order-three improvement](TLCA12/ParameterQuadratic.lean) concern a fixed right side. [The arity lower bound](TLCA12/ParameterWide.lean) also allows both actions to move.
+- Allowing both actions to move gives a [polynomial bound at order two](TLCA12/ParameterFreedom.lean#L42). The [commutation proof](TLCA12/ParameterOpenSquare.lean) compares composite images on open terms.
 
 After the Lean build, check the small independent trees and the eleven explicit boundary evaluations.
 
