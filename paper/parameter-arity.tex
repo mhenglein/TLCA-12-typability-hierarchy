@@ -49,7 +49,10 @@ Writing substitution on the right, ask for a derivation of
  z:L_n[f]s\ \vdash\ z:R_n[f]t
 \end{equation}
 with commuting \(s,t\). We also ask the question with \(t\) fixed
-to the identity. All choices within the stated bounds are existential.
+to the identity. In both questions the
+context is exactly \(K=[I]\), with \(I\) admissible as defined
+below. The kind \(I\), the filling and each moving action may be
+chosen afresh at every depth. The maxima range over all such choices.
 
 \begin{theorem}\label{th:main}
 Use exactly one free parameter. At every node of its kind allow at
@@ -134,18 +137,43 @@ actions, preserving commutation and order. At the bottom we obtain
  A s^d\equiv (A\to A)t^d,\qquad A=f(X_0),\quad d=2^n .
 \end{equation}
 
-The companion width theorem requires \(2^n\) entries at orders
-zero and one, giving the stated initial values. Its argument counts
-eventual responses along the right spine. For a first-order context
-the response of any proper type under \(s^p t^q\) is eventually
-constant or the response of a single free head applied to semantic
-zeros plus a fixed integer. A head that depends on an argument
-eventually follows that argument with a fixed offset. The \(d\)
-translates \(As^j t^{d-j}\), \(0\le j<d\), must use different heads.
-Otherwise two indices at a distance \(h\) with \(0<h<d\) would
-give a shift by \(h\) with an integral gain \(a\). Repeating it \(d\)
-times and comparing with \(h\) repetitions of \eqref{eq:return}
-gives \(da=h\).
+At orders zero and one we shall use the following special
+case of the width theorem. We include the argument to make the
+starting point of the hierarchy explicit.
+
+\begin{lemma}\label{lem:first}
+If \(K=[I]\) with \(\operatorname{ord}I\le 1\), then
+\eqref{eq:return} implies \(d=1\).
+\end{lemma}
+\begin{proof}
+Use the natural number observation \(w\) defined below. For a proper
+type \(B\) put \(F_B(p,q)=w(Bs^pt^q)\).
+Write \(x\) for the only free parameter. Each of its arguments
+is proper. Eventually, meaning for all sufficiently large \(p,q\),
+\(F_B\) is constant or equal to \(F_{x\,\bot\cdots\bot}\) plus a
+constant, where \(\bot=\forall X:\star.\,X\).
+
+To see this, normalize \(B\), follow right children and enter
+universal binders, assigning their variables zero. Count one for
+each right step. A bound head gives zero. For \(x\,B_1\cdots B_k\)
+compare with all arguments replaced by \(\bot\). If these observations
+ever differ, say after \(p_0,q_0\) steps, normalize the transformed
+\(x\) applied to fresh proper variables. Its right path must end at
+one of those variables. Any other head would give zero for both
+observations. A proper variable takes no arguments, so under every
+further assignment the value follows that input plus a fixed
+constant. This persists for \(p\ge p_0,q\ge q_0\) by commutation.
+For the extra bound variables one may substitute closed functions
+returning \(\bot\) at full application. Induction on the original
+normal subterms \(B_i\) proves the assertion.
+
+Write \(F=F_A\). By \eqref{eq:return},
+\(F(p+d,q)=F(p,q+d)+1\). If \(d>1\), the functions \(F(p,q+1)\)
+and \(F(p+1,q)\) are both nonconstant on every late quadrant.
+They come from \(At\) and \(As\), respectively. By the preceding
+assertion \(F(p+1,q)=F(p,q+1)+a\) eventually for some integer
+\(a\). Repeating this \(d\) times yields \(da=1\), impossible.
+\end{proof}
 
 \section{A period bound for any fixed context}
 
@@ -522,7 +550,8 @@ Each set of depths contains zero, is downward closed and has the
 finite bound \eqref{eq:maximum}. A one-action solution is a
 two-action solution with \(t=\mathrm{id}\), so \(M_r\le N_r\).
 Apply \cref{prop:step} to a solution at each maximum. This proves
-both strict inequalities. Raising the permitted order retains any
+both strict inequalities. The initial values follow from
+\cref{lem:first} and feasibility at zero. Raising the permitted order retains any
 old solution. Hence depth \(N_r+1\) separates order \(r+1\) from
 every order at most \(r\) in the two-action problem, and \(M_r+1\)
 does the same in the single-action problem.
@@ -552,8 +581,11 @@ available for the choice of query in the base case of
 \cref{lem:tag}. The proof gives no conclusion about strictness
 at every step with a uniform ternary bound including order one.
 Even with our restriction the two sequences of maxima may differ.
-At order two the three-selector construction of the width article
-gives \(3\le M_2\le N_2\le4095\). Closing this gap would require
+At depth three the fixed-side construction of the width article
+takes exactly three arguments of kind \(B\). Thus its one free
+parameter has kind \(U_2\), with three children, each binary.
+Together with \eqref{eq:maximum} this gives
+\(3\le M_2\le N_2\le4095\). Closing this gap would require
 better information on the behavior of definable actions or more
 efficient encodings. No running-time or written-size bound on
 the retraction construction is asserted.
@@ -563,7 +595,9 @@ the retraction construction is asserted.
 The following links pin the Lean sources at \texttt{4353a62}.
 The two problems have separate definitions and proofs.
 \begin{itemize}
-\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterParity.lean\#L80}{parity observation},
+\item The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterHierarchy.lean\#L14}{first-order obstruction}
+uses the \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterFamily.lean\#L30}{width lower bound}.
+The \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterParity.lean\#L80}{parity observation},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterStates.lean\#L67}{finite assignment count},
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterPeriod.lean\#L30}{common period} and
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterLimit.lean\#L28}{divisibility argument} give the
@@ -591,7 +625,8 @@ For one action see the \href{https://github.com/mhenglein/TLCA-12-typability-hie
 \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterSolo.lean\#L90}{strict separation}.
 There are also \href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterWitness.lean\#L52}{explicit examples} of
 positive depth \(n\) at order \(n+1\). The numerical illustration
-at order two is a paper calculation from the general bounds.
+at order two is a paper calculation from the general bounds and the
+\href{https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/4353a62bd142a6b201ed4e80f68f8a7495469afe/bridge/TLCA12/ParameterFixed.lean\#L68}{binary construction}.
 \end{itemize}
 
 \verification{offsets}
