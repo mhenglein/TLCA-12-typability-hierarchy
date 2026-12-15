@@ -12545,6 +12545,229 @@
       ]
     },
     {
+      "id": "C338",
+      "title": "An integral spine gain forces exponentially many free parameters",
+      "status": "established",
+      "path": "research/claims/C338.md",
+      "owner": "",
+      "next_step": "Which graph invariant computes minimum width at order zero or one?",
+      "depends_on": [
+        "C331"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterCapacity.lean",
+        "bridge/TLCA12/ParameterCount.lean",
+        "bridge/TLCA12/ParameterDelay.lean",
+        "bridge/TLCA12/ParameterCycle.lean",
+        "bridge/TLCA12/ParameterSharp.lean",
+        "bridge/TLCA12/ParameterFixed.lean",
+        "paper/parameter-width.tex",
+        "output/pdf/parameter-width.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C339",
+      "title": "One second-order parameter suffices and its necessity is decidable",
+      "status": "established",
+      "path": "research/claims/C339.md",
+      "owner": "",
+      "next_step": "Can one minimize arity as well as the number of free entries?",
+      "depends_on": [
+        "C331",
+        "C337"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterPack.lean",
+        "bridge/TLCA12/ParameterSharp.lean",
+        "bridge/TLCA12/ParameterEmpty.lean",
+        "bridge/TLCA12/ParameterDecision.lean",
+        "bridge/TLCA12/ParameterVariable.lean",
+        "bridge/TLCA12/ParameterDetermine.lean",
+        "paper/parameter-width.tex",
+        "output/pdf/parameter-width.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C340",
+      "title": "A cubic written solution can force exponentially many distinct normal subtrees",
+      "status": "established",
+      "path": "research/claims/C340.md",
+      "owner": "",
+      "next_step": "For two moving actions can order two achieve polynomial written size before the extra right steps?",
+      "depends_on": [
+        "C338"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterBill.lean",
+        "bridge/TLCA12/ParameterSmall.lean",
+        "bridge/TLCA12/ParameterCode.lean",
+        "bridge/TLCA12/ParameterExpand.lean",
+        "bridge/TLCA12/ParameterDistinct.lean",
+        "bridge/TLCA12/ParameterWitness.lean",
+        "paper/parameter-width.tex",
+        "output/pdf/parameter-width.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C341",
+      "title": "A finite interpretation bounds the delay of every fixed kind context",
+      "status": "established",
+      "path": "research/claims/C341.md",
+      "owner": "",
+      "next_step": "How far can the bound be reduced by counting definable observations?",
+      "depends_on": [
+        "C338"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterParity.lean",
+        "bridge/TLCA12/ParameterStates.lean",
+        "bridge/TLCA12/ParameterPeriod.lean",
+        "bridge/TLCA12/ParameterLimit.lean",
+        "paper/parameter-arity.tex",
+        "output/pdf/parameter-arity.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C342",
+      "title": "One canonical kind and four copies at the next order",
+      "status": "established",
+      "path": "research/claims/C342.md",
+      "owner": "",
+      "next_step": "Can the third argument at order one also be allowed in the same one-step construction?",
+      "depends_on": [
+        "C331"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterLong.lean",
+        "bridge/TLCA12/ParameterStrict.lean",
+        "bridge/TLCA12/ParameterUniversal.lean",
+        "bridge/TLCA12/ParameterDepth.lean",
+        "bridge/TLCA12/ParameterTable.lean",
+        "bridge/TLCA12/ParameterCells.lean",
+        "bridge/TLCA12/ParameterPhase.lean",
+        "bridge/TLCA12/ParameterDouble.lean",
+        "paper/parameter-arity.tex",
+        "output/pdf/parameter-arity.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C343",
+      "title": "One admissible parameter separates every adjacent positive order",
+      "status": "established",
+      "path": "research/claims/C343.md",
+      "owner": "",
+      "next_step": "What are the exact depth thresholds starting at order two?",
+      "depends_on": [
+        "C338",
+        "C341",
+        "C342"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterDepth.lean",
+        "bridge/TLCA12/ParameterHierarchy.lean",
+        "bridge/TLCA12/ParameterDouble.lean",
+        "paper/parameter-arity.tex",
+        "output/pdf/parameter-arity.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C344",
+      "title": "The strict hierarchy persists with only the input substitution",
+      "status": "established",
+      "path": "research/claims/C344.md",
+      "owner": "",
+      "next_step": "Are the one-action and two-action thresholds equal at every order?",
+      "depends_on": [
+        "C338",
+        "C341",
+        "C342",
+        "C343"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterFixed.lean",
+        "bridge/TLCA12/ParameterHalf.lean",
+        "bridge/TLCA12/ParameterSolo.lean",
+        "bridge/TLCA12/ParameterWitness.lean",
+        "paper/parameter-arity.tex",
+        "output/pdf/parameter-arity.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C345",
+      "title": "Exact exponential symbol counts through order two with a fixed right reading",
+      "status": "established",
+      "path": "research/claims/C345.md",
+      "owner": "",
+      "next_step": "What is the minimum cost when both actions may change the unshifted readings?",
+      "depends_on": [
+        "C338",
+        "C340"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterReference.lean",
+        "bridge/TLCA12/ParameterForest.lean",
+        "bridge/TLCA12/ParameterQuota.lean",
+        "bridge/TLCA12/ParameterBound.lean",
+        "bridge/TLCA12/ParameterPrice.lean",
+        "bridge/TLCA12/ParameterSymbols.lean",
+        "bridge/TLCA12/ParameterExact.lean",
+        "bridge/TLCA12/ParameterUnshared.lean",
+        "paper/parameter-size.tex",
+        "output/pdf/parameter-size.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C346",
+      "title": "Quadratic certificates at order three and a matching bound for the binary parameter",
+      "status": "established",
+      "path": "research/claims/C346.md",
+      "owner": "",
+      "next_step": "Can lower arities reduce the minimum total cost below quadratic at order three?",
+      "depends_on": [
+        "C338",
+        "C340",
+        "C345"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterIncrement.lean",
+        "bridge/TLCA12/ParameterCountUp.lean",
+        "bridge/TLCA12/ParameterLength.lean",
+        "bridge/TLCA12/ParameterQuadratic.lean",
+        "bridge/TLCA12/ParameterSensitive.lean",
+        "bridge/TLCA12/ParameterArityCost.lean",
+        "bridge/TLCA12/ParameterWide.lean",
+        "paper/parameter-size.tex",
+        "output/pdf/parameter-size.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
       "id": "E002",
       "title": "Compare finite tests with bounded direct derivations",
       "status": "completed",

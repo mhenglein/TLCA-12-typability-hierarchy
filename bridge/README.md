@@ -32,6 +32,21 @@ A successful run prints Lean’s acceptance and Nanoda’s declaration count wit
 
 The [hosted proof workflow](../.github/workflows/bridge.yml) checks the last mode after changes to this package or the imported Lean source tree. Download **tlca12-proof-receipt** on the run page. A [paper build](../.github/workflows/paper.yml) and the older [4.33.1 library audit](../formal/README.md) have separate scopes.
 
+## Count free parameters and symbols
+
+Run `python3 bridge/check.py --offsets` from the root for all [parameter results](../reviews/2026-12-15-parameters.md) and their dependencies. The full `--consequences` replay includes the same 424 parameter roots.
+
+- [Exact width](TLCA12/ParameterSharp.lean) counts free entries in the common kind context. [Width for lists](TLCA12/ParameterDecision.lean) and [width for a variable](TLCA12/ParameterDetermine.lean) distinguish `some 0`, `some 1` and `none` at order bounds of at least two.
+- For one free kind with bounded argument lists, [two commuting actions](TLCA12/ParameterHierarchy.lean) and [one moving action](TLCA12/ParameterSolo.lean) give separate strict hierarchies.
+- The [dictionary bound](TLCA12/ParameterBound.lean) controls the cost before normalization. [Exact sizes](TLCA12/ParameterExact.lean) and the [order-three improvement](TLCA12/ParameterQuadratic.lean) concern a fixed right side. [The arity lower bound](TLCA12/ParameterWide.lean) also allows both actions to move.
+
+After the Lean build, check the small independent trees and the eleven explicit boundary evaluations.
+
+```sh
+python3 experiments/parameters/check.py
+(cd bridge && LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true ../experiments/parameters/Boundaries.lean)
+```
+
 ## Decide a list of shared arrow patterns
 
 Use [`Pairs.check ps r`](TLCA12/DecisionForms.lean#L55) for a list of pattern pairs with decidable name equality and a natural constructor order. Try zero and then one to find the least order. If both fail, no order works. The compiler proves coverage. For the lower-level [graph test](TLCA12/DecisionTest.lean#L64), supply a list covering every vertex. Repetitions are allowed. The program assumes coverage and does not check it.

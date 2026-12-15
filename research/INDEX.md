@@ -1372,6 +1372,42 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the test produce a compact solution as well as decide existence?
 
+- [C338: An integral spine gain forces exponentially many free parameters](../research/claims/C338.md) (established)
+  - Owner: unassigned
+  - Next: Which graph invariant computes minimum width at order zero or one?
+
+- [C339: One second-order parameter suffices and its necessity is decidable](../research/claims/C339.md) (established)
+  - Owner: unassigned
+  - Next: Can one minimize arity as well as the number of free entries?
+
+- [C340: A cubic written solution can force exponentially many distinct normal subtrees](../research/claims/C340.md) (established)
+  - Owner: unassigned
+  - Next: For two moving actions can order two achieve polynomial written size before the extra right steps?
+
+- [C341: A finite interpretation bounds the delay of every fixed kind context](../research/claims/C341.md) (established)
+  - Owner: unassigned
+  - Next: How far can the bound be reduced by counting definable observations?
+
+- [C342: One canonical kind and four copies at the next order](../research/claims/C342.md) (established)
+  - Owner: unassigned
+  - Next: Can the third argument at order one also be allowed in the same one-step construction?
+
+- [C343: One admissible parameter separates every adjacent positive order](../research/claims/C343.md) (established)
+  - Owner: unassigned
+  - Next: What are the exact depth thresholds starting at order two?
+
+- [C344: The strict hierarchy persists with only the input substitution](../research/claims/C344.md) (established)
+  - Owner: unassigned
+  - Next: Are the one-action and two-action thresholds equal at every order?
+
+- [C345: Exact exponential symbol counts through order two with a fixed right reading](../research/claims/C345.md) (established)
+  - Owner: unassigned
+  - Next: What is the minimum cost when both actions may change the unshifted readings?
+
+- [C346: Quadratic certificates at order three and a matching bound for the binary parameter](../research/claims/C346.md) (established)
+  - Owner: unassigned
+  - Next: Can lower arities reduce the minimum total cost below quadratic at order three?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

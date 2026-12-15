@@ -4,6 +4,8 @@
 
 **[Read the main PDF](output/pdf/why-higher-order-types-can-disappear.pdf)** · [Editable LaTeX](paper/why-higher-order-types-can-disappear.tex) · [All LaTeX sources (ZIP)](output/latex/tlca12-sources.zip) · [Lean proof](bridge/TLCA12.lean) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Independent review](reviews/2026-12-12-companion.md)
 
+**What higher order buys · 15 December 2026.** One variable with 2n+1 prescribed arrows, n > 0, needs [2^n free parameters at orders zero and one, and one at order two](output/pdf/parameter-width.pdf). Fixing the right substitution to identity, [each endpoint still needs 2^(n+1)+1 symbols through order two](output/pdf/parameter-size.pdf). At order three the whole certificate can be quadratic. Restricting the argument lists of the one free parameter gives a [strict hierarchy from order one onward](output/pdf/parameter-arity.pdf). These results concern a specified relationship between types. [Proofs, checks and limits](reviews/2026-12-15-parameters.md)
+
 **Interim results · 14 December 2026.** [Finite walk certificates](notes/2026-12-14-walk-certificates.md) distinguish order zero, order one and impossibility for the shared arrow patterns. [Lean checks the certificates](bridge/TLCA12/WalkCert.lean). The algorithm and its running time have a separate [review](reviews/2026-12-14-walk-certificates.md).
 
 [Cumulative bounds on a ray](bridge/TLCA12/WalkCertGrowth.lean) transfer solutions at the same constructor order when the excess demand has a constant upper bound. [The network theorem](bridge/TLCA12/WalkCertBranch.lean) applies to levelled networks admitting the stated potential and covering ray. A general criterion for infinite graphs remains open.
@@ -42,6 +44,9 @@ It can preserve relationships between types and shorten proofs. The following re
 | [Which substitution paths preserve typability?](output/pdf/substitution-paths.pdf) | [Source](paper/substitution-paths.tex) | `--schemes` |
 | [When do separate type checks compose?](output/pdf/substitution-networks.pdf) | [Source](paper/substitution-networks.tex) | `--offsets` |
 | [When do substitutions on both sides preserve sharing?](output/pdf/two-sided-substitutions.pdf) | [Source](paper/two-sided-substitutions.tex) | `--offsets` |
+| [How many free type parameters does a shared judgement need?](output/pdf/parameter-width.pdf) | [Source](paper/parameter-width.tex) | `--offsets` |
+| [A strict order hierarchy for one free type parameter](output/pdf/parameter-arity.pdf) | [Source](paper/parameter-arity.tex) | `--offsets` |
+| [The written cost of a shared type judgement at orders two and three](output/pdf/parameter-size.pdf) | [Source](paper/parameter-size.tex) | `--offsets` |
 | [Deciding the least constructor order for shared arrow patterns](output/pdf/finite-shifts.pdf) | [Source](paper/finite-shifts.tex) | `--offsets` |
 | [When shared arrow patterns need higher-order polymorphism](output/pdf/shared-patterns.pdf) | [Source](paper/shared-patterns.tex) | `--offsets` |
 | [Separating commuting substitutions in System F](output/pdf/disjoint-actions.pdf) | [Source](paper/disjoint-actions.tex) | `--offsets` |
