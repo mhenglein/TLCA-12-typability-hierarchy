@@ -2,7 +2,7 @@
 
 15 December 2026 · [issue](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304) · [working record](../notes/2026-12-14-parameters.md) · base [6c6be16](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/6c6be160f5bba9e4928bae7c390a47a7c82f6348).
 
-This review covers C338–C346. The target is one variable with shared type patterns or a list of equations with common commuting actions. Xuyang Peng proved the original collapse and endomorphism separation. The comparison with his quantitative height separation, uniform semi-unification and grammar compression is in the papers. No priority claim for an existing doubling construction or an unrestricted retyping result is intended.
+This review covers C338–C347. The target is one variable with shared type patterns or a list of equations with common commuting actions. Xuyang Peng proved the original collapse and endomorphism separation. The comparison with his quantitative height separation, uniform semi-unification and grammar compression is in the papers. No priority claim for an existing doubling construction or an unrestricted retyping result is intended.
 
 ## Manuscript-first readings
 
@@ -26,6 +26,12 @@ The first reading of [6fb38bb](https://github.com/mhenglein/TLCA-12-typability-h
 
 [The revision](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/8690b56a1a863de83d3a5341e57f0f4f2150bc13) defines the local order test on a single constructor separately from the bounds on a full context and action lists. It spells out the filled, iterated right substitution in the shifted corollary. The general lower theorem allows both actions and all orders. The packaged upper witness fixes t and uses order three. Extending the upper witness to both policies at any bound at least three is immediate on paper by retaining the charged identity image and increasing the order bound. The verification section distinguishes those steps.
 
+### Minimum and equality · C347
+
+The size reader repeated the comparison on [b79f648](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/b79f64892f0edc9d3708313fccc5bdeeb9927d40), first challenging the two prices, the strict penalty for using fewer than d names and the equality characterization. The subsequent Lean check followed the higher head in [Rates](../bridge/TLCA12/ParameterRates.lean), the three applications of [Tariff](../bridge/TLCA12/ParameterTariff.lean), the [width charge](../bridge/TLCA12/ParameterHeader.lean#L34), the orbit permutation, literal wrap and [converse](../bridge/TLCA12/ParameterCanon.lean#L32). No mathematical discrepancy was found. [Policies](../bridge/TLCA12/ParameterPolicies.lean#L50) now packages the two binary rates at every larger bound.
+
+The reader requested a direct link to the width charge, an explicit definition of k as the number of entries at the minimum theorem, and a reminder that a derivation costing exactly the final variable line uses only that rule. The formal statement uses the line cost, with the rule cases in [Equality](../bridge/TLCA12/ParameterEquality.lean#L15).
+
 ## Formal checks
 
 Lean 4.36.0, [Peng revision 2225ccc](https://github.com/Galuisss/fomega-typability-lean/commit/2225cccf2680b0c17fd527a4fefc0938a7318b00). PASS locally with `LEAN_NUM_THREADS=1` and `lean -j1 -DwarningAsError=true` on the new modules. The scoped runs reused built dependencies and made fresh exports on clean commits. Each used the project checker's package verification, declaration audit, Lean kernel replay and Nanoda. All passed. The only assumptions reported across the new roots were `propext`, `Classical.choice` and `Quot.sound`.
@@ -38,13 +44,15 @@ Lean 4.36.0, [Peng revision 2225ccc](https://github.com/Galuisss/fomega-typabili
 | [4353a62](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/4353a62bd142a6b201ed4e80f68f8a7495469afe) | 4 | 24 | 3,137 | `622c204769467cb5ef8b60a65d60f2b170c89dc0970b8c74e5a60dd88e604500` |
 | [97be17e](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/97be17eb85cc8091105b70fd6476fde1dd36c05e) | 11 | 56 | 3,935 | `4cdf3eec959c45f95e5838557f6ddf2d8e13c5924ae93d6c3e57b4d3263ce9c3` |
 | [92c552f](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/92c552fe214e5e103f3e3890f924f9f24cdcf9f2) | 8 | 48 | 3,936 | `5f71df64eb47464f824afd8369c71bd3bc744f735a75103966be4827f0f47459` |
+| [e83bbf1](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/e83bbf1fbfb6a9d69e942f0aa76201c777b045cc) | 10 | 43 | 2,880 | `014bc1cd70287a7f9ff315f83c9a0d23da87924ccb2f308fd3f7d4a8f5ed027c` |
+| [9aee2b2](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/9aee2b261c4c88aa7f1aea78b975019ac0e51d4c) | 8 | 34 | 4,308 | `81a8eacd3eed201a2ac34a71f0d3d17392604253728899fe20e0cdf0bc2d25e2` |
 
-Each row selects only the roots added in that batch. Dependencies overlap, so the last column of counts must not be added. At [95ef08d](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/95ef08d891724dd49c661ea8bfe855be158bc2d1) the union of the receipts matched all 424 parameter roots in [the checker](../bridge/check.py), without duplicates. The source hashes matched all 72 modules, and both aggregate imports compiled strictly. The official commands below export a larger set of dependencies, so the hashes for those exports can differ.
+Each row selects only the roots added in that batch. Dependencies overlap, so the last column of counts must not be added. At [95ef08d](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/95ef08d891724dd49c661ea8bfe855be158bc2d1) the union of the receipts matched all 424 parameter roots in [the checker](../bridge/check.py), without duplicates. The source hashes matched all 72 modules, and both aggregate imports compiled strictly. At [3a80ba8](https://github.com/mhenglein/TLCA-12-typability-hierarchy/commit/3a80ba8fd7c7a8eaeb1ddc138ab3bfde04c5eeab) [hosted checks](https://github.com/mhenglein/TLCA-12-typability-hierarchy/issues/304#issuecomment-7734516057) passed on the same tree for those first 424 roots. The eight scoped receipts now cover 501 roots in 90 modules. The official commands below export a larger set of dependencies, so the hashes for those exports can differ.
 
 ## Direct checks
 
 - PASS for [11 Lean evaluations](../experiments/parameters/Boundaries.lean) including an empty list, bare names, a self equation, impossible pairs, the first two positive depths and the double example.
-- PASS for the [independent Python model](../experiments/parameters/check.py) at depths 0–10. It checks both carry values on all addresses, the symbol counts, the cycle equation, distinct subtrees and a deliberately broken wraparound.
+- PASS for the [independent Python model](../experiments/parameters/check.py) at depths 0–10. It checks both carry values on all addresses, the cycle equation, distinct subtrees, exact total costs and forced middle fillings under two numberings and a deliberately broken wraparound.
 - Exhaustive only within the stated small class. Each ground image is one variable or its duplication and the starting type is a variable. The search tests delays 1–4.
 
 | Width | Ordered pairs tried | Commuting | Delays found |
@@ -71,10 +79,10 @@ For just this area use `python3 bridge/check.py --offsets` in place of the full 
 
 ## Publication checks
 
-Each new editable article was built from an extracted clean source package with Tectonic 0.17.0 in deterministic mode. All 29 pages were rendered and visually checked, including changes after review. All 99 pinned local links were checked against their Git objects. The 70 distinct commit/file pairs still have the same bytes. Existing papers retain their original paths. The [standalone ZIP](../output/latex/tlca12-sources.zip) includes the bibliography, local style and [build instructions](../paper/BUILD.txt). Its 33 entries match all 30 editable articles and their three support files.
+Each new editable article was built from an extracted clean source package with Tectonic 0.17.0 in deterministic mode. All 31 pages were rendered and visually checked, including changes after review. All 112 pinned local links were checked against their Git objects. The 82 distinct commit/file pairs still have the same bytes. Existing papers retain their original paths. The [standalone ZIP](../output/latex/tlca12-sources.zip) includes the bibliography, local style and [build instructions](../paper/BUILD.txt). Its 33 entries match all 30 editable articles and their three support files.
 
 | PDF | Pages | URL annotations | SHA-256 |
 | --- | ---: | ---: | --- |
 | [Width](../output/pdf/parameter-width.pdf) | 9 | 37 | `602f8f05e4ba25c1b1a6911e239221948913d33c7daeb433aa2ddde299705204` |
 | [Arity](../output/pdf/parameter-arity.pdf) | 9 | 32 | `7da10a09a07c5ac5f5f93752b458f5273a9e78177225ac50f81f37af4e77a2f1` |
-| [Size](../output/pdf/parameter-size.pdf) | 11 | 43 | `ee1651b4af7bbf6da68b26c50e5d022d14a2241aa80eef2fe9bd72a4f42dbaff` |
+| [Size](../output/pdf/parameter-size.pdf) | 13 | 56 | `775249e182396f56ab6a35384f4a50b155f79357ca4c67b8c751c45ed9a043ee` |

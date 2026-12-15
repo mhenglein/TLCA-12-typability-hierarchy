@@ -12768,6 +12768,45 @@
       ]
     },
     {
+      "id": "C347",
+      "title": "Exact total cost and all minimizers through order two with identity on the right",
+      "status": "established",
+      "path": "research/claims/C347.md",
+      "owner": "",
+      "next_step": "What is the minimum at a prescribed width below the delay?",
+      "depends_on": [
+        "C338",
+        "C345",
+        "C346"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterFees.lean",
+        "bridge/TLCA12/ParameterRates.lean",
+        "bridge/TLCA12/ParameterCompose.lean",
+        "bridge/TLCA12/ParameterPriceTree.lean",
+        "bridge/TLCA12/ParameterTariff.lean",
+        "bridge/TLCA12/ParameterHeader.lean",
+        "bridge/TLCA12/ParameterOutlay.lean",
+        "bridge/TLCA12/ParameterTally.lean",
+        "bridge/TLCA12/ParameterRibbon.lean",
+        "bridge/TLCA12/ParameterWheel.lean",
+        "bridge/TLCA12/ParameterEquality.lean",
+        "bridge/TLCA12/ParameterBare.lean",
+        "bridge/TLCA12/ParameterFlat.lean",
+        "bridge/TLCA12/ParameterPermutation.lean",
+        "bridge/TLCA12/ParameterOrbit.lean",
+        "bridge/TLCA12/ParameterRigidity.lean",
+        "bridge/TLCA12/ParameterCanon.lean",
+        "bridge/TLCA12/ParameterPolicies.lean",
+        "experiments/parameters/check.py",
+        "paper/parameter-size.tex",
+        "output/pdf/parameter-size.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
       "id": "E002",
       "title": "Compare finite tests with bounded direct derivations",
       "status": "completed",

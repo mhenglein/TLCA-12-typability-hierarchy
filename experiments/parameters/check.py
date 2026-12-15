@@ -64,6 +64,44 @@ def increment(cell, n, carry):
     return select(carry, total, pair(total))
 
 
+def check_costs(n, step, left, right, holes):
+    # Count actual nodes in both lists, both copies of the header
+    # and the one-rule proof. The pattern arrows are implicit in the data.
+    d = len(step)
+    images = sum(symbols(y) + 1 for y in step)
+    sizes = [symbols(x) for x in holes]
+    data = d + images + sum(sizes)
+    premise = act(left, step)
+    proof = d + symbols(premise) + symbols(right) + 2
+    assert premise == right
+    assert data == 5 * d + 1 - n
+    assert proof == 5 * d + 4
+    assert data + proof == 10 * d + 5 - n
+    assert all(2 * i + 1 <= size for i, size in enumerate(sizes[1:]))
+    assert sum(sizes) >= n**2 + 1
+    if n:
+        assert 3 * n**2 + 2 * n + 9 + 4 * min(d, 3) <= data + proof
+
+    # Recover the names in orbit order, independent of numbering.
+    orbit, x = [], holes[0]
+    for _ in range(d):
+        orbit.append(x)
+        x = act(x, step)
+    assert sorted(orbit) == list(range(d))
+    assert x == pair(orbit[0])
+    index = [None] * d
+    for j, name in enumerate(orbit):
+        index[name] = j
+    level = holes[0]
+    for i, hole in enumerate(holes[1:]):
+        power = d >> (i + 1)
+        # Translate each leaf directly along the orbit. None may wrap.
+        move = [orbit[j + power] if j + power < d else None for j in index]
+        assert act(level, move) == hole
+        level = level, hole
+    assert level == left
+
+
 def check_cycle(n):
     length = 2**n
     left, right = readings(n)
@@ -81,6 +119,11 @@ def check_cycle(n):
         fillings.append(hole)
     assert symbols(node) + sum(map(symbols, fillings)) == 2 * length - 1 - n
     assert len(set(frontier(right, n))) == length
+    holes = [node, *reversed(fillings)]
+    check_costs(n, step, left, right, holes)
+    perm = list(reversed(range(length)))
+    renamed = [act(step[x], perm) for x in perm]
+    check_costs(n, renamed, act(left, perm), act(right, perm), [act(x, perm) for x in holes])
     step[-1] = 0
     assert act(left, step) != right
 
@@ -115,6 +158,6 @@ if __name__ == "__main__":
         raise SystemExit("Run without -O so that the checks are enabled")
     for depth in range(11):
         check_cycle(depth)
-    print("PASS cycle, sizes, selector carries, subtrees and broken wrap at depths 0 through 10")
+    print("PASS cycle and renaming, exact costs, hole bounds, selector carries, subtrees and broken wrap at depths 0 through 10")
     for width in range(1, 4):
         search(width)

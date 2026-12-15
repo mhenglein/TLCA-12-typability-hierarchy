@@ -1408,6 +1408,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can lower arities reduce the minimum total cost below quadratic at order three?
 
+- [C347: Exact total cost and all minimizers through order two with identity on the right](../research/claims/C347.md) (established)
+  - Owner: unassigned
+  - Next: What is the minimum at a prescribed width below the delay?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
