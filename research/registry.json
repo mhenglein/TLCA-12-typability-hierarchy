@@ -12545,6 +12545,505 @@
       ]
     },
     {
+      "id": "C338",
+      "title": "An integral spine gain forces exponentially many free parameters",
+      "status": "established",
+      "path": "research/claims/C338.md",
+      "owner": "",
+      "next_step": "Which graph invariant computes minimum width at order zero or one?",
+      "depends_on": [
+        "C331"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterCapacity.lean",
+        "bridge/TLCA12/ParameterCount.lean",
+        "bridge/TLCA12/ParameterDelay.lean",
+        "bridge/TLCA12/ParameterCycle.lean",
+        "bridge/TLCA12/ParameterSharp.lean",
+        "bridge/TLCA12/ParameterFixed.lean",
+        "paper/parameter-width.tex",
+        "output/pdf/parameter-width.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C339",
+      "title": "One second-order parameter suffices and its necessity is decidable",
+      "status": "established",
+      "path": "research/claims/C339.md",
+      "owner": "",
+      "next_step": "Can one minimize arity as well as the number of free entries?",
+      "depends_on": [
+        "C331",
+        "C337"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterPack.lean",
+        "bridge/TLCA12/ParameterSharp.lean",
+        "bridge/TLCA12/ParameterEmpty.lean",
+        "bridge/TLCA12/ParameterDecision.lean",
+        "bridge/TLCA12/ParameterVariable.lean",
+        "bridge/TLCA12/ParameterDetermine.lean",
+        "paper/parameter-width.tex",
+        "output/pdf/parameter-width.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C340",
+      "title": "A cubic written solution can force exponentially many distinct normal subtrees",
+      "status": "established",
+      "path": "research/claims/C340.md",
+      "owner": "",
+      "next_step": "C352 gives polynomial cost before the extra steps. How soon are exponentially many distinct subtrees forced along the right action?",
+      "depends_on": [
+        "C338"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterBill.lean",
+        "bridge/TLCA12/ParameterSmall.lean",
+        "bridge/TLCA12/ParameterCode.lean",
+        "bridge/TLCA12/ParameterExpand.lean",
+        "bridge/TLCA12/ParameterDistinct.lean",
+        "bridge/TLCA12/ParameterWitness.lean",
+        "paper/parameter-width.tex",
+        "output/pdf/parameter-width.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C341",
+      "title": "A finite interpretation bounds the delay of every fixed kind context",
+      "status": "established",
+      "path": "research/claims/C341.md",
+      "owner": "",
+      "next_step": "How far can the bound be reduced by counting definable observations?",
+      "depends_on": [
+        "C338"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterParity.lean",
+        "bridge/TLCA12/ParameterStates.lean",
+        "bridge/TLCA12/ParameterPeriod.lean",
+        "bridge/TLCA12/ParameterLimit.lean",
+        "paper/parameter-arity.tex",
+        "output/pdf/parameter-arity.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C342",
+      "title": "One canonical kind and four copies at the next order",
+      "status": "established",
+      "path": "research/claims/C342.md",
+      "owner": "",
+      "next_step": "Can the third argument at order one also be allowed in the same one-step construction?",
+      "depends_on": [
+        "C331"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterLong.lean",
+        "bridge/TLCA12/ParameterStrict.lean",
+        "bridge/TLCA12/ParameterUniversal.lean",
+        "bridge/TLCA12/ParameterDepth.lean",
+        "bridge/TLCA12/ParameterTable.lean",
+        "bridge/TLCA12/ParameterCells.lean",
+        "bridge/TLCA12/ParameterPhase.lean",
+        "bridge/TLCA12/ParameterDouble.lean",
+        "paper/parameter-arity.tex",
+        "output/pdf/parameter-arity.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C343",
+      "title": "One admissible parameter separates every adjacent positive order",
+      "status": "established",
+      "path": "research/claims/C343.md",
+      "owner": "",
+      "next_step": "What are the exact depth thresholds starting at order two?",
+      "depends_on": [
+        "C338",
+        "C341",
+        "C342"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterDepth.lean",
+        "bridge/TLCA12/ParameterHierarchy.lean",
+        "bridge/TLCA12/ParameterDouble.lean",
+        "paper/parameter-arity.tex",
+        "output/pdf/parameter-arity.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C344",
+      "title": "The strict hierarchy persists with only the input substitution",
+      "status": "established",
+      "path": "research/claims/C344.md",
+      "owner": "",
+      "next_step": "Are the one-action and two-action thresholds equal at every order?",
+      "depends_on": [
+        "C338",
+        "C341",
+        "C342",
+        "C343"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterFixed.lean",
+        "bridge/TLCA12/ParameterHalf.lean",
+        "bridge/TLCA12/ParameterSolo.lean",
+        "bridge/TLCA12/ParameterWitness.lean",
+        "paper/parameter-arity.tex",
+        "output/pdf/parameter-arity.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C345",
+      "title": "Exact exponential symbol counts through order two with a fixed right reading",
+      "status": "established",
+      "path": "research/claims/C345.md",
+      "owner": "",
+      "next_step": "What is the minimum cost when both actions may change the unshifted readings?",
+      "depends_on": [
+        "C338",
+        "C340"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterReference.lean",
+        "bridge/TLCA12/ParameterForest.lean",
+        "bridge/TLCA12/ParameterQuota.lean",
+        "bridge/TLCA12/ParameterBound.lean",
+        "bridge/TLCA12/ParameterPrice.lean",
+        "bridge/TLCA12/ParameterSymbols.lean",
+        "bridge/TLCA12/ParameterExact.lean",
+        "bridge/TLCA12/ParameterUnshared.lean",
+        "paper/parameter-size.tex",
+        "output/pdf/parameter-size.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C346",
+      "title": "Quadratic certificates at order three and a matching bound for the binary parameter",
+      "status": "established",
+      "path": "research/claims/C346.md",
+      "owner": "",
+      "next_step": "Can lower arities reduce the total cost below quadratic when both actions may move?",
+      "depends_on": [
+        "C338",
+        "C340",
+        "C345"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterIncrement.lean",
+        "bridge/TLCA12/ParameterCountUp.lean",
+        "bridge/TLCA12/ParameterLength.lean",
+        "bridge/TLCA12/ParameterQuadratic.lean",
+        "bridge/TLCA12/ParameterSensitive.lean",
+        "bridge/TLCA12/ParameterArityCost.lean",
+        "bridge/TLCA12/ParameterWide.lean",
+        "paper/parameter-size.tex",
+        "output/pdf/parameter-size.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C347",
+      "title": "Exact total cost and all minimizers through order two with identity on the right",
+      "status": "established",
+      "path": "research/claims/C347.md",
+      "owner": "",
+      "next_step": "What is the minimum at a prescribed width below the delay?",
+      "depends_on": [
+        "C338",
+        "C345",
+        "C346"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterFees.lean",
+        "bridge/TLCA12/ParameterRates.lean",
+        "bridge/TLCA12/ParameterCompose.lean",
+        "bridge/TLCA12/ParameterPriceTree.lean",
+        "bridge/TLCA12/ParameterTariff.lean",
+        "bridge/TLCA12/ParameterHeader.lean",
+        "bridge/TLCA12/ParameterOutlay.lean",
+        "bridge/TLCA12/ParameterTally.lean",
+        "bridge/TLCA12/ParameterRibbon.lean",
+        "bridge/TLCA12/ParameterWheel.lean",
+        "bridge/TLCA12/ParameterEquality.lean",
+        "bridge/TLCA12/ParameterBare.lean",
+        "bridge/TLCA12/ParameterFlat.lean",
+        "bridge/TLCA12/ParameterPermutation.lean",
+        "bridge/TLCA12/ParameterOrbit.lean",
+        "bridge/TLCA12/ParameterRigidity.lean",
+        "bridge/TLCA12/ParameterCanon.lean",
+        "bridge/TLCA12/ParameterPolicies.lean",
+        "experiments/parameters/check.py",
+        "paper/parameter-size.tex",
+        "output/pdf/parameter-size.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C348",
+      "title": "Uniform quadratic minimum at order three with identity on the right",
+      "status": "established",
+      "path": "research/claims/C348.md",
+      "owner": "",
+      "next_step": "Does order four permit a subquadratic certificate over another free kind?",
+      "depends_on": [
+        "C345",
+        "C346",
+        "C347"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterFamilyCost.lean",
+        "bridge/TLCA12/ParameterEnvironments.lean",
+        "bridge/TLCA12/ParameterDemand.lean",
+        "bridge/TLCA12/ParameterFunds.lean",
+        "bridge/TLCA12/ParameterBind.lean",
+        "bridge/TLCA12/ParameterArithmetic.lean",
+        "bridge/TLCA12/ParameterProduct.lean",
+        "bridge/TLCA12/ParameterPerHole.lean",
+        "bridge/TLCA12/ParameterSquares.lean",
+        "bridge/TLCA12/ParameterGrowth.lean",
+        "paper/parameter-size.tex",
+        "output/pdf/parameter-size.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C349",
+      "title": "A product bound and the density of order-three applications",
+      "status": "established",
+      "path": "research/claims/C349.md",
+      "owner": "",
+      "next_step": "Can the lower bound on the fraction of high applications be improved for a given size constant?",
+      "depends_on": [
+        "C348"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterFactor.lean",
+        "bridge/TLCA12/ParameterScale.lean",
+        "bridge/TLCA12/ParameterResponse.lean",
+        "bridge/TLCA12/ParameterDistribution.lean",
+        "bridge/TLCA12/ParameterDensity.lean",
+        "experiments/parameters/blocks.py",
+        "paper/parameter-reuse.tex",
+        "output/pdf/parameter-reuse.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C350",
+      "title": "Strict cost hierarchy and polynomial threshold within order three",
+      "status": "established",
+      "path": "research/claims/C350.md",
+      "owner": "",
+      "next_step": "What are the matching polynomial factors at each fixed cap?",
+      "depends_on": [
+        "C346",
+        "C348",
+        "C349"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterUnroll.lean",
+        "bridge/TLCA12/ParameterAbbreviate.lean",
+        "bridge/TLCA12/ParameterChunk.lean",
+        "bridge/TLCA12/ParameterFiller.lean",
+        "bridge/TLCA12/ParameterBlockCost.lean",
+        "bridge/TLCA12/ParameterThreshold.lean",
+        "bridge/TLCA12/ParameterRate.lean",
+        "experiments/parameters/blocks.py",
+        "paper/parameter-reuse.tex",
+        "output/pdf/parameter-reuse.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C351",
+      "title": "One vector for all downward-closed rules and the rate for a common pool",
+      "status": "established",
+      "path": "research/claims/C351.md",
+      "owner": "",
+      "next_step": "Does an allocation minimizing the test width have a constant-factor refinement for actual symbol costs?",
+      "depends_on": [
+        "C349",
+        "C350"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterPolicy.lean",
+        "bridge/TLCA12/ParameterPool.lean",
+        "bridge/TLCA12/ParameterPooledCost.lean",
+        "bridge/TLCA12/ParameterStep.lean",
+        "bridge/TLCA12/ParameterPooling.lean",
+        "experiments/parameters/blocks.py",
+        "paper/parameter-reuse.tex",
+        "output/pdf/parameter-reuse.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C352",
+      "title": "Allowing both substitutions to move lowers the polynomial threshold to order two",
+      "status": "established",
+      "path": "research/claims/C352.md",
+      "owner": "",
+      "next_step": "What is the best polynomial degree for the order-two two-action cost?",
+      "depends_on": [
+        "C338",
+        "C340",
+        "C345",
+        "C346",
+        "C347",
+        "C348"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterLast.lean",
+        "bridge/TLCA12/ParameterSaturate.lean",
+        "bridge/TLCA12/ParameterBundle.lean",
+        "bridge/TLCA12/ParameterStrip.lean",
+        "bridge/TLCA12/ParameterStripMap.lean",
+        "bridge/TLCA12/ParameterEnds.lean",
+        "bridge/TLCA12/ParameterRim.lean",
+        "bridge/TLCA12/ParameterViews.lean",
+        "bridge/TLCA12/ParameterViewsCarry.lean",
+        "bridge/TLCA12/ParameterRowPrice.lean",
+        "bridge/TLCA12/ParameterReadPrice.lean",
+        "bridge/TLCA12/ParameterPhases.lean",
+        "bridge/TLCA12/ParameterNext.lean",
+        "bridge/TLCA12/ParameterEdge.lean",
+        "bridge/TLCA12/ParameterFinalRow.lean",
+        "bridge/TLCA12/ParameterMachine.lean",
+        "bridge/TLCA12/ParameterStart.lean",
+        "bridge/TLCA12/ParameterSlots.lean",
+        "bridge/TLCA12/ParameterAssign.lean",
+        "bridge/TLCA12/ParameterOpenSquare.lean",
+        "bridge/TLCA12/ParameterReadBack.lean",
+        "bridge/TLCA12/ParameterFamilies.lean",
+        "bridge/TLCA12/ParameterMass.lean",
+        "bridge/TLCA12/ParameterMoment.lean",
+        "bridge/TLCA12/ParameterAdvance.lean",
+        "bridge/TLCA12/ParameterTimeline.lean",
+        "bridge/TLCA12/ParameterDuration.lean",
+        "bridge/TLCA12/ParameterAllocate.lean",
+        "bridge/TLCA12/ParameterPace.lean",
+        "bridge/TLCA12/ParameterPlayback.lean",
+        "bridge/TLCA12/ParameterTrip.lean",
+        "bridge/TLCA12/ParameterClock.lean",
+        "bridge/TLCA12/ParameterComb.lean",
+        "bridge/TLCA12/ParameterHalve.lean",
+        "bridge/TLCA12/ParameterAcross.lean",
+        "bridge/TLCA12/ParameterActionPrice.lean",
+        "bridge/TLCA12/ParameterChargeBoth.lean",
+        "bridge/TLCA12/ParameterQuintic.lean",
+        "bridge/TLCA12/ParameterFreedom.lean",
+        "bridge/TLCA12/ParameterExpanded.lean",
+        "experiments/parameters/moving.py",
+        "experiments/parameters/clock.py",
+        "experiments/parameters/packed.py",
+        "paper/parameter-actions.tex",
+        "output/pdf/parameter-actions.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C353",
+      "title": "Exactly what proper types of bounded order can observe",
+      "status": "established",
+      "path": "research/claims/C353.md",
+      "owner": "",
+      "next_step": "Which strictly smaller lists of observations suffice for restricted input contexts?",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/ParameterSight.lean",
+        "bridge/TLCA12/ParameterInstances.lean",
+        "bridge/TLCA12/ParameterProbe.lean",
+        "bridge/TLCA12/ParameterExamine.lean",
+        "bridge/TLCA12/ParameterCharacterize.lean",
+        "bridge/TLCA12/ParameterOuter.lean",
+        "bridge/TLCA12/ParameterRigid.lean",
+        "bridge/TLCA12/ParameterSuffix.lean",
+        "paper/parameter-packing.tex",
+        "output/pdf/parameter-packing.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C354",
+      "title": "Packing binary registers preserves and reflects the equations of substitutions",
+      "status": "established",
+      "path": "research/claims/C354.md",
+      "owner": "",
+      "next_step": "Can one parameter of arity n suffice for polynomial cost at order two?",
+      "depends_on": [
+        "C352",
+        "C353"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterPartitions.lean",
+        "bridge/TLCA12/ParameterBins.lean",
+        "bridge/TLCA12/ParameterPrefix.lean",
+        "bridge/TLCA12/ParameterDispatch.lean",
+        "bridge/TLCA12/ParameterAccess.lean",
+        "bridge/TLCA12/ParameterPrefixMap.lean",
+        "bridge/TLCA12/ParameterSimulate.lean",
+        "bridge/TLCA12/ParameterWords.lean",
+        "bridge/TLCA12/ParameterPositive.lean",
+        "bridge/TLCA12/ParameterSimultaneous.lean",
+        "bridge/TLCA12/ParameterLocalUnit.lean",
+        "bridge/TLCA12/ParameterStrictTest.lean",
+        "bridge/TLCA12/ParameterTreeBill.lean",
+        "bridge/TLCA12/ParameterRecode.lean",
+        "bridge/TLCA12/ParameterSingleCosts.lean",
+        "bridge/TLCA12/ParameterTogether.lean",
+        "experiments/parameters/clock.py",
+        "experiments/parameters/packed.py",
+        "paper/parameter-packing.tex",
+        "output/pdf/parameter-packing.pdf",
+        "experiments/parameters/examples.py",
+        "paper/parameter-compression.tex",
+        "output/pdf/parameter-compression.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
       "id": "E002",
       "title": "Compare finite tests with bounded direct derivations",
       "status": "completed",

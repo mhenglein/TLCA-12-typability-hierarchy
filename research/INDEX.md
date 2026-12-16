@@ -1372,6 +1372,74 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Can the test produce a compact solution as well as decide existence?
 
+- [C338: An integral spine gain forces exponentially many free parameters](../research/claims/C338.md) (established)
+  - Owner: unassigned
+  - Next: Which graph invariant computes minimum width at order zero or one?
+
+- [C339: One second-order parameter suffices and its necessity is decidable](../research/claims/C339.md) (established)
+  - Owner: unassigned
+  - Next: Can one minimize arity as well as the number of free entries?
+
+- [C340: A cubic written solution can force exponentially many distinct normal subtrees](../research/claims/C340.md) (established)
+  - Owner: unassigned
+  - Next: C352 gives polynomial cost before the extra steps. How soon are exponentially many distinct subtrees forced along the right action?
+
+- [C341: A finite interpretation bounds the delay of every fixed kind context](../research/claims/C341.md) (established)
+  - Owner: unassigned
+  - Next: How far can the bound be reduced by counting definable observations?
+
+- [C342: One canonical kind and four copies at the next order](../research/claims/C342.md) (established)
+  - Owner: unassigned
+  - Next: Can the third argument at order one also be allowed in the same one-step construction?
+
+- [C343: One admissible parameter separates every adjacent positive order](../research/claims/C343.md) (established)
+  - Owner: unassigned
+  - Next: What are the exact depth thresholds starting at order two?
+
+- [C344: The strict hierarchy persists with only the input substitution](../research/claims/C344.md) (established)
+  - Owner: unassigned
+  - Next: Are the one-action and two-action thresholds equal at every order?
+
+- [C345: Exact exponential symbol counts through order two with a fixed right reading](../research/claims/C345.md) (established)
+  - Owner: unassigned
+  - Next: What is the minimum cost when both actions may change the unshifted readings?
+
+- [C346: Quadratic certificates at order three and a matching bound for the binary parameter](../research/claims/C346.md) (established)
+  - Owner: unassigned
+  - Next: Can lower arities reduce the total cost below quadratic when both actions may move?
+
+- [C347: Exact total cost and all minimizers through order two with identity on the right](../research/claims/C347.md) (established)
+  - Owner: unassigned
+  - Next: What is the minimum at a prescribed width below the delay?
+
+- [C348: Uniform quadratic minimum at order three with identity on the right](../research/claims/C348.md) (established)
+  - Owner: unassigned
+  - Next: Does order four permit a subquadratic certificate over another free kind?
+
+- [C349: A product bound and the density of order-three applications](../research/claims/C349.md) (established)
+  - Owner: unassigned
+  - Next: Can the lower bound on the fraction of high applications be improved for a given size constant?
+
+- [C350: Strict cost hierarchy and polynomial threshold within order three](../research/claims/C350.md) (established)
+  - Owner: unassigned
+  - Next: What are the matching polynomial factors at each fixed cap?
+
+- [C351: One vector for all downward-closed rules and the rate for a common pool](../research/claims/C351.md) (established)
+  - Owner: unassigned
+  - Next: Does an allocation minimizing the test width have a constant-factor refinement for actual symbol costs?
+
+- [C352: Allowing both substitutions to move lowers the polynomial threshold to order two](../research/claims/C352.md) (established)
+  - Owner: unassigned
+  - Next: What is the best polynomial degree for the order-two two-action cost?
+
+- [C353: Exactly what proper types of bounded order can observe](../research/claims/C353.md) (established)
+  - Owner: unassigned
+  - Next: Which strictly smaller lists of observations suffice for restricted input contexts?
+
+- [C354: Packing binary registers preserves and reflects the equations of substitutions](../research/claims/C354.md) (established)
+  - Owner: unassigned
+  - Next: Can one parameter of arity n suffice for polynomial cost at order two?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)
