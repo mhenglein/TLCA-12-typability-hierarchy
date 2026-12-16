@@ -14,11 +14,13 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | When do separate type checks compose? | [Source](substitution-networks.tex) | [PDF](../output/pdf/substitution-networks.pdf) | `--offsets` |
 | Short normal witnesses for the endomorphism hierarchy | [Source](small-endomorphisms.tex) | [PDF](../output/pdf/small-endomorphisms.pdf) | `--small` |
 | When do substitutions on both sides preserve sharing? | [Source](two-sided-substitutions.tex) | [PDF](../output/pdf/two-sided-substitutions.pdf) | `--offsets` |
+| Exponential compression of shared type constraints | [Source](parameter-compression.tex) | [PDF](../output/pdf/parameter-compression.pdf) | `--offsets` |
 | How many free type parameters does a shared judgement need? | [Source](parameter-width.tex) | [PDF](../output/pdf/parameter-width.pdf) | `--offsets` |
 | A strict order hierarchy for one free type parameter | [Source](parameter-arity.tex) | [PDF](../output/pdf/parameter-arity.pdf) | `--offsets` |
 | The written cost of a shared type judgement at orders two and three | [Source](parameter-size.tex) | [PDF](../output/pdf/parameter-size.pdf) | `--offsets` |
 | How often must order three be used? | [Source](parameter-reuse.tex) | [PDF](../output/pdf/parameter-reuse.pdf) | `--offsets` |
 | A second substitution saves one order in the size of type certificates | [Source](parameter-actions.tex) | [PDF](../output/pdf/parameter-actions.pdf) | `--offsets` |
+| What can a proper type observe? Packing commuting substitutions into one parameter | [Source](parameter-packing.tex) | [PDF](../output/pdf/parameter-packing.pdf) | `--offsets` |
 | Deciding the least constructor order for shared arrow patterns | [Source](finite-shifts.tex) | [PDF](../output/pdf/finite-shifts.pdf) | `--offsets` |
 | When shared arrow patterns need higher-order polymorphism | [Source](shared-patterns.tex) | [PDF](../output/pdf/shared-patterns.pdf) | `--offsets` |
 | Separating commuting substitutions in System F | [Source](disjoint-actions.tex) | [PDF](../output/pdf/disjoint-actions.pdf) | `--offsets` |
@@ -37,9 +39,11 @@ These papers are part of the TLCA 12 typability hierarchy project. The companion
 | Finite copies and closed walks in polymorphic type assignment | [Source](finite-copies.tex) | [PDF](../output/pdf/finite-copies.pdf) | `--offsets` |
 | Two traversals suffice for repeatable feedback in polymorphic typing | [Source](repeatable-circuits.tex) | [PDF](../output/pdf/repeatable-circuits.pdf) | `--offsets` |
 
+[Exponential compression](parameter-compression.tex) gives the joint theorem and the depth-two example, with links to the technical arguments in the six companion papers.
+
 [Free parameters](parameter-width.tex) gives sharp widths and decides the minimum at order two and above. [One admissible parameter](parameter-arity.tex) proves strictness at every positive order with the same arity restriction on the free kind. [Written cost](parameter-size.tex) gives the exact fixed-right symbol minima through order two, including total cost and all minimizing cycles. At order three with the right action fixed to identity, its quadratic upper and lower bounds agree in growth rate for arbitrary free kind contexts. [How often must order three be used?](parameter-reuse.tex) gives the exponential rate for every fixed cap on applications taking order-two arguments per filling. It characterizes both individual and pooled allowances permitting polynomial cost.
 
-[Two actions](parameter-actions.tex) gives an order-two polynomial bound when both substitutions can move. Both actions can move in the width and arity results. The exponential lower bound on unshifted written size at order two uses an identity right action.
+[Two actions](parameter-actions.tex) gives an order-two polynomial bound when both substitutions can move. [The packing paper](parameter-packing.tex) obtains the width and size advantages simultaneously and characterizes agreement on proper types of bounded order. Both actions can move in the width and arity results. The exponential lower bound on unshifted written size at order two uses an identity right action.
 
 [Deciding the least constructor order](finite-shifts.tex) computes the answer directly from the structural criterion. The [certificate method](../notes/2026-12-14-walk-certificates.md) provides an independent route to the same classification. The program computes both signed extrema of every strict walk relation, including the empty and unbounded cases. Lean proves correctness and a magnitude bound. The paper gives the operation count.
 

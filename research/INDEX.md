@@ -1432,6 +1432,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: What is the best polynomial degree for the order-two two-action cost?
 
+- [C353: Exactly what proper types of bounded order can observe](../research/claims/C353.md) (established)
+  - Owner: unassigned
+  - Next: Which strictly smaller lists of observations suffice for restricted input contexts?
+
+- [C354: Packing binary registers preserves and reflects the equations of substitutions](../research/claims/C354.md) (established)
+  - Owner: unassigned
+  - Next: Can one parameter of arity n suffice for polynomial cost at order two?
+
 ## Experiments
 
 - [E001: Test whole-tree substitution and recovery under binders](../experiments/records/E001.md) (completed)

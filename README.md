@@ -4,9 +4,14 @@
 
 **[Read the main PDF](output/pdf/why-higher-order-types-can-disappear.pdf)** · [Editable LaTeX](paper/why-higher-order-types-can-disappear.tex) · [All LaTeX sources (ZIP)](output/latex/tlca12-sources.zip) · [Lean proof](bridge/TLCA12.lean) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu19.html) · [Independent review](reviews/2026-12-12-companion.md)
 
-**What higher order buys · 15 December 2026.** For one variable with 2n+1 prescribed arrows (n > 0), the [least number of free parameters](output/pdf/parameter-width.pdf) drops from 2^n to one at order two. Restricting the argument lists of that one parameter gives a [strict hierarchy](output/pdf/parameter-arity.pdf) from order one onward.
+**[Exponential compression of shared type constraints](output/pdf/parameter-compression.pdf)** · [LaTeX](paper/parameter-compression.tex) · [Lean](bridge/TLCA12/ParameterTogether.lean#L39) · [Review and checks](reviews/2026-12-15-parameters.md)
 
-With the right substitution fixed to identity, the [least total cost](output/pdf/parameter-size.pdf) through order two is 10·2^n+5−n. Every optimum uses the same cycle up to renaming. Order three reduces the minimum to Θ(n²). With at most h applications taking an order-two argument per filling, the [cost at order three](output/pdf/parameter-reuse.pdf) is 2^(n/(h+1)) up to polynomial factors. A common pool of hn uses gives the rate 1/(2h+1) for fixed integer h. The [two-action construction](output/pdf/parameter-actions.pdf) reaches polynomial cost at order two when both substitutions can move. The optimal degree remains open. [Proofs, checks and limits](reviews/2026-12-15-parameters.md)
+For one variable, prescribe two shared arrow patterns with 2n+1 arrows, n > 0. The [minimum number of free parameters](output/pdf/parameter-width.pdf) is 2^n at orders zero and one. At order two it drops to one. The size of a written certificate depends on the permitted substitutions.
+
+- **Identity on the right.** The [exact minimum](output/pdf/parameter-size.pdf) through order two is 10·2^n+5−n symbols. Every optimum uses 2^n ground parameters. At order three the minimum is quadratic.
+- **Two commuting substitutions.** [Order two suffices for polynomial cost](output/pdf/parameter-actions.pdf). One parameter taking n+2 binary selectors [gives both savings at once](output/pdf/parameter-packing.pdf). The optimal growth rate remains open.
+
+These bounds charge the kind context, both substitutions, all fillings and the unshared proof before normalization. Additional results cover [bounded arity](output/pdf/parameter-arity.pdf) and [limits on the use of order three](output/pdf/parameter-reuse.pdf).
 
 **Interim results · 14 December 2026.** [Finite walk certificates](notes/2026-12-14-walk-certificates.md) distinguish order zero, order one and impossibility for the shared arrow patterns. [Lean checks the certificates](bridge/TLCA12/WalkCert.lean). The algorithm and its running time have a separate [review](reviews/2026-12-14-walk-certificates.md).
 
@@ -46,11 +51,13 @@ It can preserve relationships between types and shorten proofs. The following re
 | [Which substitution paths preserve typability?](output/pdf/substitution-paths.pdf) | [Source](paper/substitution-paths.tex) | `--schemes` |
 | [When do separate type checks compose?](output/pdf/substitution-networks.pdf) | [Source](paper/substitution-networks.tex) | `--offsets` |
 | [When do substitutions on both sides preserve sharing?](output/pdf/two-sided-substitutions.pdf) | [Source](paper/two-sided-substitutions.tex) | `--offsets` |
+| [Exponential compression of shared type constraints](output/pdf/parameter-compression.pdf) | [Source](paper/parameter-compression.tex) | `--offsets` |
 | [How many free type parameters does a shared judgement need?](output/pdf/parameter-width.pdf) | [Source](paper/parameter-width.tex) | `--offsets` |
 | [A strict order hierarchy for one free type parameter](output/pdf/parameter-arity.pdf) | [Source](paper/parameter-arity.tex) | `--offsets` |
 | [The written cost of a shared type judgement at orders two and three](output/pdf/parameter-size.pdf) | [Source](paper/parameter-size.tex) | `--offsets` |
 | [How often must order three be used?](output/pdf/parameter-reuse.pdf) | [Source](paper/parameter-reuse.tex) | `--offsets` |
 | [A second substitution saves one order in the size of type certificates](output/pdf/parameter-actions.pdf) | [Source](paper/parameter-actions.tex) | `--offsets` |
+| [What can a proper type observe?](output/pdf/parameter-packing.pdf) | [Source](paper/parameter-packing.tex) | `--offsets` |
 | [Deciding the least constructor order for shared arrow patterns](output/pdf/finite-shifts.pdf) | [Source](paper/finite-shifts.tex) | `--offsets` |
 | [When shared arrow patterns need higher-order polymorphism](output/pdf/shared-patterns.pdf) | [Source](paper/shared-patterns.tex) | `--offsets` |
 | [Separating commuting substitutions in System F](output/pdf/disjoint-actions.pdf) | [Source](paper/disjoint-actions.tex) | `--offsets` |

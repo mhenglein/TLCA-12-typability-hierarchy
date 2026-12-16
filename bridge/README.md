@@ -41,11 +41,16 @@ Run `python3 bridge/check.py --offsets` from the root for all [parameter results
 - The [dictionary bound](TLCA12/ParameterBound.lean) controls the cost before normalization. [Exact sizes](TLCA12/ParameterExact.lean) and the [order-three improvement](TLCA12/ParameterQuadratic.lean) concern a fixed right side. [The arity lower bound](TLCA12/ParameterWide.lean) also allows both actions to move.
 - Allowing both actions to move gives a [polynomial bound at order two](TLCA12/ParameterFreedom.lean#L42). The [commutation proof](TLCA12/ParameterOpenSquare.lean) compares composite images on open terms.
 - The [proper observation test](TLCA12/ParameterCharacterize.lean) applies at every order. The [suffix criterion](TLCA12/ParameterSuffix.lean) gives the exact scope of the rule that compares only fully applied images.
+- [Packing](TLCA12/ParameterTogether.lean) achieves cost at most 2^23 · (n+1)^10 using one order-two parameter with n+2 inputs. The [two-action budget](TLCA12/ParameterChargeBoth.lean#L24) allows both substitutions to move.
 
 After the Lean build, check the small independent trees and the eleven explicit boundary evaluations.
 
 ```sh
 python3 experiments/parameters/check.py
+python3 -B experiments/parameters/blocks.py
+python3 -B experiments/parameters/moving.py
+python3 -B experiments/parameters/packed.py
+python3 -B experiments/parameters/examples.py
 (cd bridge && LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true ../experiments/parameters/Boundaries.lean)
 ```
 

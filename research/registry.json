@@ -12980,6 +12980,70 @@
       ]
     },
     {
+      "id": "C353",
+      "title": "Exactly what proper types of bounded order can observe",
+      "status": "established",
+      "path": "research/claims/C353.md",
+      "owner": "",
+      "next_step": "Which strictly smaller lists of observations suffice for restricted input contexts?",
+      "depends_on": [],
+      "evidence": [
+        "bridge/TLCA12/ParameterSight.lean",
+        "bridge/TLCA12/ParameterInstances.lean",
+        "bridge/TLCA12/ParameterProbe.lean",
+        "bridge/TLCA12/ParameterExamine.lean",
+        "bridge/TLCA12/ParameterCharacterize.lean",
+        "bridge/TLCA12/ParameterOuter.lean",
+        "bridge/TLCA12/ParameterRigid.lean",
+        "bridge/TLCA12/ParameterSuffix.lean",
+        "paper/parameter-packing.tex",
+        "output/pdf/parameter-packing.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
+      "id": "C354",
+      "title": "Packing binary registers preserves and reflects the equations of substitutions",
+      "status": "established",
+      "path": "research/claims/C354.md",
+      "owner": "",
+      "next_step": "Can one parameter of arity n suffice for polynomial cost at order two?",
+      "depends_on": [
+        "C352",
+        "C353"
+      ],
+      "evidence": [
+        "bridge/TLCA12/ParameterPartitions.lean",
+        "bridge/TLCA12/ParameterBins.lean",
+        "bridge/TLCA12/ParameterPrefix.lean",
+        "bridge/TLCA12/ParameterDispatch.lean",
+        "bridge/TLCA12/ParameterAccess.lean",
+        "bridge/TLCA12/ParameterPrefixMap.lean",
+        "bridge/TLCA12/ParameterSimulate.lean",
+        "bridge/TLCA12/ParameterWords.lean",
+        "bridge/TLCA12/ParameterPositive.lean",
+        "bridge/TLCA12/ParameterSimultaneous.lean",
+        "bridge/TLCA12/ParameterLocalUnit.lean",
+        "bridge/TLCA12/ParameterStrictTest.lean",
+        "bridge/TLCA12/ParameterTreeBill.lean",
+        "bridge/TLCA12/ParameterRecode.lean",
+        "bridge/TLCA12/ParameterSingleCosts.lean",
+        "bridge/TLCA12/ParameterTogether.lean",
+        "experiments/parameters/clock.py",
+        "experiments/parameters/packed.py",
+        "paper/parameter-packing.tex",
+        "output/pdf/parameter-packing.pdf",
+        "experiments/parameters/examples.py",
+        "paper/parameter-compression.tex",
+        "output/pdf/parameter-compression.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-15-parameters.md"
+      ]
+    },
+    {
       "id": "E002",
       "title": "Compare finite tests with bounded direct derivations",
       "status": "completed",
